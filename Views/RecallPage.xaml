@@ -21,19 +21,43 @@
                    Text="{Binding Hint}" />
 
             <Button Text="{x:Static strings:AppResources.RecallRevealButton}"
-                    Command="{Binding RevealAnswerCommand}" />
+                    Command="{Binding RevealAnswerCommand}"
+                    IsVisible="{Binding HasCurrent}" />
 
             <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                 BindableLayout.ItemsSource="{Binding YesterdayEvents}"
                                  IsVisible="{Binding ShowAnswer}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="models:Event">
-                        <Border Style="{StaticResource CardBorder}">
-                            <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}" />
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
+                <Border Style="{StaticResource CardBorder}">
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           Text="{Binding Current.Event.Title}" />
+                </Border>
+
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       HorizontalTextAlignment="Center"
+                       Text="{x:Static strings:AppResources.RecallRateQuestion}" />
+
+                <Button Text="{x:Static strings:AppResources.RecallRateCorrect}"
+                        Command="{Binding RateCommand}"
+                        CommandParameter="{x:Static models:RecallResult.Correct}" />
+
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.RecallRatePartial}"
+                        Command="{Binding RateCommand}"
+                        CommandParameter="{x:Static models:RecallResult.Partial}" />
+
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.RecallRateIncorrect}"
+                        Command="{Binding RateCommand}"
+                        CommandParameter="{x:Static models:RecallResult.Incorrect}" />
             </VerticalStackLayout>
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.RecallSkipButton}"
+                    Command="{Binding RateCommand}"
+                    CommandParameter="{x:Static models:RecallResult.Skipped}"
+                    IsVisible="{Binding HasCurrent}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding RemainingText}" />
 
             <Button Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.CommonBack}"

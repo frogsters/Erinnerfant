@@ -281,24 +281,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Gestern wurde nichts protokolliert..
-        /// </summary>
-        public static string RecallNothingLogged {
-            get {
-                return ResourceManager.GetString("RecallNothingLogged", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Du kannst heute etwas Neues eintragen..
-        /// </summary>
-        public static string RecallNothingLoggedHint {
-            get {
-                return ResourceManager.GetString("RecallNothingLoggedHint", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Tipp: Denke an Personen oder Orte..
         /// </summary>
         public static string RecallHint {
@@ -403,6 +385,96 @@ namespace Erinnerfant.Resources.Strings {
         public static string LogEventSetupRequired {
             get {
                 return ResourceManager.GetString("LogEventSetupRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was ist am {0:dddd, d. MMMM} passiert?.
+        /// </summary>
+        public static string RecallQuestionForDate {
+            get {
+                return ResourceManager.GetString("RecallQuestionForDate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute gibt es nichts zu wiederholen..
+        /// </summary>
+        public static string RecallNothingDue {
+            get {
+                return ResourceManager.GetString("RecallNothingDue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Trage heute etwas ein – morgen fragen wir dich danach..
+        /// </summary>
+        public static string RecallNothingDueHint {
+            get {
+                return ResourceManager.GetString("RecallNothingDueHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschafft! Alle Fragen für heute sind erledigt..
+        /// </summary>
+        public static string RecallAllDone {
+            get {
+                return ResourceManager.GetString("RecallAllDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wusstest du es?.
+        /// </summary>
+        public static string RecallRateQuestion {
+            get {
+                return ResourceManager.GetString("RecallRateQuestion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ja, gewusst.
+        /// </summary>
+        public static string RecallRateCorrect {
+            get {
+                return ResourceManager.GetString("RecallRateCorrect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Teilweise.
+        /// </summary>
+        public static string RecallRatePartial {
+            get {
+                return ResourceManager.GetString("RecallRatePartial", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nein, nicht gewusst.
+        /// </summary>
+        public static string RecallRateIncorrect {
+            get {
+                return ResourceManager.GetString("RecallRateIncorrect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Später fragen.
+        /// </summary>
+        public static string RecallSkipButton {
+            get {
+                return ResourceManager.GetString("RecallSkipButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch {0} offen.
+        /// </summary>
+        public static string RecallRemaining {
+            get {
+                return ResourceManager.GetString("RecallRemaining", resourceCulture);
             }
         }
     }

@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
 
@@ -11,6 +12,7 @@ namespace Erinnerfant.ViewModels;
 public partial class LogEventViewModel : ObservableObject
 {
     private readonly IDatabaseService _database;
+    private readonly INavigationService _navigation;
 
     [ObservableProperty]
     private string eventText = string.Empty;
@@ -21,8 +23,9 @@ public partial class LogEventViewModel : ObservableObject
     [ObservableProperty]
     private bool isListening;
 
-    public LogEventViewModel(IDatabaseService database)
+    public LogEventViewModel(IDatabaseService database, INavigationService navigation)
     {
+        _navigation = navigation;
         _database = database;
     }
 
@@ -52,7 +55,7 @@ public partial class LogEventViewModel : ObservableObject
         EventText = string.Empty;
 
         await Task.Delay(1500);
-        await Shell.Current.GoToAsync("//MainPage");
+        await _navigation.GoToAsync(Routes.Main);
     }
 
     [RelayCommand]

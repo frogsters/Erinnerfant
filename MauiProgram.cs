@@ -15,6 +15,7 @@ public static class MauiProgram
         // Services
         builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
         builder.Services.AddSingleton<ICalendarService, SampleCalendarService>();
+        builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
 
         // ViewModels
         builder.Services.AddTransient<MainViewModel>();

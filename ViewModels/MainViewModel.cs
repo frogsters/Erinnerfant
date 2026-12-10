@@ -13,6 +13,7 @@ public partial class MainViewModel : ObservableObject
 {
     private readonly IDatabaseService _database;
     private readonly ICalendarService _calendarService;
+    private readonly INavigationService _navigation;
 
     [ObservableProperty]
     private string todayDate = DateTime.Now.ToString("dddd, dd. MMMM yyyy");
@@ -26,8 +27,9 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private bool isLoading;
 
-    public MainViewModel(IDatabaseService database, ICalendarService calendarService)
+    public MainViewModel(IDatabaseService database, ICalendarService calendarService, INavigationService navigation)
     {
+        _navigation = navigation;
         _database = database;
         _calendarService = calendarService;
     }
@@ -55,18 +57,18 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task GoToLogEventAsync()
     {
-        await Shell.Current.GoToAsync("//LogEventPage");
+        await _navigation.GoToAsync(Routes.LogEvent);
     }
 
     [RelayCommand]
     private async Task GoToRecallAsync()
     {
-        await Shell.Current.GoToAsync("//RecallPage");
+        await _navigation.GoToAsync(Routes.Recall);
     }
 
     [RelayCommand]
     private async Task GoToAppointmentsAsync()
     {
-        await Shell.Current.GoToAsync("//AppointmentPage");
+        await _navigation.GoToAsync(Routes.Appointments);
     }
 }

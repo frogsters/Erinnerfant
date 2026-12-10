@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
 
@@ -11,6 +12,7 @@ namespace Erinnerfant.ViewModels;
 public partial class RecallViewModel : ObservableObject
 {
     private readonly IDatabaseService _database;
+    private readonly INavigationService _navigation;
 
     [ObservableProperty]
     private string question = "Was ist gestern passiert?";
@@ -27,8 +29,9 @@ public partial class RecallViewModel : ObservableObject
     [ObservableProperty]
     private bool showAnswer;
 
-    public RecallViewModel(IDatabaseService database)
+    public RecallViewModel(IDatabaseService database, INavigationService navigation)
     {
+        _navigation = navigation;
         _database = database;
     }
 
@@ -56,6 +59,6 @@ public partial class RecallViewModel : ObservableObject
     [RelayCommand]
     private async Task BackToMainAsync()
     {
-        await Shell.Current.GoToAsync("//MainPage");
+        await _navigation.GoToAsync(Routes.Main);
     }
 }

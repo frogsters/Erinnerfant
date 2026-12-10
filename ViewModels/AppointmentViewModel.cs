@@ -1,6 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Services;
 
@@ -12,6 +11,7 @@ namespace Erinnerfant.ViewModels;
 public partial class AppointmentViewModel : ObservableObject
 {
     private readonly ICalendarService _calendarService;
+    private readonly INavigationService _navigation;
 
     [ObservableProperty]
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
@@ -19,8 +19,9 @@ public partial class AppointmentViewModel : ObservableObject
     [ObservableProperty]
     private string question = "Welche Termine stehen an?";
 
-    public AppointmentViewModel(ICalendarService calendarService)
+    public AppointmentViewModel(ICalendarService calendarService, INavigationService navigation)
     {
+        _navigation = navigation;
         _calendarService = calendarService;
     }
 
@@ -33,6 +34,6 @@ public partial class AppointmentViewModel : ObservableObject
     [RelayCommand]
     private async Task BackToMainAsync()
     {
-        await Shell.Current.GoToAsync("//MainPage");
+        await _navigation.GoToAsync(Routes.Main);
     }
 }

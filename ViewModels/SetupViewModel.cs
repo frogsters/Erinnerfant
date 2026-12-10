@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
 
@@ -11,6 +12,7 @@ namespace Erinnerfant.ViewModels;
 public partial class SetupViewModel : ObservableObject
 {
     private readonly IDatabaseService _database;
+    private readonly INavigationService _navigation;
 
     [ObservableProperty]
     private string userName = string.Empty;
@@ -18,8 +20,9 @@ public partial class SetupViewModel : ObservableObject
     [ObservableProperty]
     private string statusMessage = "Wie heißt du?";
 
-    public SetupViewModel(IDatabaseService database)
+    public SetupViewModel(IDatabaseService database, INavigationService navigation)
     {
+        _navigation = navigation;
         _database = database;
     }
 
@@ -40,6 +43,6 @@ public partial class SetupViewModel : ObservableObject
         };
 
         await _database.SavePersonAsync(person);
-        await Shell.Current.GoToAsync("//MainPage");
+        await _navigation.GoToAsync(Routes.Main);
     }
 }

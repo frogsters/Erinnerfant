@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Erinnerfant.Resources.Themes.LightNormalPalette">
+
+    <!-- Light palette, normal contrast (WCAG AA, text >= 4.5:1). All palettes define the same keys. -->
+    <Color x:Key="PageBackground">#F6F7F9</Color>
+    <Color x:Key="Surface">#FFFFFF</Color>
+    <Color x:Key="SurfaceStroke">#D3D9E1</Color>
+    <Color x:Key="InputBackground">#FFFFFF</Color>
+    <Color x:Key="InputStroke">#6B7686</Color>
+    <Color x:Key="FocusBackground">#E8EEF8</Color>
+    <Color x:Key="TextPrimary">#1A1F26</Color>
+    <Color x:Key="TextSecondary">#4A5565</Color>
+    <Color x:Key="TextPlaceholder">#5F6B7A</Color>
+    <Color x:Key="Primary">#1D5BBF</Color>
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+    <Color x:Key="PrimaryPressed">#154690</Color>
+    <Color x:Key="SecondaryPressed">#E8EEF8</Color>
+    <Color x:Key="Danger">#B3261E</Color>
+    <Color x:Key="DisabledBackground">#E2E6EB</Color>
+    <Color x:Key="DisabledText">#5B6470</Color>
+
+</ResourceDictionary>

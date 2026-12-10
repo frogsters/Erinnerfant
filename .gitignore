@@ -1,0 +1,36 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.log
+
+## MAUI
+*.apk
+*.aab
+*.ipa
+*.app
+.vs/
+.vscode/
+.idea/
+
+## Rider
+*.sln.iml
+
+## User-specific
+*.rsuser
+*.userosscache
+*.sln.docstates
+
+## OS
+.DS_Store
+Thumbs.db
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/

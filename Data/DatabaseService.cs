@@ -59,6 +59,17 @@ public sealed class DatabaseService : IDatabaseService, IAsyncDisposable
     }
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<Appointment>> GetAppointmentsAsync(DateTime from, DateTime to)
+    {
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<Appointment>()
+            .Where(a => a.DateTime >= from && a.DateTime < to)
+            .OrderBy(a => a.DateTime)
+            .ToListAsync()
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<Event?> GetEventAsync(Guid id)
     {
         var db = await GetConnectionAsync().ConfigureAwait(false);

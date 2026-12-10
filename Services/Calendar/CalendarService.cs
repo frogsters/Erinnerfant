@@ -1,0 +1,56 @@
+using Erinnerfant.Data;
+using Erinnerfant.Models;
+using Microsoft.Extensions.Logging;
+
+namespace Erinnerfant.Services.Calendar;
+
+/// <summary>
+/// Combines device calendar appointments with appointments stored locally in the app.
+/// Falls back to local appointments only if the device calendar is unavailable or access is denied.
+/// </summary>
+public sealed class CalendarService : ICalendarService
+{
+    private readonly IDeviceCalendarSource _deviceCalendar;
+    private readonly IDatabaseService _database;
+    private readonly ILogger<CalendarService> _logger;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CalendarService"/> class.
+    /// </summary>
+    public CalendarService(
+        IDeviceCalendarSource deviceCalendar,
+        IDatabaseService database,
+        ILogger<CalendarService> logger)
+    {
+        _deviceCalendar = deviceCalendar;
+        _database = database;
+        _logger = logger;
+    }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<Appointment>> GetUpcomingAppointmentsAsync(
+        DateTime from,
+        int days,
+        CancellationToken cancellationToken = default)
+    {
+        var to = from.Date.AddDays(days);
+        var local = await _database.GetAppointmentsAsync(from, to);
+
+        IReadOnlyList<Appointment>? device = null;
+        try
+        {
+            device = await _deviceCalendar.GetAppointmentsAsync(from, to, cancellationToken);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogError(ex, "Reading the device calendar failed; using local appointments only");
+        }
+
+        if (device is null)
+        {
+            return local;
+        }
+
+        return local.Concat(device).OrderBy(a => a.DateTime).ToList();
+    }
+}

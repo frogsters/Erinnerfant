@@ -1,5 +1,6 @@
 using Erinnerfant.Data;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Recall;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
@@ -25,7 +26,12 @@ public static class MauiProgram
 
         // Services
         builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
-        builder.Services.AddSingleton<ICalendarService, SampleCalendarService>();
+        builder.Services.AddSingleton<ICalendarService, CalendarService>();
+#if ANDROID
+        builder.Services.AddSingleton<IDeviceCalendarSource, Platforms.Android.Services.AndroidDeviceCalendarSource>();
+#else
+        builder.Services.AddSingleton<IDeviceCalendarSource, UnsupportedDeviceCalendarSource>();
+#endif
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton<IRecallScheduler, RecallScheduler>();

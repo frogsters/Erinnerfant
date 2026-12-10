@@ -1,6 +1,6 @@
 using Erinnerfant.Models;
 
-namespace Erinnerfant.Services;
+namespace Erinnerfant.Services.Calendar;
 
 /// <summary>
 /// Provides read access to upcoming calendar appointments.

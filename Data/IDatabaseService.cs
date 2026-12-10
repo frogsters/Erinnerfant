@@ -19,6 +19,9 @@ public interface IDatabaseService
     /// <summary>Gets all events logged on the given calendar day.</summary>
     Task<IReadOnlyList<Event>> GetEventsForDateAsync(DateTime date);
 
+    /// <summary>Gets locally stored appointments in the range [<paramref name="from"/>, <paramref name="to"/>), ordered by time.</summary>
+    Task<IReadOnlyList<Appointment>> GetAppointmentsAsync(DateTime from, DateTime to);
+
     /// <summary>Gets an event by id, or <c>null</c> if it does not exist.</summary>
     Task<Event?> GetEventAsync(Guid id);
 

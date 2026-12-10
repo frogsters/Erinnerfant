@@ -477,5 +477,14 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("RecallRemaining", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Termine in den nächsten Tagen..
+        /// </summary>
+        public static string AppointmentsEmpty {
+            get {
+                return ResourceManager.GetString("AppointmentsEmpty", resourceCulture);
+            }
+        }
     }
 }

@@ -33,6 +33,10 @@
             <Label Style="{StaticResource SubheadlineLabel}"
                    Text="{x:Static strings:AppResources.MainUpcomingAppointments}" />
 
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.AppointmentsEmpty}"
+                   IsVisible="{Binding HasNoAppointments}" />
+
             <VerticalStackLayout Style="{StaticResource ListLayout}"
                                  BindableLayout.ItemsSource="{Binding Appointments}">
                 <BindableLayout.ItemTemplate>

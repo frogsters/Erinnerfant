@@ -19,6 +19,7 @@ public partial class AppointmentViewModel : ViewModelBase
     private readonly INavigationService _navigation;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoAppointments))]
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
     [ObservableProperty]
@@ -36,6 +37,9 @@ public partial class AppointmentViewModel : ViewModelBase
         _calendarService = calendarService;
         _navigation = navigation;
     }
+
+    /// <summary>Gets a value indicating whether there are no upcoming appointments to show.</summary>
+    public bool HasNoAppointments => Appointments.Count == 0;
 
     /// <summary>Loads the appointments of the coming days.</summary>
     [RelayCommand]

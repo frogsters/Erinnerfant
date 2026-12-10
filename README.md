@@ -8,8 +8,8 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 
 - Initial setup with the user's name
 - Daily event log ("Was war heute wichtig?") – text, voice input planned
-- Next-day recall of yesterday's events
-- Upcoming appointments overview (sample data until calendar integration)
+- Spaced recall: logged events are asked again after 1, 3, 7, 14, 30 and 60 days
+- Upcoming appointments from the device calendar (Android) plus locally stored ones
 - Senior-friendly UI: large text, high contrast, large touch targets
 
 ## Tech Stack

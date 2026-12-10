@@ -182,4 +182,7 @@
   <data name="RecallRemaining" xml:space="preserve">
     <value>Noch {0} offen</value>
   </data>
+  <data name="AppointmentsEmpty" xml:space="preserve">
+    <value>Keine Termine in den nächsten Tagen.</value>
+  </data>
 </root>

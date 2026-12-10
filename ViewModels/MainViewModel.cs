@@ -27,6 +27,7 @@ public partial class MainViewModel : ViewModelBase
     private string greeting = AppResources.MainGreeting;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasNoAppointments))]
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
     /// <summary>
@@ -43,6 +44,9 @@ public partial class MainViewModel : ViewModelBase
         _calendarService = calendarService;
         _navigation = navigation;
     }
+
+    /// <summary>Gets a value indicating whether there are no upcoming appointments to show.</summary>
+    public bool HasNoAppointments => Appointments.Count == 0;
 
     /// <summary>Loads greeting, date and upcoming appointments.</summary>
     [RelayCommand]

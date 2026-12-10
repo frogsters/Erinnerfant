@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Erinnerfant.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:Erinnerfant.Views"
+    Title="Erinnerfant"
+    FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Title="Start"
+        ContentTemplate="{DataTemplate views:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Title="Protokoll"
+        ContentTemplate="{DataTemplate views:LogEventPage}"
+        Route="LogEventPage" />
+
+    <ShellContent
+        Title="Erinnern"
+        ContentTemplate="{DataTemplate views:RecallPage}"
+        Route="RecallPage" />
+
+    <ShellContent
+        Title="Termine"
+        ContentTemplate="{DataTemplate views:AppointmentPage}"
+        Route="AppointmentPage" />
+
+    <ShellContent
+        Title="Einrichten"
+        ContentTemplate="{DataTemplate views:SetupPage}"
+        Route="SetupPage" />
+
+</Shell>

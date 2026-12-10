@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.AppointmentPage"
+             x:DataType="vm:AppointmentViewModel"
+             Title="Termine"
+             BackgroundColor="#F5F5F5">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+        <Label Text="{Binding Question}"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <CollectionView ItemsSource="{Binding Appointments}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" Margin="0,5" BackgroundColor="White" CornerRadius="10">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontSize="22" FontAttributes="Bold" />
+                            <Label Text="{Binding DateTime, StringFormat='{0:dd.MM. HH:mm}'}" FontSize="18" />
+                            <Label Text="{Binding Location}" FontSize="18" TextColor="#555" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Zurück"
+                Command="{Binding BackToMainCommand}"
+                FontSize="20"
+                HeightRequest="60"
+                BackgroundColor="#DDD"
+                TextColor="Black"
+                CornerRadius="12" />
+    </VerticalStackLayout>
+</ContentPage>

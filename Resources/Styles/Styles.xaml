@@ -158,6 +158,11 @@
         </Setter>
     </Style>
 
+    <Style x:Key="MicrophoneButton" TargetType="Button" BasedOn="{StaticResource AccentButton}">
+        <Setter Property="MinimumHeightRequest" Value="96" />
+        <Setter Property="FontSize" Value="{StaticResource FontSizeSubheadline}" />
+    </Style>
+
     <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
         <Setter Property="BackgroundColor" Value="{StaticResource PageBackground}" />
         <Setter Property="TextColor" Value="{StaticResource Primary}" />

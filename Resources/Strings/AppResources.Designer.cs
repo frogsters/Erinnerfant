@@ -209,7 +209,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Sprechen.
+        ///   Looks up a localized string similar to 🎤  Sprechen.
         /// </summary>
         public static string LogEventSpeakButton {
             get {
@@ -250,15 +250,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string LogEventListening {
             get {
                 return ResourceManager.GetString("LogEventListening", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Spracherkennung folgt im nächsten Schritt..
-        /// </summary>
-        public static string LogEventVoiceNotAvailable {
-            get {
-                return ResourceManager.GetString("LogEventVoiceNotAvailable", resourceCulture);
             }
         }
 
@@ -484,6 +475,51 @@ namespace Erinnerfant.Resources.Strings {
         public static string AppointmentsEmpty {
             get {
                 return ResourceManager.GetString("AppointmentsEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fertig gesprochen.
+        /// </summary>
+        public static string LogEventStopButton {
+            get {
+                return ResourceManager.GetString("LogEventStopButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte erlaube den Zugriff auf das Mikrofon, damit du sprechen kannst..
+        /// </summary>
+        public static string LogEventMicrophoneDenied {
+            get {
+                return ResourceManager.GetString("LogEventMicrophoneDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das habe ich leider nicht verstanden. Bitte versuche es noch einmal..
+        /// </summary>
+        public static string LogEventVoiceFailed {
+            get {
+                return ResourceManager.GetString("LogEventVoiceFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stimmt das so? Dann tippe auf „Speichern“..
+        /// </summary>
+        public static string LogEventVoiceRecognized {
+            get {
+                return ResourceManager.GetString("LogEventVoiceRecognized", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to de-DE.
+        /// </summary>
+        public static string SpeechCulture {
+            get {
+                return ResourceManager.GetString("SpeechCulture", resourceCulture);
             }
         }
     }

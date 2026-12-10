@@ -93,7 +93,7 @@
     <value>Hier tippen oder sprechen...</value>
   </data>
   <data name="LogEventSpeakButton" xml:space="preserve">
-    <value>Sprechen</value>
+    <value>🎤  Sprechen</value>
   </data>
   <data name="LogEventSaveButton" xml:space="preserve">
     <value>Speichern</value>
@@ -106,9 +106,6 @@
   </data>
   <data name="LogEventListening" xml:space="preserve">
     <value>Bitte sprechen...</value>
-  </data>
-  <data name="LogEventVoiceNotAvailable" xml:space="preserve">
-    <value>Spracherkennung folgt im nächsten Schritt.</value>
   </data>
   <data name="RecallTitle" xml:space="preserve">
     <value>Erinnern</value>
@@ -184,5 +181,20 @@
   </data>
   <data name="AppointmentsEmpty" xml:space="preserve">
     <value>Keine Termine in den nächsten Tagen.</value>
+  </data>
+  <data name="LogEventStopButton" xml:space="preserve">
+    <value>Fertig gesprochen</value>
+  </data>
+  <data name="LogEventMicrophoneDenied" xml:space="preserve">
+    <value>Bitte erlaube den Zugriff auf das Mikrofon, damit du sprechen kannst.</value>
+  </data>
+  <data name="LogEventVoiceFailed" xml:space="preserve">
+    <value>Das habe ich leider nicht verstanden. Bitte versuche es noch einmal.</value>
+  </data>
+  <data name="LogEventVoiceRecognized" xml:space="preserve">
+    <value>Stimmt das so? Dann tippe auf „Speichern“.</value>
+  </data>
+  <data name="SpeechCulture" xml:space="preserve">
+    <value>de-DE</value>
   </data>
 </root>

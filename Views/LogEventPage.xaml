@@ -21,9 +21,9 @@
                         Placeholder="{x:Static strings:AppResources.LogEventPlaceholder}" />
             </Border>
 
-            <Button Style="{StaticResource AccentButton}"
-                    Text="{x:Static strings:AppResources.LogEventSpeakButton}"
-                    Command="{Binding StartVoiceInputCommand}" />
+            <Button Style="{StaticResource MicrophoneButton}"
+                    Text="{Binding VoiceButtonText}"
+                    Command="{Binding ToggleVoiceInputCommand}" />
 
             <Button Text="{x:Static strings:AppResources.LogEventSaveButton}"
                     Command="{Binding SaveEventCommand}" />

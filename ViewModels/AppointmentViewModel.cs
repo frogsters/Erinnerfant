@@ -14,7 +14,7 @@ public partial class AppointmentViewModel : ObservableObject
     private readonly ICalendarService _calendarService;
 
     [ObservableProperty]
-    private List<Appointment> appointments = new();
+    private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
     [ObservableProperty]
     private string question = "Welche Termine stehen an?";

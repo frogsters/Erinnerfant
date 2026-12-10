@@ -21,7 +21,7 @@ public partial class MainViewModel : ObservableObject
     private string greeting = "Guten Tag";
 
     [ObservableProperty]
-    private List<Appointment> appointments = new();
+    private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
     [ObservableProperty]
     private bool isLoading;

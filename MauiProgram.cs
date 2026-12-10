@@ -2,15 +2,25 @@ using Erinnerfant.Data;
 using Erinnerfant.Services;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
+using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant;
 
+/// <summary>
+/// Configures the MAUI app: logging, services, view models and pages.
+/// </summary>
 public static class MauiProgram
 {
+    /// <summary>Creates and configures the <see cref="MauiApp"/>.</summary>
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
         builder.UseMauiApp<App>();
+
+#if DEBUG
+        builder.Logging.AddDebug();
+        builder.Logging.SetMinimumLevel(LogLevel.Debug);
+#endif
 
         // Services
         builder.Services.AddSingleton<IDatabaseService, DatabaseService>();

@@ -4,6 +4,7 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -16,6 +17,7 @@ public partial class LogEventViewModel : ViewModelBase
     private static readonly TimeSpan SavedConfirmationDelay = TimeSpan.FromSeconds(1.5);
 
     private readonly IDatabaseService _database;
+    private readonly IRecallService _recallService;
     private readonly INavigationService _navigation;
 
     [ObservableProperty]
@@ -32,11 +34,13 @@ public partial class LogEventViewModel : ViewModelBase
     /// </summary>
     public LogEventViewModel(
         IDatabaseService database,
+        IRecallService recallService,
         INavigationService navigation,
         ILogger<LogEventViewModel> logger)
         : base(logger)
     {
         _database = database;
+        _recallService = recallService;
         _navigation = navigation;
     }
 
@@ -66,6 +70,7 @@ public partial class LogEventViewModel : ViewModelBase
         };
 
         await _database.SaveEventAsync(newEvent);
+        await _recallService.ScheduleForNewEventAsync(newEvent);
         Logger.LogInformation("Event {EventId} saved", newEvent.Id);
 
         StatusMessage = AppResources.LogEventSaved;

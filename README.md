@@ -10,7 +10,8 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Daily event log ("Was war heute wichtig?") – text or German speech input
 - Spaced recall: logged events are asked again after 1, 3, 7, 14, 30 and 60 days
 - Upcoming appointments from the device calendar (Android) plus locally stored ones
-- Senior-friendly UI: large text, high contrast, large touch targets
+- Senior-friendly UI: flyout menu, large touch targets, calm card design
+- Settings: theme (light/dark/system), contrast (normal/high, WCAG AA/AAA) and text size (normal/large/extra large), applied live and saved
 
 ## Tech Stack
 
@@ -49,7 +50,7 @@ If the SDK paths are not picked up from the environment, pass them explicitly:
 Release APK (signed with the default debug keystore):
 
 ```bash
-dotnet publish Erinnerfant.csproj -f net10.0-android -c Release -p:AndroidPackageFormat=apk
+dotnet publish Erinnerfant.csproj -f net10.0-android -c Release -p:AndroidPackageFormat=apk -p:RuntimeIdentifiers=android-arm64   # arm64 only, smaller
 ```
 
 On Linux only the Android target is built; iOS and Mac Catalyst are added automatically on macOS.
@@ -64,7 +65,10 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
-| `Resources/Styles/` | `Colors.xaml` and `Styles.xaml` – central senior-friendly design |
+| `Resources/Styles/` | `Styles.xaml` – central styles; colors and font sizes are `DynamicResource` |
+| `Resources/Themes/` | Four palettes (light/dark × normal/high contrast) and base font sizes, swapped at runtime by `ThemeService` |
+| `Resources/Fonts/` | Material Icons (Outlined, Apache-2.0, see `licenses/`) |
+| `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic (source files are linked from the app) |
 | `Platforms/` | Platform entry points (Android; iOS/Mac Catalyst planned) |
 
@@ -73,7 +77,8 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 - Coding style is defined in [`.editorconfig`](.editorconfig) (file-scoped namespaces, `_camelCase` private fields, `I` prefix for interfaces, `Async` suffix).
 - Services are registered in `MauiProgram.cs` against interfaces and injected via constructors.
 - UI texts live only in `AppResources.resx`; XAML uses `{x:Static strings:AppResources.Key}`. After adding a key, regenerate `AppResources.Designer.cs` (Visual Studio / Rider do this automatically).
-- Pages use named styles from `Styles.xaml` instead of local sizes and colors.
+- Pages use named styles from `Styles.xaml` instead of local sizes and colors; never `StaticResource` for palette colors or font sizes.
+- New palette colors must be added to all four `Resources/Themes/*.xaml`; `PaletteContrastTests` checks the contrast.
 - Comments only where the code is not self-explanatory.
 
 ## Workflow

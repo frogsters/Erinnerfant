@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:models="clr-namespace:Erinnerfant.Models"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
-             xmlns:models="clr-namespace:Erinnerfant.Models"
              x:Class="Erinnerfant.Views.MainPage"
              x:DataType="vm:MainViewModel"
              Title="{x:Static strings:AppResources.AppTitle}">
@@ -14,23 +16,28 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <Label Style="{StaticResource HeadlineLabel}"
-                   Text="{Binding Greeting}" />
+            <VerticalStackLayout Spacing="4">
+                <Label Style="{StaticResource HeadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level1"
+                       Text="{Binding Greeting}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding TodayDate}" />
+            </VerticalStackLayout>
 
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{Binding TodayDate}" />
-
-            <Button Text="{x:Static strings:AppResources.MainLogEventButton}"
-                    Command="{Binding GoToLogEventCommand}" />
-
-            <Button Text="{x:Static strings:AppResources.MainRecallButton}"
-                    Command="{Binding GoToRecallCommand}" />
-
-            <Button Style="{StaticResource SecondaryButton}"
-                    Text="{x:Static strings:AppResources.MainAppointmentsButton}"
-                    Command="{Binding GoToAppointmentsCommand}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}">
+                <controls:ActionCard Glyph="{x:Static res:Icons.LogEvent}"
+                                     Text="{x:Static strings:AppResources.MainLogEventButton}"
+                                     Command="{Binding GoToLogEventCommand}" />
+                <controls:ActionCard Glyph="{x:Static res:Icons.Recall}"
+                                     Text="{x:Static strings:AppResources.MainRecallButton}"
+                                     Command="{Binding GoToRecallCommand}" />
+                <controls:ActionCard Glyph="{x:Static res:Icons.Appointments}"
+                                     Text="{x:Static strings:AppResources.MainAppointmentsButton}"
+                                     Command="{Binding GoToAppointmentsCommand}" />
+            </VerticalStackLayout>
 
             <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
                    Text="{x:Static strings:AppResources.MainUpcomingAppointments}" />
 
             <Label Style="{StaticResource SecondaryLabel}"
@@ -42,7 +49,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Appointment">
                         <Border Style="{StaticResource CardBorder}">
-                            <VerticalStackLayout>
+                            <VerticalStackLayout Spacing="4">
                                 <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}" />
                                 <Label Style="{StaticResource CardDetailLabel}" Text="{Binding DateTime, StringFormat='{0:dd.MM. HH:mm}'}" />
                             </VerticalStackLayout>

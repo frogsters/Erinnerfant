@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             x:Class="Erinnerfant.Controls.ActionCard"
+             x:Name="Root"
+             x:DataType="controls:ActionCard">
+
+    <Border x:Name="Card"
+            Style="{StaticResource CardBorder}"
+            MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+            BindingContext="{x:Reference Root}"
+            SemanticProperties.Description="{Binding Text}">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnTapped" />
+        </Border.GestureRecognizers>
+
+        <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="16">
+            <Label Style="{StaticResource IconLabel}"
+                   Text="{Binding Glyph}" />
+            <Label Grid.Column="1"
+                   Style="{StaticResource CardTitleLabel}"
+                   VerticalOptions="Center"
+                   Text="{Binding Text}" />
+            <Label Grid.Column="2"
+                   Style="{StaticResource IconLabel}"
+                   Text="{x:Static res:Icons.ChevronRight}" />
+        </Grid>
+    </Border>
+</ContentView>

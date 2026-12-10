@@ -18,4 +18,13 @@ public interface IDatabaseService
 
     /// <summary>Gets all events logged on the given calendar day.</summary>
     Task<IReadOnlyList<Event>> GetEventsForDateAsync(DateTime date);
+
+    /// <summary>Gets an event by id, or <c>null</c> if it does not exist.</summary>
+    Task<Event?> GetEventAsync(Guid id);
+
+    /// <summary>Inserts or updates a recall task.</summary>
+    Task SaveRecallTaskAsync(RecallTask task);
+
+    /// <summary>Gets all open recall tasks scheduled on or before <paramref name="asOf"/>, oldest first.</summary>
+    Task<IReadOnlyList<RecallTask>> GetDueRecallTasksAsync(DateTime asOf);
 }

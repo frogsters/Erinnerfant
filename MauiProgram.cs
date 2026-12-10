@@ -1,5 +1,6 @@
 using Erinnerfant.Data;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Recall;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 using Microsoft.Extensions.Logging;
@@ -26,6 +27,9 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
         builder.Services.AddSingleton<ICalendarService, SampleCalendarService>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+        builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton<IRecallScheduler, RecallScheduler>();
+        builder.Services.AddSingleton<IRecallService, RecallService>();
 
         // ViewModels
         builder.Services.AddTransient<MainViewModel>();

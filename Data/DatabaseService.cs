@@ -59,6 +59,32 @@ public sealed class DatabaseService : IDatabaseService, IAsyncDisposable
     }
 
     /// <inheritdoc />
+    public async Task<Event?> GetEventAsync(Guid id)
+    {
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<Event>().Where(e => e.Id == id).FirstOrDefaultAsync().ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task SaveRecallTaskAsync(RecallTask task)
+    {
+        ArgumentNullException.ThrowIfNull(task);
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        await db.InsertOrReplaceAsync(task).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<RecallTask>> GetDueRecallTasksAsync(DateTime asOf)
+    {
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<RecallTask>()
+            .Where(t => t.Result == null && t.ScheduledFor <= asOf)
+            .OrderBy(t => t.ScheduledFor)
+            .ToListAsync()
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {
         if (_connection is not null)

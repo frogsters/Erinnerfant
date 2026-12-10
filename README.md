@@ -1,35 +1,78 @@
 # Erinnerfant
 
-Cross-platform .NET MAUI app for seniors to log daily events and reinforce memory through simple recall questions.
+Cross-platform .NET MAUI app for seniors with mild forgetfulness: log what happened today, recall it the next day and keep upcoming appointments in view.
+
+The full product concept (vision, target group, MVP scope, data model, later features) is in **[CONCEPT.md](CONCEPT.md)** and is the reference for all work in this repository.
 
 ## MVP Features
 
-- Initial setup with name
-- Daily event logging (text / voice placeholder)
+- Initial setup with the user's name
+- Daily event log ("Was war heute wichtig?") – text, voice input planned
 - Next-day recall of yesterday's events
-- Upcoming appointments overview
-- Senior-friendly large UI
+- Upcoming appointments overview (sample data until calendar integration)
+- Senior-friendly UI: large text, high contrast, large touch targets
 
 ## Tech Stack
 
-- .NET 8 + MAUI
+- .NET 8 + .NET MAUI (Android, iOS)
 - MVVM with CommunityToolkit.Mvvm
-- SQLite (local-first)
-- English code, German UI
+- SQLite via sqlite-net (local-first, data stays on the device)
+- Microsoft.Extensions.DependencyInjection and Logging
+- English code with XML documentation, German UI texts in `.resx`
 
-## Build
+## Getting Started
 
-Requires .NET 8 SDK + MAUI workload:
+### Prerequisites
+
+- .NET 8 SDK
+- MAUI workload: `dotnet workload install maui-android` (or `maui` on Windows/macOS)
+- JDK 17
+- Android SDK with `platforms;android-34`, `build-tools;34.0.0`, `platform-tools`
+- iOS / Mac Catalyst: a Mac with Xcode (see [#6](https://github.com/frogsters/Erinnerfant/issues/6))
+
+### Build (Linux / Android)
 
 ```bash
-dotnet workload install maui
-dotnet build
+export DOTNET_ROOT=/path/to/dotnet
+export JAVA_HOME=/path/to/jdk-17
+export ANDROID_HOME=/path/to/android-sdk
+export PATH="$DOTNET_ROOT:$JAVA_HOME/bin:$PATH"
+
+dotnet build Erinnerfant.sln -f net8.0-android
 ```
+
+The debug APK is written to `bin/Debug/net8.0-android/at.erinnerfant.app-Signed.apk`.
+If the SDK paths are not picked up from the environment, pass them explicitly:
+`-p:AndroidSdkDirectory=$ANDROID_HOME -p:JavaSdkDirectory=$JAVA_HOME`.
+
+On Linux only the Android target is built; iOS and Mac Catalyst are added automatically on macOS.
 
 ## Project Structure
 
-- `Models/` – Domain entities
-- `Data/` – SQLite service
-- `Services/` – Calendar abstraction
-- `ViewModels/` – MVVM logic
-- `Views/` – XAML pages
+| Folder | Purpose |
+|--------|---------|
+| `Models/` | Domain entities (`Person`, `Event`, `Appointment`, `RecallTask`) |
+| `Data/` | Persistence (`IDatabaseService`, SQLite implementation) |
+| `Services/` | App services behind interfaces (calendar, navigation, routes) |
+| `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
+| `Views/` | XAML pages, no logic beyond binding |
+| `Resources/Strings/` | `AppResources.resx` – all German UI texts |
+| `Resources/Styles/` | `Colors.xaml` and `Styles.xaml` – central senior-friendly design |
+| `Platforms/` | Platform entry points (Android; iOS/Mac Catalyst planned) |
+
+## Conventions
+
+- Coding style is defined in [`.editorconfig`](.editorconfig) (file-scoped namespaces, `_camelCase` private fields, `I` prefix for interfaces, `Async` suffix).
+- Services are registered in `MauiProgram.cs` against interfaces and injected via constructors.
+- UI texts live only in `AppResources.resx`; XAML uses `{x:Static strings:AppResources.Key}`. After adding a key, regenerate `AppResources.Designer.cs` (Visual Studio / Rider do this automatically).
+- Pages use named styles from `Styles.xaml` instead of local sizes and colors.
+- Comments only where the code is not self-explanatory.
+
+## Workflow
+
+- Every larger change starts with a GitHub issue; commits reference it (`Refs #N`, `Closes #N`).
+- Until the first release, small commits go directly to `main`. After the first release we switch to feature branches and pull requests.
+
+## Roadmap
+
+See the [open issues](https://github.com/frogsters/Erinnerfant/issues) – e.g. styling (#2), calendar integration (#3), speech recognition (#4), spaced recall (#5), iOS platform files (#6) and the upgrade to a supported .NET MAUI version (#7).

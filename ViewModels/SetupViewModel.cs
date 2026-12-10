@@ -35,6 +35,17 @@ public partial class SetupViewModel : ViewModelBase
         _navigation = navigation;
     }
 
+    /// <summary>Prefills the name when setup is opened again from the menu.</summary>
+    [RelayCommand]
+    private Task LoadAsync() => RunSafeAsync(async () =>
+    {
+        var person = await _database.GetPrimaryPersonAsync();
+        if (person is not null)
+        {
+            UserName = person.Name;
+        }
+    });
+
     [RelayCommand]
     private Task SaveAsync() => RunSafeAsync(async () =>
     {

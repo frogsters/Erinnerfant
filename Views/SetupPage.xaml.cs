@@ -15,4 +15,14 @@ public partial class SetupPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    /// <inheritdoc />
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        if (BindingContext is SetupViewModel vm)
+        {
+            await vm.LoadCommand.ExecuteAsync(null);
+        }
+    }
 }

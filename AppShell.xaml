@@ -10,27 +10,27 @@
     FlyoutBehavior="Disabled">
 
     <ShellContent
-        Title="{x:Static strings:AppResources.TabStart}"
+        Title="{x:Static strings:AppResources.NavStart}"
         ContentTemplate="{DataTemplate views:MainPage}"
         Route="{x:Static services:Routes.Main}" />
 
     <ShellContent
-        Title="{x:Static strings:AppResources.TabLogEvent}"
+        Title="{x:Static strings:AppResources.NavLogEvent}"
         ContentTemplate="{DataTemplate views:LogEventPage}"
         Route="{x:Static services:Routes.LogEvent}" />
 
     <ShellContent
-        Title="{x:Static strings:AppResources.TabRecall}"
+        Title="{x:Static strings:AppResources.NavRecall}"
         ContentTemplate="{DataTemplate views:RecallPage}"
         Route="{x:Static services:Routes.Recall}" />
 
     <ShellContent
-        Title="{x:Static strings:AppResources.TabAppointments}"
+        Title="{x:Static strings:AppResources.NavAppointments}"
         ContentTemplate="{DataTemplate views:AppointmentPage}"
         Route="{x:Static services:Routes.Appointments}" />
 
     <ShellContent
-        Title="{x:Static strings:AppResources.TabSetup}"
+        Title="{x:Static strings:AppResources.NavSetup}"
         ContentTemplate="{DataTemplate views:SetupPage}"
         Route="{x:Static services:Routes.Setup}" />
 

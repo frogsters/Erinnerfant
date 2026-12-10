@@ -47,19 +47,19 @@
   <data name="CommonBack" xml:space="preserve">
     <value>Zurück</value>
   </data>
-  <data name="TabStart" xml:space="preserve">
+  <data name="NavStart" xml:space="preserve">
     <value>Start</value>
   </data>
-  <data name="TabLogEvent" xml:space="preserve">
+  <data name="NavLogEvent" xml:space="preserve">
     <value>Protokoll</value>
   </data>
-  <data name="TabRecall" xml:space="preserve">
+  <data name="NavRecall" xml:space="preserve">
     <value>Erinnern</value>
   </data>
-  <data name="TabAppointments" xml:space="preserve">
+  <data name="NavAppointments" xml:space="preserve">
     <value>Termine</value>
   </data>
-  <data name="TabSetup" xml:space="preserve">
+  <data name="NavSetup" xml:space="preserve">
     <value>Einrichten</value>
   </data>
   <data name="MainGreeting" xml:space="preserve">
@@ -196,5 +196,56 @@
   </data>
   <data name="SpeechCulture" xml:space="preserve">
     <value>de-DE</value>
+  </data>
+  <data name="NavSettings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="NavMenuTagline" xml:space="preserve">
+    <value>Dein Gedächtnishelfer</value>
+  </data>
+  <data name="NavMenuButton" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="SettingsTitle" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="SettingsThemeTitle" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="ThemeSystem" xml:space="preserve">
+    <value>Wie das Gerät</value>
+  </data>
+  <data name="ThemeLight" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="ThemeDark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="SettingsContrastTitle" xml:space="preserve">
+    <value>Kontrast</value>
+  </data>
+  <data name="ContrastNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ContrastHigh" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="SettingsTextScaleTitle" xml:space="preserve">
+    <value>Schriftgröße</value>
+  </data>
+  <data name="TextScaleNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="TextScaleLarge" xml:space="preserve">
+    <value>Groß</value>
+  </data>
+  <data name="TextScaleExtraLarge" xml:space="preserve">
+    <value>Sehr groß</value>
+  </data>
+  <data name="SettingsPreview" xml:space="preserve">
+    <value>So sieht dein Text aus. Alle Änderungen gelten sofort.</value>
+  </data>
+  <data name="SettingsSelectedHint" xml:space="preserve">
+    <value>Ausgewählt</value>
   </data>
 </root>

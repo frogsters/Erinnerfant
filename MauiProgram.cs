@@ -57,6 +57,7 @@ public static class MauiProgram
         builder.Services.AddTransient<RecallViewModel>();
         builder.Services.AddTransient<AppointmentViewModel>();
         builder.Services.AddTransient<SetupViewModel>();
+        builder.Services.AddTransient<SettingsViewModel>();
 
         // Shell and pages
         builder.Services.AddSingleton<AppShell>();
@@ -65,6 +66,7 @@ public static class MauiProgram
         builder.Services.AddTransient<RecallPage>();
         builder.Services.AddTransient<AppointmentPage>();
         builder.Services.AddTransient<SetupPage>();
+        builder.Services.AddTransient<SettingsPage>();
 
         return builder.Build();
     }

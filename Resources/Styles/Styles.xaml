@@ -179,6 +179,23 @@
         </Setter>
     </Style>
 
+    <Style x:Key="NavItemBorder" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+    </Style>
+
+    <Style x:Key="OptionBorder" TargetType="Border">
+        <Setter Property="Stroke" Value="{DynamicResource InputStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="2" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+        <Setter Property="Padding" Value="20,8" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+    </Style>
+
     <Style x:Key="InputBorder" TargetType="Border">
         <Setter Property="Stroke" Value="{DynamicResource InputStrokeBrush}" />
         <Setter Property="StrokeThickness" Value="2" />

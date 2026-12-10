@@ -76,45 +76,45 @@ namespace Erinnerfant.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Start.
         /// </summary>
-        public static string TabStart {
+        public static string NavStart {
             get {
-                return ResourceManager.GetString("TabStart", resourceCulture);
+                return ResourceManager.GetString("NavStart", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Looks up a localized string similar to Protokoll.
         /// </summary>
-        public static string TabLogEvent {
+        public static string NavLogEvent {
             get {
-                return ResourceManager.GetString("TabLogEvent", resourceCulture);
+                return ResourceManager.GetString("NavLogEvent", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Looks up a localized string similar to Erinnern.
         /// </summary>
-        public static string TabRecall {
+        public static string NavRecall {
             get {
-                return ResourceManager.GetString("TabRecall", resourceCulture);
+                return ResourceManager.GetString("NavRecall", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Looks up a localized string similar to Termine.
         /// </summary>
-        public static string TabAppointments {
+        public static string NavAppointments {
             get {
-                return ResourceManager.GetString("TabAppointments", resourceCulture);
+                return ResourceManager.GetString("NavAppointments", resourceCulture);
             }
         }
 
         /// <summary>
         ///   Looks up a localized string similar to Einrichten.
         /// </summary>
-        public static string TabSetup {
+        public static string NavSetup {
             get {
-                return ResourceManager.GetString("TabSetup", resourceCulture);
+                return ResourceManager.GetString("NavSetup", resourceCulture);
             }
         }
 
@@ -520,6 +520,159 @@ namespace Erinnerfant.Resources.Strings {
         public static string SpeechCulture {
             get {
                 return ResourceManager.GetString("SpeechCulture", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einstellungen.
+        /// </summary>
+        public static string NavSettings {
+            get {
+                return ResourceManager.GetString("NavSettings", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dein Gedächtnishelfer.
+        /// </summary>
+        public static string NavMenuTagline {
+            get {
+                return ResourceManager.GetString("NavMenuTagline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Menü.
+        /// </summary>
+        public static string NavMenuButton {
+            get {
+                return ResourceManager.GetString("NavMenuButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einstellungen.
+        /// </summary>
+        public static string SettingsTitle {
+            get {
+                return ResourceManager.GetString("SettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung.
+        /// </summary>
+        public static string SettingsThemeTitle {
+            get {
+                return ResourceManager.GetString("SettingsThemeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie das Gerät.
+        /// </summary>
+        public static string ThemeSystem {
+            get {
+                return ResourceManager.GetString("ThemeSystem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hell.
+        /// </summary>
+        public static string ThemeLight {
+            get {
+                return ResourceManager.GetString("ThemeLight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dunkel.
+        /// </summary>
+        public static string ThemeDark {
+            get {
+                return ResourceManager.GetString("ThemeDark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontrast.
+        /// </summary>
+        public static string SettingsContrastTitle {
+            get {
+                return ResourceManager.GetString("SettingsContrastTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Normal.
+        /// </summary>
+        public static string ContrastNormal {
+            get {
+                return ResourceManager.GetString("ContrastNormal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hoch.
+        /// </summary>
+        public static string ContrastHigh {
+            get {
+                return ResourceManager.GetString("ContrastHigh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schriftgröße.
+        /// </summary>
+        public static string SettingsTextScaleTitle {
+            get {
+                return ResourceManager.GetString("SettingsTextScaleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Normal.
+        /// </summary>
+        public static string TextScaleNormal {
+            get {
+                return ResourceManager.GetString("TextScaleNormal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Groß.
+        /// </summary>
+        public static string TextScaleLarge {
+            get {
+                return ResourceManager.GetString("TextScaleLarge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sehr groß.
+        /// </summary>
+        public static string TextScaleExtraLarge {
+            get {
+                return ResourceManager.GetString("TextScaleExtraLarge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to So sieht dein Text aus. Alle Änderungen gelten sofort..
+        /// </summary>
+        public static string SettingsPreview {
+            get {
+                return ResourceManager.GetString("SettingsPreview", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausgewählt.
+        /// </summary>
+        public static string SettingsSelectedHint {
+            get {
+                return ResourceManager.GetString("SettingsSelectedHint", resourceCulture);
             }
         }
     }

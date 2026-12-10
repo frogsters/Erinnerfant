@@ -1,0 +1,38 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Data;
+using Erinnerfant.Models;
+using Erinnerfant.Services;
+
+namespace Erinnerfant.ViewModels;
+
+/// <summary>
+/// View model for showing and confirming upcoming appointments.
+/// </summary>
+public partial class AppointmentViewModel : ObservableObject
+{
+    private readonly ICalendarService _calendarService;
+
+    [ObservableProperty]
+    private List<Appointment> appointments = new();
+
+    [ObservableProperty]
+    private string question = "Welche Termine stehen an?";
+
+    public AppointmentViewModel(ICalendarService calendarService)
+    {
+        _calendarService = calendarService;
+    }
+
+    [RelayCommand]
+    public async Task LoadAsync()
+    {
+        Appointments = await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, 7);
+    }
+
+    [RelayCommand]
+    private async Task BackToMainAsync()
+    {
+        await Shell.Current.GoToAsync("//MainPage");
+    }
+}

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Erinnerfant</value>
+  </data>
+  <data name="CommonBack" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="TabStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="TabLogEvent" xml:space="preserve">
+    <value>Protokoll</value>
+  </data>
+  <data name="TabRecall" xml:space="preserve">
+    <value>Erinnern</value>
+  </data>
+  <data name="TabAppointments" xml:space="preserve">
+    <value>Termine</value>
+  </data>
+  <data name="TabSetup" xml:space="preserve">
+    <value>Einrichten</value>
+  </data>
+  <data name="MainGreeting" xml:space="preserve">
+    <value>Guten Tag</value>
+  </data>
+  <data name="MainGreetingWithName" xml:space="preserve">
+    <value>Guten Tag, {0}</value>
+  </data>
+  <data name="MainDateFormat" xml:space="preserve">
+    <value>dddd, dd. MMMM yyyy</value>
+  </data>
+  <data name="MainUpcomingAppointments" xml:space="preserve">
+    <value>Anstehende Termine</value>
+  </data>
+  <data name="MainLogEventButton" xml:space="preserve">
+    <value>Was war heute wichtig?</value>
+  </data>
+  <data name="MainRecallButton" xml:space="preserve">
+    <value>Was ist gestern passiert?</value>
+  </data>
+  <data name="MainAppointmentsButton" xml:space="preserve">
+    <value>Welche Termine stehen an?</value>
+  </data>
+  <data name="LogEventTitle" xml:space="preserve">
+    <value>Heute protokollieren</value>
+  </data>
+  <data name="LogEventQuestion" xml:space="preserve">
+    <value>Was war heute wichtig?</value>
+  </data>
+  <data name="LogEventPlaceholder" xml:space="preserve">
+    <value>Hier tippen oder sprechen...</value>
+  </data>
+  <data name="LogEventSpeakButton" xml:space="preserve">
+    <value>Sprechen</value>
+  </data>
+  <data name="LogEventSaveButton" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="LogEventEmptyInput" xml:space="preserve">
+    <value>Bitte etwas eingeben oder sprechen.</value>
+  </data>
+  <data name="LogEventSaved" xml:space="preserve">
+    <value>Gespeichert!</value>
+  </data>
+  <data name="LogEventListening" xml:space="preserve">
+    <value>Bitte sprechen...</value>
+  </data>
+  <data name="LogEventVoiceNotAvailable" xml:space="preserve">
+    <value>Spracherkennung folgt im nächsten Schritt.</value>
+  </data>
+  <data name="RecallTitle" xml:space="preserve">
+    <value>Erinnern</value>
+  </data>
+  <data name="RecallQuestion" xml:space="preserve">
+    <value>Was ist gestern passiert?</value>
+  </data>
+  <data name="RecallNothingLogged" xml:space="preserve">
+    <value>Gestern wurde nichts protokolliert.</value>
+  </data>
+  <data name="RecallNothingLoggedHint" xml:space="preserve">
+    <value>Du kannst heute etwas Neues eintragen.</value>
+  </data>
+  <data name="RecallHint" xml:space="preserve">
+    <value>Tipp: Denke an Personen oder Orte.</value>
+  </data>
+  <data name="RecallRevealButton" xml:space="preserve">
+    <value>Antwort zeigen</value>
+  </data>
+  <data name="AppointmentsTitle" xml:space="preserve">
+    <value>Termine</value>
+  </data>
+  <data name="AppointmentsQuestion" xml:space="preserve">
+    <value>Welche Termine stehen an?</value>
+  </data>
+  <data name="SetupTitle" xml:space="preserve">
+    <value>Willkommen</value>
+  </data>
+  <data name="SetupHeadline" xml:space="preserve">
+    <value>Willkommen bei Erinnerfant</value>
+  </data>
+  <data name="SetupQuestion" xml:space="preserve">
+    <value>Wie heißt du?</value>
+  </data>
+  <data name="SetupNamePlaceholder" xml:space="preserve">
+    <value>Dein Name</value>
+  </data>
+  <data name="SetupNameRequired" xml:space="preserve">
+    <value>Bitte deinen Namen eingeben.</value>
+  </data>
+  <data name="SetupContinueButton" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+</root>

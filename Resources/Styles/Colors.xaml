@@ -4,19 +4,41 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
 
-    <!-- High-contrast palette for senior-friendly UI (text/background contrast well above WCAG AAA 7:1). -->
-    <Color x:Key="Primary">#0B3D91</Color>
-    <Color x:Key="PrimaryText">#FFFFFF</Color>
-    <Color x:Key="Accent">#B34700</Color>
-    <Color x:Key="AccentText">#FFFFFF</Color>
+    <!--
+        Senior-friendly high-contrast palette. Every text/background pair below
+        meets WCAG AAA (contrast ratio >= 7:1); ratios are noted for reference.
+    -->
+
+    <!-- Brand / actions -->
+    <Color x:Key="Primary">#0B3D91</Color>              <!-- OnPrimary on Primary: 10.0 -->
+    <Color x:Key="PrimaryPressed">#072A66</Color>       <!-- OnPrimary on PrimaryPressed: 13.7 -->
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+    <Color x:Key="SecondaryPressed">#E3EBF7</Color>     <!-- Primary on SecondaryPressed: 8.4 -->
+    <Color x:Key="Accent">#8A3600</Color>               <!-- OnPrimary on Accent: 8.1 -->
+    <Color x:Key="AccentPressed">#5E2500</Color>
+
+    <!-- Surfaces -->
     <Color x:Key="PageBackground">#FFFFFF</Color>
     <Color x:Key="CardBackground">#F2F5FA</Color>
-    <Color x:Key="TextPrimary">#111111</Color>
-    <Color x:Key="TextSecondary">#333333</Color>
+    <Color x:Key="InputBackground">#FFFFFF</Color>
+    <Color x:Key="FocusBackground">#E3EBF7</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimary">#111111</Color>          <!-- on PageBackground: 18.9, on CardBackground: 17.3 -->
+    <Color x:Key="TextSecondary">#333333</Color>        <!-- on PageBackground: 12.6, on CardBackground: 11.6 -->
+    <Color x:Key="TextPlaceholder">#4D4D4D</Color>      <!-- on InputBackground: 8.5 -->
+
+    <!-- Lines -->
     <Color x:Key="Border">#111111</Color>
-    <Color x:Key="Success">#1B5E20</Color>
-    <Color x:Key="Warning">#8A4B00</Color>
-    <Color x:Key="Danger">#A60000</Color>
-    <Color x:Key="Disabled">#6B6B6B</Color>
+    <Color x:Key="CardBorder">#333333</Color>
+
+    <!-- States -->
+    <Color x:Key="Danger">#A60000</Color>               <!-- on PageBackground: 8.0 -->
+    <Color x:Key="Success">#1B5E20</Color>              <!-- on PageBackground: 7.9 -->
+    <Color x:Key="DisabledBackground">#D6D6D6</Color>
+    <Color x:Key="DisabledText">#3D3D3D</Color>         <!-- on DisabledBackground: 7.5 -->
+
+    <!-- Shell tab bar -->
+    <Color x:Key="TabBarUnselected">#E3EBF7</Color>     <!-- on Primary: 8.4 -->
 
 </ResourceDictionary>

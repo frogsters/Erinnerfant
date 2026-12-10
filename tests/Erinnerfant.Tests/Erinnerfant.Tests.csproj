@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!-- MAUI-free domain logic is linked from the app project, which cannot be referenced from net8.0. -->
+  <ItemGroup>
+    <Compile Include="..\..\Models\Event.cs" Link="Linked\Models\Event.cs" />
+    <Compile Include="..\..\Models\RecallTask.cs" Link="Linked\Models\RecallTask.cs" />
+    <Compile Include="..\..\Services\Recall\IRecallScheduler.cs" Link="Linked\Services\Recall\IRecallScheduler.cs" />
+    <Compile Include="..\..\Services\Recall\RecallScheduler.cs" Link="Linked\Services\Recall\RecallScheduler.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

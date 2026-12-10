@@ -38,7 +38,8 @@ export JAVA_HOME=/path/to/jdk-17
 export ANDROID_HOME=/path/to/android-sdk
 export PATH="$DOTNET_ROOT:$JAVA_HOME/bin:$PATH"
 
-dotnet build Erinnerfant.sln -f net8.0-android
+dotnet build Erinnerfant.sln          # app (Android on Linux) + tests
+dotnet test tests/Erinnerfant.Tests   # unit tests, no Android SDK needed
 ```
 
 The debug APK is written to `bin/Debug/net8.0-android/at.erinnerfant.app-Signed.apk`.
@@ -58,6 +59,7 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
 | `Resources/Styles/` | `Colors.xaml` and `Styles.xaml` – central senior-friendly design |
+| `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic (source files are linked from the app) |
 | `Platforms/` | Platform entry points (Android; iOS/Mac Catalyst planned) |
 
 ## Conventions

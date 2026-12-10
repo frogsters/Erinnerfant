@@ -1,3 +1,5 @@
+using SQLite;
+
 namespace Erinnerfant.Models;
 
 /// <summary>
@@ -5,11 +7,16 @@ namespace Erinnerfant.Models;
 /// </summary>
 public class Person
 {
+    /// <summary>Gets or sets the unique identifier.</summary>
+    [PrimaryKey]
     public Guid Id { get; set; }
 
+    /// <summary>Gets or sets the display name.</summary>
     public string Name { get; set; } = string.Empty;
 
+    /// <summary>Gets or sets the relationship to the primary user, e.g. "Tochter".</summary>
     public string? Relationship { get; set; }
 
+    /// <summary>Gets or sets a value indicating whether this person is the app's primary user.</summary>
     public bool IsPrimaryUser { get; set; }
 }

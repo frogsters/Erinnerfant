@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.LogEventPage"
+             x:DataType="vm:LogEventViewModel"
+             Title="Heute protokollieren"
+             BackgroundColor="#F5F5F5">
+
+    <VerticalStackLayout Padding="20" Spacing="25">
+        <Label Text="{Binding StatusMessage}"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center" />
+
+        <Editor Text="{Binding EventText}"
+                FontSize="22"
+                HeightRequest="150"
+                Placeholder="Hier tippen oder sprechen..." />
+
+        <Button Text="Sprechen"
+                Command="{Binding StartVoiceInputCommand}"
+                FontSize="22"
+                HeightRequest="70"
+                BackgroundColor="#E0AAFF"
+                TextColor="Black"
+                CornerRadius="12" />
+
+        <Button Text="Speichern"
+                Command="{Binding SaveEventCommand}"
+                FontSize="22"
+                HeightRequest="70"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                CornerRadius="12" />
+    </VerticalStackLayout>
+</ContentPage>

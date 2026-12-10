@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.RecallPage"
+             x:DataType="vm:RecallViewModel"
+             Title="Erinnern"
+             BackgroundColor="#F5F5F5">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+        <Label Text="{Binding Question}"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               HorizontalTextAlignment="Center" />
+
+        <Label Text="{Binding Hint}"
+               FontSize="20"
+               HorizontalOptions="Center"
+               TextColor="#666" />
+
+        <Button Text="Antwort zeigen"
+                Command="{Binding RevealAnswerCommand}"
+                FontSize="22"
+                HeightRequest="70"
+                BackgroundColor="#512BD4"
+                TextColor="White"
+                CornerRadius="12" />
+
+        <CollectionView ItemsSource="{Binding YesterdayEvents}"
+                        IsVisible="{Binding ShowAnswer}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="15" Margin="0,5" BackgroundColor="White" CornerRadius="10">
+                        <Label Text="{Binding Title}" FontSize="22" />
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Zurück"
+                Command="{Binding BackToMainCommand}"
+                FontSize="20"
+                HeightRequest="60"
+                BackgroundColor="#DDD"
+                TextColor="Black"
+                CornerRadius="12" />
+    </VerticalStackLayout>
+</ContentPage>

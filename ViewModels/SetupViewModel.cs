@@ -10,7 +10,7 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class SetupViewModel : ObservableObject
 {
-    private readonly DatabaseService _database;
+    private readonly IDatabaseService _database;
 
     [ObservableProperty]
     private string userName = string.Empty;
@@ -18,7 +18,7 @@ public partial class SetupViewModel : ObservableObject
     [ObservableProperty]
     private string statusMessage = "Wie heißt du?";
 
-    public SetupViewModel(DatabaseService database)
+    public SetupViewModel(IDatabaseService database)
     {
         _database = database;
     }

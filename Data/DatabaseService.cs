@@ -1,54 +1,110 @@
 using Erinnerfant.Models;
+using Microsoft.Extensions.Logging;
 using SQLite;
 
 namespace Erinnerfant.Data;
 
 /// <summary>
-/// SQLite database service for local-first storage.
+/// SQLite implementation of <see cref="IDatabaseService"/> storing all data locally on the device.
 /// </summary>
-public class DatabaseService
+public sealed class DatabaseService : IDatabaseService, IAsyncDisposable
 {
-    private SQLiteAsyncConnection? _database;
+    private const string DatabaseFileName = "erinnerfant.db3";
 
-    private async Task InitAsync()
+    private readonly ILogger<DatabaseService> _logger;
+    private readonly SemaphoreSlim _initLock = new(1, 1);
+    private SQLiteAsyncConnection? _connection;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DatabaseService"/> class.
+    /// </summary>
+    public DatabaseService(ILogger<DatabaseService> logger)
     {
-        if (_database != null)
-            return;
-
-        var path = Path.Combine(FileSystem.AppDataDirectory, "erinnerfant.db3");
-        _database = new SQLiteAsyncConnection(path);
-
-        await _database.CreateTableAsync<Person>();
-        await _database.CreateTableAsync<Event>();
-        await _database.CreateTableAsync<Appointment>();
-        await _database.CreateTableAsync<RecallTask>();
+        _logger = logger;
     }
 
+    /// <inheritdoc />
     public async Task<Person?> GetPrimaryPersonAsync()
     {
-        await InitAsync();
-        return await _database!.Table<Person>().Where(p => p.IsPrimaryUser).FirstOrDefaultAsync();
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<Person>().Where(p => p.IsPrimaryUser).FirstOrDefaultAsync().ConfigureAwait(false);
     }
 
+    /// <inheritdoc />
     public async Task SavePersonAsync(Person person)
     {
-        await InitAsync();
-        await _database!.InsertOrReplaceAsync(person);
+        ArgumentNullException.ThrowIfNull(person);
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        await db.InsertOrReplaceAsync(person).ConfigureAwait(false);
     }
 
+    /// <inheritdoc />
     public async Task SaveEventAsync(Event evt)
     {
-        await InitAsync();
-        await _database!.InsertAsync(evt);
+        ArgumentNullException.ThrowIfNull(evt);
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        await db.InsertAsync(evt).ConfigureAwait(false);
     }
 
-    public async Task<List<Event>> GetEventsForDateAsync(DateTime date)
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<Event>> GetEventsForDateAsync(DateTime date)
     {
-        await InitAsync();
         var start = date.Date;
         var end = start.AddDays(1);
-        return await _database!.Table<Event>()
+        var db = await GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<Event>()
             .Where(e => e.Date >= start && e.Date < end)
-            .ToListAsync();
+            .ToListAsync()
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async ValueTask DisposeAsync()
+    {
+        if (_connection is not null)
+        {
+            await _connection.CloseAsync().ConfigureAwait(false);
+            _connection = null;
+        }
+
+        _initLock.Dispose();
+    }
+
+    private async Task<SQLiteAsyncConnection> GetConnectionAsync()
+    {
+        if (_connection is not null)
+        {
+            return _connection;
+        }
+
+        await _initLock.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (_connection is not null)
+            {
+                return _connection;
+            }
+
+            var path = Path.Combine(FileSystem.AppDataDirectory, DatabaseFileName);
+            var connection = new SQLiteAsyncConnection(path);
+
+            await connection.CreateTableAsync<Person>().ConfigureAwait(false);
+            await connection.CreateTableAsync<Event>().ConfigureAwait(false);
+            await connection.CreateTableAsync<Appointment>().ConfigureAwait(false);
+            await connection.CreateTableAsync<RecallTask>().ConfigureAwait(false);
+
+            _logger.LogInformation("Database initialized at {Path}", path);
+            _connection = connection;
+            return connection;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Failed to initialize database");
+            throw;
+        }
+        finally
+        {
+            _initLock.Release();
+        }
     }
 }

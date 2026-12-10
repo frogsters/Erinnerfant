@@ -10,7 +10,7 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class RecallViewModel : ObservableObject
 {
-    private readonly DatabaseService _database;
+    private readonly IDatabaseService _database;
 
     [ObservableProperty]
     private string question = "Was ist gestern passiert?";
@@ -19,7 +19,7 @@ public partial class RecallViewModel : ObservableObject
     private string hint = string.Empty;
 
     [ObservableProperty]
-    private List<Event> yesterdayEvents = new();
+    private IReadOnlyList<Event> yesterdayEvents = Array.Empty<Event>();
 
     [ObservableProperty]
     private string userAnswer = string.Empty;
@@ -27,7 +27,7 @@ public partial class RecallViewModel : ObservableObject
     [ObservableProperty]
     private bool showAnswer;
 
-    public RecallViewModel(DatabaseService database)
+    public RecallViewModel(IDatabaseService database)
     {
         _database = database;
     }

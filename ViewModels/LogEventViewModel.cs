@@ -10,7 +10,7 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class LogEventViewModel : ObservableObject
 {
-    private readonly DatabaseService _database;
+    private readonly IDatabaseService _database;
 
     [ObservableProperty]
     private string eventText = string.Empty;
@@ -21,7 +21,7 @@ public partial class LogEventViewModel : ObservableObject
     [ObservableProperty]
     private bool isListening;
 
-    public LogEventViewModel(DatabaseService database)
+    public LogEventViewModel(IDatabaseService database)
     {
         _database = database;
     }

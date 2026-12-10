@@ -13,7 +13,7 @@ public static class MauiProgram
         builder.UseMauiApp<App>();
 
         // Services
-        builder.Services.AddSingleton<DatabaseService>();
+        builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
         builder.Services.AddSingleton<ICalendarService, SampleCalendarService>();
 
         // ViewModels

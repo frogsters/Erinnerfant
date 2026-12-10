@@ -11,7 +11,7 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class MainViewModel : ObservableObject
 {
-    private readonly DatabaseService _database;
+    private readonly IDatabaseService _database;
     private readonly ICalendarService _calendarService;
 
     [ObservableProperty]
@@ -26,7 +26,7 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private bool isLoading;
 
-    public MainViewModel(DatabaseService database, ICalendarService calendarService)
+    public MainViewModel(IDatabaseService database, ICalendarService calendarService)
     {
         _database = database;
         _calendarService = calendarService;

@@ -37,6 +37,12 @@ public class RecallTask
     [Indexed]
     public DateTime ScheduledFor { get; set; }
 
+    /// <summary>Gets or sets the zero-based repetition stage that determined <see cref="ScheduledFor"/>.</summary>
+    public int Stage { get; set; }
+
     /// <summary>Gets or sets the result; <c>null</c> while the task is open.</summary>
     public RecallResult? Result { get; set; }
+
+    /// <summary>Gets or sets when the task was answered; <c>null</c> while the task is open.</summary>
+    public DateTime? CompletedAt { get; set; }
 }

@@ -12,8 +12,14 @@
   <ItemGroup>
     <Compile Include="..\..\Models\Event.cs" Link="Linked\Models\Event.cs" />
     <Compile Include="..\..\Models\RecallTask.cs" Link="Linked\Models\RecallTask.cs" />
+    <Compile Include="..\..\Models\AppSettings.cs" Link="Linked\Models\AppSettings.cs" />
+    <Compile Include="..\..\Services\Theming\ThemeResolver.cs" Link="Linked\Services\Theming\ThemeResolver.cs" />
     <Compile Include="..\..\Services\Recall\IRecallScheduler.cs" Link="Linked\Services\Recall\IRecallScheduler.cs" />
     <Compile Include="..\..\Services\Recall\RecallScheduler.cs" Link="Linked\Services\Recall\RecallScheduler.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\Resources\Themes\*.xaml" Link="Themes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

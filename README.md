@@ -7,15 +7,15 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 ## MVP Features
 
 - Initial setup with the user's name
-- Daily event log ("Was war heute wichtig?") – text, voice input planned
+- Daily event log ("Was war heute wichtig?") – text or German speech input
 - Spaced recall: logged events are asked again after 1, 3, 7, 14, 30 and 60 days
 - Upcoming appointments from the device calendar (Android) plus locally stored ones
 - Senior-friendly UI: large text, high contrast, large touch targets
 
 ## Tech Stack
 
-- .NET 8 + .NET MAUI (Android, iOS)
-- MVVM with CommunityToolkit.Mvvm
+- .NET 10 (LTS) + .NET MAUI 10 (Android, iOS)
+- MVVM with CommunityToolkit.Mvvm, CommunityToolkit.Maui (speech-to-text)
 - SQLite via sqlite-net (local-first, data stays on the device)
 - Microsoft.Extensions.DependencyInjection and Logging
 - English code with XML documentation, German UI texts in `.resx`
@@ -24,10 +24,10 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 
 ### Prerequisites
 
-- .NET 8 SDK
+- .NET 10 SDK (pinned via `global.json`, latest feature band allowed)
 - MAUI workload: `dotnet workload install maui-android` (or `maui` on Windows/macOS)
 - JDK 17
-- Android SDK with `platforms;android-34`, `build-tools;34.0.0`, `platform-tools`
+- Android SDK with `platforms;android-36`, `build-tools;36.0.0`, `platform-tools`
 - iOS / Mac Catalyst: a Mac with Xcode (see [#6](https://github.com/frogsters/Erinnerfant/issues/6))
 
 ### Build (Linux / Android)
@@ -42,9 +42,15 @@ dotnet build Erinnerfant.sln          # app (Android on Linux) + tests
 dotnet test tests/Erinnerfant.Tests   # unit tests, no Android SDK needed
 ```
 
-The debug APK is written to `bin/Debug/net8.0-android/at.erinnerfant.app-Signed.apk`.
+The debug APK is written to `bin/Debug/net10.0-android/at.erinnerfant.app-Signed.apk`.
 If the SDK paths are not picked up from the environment, pass them explicitly:
 `-p:AndroidSdkDirectory=$ANDROID_HOME -p:JavaSdkDirectory=$JAVA_HOME`.
+
+Release APK (signed with the default debug keystore):
+
+```bash
+dotnet publish Erinnerfant.csproj -f net10.0-android -c Release -p:AndroidPackageFormat=apk
+```
 
 On Linux only the Android target is built; iOS and Mac Catalyst are added automatically on macOS.
 
@@ -77,4 +83,4 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 
 ## Roadmap
 
-See the [open issues](https://github.com/frogsters/Erinnerfant/issues) – e.g. styling (#2), calendar integration (#3), speech recognition (#4), spaced recall (#5), iOS platform files (#6) and the upgrade to a supported .NET MAUI version (#7).
+Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).

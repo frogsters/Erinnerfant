@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             xmlns:models="clr-namespace:Erinnerfant.Models"
              x:Class="Erinnerfant.Views.AppointmentPage"
              x:DataType="vm:AppointmentViewModel"
              Title="Termine"
@@ -15,7 +16,7 @@
 
         <CollectionView ItemsSource="{Binding Appointments}">
             <CollectionView.ItemTemplate>
-                <DataTemplate>
+                <DataTemplate x:DataType="models:Appointment">
                     <Frame Padding="15" Margin="0,5" BackgroundColor="White" CornerRadius="10">
                         <VerticalStackLayout>
                             <Label Text="{Binding Title}" FontSize="22" FontAttributes="Bold" />

@@ -19,4 +19,7 @@ public static class Routes
 
     /// <summary>Initial setup.</summary>
     public const string Setup = "SetupPage";
+
+    /// <summary>Appearance settings.</summary>
+    public const string Settings = "SettingsPage";
 }

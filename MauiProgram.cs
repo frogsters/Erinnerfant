@@ -58,6 +58,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppointmentViewModel>();
         builder.Services.AddTransient<SetupViewModel>();
         builder.Services.AddTransient<SettingsViewModel>();
+        builder.Services.AddSingleton<FlyoutViewModel>();
 
         // Shell and pages
         builder.Services.AddSingleton<AppShell>();

@@ -7,7 +7,7 @@
     xmlns:views="clr-namespace:Erinnerfant.Views"
     xmlns:services="clr-namespace:Erinnerfant.Services"
     Title="{x:Static strings:AppResources.AppTitle}"
-    FlyoutBehavior="Disabled">
+    FlyoutBehavior="Flyout">
 
     <ShellContent
         Title="{x:Static strings:AppResources.NavStart}"
@@ -33,5 +33,10 @@
         Title="{x:Static strings:AppResources.NavSetup}"
         ContentTemplate="{DataTemplate views:SetupPage}"
         Route="{x:Static services:Routes.Setup}" />
+
+    <ShellContent
+        Title="{x:Static strings:AppResources.NavSettings}"
+        ContentTemplate="{DataTemplate views:SettingsPage}"
+        Route="{x:Static services:Routes.Settings}" />
 
 </Shell>

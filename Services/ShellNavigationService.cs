@@ -24,6 +24,7 @@ public sealed class ShellNavigationService : INavigationService
 
         try
         {
+            Shell.Current.FlyoutIsPresented = false;
             await Shell.Current.GoToAsync($"//{route}");
         }
         catch (Exception ex)

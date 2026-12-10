@@ -2,102 +2,105 @@
 <?xaml-comp compile="true" ?>
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:res="clr-namespace:Erinnerfant.Resources">
 
-    <!-- Type scale (device-independent units) -->
-    <x:Double x:Key="FontSizeBody">22</x:Double>
-    <x:Double x:Key="FontSizeSecondary">20</x:Double>
-    <x:Double x:Key="FontSizeSubheadline">28</x:Double>
-    <x:Double x:Key="FontSizeHeadline">32</x:Double>
-    <x:Double x:Key="FontSizeButton">24</x:Double>
-    <x:Double x:Key="FontSizeInput">24</x:Double>
+    <!--
+        Central styles. Colors (Resources/Themes/*Palette) and font sizes (Resources/Themes/Sizes)
+        are looked up with DynamicResource, so theme, contrast and text size changes apply live.
+    -->
 
-    <!-- Touch targets and spacing -->
+    <!-- Spacing scale and touch targets (not user-scalable) -->
+    <x:Double x:Key="SpacingS">8</x:Double>
+    <x:Double x:Key="SpacingM">16</x:Double>
+    <x:Double x:Key="SpacingL">24</x:Double>
+    <x:Double x:Key="SpacingXL">32</x:Double>
     <x:Double x:Key="ButtonMinHeight">72</x:Double>
     <x:Double x:Key="InputMinHeight">64</x:Double>
-    <x:Double x:Key="SpacingLarge">24</x:Double>
-    <x:Double x:Key="SpacingMedium">16</x:Double>
-    <Thickness x:Key="PagePadding">24</Thickness>
+    <x:Double x:Key="CardCornerRadius">20</x:Double>
+    <Thickness x:Key="PagePadding">24,16,24,32</Thickness>
+    <Thickness x:Key="CardPadding">20</Thickness>
 
     <!-- Pages and shell -->
     <Style TargetType="Page" ApplyToDerivedTypes="True">
-        <Setter Property="BackgroundColor" Value="{StaticResource PageBackground}" />
-        <Setter Property="Padding" Value="0" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource PageBackground}" />
     </Style>
 
     <Style TargetType="Shell" ApplyToDerivedTypes="True">
-        <Setter Property="Shell.BackgroundColor" Value="{StaticResource Primary}" />
-        <Setter Property="Shell.ForegroundColor" Value="{StaticResource OnPrimary}" />
-        <Setter Property="Shell.TitleColor" Value="{StaticResource OnPrimary}" />
+        <Setter Property="Shell.BackgroundColor" Value="{DynamicResource PageBackground}" />
+        <Setter Property="Shell.ForegroundColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="Shell.TitleColor" Value="{DynamicResource TextPrimary}" />
         <Setter Property="Shell.NavBarHasShadow" Value="False" />
-        <Setter Property="Shell.TabBarBackgroundColor" Value="{StaticResource Primary}" />
-        <Setter Property="Shell.TabBarForegroundColor" Value="{StaticResource OnPrimary}" />
-        <Setter Property="Shell.TabBarTitleColor" Value="{StaticResource OnPrimary}" />
-        <Setter Property="Shell.TabBarUnselectedColor" Value="{StaticResource TabBarUnselected}" />
-        <Setter Property="Shell.TabBarDisabledColor" Value="{StaticResource DisabledBackground}" />
+        <Setter Property="Shell.FlyoutBackgroundColor" Value="{DynamicResource Surface}" />
     </Style>
 
     <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
         <Setter Property="Padding" Value="{StaticResource PagePadding}" />
-        <Setter Property="Spacing" Value="{StaticResource SpacingLarge}" />
+        <Setter Property="Spacing" Value="{StaticResource SpacingL}" />
     </Style>
 
     <Style x:Key="ListLayout" TargetType="VerticalStackLayout">
-        <Setter Property="Spacing" Value="{StaticResource SpacingMedium}" />
+        <Setter Property="Spacing" Value="{StaticResource SpacingM}" />
     </Style>
 
     <!-- Labels -->
     <Style TargetType="Label">
-        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
         <Setter Property="LineHeight" Value="1.2" />
     </Style>
 
     <Style x:Key="HeadlineLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{StaticResource FontSizeHeadline}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />
         <Setter Property="FontAttributes" Value="Bold" />
-        <Setter Property="HorizontalTextAlignment" Value="Center" />
     </Style>
 
     <Style x:Key="SubheadlineLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{StaticResource FontSizeSubheadline}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
         <Setter Property="FontAttributes" Value="Bold" />
     </Style>
 
     <Style x:Key="SecondaryLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{StaticResource FontSizeSecondary}" />
-        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
-        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
     </Style>
 
     <Style x:Key="CardTitleLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
         <Setter Property="FontAttributes" Value="Bold" />
     </Style>
 
     <Style x:Key="CardDetailLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{StaticResource FontSizeSecondary}" />
-        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
     </Style>
 
     <Style x:Key="ErrorLabel" TargetType="Label">
-        <Setter Property="TextColor" Value="{StaticResource Danger}" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeBody}" />
+        <Setter Property="TextColor" Value="{DynamicResource Danger}" />
         <Setter Property="FontAttributes" Value="Bold" />
+    </Style>
+
+    <Style x:Key="IconLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="{x:Static res:Icons.FontAlias}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeIcon}" />
+        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+        <Setter Property="VerticalOptions" Value="Center" />
         <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
     </Style>
 
     <!-- Buttons: the implicit style is the primary action -->
     <Style x:Key="PrimaryButton" TargetType="Button">
-        <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
-        <Setter Property="TextColor" Value="{StaticResource OnPrimary}" />
-        <Setter Property="BorderColor" Value="{StaticResource Primary}" />
-        <Setter Property="BorderWidth" Value="3" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeButton}" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+        <Setter Property="BorderColor" Value="{DynamicResource Primary}" />
+        <Setter Property="BorderWidth" Value="2" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
-        <Setter Property="Padding" Value="20,14" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="24,14" />
+        <Setter Property="CornerRadius" Value="18" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
@@ -105,20 +108,21 @@
                     <VisualState x:Name="Normal" />
                     <VisualState x:Name="Pressed">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{StaticResource PrimaryPressed}" />
+                            <Setter Property="BackgroundColor" Value="{DynamicResource PrimaryPressed}" />
+                            <Setter Property="BorderColor" Value="{DynamicResource PrimaryPressed}" />
                             <Setter Property="Scale" Value="0.98" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Focused">
                         <VisualState.Setters>
-                            <Setter Property="BorderColor" Value="{StaticResource TextPrimary}" />
+                            <Setter Property="BorderColor" Value="{DynamicResource TextPrimary}" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{StaticResource DisabledBackground}" />
-                            <Setter Property="BorderColor" Value="{StaticResource DisabledBackground}" />
-                            <Setter Property="TextColor" Value="{StaticResource DisabledText}" />
+                            <Setter Property="BackgroundColor" Value="{DynamicResource DisabledBackground}" />
+                            <Setter Property="BorderColor" Value="{DynamicResource DisabledBackground}" />
+                            <Setter Property="TextColor" Value="{DynamicResource DisabledText}" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -128,63 +132,28 @@
 
     <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}" />
 
-    <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-        <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
-        <Setter Property="BorderColor" Value="{StaticResource Accent}" />
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="CommonStates">
-                    <VisualState x:Name="Normal" />
-                    <VisualState x:Name="Pressed">
-                        <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{StaticResource AccentPressed}" />
-                            <Setter Property="Scale" Value="0.98" />
-                        </VisualState.Setters>
-                    </VisualState>
-                    <VisualState x:Name="Focused">
-                        <VisualState.Setters>
-                            <Setter Property="BorderColor" Value="{StaticResource TextPrimary}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                    <VisualState x:Name="Disabled">
-                        <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{StaticResource DisabledBackground}" />
-                            <Setter Property="BorderColor" Value="{StaticResource DisabledBackground}" />
-                            <Setter Property="TextColor" Value="{StaticResource DisabledText}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
-    </Style>
-
-    <Style x:Key="MicrophoneButton" TargetType="Button" BasedOn="{StaticResource AccentButton}">
-        <Setter Property="MinimumHeightRequest" Value="96" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeSubheadline}" />
-    </Style>
-
     <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-        <Setter Property="BackgroundColor" Value="{StaticResource PageBackground}" />
-        <Setter Property="TextColor" Value="{StaticResource Primary}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
                     <VisualState x:Name="Normal" />
                     <VisualState x:Name="Pressed">
                         <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{StaticResource SecondaryPressed}" />
+                            <Setter Property="BackgroundColor" Value="{DynamicResource SecondaryPressed}" />
                             <Setter Property="Scale" Value="0.98" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Focused">
                         <VisualState.Setters>
-                            <Setter Property="BorderColor" Value="{StaticResource TextPrimary}" />
+                            <Setter Property="BorderColor" Value="{DynamicResource TextPrimary}" />
                         </VisualState.Setters>
                     </VisualState>
                     <VisualState x:Name="Disabled">
                         <VisualState.Setters>
-                            <Setter Property="BorderColor" Value="{StaticResource DisabledBackground}" />
-                            <Setter Property="TextColor" Value="{StaticResource DisabledText}" />
+                            <Setter Property="BorderColor" Value="{DynamicResource DisabledBackground}" />
+                            <Setter Property="TextColor" Value="{DynamicResource DisabledText}" />
                         </VisualState.Setters>
                     </VisualState>
                 </VisualStateGroup>
@@ -192,37 +161,37 @@
         </Setter>
     </Style>
 
-    <!-- Inputs: wrap Entry/Editor in an InputBorder for a clearly visible frame -->
+    <Style x:Key="MicrophoneButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="MinimumHeightRequest" Value="96" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
+        <Setter Property="CornerRadius" Value="28" />
+    </Style>
+
+    <!-- Cards and inputs -->
+    <Style x:Key="CardBorder" TargetType="Border">
+        <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Shadow">
+            <Shadow Brush="#000000" Opacity="0.10" Radius="12" Offset="0,3" />
+        </Setter>
+    </Style>
+
     <Style x:Key="InputBorder" TargetType="Border">
-        <Setter Property="Stroke" Value="{StaticResource Border}" />
+        <Setter Property="Stroke" Value="{DynamicResource InputStrokeBrush}" />
         <Setter Property="StrokeThickness" Value="2" />
-        <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
-        <Setter Property="Padding" Value="12,4" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
+        <Setter Property="Padding" Value="16,4" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
     </Style>
 
     <Style x:Key="InputBase" TargetType="InputView">
-        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
-        <Setter Property="PlaceholderColor" Value="{StaticResource TextPlaceholder}" />
-        <Setter Property="FontSize" Value="{StaticResource FontSizeInput}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="PlaceholderColor" Value="{DynamicResource TextPlaceholder}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeInput}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
-        <Setter Property="VisualStateManager.VisualStateGroups">
-            <VisualStateGroupList>
-                <VisualStateGroup x:Name="CommonStates">
-                    <VisualState x:Name="Normal" />
-                    <VisualState x:Name="Focused">
-                        <VisualState.Setters>
-                            <Setter Property="BackgroundColor" Value="{StaticResource FocusBackground}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                    <VisualState x:Name="Disabled">
-                        <VisualState.Setters>
-                            <Setter Property="TextColor" Value="{StaticResource DisabledText}" />
-                        </VisualState.Setters>
-                    </VisualState>
-                </VisualStateGroup>
-            </VisualStateGroupList>
-        </Setter>
     </Style>
 
     <Style TargetType="Entry" BasedOn="{StaticResource InputBase}">
@@ -232,15 +201,6 @@
     <Style TargetType="Editor" BasedOn="{StaticResource InputBase}">
         <Setter Property="MinimumHeightRequest" Value="180" />
         <Setter Property="AutoSize" Value="TextChanges" />
-    </Style>
-
-    <!-- Cards (Border instead of Frame, which is obsolete from .NET 9) -->
-    <Style x:Key="CardBorder" TargetType="Border">
-        <Setter Property="Stroke" Value="{StaticResource CardBorder}" />
-        <Setter Property="StrokeThickness" Value="2" />
-        <Setter Property="BackgroundColor" Value="{StaticResource CardBackground}" />
-        <Setter Property="Padding" Value="20,16" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
     </Style>
 
 </ResourceDictionary>

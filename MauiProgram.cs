@@ -5,7 +5,9 @@ using Erinnerfant.Resources;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Recall;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
+using Erinnerfant.Services.Theming;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 using Microsoft.Extensions.Logging;
@@ -41,6 +43,9 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton(Preferences.Default);
+        builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
+        builder.Services.AddSingleton<IThemeService, ThemeService>();
         builder.Services.AddSingleton(SpeechToText.Default);
         builder.Services.AddSingleton<ISpeechToTextService, ToolkitSpeechToTextService>();
         builder.Services.AddSingleton<IRecallScheduler, RecallScheduler>();
@@ -53,7 +58,8 @@ public static class MauiProgram
         builder.Services.AddTransient<AppointmentViewModel>();
         builder.Services.AddTransient<SetupViewModel>();
 
-        // Pages
+        // Shell and pages
+        builder.Services.AddSingleton<AppShell>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<LogEventPage>();
         builder.Services.AddTransient<RecallPage>();

@@ -1,0 +1,43 @@
+namespace Erinnerfant.Resources;
+
+/// <summary>
+/// Glyphs of the bundled Material Icons (Outlined) font, see <see cref="FontAlias"/>.
+/// </summary>
+public static class Icons
+{
+    /// <summary>Font alias registered in <c>MauiProgram</c>.</summary>
+    public const string FontAlias = "MaterialIcons";
+
+    /// <summary>Home.</summary>
+    public const string Home = "\ue88a";
+
+    /// <summary>Note with pencil.</summary>
+    public const string LogEvent = "\ue745";
+
+    /// <summary>Head with gears, used for recall.</summary>
+    public const string Recall = "\uea4a";
+
+    /// <summary>Calendar.</summary>
+    public const string Appointments = "\uebcc";
+
+    /// <summary>Person.</summary>
+    public const string Setup = "\ue7fd";
+
+    /// <summary>Gear.</summary>
+    public const string Settings = "\ue8b8";
+
+    /// <summary>Check mark.</summary>
+    public const string Check = "\ue5ca";
+
+    /// <summary>Right chevron.</summary>
+    public const string ChevronRight = "\ue5cc";
+
+    /// <summary>Microphone.</summary>
+    public const string Microphone = "\ue029";
+
+    /// <summary>Stop.</summary>
+    public const string Stop = "\ue047";
+
+    /// <summary>Hamburger menu.</summary>
+    public const string Menu = "\ue5d2";
+}

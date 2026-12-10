@@ -1,6 +1,7 @@
 using CommunityToolkit.Maui;
 using CommunityToolkit.Maui.Media;
 using Erinnerfant.Data;
+using Erinnerfant.Resources;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Recall;
@@ -22,7 +23,8 @@ public static class MauiProgram
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
-            .UseMauiCommunityToolkit();
+            .UseMauiCommunityToolkit()
+            .ConfigureFonts(fonts => fonts.AddFont("MaterialIconsOutlined-Regular.otf", Icons.FontAlias));
 
 #if DEBUG
         builder.Logging.AddDebug();

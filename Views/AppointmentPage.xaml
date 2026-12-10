@@ -6,39 +6,35 @@
              xmlns:models="clr-namespace:Erinnerfant.Models"
              x:Class="Erinnerfant.Views.AppointmentPage"
              x:DataType="vm:AppointmentViewModel"
-             Title="{x:Static strings:AppResources.AppointmentsTitle}"
-             BackgroundColor="#F5F5F5">
+             Title="{x:Static strings:AppResources.AppointmentsTitle}">
 
-    <VerticalStackLayout Padding="20" Spacing="20">
-        <Label Style="{StaticResource ErrorLabel}"
-               Text="{Binding ErrorMessage}"
-               IsVisible="{Binding HasError}" />
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
 
-        <Label Text="{Binding Question}"
-               FontSize="28"
-               FontAttributes="Bold"
-               HorizontalOptions="Center" />
+            <Label Style="{StaticResource HeadlineLabel}"
+                   Text="{Binding Question}" />
 
-        <CollectionView ItemsSource="{Binding Appointments}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:Appointment">
-                    <Frame Padding="15" Margin="0,5" BackgroundColor="White" CornerRadius="10">
-                        <VerticalStackLayout>
-                            <Label Text="{Binding Title}" FontSize="22" FontAttributes="Bold" />
-                            <Label Text="{Binding DateTime, StringFormat='{0:dd.MM. HH:mm}'}" FontSize="18" />
-                            <Label Text="{Binding Location}" FontSize="18" TextColor="#555" />
-                        </VerticalStackLayout>
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Appointments}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Appointment">
+                        <Border Style="{StaticResource CardBorder}">
+                            <VerticalStackLayout>
+                                <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}" />
+                                <Label Style="{StaticResource CardDetailLabel}" Text="{Binding DateTime, StringFormat='{0:dd.MM. HH:mm}'}" />
+                                <Label Style="{StaticResource CardDetailLabel}" Text="{Binding Location}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
 
-        <Button Text="{x:Static strings:AppResources.CommonBack}"
-                Command="{Binding BackToMainCommand}"
-                FontSize="20"
-                HeightRequest="60"
-                BackgroundColor="#DDD"
-                TextColor="Black"
-                CornerRadius="12" />
-    </VerticalStackLayout>
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonBack}"
+                    Command="{Binding BackToMainCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

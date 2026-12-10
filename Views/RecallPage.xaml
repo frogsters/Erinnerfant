@@ -6,50 +6,38 @@
              xmlns:models="clr-namespace:Erinnerfant.Models"
              x:Class="Erinnerfant.Views.RecallPage"
              x:DataType="vm:RecallViewModel"
-             Title="{x:Static strings:AppResources.RecallTitle}"
-             BackgroundColor="#F5F5F5">
+             Title="{x:Static strings:AppResources.RecallTitle}">
 
-    <VerticalStackLayout Padding="20" Spacing="20">
-        <Label Style="{StaticResource ErrorLabel}"
-               Text="{Binding ErrorMessage}"
-               IsVisible="{Binding HasError}" />
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
 
-        <Label Text="{Binding Question}"
-               FontSize="28"
-               FontAttributes="Bold"
-               HorizontalOptions="Center"
-               HorizontalTextAlignment="Center" />
+            <Label Style="{StaticResource HeadlineLabel}"
+                   Text="{Binding Question}" />
 
-        <Label Text="{Binding Hint}"
-               FontSize="20"
-               HorizontalOptions="Center"
-               TextColor="#666" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding Hint}" />
 
-        <Button Text="{x:Static strings:AppResources.RecallRevealButton}"
-                Command="{Binding RevealAnswerCommand}"
-                FontSize="22"
-                HeightRequest="70"
-                BackgroundColor="#512BD4"
-                TextColor="White"
-                CornerRadius="12" />
+            <Button Text="{x:Static strings:AppResources.RecallRevealButton}"
+                    Command="{Binding RevealAnswerCommand}" />
 
-        <CollectionView ItemsSource="{Binding YesterdayEvents}"
-                        IsVisible="{Binding ShowAnswer}">
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:Event">
-                    <Frame Padding="15" Margin="0,5" BackgroundColor="White" CornerRadius="10">
-                        <Label Text="{Binding Title}" FontSize="22" />
-                    </Frame>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding YesterdayEvents}"
+                                 IsVisible="{Binding ShowAnswer}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Event">
+                        <Border Style="{StaticResource CardBorder}">
+                            <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}" />
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
 
-        <Button Text="{x:Static strings:AppResources.CommonBack}"
-                Command="{Binding BackToMainCommand}"
-                FontSize="20"
-                HeightRequest="60"
-                BackgroundColor="#DDD"
-                TextColor="Black"
-                CornerRadius="12" />
-    </VerticalStackLayout>
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonBack}"
+                    Command="{Binding BackToMainCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

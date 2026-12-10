@@ -5,35 +5,30 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.SetupPage"
              x:DataType="vm:SetupViewModel"
-             Title="{x:Static strings:AppResources.SetupTitle}"
-             BackgroundColor="#F5F5F5">
+             Title="{x:Static strings:AppResources.SetupTitle}">
 
-    <VerticalStackLayout Padding="30" Spacing="30" VerticalOptions="Center">
-        <Label Style="{StaticResource ErrorLabel}"
-               Text="{Binding ErrorMessage}"
-               IsVisible="{Binding HasError}" />
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}"
+                             VerticalOptions="Center">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
 
-        <Label Text="{x:Static strings:AppResources.SetupHeadline}"
-               FontSize="32"
-               FontAttributes="Bold"
-               HorizontalOptions="Center"
-               HorizontalTextAlignment="Center" />
+            <Label Style="{StaticResource HeadlineLabel}"
+                   Text="{x:Static strings:AppResources.SetupHeadline}" />
 
-        <Label Text="{Binding StatusMessage}"
-               FontSize="22"
-               HorizontalOptions="Center" />
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   HorizontalTextAlignment="Center"
+                   Text="{Binding StatusMessage}" />
 
-        <Entry Text="{Binding UserName}"
-               Placeholder="{x:Static strings:AppResources.SetupNamePlaceholder}"
-               FontSize="22"
-               HeightRequest="60" />
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Text="{Binding UserName}"
+                       Placeholder="{x:Static strings:AppResources.SetupNamePlaceholder}"
+                       ReturnCommand="{Binding SaveCommand}" />
+            </Border>
 
-        <Button Text="{x:Static strings:AppResources.SetupContinueButton}"
-                Command="{Binding SaveCommand}"
-                FontSize="22"
-                HeightRequest="70"
-                BackgroundColor="#512BD4"
-                TextColor="White"
-                CornerRadius="12" />
-    </VerticalStackLayout>
+            <Button Text="{x:Static strings:AppResources.SetupContinueButton}"
+                    Command="{Binding SaveCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

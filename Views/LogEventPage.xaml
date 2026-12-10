@@ -5,39 +5,28 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.LogEventPage"
              x:DataType="vm:LogEventViewModel"
-             Title="{x:Static strings:AppResources.LogEventTitle}"
-             BackgroundColor="#F5F5F5">
+             Title="{x:Static strings:AppResources.LogEventTitle}">
 
-    <VerticalStackLayout Padding="20" Spacing="25">
-        <Label Style="{StaticResource ErrorLabel}"
-               Text="{Binding ErrorMessage}"
-               IsVisible="{Binding HasError}" />
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
 
-        <Label Text="{Binding StatusMessage}"
-               FontSize="28"
-               FontAttributes="Bold"
-               HorizontalOptions="Center"
-               HorizontalTextAlignment="Center" />
+            <Label Style="{StaticResource HeadlineLabel}"
+                   Text="{Binding StatusMessage}" />
 
-        <Editor Text="{Binding EventText}"
-                FontSize="22"
-                HeightRequest="150"
-                Placeholder="{x:Static strings:AppResources.LogEventPlaceholder}" />
+            <Border Style="{StaticResource InputBorder}">
+                <Editor Text="{Binding EventText}"
+                        Placeholder="{x:Static strings:AppResources.LogEventPlaceholder}" />
+            </Border>
 
-        <Button Text="{x:Static strings:AppResources.LogEventSpeakButton}"
-                Command="{Binding StartVoiceInputCommand}"
-                FontSize="22"
-                HeightRequest="70"
-                BackgroundColor="#E0AAFF"
-                TextColor="Black"
-                CornerRadius="12" />
+            <Button Style="{StaticResource AccentButton}"
+                    Text="{x:Static strings:AppResources.LogEventSpeakButton}"
+                    Command="{Binding StartVoiceInputCommand}" />
 
-        <Button Text="{x:Static strings:AppResources.LogEventSaveButton}"
-                Command="{Binding SaveEventCommand}"
-                FontSize="22"
-                HeightRequest="70"
-                BackgroundColor="#512BD4"
-                TextColor="White"
-                CornerRadius="12" />
-    </VerticalStackLayout>
+            <Button Text="{x:Static strings:AppResources.LogEventSaveButton}"
+                    Command="{Binding SaveEventCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

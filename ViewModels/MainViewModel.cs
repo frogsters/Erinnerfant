@@ -4,20 +4,23 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Main page view model showing today's date, appointments and quick actions.
+/// Start page view model showing today's date, upcoming appointments and quick actions.
 /// </summary>
-public partial class MainViewModel : ObservableObject
+public partial class MainViewModel : ViewModelBase
 {
+    private const int UpcomingDays = 3;
+
     private readonly IDatabaseService _database;
     private readonly ICalendarService _calendarService;
     private readonly INavigationService _navigation;
 
     [ObservableProperty]
-    private string todayDate = DateTime.Now.ToString(AppResources.MainDateFormat);
+    private string todayDate = string.Empty;
 
     [ObservableProperty]
     private string greeting = AppResources.MainGreeting;
@@ -25,51 +28,41 @@ public partial class MainViewModel : ObservableObject
     [ObservableProperty]
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
-    [ObservableProperty]
-    private bool isLoading;
-
-    public MainViewModel(IDatabaseService database, ICalendarService calendarService, INavigationService navigation)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MainViewModel"/> class.
+    /// </summary>
+    public MainViewModel(
+        IDatabaseService database,
+        ICalendarService calendarService,
+        INavigationService navigation,
+        ILogger<MainViewModel> logger)
+        : base(logger)
     {
-        _navigation = navigation;
         _database = database;
         _calendarService = calendarService;
+        _navigation = navigation;
     }
+
+    /// <summary>Loads greeting, date and upcoming appointments.</summary>
+    [RelayCommand]
+    private Task LoadAsync() => RunSafeAsync(async () =>
+    {
+        TodayDate = DateTime.Now.ToString(AppResources.MainDateFormat);
+
+        var person = await _database.GetPrimaryPersonAsync();
+        Greeting = person is null
+            ? AppResources.MainGreeting
+            : string.Format(AppResources.MainGreetingWithName, person.Name);
+
+        Appointments = await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, UpcomingDays);
+    });
 
     [RelayCommand]
-    public async Task LoadAsync()
-    {
-        IsLoading = true;
-        try
-        {
-            var person = await _database.GetPrimaryPersonAsync();
-            if (person != null)
-            {
-                Greeting = string.Format(AppResources.MainGreetingWithName, person.Name);
-            }
-
-            Appointments = await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, 3);
-        }
-        finally
-        {
-            IsLoading = false;
-        }
-    }
+    private Task GoToLogEventAsync() => _navigation.GoToAsync(Routes.LogEvent);
 
     [RelayCommand]
-    private async Task GoToLogEventAsync()
-    {
-        await _navigation.GoToAsync(Routes.LogEvent);
-    }
+    private Task GoToRecallAsync() => _navigation.GoToAsync(Routes.Recall);
 
     [RelayCommand]
-    private async Task GoToRecallAsync()
-    {
-        await _navigation.GoToAsync(Routes.Recall);
-    }
-
-    [RelayCommand]
-    private async Task GoToAppointmentsAsync()
-    {
-        await _navigation.GoToAsync(Routes.Appointments);
-    }
+    private Task GoToAppointmentsAsync() => _navigation.GoToAsync(Routes.Appointments);
 }

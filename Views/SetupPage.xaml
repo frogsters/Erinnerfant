@@ -9,6 +9,10 @@
              BackgroundColor="#F5F5F5">
 
     <VerticalStackLayout Padding="30" Spacing="30" VerticalOptions="Center">
+        <Label Style="{StaticResource ErrorLabel}"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasError}" />
+
         <Label Text="{x:Static strings:AppResources.SetupHeadline}"
                FontSize="32"
                FontAttributes="Bold"

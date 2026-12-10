@@ -9,6 +9,10 @@
              BackgroundColor="#F5F5F5">
 
     <VerticalStackLayout Padding="20" Spacing="25">
+        <Label Style="{StaticResource ErrorLabel}"
+               Text="{Binding ErrorMessage}"
+               IsVisible="{Binding HasError}" />
+
         <Label Text="{Binding StatusMessage}"
                FontSize="28"
                FontAttributes="Bold"

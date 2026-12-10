@@ -387,5 +387,23 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("SetupContinueButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Etwas ist schiefgelaufen. Bitte versuche es noch einmal..
+        /// </summary>
+        public static string ErrorGeneric {
+            get {
+                return ResourceManager.GetString("ErrorGeneric", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte richte die App zuerst unter „Einrichten“ ein..
+        /// </summary>
+        public static string LogEventSetupRequired {
+            get {
+                return ResourceManager.GetString("LogEventSetupRequired", resourceCulture);
+            }
+        }
     }
 }

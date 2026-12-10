@@ -4,13 +4,14 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model for recalling yesterday's events.
 /// </summary>
-public partial class RecallViewModel : ObservableObject
+public partial class RecallViewModel : ViewModelBase
 {
     private readonly IDatabaseService _database;
     private readonly INavigationService _navigation;
@@ -30,16 +31,26 @@ public partial class RecallViewModel : ObservableObject
     [ObservableProperty]
     private bool showAnswer;
 
-    public RecallViewModel(IDatabaseService database, INavigationService navigation)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="RecallViewModel"/> class.
+    /// </summary>
+    public RecallViewModel(
+        IDatabaseService database,
+        INavigationService navigation,
+        ILogger<RecallViewModel> logger)
+        : base(logger)
     {
-        _navigation = navigation;
         _database = database;
+        _navigation = navigation;
     }
 
+    /// <summary>Loads yesterday's events and resets the question state.</summary>
     [RelayCommand]
-    public async Task LoadAsync()
+    private Task LoadAsync() => RunSafeAsync(async () =>
     {
+        ShowAnswer = false;
         YesterdayEvents = await _database.GetEventsForDateAsync(DateTime.Today.AddDays(-1));
+
         if (YesterdayEvents.Count == 0)
         {
             Question = AppResources.RecallNothingLogged;
@@ -47,19 +58,14 @@ public partial class RecallViewModel : ObservableObject
         }
         else
         {
+            Question = AppResources.RecallQuestion;
             Hint = AppResources.RecallHint;
         }
-    }
+    });
 
     [RelayCommand]
-    private void RevealAnswer()
-    {
-        ShowAnswer = true;
-    }
+    private void RevealAnswer() => ShowAnswer = true;
 
     [RelayCommand]
-    private async Task BackToMainAsync()
-    {
-        await _navigation.GoToAsync(Routes.Main);
-    }
+    private Task BackToMainAsync() => _navigation.GoToAsync(Routes.Main);
 }

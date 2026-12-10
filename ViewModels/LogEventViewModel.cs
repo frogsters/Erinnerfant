@@ -4,14 +4,17 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model for logging daily events via voice or text.
+/// View model for logging daily events via text or voice.
 /// </summary>
-public partial class LogEventViewModel : ObservableObject
+public partial class LogEventViewModel : ViewModelBase
 {
+    private static readonly TimeSpan SavedConfirmationDelay = TimeSpan.FromSeconds(1.5);
+
     private readonly IDatabaseService _database;
     private readonly INavigationService _navigation;
 
@@ -24,14 +27,21 @@ public partial class LogEventViewModel : ObservableObject
     [ObservableProperty]
     private bool isListening;
 
-    public LogEventViewModel(IDatabaseService database, INavigationService navigation)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="LogEventViewModel"/> class.
+    /// </summary>
+    public LogEventViewModel(
+        IDatabaseService database,
+        INavigationService navigation,
+        ILogger<LogEventViewModel> logger)
+        : base(logger)
     {
-        _navigation = navigation;
         _database = database;
+        _navigation = navigation;
     }
 
     [RelayCommand]
-    private async Task SaveEventAsync()
+    private Task SaveEventAsync() => RunSafeAsync(async () =>
     {
         if (string.IsNullOrWhiteSpace(EventText))
         {
@@ -40,7 +50,11 @@ public partial class LogEventViewModel : ObservableObject
         }
 
         var person = await _database.GetPrimaryPersonAsync();
-        if (person == null) return;
+        if (person is null)
+        {
+            ErrorMessage = AppResources.LogEventSetupRequired;
+            return;
+        }
 
         var newEvent = new Event
         {
@@ -52,20 +66,23 @@ public partial class LogEventViewModel : ObservableObject
         };
 
         await _database.SaveEventAsync(newEvent);
+        Logger.LogInformation("Event {EventId} saved", newEvent.Id);
+
         StatusMessage = AppResources.LogEventSaved;
         EventText = string.Empty;
 
-        await Task.Delay(1500);
+        await Task.Delay(SavedConfirmationDelay);
+        StatusMessage = AppResources.LogEventQuestion;
         await _navigation.GoToAsync(Routes.Main);
-    }
+    });
 
+    // Placeholder until speech recognition is implemented (see #4).
     [RelayCommand]
     private async Task StartVoiceInputAsync()
     {
-        // Placeholder for Speech recognition
         IsListening = true;
         StatusMessage = AppResources.LogEventListening;
-        await Task.Delay(2000);
+        await Task.Delay(TimeSpan.FromSeconds(2));
         IsListening = false;
         StatusMessage = AppResources.LogEventVoiceNotAvailable;
     }

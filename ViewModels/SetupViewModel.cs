@@ -4,13 +4,14 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Initial setup view model for name and optional family members.
+/// Initial setup view model for the primary user's name.
 /// </summary>
-public partial class SetupViewModel : ObservableObject
+public partial class SetupViewModel : ViewModelBase
 {
     private readonly IDatabaseService _database;
     private readonly INavigationService _navigation;
@@ -21,14 +22,21 @@ public partial class SetupViewModel : ObservableObject
     [ObservableProperty]
     private string statusMessage = AppResources.SetupQuestion;
 
-    public SetupViewModel(IDatabaseService database, INavigationService navigation)
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SetupViewModel"/> class.
+    /// </summary>
+    public SetupViewModel(
+        IDatabaseService database,
+        INavigationService navigation,
+        ILogger<SetupViewModel> logger)
+        : base(logger)
     {
-        _navigation = navigation;
         _database = database;
+        _navigation = navigation;
     }
 
     [RelayCommand]
-    private async Task SaveAsync()
+    private Task SaveAsync() => RunSafeAsync(async () =>
     {
         if (string.IsNullOrWhiteSpace(UserName))
         {
@@ -36,14 +44,14 @@ public partial class SetupViewModel : ObservableObject
             return;
         }
 
-        var person = new Person
+        var person = await _database.GetPrimaryPersonAsync() ?? new Person
         {
             Id = Guid.NewGuid(),
-            Name = UserName.Trim(),
             IsPrimaryUser = true
         };
+        person.Name = UserName.Trim();
 
         await _database.SavePersonAsync(person);
         await _navigation.GoToAsync(Routes.Main);
-    }
+    });
 }

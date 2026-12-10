@@ -1,7 +1,10 @@
+using CommunityToolkit.Maui;
+using CommunityToolkit.Maui.Media;
 using Erinnerfant.Data;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Recall;
+using Erinnerfant.Services.Speech;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 using Microsoft.Extensions.Logging;
@@ -17,7 +20,9 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
-        builder.UseMauiApp<App>();
+        builder
+            .UseMauiApp<App>()
+            .UseMauiCommunityToolkit();
 
 #if DEBUG
         builder.Logging.AddDebug();
@@ -34,6 +39,8 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton(TimeProvider.System);
+        builder.Services.AddSingleton(SpeechToText.Default);
+        builder.Services.AddSingleton<ISpeechToTextService, ToolkitSpeechToTextService>();
         builder.Services.AddSingleton<IRecallScheduler, RecallScheduler>();
         builder.Services.AddSingleton<IRecallService, RecallService>();
 

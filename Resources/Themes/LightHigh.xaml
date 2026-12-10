@@ -23,4 +23,9 @@
     <Color x:Key="DisabledBackground">#D9D9D9</Color>
     <Color x:Key="DisabledText">#333333</Color>
 
+    <!-- Brush variants for Brush-typed properties such as Border.Stroke -->
+    <SolidColorBrush x:Key="SurfaceStrokeBrush" Color="#000000" />
+    <SolidColorBrush x:Key="InputStrokeBrush" Color="#000000" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#0A3677" />
+
 </ResourceDictionary>

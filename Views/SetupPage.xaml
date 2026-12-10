@@ -18,7 +18,6 @@
                    Text="{x:Static strings:AppResources.SetupHeadline}" />
 
             <Label Style="{StaticResource SubheadlineLabel}"
-                   HorizontalTextAlignment="Center"
                    Text="{Binding StatusMessage}" />
 
             <Border Style="{StaticResource InputBorder}">

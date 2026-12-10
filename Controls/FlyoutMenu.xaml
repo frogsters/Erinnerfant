@@ -10,8 +10,7 @@
           BackgroundColor="{DynamicResource Surface}">
 
         <VerticalStackLayout Grid.Row="0"
-                             Padding="24,56,24,24"
-                             Spacing="4">
+                             Style="{StaticResource FlyoutHeaderLayout}">
             <Label Style="{StaticResource HeadlineLabel}"
                    Text="{x:Static strings:AppResources.AppTitle}"
                    SemanticProperties.HeadingLevel="Level1" />
@@ -20,8 +19,7 @@
         </VerticalStackLayout>
 
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="16,0,16,24"
-                                 Spacing="8"
+            <VerticalStackLayout Style="{StaticResource FlyoutListLayout}"
                                  BindableLayout.ItemsSource="{Binding Items}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:NavigationItemViewModel">

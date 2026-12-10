@@ -27,7 +27,7 @@
                                    SemanticProperties.HeadingLevel="Level2"
                                    Text="{Binding Title}" />
 
-                            <VerticalStackLayout Spacing="12"
+                            <VerticalStackLayout Style="{StaticResource ListLayout}"
                                                  BindableLayout.ItemsSource="{Binding Options}">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate x:DataType="vm:SettingOptionViewModel">

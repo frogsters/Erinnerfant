@@ -43,6 +43,19 @@
         <Setter Property="Spacing" Value="{StaticResource SpacingM}" />
     </Style>
 
+    <Style x:Key="TextGroupLayout" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="4" />
+    </Style>
+
+    <Style x:Key="FlyoutHeaderLayout" TargetType="VerticalStackLayout" BasedOn="{StaticResource TextGroupLayout}">
+        <Setter Property="Padding" Value="24,56,24,24" />
+    </Style>
+
+    <Style x:Key="FlyoutListLayout" TargetType="VerticalStackLayout">
+        <Setter Property="Padding" Value="16,0,16,24" />
+        <Setter Property="Spacing" Value="8" />
+    </Style>
+
     <!-- Labels -->
     <Style TargetType="Label">
         <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />

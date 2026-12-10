@@ -32,7 +32,6 @@
                 </Border>
 
                 <Label Style="{StaticResource SubheadlineLabel}"
-                       HorizontalTextAlignment="Center"
                        Text="{x:Static strings:AppResources.RecallRateQuestion}" />
 
                 <Button Text="{x:Static strings:AppResources.RecallRateCorrect}"

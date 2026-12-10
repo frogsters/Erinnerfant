@@ -26,7 +26,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Appointment">
                         <Border Style="{StaticResource CardBorder}">
-                            <VerticalStackLayout>
+                            <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
                                 <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}" />
                                 <Label Style="{StaticResource CardDetailLabel}" Text="{Binding DateTime, StringFormat='{0:dd.MM. HH:mm}'}" />
                                 <Label Style="{StaticResource CardDetailLabel}" Text="{Binding Location}" />

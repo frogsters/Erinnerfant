@@ -93,7 +93,7 @@
     <value>Hier tippen oder sprechen...</value>
   </data>
   <data name="LogEventSpeakButton" xml:space="preserve">
-    <value>🎤  Sprechen</value>
+    <value>Sprechen</value>
   </data>
   <data name="LogEventSaveButton" xml:space="preserve">
     <value>Speichern</value>

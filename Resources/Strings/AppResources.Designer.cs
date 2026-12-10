@@ -209,7 +209,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to 🎤  Sprechen.
+        ///   Looks up a localized string similar to Sprechen.
         /// </summary>
         public static string LogEventSpeakButton {
             get {

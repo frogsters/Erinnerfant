@@ -16,7 +16,7 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <VerticalStackLayout Spacing="4">
+            <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
                 <Label Style="{StaticResource HeadlineLabel}"
                        SemanticProperties.HeadingLevel="Level1"
                        Text="{Binding Greeting}" />
@@ -49,7 +49,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="models:Appointment">
                         <Border Style="{StaticResource CardBorder}">
-                            <VerticalStackLayout Spacing="4">
+                            <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
                                 <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}" />
                                 <Label Style="{StaticResource CardDetailLabel}" Text="{Binding DateTime, StringFormat='{0:dd.MM. HH:mm}'}" />
                             </VerticalStackLayout>

@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
@@ -15,7 +16,7 @@ public partial class RecallViewModel : ObservableObject
     private readonly INavigationService _navigation;
 
     [ObservableProperty]
-    private string question = "Was ist gestern passiert?";
+    private string question = AppResources.RecallQuestion;
 
     [ObservableProperty]
     private string hint = string.Empty;
@@ -41,12 +42,12 @@ public partial class RecallViewModel : ObservableObject
         YesterdayEvents = await _database.GetEventsForDateAsync(DateTime.Today.AddDays(-1));
         if (YesterdayEvents.Count == 0)
         {
-            Question = "Gestern wurde nichts protokolliert.";
-            Hint = "Du kannst heute etwas Neues eintragen.";
+            Question = AppResources.RecallNothingLogged;
+            Hint = AppResources.RecallNothingLoggedHint;
         }
         else
         {
-            Hint = "Tipp: Denke an Personen oder Orte.";
+            Hint = AppResources.RecallHint;
         }
     }
 

@@ -3,33 +3,34 @@
     x:Class="Erinnerfant.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
     xmlns:views="clr-namespace:Erinnerfant.Views"
     xmlns:services="clr-namespace:Erinnerfant.Services"
-    Title="Erinnerfant"
+    Title="{x:Static strings:AppResources.AppTitle}"
     FlyoutBehavior="Disabled">
 
     <ShellContent
-        Title="Start"
+        Title="{x:Static strings:AppResources.TabStart}"
         ContentTemplate="{DataTemplate views:MainPage}"
         Route="{x:Static services:Routes.Main}" />
 
     <ShellContent
-        Title="Protokoll"
+        Title="{x:Static strings:AppResources.TabLogEvent}"
         ContentTemplate="{DataTemplate views:LogEventPage}"
         Route="{x:Static services:Routes.LogEvent}" />
 
     <ShellContent
-        Title="Erinnern"
+        Title="{x:Static strings:AppResources.TabRecall}"
         ContentTemplate="{DataTemplate views:RecallPage}"
         Route="{x:Static services:Routes.Recall}" />
 
     <ShellContent
-        Title="Termine"
+        Title="{x:Static strings:AppResources.TabAppointments}"
         ContentTemplate="{DataTemplate views:AppointmentPage}"
         Route="{x:Static services:Routes.Appointments}" />
 
     <ShellContent
-        Title="Einrichten"
+        Title="{x:Static strings:AppResources.TabSetup}"
         ContentTemplate="{DataTemplate views:SetupPage}"
         Route="{x:Static services:Routes.Setup}" />
 

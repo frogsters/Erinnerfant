@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
@@ -16,10 +17,10 @@ public partial class MainViewModel : ObservableObject
     private readonly INavigationService _navigation;
 
     [ObservableProperty]
-    private string todayDate = DateTime.Now.ToString("dddd, dd. MMMM yyyy");
+    private string todayDate = DateTime.Now.ToString(AppResources.MainDateFormat);
 
     [ObservableProperty]
-    private string greeting = "Guten Tag";
+    private string greeting = AppResources.MainGreeting;
 
     [ObservableProperty]
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
@@ -43,7 +44,7 @@ public partial class MainViewModel : ObservableObject
             var person = await _database.GetPrimaryPersonAsync();
             if (person != null)
             {
-                Greeting = $"Guten Tag, {person.Name}";
+                Greeting = string.Format(AppResources.MainGreetingWithName, person.Name);
             }
 
             Appointments = await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, 3);

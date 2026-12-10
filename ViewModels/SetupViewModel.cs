@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
@@ -18,7 +19,7 @@ public partial class SetupViewModel : ObservableObject
     private string userName = string.Empty;
 
     [ObservableProperty]
-    private string statusMessage = "Wie heißt du?";
+    private string statusMessage = AppResources.SetupQuestion;
 
     public SetupViewModel(IDatabaseService database, INavigationService navigation)
     {
@@ -31,7 +32,7 @@ public partial class SetupViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(UserName))
         {
-            StatusMessage = "Bitte deinen Namen eingeben.";
+            StatusMessage = AppResources.SetupNameRequired;
             return;
         }
 

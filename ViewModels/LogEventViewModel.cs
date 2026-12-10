@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
@@ -18,7 +19,7 @@ public partial class LogEventViewModel : ObservableObject
     private string eventText = string.Empty;
 
     [ObservableProperty]
-    private string statusMessage = "Was war heute wichtig?";
+    private string statusMessage = AppResources.LogEventQuestion;
 
     [ObservableProperty]
     private bool isListening;
@@ -34,7 +35,7 @@ public partial class LogEventViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(EventText))
         {
-            StatusMessage = "Bitte etwas eingeben oder sprechen.";
+            StatusMessage = AppResources.LogEventEmptyInput;
             return;
         }
 
@@ -51,7 +52,7 @@ public partial class LogEventViewModel : ObservableObject
         };
 
         await _database.SaveEventAsync(newEvent);
-        StatusMessage = "Gespeichert!";
+        StatusMessage = AppResources.LogEventSaved;
         EventText = string.Empty;
 
         await Task.Delay(1500);
@@ -63,9 +64,9 @@ public partial class LogEventViewModel : ObservableObject
     {
         // Placeholder for Speech recognition
         IsListening = true;
-        StatusMessage = "Bitte sprechen...";
+        StatusMessage = AppResources.LogEventListening;
         await Task.Delay(2000);
         IsListening = false;
-        StatusMessage = "Spracherkennung folgt im nächsten Schritt.";
+        StatusMessage = AppResources.LogEventVoiceNotAvailable;
     }
 }

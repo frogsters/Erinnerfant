@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.LogEventPage"
              x:DataType="vm:LogEventViewModel"
-             Title="Heute protokollieren"
+             Title="{x:Static strings:AppResources.LogEventTitle}"
              BackgroundColor="#F5F5F5">
 
     <VerticalStackLayout Padding="20" Spacing="25">
@@ -17,9 +18,9 @@
         <Editor Text="{Binding EventText}"
                 FontSize="22"
                 HeightRequest="150"
-                Placeholder="Hier tippen oder sprechen..." />
+                Placeholder="{x:Static strings:AppResources.LogEventPlaceholder}" />
 
-        <Button Text="Sprechen"
+        <Button Text="{x:Static strings:AppResources.LogEventSpeakButton}"
                 Command="{Binding StartVoiceInputCommand}"
                 FontSize="22"
                 HeightRequest="70"
@@ -27,7 +28,7 @@
                 TextColor="Black"
                 CornerRadius="12" />
 
-        <Button Text="Speichern"
+        <Button Text="{x:Static strings:AppResources.LogEventSaveButton}"
                 Command="{Binding SaveEventCommand}"
                 FontSize="22"
                 HeightRequest="70"

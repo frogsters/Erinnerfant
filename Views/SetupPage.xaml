@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.SetupPage"
              x:DataType="vm:SetupViewModel"
-             Title="Willkommen"
+             Title="{x:Static strings:AppResources.SetupTitle}"
              BackgroundColor="#F5F5F5">
 
     <VerticalStackLayout Padding="30" Spacing="30" VerticalOptions="Center">
-        <Label Text="Willkommen bei Erinnerfant"
+        <Label Text="{x:Static strings:AppResources.SetupHeadline}"
                FontSize="32"
                FontAttributes="Bold"
                HorizontalOptions="Center"
@@ -19,11 +20,11 @@
                HorizontalOptions="Center" />
 
         <Entry Text="{Binding UserName}"
-               Placeholder="Dein Name"
+               Placeholder="{x:Static strings:AppResources.SetupNamePlaceholder}"
                FontSize="22"
                HeightRequest="60" />
 
-        <Button Text="Weiter"
+        <Button Text="{x:Static strings:AppResources.SetupContinueButton}"
                 Command="{Binding SaveCommand}"
                 FontSize="22"
                 HeightRequest="70"

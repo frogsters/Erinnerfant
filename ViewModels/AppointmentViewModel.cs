@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 
 namespace Erinnerfant.ViewModels;
@@ -17,7 +18,7 @@ public partial class AppointmentViewModel : ObservableObject
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
     [ObservableProperty]
-    private string question = "Welche Termine stehen an?";
+    private string question = AppResources.AppointmentsQuestion;
 
     public AppointmentViewModel(ICalendarService calendarService, INavigationService navigation)
     {

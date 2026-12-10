@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              xmlns:models="clr-namespace:Erinnerfant.Models"
              x:Class="Erinnerfant.Views.MainPage"
              x:DataType="vm:MainViewModel"
-             Title="Erinnerfant"
+             Title="{x:Static strings:AppResources.AppTitle}"
              BackgroundColor="#F5F5F5">
 
     <VerticalStackLayout Padding="20" Spacing="20">
@@ -19,7 +20,7 @@
                HorizontalOptions="Center"
                TextColor="#555" />
 
-        <Label Text="Anstehende Termine"
+        <Label Text="{x:Static strings:AppResources.MainUpcomingAppointments}"
                FontSize="24"
                Margin="0,20,0,0" />
 
@@ -36,7 +37,7 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <Button Text="Was war heute wichtig?"
+        <Button Text="{x:Static strings:AppResources.MainLogEventButton}"
                 Command="{Binding GoToLogEventCommand}"
                 FontSize="22"
                 HeightRequest="70"
@@ -44,7 +45,7 @@
                 TextColor="White"
                 CornerRadius="12" />
 
-        <Button Text="Was ist gestern passiert?"
+        <Button Text="{x:Static strings:AppResources.MainRecallButton}"
                 Command="{Binding GoToRecallCommand}"
                 FontSize="22"
                 HeightRequest="70"
@@ -52,7 +53,7 @@
                 TextColor="White"
                 CornerRadius="12" />
 
-        <Button Text="Welche Termine stehen an?"
+        <Button Text="{x:Static strings:AppResources.MainAppointmentsButton}"
                 Command="{Binding GoToAppointmentsCommand}"
                 FontSize="22"
                 HeightRequest="70"

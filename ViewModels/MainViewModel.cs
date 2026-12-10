@@ -19,6 +19,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly IDatabaseService _database;
     private readonly ICalendarService _calendarService;
     private readonly INavigationService _navigation;
+    private bool _setupOffered;
 
     [ObservableProperty]
     private string todayDate = string.Empty;
@@ -58,6 +59,13 @@ public partial class MainViewModel : ViewModelBase
         Greeting = person is null
             ? AppResources.MainGreeting
             : string.Format(AppResources.MainGreetingWithName, person.Name);
+
+        if (person is null && !_setupOffered)
+        {
+            _setupOffered = true;
+            await _navigation.GoToAsync(Routes.Setup);
+            return;
+        }
 
         Appointments = await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, UpcomingDays);
     });

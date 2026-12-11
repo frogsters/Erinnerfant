@@ -162,7 +162,11 @@ public static class MauiProgram
 
         // Central card system (#24): producers such as the periodic worker (#22) only publish card data.
         builder.Services.AddSingleton<ICardRepository, CardRepository>();
+#if ANDROID
+        builder.Services.AddSingleton<ICardAlertService, Platforms.Android.Services.Cards.AndroidCardAlertService>();
+#else
         builder.Services.AddSingleton<ICardAlertService, UnsupportedCardAlertService>();
+#endif
         builder.Services.AddSingleton<ICardAlertCoordinator, CardAlertCoordinator>();
         builder.Services.AddSingleton<ICardService, CardService>();
 

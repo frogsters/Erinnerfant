@@ -4491,5 +4491,23 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("CardToneMuted", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweiskarten.
+        /// </summary>
+        public static string CardNotificationChannelName {
+            get {
+                return ResourceManager.GetString("CardNotificationChannelName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neue Hinweise, z. B. wen du wieder einmal anrufen könntest. Laut, mit tiefem Ton und Vibration..
+        /// </summary>
+        public static string CardNotificationChannelDescription {
+            get {
+                return ResourceManager.GetString("CardNotificationChannelDescription", resourceCulture);
+            }
+        }
     }
 }

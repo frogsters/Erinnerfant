@@ -1,9 +1,6 @@
-using Android;
 using Android.App;
 using Android.Content;
-using Android.Content.PM;
 using AndroidX.Core.App;
-using AndroidX.Core.Content;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Calls;
@@ -37,10 +34,7 @@ public sealed class AndroidCallNotificationService : ICallNotificationService
         NotificationManagerCompat.From(AppContext) ?? throw new InvalidOperationException("The notification manager is unavailable.");
 
     /// <inheritdoc />
-    public bool CanNotify =>
-        (!OperatingSystem.IsAndroidVersionAtLeast(33)
-            || ContextCompat.CheckSelfPermission(AppContext, Manifest.Permission.PostNotifications) == Permission.Granted)
-        && Manager.AreNotificationsEnabled();
+    public bool CanNotify => AndroidNotificationPermission.CanNotify(AppContext);
 
     /// <inheritdoc />
     public Task ShowCallNoteRequestAsync(CallRecord call, string callerName)

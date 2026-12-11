@@ -1520,4 +1520,10 @@
   <data name="CardToneMuted" xml:space="preserve">
     <value>Stumm</value>
   </data>
+  <data name="CardNotificationChannelName" xml:space="preserve">
+    <value>Hinweiskarten</value>
+  </data>
+  <data name="CardNotificationChannelDescription" xml:space="preserve">
+    <value>Neue Hinweise, z. B. wen du wieder einmal anrufen könntest. Laut, mit tiefem Ton und Vibration.</value>
+  </data>
 </root>

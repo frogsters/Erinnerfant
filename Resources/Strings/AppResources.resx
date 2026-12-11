@@ -233,6 +233,21 @@
   <data name="ContrastHigh" xml:space="preserve">
     <value>Hoch</value>
   </data>
+  <data name="SettingsColorsTitle" xml:space="preserve">
+    <value>Farben</value>
+  </data>
+  <data name="ColorsDynamic" xml:space="preserve">
+    <value>Dynamische Systemfarben (Material You)</value>
+  </data>
+  <data name="ColorsErinnerfant" xml:space="preserve">
+    <value>Erinnerfant-Blau</value>
+  </data>
+  <data name="SettingsColorsHint" xml:space="preserve">
+    <value>Die Systemfarben passen sich deinem Hintergrundbild an. Bei hohem Kontrast bleiben die kontraststarken Farben.</value>
+  </data>
+  <data name="SettingsSystemFontHintFormat" xml:space="preserve">
+    <value>Die Schrift ist in den Android-Einstellungen auf {0:P0} vergrößert. Erinnerfant berücksichtigt das automatisch, damit nichts abgeschnitten wird.</value>
+  </data>
   <data name="SettingsTextScaleTitle" xml:space="preserve">
     <value>Schriftgröße</value>
   </data>

@@ -14,13 +14,16 @@ public sealed class ChoiceGroupViewModel
     /// <param name="selected">Currently selected value.</param>
     /// <param name="choices">The available choices.</param>
     /// <param name="onSelected">Called with the value of a newly chosen option.</param>
+    /// <param name="hint">Optional localized explanation shown below the title.</param>
     public ChoiceGroupViewModel(
         string title,
         object selected,
         IEnumerable<Choice> choices,
-        Action<object> onSelected)
+        Action<object> onSelected,
+        string? hint = null)
     {
         Title = title;
+        Hint = hint;
         _onSelected = onSelected;
         Options = choices
             .Select(c => new ChoiceOptionViewModel(c, Select) { IsSelected = c.Value.Equals(selected) })
@@ -29,6 +32,12 @@ public sealed class ChoiceGroupViewModel
 
     /// <summary>Gets the localized group title.</summary>
     public string Title { get; }
+
+    /// <summary>Gets the optional localized explanation shown below the title.</summary>
+    public string? Hint { get; }
+
+    /// <summary>Gets whether <see cref="Hint"/> is shown.</summary>
+    public bool HasHint => !string.IsNullOrEmpty(Hint);
 
     /// <summary>Gets the choices.</summary>
     public IReadOnlyList<ChoiceOptionViewModel> Options { get; }

@@ -632,6 +632,51 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Farben.
+        /// </summary>
+        public static string SettingsColorsTitle {
+            get {
+                return ResourceManager.GetString("SettingsColorsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dynamische Systemfarben (Material You).
+        /// </summary>
+        public static string ColorsDynamic {
+            get {
+                return ResourceManager.GetString("ColorsDynamic", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant-Blau.
+        /// </summary>
+        public static string ColorsErinnerfant {
+            get {
+                return ResourceManager.GetString("ColorsErinnerfant", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Systemfarben passen sich deinem Hintergrundbild an. Bei hohem Kontrast bleiben die kontraststarken Farben..
+        /// </summary>
+        public static string SettingsColorsHint {
+            get {
+                return ResourceManager.GetString("SettingsColorsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Schrift ist in den Android-Einstellungen auf {0:P0} vergrößert. Erinnerfant berücksichtigt das automatisch, damit nichts abgeschnitten wird..
+        /// </summary>
+        public static string SettingsSystemFontHintFormat {
+            get {
+                return ResourceManager.GetString("SettingsSystemFontHintFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Schriftgröße.
         /// </summary>
         public static string SettingsTextScaleTitle {

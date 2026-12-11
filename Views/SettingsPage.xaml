@@ -17,6 +17,10 @@
                 <Label Text="{x:Static strings:AppResources.SettingsPreview}" />
             </Border>
 
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding SystemFontHint}"
+                   IsVisible="{Binding HasSystemFontHint}" />
+
             <VerticalStackLayout Spacing="{StaticResource SpacingL}"
                                  BindableLayout.ItemsSource="{Binding Groups}">
                 <BindableLayout.ItemTemplate>
@@ -25,6 +29,10 @@
                             <Label Style="{StaticResource SubheadlineLabel}"
                                    SemanticProperties.HeadingLevel="Level2"
                                    Text="{Binding Title}" />
+
+                            <Label Style="{StaticResource SecondaryLabel}"
+                                   Text="{Binding Hint}"
+                                   IsVisible="{Binding HasHint}" />
 
                             <VerticalStackLayout Style="{StaticResource ListLayout}"
                                                  BindableLayout.ItemsSource="{Binding Options}"

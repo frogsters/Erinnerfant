@@ -7,7 +7,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Theming.Maui;
 
 /// <summary>
-/// Applies theme, contrast, Material You colors, text size and the matching spacing by swapping resource dictionaries at runtime.
+/// Applies theme, contrast, Material You colors, text size, the matching spacing and the start page colors by swapping
+/// resource dictionaries at runtime.
 /// Styles reference the swapped keys through <c>DynamicResource</c>, so no restart is needed.
 /// </summary>
 /// <remarks>
@@ -23,6 +24,7 @@ public sealed class ThemeService : IThemeService
     private readonly ILogger<ThemeService> _logger;
     private ResourceDictionary? _palette;
     private ResourceDictionary? _sizes;
+    private ResourceDictionary? _dashboard;
     private ThemeInputs? _applied;
     private bool _initialized;
 
@@ -126,6 +128,7 @@ public sealed class ThemeService : IThemeService
             var dictionaries = app.Resources.MergedDictionaries;
             Replace(dictionaries, ref _palette, palette);
             Replace(dictionaries, ref _sizes, ScaledResources.CreateAppWide(fontScale, spacingScale, cardFontScale));
+            Replace(dictionaries, ref _dashboard, DashboardResources.Create(DashboardColors.For(inputs.Palette)));
             _applied = inputs;
 
             _systemBars.Apply(new SystemBarAppearance(colors.PageBackground, ThemeResolver.IsDark(inputs.Palette)));

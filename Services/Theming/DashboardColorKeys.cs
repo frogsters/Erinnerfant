@@ -1,0 +1,47 @@
+namespace Erinnerfant.Services.Theming;
+
+/// <summary>Resource keys of the start page colors, see <see cref="DashboardColors"/>.</summary>
+public static class DashboardColorKeys
+{
+    /// <summary>Background of the full-bleed header.</summary>
+    public const string Header = "DashboardHeader";
+
+    /// <summary>Clock and main text on the header.</summary>
+    public const string OnHeader = "OnDashboardHeader";
+
+    /// <summary>Date and weather text on the header.</summary>
+    public const string OnHeaderSecondary = "OnDashboardHeaderSecondary";
+
+    /// <summary>Red text of the compact help button.</summary>
+    public const string HelpCompactText = "DashboardHelpCompactText";
+
+    /// <summary>Flat page background of the simple view and of high contrast.</summary>
+    public const string FlatBackground = "DashboardFlatBackground";
+
+    /// <summary>Top stop of the ambient gradient.</summary>
+    public const string AmbientTop = "DashboardAmbientTop";
+
+    /// <summary>Middle stop of the ambient gradient.</summary>
+    public const string AmbientMiddle = "DashboardAmbientMiddle";
+
+    /// <summary>Bottom stop of the ambient gradient.</summary>
+    public const string AmbientBottom = "DashboardAmbientBottom";
+
+    /// <summary>Blue light wave.</summary>
+    public const string WaveCool = "DashboardWaveCool";
+
+    /// <summary>Green light wave.</summary>
+    public const string WaveFresh = "DashboardWaveFresh";
+
+    /// <summary>Warm light wave.</summary>
+    public const string WaveWarm = "DashboardWaveWarm";
+
+    /// <summary>Opacity of the light waves (a <see cref="double"/> resource).</summary>
+    public const string WaveOpacity = "DashboardWaveOpacity";
+
+    /// <summary>Line color of the place tile pictures.</summary>
+    public const string PlaceArt = "DashboardPlaceArt";
+
+    /// <summary>Brush of <see cref="Header"/> for brush-typed properties.</summary>
+    public const string HeaderBrush = "DashboardHeaderBrush";
+}

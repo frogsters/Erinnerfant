@@ -32,5 +32,6 @@ public static class PaletteResources
         }
     }
 
-    private static Color ToColor(RgbColor color) => Color.FromRgb(color.R, color.G, color.B);
+    /// <summary>Converts a framework-independent color into a MAUI color.</summary>
+    internal static Color ToColor(RgbColor color) => Color.FromRgb(color.R, color.G, color.B);
 }

@@ -32,7 +32,7 @@ public interface IListService
 
     /// <summary>
     /// Checks an entry off or unchecks it; setting the current state again has no effect.
-    /// Checking creates a recall <see cref="Event"/> with <see cref="EventSource.List"/>, unchecking removes it.
+    /// Checking creates a diary <see cref="Event"/> with <see cref="EventSource.List"/>, unchecking removes it.
     /// </summary>
     /// <param name="itemId">The entry.</param>
     /// <param name="isChecked">The new state.</param>

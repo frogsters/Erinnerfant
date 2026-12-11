@@ -3,14 +3,14 @@ using Erinnerfant.Models;
 namespace Erinnerfant.Data;
 
 /// <summary>
-/// Local persistence for events, appointments and recall tasks.
+/// Local persistence for events and appointments.
 /// </summary>
 public interface IDatabaseService
 {
     /// <summary>Inserts a new event.</summary>
     Task SaveEventAsync(Event evt);
 
-    /// <summary>Updates an existing event; its recall tasks are kept.</summary>
+    /// <summary>Updates an existing event.</summary>
     Task UpdateEventAsync(Event evt);
 
     /// <summary>Gets all events logged on the given calendar day.</summary>
@@ -32,12 +32,6 @@ public interface IDatabaseService
     /// <param name="referenceId">Id of the entity, see <see cref="Event.SourceReferenceId"/>.</param>
     Task<Event?> GetEventBySourceReferenceAsync(EventSource source, Guid referenceId);
 
-    /// <summary>Deletes an event together with all of its recall tasks.</summary>
+    /// <summary>Deletes an event.</summary>
     Task DeleteEventAsync(Guid id);
-
-    /// <summary>Inserts or updates a recall task.</summary>
-    Task SaveRecallTaskAsync(RecallTask task);
-
-    /// <summary>Gets all open recall tasks scheduled on or before <paramref name="asOf"/>, oldest first.</summary>
-    Task<IReadOnlyList<RecallTask>> GetDueRecallTasksAsync(DateTime asOf);
 }

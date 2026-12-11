@@ -2,7 +2,6 @@ using Erinnerfant.Models;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
-using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
@@ -21,10 +20,9 @@ public sealed class CallLogServiceTests : IAsyncLifetime
 
     public CallLogServiceTests()
     {
-        var recall = new RecallService(_db.Database, new RecallScheduler(), _time, NullLogger<RecallService>.Instance);
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
         _service = new CallLogService(
-            _reader, _notifications, _scheduler, _db.Calls, _db.Database, _db.People, recall, _features,
+            _reader, _notifications, _scheduler, _db.Calls, _db.Database, _db.People, _features,
             new ContactCallTracker(_db.Contacts, _db.Calls, _reader, _time, NullLogger<ContactCallTracker>.Instance),
             _time, NullLogger<CallLogService>.Instance);
     }
@@ -189,7 +187,7 @@ public sealed class CallLogServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task SaveCallNote_CreatesCallLogEventLinkedToCallAndPersonAndSchedulesRecall()
+    public async Task SaveCallNote_CreatesCallLogEventLinkedToCallAndPerson()
     {
         var primary = await AddPersonAsync("Maria", isPrimary: true);
         var anna = await AddPersonAsync("Anna");
@@ -209,11 +207,10 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         // Called 23:20 UTC, which is already the next day in the user's time zone (UTC+1).
         Assert.Equal(new DateTime(2026, 12, 12), stored.Date);
         Assert.Equal(call.TimestampUtc, stored.LoggedAtUtc);
-        Assert.Contains(await _db.Database.GetDueRecallTasksAsync(new DateTime(2027, 1, 1)), t => t.EventId == evt.Id);
     }
 
     [Fact]
-    public async Task SaveCallNote_SecondNote_ReplacesTheFirstAndKeepsOneRecall()
+    public async Task SaveCallNote_SecondNote_ReplacesTheFirstAndKeepsOneEvent()
     {
         _reader.Entries.Add(Call("1", minutesAgo: 10, contact: "Franz"));
         var call = (await _service.CheckForNewCallAsync()).Call!;
@@ -227,7 +224,7 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         Assert.Equal("Telefonat mit Franz: Arzttermin am Montag", stored?.Title);
         Assert.Equal(franz.Id, stored?.PersonId);
         Assert.Equal(franz.Id, (await _db.Calls.GetAsync(call.Id))?.PersonId);
-        Assert.Single(await _db.Database.GetDueRecallTasksAsync(new DateTime(2027, 1, 1)));
+        Assert.Single(await _db.Database.GetEventsAsync(new DateTime(2026, 1, 1), new DateTime(2027, 1, 1)));
     }
 
     [Fact]
@@ -260,7 +257,7 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         Assert.Equal(anna.Id, call.PersonId);
         Assert.Equal(Now.UtcDateTime, call.TimestampUtc);
         Assert.Null(call.NotifiedAtUtc);
-        Assert.Single(await _db.Database.GetDueRecallTasksAsync(new DateTime(2027, 1, 1)));
+        Assert.Single(await _db.Database.GetEventsAsync(new DateTime(2026, 1, 1), new DateTime(2027, 1, 1)));
     }
 
     [Fact]

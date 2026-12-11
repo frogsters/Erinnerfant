@@ -9,7 +9,7 @@ namespace Erinnerfant.Models;
 /// </remarks>
 public enum PersonRole
 {
-    /// <summary>Senior using the daily functions (log, recall, lists, calls) without access to administration.</summary>
+    /// <summary>Senior using the daily functions (log, diary, lists, calls) without access to administration.</summary>
     User = 0,
 
     /// <summary>Family member or caregiver allowed to manage settings, people, roles and PINs.</summary>

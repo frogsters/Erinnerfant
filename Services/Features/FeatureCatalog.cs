@@ -20,7 +20,7 @@ public static class FeatureCatalog
         new FeaturePackageDefinition(
             FeaturePackageNames.MemoryPlus,
             IsEnabledByDefault: true,
-            new[] { FeatureNames.Recall, FeatureNames.ListRecallEvents }),
+            new[] { FeatureNames.ListDiaryEvents }),
         new FeaturePackageDefinition(
             FeaturePackageNames.Family,
             IsEnabledByDefault: true,

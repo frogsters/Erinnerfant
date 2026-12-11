@@ -3,7 +3,6 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
-using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Calls;
@@ -34,7 +33,6 @@ public sealed class CallLogService : ICallLogService
     private readonly ICallRecordRepository _calls;
     private readonly IDatabaseService _database;
     private readonly IPersonRepository _people;
-    private readonly IRecallService _recallService;
     private readonly IFeatureFlagService _features;
     private readonly IContactCallTracker _contactCalls;
     private readonly TimeProvider _timeProvider;
@@ -50,7 +48,6 @@ public sealed class CallLogService : ICallLogService
         ICallRecordRepository calls,
         IDatabaseService database,
         IPersonRepository people,
-        IRecallService recallService,
         IFeatureFlagService features,
         IContactCallTracker contactCalls,
         TimeProvider timeProvider,
@@ -62,7 +59,6 @@ public sealed class CallLogService : ICallLogService
         _calls = calls;
         _database = database;
         _people = people;
-        _recallService = recallService;
         _features = features;
         _contactCalls = contactCalls;
         _timeProvider = timeProvider;
@@ -272,7 +268,6 @@ public sealed class CallLogService : ICallLogService
                 CreatedByPersonId = (await _people.GetPrimaryPersonAsync())?.Id ?? Guid.Empty
             };
             await _database.SaveEventAsync(evt);
-            await _recallService.ScheduleForNewEventAsync(evt);
             _logger.LogInformation("Note {EventId} on call {CallRecordId} saved", evt.Id, call.Id);
         }
 

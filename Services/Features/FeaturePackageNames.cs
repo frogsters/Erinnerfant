@@ -8,7 +8,7 @@ public static class FeaturePackageNames
     /// <summary>Daily functions: log, appointments, lists and speech input ("Basis").</summary>
     public const string Base = "Base";
 
-    /// <summary>Memory training: spaced recall and recall of checked list entries ("Gedächtnis-Plus").</summary>
+    /// <summary>Memory training: checked list entries in the diary, later the quizzes ("Gedächtnis-Plus").</summary>
     public const string MemoryPlus = "MemoryPlus";
 
     /// <summary>Family functions such as the shared device calendar, call notes, places and contact groups ("Familie").</summary>

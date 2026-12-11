@@ -2,7 +2,6 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Features;
-using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Lists;
@@ -11,15 +10,14 @@ namespace Erinnerfant.Services.Lists;
 /// Default <see cref="IListService"/> on top of <see cref="IListRepository"/>.
 /// </summary>
 /// <remarks>
-/// Checking off an entry creates an <see cref="Event"/> with <see cref="EventSource.List"/> and schedules
-/// its recall, so done errands become part of memory training. Unchecking removes that event again.
+/// Checking off an entry creates an <see cref="Event"/> with <see cref="EventSource.List"/>, so done errands
+/// appear in the diary. Unchecking removes that event again.
 /// </remarks>
 public sealed class ListService : IListService
 {
     private readonly IListRepository _repository;
     private readonly IDatabaseService _database;
     private readonly IPersonRepository _people;
-    private readonly IRecallService _recallService;
     private readonly IFeatureFlagService _features;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ListService> _logger;
@@ -31,7 +29,6 @@ public sealed class ListService : IListService
         IListRepository repository,
         IDatabaseService database,
         IPersonRepository people,
-        IRecallService recallService,
         IFeatureFlagService features,
         TimeProvider timeProvider,
         ILogger<ListService> logger)
@@ -39,7 +36,6 @@ public sealed class ListService : IListService
         _repository = repository;
         _database = database;
         _people = people;
-        _recallService = recallService;
         _features = features;
         _timeProvider = timeProvider;
         _logger = logger;
@@ -182,12 +178,12 @@ public sealed class ListService : IListService
 
     private async Task SyncListEventAsync(ListItem item)
     {
-        // The check mark is what the user asked for; memory training must never make it fail.
+        // The check mark is what the user asked for; the diary event must never make it fail.
         try
         {
             if (item.IsChecked)
             {
-                if (!_features.IsEnabled(FeatureNames.ListRecallEvents))
+                if (!_features.IsEnabled(FeatureNames.ListDiaryEvents))
                 {
                     return;
                 }
@@ -201,7 +197,7 @@ public sealed class ListService : IListService
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Updating the recall event of list item {ItemId} failed", item.Id);
+            _logger.LogError(ex, "Updating the diary event of list item {ItemId} failed", item.Id);
         }
     }
 
@@ -226,8 +222,7 @@ public sealed class ListService : IListService
         };
 
         await _database.SaveEventAsync(evt);
-        await _recallService.ScheduleForNewEventAsync(evt);
-        _logger.LogDebug("Recall event {EventId} created for list item {ItemId}", evt.Id, item.Id);
+        _logger.LogDebug("Diary event {EventId} created for list item {ItemId}", evt.Id, item.Id);
     }
 
     private async Task DeleteListEventAsync(Guid itemId)
@@ -239,7 +234,7 @@ public sealed class ListService : IListService
         }
 
         await _database.DeleteEventAsync(existing.Id);
-        _logger.LogDebug("Recall event {EventId} removed for list item {ItemId}", existing.Id, itemId);
+        _logger.LogDebug("Diary event {EventId} removed for list item {ItemId}", existing.Id, itemId);
     }
 
     private async Task<Guid> GetCurrentPersonIdAsync()

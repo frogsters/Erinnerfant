@@ -86,29 +86,6 @@ public sealed class DatabaseService : IDatabaseService
     public async Task DeleteEventAsync(Guid id)
     {
         var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
-        await db.RunInTransactionAsync(connection =>
-        {
-            connection.Table<RecallTask>().Delete(t => t.EventId == id);
-            connection.Delete<Event>(id);
-        }).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc />
-    public async Task SaveRecallTaskAsync(RecallTask task)
-    {
-        ArgumentNullException.ThrowIfNull(task);
-        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
-        await db.InsertOrReplaceAsync(task).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc />
-    public async Task<IReadOnlyList<RecallTask>> GetDueRecallTasksAsync(DateTime asOf)
-    {
-        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
-        return await db.Table<RecallTask>()
-            .Where(t => t.Result == null && t.ScheduledFor <= asOf)
-            .OrderBy(t => t.ScheduledFor)
-            .ToListAsync()
-            .ConfigureAwait(false);
+        await db.DeleteAsync<Event>(id).ConfigureAwait(false);
     }
 }

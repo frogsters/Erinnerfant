@@ -204,7 +204,6 @@ public sealed class PlaceTrackingServiceTests : IAsyncLifetime
         Assert.Equal(TrackingMode.Moving, _service.Status.Mode);
         Assert.Equal(1, Assert.Single(await _db.Places.GetClustersAsync()).VisitCount);
         Assert.Empty(await _db.Database.GetEventsForDateAsync(Start.Date));
-        Assert.Empty(await _db.Database.GetDueRecallTasksAsync(Start.AddYears(1)));
     }
 
     [Fact]

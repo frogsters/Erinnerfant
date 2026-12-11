@@ -1658,7 +1658,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Gedächtnistraining mit wiederkehrenden Erinnerungsfragen..
+        ///   Looks up a localized string similar to Gedächtnistraining: Abgehakte Listeneinträge erscheinen im Tagebuch, Quizfragen zum Alltag folgen..
         /// </summary>
         public static string FeaturePackageMemoryPlusDescription {
             get {
@@ -1748,20 +1748,11 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Erinnerungsfragen.
+        ///   Looks up a localized string similar to Abgehakte Listeneinträge ins Tagebuch.
         /// </summary>
-        public static string FeatureRecallTitle {
+        public static string FeatureListDiaryEventsTitle {
             get {
-                return ResourceManager.GetString("FeatureRecallTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Abgehakte Listeneinträge abfragen.
-        /// </summary>
-        public static string FeatureListRecallEventsTitle {
-            get {
-                return ResourceManager.GetString("FeatureListRecallEventsTitle", resourceCulture);
+                return ResourceManager.GetString("FeatureListDiaryEventsTitle", resourceCulture);
             }
         }
 

@@ -33,8 +33,8 @@ public interface ICallLogService
     Task<Person?> FindPersonAsync(string? contactName);
 
     /// <summary>
-    /// Saves what a call was about as an event linked to the call and to <paramref name="personId"/> and
-    /// schedules its recall; a second note on the same call replaces the first.
+    /// Saves what a call was about as an event linked to the call and to <paramref name="personId"/>, shown on
+    /// the call in the diary; a second note on the same call replaces the first.
     /// </summary>
     /// <param name="callRecordId">The call, see <see cref="CallRecord.Id"/>.</param>
     /// <param name="personId">The person the call was with, or <c>null</c>.</param>

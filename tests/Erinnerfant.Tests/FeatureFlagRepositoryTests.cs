@@ -16,7 +16,7 @@ public sealed class FeatureFlagRepositoryTests
         try
         {
             var legacy = new SQLiteAsyncConnection(path);
-            await legacy.CreateTablesAsync<Person, Event, Appointment, RecallTask>();
+            await legacy.CreateTablesAsync<Person, Event, Appointment>();
             await legacy.CreateTablesAsync<List, ListItem>();
             await legacy.InsertAsync(new Person { Id = personId, Name = "Maria", IsPrimaryUser = true });
             await legacy.InsertAsync(new List { Id = listId, Title = "Einkauf", Type = ListType.Shopping });

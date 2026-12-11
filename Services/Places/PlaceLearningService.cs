@@ -8,7 +8,7 @@ namespace Erinnerfant.Services.Places;
 /// <summary>
 /// Default <see cref="IPlaceLearningService"/> on top of <see cref="StayDetector"/> and <see cref="PlaceSuggestionPolicy"/>.
 /// </summary>
-/// <remarks>Only condensed data is written; nothing here creates events or recall tasks.</remarks>
+/// <remarks>Only condensed data is written; nothing here creates events.</remarks>
 public sealed class PlaceLearningService : IPlaceLearningService
 {
     private readonly ILocationHistoryRepository _history;

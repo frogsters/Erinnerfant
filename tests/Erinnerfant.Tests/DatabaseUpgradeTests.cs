@@ -56,7 +56,13 @@ public sealed class DatabaseUpgradeTests
                 Assert.Equal("Arzttermin", evt.Title);
                 Assert.Null(evt.SourceReferenceId);
                 Assert.Null(evt.PersonId);
-                Assert.Single(await database.GetDueRecallTasksAsync(day.AddDays(2)));
+                Assert.Null(evt.LoggedAtUtc);
+
+                // The spaced recall is gone (#19), but its table and rows stay untouched.
+                var connection = await provider.GetConnectionAsync();
+                Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM RecallTask"));
+                await database.DeleteEventAsync(evt.Id);
+                Assert.Empty(await database.GetEventsForDateAsync(day));
 
                 var lists = new ListRepository(provider);
                 await lists.SaveListAsync(new List { Id = Guid.NewGuid(), Title = "Einkauf", CreatedAt = day, CreatedByPersonId = personId });
@@ -87,8 +93,9 @@ public sealed class DatabaseUpgradeTests
         {
             // The 1.4 schema: every table of the current models except the ones added for places (#14).
             var legacy = new SQLiteAsyncConnection(path);
-            await legacy.CreateTablesAsync(CreateFlags.None, typeof(Person), typeof(Event), typeof(Appointment), typeof(RecallTask), typeof(List));
+            await legacy.CreateTablesAsync(CreateFlags.None, typeof(Person), typeof(Event), typeof(Appointment), typeof(List));
             await legacy.CreateTablesAsync(CreateFlags.None, typeof(ListItem), typeof(FeaturePackage), typeof(FeatureFlag), typeof(CallRecord));
+            await CreateRecallTaskTableAsync(legacy);
             await legacy.InsertAsync(new CallRecord { Id = callId, ExternalCallId = "42", ContactName = "Anna", TimestampUtc = day });
             await legacy.CloseAsync();
 
@@ -115,8 +122,9 @@ public sealed class DatabaseUpgradeTests
         {
             // The schema after the places (#14): every table of the current models except the contact tables (#18).
             var legacy = new SQLiteAsyncConnection(path);
-            await legacy.CreateTablesAsync(CreateFlags.None, typeof(Person), typeof(Event), typeof(Appointment), typeof(RecallTask), typeof(List));
+            await legacy.CreateTablesAsync(CreateFlags.None, typeof(Person), typeof(Event), typeof(Appointment), typeof(List));
             await legacy.CreateTablesAsync(CreateFlags.None, typeof(ListItem), typeof(FeaturePackage), typeof(FeatureFlag), typeof(CallRecord), typeof(Place));
+            await CreateRecallTaskTableAsync(legacy);
             await legacy.InsertAsync(new CallRecord { Id = Guid.NewGuid(), ExternalCallId = "7", PhoneNumber = "+43 664 1234567", TimestampUtc = day });
             await legacy.InsertAsync(new Place { Id = placeId, Name = "Zuhause", CreatedAtUtc = day });
             await legacy.CloseAsync();
@@ -161,5 +169,14 @@ public sealed class DatabaseUpgradeTests
         await history.AddSampleAsync(new LocationSample { Id = Guid.NewGuid(), TimestampUtc = day, Latitude = 48.2, Longitude = 16.4 });
         Assert.Single(await history.GetSamplesAsync(day, 10));
         Assert.Empty(await history.GetOpenTripsAsync());
+    }
+
+    /// <summary>Creates the table of the spaced recall removed in issue #19, as written by versions up to 1.4.</summary>
+    private static async Task CreateRecallTaskTableAsync(SQLiteAsyncConnection connection)
+    {
+        foreach (var statement in Version12Schema.Where(s => s.Contains("RecallTask", StringComparison.Ordinal)))
+        {
+            await connection.ExecuteAsync(statement);
+        }
     }
 }

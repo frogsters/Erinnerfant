@@ -31,11 +31,10 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task UpdateEventAsync_ChangesTitleAndPersonAndKeepsRecallTasks()
+    public async Task UpdateEventAsync_ChangesTitleAndPerson()
     {
         var evt = NewEvent(EventSource.CallLog, Guid.NewGuid());
         await _db.Database.SaveEventAsync(evt);
-        await _db.Database.SaveRecallTaskAsync(NewTask(evt.Id));
         var personId = Guid.NewGuid();
 
         evt.Title = "Telefonat mit Anna: Geburtstag";
@@ -45,7 +44,6 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
         var stored = await _db.Database.GetEventAsync(evt.Id);
         Assert.Equal("Telefonat mit Anna: Geburtstag", stored?.Title);
         Assert.Equal(personId, stored?.PersonId);
-        Assert.Single(await _db.Database.GetDueRecallTasksAsync(Day.AddYears(1)));
     }
 
     [Fact]
@@ -76,21 +74,17 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task DeleteEventAsync_RemovesEventAndOnlyItsRecallTasks()
+    public async Task DeleteEventAsync_RemovesOnlyThatEvent()
     {
         var removed = NewEvent(EventSource.List, Guid.NewGuid());
         var kept = NewEvent(EventSource.Manual, referenceId: null);
         await _db.Database.SaveEventAsync(removed);
         await _db.Database.SaveEventAsync(kept);
-        await _db.Database.SaveRecallTaskAsync(NewTask(removed.Id));
-        await _db.Database.SaveRecallTaskAsync(NewTask(kept.Id));
 
         await _db.Database.DeleteEventAsync(removed.Id);
 
         Assert.Null(await _db.Database.GetEventAsync(removed.Id));
         Assert.NotNull(await _db.Database.GetEventAsync(kept.Id));
-        var tasks = await _db.Database.GetDueRecallTasksAsync(Day.AddDays(1));
-        Assert.Equal(kept.Id, Assert.Single(tasks).EventId);
     }
 
     [Fact]
@@ -135,12 +129,5 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
         Title = "Ereignis",
         Source = source,
         SourceReferenceId = referenceId
-    };
-
-    private static RecallTask NewTask(Guid eventId) => new()
-    {
-        Id = Guid.NewGuid(),
-        EventId = eventId,
-        ScheduledFor = Day.AddDays(1)
     };
 }

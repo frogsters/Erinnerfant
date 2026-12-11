@@ -18,11 +18,11 @@ public static class FeatureNames
     /// <summary>Speech input with the microphone button.</summary>
     public const string VoiceInput = "VoiceInput";
 
-    /// <summary>Spaced recall of logged events.</summary>
-    public const string Recall = "Recall";
-
-    /// <summary>Checked list entries become events for spaced recall.</summary>
-    public const string ListRecallEvents = "ListRecallEvents";
+    /// <summary>
+    /// Checked list entries become events of the diary. The key dates from the former spaced recall and stays,
+    /// as it is stored; the recall feature itself ("Recall") was removed with issue #19.
+    /// </summary>
+    public const string ListDiaryEvents = "ListRecallEvents";
 
     /// <summary>Appointments read from the device calendar, e.g. a shared family calendar.</summary>
     public const string DeviceCalendar = "DeviceCalendar";

@@ -17,7 +17,6 @@ using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Places.Maui;
-using Erinnerfant.Services.Recall;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Security.Maui;
 using Erinnerfant.Services.Settings;
@@ -155,8 +154,6 @@ public static class MauiProgram
         builder.Services.AddSingleton<IThemeService, ThemeService>();
         builder.Services.AddSingleton(SpeechToText.Default);
         builder.Services.AddSingleton<ISpeechToTextService, ToolkitSpeechToTextService>();
-        builder.Services.AddSingleton<IRecallScheduler, RecallScheduler>();
-        builder.Services.AddSingleton<IRecallService, RecallService>();
         builder.Services.AddSingleton<IListService, ListService>();
         builder.Services.AddSingleton(SecureStorage.Default);
         builder.Services.AddSingleton<ISecureKeyValueStore, SecureStorageKeyValueStore>();

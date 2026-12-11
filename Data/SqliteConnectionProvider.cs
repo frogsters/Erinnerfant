@@ -10,7 +10,8 @@ namespace Erinnerfant.Data;
 /// <remarks>
 /// Tables are created with <see cref="SQLiteAsyncConnection.CreateTableAsync{T}"/>, which also adds
 /// missing columns and indexes to existing tables, so databases of older app versions are upgraded
-/// in place without data loss.
+/// in place without data loss. Tables of removed features, such as the <c>RecallTask</c> table of the spaced
+/// recall up to version 1.4, are no longer created or read but never dropped.
 /// </remarks>
 public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsyncDisposable
 {
@@ -50,7 +51,6 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<Person>().ConfigureAwait(false);
             await connection.CreateTableAsync<Event>().ConfigureAwait(false);
             await connection.CreateTableAsync<Appointment>().ConfigureAwait(false);
-            await connection.CreateTableAsync<RecallTask>().ConfigureAwait(false);
             await connection.CreateTableAsync<List>().ConfigureAwait(false);
             await connection.CreateTableAsync<ListItem>().ConfigureAwait(false);
             await connection.CreateTableAsync<FeaturePackage>().ConfigureAwait(false);

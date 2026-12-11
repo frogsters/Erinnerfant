@@ -49,8 +49,7 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
     [InlineData(FeatureNames.Appointments)]
     [InlineData(FeatureNames.Lists)]
     [InlineData(FeatureNames.VoiceInput)]
-    [InlineData(FeatureNames.Recall)]
-    [InlineData(FeatureNames.ListRecallEvents)]
+    [InlineData(FeatureNames.ListDiaryEvents)]
     [InlineData(FeatureNames.DeviceCalendar)]
     [InlineData(FeatureNames.CallLog)]
     [InlineData(FeatureNames.Places)]
@@ -110,9 +109,25 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
 
         await _service.SetPackageEnabledAsync(FeaturePackageNames.MemoryPlus, false);
 
-        Assert.False(_service.IsEnabled(FeatureNames.Recall));
-        Assert.False(_service.IsEnabled(FeatureNames.ListRecallEvents));
+        Assert.False(_service.IsEnabled(FeatureNames.ListDiaryEvents));
         Assert.True(_service.IsEnabled(FeatureNames.Lists));
+    }
+
+    [Fact]
+    public async Task StoredFlagOfTheRemovedRecall_IsIgnoredAndKept()
+    {
+        var memoryPlus = (await _db.Features.GetPackagesAsync()).Single(p => p.Name == FeaturePackageNames.MemoryPlus);
+        var connection = await _db.Provider.GetConnectionAsync();
+        await connection.InsertAsync(new FeatureFlag { Id = Guid.NewGuid(), Name = "Recall", IsEnabled = true, PackageId = memoryPlus.Id });
+
+        using var reloaded = CreateService();
+        await reloaded.InitializeAsync();
+
+        var package = reloaded.GetPackages().Single(p => p.Name == FeaturePackageNames.MemoryPlus);
+        Assert.Equal(new[] { FeatureNames.ListDiaryEvents }, package.Features.Select(f => f.Name));
+        Assert.False(reloaded.IsEnabled("Recall"));
+        Assert.True(reloaded.IsEnabled(FeatureNames.ListDiaryEvents));
+        Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM FeatureFlag WHERE Name = 'Recall'"));
     }
 
     [Fact]
@@ -135,8 +150,8 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
         var raised = 0;
         _service.FlagsChanged += (_, _) => raised++;
 
-        await _service.SetFeatureEnabledAsync(FeatureNames.Recall, false);
-        await _service.SetFeatureEnabledAsync(FeatureNames.Recall, false);
+        await _service.SetFeatureEnabledAsync(FeatureNames.ListDiaryEvents, false);
+        await _service.SetFeatureEnabledAsync(FeatureNames.ListDiaryEvents, false);
         await _service.SetPackageEnabledAsync(FeaturePackageNames.AiHelper, true);
 
         Assert.Equal(2, raised);

@@ -4,7 +4,6 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -18,7 +17,6 @@ public partial class LogEventViewModel : ViewModelBase
 
     private readonly IDatabaseService _database;
     private readonly IPersonRepository _people;
-    private readonly IRecallService _recallService;
     private readonly INavigationService _navigation;
     private readonly TimeProvider _timeProvider;
     private bool _capturedByVoice;
@@ -35,7 +33,6 @@ public partial class LogEventViewModel : ViewModelBase
     public LogEventViewModel(
         IDatabaseService database,
         IPersonRepository people,
-        IRecallService recallService,
         VoiceInputViewModel voice,
         INavigationService navigation,
         TimeProvider timeProvider,
@@ -44,7 +41,6 @@ public partial class LogEventViewModel : ViewModelBase
     {
         _database = database;
         _people = people;
-        _recallService = recallService;
         _navigation = navigation;
         _timeProvider = timeProvider;
         Voice = voice;
@@ -80,7 +76,6 @@ public partial class LogEventViewModel : ViewModelBase
         };
 
         await _database.SaveEventAsync(newEvent);
-        await _recallService.ScheduleForNewEventAsync(newEvent);
         Logger.LogInformation("Event {EventId} saved", newEvent.Id);
 
         StatusMessage = AppResources.LogEventSaved;

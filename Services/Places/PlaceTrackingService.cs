@@ -11,7 +11,7 @@ namespace Erinnerfant.Services.Places;
 /// </summary>
 /// <remarks>
 /// The tracking only runs while the feature <see cref="FeatureNames.Places"/> is enabled, the admin has
-/// switched it on and "Immer zulassen" is granted. Nothing here creates events or recall tasks.
+/// switched it on and "Immer zulassen" is granted. Nothing here creates events.
 /// </remarks>
 public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
 {

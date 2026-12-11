@@ -1,7 +1,6 @@
 using Erinnerfant.Models;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
-using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
@@ -17,9 +16,8 @@ public sealed class ListServiceTests : IAsyncLifetime
 
     public ListServiceTests()
     {
-        var recall = new RecallService(_db.Database, new RecallScheduler(), _time, NullLogger<RecallService>.Instance);
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
-        _service = new ListService(_db.Lists, _db.Database, _db.People, recall, _features, _time, NullLogger<ListService>.Instance);
+        _service = new ListService(_db.Lists, _db.Database, _db.People, _features, _time, NullLogger<ListService>.Instance);
     }
 
     public Task InitializeAsync() => _features.InitializeAsync();
@@ -160,7 +158,7 @@ public sealed class ListServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task SetItemCheckedAsync_Check_CreatesListEventWithRecallTask()
+    public async Task SetItemCheckedAsync_Check_CreatesADiaryEvent()
     {
         var person = await AddPrimaryPersonAsync();
         var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
@@ -175,15 +173,12 @@ public sealed class ListServiceTests : IAsyncLifetime
         Assert.Equal(Now.Date, evt.Date);
         Assert.Equal(Now.UtcDateTime, evt.LoggedAtUtc);
         Assert.Equal(person.Id, evt.CreatedByPersonId);
-
-        var dueTomorrow = await _db.Database.GetDueRecallTasksAsync(Now.Date.AddDays(1));
-        Assert.Equal(evt.Id, Assert.Single(dueTomorrow).EventId);
     }
 
     [Fact]
-    public async Task SetItemCheckedAsync_WithListRecallEventsDisabled_ChecksWithoutCreatingAnEvent()
+    public async Task SetItemCheckedAsync_WithListDiaryEventsDisabled_ChecksWithoutCreatingAnEvent()
     {
-        await _features.SetFeatureEnabledAsync(FeatureNames.ListRecallEvents, false);
+        await _features.SetFeatureEnabledAsync(FeatureNames.ListDiaryEvents, false);
         var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
         var item = await _service.AddItemAsync(list.Id, "Milch");
 
@@ -191,11 +186,10 @@ public sealed class ListServiceTests : IAsyncLifetime
 
         Assert.True(updated.IsChecked);
         Assert.Null(await _db.Database.GetEventBySourceReferenceAsync(EventSource.List, item.Id));
-        Assert.Empty(await _db.Database.GetDueRecallTasksAsync(Now.Date.AddDays(30)));
     }
 
     [Fact]
-    public async Task SetItemCheckedAsync_Uncheck_RemovesListEventAndItsRecallTasks()
+    public async Task SetItemCheckedAsync_Uncheck_RemovesTheListEvent()
     {
         var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
         var item = await _service.AddItemAsync(list.Id, "Milch");
@@ -204,7 +198,7 @@ public sealed class ListServiceTests : IAsyncLifetime
         await _service.SetItemCheckedAsync(item.Id, isChecked: false);
 
         Assert.Null(await _db.Database.GetEventBySourceReferenceAsync(EventSource.List, item.Id));
-        Assert.Empty(await _db.Database.GetDueRecallTasksAsync(Now.Date.AddDays(30)));
+        Assert.Empty(await _db.Database.GetEventsForDateAsync(Now.Date));
     }
 
     [Fact]
@@ -219,7 +213,6 @@ public sealed class ListServiceTests : IAsyncLifetime
         await _service.SetItemCheckedAsync(item.Id, isChecked: true);
 
         Assert.Single(await _db.Database.GetEventsForDateAsync(Now.Date));
-        Assert.Single(await _db.Database.GetDueRecallTasksAsync(Now.Date.AddDays(1)));
     }
 
     [Fact]

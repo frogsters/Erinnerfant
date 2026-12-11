@@ -576,7 +576,7 @@
     <value>Gedächtnis-Plus</value>
   </data>
   <data name="FeaturePackageMemoryPlusDescription" xml:space="preserve">
-    <value>Gedächtnistraining mit wiederkehrenden Erinnerungsfragen.</value>
+    <value>Gedächtnistraining: Abgehakte Listeneinträge erscheinen im Tagebuch, Quizfragen zum Alltag folgen.</value>
   </data>
   <data name="FeaturePackageFamilyTitle" xml:space="preserve">
     <value>Familie</value>
@@ -605,11 +605,8 @@
   <data name="FeatureVoiceInputTitle" xml:space="preserve">
     <value>Spracheingabe</value>
   </data>
-  <data name="FeatureRecallTitle" xml:space="preserve">
-    <value>Erinnerungsfragen</value>
-  </data>
-  <data name="FeatureListRecallEventsTitle" xml:space="preserve">
-    <value>Abgehakte Listeneinträge abfragen</value>
+  <data name="FeatureListDiaryEventsTitle" xml:space="preserve">
+    <value>Abgehakte Listeneinträge ins Tagebuch</value>
   </data>
   <data name="FeatureDeviceCalendarTitle" xml:space="preserve">
     <value>Termine aus dem Gerätekalender</value>

@@ -39,6 +39,7 @@ public class SettingsViewModel : ViewModelBase
                 current.Contrast,
                 new Choice[]
                 {
+                    new(AppResources.ContrastSystem, ContrastMode.System),
                     new(AppResources.ContrastNormal, ContrastMode.Normal),
                     new(AppResources.ContrastHigh, ContrastMode.High)
                 },

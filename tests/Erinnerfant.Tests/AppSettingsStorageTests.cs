@@ -34,7 +34,7 @@ public class AppSettingsStorageTests
         var stored = AppSettingsStorage.ToStoredValues(new AppSettings(TextScale: TextScale.Small, UseDynamicColors: false));
 
         Assert.Equal("System", stored["settings.theme"]);
-        Assert.Equal("Normal", stored["settings.contrast"]);
+        Assert.Equal("System", stored["settings.contrast"]);
         Assert.Equal("Small", stored["settings.textScale"]);
         Assert.Equal("false", stored["settings.dynamicColors"]);
     }

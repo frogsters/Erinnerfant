@@ -14,13 +14,17 @@ public enum ThemeMode
 }
 
 /// <summary>Contrast level of the color palette.</summary>
+/// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
 public enum ContrastMode
 {
     /// <summary>Calm palette meeting WCAG AA.</summary>
-    Normal,
+    Normal = 0,
 
     /// <summary>Maximum-contrast palette meeting WCAG AAA.</summary>
-    High
+    High = 1,
+
+    /// <summary>High contrast while the device asks for more contrast (Android accessibility settings), otherwise normal.</summary>
+    System = 2
 }
 
 /// <summary>Text size choice.</summary>
@@ -46,7 +50,7 @@ public enum TextScale
 /// User-selectable appearance settings.
 /// </summary>
 /// <param name="Theme">Light, dark or system theme.</param>
-/// <param name="Contrast">Normal or high contrast.</param>
+/// <param name="Contrast">Normal, high or device-controlled contrast. An explicit choice always wins over the device.</param>
 /// <param name="TextScale">Text size.</param>
 /// <param name="UseDynamicColors">
 /// Whether normal-contrast palettes follow the Material You wallpaper colors where the device supports them.
@@ -54,6 +58,6 @@ public enum TextScale
 /// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
-    ContrastMode Contrast = ContrastMode.Normal,
+    ContrastMode Contrast = ContrastMode.System,
     TextScale TextScale = TextScale.Normal,
     bool UseDynamicColors = true);

@@ -224,6 +224,9 @@
   <data name="SettingsContrastTitle" xml:space="preserve">
     <value>Kontrast</value>
   </data>
+  <data name="ContrastSystem" xml:space="preserve">
+    <value>Wie das Gerät</value>
+  </data>
   <data name="ContrastNormal" xml:space="preserve">
     <value>Normal</value>
   </data>

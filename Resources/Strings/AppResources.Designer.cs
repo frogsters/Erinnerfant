@@ -605,6 +605,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Wie das Gerät.
+        /// </summary>
+        public static string ContrastSystem {
+            get {
+                return ResourceManager.GetString("ContrastSystem", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Normal.
         /// </summary>
         public static string ContrastNormal {

@@ -128,40 +128,4 @@ public sealed class EmergencySettingsViewModelTests : IAsyncLifetime
         Assert.Equal(0, _dialer.PermissionRequests);
         Assert.Null((await _db.EmergencySettings.GetAsync()).EmergencyPhoneNumber);
     }
-
-    private sealed class FakeAdminSession : IAdminSessionService
-    {
-        public bool IsAdminUnlocked { get; set; } = true;
-
-        public event EventHandler? StateChanged
-        {
-            add { }
-            remove { }
-        }
-
-        public Task<bool> IsAdminPinConfiguredAsync() => Task.FromResult(true);
-
-        public Task<PinVerificationResult> UnlockAsync(string adminPin) => throw new NotSupportedException();
-
-        public Task<PinChangeResult> CreateAdminPinAndUnlockAsync(string adminPin) => throw new NotSupportedException();
-
-        public void Lock(AdminLockReason reason) => IsAdminUnlocked = false;
-    }
-
-    private sealed class FakeNavigation : INavigationService
-    {
-        public int BackCount { get; private set; }
-
-        public Task GoToAsync(string route) => Task.CompletedTask;
-
-        public Task PushAsync(string route, IDictionary<string, object>? parameters = null) => Task.CompletedTask;
-
-        public Task ReplaceAsync(string route, IDictionary<string, object>? parameters = null) => Task.CompletedTask;
-
-        public Task GoBackAsync()
-        {
-            BackCount++;
-            return Task.CompletedTask;
-        }
-    }
 }

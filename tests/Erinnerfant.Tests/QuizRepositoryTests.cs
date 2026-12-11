@@ -70,12 +70,21 @@ public sealed class QuizRepositoryTests : IAsyncDisposable
     {
         await _db.Scores.AddAbortAsync(new GameAbortEntry
         {
-            Id = Guid.NewGuid(), QuizType = QuizType.ImagePuzzle, RecordedAtUtc = Noon, LocalHourOfDay = 13, DifficultyLevel = 5,
-            AbortReason = AbortReason.TooHard, Trigger = GameAbortTrigger.EndedByUser
+            Id = Guid.NewGuid(),
+            QuizType = QuizType.ImagePuzzle,
+            RecordedAtUtc = Noon,
+            LocalHourOfDay = 13,
+            DifficultyLevel = 5,
+            AbortReason = AbortReason.TooHard,
+            Trigger = GameAbortTrigger.EndedByUser
         });
         await _db.Scores.AddAbortAsync(new GameAbortEntry
         {
-            Id = Guid.NewGuid(), QuizType = QuizType.ImagePuzzle, RecordedAtUtc = Noon.AddMinutes(1), LocalHourOfDay = 13, DifficultyLevel = 5,
+            Id = Guid.NewGuid(),
+            QuizType = QuizType.ImagePuzzle,
+            RecordedAtUtc = Noon.AddMinutes(1),
+            LocalHourOfDay = 13,
+            DifficultyLevel = 5,
             Trigger = GameAbortTrigger.ProfileSwitched
         });
 

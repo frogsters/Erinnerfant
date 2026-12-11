@@ -31,4 +31,13 @@ public static class Routes
 
     /// <summary>Sub-page showing one list with its entries.</summary>
     public const string ListDetail = "ListDetailPage";
+
+    /// <summary>Sub-page for entering or setting a four-digit PIN.</summary>
+    public const string PinEntry = "PinEntryPage";
+
+    /// <summary>Security settings: PINs, biometrics and people with roles (admin tier).</summary>
+    public const string SecuritySettings = "SecuritySettingsPage";
+
+    /// <summary>Sub-page adding or editing one person (admin tier).</summary>
+    public const string PersonEdit = "PersonEditPage";
 }

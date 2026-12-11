@@ -61,4 +61,28 @@ public static class Icons
 
     /// <summary>Sticky note, used for <c>ListType.Other</c>.</summary>
     public const string ListOther = "\uf1fc";
+
+    /// <summary>Closed lock, used for the caregiver access.</summary>
+    public const string Lock = "\ue897";
+
+    /// <summary>Logout arrow, used to end the caregiver mode.</summary>
+    public const string Logout = "\ue9ba";
+
+    /// <summary>Shield, used for security and PIN settings.</summary>
+    public const string Security = "\ue32a";
+
+    /// <summary>Backspace key.</summary>
+    public const string Backspace = "\ue14a";
+
+    /// <summary>Cross, used to clear an input.</summary>
+    public const string Close = "\ue5cd";
+
+    /// <summary>Fingerprint, used for biometric unlock.</summary>
+    public const string Fingerprint = "\ue90d";
+
+    /// <summary>Two people, used for the people of the household.</summary>
+    public const string People = "\ue7fb";
+
+    /// <summary>Person with plus sign.</summary>
+    public const string PersonAdd = "\ue7fe";
 }

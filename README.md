@@ -14,6 +14,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event and is shown with its call in the diary (see [Calls](#calls))
 - Places ("Orte", Android): the caregiver enters important places by hand; an optional background location tracking (off by default, always visible while running) learns frequently visited places and suggests them, detects car trips by Bluetooth or speed and keeps raw data for 12, 24 or 36 months (see [Places](#places))
 - Contact groups ("Kontakte", Android address book): the caregiver sorts contacts into Familie, Freunde and Bekannte and marks the closest ones with a star or a heart (icons only, never numbers); the start page then suggests a call now and then in warm words ("Du hast Mama seit drei Wochen nicht angerufen. Ruf doch mal wieder an."), based on the calls the app already knows (see [Contact Groups](#contact-groups))
+- Help button ("Hilfe rufen") on the start page: a large red button sends the current position to all admin contacts after a five-second undo window with a large **Abbrechen** button, then confirms calmly what happened; optionally the first emergency contact is called automatically. Delivery to the family needs the upcoming Erinnerfant backend; until then requests are stored on the device (see [Help Button](#help-button))
 - Senior-friendly UI: flyout menu, compact cards with touch targets of at least 48 dp, calm design
 - Settings: theme (light/dark/system), contrast (device/normal/high, WCAG AA/AAA), colors (Material You or Erinnerfant blue, Android 12+) and text size (small/normal/large/extra large), applied live and saved
 - Android 11+ UI: Material You dynamic colors with guaranteed WCAG contrast, edge-to-edge layout, respect for the system font size and high contrast, predictive back gesture (see [Appearance and Accessibility](#appearance-and-accessibility))
@@ -78,9 +79,9 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`, `SocialContact`, `ContactPhoneNumber`, `ContactGroup`, `ContactImportance`) |
-| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository`, `IPlaceRepository`, `ILocationHistoryRepository`, `IPlaceTrackingSettingsStore`, `IContactRepository` |
-| `Services/` | App services behind interfaces (data pool, lists, calls, places, contacts, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`, `SocialContact`, `ContactPhoneNumber`, `ContactGroup`, `ContactImportance`, `EmergencyAlertRecord`, `EmergencyAlertStatus`, `EmergencySettings`) |
+| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository`, `IPlaceRepository`, `ILocationHistoryRepository`, `IPlaceTrackingSettingsStore`, `IContactRepository`, `IEmergencyAlertRepository`, `IEmergencySettingsStore` |
+| `Services/` | App services behind interfaces (data pool, lists, calls, places, contacts, help button, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -90,7 +91,7 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `MicrophoneIconButton`, `TrackingStatusBanner`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
-| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor, address book); iOS/Mac Catalyst unverified |
+| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor, address book, help button location and call); iOS/Mac Catalyst unverified |
 | `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check and the location tracking in sync |
 | `tools/` | `android-smoke-test.sh`: installs and cold-starts an APK and fails on a crash |
 
@@ -182,13 +183,26 @@ Social contacts with an importance rating ([#18](https://github.com/frogsters/Er
 - **Last call (link to [#10](https://github.com/frogsters/Erinnerfant/issues/10)):** `IContactCallTracker` moves `LastCalledAtUtc` forward whenever `CallLogService` sees conversations (background check, call list, tracked calls, manual notes). Numbers are compared with `PhoneNumberMatcher` (formatting, `+43`/`0043`/`0` prefixes ignored; indexed lookup by the last seven digits, then a suffix comparison); calls without a usable number match a contact only by a unique name. The update is atomic and never moves backwards. After a sync and before reminders (at most hourly) the stored calls of the last year and the latest 500 call log entries are taken into account. Missed calls do not count.
 - **Gentle reminders** (`IContactReminderService`, `ContactReminderPolicy`): only active contacts in a group. Internal cadence: heart after one week, star after two weeks, unmarked after four weeks since the last call (or since the import if never called). The most overdue contact is shown on the start page, one at a time; the time is put in words ("einer Woche" … "längerer Zeit"), never pressure ("Ruf doch mal wieder an.").
 
+## Help Button
+
+A large red **Hilfe rufen** button on the start page for seniors who got lost or need help ([#21](https://github.com/frogsters/Erinnerfant/issues/21)), behind the feature `EmergencyHelp` in the `Base` package (on by default). It sits directly below the log action, above the diary.
+
+- **Undo first:** a tap starts a countdown ("Hilferuf wird in 5 Sekunden gesendet.") with a large **Abbrechen** button. Cancelling sends nothing and calls nobody. The window comes from `EmergencyOptions.UndoWindow` (5 s) and runs against the injected `TimeProvider`, so tests drive it without waiting. Further taps while a request runs are ignored. `EmergencyHelpViewModel` holds the steps (`Idle`, `Countdown`, `Sending`, `Done`); the page reads the countdown and the confirmation aloud for screen readers.
+- **Locate:** `IEmergencyLocationProvider` never asks for permissions and never throws.
+  - **Android** (`AndroidEmergencyLocationProvider`): asks the `LocationManager` for a fresh fix (fused provider on Android 12+, otherwise GPS or network) for at most `EmergencyOptions.LocationTimeout` (10 s), otherwise takes the newest last known position of the fused, GPS and network providers. Last known positions are also available with the screen off, and stay fresh while the place tracking ([#14](https://github.com/frogsters/Erinnerfant/issues/14)) runs. Without location permission the request goes out without a position.
+  - **iOS and other platforms** (`MauiEmergencyLocationProvider`): a fresh position can only be requested while the app is in the foreground, which it is right after the tap; in the background iOS only offers the last known position. Background refresh is deliberately not used.
+- **Notify all admins:** `IEmergencyAlertDispatcher` addresses every `Person` with `PersonRole.Admin`, stores an `EmergencyAlertRecord` (time, position with accuracy and age, recipients, status, whether a call followed) in SQLite **before** sending, and hands it to the push backend (`IEmergencyPushClient`, `HttpEmergencyPushClient`: JSON `POST emergency/alerts` with recipients, position and a map link; HTTPS only, `EmergencyPushOptions`). The result is `Sent`, `QueuedOffline` (no backend, no internet, backend temporarily unavailable), `NoRecipients` or `Failed`; nothing ever throws into the UI. Requests kept offline are sent again when the start page is opened, if they are at most one hour old (`QueuedAlertLifetime`).
+- **No push backend yet:** like the AI module, `EmergencyPushOptions.BaseAddress` is not configured in `MauiProgram`, so for now every help request ends as `QueuedOffline` and is only stored on the device; the senior is told honestly that it could not be sent yet. The admin page shows the same note. Once the backend exists, setting its address activates the delivery without code changes in callers.
+- **Optional call:** in the admin tier, **Sicherheit → Hilfe-Knopf einrichten** (`EmergencySettingsPage`, in `AdminRoutes`, mapped to `EmergencyHelp` in `FeatureRoutes`) shows who is notified and sets the first emergency contact (name, phone number validated and normalized by `EmergencyPhoneNumber`) and the switch **Ersten Notfallkontakt automatisch anrufen** (off by default, needs a number). When on, `IEmergencyDialer` calls after the request was dispatched: Android places the call directly with `CALL_PHONE` (requested when the switch is turned on) or opens the dialer with the number if the permission was denied; other platforms open the system dialer via MAUI `PhoneDialer`, which asks once more.
+- **Colors:** the palettes have their own help button colors (`Emergency`, `OnEmergency`, `EmergencyPressed`, `EmergencyStroke`): white on red with at least 4.5:1 (7:1 in high contrast) and an outline that stays visible against the page; they are part of `PaletteContrastRules` and kept unchanged by Material You.
+
 ## Security
 
 Two tiers keep the daily use by the senior apart from the administration by family members or caregivers ([#13](https://github.com/frogsters/Erinnerfant/issues/13), [#12](https://github.com/frogsters/Erinnerfant/issues/12)):
 
 | | User tier (senior) | Admin tier (caregiver) |
 |---|---|---|
-| Sees | Start (Tagebuch), Protokoll, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN, Orte, Kontakte, Funktionen |
+| Sees | Start (Tagebuch, Hilfe-Knopf), Protokoll, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN (incl. Hilfe-Knopf), Orte, Kontakte, Funktionen |
 | Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
 | Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
 | Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
@@ -207,7 +221,7 @@ Feature activation per installation ([#15](https://github.com/frogsters/Erinnerf
 
   | Package | Features | Default |
   |---------|----------|---------|
-  | `Base` (Basis) | `DailyLog`, `Appointments`, `Lists`, `VoiceInput` | on |
+  | `Base` (Basis) | `DailyLog`, `Appointments`, `Lists`, `VoiceInput`, `EmergencyHelp` | on |
   | `MemoryPlus` (Gedächtnis-Plus) | `ListRecallEvents` (constant `ListDiaryEvents`) | on |
   | `Family` (Familie) | `DeviceCalendar`, `CallLog`, `Places`, `Contacts` | on |
   | `AiHelper` (KI-Helfer) | `AiGenerateQuestions`, `AiSimplifyText`, `AiImproveSpeech`, `AiOcr` | **off** |
@@ -237,4 +251,4 @@ The AI helpers live in `Services/Ai/` and are prepared, not yet active:
 
 ## Roadmap
 
-Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: quizzes on the shared data pool of the diary, memory aids built on the collected places, functional contact groups (doctors, garages), the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).
+Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: the Erinnerfant backend that delivers help requests to the family's devices, quizzes on the shared data pool of the diary, memory aids built on the collected places, functional contact groups (doctors, garages), the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).

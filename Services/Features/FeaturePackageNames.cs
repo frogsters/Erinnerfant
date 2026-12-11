@@ -11,7 +11,7 @@ public static class FeaturePackageNames
     /// <summary>Memory training: spaced recall and recall of checked list entries ("Gedächtnis-Plus").</summary>
     public const string MemoryPlus = "MemoryPlus";
 
-    /// <summary>Family functions such as the shared device calendar ("Familie").</summary>
+    /// <summary>Family functions such as the shared device calendar, call notes and places ("Familie").</summary>
     public const string Family = "Family";
 
     /// <summary>Silent AI helpers, planned as a monthly flat-rate package ("KI-Helfer"); off by default.</summary>

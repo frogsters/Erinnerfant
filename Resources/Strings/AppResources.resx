@@ -633,7 +633,7 @@
     <value>Familie</value>
   </data>
   <data name="FeaturePackageFamilyDescription" xml:space="preserve">
-    <value>Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender und Notizen zu Telefonaten.</value>
+    <value>Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender, Notizen zu Telefonaten und wichtige Orte.</value>
   </data>
   <data name="FeaturePackageAiHelperTitle" xml:space="preserve">
     <value>KI-Helfer</value>
@@ -838,5 +838,8 @@
   </data>
   <data name="PlaceAutoFallbackNameFormat" xml:space="preserve">
     <value>Häufiger Ort {0}</value>
+  </data>
+  <data name="FeaturePlacesTitle" xml:space="preserve">
+    <value>Orte merken</value>
   </data>
 </root>

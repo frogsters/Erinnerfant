@@ -30,6 +30,9 @@ public static class FeatureNames
     /// <summary>Notes on phone calls: call log check with notification on Android, manual entry everywhere.</summary>
     public const string CallLog = "CallLog";
 
+    /// <summary>Places: manual places, automatic place detection and vehicle trips from background location tracking.</summary>
+    public const string Places = "Places";
+
     /// <summary>AI helper: generate recall questions.</summary>
     public const string AiGenerateQuestions = "AiGenerateQuestions";
 

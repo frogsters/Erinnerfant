@@ -1829,7 +1829,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender und Notizen zu Telefonaten..
+        ///   Looks up a localized string similar to Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender, Notizen zu Telefonaten und wichtige Orte..
         /// </summary>
         public static string FeaturePackageFamilyDescription {
             get {
@@ -2446,6 +2446,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string PlaceAutoFallbackNameFormat {
             get {
                 return ResourceManager.GetString("PlaceAutoFallbackNameFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte merken.
+        /// </summary>
+        public static string FeaturePlacesTitle {
+            get {
+                return ResourceManager.GetString("FeaturePlacesTitle", resourceCulture);
             }
         }
     }

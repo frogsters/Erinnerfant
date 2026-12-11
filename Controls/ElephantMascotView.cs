@@ -362,31 +362,31 @@ public sealed class ElephantMascotView : GraphicsView
             switch (mood)
             {
                 case TamagotchiMood.Happy:
-                {
-                    // Gentle dance: a small bounce with a sway, about one step per 1.2 seconds.
-                    var beat = Math.Sin(seconds * Math.PI / 0.6);
-                    return new Motion(0, -(float)Math.Abs(beat) * 4, (float)beat * 4, (float)Math.Max(0, beat) * 3, (float)beat * 2, (float)((Math.Sin(seconds * 2) + 1) / 2));
-                }
-
-                case TamagotchiMood.Sad:
-                {
-                    // Slow sigh and sway over four seconds.
-                    var breath = Math.Sin(seconds * Math.PI / 2);
-                    return new Motion(0, (float)breath * 1.2f, (float)breath * 1.5f, 0, (float)breath * 1.5f, (float)((seconds % 4) / 4));
-                }
-
-                default:
-                {
-                    // A short comic stomp at the start of every three seconds, then rest.
-                    var cycle = seconds % 3;
-                    if (cycle > 0.8)
                     {
-                        return Rest with { AccentPhase = (float)((cycle - 0.8) / 2.2) };
+                        // Gentle dance: a small bounce with a sway, about one step per 1.2 seconds.
+                        var beat = Math.Sin(seconds * Math.PI / 0.6);
+                        return new Motion(0, -(float)Math.Abs(beat) * 4, (float)beat * 4, (float)Math.Max(0, beat) * 3, (float)beat * 2, (float)((Math.Sin(seconds * 2) + 1) / 2));
                     }
 
-                    var stomp = (float)Math.Abs(Math.Sin(cycle * Math.PI / 0.4));
-                    return new Motion((float)Math.Sin(cycle * 30) * 0.8f, 0, 0, stomp * 6, 0, 0);
-                }
+                case TamagotchiMood.Sad:
+                    {
+                        // Slow sigh and sway over four seconds.
+                        var breath = Math.Sin(seconds * Math.PI / 2);
+                        return new Motion(0, (float)breath * 1.2f, (float)breath * 1.5f, 0, (float)breath * 1.5f, (float)((seconds % 4) / 4));
+                    }
+
+                default:
+                    {
+                        // A short comic stomp at the start of every three seconds, then rest.
+                        var cycle = seconds % 3;
+                        if (cycle > 0.8)
+                        {
+                            return Rest with { AccentPhase = (float)((cycle - 0.8) / 2.2) };
+                        }
+
+                        var stomp = (float)Math.Abs(Math.Sin(cycle * Math.PI / 0.4));
+                        return new Motion((float)Math.Sin(cycle * 30) * 0.8f, 0, 0, stomp * 6, 0, 0);
+                    }
             }
         }
     }

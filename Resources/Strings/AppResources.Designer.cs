@@ -1748,7 +1748,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender..
+        ///   Looks up a localized string similar to Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender und Notizen zu Telefonaten..
         /// </summary>
         public static string FeaturePackageFamilyDescription {
             get {
@@ -1924,6 +1924,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string AiStatusError {
             get {
                 return ResourceManager.GetString("AiStatusError", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Notizen zu Telefonaten.
+        /// </summary>
+        public static string FeatureCallLogTitle {
+            get {
+                return ResourceManager.GetString("FeatureCallLogTitle", resourceCulture);
             }
         }
     }

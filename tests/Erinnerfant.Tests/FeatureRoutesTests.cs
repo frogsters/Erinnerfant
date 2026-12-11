@@ -28,6 +28,8 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
     [InlineData(Routes.Lists, FeatureNames.Lists)]
     [InlineData(Routes.ListDetail, FeatureNames.Lists)]
     [InlineData(Routes.CreateList, FeatureNames.Lists)]
+    [InlineData(Routes.CallLog, FeatureNames.CallLog)]
+    [InlineData(Routes.CallNote, FeatureNames.CallLog)]
     public void FeaturePages_RequireTheirFeature(string route, string feature)
     {
         Assert.Equal(feature, FeatureRoutes.GetRequiredFeature(route));

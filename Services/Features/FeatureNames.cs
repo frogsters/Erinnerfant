@@ -27,6 +27,9 @@ public static class FeatureNames
     /// <summary>Appointments read from the device calendar, e.g. a shared family calendar.</summary>
     public const string DeviceCalendar = "DeviceCalendar";
 
+    /// <summary>Notes on phone calls: call log check with notification on Android, manual entry everywhere.</summary>
+    public const string CallLog = "CallLog";
+
     /// <summary>AI helper: generate recall questions.</summary>
     public const string AiGenerateQuestions = "AiGenerateQuestions";
 

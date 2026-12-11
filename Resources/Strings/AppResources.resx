@@ -606,7 +606,7 @@
     <value>Familie</value>
   </data>
   <data name="FeaturePackageFamilyDescription" xml:space="preserve">
-    <value>Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender.</value>
+    <value>Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender und Notizen zu Telefonaten.</value>
   </data>
   <data name="FeaturePackageAiHelperTitle" xml:space="preserve">
     <value>KI-Helfer</value>
@@ -664,5 +664,8 @@
   </data>
   <data name="AiStatusError" xml:space="preserve">
     <value>Bei den KI-Helfern ist ein Fehler aufgetreten.</value>
+  </data>
+  <data name="FeatureCallLogTitle" xml:space="preserve">
+    <value>Notizen zu Telefonaten</value>
   </data>
 </root>

@@ -52,6 +52,7 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
     [InlineData(FeatureNames.Recall)]
     [InlineData(FeatureNames.ListRecallEvents)]
     [InlineData(FeatureNames.DeviceCalendar)]
+    [InlineData(FeatureNames.CallLog)]
     public void BaseMemoryPlusAndFamilyFeatures_AreEnabledByDefault(string feature)
     {
         Assert.True(_service.IsEnabled(feature));
@@ -177,6 +178,20 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
         Assert.Contains(
             (await _db.Features.GetPackagesAsync()).SelectMany(p => p.Features),
             f => f.Name == FeatureNames.DeviceCalendar);
+    }
+
+    [Fact]
+    public async Task Initialize_AddsCallLogToADatabaseSeededBeforeIssue10()
+    {
+        var db = await _db.Provider.GetConnectionAsync();
+        await db.ExecuteAsync($"DELETE FROM {nameof(FeatureFlag)} WHERE Name = ?", FeatureNames.CallLog);
+
+        using var reloaded = CreateService();
+        await reloaded.InitializeAsync();
+
+        Assert.True(reloaded.IsEnabled(FeatureNames.CallLog));
+        var family = (await _db.Features.GetPackagesAsync()).Single(p => p.Name == FeaturePackageNames.Family);
+        Assert.Contains(family.Features, f => f.Name == FeatureNames.CallLog && f.IsEnabled);
     }
 
     [Fact]

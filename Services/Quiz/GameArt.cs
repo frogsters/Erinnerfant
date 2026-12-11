@@ -1,4 +1,5 @@
 using Erinnerfant.Models.Quiz;
+using Erinnerfant.Services.Photos;
 
 namespace Erinnerfant.Services.Quiz;
 
@@ -9,13 +10,11 @@ namespace Erinnerfant.Services.Quiz;
 /// </summary>
 public static class GameArt
 {
-    /// <summary>The built-in puzzle photos: a cottage garden, an Alpine lake and a market stand.</summary>
-    public static IReadOnlyList<string> BuiltInPuzzlePhotos { get; } =
-    [
-        "games/puzzle_garden.jpg",
-        "games/puzzle_lake.jpg",
-        "games/puzzle_market.jpg"
-    ];
+    /// <summary>
+    /// The built-in puzzle photos: the ten placeholder scenes of the photo pool (issue #34), a cottage garden, an
+    /// Alpine lake and a market stand first.
+    /// </summary>
+    public static IReadOnlyList<string> BuiltInPuzzlePhotos => BundledPhotos.PlaceholderPhotos;
 
     /// <summary>The illustrated tile of the picture puzzle in the games menu.</summary>
     public const string ImagePuzzleTile = "games/tile_puzzle.jpg";

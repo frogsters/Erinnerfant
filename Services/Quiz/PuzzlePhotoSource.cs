@@ -6,16 +6,15 @@ namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
 /// Default <see cref="IPuzzlePhotoSource"/>: collects the photos of all <see cref="IPuzzlePhotoCandidateProvider"/>s,
-/// leaves out contact photos, and takes the first of them in random order that reaches
-/// <see cref="PhotoSize.MinimumPuzzleSide"/> on both sides; without one a built-in photo is used.
+/// leaves out contact photos and picks one of the newest own photos at random; without own photos one of the offered
+/// placeholder scenes, and without any photo a built-in photo is used.
 /// </summary>
 public sealed class PuzzlePhotoSource : IPuzzlePhotoSource
 {
-    /// <summary>The most photos measured for one round, so a pool of tiny photos cannot delay the start.</summary>
-    private const int MaxProbes = 8;
+    /// <summary>How many of the newest own photos a round picks from, so the puzzle varies yet stays current.</summary>
+    internal const int OwnPhotoVariety = 5;
 
     private readonly IReadOnlyList<IPuzzlePhotoCandidateProvider> _providers;
-    private readonly IImageSizeReader _sizes;
     private readonly IRandomProvider _random;
     private readonly ILogger<PuzzlePhotoSource> _logger;
 
@@ -24,12 +23,10 @@ public sealed class PuzzlePhotoSource : IPuzzlePhotoSource
     /// </summary>
     public PuzzlePhotoSource(
         IEnumerable<IPuzzlePhotoCandidateProvider> providers,
-        IImageSizeReader sizes,
         IRandomProvider random,
         ILogger<PuzzlePhotoSource> logger)
     {
         _providers = providers.ToList();
-        _sizes = sizes;
         _random = random;
         _logger = logger;
     }
@@ -39,21 +36,11 @@ public sealed class PuzzlePhotoSource : IPuzzlePhotoSource
     {
         var roll = _random.NextDouble();
         var candidates = await GetCandidatesAsync(cancellationToken).ConfigureAwait(false);
-        if (candidates.Count > 0)
-        {
-            var start = Math.Clamp((int)(roll * candidates.Count), 0, candidates.Count - 1);
-            for (var i = 0; i < Math.Min(candidates.Count, MaxProbes); i++)
-            {
-                var candidate = candidates[(start + i) % candidates.Count];
-                var size = await _sizes.ReadAsync(candidate.Source, cancellationToken).ConfigureAwait(false);
-                if (size is { IsLargeEnoughForPuzzle: true })
-                {
-                    return candidate;
-                }
-            }
-        }
-
-        return GameArt.PickBuiltInPhoto(roll);
+        var own = candidates.Where(p => p.Kind == PuzzlePhotoKind.DiaryPhoto).Take(OwnPhotoVariety).ToList();
+        var choices = own.Count > 0 ? own : candidates.Where(p => p.Kind == PuzzlePhotoKind.BuiltIn).ToList();
+        return choices.Count > 0
+            ? choices[Math.Clamp((int)(roll * choices.Count), 0, choices.Count - 1)]
+            : GameArt.PickBuiltInPhoto(roll);
     }
 
     private async Task<IReadOnlyList<PuzzlePhoto>> GetCandidatesAsync(CancellationToken cancellationToken)

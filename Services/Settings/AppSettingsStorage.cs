@@ -45,6 +45,15 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.EnableHomeLauncher"/> (added with the kiosk mode of issue #30).</summary>
     public const string EnableHomeLauncherKey = "settings.enableHomeLauncher";
 
+    /// <summary>Key of <see cref="AppSettings.ShowTamagotchi"/> (added with the elephant of issue #31).</summary>
+    public const string ShowTamagotchiKey = "settings.showTamagotchi";
+
+    /// <summary>Key of <see cref="AppSettings.TamagotchiScene"/> (added with the elephant of issue #31).</summary>
+    public const string TamagotchiSceneKey = "settings.tamagotchiScene";
+
+    /// <summary>Key of <see cref="AppSettings.TamagotchiAllowGrumpyMood"/> (added with the elephant of issue #31).</summary>
+    public const string TamagotchiAllowGrumpyMoodKey = "settings.tamagotchiAllowGrumpyMood";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -64,7 +73,10 @@ public static class AppSettingsStorage
             [SimpleViewKey] = SettingsValueParser.ToStoredValue(settings.SimpleView),
             [HelpButtonStyleKey] = SettingsValueParser.ToStoredValue(settings.HelpButtonStyle),
             [StartInKioskModeKey] = SettingsValueParser.ToStoredValue(settings.StartInKioskMode),
-            [EnableHomeLauncherKey] = SettingsValueParser.ToStoredValue(settings.EnableHomeLauncher)
+            [EnableHomeLauncherKey] = SettingsValueParser.ToStoredValue(settings.EnableHomeLauncher),
+            [ShowTamagotchiKey] = SettingsValueParser.ToStoredValue(settings.ShowTamagotchi),
+            [TamagotchiSceneKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiScene),
+            [TamagotchiAllowGrumpyMoodKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiAllowGrumpyMood)
         };
     }
 
@@ -88,7 +100,10 @@ public static class AppSettingsStorage
             Read(read, SimpleViewKey, Defaults.SimpleView, SettingsValueParser.TryParseFlag, logger),
             Read(read, HelpButtonStyleKey, Defaults.HelpButtonStyle, SettingsValueParser.TryParse, logger),
             Read(read, StartInKioskModeKey, Defaults.StartInKioskMode, SettingsValueParser.TryParseFlag, logger),
-            Read(read, EnableHomeLauncherKey, Defaults.EnableHomeLauncher, SettingsValueParser.TryParseFlag, logger));
+            Read(read, EnableHomeLauncherKey, Defaults.EnableHomeLauncher, SettingsValueParser.TryParseFlag, logger),
+            Read(read, ShowTamagotchiKey, Defaults.ShowTamagotchi, SettingsValueParser.TryParseFlag, logger),
+            Read(read, TamagotchiSceneKey, Defaults.TamagotchiScene, SettingsValueParser.TryParse, logger),
+            Read(read, TamagotchiAllowGrumpyMoodKey, Defaults.TamagotchiAllowGrumpyMood, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

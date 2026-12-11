@@ -63,6 +63,17 @@ public enum HelpButtonStyle
     Hidden = 2
 }
 
+/// <summary>Landscape the elephant of the start page header stands in (issue #31).</summary>
+/// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
+public enum TamagotchiScene
+{
+    /// <summary>Green meadow ("Wiese").</summary>
+    Meadow = 0,
+
+    /// <summary>Warm desert ("Wüste").</summary>
+    Desert = 1
+}
+
 /// <summary>
 /// User-selectable appearance settings.
 /// </summary>
@@ -93,6 +104,14 @@ public enum HelpButtonStyle
 /// <param name="EnableHomeLauncher">
 /// Whether Erinnerfant is offered to Android as a home app (launcher) for a dedicated device (issue #30).
 /// </param>
+/// <param name="ShowTamagotchi">
+/// Whether the elephant lives in the start page header and reacts to everyday activity (issue #31); only in the normal
+/// view, never in the simple view or with high contrast.
+/// </param>
+/// <param name="TamagotchiScene">Landscape the elephant stands in (issue #31).</param>
+/// <param name="TamagotchiAllowGrumpyMood">
+/// Whether the elephant may become grumpy when neglected; off, its lowest mood is sad (issue #31).
+/// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
@@ -105,4 +124,7 @@ public sealed record AppSettings(
     bool SimpleView = false,
     HelpButtonStyle HelpButtonStyle = HelpButtonStyle.Prominent,
     bool StartInKioskMode = false,
-    bool EnableHomeLauncher = false);
+    bool EnableHomeLauncher = false,
+    bool ShowTamagotchi = true,
+    TamagotchiScene TamagotchiScene = TamagotchiScene.Meadow,
+    bool TamagotchiAllowGrumpyMood = true);

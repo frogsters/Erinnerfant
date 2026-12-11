@@ -32,12 +32,18 @@ public sealed class CalendarService : ICalendarService
     }
 
     /// <inheritdoc />
-    public async Task<IReadOnlyList<Appointment>> GetUpcomingAppointmentsAsync(
+    public Task<IReadOnlyList<Appointment>> GetUpcomingAppointmentsAsync(
         DateTime from,
         int days,
+        CancellationToken cancellationToken = default) =>
+        GetAppointmentsAsync(from, from.Date.AddDays(days), cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<Appointment>> GetAppointmentsAsync(
+        DateTime from,
+        DateTime to,
         CancellationToken cancellationToken = default)
     {
-        var to = from.Date.AddDays(days);
         var local = await _database.GetAppointmentsAsync(from, to);
 
         IReadOnlyList<Appointment>? device = null;

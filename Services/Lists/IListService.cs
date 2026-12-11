@@ -7,6 +7,9 @@ namespace Erinnerfant.Services.Lists;
 /// </summary>
 public interface IListService
 {
+    /// <summary>Largest number of entry suggestions offered while typing.</summary>
+    const int MaxSuggestionCount = 5;
+
     /// <summary>Creates a new active list owned by the primary user.</summary>
     /// <param name="title">Title; surrounding whitespace is removed.</param>
     /// <param name="type">Kind of list.</param>
@@ -36,6 +39,24 @@ public interface IListService
     /// <returns>The updated entry.</returns>
     /// <exception cref="KeyNotFoundException">The entry does not exist.</exception>
     Task<ListItem> SetItemCheckedAsync(Guid itemId, bool isChecked);
+
+    /// <summary>
+    /// Suggests entry texts for <paramref name="query"/> from entries of all lists, including finished ones.
+    /// Entries still open in the list itself are not suggested. See <see cref="ListItemSuggestionRanker"/>
+    /// for the ranking.
+    /// </summary>
+    /// <param name="listId">The list the entry is added to.</param>
+    /// <param name="query">Text typed so far; no suggestions while it is empty or whitespace.</param>
+    /// <param name="maxResults">Maximum number of suggestions, between 1 and <see cref="MaxSuggestionCount"/>.</param>
+    /// <param name="cancellationToken">Cancels the lookup, e.g. when the user keeps typing.</param>
+    /// <returns>Up to <paramref name="maxResults"/> suggestions, best first.</returns>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="maxResults"/> is out of range.</exception>
+    /// <exception cref="KeyNotFoundException">The list does not exist.</exception>
+    Task<IReadOnlyList<string>> GetItemSuggestionsAsync(
+        Guid listId,
+        string? query,
+        int maxResults = MaxSuggestionCount,
+        CancellationToken cancellationToken = default);
 
     /// <summary>Finishes a list: it becomes inactive and is hidden, but is never deleted.</summary>
     /// <exception cref="KeyNotFoundException">The list does not exist.</exception>

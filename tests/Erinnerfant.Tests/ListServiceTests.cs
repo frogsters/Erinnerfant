@@ -284,6 +284,97 @@ public sealed class ListServiceTests : IAsyncLifetime
         Assert.Null(await _service.GetListAsync(Guid.NewGuid()));
     }
 
+    [Fact]
+    public async Task GetItemSuggestionsAsync_SuggestsEntriesOfFinishedListsAndPrefersSameType()
+    {
+        var oldShopping = await _service.CreateListAsync("Alter Einkauf", ListType.Shopping);
+        await _service.AddItemAsync(oldShopping.Id, "Milchreis");
+        await _service.ArchiveListAsync(oldShopping.Id);
+        var packing = await _service.CreateListAsync("Reise", ListType.Packing);
+        await _service.AddItemAsync(packing.Id, "Milchpulver");
+        await _service.AddItemAsync(packing.Id, "Milchpulver");
+        var current = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+
+        var suggestions = await _service.GetItemSuggestionsAsync(current.Id, "milch");
+
+        Assert.Equal(new[] { "Milchreis", "Milchpulver" }, suggestions);
+    }
+
+    [Fact]
+    public async Task GetItemSuggestionsAsync_SkipsOpenEntriesOfTheListButKeepsCheckedOnes()
+    {
+        var old = await _service.CreateListAsync("Alt", ListType.Shopping);
+        await _service.AddItemAsync(old.Id, "Butter");
+        await _service.AddItemAsync(old.Id, "Buttermilch");
+        var current = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        await _service.AddItemAsync(current.Id, "butter");
+        var done = await _service.AddItemAsync(current.Id, "Buttermilch");
+        await _service.SetItemCheckedAsync(done.Id, true);
+
+        var suggestions = await _service.GetItemSuggestionsAsync(current.Id, "but");
+
+        Assert.Equal(new[] { "Buttermilch" }, suggestions);
+    }
+
+    [Fact]
+    public async Task GetItemSuggestionsAsync_ReturnsAtMostFiveByDefault()
+    {
+        var old = await _service.CreateListAsync("Alt", ListType.Shopping);
+        foreach (var text in new[] { "Apfel", "Apfelsaft", "Apfelmus", "Apfelstrudel", "Aprikosen", "Apfelessig", "Ananas" })
+        {
+            await _service.AddItemAsync(old.Id, text);
+        }
+
+        var current = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+
+        var suggestions = await _service.GetItemSuggestionsAsync(current.Id, "ap");
+
+        Assert.Equal(5, suggestions.Count);
+        Assert.DoesNotContain("Ananas", suggestions);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("  ")]
+    [InlineData(null)]
+    public async Task GetItemSuggestionsAsync_EmptyQuery_ReturnsNothing(string? query)
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        await _service.AddItemAsync(list.Id, "Milch");
+        await _service.ArchiveListAsync(list.Id);
+        var current = await _service.CreateListAsync("Neu", ListType.Shopping);
+
+        Assert.Empty(await _service.GetItemSuggestionsAsync(current.Id, query));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(6)]
+    public async Task GetItemSuggestionsAsync_MaxResultsOutOfRange_Throws(int maxResults)
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(
+            () => _service.GetItemSuggestionsAsync(list.Id, "m", maxResults));
+    }
+
+    [Fact]
+    public async Task GetItemSuggestionsAsync_UnknownList_Throws()
+    {
+        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.GetItemSuggestionsAsync(Guid.NewGuid(), "m"));
+    }
+
+    [Fact]
+    public async Task GetItemSuggestionsAsync_Cancelled_Throws()
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        using var cts = new CancellationTokenSource();
+        await cts.CancelAsync();
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(
+            () => _service.GetItemSuggestionsAsync(list.Id, "m", cancellationToken: cts.Token));
+    }
+
     private async Task<Person> AddPrimaryPersonAsync()
     {
         var person = new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true };

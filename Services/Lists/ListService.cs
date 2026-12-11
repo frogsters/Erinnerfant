@@ -134,6 +134,35 @@ public sealed class ListService : IListService
     }
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<string>> GetItemSuggestionsAsync(
+        Guid listId,
+        string? query,
+        int maxResults = IListService.MaxSuggestionCount,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxResults);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(maxResults, IListService.MaxSuggestionCount);
+
+        if (string.IsNullOrWhiteSpace(query))
+        {
+            return [];
+        }
+
+        var list = await GetExistingListAsync(listId);
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var openTexts = (await _repository.GetItemsAsync(listId))
+            .Where(i => !i.IsChecked)
+            .Select(i => i.Text);
+        cancellationToken.ThrowIfCancellationRequested();
+
+        var usage = await _repository.GetItemTextUsageAsync();
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return ListItemSuggestionRanker.Rank(usage, list.Type, query, openTexts, maxResults);
+    }
+
+    /// <inheritdoc />
     public async Task ArchiveListAsync(Guid listId)
     {
         var list = await GetExistingListAsync(listId);

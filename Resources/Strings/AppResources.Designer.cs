@@ -3213,5 +3213,77 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("FeatureContactsTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du hast {0} seit {1} nicht angerufen. Ruf doch mal wieder an..
+        /// </summary>
+        public static string ContactReminderFormat {
+            get {
+                return ResourceManager.GetString("ContactReminderFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} freut sich bestimmt über einen Anruf von dir. Ruf doch mal an..
+        /// </summary>
+        public static string ContactReminderNeverCalledFormat {
+            get {
+                return ResourceManager.GetString("ContactReminderNeverCalledFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to einer Woche.
+        /// </summary>
+        public static string ContactReminderSinceOneWeek {
+            get {
+                return ResourceManager.GetString("ContactReminderSinceOneWeek", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to zwei Wochen.
+        /// </summary>
+        public static string ContactReminderSinceTwoWeeks {
+            get {
+                return ResourceManager.GetString("ContactReminderSinceTwoWeeks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to drei Wochen.
+        /// </summary>
+        public static string ContactReminderSinceThreeWeeks {
+            get {
+                return ResourceManager.GetString("ContactReminderSinceThreeWeeks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to einem Monat.
+        /// </summary>
+        public static string ContactReminderSinceOneMonth {
+            get {
+                return ResourceManager.GetString("ContactReminderSinceOneMonth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to zwei Monaten.
+        /// </summary>
+        public static string ContactReminderSinceTwoMonths {
+            get {
+                return ResourceManager.GetString("ContactReminderSinceTwoMonths", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to längerer Zeit.
+        /// </summary>
+        public static string ContactReminderSinceLongTime {
+            get {
+                return ResourceManager.GetString("ContactReminderSinceLongTime", resourceCulture);
+            }
+        }
     }
 }

@@ -1094,4 +1094,28 @@
   <data name="FeatureContactsTitle" xml:space="preserve">
     <value>Kontaktgruppen und Anruf-Erinnerungen</value>
   </data>
+  <data name="ContactReminderFormat" xml:space="preserve">
+    <value>Du hast {0} seit {1} nicht angerufen. Ruf doch mal wieder an.</value>
+  </data>
+  <data name="ContactReminderNeverCalledFormat" xml:space="preserve">
+    <value>{0} freut sich bestimmt über einen Anruf von dir. Ruf doch mal an.</value>
+  </data>
+  <data name="ContactReminderSinceOneWeek" xml:space="preserve">
+    <value>einer Woche</value>
+  </data>
+  <data name="ContactReminderSinceTwoWeeks" xml:space="preserve">
+    <value>zwei Wochen</value>
+  </data>
+  <data name="ContactReminderSinceThreeWeeks" xml:space="preserve">
+    <value>drei Wochen</value>
+  </data>
+  <data name="ContactReminderSinceOneMonth" xml:space="preserve">
+    <value>einem Monat</value>
+  </data>
+  <data name="ContactReminderSinceTwoMonths" xml:space="preserve">
+    <value>zwei Monaten</value>
+  </data>
+  <data name="ContactReminderSinceLongTime" xml:space="preserve">
+    <value>längerer Zeit</value>
+  </data>
 </root>

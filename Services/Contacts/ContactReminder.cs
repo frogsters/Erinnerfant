@@ -1,0 +1,7 @@
+namespace Erinnerfant.Services.Contacts;
+
+/// <summary>A gentle suggestion to call a contact again.</summary>
+/// <param name="ContactId">The contact's id.</param>
+/// <param name="DisplayName">The contact's display name.</param>
+/// <param name="Text">The localized, pressure-free reminder text without numbers or intervals.</param>
+public sealed record ContactReminder(Guid ContactId, string DisplayName, string Text);

@@ -8,4 +8,11 @@ public interface ICurrentLocationProvider
     /// denied or no position could be determined. Never throws.
     /// </summary>
     Task<GeoCoordinate?> GetCurrentLocationAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Gets a position that is good enough for a regional lookup such as the weather, quickly: the last known
+    /// position if the device has one, otherwise a short fix with balanced accuracy, which also works indoors. Never
+    /// asks for location access; <c>null</c> if it is denied or no position is available. Never throws.
+    /// </summary>
+    Task<GeoCoordinate?> GetApproximateLocationAsync(CancellationToken cancellationToken = default);
 }

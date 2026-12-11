@@ -37,6 +37,22 @@ public class WeatherServiceTests
     }
 
     [Fact]
+    public async Task WithoutAnyPosition_NoRequestIsMade()
+    {
+        var handler = new StubHandler();
+        var service = new OpenMeteoWeatherService(
+            new HttpClient(handler),
+            new WeatherOptions(),
+            new StubLocation(null),
+            new FakeLocationPermissionService(),
+            new FixedTimeProvider(Now),
+            NullLogger<OpenMeteoWeatherService>.Instance);
+
+        Assert.Null(await service.GetCurrentAsync());
+        Assert.Empty(handler.Requests);
+    }
+
+    [Fact]
     public async Task OnlyACoarsePositionLeavesTheDevice()
     {
         var (service, handler) = Create();
@@ -128,7 +144,9 @@ public class WeatherServiceTests
 
     private sealed class StubLocation(GeoCoordinate? position) : ICurrentLocationProvider
     {
-        public Task<GeoCoordinate?> GetCurrentLocationAsync(CancellationToken cancellationToken = default) => Task.FromResult(position);
+        public Task<GeoCoordinate?> GetCurrentLocationAsync(CancellationToken cancellationToken = default) => throw new InvalidOperationException("The weather must not wait for an exact fix.");
+
+        public Task<GeoCoordinate?> GetApproximateLocationAsync(CancellationToken cancellationToken = default) => Task.FromResult(position);
     }
 
     private sealed class StubHandler : HttpMessageHandler

@@ -28,8 +28,12 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
     private string dateText = string.Empty;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasWeather), nameof(WeatherGlyph), nameof(TemperatureText), nameof(WeatherText), nameof(AccessibleText))]
+    [NotifyPropertyChangedFor(nameof(HasWeather), nameof(ShowWeatherBesideClock), nameof(ShowWeatherAtRight), nameof(WeatherGlyph), nameof(TemperatureText), nameof(WeatherText), nameof(AccessibleText))]
     private WeatherSnapshot? weather;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowWeatherBesideClock), nameof(ShowWeatherAtRight))]
+    private bool isWeatherBesideClock;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardHeaderViewModel"/> class.
@@ -64,6 +68,12 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
 
     /// <summary>Gets a value indicating whether a weather is known.</summary>
     public bool HasWeather => Weather is not null;
+
+    /// <summary>Gets a value indicating whether the weather is shown beside the clock (with the elephant).</summary>
+    public bool ShowWeatherBesideClock => HasWeather && IsWeatherBesideClock;
+
+    /// <summary>Gets a value indicating whether the weather is shown on the right of the large header.</summary>
+    public bool ShowWeatherAtRight => HasWeather && !IsWeatherBesideClock;
 
     /// <summary>Gets the weather icon.</summary>
     public string WeatherGlyph => Weather is null ? string.Empty : WeatherPresentation.GetGlyph(Weather);

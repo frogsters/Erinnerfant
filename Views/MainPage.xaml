@@ -64,15 +64,11 @@
                             <!-- With the elephant the weather moves beside the clock. -->
                             <HorizontalStackLayout Spacing="{DynamicResource SpacingXS}"
                                                    VerticalOptions="Center"
-                                                   IsVisible="{Binding Tamagotchi.WeatherBesideClock}">
-                                <HorizontalStackLayout Spacing="{DynamicResource SpacingXS}"
-                                                       IsVisible="{Binding Header.HasWeather}">
-                                    <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
-                                           Text="{Binding Header.WeatherGlyph}" />
-                                    <Label Style="{StaticResource DashboardHeaderTextLabel}"
-                                           VerticalOptions="Center"
-                                           Text="{Binding Header.TemperatureText}" />
-                                </HorizontalStackLayout>
+                                                   IsVisible="{Binding Header.ShowWeatherBesideClock}">
+                                <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
+                                       Text="{Binding Header.WeatherGlyph}" />
+                                <Label Style="{StaticResource DashboardCompactTimeLabel}"
+                                       Text="{Binding Header.TemperatureText}" />
                             </HorizontalStackLayout>
                         </HorizontalStackLayout>
                         <Label Style="{StaticResource DashboardHeaderDateLabel}"
@@ -80,19 +76,17 @@
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1"
                                          VerticalOptions="Center"
-                                         IsVisible="{Binding Tamagotchi.WeatherAtRight}">
-                        <VerticalStackLayout IsVisible="{Binding Header.HasWeather}">
-                            <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
-                                                   HorizontalOptions="End">
-                                <Label Style="{StaticResource DashboardWeatherIconLabel}"
-                                       Text="{Binding Header.WeatherGlyph}" />
-                                <Label Style="{StaticResource DashboardCompactTimeLabel}"
-                                       Text="{Binding Header.TemperatureText}" />
-                            </HorizontalStackLayout>
-                            <Label Style="{StaticResource DashboardHeaderTextLabel}"
-                                   HorizontalTextAlignment="End"
-                                   Text="{Binding Header.WeatherText}" />
-                        </VerticalStackLayout>
+                                         IsVisible="{Binding Header.ShowWeatherAtRight}">
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
+                                               HorizontalOptions="End">
+                            <Label Style="{StaticResource DashboardWeatherIconLabel}"
+                                   Text="{Binding Header.WeatherGlyph}" />
+                            <Label Style="{StaticResource DashboardCompactTimeLabel}"
+                                   Text="{Binding Header.TemperatureText}" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                               HorizontalTextAlignment="End"
+                               Text="{Binding Header.WeatherText}" />
                     </VerticalStackLayout>
                     <!-- The elephant stands on the horizon; a tap opens its feed overview. -->
                     <controls:ElephantMascotView x:Name="Mascot"

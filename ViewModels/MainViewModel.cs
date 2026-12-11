@@ -167,6 +167,9 @@ public partial class MainViewModel : ViewModelBase
 
         RefreshFeatures();
 
+        // The weather may wait for a position fix, so it starts first and never holds up the rest of the page.
+        var weather = Header.RefreshWeatherAsync();
+
         // Help requests kept offline are delivered as soon as the start page is opened again with internet.
         if (IsEmergencyHelpAvailable)
         {
@@ -181,7 +184,7 @@ public partial class MainViewModel : ViewModelBase
             Contacts.LoadCommand.ExecuteAsync(null),
             Places.LoadCommand.ExecuteAsync(null),
             Tamagotchi.LoadCommand.ExecuteAsync(null),
-            Header.RefreshWeatherAsync());
+            weather);
         await RefreshQuizInvitationAsync();
     });
 
@@ -198,7 +201,11 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    private void UpdateTamagotchiLayout() => Tamagotchi.UpdateLayout(Appearance.Appearance, Header.Mode);
+    private void UpdateTamagotchiLayout()
+    {
+        Tamagotchi.UpdateLayout(Appearance.Appearance, Header.Mode);
+        Header.IsWeatherBesideClock = Tamagotchi.WeatherBesideClock;
+    }
 
     private void RefreshFeatures()
     {

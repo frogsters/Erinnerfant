@@ -12,7 +12,10 @@ public sealed class WeatherOptions
     /// <summary>Gets or sets how long an outdated weather is still shown when a new request fails.</summary>
     public TimeSpan StaleLimit { get; set; } = TimeSpan.FromHours(3);
 
-    /// <summary>Gets or sets the timeout of one request.</summary>
+    /// <summary>Gets or sets the timeout of finding the position, which may take a moment on a cold start.</summary>
+    public TimeSpan LocationTimeout { get; set; } = TimeSpan.FromSeconds(20);
+
+    /// <summary>Gets or sets the timeout of the request to the weather service.</summary>
     public TimeSpan RequestTimeout { get; set; } = TimeSpan.FromSeconds(10);
 
     /// <summary>

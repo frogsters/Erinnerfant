@@ -85,6 +85,24 @@ public sealed class DashboardViewModelTests
     }
 
     [Fact]
+    public async Task Header_PlacesTheKnownWeatherBesideTheClockOrOnTheRight()
+    {
+        var header = CreateHeader(new WeatherSnapshot(3, WeatherCondition.Clear, true, Now));
+        header.IsWeatherBesideClock = true;
+        Assert.False(header.ShowWeatherBesideClock);
+
+        await header.RefreshWeatherAsync();
+
+        Assert.True(header.ShowWeatherBesideClock);
+        Assert.False(header.ShowWeatherAtRight);
+
+        header.IsWeatherBesideClock = false;
+
+        Assert.False(header.ShowWeatherBesideClock);
+        Assert.True(header.ShowWeatherAtRight);
+    }
+
+    [Fact]
     public async Task Header_LeavesTheWeatherOutWhenItFails()
     {
         var header = CreateHeader(failWeather: true);

@@ -101,15 +101,22 @@ public sealed class OpenMeteoWeatherService : IWeatherService, IDisposable
 
         try
         {
-            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            timeout.CancelAfter(_options.RequestTimeout);
-
-            if (await _location.GetCurrentLocationAsync(timeout.Token) is not { } position)
+            GeoCoordinate? position;
+            using (var locationTimeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken))
             {
+                locationTimeout.CancelAfter(_options.LocationTimeout);
+                position = await _location.GetApproximateLocationAsync(locationTimeout.Token);
+            }
+
+            if (position is not { } coordinate)
+            {
+                _logger.LogInformation("Weather skipped: no position available");
                 return null;
             }
 
-            using var response = await _http.GetAsync(BuildRequestUri(position), timeout.Token);
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(_options.RequestTimeout);
+            using var response = await _http.GetAsync(BuildRequestUri(coordinate), timeout.Token);
             if (!response.IsSuccessStatusCode)
             {
                 _logger.LogWarning("Weather request failed with {Status}", (int)response.StatusCode);

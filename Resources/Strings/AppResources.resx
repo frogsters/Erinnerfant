@@ -287,6 +287,12 @@
   <data name="ListDetailAddButton" xml:space="preserve">
     <value>Hinzufügen</value>
   </data>
+  <data name="ListDetailSuggestionsHint" xml:space="preserve">
+    <value>Vorschläge – zum Hinzufügen antippen</value>
+  </data>
+  <data name="ListDetailSuggestionAccessibleFormat" xml:space="preserve">
+    <value>{0} hinzufügen</value>
+  </data>
   <data name="ListDetailTextRequired" xml:space="preserve">
     <value>Bitte zuerst etwas eintippen oder sprechen.</value>
   </data>

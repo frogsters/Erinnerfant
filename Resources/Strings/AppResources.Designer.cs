@@ -794,6 +794,24 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Vorschläge – zum Hinzufügen antippen.
+        /// </summary>
+        public static string ListDetailSuggestionsHint {
+            get {
+                return ResourceManager.GetString("ListDetailSuggestionsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hinzufügen.
+        /// </summary>
+        public static string ListDetailSuggestionAccessibleFormat {
+            get {
+                return ResourceManager.GetString("ListDetailSuggestionAccessibleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Bitte zuerst etwas eintippen oder sprechen..
         /// </summary>
         public static string ListDetailTextRequired {

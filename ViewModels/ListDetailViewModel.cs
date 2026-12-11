@@ -15,10 +15,14 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
 {
     private const string ListIdParameter = "listId";
 
+    /// <summary>Pause after the last keystroke before suggestions are looked up, so fast typing never flickers.</summary>
+    private static readonly TimeSpan SuggestionDelay = TimeSpan.FromMilliseconds(200);
+
     private readonly IListService _listService;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
     private Guid _listId;
+    private CancellationTokenSource? _suggestionsCts;
 
     [ObservableProperty]
     private string listTitle = string.Empty;
@@ -37,6 +41,9 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
 
     [ObservableProperty]
     private string newItemText = string.Empty;
+
+    [ObservableProperty]
+    private bool hasSuggestions;
 
     [ObservableProperty]
     private string statusMessage = AppResources.ListDetailAddQuestion;
@@ -63,6 +70,9 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
 
     /// <summary>Gets the entries in list order; checked entries stay in place.</summary>
     public ObservableCollection<ListItemViewModel> Items { get; } = new();
+
+    /// <summary>Gets up to five entries used before that match the text typed so far.</summary>
+    public ObservableCollection<ItemSuggestionViewModel> Suggestions { get; } = new();
 
     /// <summary>Creates the navigation parameters that open the list <paramref name="listId"/>.</summary>
     public static IDictionary<string, object> CreateParameters(Guid listId) =>
@@ -105,15 +115,17 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
     });
 
     [RelayCommand]
-    private Task AddItemAsync() => RunSafeAsync(async () =>
+    private Task AddItemAsync() => AddAsync(NewItemText);
+
+    private Task AddAsync(string text) => RunSafeAsync(async () =>
     {
-        if (string.IsNullOrWhiteSpace(NewItemText))
+        if (string.IsNullOrWhiteSpace(text))
         {
             StatusMessage = AppResources.ListDetailTextRequired;
             return;
         }
 
-        var item = await _listService.AddItemAsync(_listId, NewItemText);
+        var item = await _listService.AddItemAsync(_listId, text);
         Items.Add(new ListItemViewModel(item, ToggleItemAsync));
         HasNoItems = false;
         NewItemText = string.Empty;
@@ -150,6 +162,67 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
         IsActive = false;
         await _navigation.GoBackAsync();
     });
+
+    partial void OnNewItemTextChanged(string value) => _ = UpdateSuggestionsAsync(value);
+
+    /// <summary>
+    /// Looks up suggestions for <paramref name="query"/> after a short pause. Every keystroke cancels the
+    /// previous lookup, so only the latest text is shown. Runs on the UI thread; failures only hide suggestions.
+    /// </summary>
+    private async Task UpdateSuggestionsAsync(string query)
+    {
+        _suggestionsCts?.Cancel();
+        if (string.IsNullOrWhiteSpace(query) || !IsActive)
+        {
+            _suggestionsCts = null;
+            ShowSuggestions([]);
+            return;
+        }
+
+        using var cts = new CancellationTokenSource();
+        _suggestionsCts = cts;
+        try
+        {
+            await Task.Delay(SuggestionDelay, cts.Token);
+            var suggestions = await _listService.GetItemSuggestionsAsync(_listId, query, cancellationToken: cts.Token);
+            if (!cts.IsCancellationRequested)
+            {
+                ShowSuggestions(suggestions);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Superseded by newer input.
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Loading entry suggestions for list {ListId} failed", _listId);
+            ShowSuggestions([]);
+        }
+        finally
+        {
+            if (ReferenceEquals(_suggestionsCts, cts))
+            {
+                _suggestionsCts = null;
+            }
+        }
+    }
+
+    private void ShowSuggestions(IReadOnlyList<string> texts)
+    {
+        if (Suggestions.Select(s => s.Text).SequenceEqual(texts, StringComparer.Ordinal))
+        {
+            return;
+        }
+
+        Suggestions.Clear();
+        foreach (var text in texts)
+        {
+            Suggestions.Add(new ItemSuggestionViewModel(text, AddAsync));
+        }
+
+        HasSuggestions = Suggestions.Count > 0;
+    }
 
     private async Task ListenAsync()
     {

@@ -698,4 +698,115 @@
   <data name="CallNoteAskButton" xml:space="preserve">
     <value>Worum ging es?</value>
   </data>
+  <data name="NavCalls" xml:space="preserve">
+    <value>Anrufe</value>
+  </data>
+  <data name="CallLogTitle" xml:space="preserve">
+    <value>Anrufe</value>
+  </data>
+  <data name="CallLogPermissionTitle" xml:space="preserve">
+    <value>Telefonate automatisch erkennen</value>
+  </data>
+  <data name="CallLogPermissionText" xml:space="preserve">
+    <value>Erinnerfant kann nach einem Telefonat nachfragen, worum es ging. Dafür braucht die App Zugriff auf die Anrufliste und auf Benachrichtigungen.</value>
+  </data>
+  <data name="CallLogPermissionButton" xml:space="preserve">
+    <value>Zugriff erlauben</value>
+  </data>
+  <data name="CallLogPermissionDenied" xml:space="preserve">
+    <value>Kein Zugriff auf die Anrufliste. Du kannst Telefonate trotzdem jederzeit selbst festhalten.</value>
+  </data>
+  <data name="CallLogNotificationsOff" xml:space="preserve">
+    <value>Benachrichtigungen sind ausgeschaltet. Erinnerfant kann deshalb nach einem Telefonat nicht nachfragen.</value>
+  </data>
+  <data name="CallLogNotificationsButton" xml:space="preserve">
+    <value>Benachrichtigungen erlauben</value>
+  </data>
+  <data name="CallLogManualOnlyHint" xml:space="preserve">
+    <value>Auf diesem Gerät kann Erinnerfant die Anrufliste nicht lesen. Halte deine Telefonate einfach selbst fest.</value>
+  </data>
+  <data name="CallLogManualButton" xml:space="preserve">
+    <value>Telefonat selbst festhalten</value>
+  </data>
+  <data name="CallLogRecentTitle" xml:space="preserve">
+    <value>Letzte Telefonate</value>
+  </data>
+  <data name="CallLogEmpty" xml:space="preserve">
+    <value>Noch keine Telefonate in der Anrufliste.</value>
+  </data>
+  <data name="CallCardNoted" xml:space="preserve">
+    <value>Schon notiert</value>
+  </data>
+  <data name="CallCardEditButton" xml:space="preserve">
+    <value>Notiz ändern</value>
+  </data>
+  <data name="CallDirectionIncoming" xml:space="preserve">
+    <value>Wurde angerufen</value>
+  </data>
+  <data name="CallDirectionOutgoing" xml:space="preserve">
+    <value>Selbst angerufen</value>
+  </data>
+  <data name="CallTimeTodayFormat" xml:space="preserve">
+    <value>Heute, {0:HH:mm}</value>
+  </data>
+  <data name="CallTimeYesterdayFormat" xml:space="preserve">
+    <value>Gestern, {0:HH:mm}</value>
+  </data>
+  <data name="CallTimeDateFormat" xml:space="preserve">
+    <value>{0:dd.MM.}, {0:HH:mm}</value>
+  </data>
+  <data name="CallCardDetailFormat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="CallNoteTitle" xml:space="preserve">
+    <value>Telefonat</value>
+  </data>
+  <data name="CallNoteManualHeadline" xml:space="preserve">
+    <value>Telefonat festhalten</value>
+  </data>
+  <data name="CallNoteQuestion" xml:space="preserve">
+    <value>Worum ging es?</value>
+  </data>
+  <data name="CallNotePlaceholder" xml:space="preserve">
+    <value>Zum Beispiel: Anna kommt am Sonntag zum Essen</value>
+  </data>
+  <data name="CallNotePersonTitle" xml:space="preserve">
+    <value>Mit wem?</value>
+  </data>
+  <data name="CallNoteOtherPerson" xml:space="preserve">
+    <value>Jemand anderes</value>
+  </data>
+  <data name="CallNoteContactPlaceholder" xml:space="preserve">
+    <value>Name, zum Beispiel Arztpraxis</value>
+  </data>
+  <data name="CallNoteDirectionTitle" xml:space="preserve">
+    <value>Wer hat angerufen?</value>
+  </data>
+  <data name="CallNoteDirectionIncoming" xml:space="preserve">
+    <value>Ich wurde angerufen</value>
+  </data>
+  <data name="CallNoteDirectionOutgoing" xml:space="preserve">
+    <value>Ich habe angerufen</value>
+  </data>
+  <data name="CallNoteExistingFormat" xml:space="preserve">
+    <value>Schon notiert: {0}</value>
+  </data>
+  <data name="CallNoteSaveButton" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="CallNoteSaved" xml:space="preserve">
+    <value>Gespeichert.</value>
+  </data>
+  <data name="CallNoteTextRequired" xml:space="preserve">
+    <value>Bitte zuerst etwas eintippen oder sprechen.</value>
+  </data>
+  <data name="CallNoteContactRequired" xml:space="preserve">
+    <value>Bitte auswählen oder eintippen, mit wem du telefoniert hast.</value>
+  </data>
+  <data name="CallNoteNotFound" xml:space="preserve">
+    <value>Dieses Telefonat gibt es nicht mehr.</value>
+  </data>
+  <data name="CallNoteVoiceRecognized" xml:space="preserve">
+    <value>Stimmt das so? Dann tippe auf „Speichern“.</value>
+  </data>
 </root>

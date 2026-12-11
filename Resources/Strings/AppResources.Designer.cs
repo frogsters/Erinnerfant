@@ -2025,5 +2025,338 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("CallNoteAskButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe.
+        /// </summary>
+        public static string NavCalls {
+            get {
+                return ResourceManager.GetString("NavCalls", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe.
+        /// </summary>
+        public static string CallLogTitle {
+            get {
+                return ResourceManager.GetString("CallLogTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonate automatisch erkennen.
+        /// </summary>
+        public static string CallLogPermissionTitle {
+            get {
+                return ResourceManager.GetString("CallLogPermissionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant kann nach einem Telefonat nachfragen, worum es ging. Dafür braucht die App Zugriff auf die Anrufliste und auf Benachrichtigungen..
+        /// </summary>
+        public static string CallLogPermissionText {
+            get {
+                return ResourceManager.GetString("CallLogPermissionText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zugriff erlauben.
+        /// </summary>
+        public static string CallLogPermissionButton {
+            get {
+                return ResourceManager.GetString("CallLogPermissionButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Zugriff auf die Anrufliste. Du kannst Telefonate trotzdem jederzeit selbst festhalten..
+        /// </summary>
+        public static string CallLogPermissionDenied {
+            get {
+                return ResourceManager.GetString("CallLogPermissionDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigungen sind ausgeschaltet. Erinnerfant kann deshalb nach einem Telefonat nicht nachfragen..
+        /// </summary>
+        public static string CallLogNotificationsOff {
+            get {
+                return ResourceManager.GetString("CallLogNotificationsOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigungen erlauben.
+        /// </summary>
+        public static string CallLogNotificationsButton {
+            get {
+                return ResourceManager.GetString("CallLogNotificationsButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf diesem Gerät kann Erinnerfant die Anrufliste nicht lesen. Halte deine Telefonate einfach selbst fest..
+        /// </summary>
+        public static string CallLogManualOnlyHint {
+            get {
+                return ResourceManager.GetString("CallLogManualOnlyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonat selbst festhalten.
+        /// </summary>
+        public static string CallLogManualButton {
+            get {
+                return ResourceManager.GetString("CallLogManualButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Telefonate.
+        /// </summary>
+        public static string CallLogRecentTitle {
+            get {
+                return ResourceManager.GetString("CallLogRecentTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Telefonate in der Anrufliste..
+        /// </summary>
+        public static string CallLogEmpty {
+            get {
+                return ResourceManager.GetString("CallLogEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schon notiert.
+        /// </summary>
+        public static string CallCardNoted {
+            get {
+                return ResourceManager.GetString("CallCardNoted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Notiz ändern.
+        /// </summary>
+        public static string CallCardEditButton {
+            get {
+                return ResourceManager.GetString("CallCardEditButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wurde angerufen.
+        /// </summary>
+        public static string CallDirectionIncoming {
+            get {
+                return ResourceManager.GetString("CallDirectionIncoming", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Selbst angerufen.
+        /// </summary>
+        public static string CallDirectionOutgoing {
+            get {
+                return ResourceManager.GetString("CallDirectionOutgoing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute, {0:HH:mm}.
+        /// </summary>
+        public static string CallTimeTodayFormat {
+            get {
+                return ResourceManager.GetString("CallTimeTodayFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gestern, {0:HH:mm}.
+        /// </summary>
+        public static string CallTimeYesterdayFormat {
+            get {
+                return ResourceManager.GetString("CallTimeYesterdayFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:dd.MM.}, {0:HH:mm}.
+        /// </summary>
+        public static string CallTimeDateFormat {
+            get {
+                return ResourceManager.GetString("CallTimeDateFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1}.
+        /// </summary>
+        public static string CallCardDetailFormat {
+            get {
+                return ResourceManager.GetString("CallCardDetailFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonat.
+        /// </summary>
+        public static string CallNoteTitle {
+            get {
+                return ResourceManager.GetString("CallNoteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonat festhalten.
+        /// </summary>
+        public static string CallNoteManualHeadline {
+            get {
+                return ResourceManager.GetString("CallNoteManualHeadline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Worum ging es?.
+        /// </summary>
+        public static string CallNoteQuestion {
+            get {
+                return ResourceManager.GetString("CallNoteQuestion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zum Beispiel: Anna kommt am Sonntag zum Essen.
+        /// </summary>
+        public static string CallNotePlaceholder {
+            get {
+                return ResourceManager.GetString("CallNotePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mit wem?.
+        /// </summary>
+        public static string CallNotePersonTitle {
+            get {
+                return ResourceManager.GetString("CallNotePersonTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jemand anderes.
+        /// </summary>
+        public static string CallNoteOtherPerson {
+            get {
+                return ResourceManager.GetString("CallNoteOtherPerson", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name, zum Beispiel Arztpraxis.
+        /// </summary>
+        public static string CallNoteContactPlaceholder {
+            get {
+                return ResourceManager.GetString("CallNoteContactPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wer hat angerufen?.
+        /// </summary>
+        public static string CallNoteDirectionTitle {
+            get {
+                return ResourceManager.GetString("CallNoteDirectionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ich wurde angerufen.
+        /// </summary>
+        public static string CallNoteDirectionIncoming {
+            get {
+                return ResourceManager.GetString("CallNoteDirectionIncoming", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ich habe angerufen.
+        /// </summary>
+        public static string CallNoteDirectionOutgoing {
+            get {
+                return ResourceManager.GetString("CallNoteDirectionOutgoing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schon notiert: {0}.
+        /// </summary>
+        public static string CallNoteExistingFormat {
+            get {
+                return ResourceManager.GetString("CallNoteExistingFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string CallNoteSaveButton {
+            get {
+                return ResourceManager.GetString("CallNoteSaveButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gespeichert..
+        /// </summary>
+        public static string CallNoteSaved {
+            get {
+                return ResourceManager.GetString("CallNoteSaved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte zuerst etwas eintippen oder sprechen..
+        /// </summary>
+        public static string CallNoteTextRequired {
+            get {
+                return ResourceManager.GetString("CallNoteTextRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte auswählen oder eintippen, mit wem du telefoniert hast..
+        /// </summary>
+        public static string CallNoteContactRequired {
+            get {
+                return ResourceManager.GetString("CallNoteContactRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dieses Telefonat gibt es nicht mehr..
+        /// </summary>
+        public static string CallNoteNotFound {
+            get {
+                return ResourceManager.GetString("CallNoteNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stimmt das so? Dann tippe auf „Speichern“..
+        /// </summary>
+        public static string CallNoteVoiceRecognized {
+            get {
+                return ResourceManager.GetString("CallNoteVoiceRecognized", resourceCulture);
+            }
+        }
     }
 }

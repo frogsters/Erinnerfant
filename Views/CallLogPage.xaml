@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.CallLogPage"
+             x:DataType="vm:CallLogViewModel"
+             Title="{x:Static strings:AppResources.CallLogTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.CallLogManualOnlyHint}"
+                   IsVisible="{Binding IsManualOnly}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding NeedsPermission}">
+                <VerticalStackLayout Style="{StaticResource ListLayout}">
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.CallLogPermissionTitle}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.CallLogPermissionText}" />
+                    <Button Text="{x:Static strings:AppResources.CallLogPermissionButton}"
+                            Command="{Binding RequestAccessCommand}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding PermissionMessage}"
+                           IsVisible="{Binding HasPermissionMessage}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding NeedsNotificationPermission}">
+                <VerticalStackLayout Style="{StaticResource ListLayout}">
+                    <Grid ColumnDefinitions="48,*" ColumnSpacing="{StaticResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.NotificationsOff}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource CardDetailLabel}"
+                               VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.CallLogNotificationsOff}" />
+                    </Grid>
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.CallLogNotificationsButton}"
+                            Command="{Binding RequestAccessCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="{x:Static strings:AppResources.CallLogManualButton}"
+                    Command="{Binding AddManualCallCommand}" />
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 IsVisible="{Binding ShowRecentCalls}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.CallLogRecentTitle}" />
+
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.CallLogEmpty}"
+                       IsVisible="{Binding HasNoCalls}" />
+
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Calls}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CallCardViewModel">
+                            <Border Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout Style="{StaticResource ListLayout}">
+                                    <Grid ColumnDefinitions="48,*"
+                                          ColumnSpacing="{StaticResource SpacingM}"
+                                          SemanticProperties.Description="{Binding AccessibleName}">
+                                        <Label Style="{StaticResource IconLabel}"
+                                               Text="{Binding Glyph}" />
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Style="{StaticResource TextGroupLayout}"
+                                                             VerticalOptions="Center">
+                                            <Label Style="{StaticResource CardTitleLabel}"
+                                                   Text="{Binding CallerName}" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding DirectionText}" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding Detail}" />
+                                            <HorizontalStackLayout Spacing="{StaticResource SpacingS}"
+                                                                   IsVisible="{Binding HasNote}">
+                                                <Label Style="{StaticResource IconLabel}"
+                                                       FontSize="{DynamicResource FontSizeSecondary}"
+                                                       Text="{x:Static res:Icons.CheckCircle}" />
+                                                <Label Style="{StaticResource CardDetailLabel}"
+                                                       Text="{x:Static strings:AppResources.CallCardNoted}" />
+                                            </HorizontalStackLayout>
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                    <Button Text="{Binding ButtonText}"
+                                            Command="{Binding OpenCommand}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

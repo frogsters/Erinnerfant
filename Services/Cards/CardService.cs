@@ -1,5 +1,6 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Demo;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Cards;
@@ -17,12 +18,24 @@ public sealed class CardService : ICardService
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CardService> _logger;
     private readonly SemaphoreSlim _publishLock = new(1, 1);
+    private readonly IDemoModeService? _demo;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CardService"/> class.
     /// </summary>
-    public CardService(ICardRepository repository, ICardAlertCoordinator alerts, TimeProvider timeProvider, ILogger<CardService> logger)
+    /// <param name="repository">The stored cards.</param>
+    /// <param name="alerts">Announces new cards.</param>
+    /// <param name="timeProvider">The clock.</param>
+    /// <param name="logger">The logger.</param>
+    /// <param name="demo">The demo mode, which shortens "Later" to seconds; without it the real duration always applies.</param>
+    public CardService(
+        ICardRepository repository,
+        ICardAlertCoordinator alerts,
+        TimeProvider timeProvider,
+        ILogger<CardService> logger,
+        IDemoModeService? demo = null)
     {
+        _demo = demo;
         _repository = repository;
         _alerts = alerts;
         _timeProvider = timeProvider;
@@ -84,7 +97,7 @@ public sealed class CardService : ICardService
     /// <inheritdoc />
     public Task ParkAsync(Guid cardId, TimeSpan? duration = null)
     {
-        var parkFor = duration ?? DefaultParkDuration;
+        var parkFor = duration ?? (_demo?.IsEnabled == true ? DemoModeTimings.CardParkDuration : DefaultParkDuration);
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(parkFor, TimeSpan.Zero, nameof(duration));
         return ChangeStatusAsync(cardId, ProactiveCardStatus.Parked, UtcNow + parkFor);
     }

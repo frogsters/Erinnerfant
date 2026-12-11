@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
@@ -24,6 +25,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly IFeatureFlagService _features;
     private readonly IQuizInvitationService _quizInvitations;
     private readonly AnchoredMenuCoordinator _menus;
+    private readonly IDemoHintCycler _demoHints;
     private bool _setupOffered;
 
     [ObservableProperty]
@@ -55,9 +57,14 @@ public partial class MainViewModel : ViewModelBase
         DashboardPlacesViewModel places,
         DashboardTamagotchiViewModel tamagotchi,
         AnchoredMenuCoordinator menus,
+        IDemoHintCycler demoHints,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
+        _demoHints = demoHints;
+
+        // The start page lives as long as the shell, so the subscription does not outlive it.
+        _demoHints.Pulse += (_, _) => MainThread.BeginInvokeOnMainThread(async () => await RefreshDemoAsync());
         TrackingIndicator = trackingIndicator;
         EmergencyHelp = emergencyHelp;
         DiaryWidget = diaryWidget;
@@ -128,12 +135,14 @@ public partial class MainViewModel : ViewModelBase
         UpdateTamagotchiLayout();
         HeadsUp.Activate();
         Header.Start();
+        _demoHints.Start();
     }
 
     /// <summary>Stops the clock, closes open menus and stops following changes when the start page is left.</summary>
     public void Deactivate()
     {
         _menus.CloseAll();
+        _demoHints.Stop();
         Tamagotchi.CloseFeedCommand.Execute(null);
         Header.Stop();
         HeadsUp.Deactivate();
@@ -198,6 +207,19 @@ public partial class MainViewModel : ViewModelBase
         {
             // The invitation is a friendly extra; the start page stays usable without it.
             Logger.LogError(ex, "Refreshing the game invitation failed");
+        }
+    }
+
+    /// <summary>Reads the elephant, its visitors and the hints again on a pulse of the demo mode (issue #33).</summary>
+    private async Task RefreshDemoAsync()
+    {
+        try
+        {
+            await Task.WhenAll(Tamagotchi.LoadCommand.ExecuteAsync(null), HeadsUp.LoadCommand.ExecuteAsync(null));
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Refreshing the start page in the demo mode failed");
         }
     }
 

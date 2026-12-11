@@ -2,6 +2,7 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
 using Erinnerfant.Services.DataPool;
+using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Proactive;
 using Erinnerfant.Services.Settings;
@@ -24,10 +25,19 @@ public sealed class TamagotchiService : ITamagotchiService
     private readonly TimeProvider _timeProvider;
     private readonly TamagotchiOptions _options;
     private readonly ILogger<TamagotchiService> _logger;
+    private readonly IDemoModeService? _demo;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="TamagotchiService"/> class.
     /// </summary>
+    /// <param name="dataPool">The everyday activity.</param>
+    /// <param name="scores">The game history.</param>
+    /// <param name="features">The enabled features.</param>
+    /// <param name="settings">The settings.</param>
+    /// <param name="timeProvider">The clock.</param>
+    /// <param name="options">The real window and targets.</param>
+    /// <param name="logger">The logger.</param>
+    /// <param name="demo">The demo mode, which switches to <see cref="TamagotchiOptions.DemoMode"/> (issue #33).</param>
     public TamagotchiService(
         IDataPoolService dataPool,
         IScoreRepository scores,
@@ -35,8 +45,10 @@ public sealed class TamagotchiService : ITamagotchiService
         ISettingsService settings,
         TimeProvider timeProvider,
         TamagotchiOptions options,
-        ILogger<TamagotchiService> logger)
+        ILogger<TamagotchiService> logger,
+        IDemoModeService? demo = null)
     {
+        _demo = demo;
         _dataPool = dataPool;
         _scores = scores;
         _features = features;
@@ -64,8 +76,9 @@ public sealed class TamagotchiService : ITamagotchiService
     public async Task<TamagotchiStatus> GetStatusAsync(CancellationToken cancellationToken = default)
     {
         var settings = _settings.Current;
+        var options = _demo?.IsEnabled == true ? TamagotchiOptions.DemoMode : _options;
         var nowUtc = _timeProvider.GetUtcNow().UtcDateTime;
-        var windowStartUtc = nowUtc - _options.Window;
+        var windowStartUtc = nowUtc - options.Window;
         var available = GetEnabledCategories();
 
         var zone = _timeProvider.LocalTimeZone;
@@ -91,7 +104,7 @@ public sealed class TamagotchiService : ITamagotchiService
             DiaryCount: entries.Count(IsDocumentedDiaryEntry),
             GameMinutes: await GetGameMinutesAsync(windowStartUtc, nowUtc, available).ConfigureAwait(false));
 
-        return TamagotchiMoodCalculator.Calculate(activity, available, _options, settings.TamagotchiAllowGrumpyMood);
+        return TamagotchiMoodCalculator.Calculate(activity, available, options, settings.TamagotchiAllowGrumpyMood);
     }
 
     private HashSet<TamagotchiCategory> GetEnabledCategories()

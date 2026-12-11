@@ -27,6 +27,19 @@ public sealed record TamagotchiOptions
     /// <summary>Gets the share of fulfillment below which the elephant becomes grumpy.</summary>
     public double SadThreshold { get; init; } = 0.25;
 
+    /// <summary>
+    /// Gets the options of the demo mode (issue #33): a window of minutes and single activities as targets, so every mood
+    /// change can be shown live.
+    /// </summary>
+    public static TamagotchiOptions DemoMode { get; } = new()
+    {
+        Window = global::Erinnerfant.Services.Demo.DemoModeTimings.TamagotchiWindow,
+        CallsTarget = 1,
+        PlacesTarget = 1,
+        DiaryTarget = 1,
+        GameMinutesTarget = 1
+    };
+
     /// <summary>Gets the target of <paramref name="category"/>.</summary>
     public double TargetOf(TamagotchiCategory category) => category switch
     {

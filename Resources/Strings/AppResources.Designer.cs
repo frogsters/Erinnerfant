@@ -3627,5 +3627,158 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("FeatureEmergencyHelpTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe rufen.
+        /// </summary>
+        public static string MainHelpButton {
+            get {
+                return ResourceManager.GetString("MainHelpButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe rufen. Nach dem Tippen bleiben ein paar Sekunden zum Abbrechen, dann geht dein Standort an deine Angehörigen..
+        /// </summary>
+        public static string MainHelpButtonDescription {
+            get {
+                return ResourceManager.GetString("MainHelpButtonDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilferuf wird in {0} Sekunden gesendet..
+        /// </summary>
+        public static string EmergencyCountdownFormat {
+            get {
+                return ResourceManager.GetString("EmergencyCountdownFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilferuf wird in 1 Sekunde gesendet..
+        /// </summary>
+        public static string EmergencyCountdownOneSecond {
+            get {
+                return ResourceManager.GetString("EmergencyCountdownOneSecond", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus Versehen gedrückt? Dann tippe auf „Abbrechen“..
+        /// </summary>
+        public static string EmergencyCountdownHint {
+            get {
+                return ResourceManager.GetString("EmergencyCountdownHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abbrechen.
+        /// </summary>
+        public static string EmergencyCancelButton {
+            get {
+                return ResourceManager.GetString("EmergencyCancelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilferuf abbrechen. Es wird nichts gesendet..
+        /// </summary>
+        public static string EmergencyCancelDescription {
+            get {
+                return ResourceManager.GetString("EmergencyCancelDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilferuf wird gesendet ….
+        /// </summary>
+        public static string EmergencySending {
+            get {
+                return ResourceManager.GetString("EmergencySending", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abgebrochen. Es wurde kein Hilferuf gesendet..
+        /// </summary>
+        public static string EmergencyCancelled {
+            get {
+                return ResourceManager.GetString("EmergencyCancelled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilferuf mit deinem Standort wurde gesendet..
+        /// </summary>
+        public static string EmergencySent {
+            get {
+                return ResourceManager.GetString("EmergencySent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilferuf wurde gesendet. Dein Standort war gerade nicht verfügbar..
+        /// </summary>
+        public static string EmergencySentWithoutLocation {
+            get {
+                return ResourceManager.GetString("EmergencySentWithoutLocation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Hilferuf ist gespeichert, konnte aber noch nicht gesendet werden. Er wird gesendet, sobald es geht..
+        /// </summary>
+        public static string EmergencyQueued {
+            get {
+                return ResourceManager.GetString("EmergencyQueued", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es ist noch niemand für Hilferufe eingerichtet. Bitte ruf jemanden an..
+        /// </summary>
+        public static string EmergencyNoRecipients {
+            get {
+                return ResourceManager.GetString("EmergencyNoRecipients", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Hilferuf konnte nicht gesendet werden. Bitte ruf jemanden an..
+        /// </summary>
+        public static string EmergencyFailed {
+            get {
+                return ResourceManager.GetString("EmergencyFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dein Notfallkontakt wird angerufen..
+        /// </summary>
+        public static string EmergencyCalling {
+            get {
+                return ResourceManager.GetString("EmergencyCalling", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to OK.
+        /// </summary>
+        public static string EmergencyDismissButton {
+            get {
+                return ResourceManager.GetString("EmergencyDismissButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweis zum Hilferuf schließen.
+        /// </summary>
+        public static string EmergencyDismissDescription {
+            get {
+                return ResourceManager.GetString("EmergencyDismissDescription", resourceCulture);
+            }
+        }
     }
 }

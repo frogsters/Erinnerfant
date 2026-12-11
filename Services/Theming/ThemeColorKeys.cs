@@ -72,6 +72,7 @@ public static class ThemeColorKeys
     {
         ["SurfaceStrokeBrush"] = SurfaceStroke,
         ["InputStrokeBrush"] = InputStroke,
-        ["PrimaryBrush"] = Primary
+        ["PrimaryBrush"] = Primary,
+        ["EmergencyStrokeBrush"] = EmergencyStroke
     };
 }

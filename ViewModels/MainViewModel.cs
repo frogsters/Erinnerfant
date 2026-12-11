@@ -11,8 +11,9 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Start page view model: the greeting, the action to log what happened, the location tracking indicator,
-/// a gentle call reminder and the diary timeline, followed by the quick actions of the enabled features.
+/// Start page view model: the greeting, the action to log what happened, the red help button, the location
+/// tracking indicator, a gentle call reminder and the diary timeline, followed by the quick actions of the
+/// enabled features.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
@@ -33,6 +34,9 @@ public partial class MainViewModel : ViewModelBase
     private bool isListsAvailable;
 
     [ObservableProperty]
+    private bool isEmergencyHelpAvailable;
+
+    [ObservableProperty]
     private string greeting = AppResources.MainGreeting;
 
     [ObservableProperty]
@@ -50,11 +54,13 @@ public partial class MainViewModel : ViewModelBase
         IFeatureFlagService features,
         TrackingIndicatorViewModel trackingIndicator,
         DiaryTimelineViewModel timeline,
+        EmergencyHelpViewModel emergencyHelp,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
         TrackingIndicator = trackingIndicator;
         Timeline = timeline;
+        EmergencyHelp = emergencyHelp;
         _people = people;
         _contactReminders = contactReminders;
         _navigation = navigation;
@@ -71,6 +77,9 @@ public partial class MainViewModel : ViewModelBase
 
     /// <summary>Gets the diary timeline showing one day at a time.</summary>
     public DiaryTimelineViewModel Timeline { get; }
+
+    /// <summary>Gets the red help button with its undo countdown and confirmation.</summary>
+    public EmergencyHelpViewModel EmergencyHelp { get; }
 
     /// <summary>Gets a value indicating whether a gentle call reminder is shown.</summary>
     public bool HasContactReminder => !string.IsNullOrEmpty(ContactReminder);
@@ -102,6 +111,12 @@ public partial class MainViewModel : ViewModelBase
 
         RefreshFeatures();
 
+        // Help requests kept offline are delivered as soon as the start page is opened again with internet.
+        if (IsEmergencyHelpAvailable)
+        {
+            await EmergencyHelp.RetryQueuedAsync();
+        }
+
         // One suggestion at a time keeps the start page calm.
         ContactReminder = (await _contactReminders.GetDueRemindersAsync(maxCount: 1)).FirstOrDefault()?.Text;
 
@@ -114,6 +129,7 @@ public partial class MainViewModel : ViewModelBase
         IsLogEventAvailable = _features.IsEnabled(FeatureNames.DailyLog);
         IsAppointmentsAvailable = _features.IsEnabled(FeatureNames.Appointments);
         IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
+        IsEmergencyHelpAvailable = _features.IsEnabled(FeatureNames.EmergencyHelp);
     }
 
     [RelayCommand]

@@ -28,7 +28,9 @@ public class DiaryMarkupTests
     [Fact]
     public void StartPage_HasDayArrowsAroundAProminentTodayButton()
     {
-        var buttons = Descendants(MainPage).Where(e => e.Name.LocalName == "Button").ToList();
+        var buttons = Descendants(MainPage)
+            .Where(e => e.Name.LocalName == "Button" && ((string?)e.Attribute("Command"))?.StartsWith("{Binding Timeline.", StringComparison.Ordinal) == true)
+            .ToList();
         var commands = buttons.Select(b => (string?)b.Attribute("Command")).ToList();
 
         Assert.Equal(

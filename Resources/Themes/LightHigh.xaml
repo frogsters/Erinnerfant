@@ -31,5 +31,6 @@
     <SolidColorBrush x:Key="SurfaceStrokeBrush" Color="#000000" />
     <SolidColorBrush x:Key="InputStrokeBrush" Color="#000000" />
     <SolidColorBrush x:Key="PrimaryBrush" Color="#0A3677" />
+    <SolidColorBrush x:Key="EmergencyStrokeBrush" Color="#8C0000" />
 
 </ResourceDictionary>

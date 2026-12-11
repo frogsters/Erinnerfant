@@ -1232,4 +1232,55 @@
   <data name="FeatureEmergencyHelpTitle" xml:space="preserve">
     <value>Hilfe-Knopf mit Standort</value>
   </data>
+  <data name="MainHelpButton" xml:space="preserve">
+    <value>Hilfe rufen</value>
+  </data>
+  <data name="MainHelpButtonDescription" xml:space="preserve">
+    <value>Hilfe rufen. Nach dem Tippen bleiben ein paar Sekunden zum Abbrechen, dann geht dein Standort an deine Angehörigen.</value>
+  </data>
+  <data name="EmergencyCountdownFormat" xml:space="preserve">
+    <value>Hilferuf wird in {0} Sekunden gesendet.</value>
+  </data>
+  <data name="EmergencyCountdownOneSecond" xml:space="preserve">
+    <value>Hilferuf wird in 1 Sekunde gesendet.</value>
+  </data>
+  <data name="EmergencyCountdownHint" xml:space="preserve">
+    <value>Aus Versehen gedrückt? Dann tippe auf „Abbrechen“.</value>
+  </data>
+  <data name="EmergencyCancelButton" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="EmergencyCancelDescription" xml:space="preserve">
+    <value>Hilferuf abbrechen. Es wird nichts gesendet.</value>
+  </data>
+  <data name="EmergencySending" xml:space="preserve">
+    <value>Hilferuf wird gesendet …</value>
+  </data>
+  <data name="EmergencyCancelled" xml:space="preserve">
+    <value>Abgebrochen. Es wurde kein Hilferuf gesendet.</value>
+  </data>
+  <data name="EmergencySent" xml:space="preserve">
+    <value>Hilferuf mit deinem Standort wurde gesendet.</value>
+  </data>
+  <data name="EmergencySentWithoutLocation" xml:space="preserve">
+    <value>Hilferuf wurde gesendet. Dein Standort war gerade nicht verfügbar.</value>
+  </data>
+  <data name="EmergencyQueued" xml:space="preserve">
+    <value>Der Hilferuf ist gespeichert, konnte aber noch nicht gesendet werden. Er wird gesendet, sobald es geht.</value>
+  </data>
+  <data name="EmergencyNoRecipients" xml:space="preserve">
+    <value>Es ist noch niemand für Hilferufe eingerichtet. Bitte ruf jemanden an.</value>
+  </data>
+  <data name="EmergencyFailed" xml:space="preserve">
+    <value>Der Hilferuf konnte nicht gesendet werden. Bitte ruf jemanden an.</value>
+  </data>
+  <data name="EmergencyCalling" xml:space="preserve">
+    <value>Dein Notfallkontakt wird angerufen.</value>
+  </data>
+  <data name="EmergencyDismissButton" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="EmergencyDismissDescription" xml:space="preserve">
+    <value>Hinweis zum Hilferuf schließen</value>
+  </data>
 </root>

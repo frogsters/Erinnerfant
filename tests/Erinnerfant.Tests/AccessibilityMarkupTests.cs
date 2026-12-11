@@ -44,6 +44,7 @@ public class AccessibilityMarkupTests
 
     [Theory]
     [InlineData("PrimaryButton")]
+    [InlineData("EmergencyButton")]
     [InlineData("PinKeyButton")]
     [InlineData("ListItemBorder")]
     [InlineData("OptionBorder")]

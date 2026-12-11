@@ -650,4 +650,19 @@
   <data name="FeatureAiOcrTitle" xml:space="preserve">
     <value>Text auf Fotos erkennen</value>
   </data>
+  <data name="AiStatusDisabled" xml:space="preserve">
+    <value>Die KI-Helfer sind ausgeschaltet.</value>
+  </data>
+  <data name="AiStatusOffline" xml:space="preserve">
+    <value>Keine Internetverbindung. Die KI-Helfer brauchen Internet.</value>
+  </data>
+  <data name="AiStatusUnavailable" xml:space="preserve">
+    <value>Der Erinnerfant-Server ist gerade nicht erreichbar. Bitte später noch einmal versuchen.</value>
+  </data>
+  <data name="AiStatusNotYetAvailable" xml:space="preserve">
+    <value>Die KI-Helfer sind vorbereitet, aber noch nicht verfügbar.</value>
+  </data>
+  <data name="AiStatusError" xml:space="preserve">
+    <value>Bei den KI-Helfern ist ein Fehler aufgetreten.</value>
+  </data>
 </root>

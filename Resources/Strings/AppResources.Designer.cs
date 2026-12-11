@@ -1881,5 +1881,50 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("FeatureAiOcrTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die KI-Helfer sind ausgeschaltet..
+        /// </summary>
+        public static string AiStatusDisabled {
+            get {
+                return ResourceManager.GetString("AiStatusDisabled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Internetverbindung. Die KI-Helfer brauchen Internet..
+        /// </summary>
+        public static string AiStatusOffline {
+            get {
+                return ResourceManager.GetString("AiStatusOffline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant-Server ist gerade nicht erreichbar. Bitte später noch einmal versuchen..
+        /// </summary>
+        public static string AiStatusUnavailable {
+            get {
+                return ResourceManager.GetString("AiStatusUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die KI-Helfer sind vorbereitet, aber noch nicht verfügbar..
+        /// </summary>
+        public static string AiStatusNotYetAvailable {
+            get {
+                return ResourceManager.GetString("AiStatusNotYetAvailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bei den KI-Helfern ist ein Fehler aufgetreten..
+        /// </summary>
+        public static string AiStatusError {
+            get {
+                return ResourceManager.GetString("AiStatusError", resourceCulture);
+            }
+        }
     }
 }

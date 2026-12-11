@@ -47,6 +47,14 @@ public partial class StartupSafetyTests
         "AndroidContactPermissionService"
     };
 
+    /// <summary>The periodic worker for proactive hints (#22) with its producer and its platform scheduler.</summary>
+    public static TheoryData<string> ProactiveWorkerServices => new()
+    {
+        "ProactiveWorkerService",
+        "ContactReminderCardProducer",
+        "AndroidProactiveWorkerScheduler"
+    };
+
     /// <summary>The help button services, created with the start page, and their platform implementations.</summary>
     public static TheoryData<string> EmergencyServices => new()
     {
@@ -92,6 +100,38 @@ public partial class StartupSafetyTests
         var parameters = ConstructorParameterTypes($"{type}.cs", type);
 
         Assert.All(parameters, parameter => Assert.Matches(NonUiDependency(), parameter));
+    }
+
+    [Theory]
+    [MemberData(nameof(ProactiveWorkerServices))]
+    public void ProactiveWorkerServices_OnlyDependOnInterfacesOptionsAndTheClock(string type)
+    {
+        var parameters = ConstructorParameterTypes($"{type}.cs", type);
+
+        Assert.All(parameters, parameter => Assert.Matches(NonUiDependency(), parameter));
+    }
+
+    [Fact]
+    public void AccessCoordinator_OnlyGetsTheSchedulerOfTheProactiveWorker()
+    {
+        var parameters = ConstructorParameterTypes("AppAccessCoordinator.cs", "AppAccessCoordinator");
+
+        Assert.Contains("IProactiveWorkerScheduler", parameters);
+        Assert.DoesNotContain("IProactiveWorkerService", parameters);
+        Assert.DoesNotContain("ICardService", parameters);
+    }
+
+    [Fact]
+    public void ProactiveWorker_IsRegisteredOnceWithItsSchedulerForAndroidAndOtherPlatforms()
+    {
+        var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IProactiveWorkerService, ProactiveWorkerService>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IProactiveCardProducer, ContactReminderCardProducer>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IProactiveDeliveryRepository, ProactiveDeliveryRepository>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton\(new ProactiveWorkerOptions\(\)\)"));
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IProactiveWorkerScheduler,").Count);
+        Assert.DoesNotContain("ContactReminderCardPublisher", program, StringComparison.Ordinal);
     }
 
     [Theory]

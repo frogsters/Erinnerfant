@@ -2,6 +2,7 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Places;
+using Erinnerfant.Services.Proactive;
 using Erinnerfant.Services.Security;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
@@ -15,7 +16,8 @@ namespace Erinnerfant;
 /// unavailable, locks the admin tier when the app goes to the background and shows the optional
 /// user-tier lock screen on start and on return from the background. It also opens the call note page
 /// requested by the "Worum ging es?" notification once the shell is shown and unlocked, and keeps the
-/// location tracking in line with the feature, the switch and the permissions.
+/// location tracking in line with the feature, the switch and the permissions. It schedules the periodic worker for
+/// proactive hints and runs it on start and on return from the background.
 /// </summary>
 public sealed class AppAccessCoordinator
 {
@@ -25,6 +27,7 @@ public sealed class AppAccessCoordinator
     private readonly ICallLogService _callLog;
     private readonly IPendingCallNoteCoordinator _pendingCallNotes;
     private readonly IPlaceTrackingService _placeTracking;
+    private readonly IProactiveWorkerScheduler _proactiveScheduler;
     private readonly IServiceProvider _services;
     private readonly ILogger<AppAccessCoordinator> _logger;
     private AppShell? _shell;
@@ -47,6 +50,7 @@ public sealed class AppAccessCoordinator
         ICallLogService callLog,
         IPendingCallNoteCoordinator pendingCallNotes,
         IPlaceTrackingService placeTracking,
+        IProactiveWorkerScheduler proactiveScheduler,
         IServiceProvider services,
         ILogger<AppAccessCoordinator> logger)
     {
@@ -56,6 +60,7 @@ public sealed class AppAccessCoordinator
         _callLog = callLog;
         _pendingCallNotes = pendingCallNotes;
         _placeTracking = placeTracking;
+        _proactiveScheduler = proactiveScheduler;
         _services = services;
         _logger = logger;
 
@@ -118,11 +123,30 @@ public sealed class AppAccessCoordinator
         // Never throws; runs alongside the UI because recording finished stays may take a while.
         _ = _placeTracking.SyncTrackingAsync();
 
+        _proactiveScheduler.Schedule();
+        _ = RunProactiveWorkerAsync();
+
         await MainThread.InvokeOnMainThreadAsync(async () =>
         {
             await SyncLockScreenAsync();
             await OpenPendingCallNoteAsync();
         });
+    }
+
+    /// <summary>
+    /// Runs the proactive worker once. It is resolved only now, never at construction, so the card system it depends on
+    /// is not created while the <see cref="App"/> constructor runs (see issue #16).
+    /// </summary>
+    private async Task RunProactiveWorkerAsync()
+    {
+        try
+        {
+            await _services.GetRequiredService<IProactiveWorkerService>().RunAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Running the proactive worker failed");
+        }
     }
 
     private void OnShellNavigating(object? sender, ShellNavigatingEventArgs e)
@@ -157,6 +181,7 @@ public sealed class AppAccessCoordinator
 
         // Picks up permissions granted or withdrawn in the system settings meanwhile.
         _ = _placeTracking.SyncTrackingAsync();
+        _ = RunProactiveWorkerAsync();
         try
         {
             await _userLock.LockIfEnabledAsync();

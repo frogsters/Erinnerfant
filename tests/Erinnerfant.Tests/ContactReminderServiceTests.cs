@@ -43,6 +43,7 @@ public sealed class ContactReminderServiceTests : IAsyncLifetime
 
         Assert.Equal(new[] { "Mama", "Anna" }, reminders.Select(r => r.DisplayName));
         Assert.Equal("Du hast Mama seit drei Wochen nicht angerufen. Ruf doch mal wieder an.", reminders[0].Text);
+        Assert.Equal(22.0 / 7, reminders[0].OverdueRatio, precision: 6);
         Assert.Single(await _service.GetDueRemindersAsync(maxCount: 1));
     }
 

@@ -21,6 +21,7 @@ using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Places.Maui;
+using Erinnerfant.Services.Proactive;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Security.Maui;
 using Erinnerfant.Services.Settings;
@@ -174,7 +175,18 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<ICardAlertCoordinator, CardAlertCoordinator>();
         builder.Services.AddSingleton<ICardService, CardService>();
-        builder.Services.AddSingleton<IContactReminderCardPublisher, ContactReminderCardPublisher>();
+
+        // Periodic worker for proactive hints (#22): producers in priority order, delivered only through the card system.
+        builder.Services.AddSingleton(new ProactiveWorkerOptions());
+        builder.Services.AddSingleton<IRandomProvider, SystemRandomProvider>();
+        builder.Services.AddSingleton<IProactiveDeliveryRepository, ProactiveDeliveryRepository>();
+        builder.Services.AddSingleton<IProactiveCardProducer, ContactReminderCardProducer>();
+        builder.Services.AddSingleton<IProactiveWorkerService, ProactiveWorkerService>();
+#if ANDROID
+        builder.Services.AddSingleton<IProactiveWorkerScheduler, Platforms.Android.Services.Proactive.AndroidProactiveWorkerScheduler>();
+#else
+        builder.Services.AddSingleton<IProactiveWorkerScheduler, UnsupportedProactiveWorkerScheduler>();
+#endif
 
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();

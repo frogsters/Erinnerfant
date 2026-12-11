@@ -61,7 +61,7 @@ public sealed class ContactReminderService : IContactReminderService
 
             return ContactReminderPolicy.SelectDue(await _contacts.GetContactsAsync(), now)
                 .Take(maxCount)
-                .Select(c => new ContactReminder(c.Id, c.DisplayName, ContactReminderPolicy.GetText(c, now), c.PhotoUri))
+                .Select(c => new ContactReminder(c.Id, c.DisplayName, ContactReminderPolicy.GetText(c, now), c.PhotoUri, ContactReminderPolicy.GetOverdueRatio(c, now) ?? 1))
                 .ToList();
         }
         catch (Exception ex) when (ex is not OperationCanceledException)

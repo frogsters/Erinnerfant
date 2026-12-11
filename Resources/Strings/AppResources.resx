@@ -1550,4 +1550,10 @@
   <data name="CardActionsHint" xml:space="preserve">
     <value>Tippen oder lange drücken für weitere Möglichkeiten.</value>
   </data>
+  <data name="ContactReminderAgainFormat" xml:space="preserve">
+    <value>Heute schon wieder an {0} gedacht? Ein kurzer Anruf macht bestimmt Freude.</value>
+  </data>
+  <data name="ContactReminderAgainAltFormat" xml:space="preserve">
+    <value>{0} freut sich sicher, schon wieder von dir zu hören. Ruf doch kurz an.</value>
+  </data>
 </root>

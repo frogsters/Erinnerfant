@@ -47,6 +47,9 @@ public sealed record DataPoolEntry
     /// <summary>Gets the direction of a call; <c>null</c> for other kinds.</summary>
     public CallDirection? CallDirection { get; init; }
 
+    /// <summary>Gets a value indicating whether a call was entered manually, so its length is unknown.</summary>
+    public bool IsManualCall { get; init; }
+
     /// <summary>Gets the symbol of a visited place; <c>null</c> for other kinds.</summary>
     public PlaceIcon? PlaceIcon { get; init; }
 

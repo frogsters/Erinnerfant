@@ -5,4 +5,5 @@ namespace Erinnerfant.Services.Contacts;
 /// <param name="DisplayName">The contact's display name.</param>
 /// <param name="Text">The localized, pressure-free reminder text without numbers or intervals.</param>
 /// <param name="PhotoUri">URI of the contact photo, or <c>null</c>.</param>
-public sealed record ContactReminder(Guid ContactId, string DisplayName, string Text, string? PhotoUri = null);
+/// <param name="OverdueRatio">How far the contact is past its cadence, e.g. <c>1.5</c>; weights the rotation (issue #22).</param>
+public sealed record ContactReminder(Guid ContactId, string DisplayName, string Text, string? PhotoUri = null, double OverdueRatio = 1);

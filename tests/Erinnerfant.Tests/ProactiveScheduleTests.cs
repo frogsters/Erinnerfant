@@ -1,0 +1,75 @@
+using Erinnerfant.Services.Proactive;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>Quiet hours and the global budget of the periodic worker (issue #22).</summary>
+public class ProactiveScheduleTests
+{
+    private static readonly ProactiveWorkerOptions Options = new();
+    private static readonly DateTime DayStart = new(2026, 12, 10, 23, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime Now = new(2026, 12, 11, 13, 0, 0, DateTimeKind.Utc);
+
+    [Fact]
+    public void Defaults_FollowTheConcept()
+    {
+        Assert.InRange(Options.Interval, TimeSpan.FromMinutes(30), TimeSpan.FromMinutes(60));
+        Assert.Equal(new TimeOnly(21, 0), Options.QuietHoursStart);
+        Assert.Equal(new TimeOnly(8, 0), Options.QuietHoursEnd);
+        Assert.Equal(1, Options.MaxPerHour);
+        Assert.InRange(Options.MaxPerDay, 3, 4);
+    }
+
+    [Theory]
+    [InlineData(21, 0, true)]
+    [InlineData(23, 30, true)]
+    [InlineData(0, 0, true)]
+    [InlineData(7, 59, true)]
+    [InlineData(8, 0, false)]
+    [InlineData(12, 0, false)]
+    [InlineData(20, 59, false)]
+    public void QuietHours_RunFromNineInTheEveningToEightInTheMorning(int hour, int minute, bool expected)
+    {
+        Assert.Equal(expected, ProactiveSchedule.IsQuietTime(new TimeOnly(hour, minute), Options));
+    }
+
+    [Fact]
+    public void QuietHours_WithinOneDay_AreSupportedToo()
+    {
+        var lunch = Options with { QuietHoursStart = new TimeOnly(12, 0), QuietHoursEnd = new TimeOnly(14, 0) };
+
+        Assert.True(ProactiveSchedule.IsQuietTime(new TimeOnly(13, 0), lunch));
+        Assert.False(ProactiveSchedule.IsQuietTime(new TimeOnly(14, 0), lunch));
+        Assert.False(ProactiveSchedule.IsQuietTime(new TimeOnly(22, 0), lunch));
+    }
+
+    [Fact]
+    public void Budget_WithoutDeliveries_IsOne()
+    {
+        Assert.Equal(1, ProactiveSchedule.GetRemainingBudget(Now, DayStart, [], Options));
+    }
+
+    [Fact]
+    public void Budget_AllowsOnlyOneHintPerHour()
+    {
+        Assert.Equal(0, ProactiveSchedule.GetRemainingBudget(Now, DayStart, [Now.AddMinutes(-59)], Options));
+        Assert.Equal(1, ProactiveSchedule.GetRemainingBudget(Now, DayStart, [Now.AddMinutes(-60)], Options));
+    }
+
+    [Fact]
+    public void Budget_AllowsAtMostFourHintsPerDay()
+    {
+        var four = Enumerable.Range(1, 4).Select(h => Now.AddHours(-h * 2)).ToList();
+        var three = four.Skip(1).ToList();
+
+        Assert.Equal(0, ProactiveSchedule.GetRemainingBudget(Now, DayStart, four, Options));
+        Assert.Equal(1, ProactiveSchedule.GetRemainingBudget(Now, DayStart, three, Options));
+    }
+
+    [Fact]
+    public void Budget_CountsOnlyTheCurrentLocalDay()
+    {
+        var yesterday = Enumerable.Range(1, 4).Select(h => DayStart.AddHours(-h)).ToList();
+
+        Assert.Equal(1, ProactiveSchedule.GetRemainingBudget(Now, DayStart, yesterday, Options));
+    }
+}

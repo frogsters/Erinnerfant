@@ -4581,5 +4581,23 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("CardActionsHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute schon wieder an {0} gedacht? Ein kurzer Anruf macht bestimmt Freude..
+        /// </summary>
+        public static string ContactReminderAgainFormat {
+            get {
+                return ResourceManager.GetString("ContactReminderAgainFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} freut sich sicher, schon wieder von dir zu hören. Ruf doch kurz an..
+        /// </summary>
+        public static string ContactReminderAgainAltFormat {
+            get {
+                return ResourceManager.GetString("ContactReminderAgainAltFormat", resourceCulture);
+            }
+        }
     }
 }

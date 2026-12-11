@@ -1,7 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Cards;
+using Erinnerfant.Services.Proactive;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -17,7 +17,7 @@ public partial class DiaryViewModel : ViewModelBase
 
     private const string DayQueryFormat = "yyyy-MM-dd";
 
-    private readonly IContactReminderCardPublisher _contactReminderCards;
+    private readonly IProactiveWorkerService _proactiveWorker;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DiaryViewModel"/> class.
@@ -25,13 +25,13 @@ public partial class DiaryViewModel : ViewModelBase
     public DiaryViewModel(
         DiaryTimelineViewModel timeline,
         CardFeedViewModel cards,
-        IContactReminderCardPublisher contactReminderCards,
+        IProactiveWorkerService proactiveWorker,
         ILogger<DiaryViewModel> logger)
         : base(logger)
     {
         Timeline = timeline;
         Cards = cards;
-        _contactReminderCards = contactReminderCards;
+        _proactiveWorker = proactiveWorker;
     }
 
     /// <summary>Gets the diary timeline showing one day at a time.</summary>
@@ -71,12 +71,14 @@ public partial class DiaryViewModel : ViewModelBase
     /// <summary>Stops following card changes when the page is left.</summary>
     public void Deactivate() => Cards.Deactivate();
 
-    /// <summary>Publishes the due call reminders as cards, then loads the card feed and the shown day of the timeline.</summary>
+    /// <summary>
+    /// Lets the periodic worker deliver due hints within its budget, then loads the card feed and the shown day of the timeline.
+    /// </summary>
     [RelayCommand]
     private async Task LoadAsync()
     {
-        // The publisher never throws, and feed and timeline handle their own errors, so a failing part never hides the others.
-        await _contactReminderCards.PublishDueAsync();
+        // The worker never throws, and feed and timeline handle their own errors, so a failing part never hides the others.
+        await _proactiveWorker.RunAsync();
         await Cards.LoadCommand.ExecuteAsync(null);
         await Timeline.LoadCommand.ExecuteAsync(null);
     }

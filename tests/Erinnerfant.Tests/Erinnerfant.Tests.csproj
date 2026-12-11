@@ -20,6 +20,7 @@
     <Compile Include="..\..\Services\Emergency\*.cs" Link="Linked\Services\Emergency\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Lists\*.cs" Link="Linked\Services\Lists\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Places\*.cs" Link="Linked\Services\Places\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Proactive\*.cs" Link="Linked\Services\Proactive\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Security\*.cs" Link="Linked\Services\Security\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Features\*.cs" Link="Linked\Services\Features\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Calendar\*.cs" Link="Linked\Services\Calendar\%(Filename)%(Extension)" />
@@ -51,7 +52,8 @@
     <None Include="..\..\Platforms\Android\AndroidManifest.xml" Link="Markup\Android\AndroidManifest.xml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Platforms\Android\Resources\values\styles.xml" Link="Markup\Android\styles.xml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\AppShell.xaml;..\..\AppShell.xaml.cs" Link="Markup\Shell\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\App.xaml.cs;..\..\MauiProgram.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\App.xaml.cs;..\..\MauiProgram.cs;..\..\AppAccessCoordinator.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Services\Proactive\ProactiveWorkerService.cs;..\..\Services\Proactive\ContactReminderCardProducer.cs;..\..\Platforms\Android\Services\Proactive\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Theming\Maui\*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Places\PlaceTrackingService.cs;..\..\Services\Places\PlaceLearningService.cs;..\..\Services\Places\DriveTripRecorder.cs;..\..\Services\Places\RawDataRetentionService.cs;..\..\Services\Places\Maui\*.cs;..\..\Platforms\Android\Services\Places\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Calls\CallLogService.cs;..\..\Services\Contacts\Contact*Service.cs;..\..\Services\Contacts\ContactCallTracker.cs;..\..\Data\ContactRepository.cs;..\..\Platforms\Android\Services\Contacts\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

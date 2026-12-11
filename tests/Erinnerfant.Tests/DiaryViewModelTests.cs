@@ -2,6 +2,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Contacts;
+using Erinnerfant.Services.Proactive;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -26,8 +27,10 @@ public sealed class DiaryViewModelTests : IAsyncLifetime
         _cards = new CardService(new InMemoryCardRepository(), _alerts, time, NullLogger<CardService>.Instance);
         var feed = new CardFeedViewModel(
             _cards, _alerts, new FakePhoneCallLauncher(), new FakeNavigation(), new FakeDialogService(), new InlineUiDispatcher(), time, NullLogger<CardFeedViewModel>.Instance);
-        var publisher = new ContactReminderCardPublisher(_reminders, _db.Contacts, _cards, time, NullLogger<ContactReminderCardPublisher>.Instance);
-        _diary = new DiaryViewModel(timeline, feed, publisher, NullLogger<DiaryViewModel>.Instance);
+        var producer = new ContactReminderCardProducer(_reminders, _db.Contacts, _pool, new FixedRandomProvider(0.5));
+        var worker = new ProactiveWorkerService(
+            [producer], _cards, _db.ProactiveDeliveries, new FakeSettingsService(), new ProactiveWorkerOptions(), time, NullLogger<ProactiveWorkerService>.Instance);
+        _diary = new DiaryViewModel(timeline, feed, worker, NullLogger<DiaryViewModel>.Instance);
     }
 
     public Task InitializeAsync() => Task.CompletedTask;

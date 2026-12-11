@@ -152,7 +152,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
     private static ImagePuzzleEngine CreateEngine()
     {
         var random = new FixedRandomProvider(0.6);
-        return new ImagePuzzleEngine(new PuzzlePhotoSource([], new FakeImageSizeReader(), random, NullLogger<PuzzlePhotoSource>.Instance), random);
+        return new ImagePuzzleEngine(new PuzzlePhotoSource([], random, NullLogger<PuzzlePhotoSource>.Instance), random);
     }
 
     private OpenGameCardViewModel CreateCard() =>

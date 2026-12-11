@@ -6,67 +6,40 @@ namespace Erinnerfant.Tests;
 
 public class ImagePuzzleEngineTests
 {
-    private readonly FakeImageSizeReader _sizes = new();
+    [Fact]
+    public async Task PhotoSource_PicksAtRandomAmongTheNewestOwnPhotos()
+    {
+        var provider = new FakePuzzlePhotoProvider(Enumerable.Range(0, 7).Select(i => Diary($"p{i}")).ToArray());
+
+        Assert.Equal(Diary("p0"), await Source(0, provider).PickAsync());
+        Assert.Equal(Diary("p4"), await Source(0.99, provider).PickAsync());
+    }
 
     [Fact]
-    public async Task PhotoSource_PicksARandomOwnPhotoThatIsLargeEnough()
+    public async Task PhotoSource_PrefersOwnPhotosOverPlaceholderScenes()
     {
-        var provider = new FakePuzzlePhotoProvider(Diary("a"), Diary("b"), Diary("c"));
-        Large("a", "b", "c");
+        var provider = new FakePuzzlePhotoProvider(Diary("own"), BuiltIn("games/puzzle_harbor.jpg"), BuiltIn("games/puzzle_kitchen.jpg"));
 
-        var first = await Source(0.1, provider).PickAsync();
-        var last = await Source(0.99, provider).PickAsync();
+        Assert.Equal(Diary("own"), await Source(0.99, provider).PickAsync());
+    }
 
-        Assert.Equal(Diary("a"), first);
-        Assert.Equal(Diary("c"), last);
+    [Fact]
+    public async Task PhotoSource_UsesTheOfferedPlaceholderScenesWithoutOwnPhotos()
+    {
+        var provider = new FakePuzzlePhotoProvider(BuiltIn("games/puzzle_harbor.jpg"), BuiltIn("games/puzzle_kitchen.jpg"));
+
+        Assert.Equal(BuiltIn("games/puzzle_kitchen.jpg"), await Source(0.99, provider).PickAsync());
     }
 
     [Fact]
     public async Task PhotoSource_NeverUsesContactPhotos()
     {
         var provider = new FakePuzzlePhotoProvider(new PuzzlePhoto("content://contacts/anna", PuzzlePhotoKind.ContactPhoto));
-        _sizes.Sizes["content://contacts/anna"] = new PhotoSize(4000, 3000);
 
         var photo = await Source(0, provider).PickAsync();
 
         Assert.Equal(PuzzlePhotoKind.BuiltIn, photo.Kind);
-        Assert.Empty(_sizes.Reads);
-    }
-
-    [Theory]
-    [InlineData(799, 2000)]
-    [InlineData(2000, 799)]
-    [InlineData(96, 96)]
-    public async Task PhotoSource_SkipsPhotosBelowTheMinimumOnEitherSide(int width, int height)
-    {
-        var provider = new FakePuzzlePhotoProvider(Diary("small"), Diary("big"));
-        _sizes.Sizes["small"] = new PhotoSize(width, height);
-        Large("big");
-
-        var photo = await Source(0, provider).PickAsync();
-
-        Assert.Equal(Diary("big"), photo);
-    }
-
-    [Fact]
-    public async Task PhotoSource_AcceptsExactlyTheMinimumSize()
-    {
-        var provider = new FakePuzzlePhotoProvider(Diary("edge"));
-        _sizes.Sizes["edge"] = new PhotoSize(PhotoSize.MinimumPuzzleSide, PhotoSize.MinimumPuzzleSide);
-
-        Assert.Equal(Diary("edge"), await Source(0, provider).PickAsync());
-    }
-
-    [Fact]
-    public async Task PhotoSource_UsesABuiltInPhotoWhenNoOwnPhotoIsLargeEnoughOrReadable()
-    {
-        var provider = new FakePuzzlePhotoProvider(Diary("small"), Diary("unreadable"));
-        _sizes.Sizes["small"] = new PhotoSize(300, 300);
-
-        var photo = await Source(0.5, provider).PickAsync();
-
-        Assert.Equal(PuzzlePhotoKind.BuiltIn, photo.Kind);
-        Assert.Equal(GameArt.BuiltInPuzzlePhotos[1], photo.Source);
+        Assert.Equal(GameArt.BuiltInPuzzlePhotos[0], photo.Source);
     }
 
     [Fact]
@@ -80,20 +53,8 @@ public class ImagePuzzleEngineTests
     {
         var broken = new FakePuzzlePhotoProvider { Failure = new InvalidOperationException("broken") };
         var working = new FakePuzzlePhotoProvider(Diary("a"));
-        Large("a");
 
         Assert.Equal(Diary("a"), await Source(0, broken, working).PickAsync());
-    }
-
-    [Fact]
-    public async Task PhotoSource_MeasuresOnlyAFewPhotosPerRound()
-    {
-        var provider = new FakePuzzlePhotoProvider(Enumerable.Range(0, 30).Select(i => Diary($"p{i}")).ToArray());
-
-        var photo = await Source(0, provider).PickAsync();
-
-        Assert.Equal(PuzzlePhotoKind.BuiltIn, photo.Kind);
-        Assert.True(_sizes.Reads.Count <= 8);
     }
 
     [Fact]
@@ -106,9 +67,10 @@ public class ImagePuzzleEngineTests
 
     [Theory]
     [InlineData(0, "games/puzzle_garden.jpg")]
-    [InlineData(0.4, "games/puzzle_lake.jpg")]
-    [InlineData(0.999, "games/puzzle_market.jpg")]
-    [InlineData(1, "games/puzzle_market.jpg")]
+    [InlineData(0.15, "games/puzzle_lake.jpg")]
+    [InlineData(0.25, "games/puzzle_market.jpg")]
+    [InlineData(0.999, "games/puzzle_kitchen.jpg")]
+    [InlineData(1, "games/puzzle_kitchen.jpg")]
     public void BuiltInPhoto_CoversEveryBundledPhoto(double random, string expected)
     {
         Assert.Equal(expected, GameArt.PickBuiltInPhoto(random).Source);
@@ -130,7 +92,6 @@ public class ImagePuzzleEngineTests
     public async Task CreateRound_UsesTheFixedLevelAndAPhotoOfTheDataPool(int level)
     {
         var provider = new FakePuzzlePhotoProvider(Diary("own/anna"));
-        Large("own/anna");
         var engine = new ImagePuzzleEngine(Source(0.25, provider), new FixedRandomProvider(0.25));
 
         var round = await engine.CreateRoundAsync(level);
@@ -264,14 +225,8 @@ public class ImagePuzzleEngineTests
 
     private static PuzzlePhoto Diary(string source) => new(source, PuzzlePhotoKind.DiaryPhoto);
 
-    private void Large(params string[] sources)
-    {
-        foreach (var source in sources)
-        {
-            _sizes.Sizes[source] = new PhotoSize(3000, 2000);
-        }
-    }
+    private static PuzzlePhoto BuiltIn(string source) => new(source, PuzzlePhotoKind.BuiltIn);
 
-    private PuzzlePhotoSource Source(double random, params IPuzzlePhotoCandidateProvider[] providers) =>
-        new(providers, _sizes, new FixedRandomProvider(random), NullLogger<PuzzlePhotoSource>.Instance);
+    private static PuzzlePhotoSource Source(double random, params IPuzzlePhotoCandidateProvider[] providers) =>
+        new(providers, new FixedRandomProvider(random), NullLogger<PuzzlePhotoSource>.Instance);
 }

@@ -40,7 +40,7 @@ public sealed class CallRecordRepository : ICallRecordRepository
     {
         ArgumentNullException.ThrowIfNull(externalCallIds);
         // A List, not an array: C# 14 would bind array.Contains to a span overload sqlite-net cannot translate.
-        var ids = externalCallIds.Distinct(StringComparer.Ordinal).ToList();
+        var ids = externalCallIds.Distinct(StringComparer.Ordinal).ToList<string?>();
         if (ids.Count == 0)
         {
             return new Dictionary<string, CallRecord>(StringComparer.Ordinal);

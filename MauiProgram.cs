@@ -33,6 +33,7 @@ using Erinnerfant.Services.Theming;
 using Erinnerfant.Services.Theming.Maui;
 using Erinnerfant.Services.Threading;
 using Erinnerfant.Services.Threading.Maui;
+using Erinnerfant.Services.Weather;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 using Microsoft.Extensions.Logging;
@@ -114,6 +115,16 @@ public static class MauiProgram
         builder.Services.AddSingleton(Geolocation.Default);
         builder.Services.AddSingleton<IPlaceGeocoder, MauiPlaceGeocoder>();
         builder.Services.AddSingleton<ICurrentLocationProvider, MauiCurrentLocationProvider>();
+
+        // The start page weather sends only a coarse position to Open-Meteo, which needs no API key (issue #29).
+        builder.Services.AddSingleton(new WeatherOptions());
+        builder.Services.AddSingleton<IWeatherService>(services => new OpenMeteoWeatherService(
+            new HttpClient(),
+            services.GetRequiredService<WeatherOptions>(),
+            services.GetRequiredService<ICurrentLocationProvider>(),
+            services.GetRequiredService<ILocationPermissionService>(),
+            services.GetRequiredService<TimeProvider>(),
+            services.GetRequiredService<ILogger<OpenMeteoWeatherService>>()));
         builder.Services.AddSingleton(new PlaceDetectionOptions());
         builder.Services.AddSingleton(new DrivingDetectionOptions());
         builder.Services.AddSingleton<IPlaceLearningService, PlaceLearningService>();

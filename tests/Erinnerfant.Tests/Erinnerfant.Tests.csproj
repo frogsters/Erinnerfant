@@ -30,6 +30,8 @@
     <Compile Include="..\..\Services\Network\*.cs" Link="Linked\Services\Network\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Diagnostics\*.cs" Link="Linked\Services\Diagnostics\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Threading\*.cs" Link="Linked\Services\Threading\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Weather\*.cs" Link="Linked\Services\Weather\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Dashboard\*.cs" Link="Linked\Services\Dashboard\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Routes.cs" Link="Linked\Services\Routes.cs" />
     <Compile Include="..\..\Services\INavigationService.cs" Link="Linked\Services\INavigationService.cs" />
     <Compile Include="..\..\Services\IDialogService.cs" Link="Linked\Services\IDialogService.cs" />

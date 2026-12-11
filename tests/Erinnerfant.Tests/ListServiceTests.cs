@@ -1,4 +1,5 @@
 using Erinnerfant.Models;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -11,17 +12,23 @@ public sealed class ListServiceTests : IAsyncLifetime
 
     private readonly TestDatabase _db = new();
     private readonly FixedTimeProvider _time = new(Now);
+    private readonly FeatureFlagService _features;
     private readonly ListService _service;
 
     public ListServiceTests()
     {
         var recall = new RecallService(_db.Database, new RecallScheduler(), _time, NullLogger<RecallService>.Instance);
-        _service = new ListService(_db.Lists, _db.Database, _db.People, recall, _time, NullLogger<ListService>.Instance);
+        _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
+        _service = new ListService(_db.Lists, _db.Database, _db.People, recall, _features, _time, NullLogger<ListService>.Instance);
     }
 
-    public Task InitializeAsync() => Task.CompletedTask;
+    public Task InitializeAsync() => _features.InitializeAsync();
 
-    public async Task DisposeAsync() => await _db.DisposeAsync();
+    public async Task DisposeAsync()
+    {
+        _features.Dispose();
+        await _db.DisposeAsync();
+    }
 
     [Fact]
     public async Task CreateListAsync_PersistsActiveListWithTrimmedTitleAndUtcTimestamp()
@@ -170,6 +177,20 @@ public sealed class ListServiceTests : IAsyncLifetime
 
         var dueTomorrow = await _db.Database.GetDueRecallTasksAsync(Now.Date.AddDays(1));
         Assert.Equal(evt.Id, Assert.Single(dueTomorrow).EventId);
+    }
+
+    [Fact]
+    public async Task SetItemCheckedAsync_WithListRecallEventsDisabled_ChecksWithoutCreatingAnEvent()
+    {
+        await _features.SetFeatureEnabledAsync(FeatureNames.ListRecallEvents, false);
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        var item = await _service.AddItemAsync(list.Id, "Milch");
+
+        var updated = await _service.SetItemCheckedAsync(item.Id, isChecked: true);
+
+        Assert.True(updated.IsChecked);
+        Assert.Null(await _db.Database.GetEventBySourceReferenceAsync(EventSource.List, item.Id));
+        Assert.Empty(await _db.Database.GetDueRecallTasksAsync(Now.Date.AddDays(30)));
     }
 
     [Fact]

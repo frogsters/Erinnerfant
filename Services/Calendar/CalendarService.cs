@@ -1,5 +1,6 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Features;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Calendar;
@@ -12,6 +13,7 @@ public sealed class CalendarService : ICalendarService
 {
     private readonly IDeviceCalendarSource _deviceCalendar;
     private readonly IDatabaseService _database;
+    private readonly IFeatureFlagService _features;
     private readonly ILogger<CalendarService> _logger;
 
     /// <summary>
@@ -20,10 +22,12 @@ public sealed class CalendarService : ICalendarService
     public CalendarService(
         IDeviceCalendarSource deviceCalendar,
         IDatabaseService database,
+        IFeatureFlagService features,
         ILogger<CalendarService> logger)
     {
         _deviceCalendar = deviceCalendar;
         _database = database;
+        _features = features;
         _logger = logger;
     }
 
@@ -39,7 +43,10 @@ public sealed class CalendarService : ICalendarService
         IReadOnlyList<Appointment>? device = null;
         try
         {
-            device = await _deviceCalendar.GetAppointmentsAsync(from, to, cancellationToken);
+            if (_features.IsEnabled(FeatureNames.DeviceCalendar))
+            {
+                device = await _deviceCalendar.GetAppointmentsAsync(from, to, cancellationToken);
+            }
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {

@@ -1,6 +1,7 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging;
 
@@ -19,6 +20,7 @@ public sealed class ListService : IListService
     private readonly IDatabaseService _database;
     private readonly IPersonRepository _people;
     private readonly IRecallService _recallService;
+    private readonly IFeatureFlagService _features;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ListService> _logger;
 
@@ -30,6 +32,7 @@ public sealed class ListService : IListService
         IDatabaseService database,
         IPersonRepository people,
         IRecallService recallService,
+        IFeatureFlagService features,
         TimeProvider timeProvider,
         ILogger<ListService> logger)
     {
@@ -37,6 +40,7 @@ public sealed class ListService : IListService
         _database = database;
         _people = people;
         _recallService = recallService;
+        _features = features;
         _timeProvider = timeProvider;
         _logger = logger;
     }
@@ -154,6 +158,11 @@ public sealed class ListService : IListService
         {
             if (item.IsChecked)
             {
+                if (!_features.IsEnabled(FeatureNames.ListRecallEvents))
+                {
+                    return;
+                }
+
                 await CreateListEventAsync(item);
             }
             else

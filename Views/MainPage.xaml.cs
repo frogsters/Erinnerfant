@@ -56,6 +56,7 @@ public partial class MainPage : ContentPage
     protected override void OnDisappearing()
     {
         Mascot.Stop();
+        Visitors.Stop();
         _viewModel.Deactivate();
         base.OnDisappearing();
     }

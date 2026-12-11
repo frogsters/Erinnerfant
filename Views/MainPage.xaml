@@ -88,6 +88,18 @@
                                HorizontalTextAlignment="End"
                                Text="{Binding Header.WeatherText}" />
                     </VerticalStackLayout>
+                    <!-- Visitor animals (issue #33) stand on the horizon just left of the elephant's canvas. -->
+                    <controls:SocialVisitorsView x:Name="Visitors"
+                                                 Grid.ColumnSpan="2"
+                                                 WidthRequest="76"
+                                                 HeightRequest="40"
+                                                 Margin="0,0,122,-10"
+                                                 HorizontalOptions="End"
+                                                 VerticalOptions="End"
+                                                 IsVisible="{Binding Tamagotchi.ShowVisitors}"
+                                                 IsActive="{Binding Tamagotchi.ShowVisitors}"
+                                                 IsAnimated="{Binding Tamagotchi.AnimationsEnabled}"
+                                                 Visitors="{Binding Tamagotchi.Visitors}" />
                     <!-- The elephant stands on the horizon; a tap opens its feed overview. -->
                     <controls:ElephantMascotView x:Name="Mascot"
                                                  Grid.Column="1"

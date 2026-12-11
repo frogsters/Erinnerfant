@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Services.Dashboard;
+using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Gamification;
 using Microsoft.Extensions.Logging;
 
@@ -14,11 +15,14 @@ namespace Erinnerfant.ViewModels;
 public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
 {
     private readonly ITamagotchiService _tamagotchi;
+    private readonly IDemoModeService? _demo;
+    private readonly TimeProvider _timeProvider;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(
         nameof(HasStatus),
         nameof(ShowMascot),
+        nameof(ShowVisitors),
         nameof(Mood),
         nameof(MoodTitle),
         nameof(StatusText),
@@ -29,7 +33,11 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     private TamagotchiStatus? status;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowScene), nameof(ShowMascot), nameof(WeatherBesideClock), nameof(WeatherAtRight))]
+    [NotifyPropertyChangedFor(nameof(ShowVisitors))]
+    private IReadOnlyList<SocialVisitorKind> visitors = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowScene), nameof(ShowMascot), nameof(ShowVisitors), nameof(WeatherBesideClock), nameof(WeatherAtRight))]
     private DashboardHeaderLayout layout = DashboardHeaderLayout.Plain;
 
     [ObservableProperty]
@@ -44,11 +52,24 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardTamagotchiViewModel"/> class.
     /// </summary>
-    public DashboardTamagotchiViewModel(ITamagotchiService tamagotchi, ILogger<DashboardTamagotchiViewModel> logger)
+    /// <param name="tamagotchi">Reads the elephant's mood.</param>
+    /// <param name="logger">The logger.</param>
+    /// <param name="demo">The demo mode, in which the visitors come and go within minutes (issue #33).</param>
+    /// <param name="timeProvider">The clock of the visitors; the system clock by default.</param>
+    public DashboardTamagotchiViewModel(
+        ITamagotchiService tamagotchi,
+        ILogger<DashboardTamagotchiViewModel> logger,
+        IDemoModeService? demo = null,
+        TimeProvider? timeProvider = null)
         : base(logger)
     {
         _tamagotchi = tamagotchi;
+        _demo = demo;
+        _timeProvider = timeProvider ?? TimeProvider.System;
     }
+
+    /// <summary>Gets a value indicating whether visitor animals stand beside the elephant (issue #33).</summary>
+    public bool ShowVisitors => ShowMascot && Visitors.Count > 0;
 
     /// <summary>Gets a value indicating whether the mood is known.</summary>
     public bool HasStatus => Status is not null;
@@ -112,6 +133,7 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
         try
         {
             Status = await _tamagotchi.GetStatusAsync();
+            Visitors = SocialVisitorPolicy.Resolve(Status, Scene, _timeProvider.GetUtcNow(), _demo?.IsEnabled == true);
         }
         catch (Exception ex)
         {

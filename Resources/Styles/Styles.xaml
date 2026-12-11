@@ -207,6 +207,8 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
         <Setter Property="StrokeShape" Value="RoundRectangle 14" />
         <Setter Property="VerticalOptions" Value="Center" />
+        <!-- The whole entry card is the touch target. -->
+        <Setter Property="InputTransparent" Value="True" />
     </Style>
 
     <Style x:Key="NavItemBorder" TargetType="Border">

@@ -55,7 +55,7 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
     private bool _isFinishing;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsPlaying), nameof(IsFinished), nameof(ShowsReference), nameof(CanRotate))]
+    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsPlaying), nameof(IsFinished), nameof(ShowsReference), nameof(ShowsSolvedPicture), nameof(CanRotate))]
     [NotifyCanExecuteChangedFor(nameof(RotateCommand))]
     private PuzzleStage stage = PuzzleStage.Loading;
 
@@ -179,6 +179,12 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets a value indicating whether the finished picture is shown next to the board, on the helper levels.</summary>
     public bool ShowsReference => ShowsHelperGrid && IsPlaying;
+
+    /// <summary>
+    /// Gets a value indicating whether the solved picture stays on screen above the result: after a solved round, whole
+    /// and without piece gaps. A round ended by the time limit does not show it.
+    /// </summary>
+    public bool ShowsSolvedPicture => IsFinished && _round?.Board.IsSolved == true;
 
     /// <summary>Gets a value indicating whether a notice is shown.</summary>
     public bool HasNotice => !string.IsNullOrEmpty(NoticeText);

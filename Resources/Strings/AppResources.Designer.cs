@@ -5312,6 +5312,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Das fertig gelöste Bild ähnelt.
+        /// </summary>
+        public static string PuzzleSolvedPictureDescription {
+            get {
+                return ResourceManager.GetString("PuzzleSolvedPictureDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Puzzle-Feld.
         /// </summary>
         public static string PuzzleBoardDescription {

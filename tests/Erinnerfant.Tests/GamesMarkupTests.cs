@@ -32,6 +32,20 @@ public class GamesMarkupTests
     }
 
     [Fact]
+    public void PuzzlePage_KeepsTheSolvedPictureWholeAboveTheResult()
+    {
+        var elements = Content("ImagePuzzlePage.xaml").Descendants().ToList();
+        var picture = Assert.Single(elements, e => e.Name.LocalName == "SquarePhotoView");
+        var frame = picture.Parent!;
+        var result = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "ResultCard");
+
+        Assert.Equal("{Binding PhotoFile}", (string?)picture.Attribute("PhotoFile"));
+        Assert.Equal("{Binding ShowsSolvedPicture}", (string?)frame.Attribute("IsVisible"));
+        Assert.True(elements.IndexOf(frame) < elements.IndexOf(result));
+        Assert.Same(result.Parent, frame.Parent);
+    }
+
+    [Fact]
     public void PuzzlePage_OffersNoSwipeToDismiss()
     {
         Assert.DoesNotContain(Content("ImagePuzzlePage.xaml").Descendants(), e => e.Name.LocalName is "SwipeGestureRecognizer" or "SwipeView");

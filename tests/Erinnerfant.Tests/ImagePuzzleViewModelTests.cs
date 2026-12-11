@@ -89,8 +89,29 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
         Assert.Equal(40, score.DurationSeconds, 3);
         Assert.True(vm.IsNewPersonalBest);
         Assert.False(vm.IsGuestResult);
+        Assert.True(vm.ShowsSolvedPicture);
+        Assert.False(string.IsNullOrEmpty(vm.PhotoFile));
         Assert.Null(await _db.GameSessions.GetAsync(QuizType.ImagePuzzle));
         Assert.Contains(await _cards.GetVisibleCardsAsync(), c => c.CardType == ProactiveCardType.QuizInvitation);
+    }
+
+    [Fact]
+    public async Task TheSolvedPicture_StaysVisibleUntilTheNextRoundStarts()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        Assert.False(vm.ShowsSolvedPicture);
+
+        await SolveAsync(vm);
+        var photo = vm.PhotoFile;
+
+        Assert.True(vm.ShowsSolvedPicture);
+        Assert.Equal(photo, vm.PhotoFile);
+
+        await vm.NextRoundCommand.ExecuteAsync(null);
+
+        Assert.False(vm.ShowsSolvedPicture);
     }
 
     [Fact]
@@ -248,6 +269,7 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
 
         Assert.Equal(PuzzleStage.Finished, vm.Stage);
         Assert.Equal("Die Zeit ist um", vm.ResultTitle);
+        Assert.False(vm.ShowsSolvedPicture);
         var score = Assert.Single(await _db.Scores.GetScoresAsync(DateTime.MinValue));
         Assert.False(score.IsCompleted);
         Assert.Equal(ImagePuzzleLevelCatalog.Get(7).TimeLimit!.Value.TotalSeconds, score.DurationSeconds, 3);

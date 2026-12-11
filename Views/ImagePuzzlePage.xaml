@@ -126,6 +126,16 @@
                         </Border>
                     </VerticalStackLayout>
 
+                    <!-- The solved picture stays in view above the result, whole and without piece gaps. -->
+                    <Border Padding="6"
+                            BackgroundColor="#4E342E"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            IsVisible="{Binding ShowsSolvedPicture}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.PuzzleSolvedPictureDescription}">
+                        <controls:SquarePhotoView PhotoFile="{Binding PhotoFile}" />
+                    </Border>
+
                     <!-- Result: praise, points, personal best. -->
                     <Border x:Name="ResultCard"
                             Style="{StaticResource CardBorder}"

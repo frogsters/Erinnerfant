@@ -1793,6 +1793,9 @@
   <data name="PuzzleReferenceDescription" xml:space="preserve">
     <value>Vorschau des fertigen Bildes</value>
   </data>
+  <data name="PuzzleSolvedPictureDescription" xml:space="preserve">
+    <value>Das fertig gelöste Bild</value>
+  </data>
   <data name="PuzzleBoardDescription" xml:space="preserve">
     <value>Puzzle-Feld</value>
   </data>

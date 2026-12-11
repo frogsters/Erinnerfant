@@ -13,6 +13,7 @@
     <Compile Include="..\..\Models\*.cs" Link="Linked\Models\%(Filename)%(Extension)" />
     <Compile Include="..\..\Data\*.cs" Link="Linked\Data\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Calls\*.cs" Link="Linked\Services\Calls\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Cards\*.cs" Link="Linked\Services\Cards\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Contacts\*.cs" Link="Linked\Services\Contacts\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\DataPool\*.cs" Link="Linked\Services\DataPool\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Diary\*.cs" Link="Linked\Services\Diary\%(Filename)%(Extension)" />

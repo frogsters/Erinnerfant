@@ -53,6 +53,18 @@ public static class ThemeColorKeys
     /// <summary>Text of disabled controls.</summary>
     public const string DisabledText = "DisabledText";
 
+    /// <summary>Fill of the red help button.</summary>
+    public const string Emergency = "Emergency";
+
+    /// <summary>Text and icons on <see cref="Emergency"/>.</summary>
+    public const string OnEmergency = "OnEmergency";
+
+    /// <summary>Fill of the pressed help button.</summary>
+    public const string EmergencyPressed = "EmergencyPressed";
+
+    /// <summary>Outline of the help button, keeping it visible against the page.</summary>
+    public const string EmergencyStroke = "EmergencyStroke";
+
     /// <summary>
     /// Brush resources for brush-typed properties such as <c>Border.Stroke</c>, mapped to the color they mirror.
     /// </summary>

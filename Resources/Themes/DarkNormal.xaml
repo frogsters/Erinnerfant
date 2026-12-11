@@ -22,6 +22,10 @@
     <Color x:Key="Danger">#FF8A80</Color>
     <Color x:Key="DisabledBackground">#262D37</Color>
     <Color x:Key="DisabledText">#9AA3AF</Color>
+    <Color x:Key="Emergency">#B3261E</Color>
+    <Color x:Key="OnEmergency">#FFFFFF</Color>
+    <Color x:Key="EmergencyPressed">#8C1D18</Color>
+    <Color x:Key="EmergencyStroke">#FF8A80</Color>
 
     <!-- Brush variants for Brush-typed properties such as Border.Stroke -->
     <SolidColorBrush x:Key="SurfaceStrokeBrush" Color="#333D4A" />

@@ -19,7 +19,11 @@ public sealed record ThemePalette(
     RgbColor SecondaryPressed,
     RgbColor Danger,
     RgbColor DisabledBackground,
-    RgbColor DisabledText)
+    RgbColor DisabledText,
+    RgbColor Emergency,
+    RgbColor OnEmergency,
+    RgbColor EmergencyPressed,
+    RgbColor EmergencyStroke)
 {
     /// <summary>Gets every resource key a palette defines, in declaration order.</summary>
     public static IReadOnlyList<string> Keys { get; } = new[]
@@ -29,7 +33,8 @@ public sealed record ThemePalette(
         ThemeColorKeys.TextPrimary, ThemeColorKeys.TextSecondary, ThemeColorKeys.TextPlaceholder,
         ThemeColorKeys.Primary, ThemeColorKeys.OnPrimary, ThemeColorKeys.PrimaryPressed,
         ThemeColorKeys.SecondaryPressed, ThemeColorKeys.Danger, ThemeColorKeys.DisabledBackground,
-        ThemeColorKeys.DisabledText
+        ThemeColorKeys.DisabledText, ThemeColorKeys.Emergency, ThemeColorKeys.OnEmergency,
+        ThemeColorKeys.EmergencyPressed, ThemeColorKeys.EmergencyStroke
     };
 
     /// <summary>Creates a palette by looking up every key in <see cref="Keys"/>.</summary>
@@ -53,7 +58,11 @@ public sealed record ThemePalette(
             lookup(ThemeColorKeys.SecondaryPressed),
             lookup(ThemeColorKeys.Danger),
             lookup(ThemeColorKeys.DisabledBackground),
-            lookup(ThemeColorKeys.DisabledText));
+            lookup(ThemeColorKeys.DisabledText),
+            lookup(ThemeColorKeys.Emergency),
+            lookup(ThemeColorKeys.OnEmergency),
+            lookup(ThemeColorKeys.EmergencyPressed),
+            lookup(ThemeColorKeys.EmergencyStroke));
     }
 
     /// <summary>Gets the color stored for <paramref name="key"/>.</summary>
@@ -76,6 +85,10 @@ public sealed record ThemePalette(
         ThemeColorKeys.Danger => Danger,
         ThemeColorKeys.DisabledBackground => DisabledBackground,
         ThemeColorKeys.DisabledText => DisabledText,
+        ThemeColorKeys.Emergency => Emergency,
+        ThemeColorKeys.OnEmergency => OnEmergency,
+        ThemeColorKeys.EmergencyPressed => EmergencyPressed,
+        ThemeColorKeys.EmergencyStroke => EmergencyStroke,
         _ => throw new KeyNotFoundException($"'{key}' is not a palette key.")
     };
 

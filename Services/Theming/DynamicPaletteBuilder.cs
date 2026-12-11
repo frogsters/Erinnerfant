@@ -19,7 +19,7 @@ public static class DynamicPaletteBuilder
     };
 
     /// <summary>
-    /// Builds a dynamic palette. Error and disabled colors are kept from <paramref name="basePalette"/>,
+    /// Builds a dynamic palette. Error, help button and disabled colors are kept from <paramref name="basePalette"/>,
     /// colors that miss their minimum contrast are adjusted towards black or white.
     /// </summary>
     /// <param name="basePalette">The Erinnerfant palette of the same light/dark variant.</param>

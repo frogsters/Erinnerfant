@@ -45,6 +45,19 @@ public class PaletteContrastTests
         }
     }
 
+    [Theory]
+    [MemberData(nameof(Palettes))]
+    public void HelpButton_IsLightTextOnRedAndOutlinedAgainstThePage(string palette, bool highContrast)
+    {
+        var colors = PaletteXaml.LoadPalette(palette);
+
+        Assert.Contains(new ContrastPair(ThemeColorKeys.OnEmergency, ThemeColorKeys.Emergency), PaletteContrastRules.TextPairs);
+        Assert.Contains(new ContrastPair(ThemeColorKeys.OnEmergency, ThemeColorKeys.EmergencyPressed), PaletteContrastRules.TextPairs);
+        Assert.Contains(new ContrastPair(ThemeColorKeys.EmergencyStroke, ThemeColorKeys.PageBackground), PaletteContrastRules.ComponentPairs);
+        Assert.True(colors.Emergency.R > 2 * Math.Max(colors.Emergency.G, colors.Emergency.B), $"{palette}: the help button must be red.");
+        Assert.True(ColorContrastHelper.MeetsContrast(colors.OnEmergency, colors.Emergency, PaletteContrastRules.TextMinimum(highContrast)));
+    }
+
     [Fact]
     public void Rules_RequireAaForNormalAndAaaForHighContrast()
     {

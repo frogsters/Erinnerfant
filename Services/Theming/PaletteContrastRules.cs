@@ -26,14 +26,17 @@ public static class PaletteContrastRules
         new(ThemeColorKeys.Primary, ThemeColorKeys.SecondaryPressed),
         new(ThemeColorKeys.TextPlaceholder, ThemeColorKeys.InputBackground),
         new(ThemeColorKeys.Danger, ThemeColorKeys.PageBackground),
-        new(ThemeColorKeys.Danger, ThemeColorKeys.Surface)
+        new(ThemeColorKeys.Danger, ThemeColorKeys.Surface),
+        new(ThemeColorKeys.OnEmergency, ThemeColorKeys.Emergency),
+        new(ThemeColorKeys.OnEmergency, ThemeColorKeys.EmergencyPressed)
     };
 
     /// <summary>Gets the outlines of interactive components (WCAG 1.4.11).</summary>
     public static IReadOnlyList<ContrastPair> ComponentPairs { get; } = new ContrastPair[]
     {
         new(ThemeColorKeys.InputStroke, ThemeColorKeys.InputBackground),
-        new(ThemeColorKeys.InputStroke, ThemeColorKeys.PageBackground)
+        new(ThemeColorKeys.InputStroke, ThemeColorKeys.PageBackground),
+        new(ThemeColorKeys.EmergencyStroke, ThemeColorKeys.PageBackground)
     };
 
     /// <summary>Gets the minimum text contrast of a palette.</summary>

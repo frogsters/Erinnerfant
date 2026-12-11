@@ -9,7 +9,7 @@ public class ThemePaletteTests
     {
         var palette = PaletteXaml.LoadPalette("LightNormal");
 
-        Assert.Equal(16, ThemePalette.Keys.Count);
+        Assert.Equal(20, ThemePalette.Keys.Count);
         Assert.Equal(ThemePalette.Keys.Count, ThemePalette.Keys.Distinct().Count());
         Assert.All(ThemePalette.Keys, key => _ = palette[key]);
     }

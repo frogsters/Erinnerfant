@@ -151,4 +151,7 @@ public static class Icons
 
     /// <summary>Material "remove": a dash, a contact without importance mark.</summary>
     public const string Unmarked = "\ue15b";
+
+    /// <summary>Material "sos": the help button.</summary>
+    public const string Emergency = "\uebf7";
 }

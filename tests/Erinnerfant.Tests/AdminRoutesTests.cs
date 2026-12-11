@@ -12,6 +12,7 @@ public sealed class AdminRoutesTests
     [InlineData("//SecuritySettingsPage/PersonEditPage?personId=42")]
     [InlineData("PersonEditPage")]
     [InlineData("SettingsPage")]
+    [InlineData("//FeatureSettingsPage")]
     public void AdminLocations_RequireAdmin(string location)
     {
         Assert.True(AdminRoutes.RequiresAdmin(location));

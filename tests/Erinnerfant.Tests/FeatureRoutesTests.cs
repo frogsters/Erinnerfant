@@ -1,0 +1,58 @@
+using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+public sealed class FeatureRoutesTests : IAsyncLifetime
+{
+    private readonly TestDatabase _db = new();
+    private FeatureFlagService _features = null!;
+
+    public async Task InitializeAsync()
+    {
+        _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
+        await _features.InitializeAsync();
+    }
+
+    public async Task DisposeAsync()
+    {
+        _features.Dispose();
+        await _db.DisposeAsync();
+    }
+
+    [Theory]
+    [InlineData(Routes.LogEvent, FeatureNames.DailyLog)]
+    [InlineData(Routes.Recall, FeatureNames.Recall)]
+    [InlineData(Routes.Appointments, FeatureNames.Appointments)]
+    [InlineData(Routes.Lists, FeatureNames.Lists)]
+    [InlineData(Routes.ListDetail, FeatureNames.Lists)]
+    [InlineData(Routes.CreateList, FeatureNames.Lists)]
+    public void FeaturePages_RequireTheirFeature(string route, string feature)
+    {
+        Assert.Equal(feature, FeatureRoutes.GetRequiredFeature(route));
+    }
+
+    [Theory]
+    [InlineData(Routes.Main)]
+    [InlineData(Routes.Settings)]
+    [InlineData(Routes.FeatureSettings)]
+    [InlineData(Routes.PinEntry)]
+    public void CorePages_AreAlwaysAvailable(string route)
+    {
+        Assert.Null(FeatureRoutes.GetRequiredFeature(route));
+    }
+
+    [Fact]
+    public async Task DisabledFeature_BlocksItsPagesInAnySegment()
+    {
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Lists}/{Routes.ListDetail}?listId=1", _features));
+
+        await _features.SetFeatureEnabledAsync(FeatureNames.Lists, false);
+
+        Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Lists}", _features));
+        Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Lists}/{Routes.ListDetail}?listId=1", _features));
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Recall}", _features));
+        Assert.True(FeatureRoutes.IsAvailable(null, _features));
+    }
+}

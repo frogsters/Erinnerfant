@@ -10,7 +10,8 @@ public static class AdminRoutes
         Routes.Settings,
         Routes.Setup,
         Routes.SecuritySettings,
-        Routes.PersonEdit
+        Routes.PersonEdit,
+        Routes.FeatureSettings
     };
 
     /// <summary>Gets a value indicating whether <paramref name="route"/> belongs to the admin tier.</summary>

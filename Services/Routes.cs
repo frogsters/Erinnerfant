@@ -40,4 +40,7 @@ public static class Routes
 
     /// <summary>Sub-page adding or editing one person (admin tier).</summary>
     public const string PersonEdit = "PersonEditPage";
+
+    /// <summary>Feature packages and individual features switched per installation (admin tier).</summary>
+    public const string FeatureSettings = "FeatureSettingsPage";
 }

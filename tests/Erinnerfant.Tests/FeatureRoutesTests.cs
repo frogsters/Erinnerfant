@@ -31,6 +31,7 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
     [InlineData(Routes.CallNote, FeatureNames.CallLog)]
     [InlineData(Routes.Places, FeatureNames.Places)]
     [InlineData(Routes.PlaceEdit, FeatureNames.Places)]
+    [InlineData(Routes.VehicleEdit, FeatureNames.Places)]
     [InlineData(Routes.Contacts, FeatureNames.Contacts)]
     [InlineData(Routes.ContactEdit, FeatureNames.Contacts)]
     [InlineData(Routes.EmergencySettings, FeatureNames.EmergencyHelp)]

@@ -17,7 +17,7 @@ public sealed class VehicleConnectionChangedEventArgs : EventArgs
         IsConnected = isConnected;
     }
 
-    /// <summary>Gets the MAC address of the vehicle's device.</summary>
+    /// <summary>Gets the MAC address of the device that changed, which belongs to one vehicle.</summary>
     public string DeviceAddress { get; }
 
     /// <summary>Gets a value indicating whether the device connected (the senior is in the vehicle) or disconnected.</summary>

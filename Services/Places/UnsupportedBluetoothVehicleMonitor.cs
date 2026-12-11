@@ -20,7 +20,7 @@ public sealed class UnsupportedBluetoothVehicleMonitor : IBluetoothVehicleMonito
         Task.FromResult<IReadOnlyList<BluetoothDeviceInfo>>(Array.Empty<BluetoothDeviceInfo>());
 
     /// <inheritdoc />
-    public void Start(string deviceAddress)
+    public void Start(IReadOnlyCollection<string> deviceAddresses)
     {
     }
 

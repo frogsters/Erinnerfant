@@ -63,20 +63,52 @@ public sealed class PlaceRepositoryTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task GetVehicle_ReturnsTheVehiclePlace()
+    public async Task GetVehicles_ReturnsTheVehiclePlace()
     {
-        Assert.Null(await _db.Places.GetVehicleAsync());
+        Assert.Empty(await _db.Places.GetVehiclesAsync());
         var vehicle = NewPlace("Auto", PlaceSource.Vehicle, PlaceStatus.Active);
         vehicle.Latitude = null;
         vehicle.Longitude = null;
         vehicle.BluetoothDeviceAddress = "00:11:22:33:44:55";
         await _db.Places.SavePlaceAsync(vehicle);
 
-        var loaded = await _db.Places.GetVehicleAsync();
+        var loaded = Assert.Single(await _db.Places.GetVehiclesAsync());
 
-        Assert.Equal(vehicle.Id, loaded?.Id);
-        Assert.False(loaded!.HasCoordinates);
+        Assert.Equal(vehicle.Id, loaded.Id);
+        Assert.False(loaded.HasCoordinates);
         Assert.Equal("00:11:22:33:44:55", loaded.BluetoothDeviceAddress);
+    }
+
+    [Fact]
+    public async Task GetVehicles_ReturnsAllVehiclesOrderedByNameWithoutOtherPlaces()
+    {
+        await _db.Places.SavePlaceAsync(NewPlace("Zuhause", PlaceSource.Manual, PlaceStatus.Active));
+        await _db.Places.SavePlaceAsync(NewPlace("Golf", PlaceSource.Vehicle, PlaceStatus.Active));
+        await _db.Places.SavePlaceAsync(NewPlace("auto von Anna", PlaceSource.Vehicle, PlaceStatus.Active));
+        await _db.Places.SavePlaceAsync(NewPlace("Alter Polo", PlaceSource.Vehicle, PlaceStatus.Dismissed));
+
+        var vehicles = await _db.Places.GetVehiclesAsync();
+
+        Assert.Equal(["auto von Anna", "Golf"], vehicles.Select(v => v.Name));
+    }
+
+    [Fact]
+    public async Task Delete_OfOneVehicle_UnlinksItsTripsAndKeepsTheOtherVehicle()
+    {
+        var golf = NewPlace("Golf", PlaceSource.Vehicle, PlaceStatus.Active);
+        var polo = NewPlace("Polo", PlaceSource.Vehicle, PlaceStatus.Active);
+        await _db.Places.SavePlaceAsync(golf);
+        await _db.Places.SavePlaceAsync(polo);
+        var golfTrip = new DriveTrip { Id = Guid.NewGuid(), StartedAtUtc = Day, VehiclePlaceId = golf.Id };
+        var poloTrip = new DriveTrip { Id = Guid.NewGuid(), StartedAtUtc = Day, VehiclePlaceId = polo.Id };
+        await _db.History.SaveTripAsync(golfTrip);
+        await _db.History.SaveTripAsync(poloTrip);
+
+        await _db.Places.DeletePlaceAsync(golf.Id);
+
+        Assert.Equal(polo.Id, Assert.Single(await _db.Places.GetVehiclesAsync()).Id);
+        Assert.Null((await _db.History.GetTripAsync(golfTrip.Id))?.VehiclePlaceId);
+        Assert.Equal(polo.Id, (await _db.History.GetTripAsync(poloTrip.Id))?.VehiclePlaceId);
     }
 
     [Fact]

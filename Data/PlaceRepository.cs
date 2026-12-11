@@ -39,13 +39,14 @@ public sealed class PlaceRepository : IPlaceRepository
     }
 
     /// <inheritdoc />
-    public async Task<Place?> GetVehicleAsync()
+    public async Task<IReadOnlyList<Place>> GetVehiclesAsync()
     {
         var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
-        return await db.Table<Place>()
+        var vehicles = await db.Table<Place>()
             .Where(p => p.Source == PlaceSource.Vehicle && p.Status != PlaceStatus.Dismissed)
-            .FirstOrDefaultAsync()
+            .ToListAsync()
             .ConfigureAwait(false);
+        return vehicles.OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
 
     /// <inheritdoc />

@@ -41,7 +41,7 @@ public sealed class PlaceService : IPlaceService
     public Task<Place?> GetPlaceAsync(Guid id) => _places.GetPlaceAsync(id);
 
     /// <inheritdoc />
-    public Task<Place?> GetVehicleAsync() => _places.GetVehicleAsync();
+    public Task<IReadOnlyList<Place>> GetVehiclesAsync() => _places.GetVehiclesAsync();
 
     /// <inheritdoc />
     public async Task<Place> SaveManualPlaceAsync(ManualPlaceInput input)
@@ -143,22 +143,41 @@ public sealed class PlaceService : IPlaceService
     }
 
     /// <inheritdoc />
-    public async Task<Place> SaveVehicleAsync(string name, BluetoothDeviceInfo? device)
+    public async Task<Place> SaveVehicleAsync(Guid? id, string name, BluetoothDeviceInfo? device)
     {
         var trimmed = RequireName(name);
-        var vehicle = await _places.GetVehicleAsync() ?? new Place
+        var vehicles = await _places.GetVehiclesAsync();
+        if (device is not null && vehicles.Any(v => v.Id != id && VehicleMatcher.IsSameDevice(v.BluetoothDeviceAddress, device.Address)))
         {
-            Id = Guid.NewGuid(),
-            Source = PlaceSource.Vehicle,
-            Status = PlaceStatus.Active,
-            Icon = PlaceIcon.Car,
-            CreatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime
-        };
+            throw new InvalidOperationException("Another vehicle already uses this Bluetooth device.");
+        }
+
+        Place vehicle;
+        if (id is { } vehicleId)
+        {
+            vehicle = await RequirePlaceAsync(vehicleId);
+            if (vehicle.Source != PlaceSource.Vehicle)
+            {
+                throw new InvalidOperationException("The place is not a vehicle.");
+            }
+        }
+        else
+        {
+            vehicle = new Place
+            {
+                Id = Guid.NewGuid(),
+                Source = PlaceSource.Vehicle,
+                Status = PlaceStatus.Active,
+                Icon = PlaceIcon.Car,
+                CreatedAtUtc = _timeProvider.GetUtcNow().UtcDateTime
+            };
+        }
+
         vehicle.Name = trimmed;
         vehicle.BluetoothDeviceAddress = device?.Address;
         vehicle.BluetoothDeviceName = device?.Name;
         await _places.SavePlaceAsync(vehicle);
-        _logger.LogInformation("Vehicle saved, Bluetooth trigger {HasDevice}", device is not null);
+        _logger.LogInformation("Vehicle {PlaceId} saved, Bluetooth trigger {HasDevice}", vehicle.Id, device is not null);
         await _tracking.SyncTrackingAsync();
         return vehicle;
     }

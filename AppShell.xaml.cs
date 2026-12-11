@@ -23,6 +23,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.EmergencySettings, typeof(EmergencySettingsPage));
         Routing.RegisterRoute(Routes.CallNote, typeof(CallNotePage));
         Routing.RegisterRoute(Routes.PlaceEdit, typeof(PlaceEditPage));
+        Routing.RegisterRoute(Routes.VehicleEdit, typeof(VehicleEditPage));
         Routing.RegisterRoute(Routes.ContactEdit, typeof(ContactEditPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };

@@ -3,7 +3,7 @@ using Erinnerfant.Models;
 namespace Erinnerfant.Services.Places;
 
 /// <summary>
-/// Admin use cases of places: manual places, reviewing suggestions and the vehicle.
+/// Admin use cases of places: manual places, reviewing suggestions and the household's vehicles.
 /// </summary>
 public interface IPlaceService
 {
@@ -16,8 +16,8 @@ public interface IPlaceService
     /// <summary>Gets a place by id, or <c>null</c> if it does not exist.</summary>
     Task<Place?> GetPlaceAsync(Guid id);
 
-    /// <summary>Gets the vehicle, or <c>null</c> if none is configured.</summary>
-    Task<Place?> GetVehicleAsync();
+    /// <summary>Gets the vehicles of the household ordered by name; empty if none is configured.</summary>
+    Task<IReadOnlyList<Place>> GetVehiclesAsync();
 
     /// <summary>Creates or updates a manual place.</summary>
     /// <exception cref="ArgumentException">The name is empty, the position invalid or the radius out of range.</exception>
@@ -37,13 +37,18 @@ public interface IPlaceService
 
     /// <summary>
     /// Deletes a place. An automatically detected place is only marked as dismissed and its area is never
-    /// suggested again; manual places and the vehicle are removed, their visits are kept.
+    /// suggested again; manual places and vehicles are removed, their visits are kept.
     /// </summary>
     Task DeletePlaceAsync(Guid id);
 
-    /// <summary>Creates or updates the vehicle and applies its Bluetooth device to the tracking.</summary>
+    /// <summary>Creates or updates a vehicle and applies the Bluetooth devices of all vehicles to the tracking.</summary>
+    /// <param name="id">The vehicle to update, or <c>null</c> to add a new one.</param>
     /// <param name="name">Display name; surrounding whitespace is removed.</param>
     /// <param name="device">The paired device that starts a trip, or <c>null</c> to detect trips by motion.</param>
     /// <exception cref="ArgumentException"><paramref name="name"/> is empty or whitespace.</exception>
-    Task<Place> SaveVehicleAsync(string name, BluetoothDeviceInfo? device);
+    /// <exception cref="KeyNotFoundException">The vehicle to update does not exist.</exception>
+    /// <exception cref="InvalidOperationException">
+    /// The place to update is not a vehicle, or another vehicle already uses <paramref name="device"/>.
+    /// </exception>
+    Task<Place> SaveVehicleAsync(Guid? id, string name, BluetoothDeviceInfo? device);
 }

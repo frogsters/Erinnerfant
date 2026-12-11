@@ -134,24 +134,53 @@
             <Button Text="{x:Static strings:AppResources.PlacesAddButton}"
                     Command="{Binding AddPlaceCommand}" />
 
-            <!-- Vehicle -->
-            <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
-                        <Label Style="{StaticResource IconLabel}"
-                               Text="{x:Static res:Icons.Car}" />
-                        <Label Grid.Column="1"
-                               Style="{StaticResource SubheadlineLabel}"
-                               SemanticProperties.HeadingLevel="Level2"
-                               Text="{x:Static strings:AppResources.PlacesVehicleTitle}" />
-                    </Grid>
-                    <Label Style="{StaticResource CardDetailLabel}"
-                           Text="{Binding VehicleText}" />
-                    <Button Style="{StaticResource SecondaryButton}"
-                            Text="{Binding VehicleButtonText}"
-                            Command="{Binding EditVehicleCommand}" />
-                </VerticalStackLayout>
-            </Border>
+            <!-- Vehicles -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <Label Style="{StaticResource IconLabel}"
+                       Text="{x:Static res:Icons.Car}" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       VerticalOptions="Center"
+                       Text="{x:Static strings:AppResources.PlacesVehicleTitle}" />
+            </Grid>
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PlacesVehiclesIntro}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PlacesVehicleNone}"
+                   IsVisible="{Binding HasNoVehicles}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Vehicles}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PlaceCardViewModel">
+                        <Border Style="{StaticResource ListItemBorder}"
+                                SemanticProperties.Description="{Binding Name}"
+                                SemanticProperties.Hint="{Binding Detail}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                                <Label Style="{StaticResource IconLabel}"
+                                       Text="{Binding Glyph}" />
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Style="{StaticResource TextGroupLayout}"
+                                                     VerticalOptions="Center">
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{Binding Name}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding Detail}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource IconLabel}"
+                                       Text="{x:Static res:Icons.ChevronRight}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="{x:Static strings:AppResources.PlacesVehicleAddButton}"
+                    Command="{Binding AddVehicleCommand}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

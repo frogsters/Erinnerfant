@@ -5,8 +5,9 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Places;
 
 /// <summary>
-/// Default <see cref="IDriveTripRecorder"/>. A trip is assigned to the vehicle place if its Bluetooth
-/// device connected, or, while no device is configured, if it was detected by motion.
+/// Default <see cref="IDriveTripRecorder"/>. A trip is assigned to the vehicle whose Bluetooth device
+/// connected, or, if it was detected by motion, to the only vehicle without a device
+/// (see <see cref="VehicleMatcher"/>).
 /// </summary>
 /// <remarks>Not thread-safe; <see cref="PlaceTrackingService"/> serializes all calls.</remarks>
 public sealed class DriveTripRecorder : IDriveTripRecorder
@@ -37,18 +38,18 @@ public sealed class DriveTripRecorder : IDriveTripRecorder
     public Guid? CurrentTripId => _trip?.Id;
 
     /// <inheritdoc />
-    public async Task<TripAction> UpdateAsync(MotionState motion, bool vehicleConnected, DateTime nowUtc)
+    public async Task<TripAction> UpdateAsync(MotionState motion, string? connectedDeviceAddress, DateTime nowUtc)
     {
-        var transition = TripDetector.Evaluate(_state, motion, vehicleConnected, nowUtc, _options);
+        var transition = TripDetector.Evaluate(_state, motion, connectedDeviceAddress is not null, nowUtc, _options);
         _state = transition.State;
         switch (transition.Action)
         {
             case TripAction.Start:
-                await StartAsync(_state.ActiveTrigger!.Value, transition.AtUtc);
+                await StartAsync(_state.ActiveTrigger!.Value, connectedDeviceAddress, transition.AtUtc);
                 break;
             case TripAction.ConfirmVehicle when _trip is not null:
                 _trip.Trigger = DriveTripTrigger.Bluetooth;
-                _trip.VehiclePlaceId = (await _places.GetVehicleAsync())?.Id;
+                _trip.VehiclePlaceId = VehicleMatcher.FindByDevice(await _places.GetVehiclesAsync(), connectedDeviceAddress)?.Id;
                 await _history.SaveTripAsync(_trip);
                 break;
             case TripAction.End when _trip is not null:
@@ -75,19 +76,21 @@ public sealed class DriveTripRecorder : IDriveTripRecorder
         _state = TripState.Idle;
     }
 
-    private async Task StartAsync(DriveTripTrigger trigger, DateTime startedAtUtc)
+    private async Task StartAsync(DriveTripTrigger trigger, string? connectedDeviceAddress, DateTime startedAtUtc)
     {
-        var vehicle = await _places.GetVehicleAsync();
-        var inVehicle = trigger == DriveTripTrigger.Bluetooth || string.IsNullOrEmpty(vehicle?.BluetoothDeviceAddress);
+        var vehicles = await _places.GetVehiclesAsync();
+        var vehicle = trigger == DriveTripTrigger.Bluetooth
+            ? VehicleMatcher.FindByDevice(vehicles, connectedDeviceAddress)
+            : VehicleMatcher.FindForMotionTrip(vehicles);
         _trip = new DriveTrip
         {
             Id = Guid.NewGuid(),
             StartedAtUtc = startedAtUtc,
             Trigger = trigger,
-            VehiclePlaceId = inVehicle ? vehicle?.Id : null
+            VehiclePlaceId = vehicle?.Id
         };
         await _history.SaveTripAsync(_trip);
-        _logger.LogInformation("Trip {TripId} started ({Trigger})", _trip.Id, trigger);
+        _logger.LogInformation("Trip {TripId} started ({Trigger}), vehicle {VehicleId}", _trip.Id, trigger, vehicle?.Id);
     }
 
     private async Task EndAsync(DriveTrip trip, DateTime endedAtUtc)

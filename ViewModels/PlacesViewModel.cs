@@ -11,7 +11,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// Admin-tier view model of the places page: the tracking switch with its permission flow, the raw data
-/// retention, suggested places to keep, rename or delete, the stored places and the vehicle.
+/// retention, suggested places to keep, rename or delete, the stored places and the vehicles.
 /// </summary>
 public partial class PlacesViewModel : AdminViewModelBase
 {
@@ -40,11 +40,8 @@ public partial class PlacesViewModel : AdminViewModelBase
     private IReadOnlyList<PlaceCardViewModel> savedPlaces = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(VehicleButtonText))]
-    private bool hasVehicle;
-
-    [ObservableProperty]
-    private string vehicleText = AppResources.PlacesVehicleNone;
+    [NotifyPropertyChangedFor(nameof(HasNoVehicles))]
+    private IReadOnlyList<PlaceCardViewModel> vehicles = [];
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PlacesViewModel"/> class.
@@ -85,8 +82,8 @@ public partial class PlacesViewModel : AdminViewModelBase
     /// <summary>Gets a value indicating whether no place is stored yet.</summary>
     public bool HasNoPlaces => SavedPlaces.Count == 0;
 
-    /// <summary>Gets the caption of the vehicle button.</summary>
-    public string VehicleButtonText => HasVehicle ? AppResources.PlacesVehicleEditButton : AppResources.PlacesVehicleSetUpButton;
+    /// <summary>Gets a value indicating whether no vehicle is set up yet.</summary>
+    public bool HasNoVehicles => Vehicles.Count == 0;
 
     /// <summary>Loads the settings, suggestions, places and the vehicle.</summary>
     [RelayCommand]
@@ -125,7 +122,7 @@ public partial class PlacesViewModel : AdminViewModelBase
     private Task AddPlaceAsync() => _navigation.PushAsync(Routes.PlaceEdit, PlaceEditViewModel.CreateParameters(null));
 
     [RelayCommand]
-    private Task EditVehicleAsync() => _navigation.PushAsync(Routes.PlaceEdit, PlaceEditViewModel.CreateVehicleParameters());
+    private Task AddVehicleAsync() => _navigation.PushAsync(Routes.VehicleEdit, VehicleEditViewModel.CreateParameters(null));
 
     /// <summary>
     /// Asks for location while in use first and, after explaining why, for background location, as Android 11+
@@ -164,20 +161,19 @@ public partial class PlacesViewModel : AdminViewModelBase
     {
         Suggestions = (await _places.GetSuggestionsAsync()).Select(CreateCard).ToList();
         SavedPlaces = (await _places.GetPlacesAsync()).Select(CreateCard).ToList();
-        var vehicle = await _places.GetVehicleAsync();
-        HasVehicle = vehicle is not null;
-        VehicleText = vehicle switch
-        {
-            null => AppResources.PlacesVehicleNone,
-            { BluetoothDeviceName: { } device } => string.Format(AppResources.PlacesVehicleBluetoothFormat, device),
-            _ => AppResources.PlacesVehicleMotion
-        };
+        Vehicles = (await _places.GetVehiclesAsync()).Select(vehicle => CreateCard(vehicle, OpenVehicleAsync)).ToList();
     }
 
-    private PlaceCardViewModel CreateCard(Place place) => new(place, OpenAsync, KeepAsync, RenameAsync, DeleteAsync);
+    private PlaceCardViewModel CreateCard(Place place) => CreateCard(place, OpenAsync);
+
+    private PlaceCardViewModel CreateCard(Place place, Func<PlaceCardViewModel, Task> open) =>
+        new(place, open, KeepAsync, RenameAsync, DeleteAsync);
 
     private Task OpenAsync(PlaceCardViewModel card) =>
         _navigation.PushAsync(Routes.PlaceEdit, PlaceEditViewModel.CreateParameters(card.Id));
+
+    private Task OpenVehicleAsync(PlaceCardViewModel card) =>
+        _navigation.PushAsync(Routes.VehicleEdit, VehicleEditViewModel.CreateParameters(card.Id));
 
     private Task KeepAsync(PlaceCardViewModel card) => RunAdminAsync(async () =>
     {

@@ -15,6 +15,7 @@ public static class AdminRoutes
         Routes.FeatureSettings,
         Routes.Places,
         Routes.PlaceEdit,
+        Routes.VehicleEdit,
         Routes.Contacts,
         Routes.ContactEdit
     };

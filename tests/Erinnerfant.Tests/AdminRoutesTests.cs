@@ -15,6 +15,7 @@ public sealed class AdminRoutesTests
     [InlineData("//FeatureSettingsPage")]
     [InlineData("//PlacesPage")]
     [InlineData("//PlacesPage/PlaceEditPage?placeId=42")]
+    [InlineData("//PlacesPage/VehicleEditPage?vehicleId=42")]
     [InlineData("//ContactsPage")]
     [InlineData("//ContactsPage/ContactEditPage?contactId=42")]
     [InlineData("//SecuritySettingsPage/EmergencySettingsPage")]

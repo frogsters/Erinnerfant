@@ -53,8 +53,11 @@ public static class Routes
     /// <summary>Places, suggestions, vehicle and location tracking settings (admin tier).</summary>
     public const string Places = "PlacesPage";
 
-    /// <summary>Sub-page adding or editing one place or the vehicle (admin tier).</summary>
+    /// <summary>Sub-page adding or editing one place (admin tier).</summary>
     public const string PlaceEdit = "PlaceEditPage";
+
+    /// <summary>Sub-page adding or editing one vehicle of the household (admin tier).</summary>
+    public const string VehicleEdit = "VehicleEditPage";
 
     /// <summary>Contact groups with importance ratings and the address book sync (admin tier).</summary>
     public const string Contacts = "ContactsPage";

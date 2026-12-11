@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.VehicleEditPage"
+             x:DataType="vm:VehicleEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Text="{Binding Name}"
+                       Placeholder="{x:Static strings:AppResources.VehicleNamePlaceholder}"
+                       ReturnType="Done" />
+            </Border>
+
+            <!-- Bluetooth device of the vehicle -->
+            <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding BluetoothGroup.Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding BluetoothGroup.Hint}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.VehicleBluetoothAccessButton}"
+                        Command="{Binding ShowBluetoothDevicesCommand}"
+                        IsVisible="{Binding ShowBluetoothAccessButton}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.VehicleBluetoothEmpty}"
+                       IsVisible="{Binding HasNoBluetoothDevices}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding BluetoothGroup.Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <Button Text="{x:Static strings:AppResources.PlaceSaveButton}"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonCancel}"
+                    Command="{Binding CancelCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    TextColor="{DynamicResource Danger}"
+                    Text="{x:Static strings:AppResources.PlaceDeleteButton}"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding CanDelete}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

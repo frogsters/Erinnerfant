@@ -33,7 +33,7 @@ public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
     private readonly SemaphoreSlim _gate = new(1, 1);
     private readonly List<LocationSample> _recentSamples = new();
     private MotionState _motion = MotionState.Unknown;
-    private bool _vehicleConnected;
+    private readonly List<string> _connectedDevices = new();
     private bool _openTripsClosed;
     private DateTime _nextPurgeCheckUtc = DateTime.MinValue;
 
@@ -84,6 +84,9 @@ public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
     public bool IsSupported => _platform.IsSupported;
 
     private DateTime UtcNow => _timeProvider.GetUtcNow().UtcDateTime;
+
+    /// <summary>Gets the vehicle device that connected last and is still connected, or <c>null</c>.</summary>
+    private string? ConnectedDevice => _connectedDevices.Count > 0 ? _connectedDevices[^1] : null;
 
     /// <summary>Gets the mode to run in: the current one, or moving right after a start for a quick first position.</summary>
     private TrackingMode ActiveMode => Status.Mode is TrackingMode.Off ? TrackingMode.Moving : Status.Mode;
@@ -169,7 +172,7 @@ public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
 
             AddRecentSample(sample);
             _motion = MotionClassifier.Classify(_recentSamples, _options);
-            var tripAction = await _trips.UpdateAsync(_motion, _vehicleConnected, sample.TimestampUtc);
+            var tripAction = await _trips.UpdateAsync(_motion, ConnectedDevice, sample.TimestampUtc);
 
             if (sample.Id == Guid.Empty)
             {
@@ -232,15 +235,21 @@ public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
             await _platform.UpdateAsync(interval);
         }
 
-        var vehicleAddress = (await _places.GetVehicleAsync())?.BluetoothDeviceAddress;
-        if (!string.IsNullOrEmpty(vehicleAddress) && _bluetooth.IsSupported && _permissions.HasBluetoothAccess)
+        var deviceAddresses = (await _places.GetVehiclesAsync())
+            .Select(v => v.BluetoothDeviceAddress)
+            .OfType<string>()
+            .Where(a => !string.IsNullOrEmpty(a))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        if (deviceAddresses.Count > 0 && _bluetooth.IsSupported && _permissions.HasBluetoothAccess)
         {
-            _bluetooth.Start(vehicleAddress);
+            _bluetooth.Start(deviceAddresses);
+            _connectedDevices.RemoveAll(c => !deviceAddresses.Contains(c, StringComparer.OrdinalIgnoreCase));
         }
         else
         {
             _bluetooth.Stop();
-            _vehicleConnected = false;
+            _connectedDevices.Clear();
         }
     }
 
@@ -258,7 +267,7 @@ public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
             await _trips.CloseOpenTripsAsync(UtcNow);
         }
 
-        _vehicleConnected = false;
+        _connectedDevices.Clear();
         _motion = MotionState.Unknown;
         _recentSamples.Clear();
     }
@@ -275,19 +284,24 @@ public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
         SetStatus(Status with { Mode = mode });
     }
 
-    private async Task OnVehicleConnectionChangedAsync(bool isConnected)
+    private async Task OnVehicleConnectionChangedAsync(VehicleConnectionChangedEventArgs change)
     {
         await _gate.WaitAsync();
         try
         {
-            _vehicleConnected = isConnected;
+            _connectedDevices.RemoveAll(c => VehicleMatcher.IsSameDevice(c, change.DeviceAddress));
+            if (change.IsConnected)
+            {
+                _connectedDevices.Add(change.DeviceAddress);
+            }
+
             if (!Status.IsActive)
             {
                 return;
             }
 
-            _logger.LogInformation("Vehicle {State}", isConnected ? "connected" : "disconnected");
-            var tripAction = await _trips.UpdateAsync(_motion, isConnected, UtcNow);
+            _logger.LogInformation("Vehicle device {State}", change.IsConnected ? "connected" : "disconnected");
+            var tripAction = await _trips.UpdateAsync(_motion, ConnectedDevice, UtcNow);
             await ApplyModeAsync(AdaptiveTrackingPolicy.ResolveMode(_motion, _trips.CurrentTripId is not null, Status.Mode));
             if (tripAction == TripAction.End)
             {
@@ -349,7 +363,7 @@ public sealed class PlaceTrackingService : IPlaceTrackingService, IDisposable
     {
         try
         {
-            await OnVehicleConnectionChangedAsync(e.IsConnected);
+            await OnVehicleConnectionChangedAsync(e);
         }
         catch (Exception ex)
         {

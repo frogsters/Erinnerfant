@@ -11,28 +11,22 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Admin-tier view model adding or editing a manual place (name, address, position, radius, symbol),
-/// renaming an automatically detected place or setting up the vehicle with its Bluetooth device.
+/// Admin-tier view model adding or editing a manual place (name, address, position, radius, symbol) or
+/// renaming an automatically detected place. Vehicles are edited by <see cref="VehicleEditViewModel"/>.
 /// </summary>
 public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
 {
     private const string PlaceIdParameter = "placeId";
-    private const string VehicleParameter = "vehicle";
 
     private readonly IPlaceService _places;
     private readonly IPlaceGeocoder _geocoder;
     private readonly ICurrentLocationProvider _currentLocation;
-    private readonly IBluetoothVehicleMonitor _bluetooth;
-    private readonly ILocationPermissionService _permissions;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
     private Guid? _placeId;
-    private bool _isVehicleRequested;
     private GeoCoordinate? _coordinate;
     private double _radiusMeters = Place.DefaultRadiusMeters;
     private PlaceIcon _icon;
-    private IReadOnlyList<BluetoothDeviceInfo> _devices = [];
-    private BluetoothDeviceInfo? _device;
     private bool _isLoaded;
 
     [ObservableProperty]
@@ -48,7 +42,7 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
     private string positionText = AppResources.PlacePositionMissing;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsManual), nameof(IsDetected), nameof(IsVehicle), nameof(NamePlaceholder))]
+    [NotifyPropertyChangedFor(nameof(IsManual), nameof(IsDetected))]
     private PlaceSource source = PlaceSource.Manual;
 
     [ObservableProperty]
@@ -60,15 +54,6 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
     [ObservableProperty]
     private ChoiceGroupViewModel iconGroup;
 
-    [ObservableProperty]
-    private ChoiceGroupViewModel? bluetoothGroup;
-
-    [ObservableProperty]
-    private bool showBluetoothAccessButton;
-
-    [ObservableProperty]
-    private bool hasNoBluetoothDevices;
-
     /// <summary>
     /// Initializes a new instance of the <see cref="PlaceEditViewModel"/> class.
     /// </summary>
@@ -76,8 +61,6 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
         IPlaceService places,
         IPlaceGeocoder geocoder,
         ICurrentLocationProvider currentLocation,
-        IBluetoothVehicleMonitor bluetooth,
-        ILocationPermissionService permissions,
         INavigationService navigation,
         IDialogService dialogs,
         IAdminSessionService adminSession,
@@ -87,8 +70,6 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
         _places = places;
         _geocoder = geocoder;
         _currentLocation = currentLocation;
-        _bluetooth = bluetooth;
-        _permissions = permissions;
         _navigation = navigation;
         _dialogs = dialogs;
         radiusGroup = CreateRadiusGroup();
@@ -100,12 +81,6 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
 
     /// <summary>Gets a value indicating whether an automatically detected place is edited.</summary>
     public bool IsDetected => Source == PlaceSource.AutoDetected;
-
-    /// <summary>Gets a value indicating whether the vehicle is edited.</summary>
-    public bool IsVehicle => Source == PlaceSource.Vehicle;
-
-    /// <summary>Gets the placeholder of the name input.</summary>
-    public string NamePlaceholder => IsVehicle ? AppResources.VehicleNamePlaceholder : AppResources.PlaceNamePlaceholder;
 
     /// <summary>Creates the navigation parameters that open a place, or a new manual place for <c>null</c>.</summary>
     public static IDictionary<string, object> CreateParameters(Guid? placeId)
@@ -119,15 +94,10 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
         return parameters;
     }
 
-    /// <summary>Creates the navigation parameters that open the vehicle, new or existing.</summary>
-    public static IDictionary<string, object> CreateVehicleParameters() =>
-        new Dictionary<string, object> { [VehicleParameter] = true };
-
     /// <inheritdoc />
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         _placeId = query.TryGetValue(PlaceIdParameter, out var value) && value is Guid id ? id : null;
-        _isVehicleRequested = query.TryGetValue(VehicleParameter, out var vehicle) && vehicle is true;
     }
 
     /// <summary>Loads the place to edit once; returning from a permission dialog keeps the inputs.</summary>
@@ -140,12 +110,6 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
         }
 
         _isLoaded = true;
-        if (_isVehicleRequested)
-        {
-            await LoadVehicleAsync(await _places.GetVehicleAsync());
-            return;
-        }
-
         if (_placeId is not { } id)
         {
             return;
@@ -208,13 +172,6 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
     });
 
     [RelayCommand]
-    private Task ShowBluetoothDevicesAsync() => RunAdminAsync(async () =>
-    {
-        await _permissions.RequestBluetoothAsync();
-        await LoadBluetoothDevicesAsync();
-    });
-
-    [RelayCommand]
     private Task SaveAsync() => RunAdminAsync(async () =>
     {
         if (string.IsNullOrWhiteSpace(Name))
@@ -225,9 +182,6 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
 
         switch (Source)
         {
-            case PlaceSource.Vehicle:
-                await _places.SaveVehicleAsync(Name, _device);
-                break;
             case PlaceSource.AutoDetected:
                 await _places.RenamePlaceAsync(_placeId!.Value, Name);
                 break;
@@ -248,8 +202,7 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
     [RelayCommand]
     private Task DeleteAsync() => RunAdminAsync(async () =>
     {
-        var id = IsVehicle ? (await _places.GetVehicleAsync())?.Id : _placeId;
-        if (id is null)
+        if (_placeId is not { } id)
         {
             return;
         }
@@ -264,44 +217,12 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
             return;
         }
 
-        await _places.DeletePlaceAsync(id.Value);
+        await _places.DeletePlaceAsync(id);
         await _navigation.GoBackAsync();
     });
 
     [RelayCommand]
     private Task CancelAsync() => _navigation.GoBackAsync();
-
-    private async Task LoadVehicleAsync(Place? vehicle)
-    {
-        Title = AppResources.PlaceEditVehicleTitle;
-        Source = PlaceSource.Vehicle;
-        Name = vehicle?.Name ?? AppResources.VehicleDefaultName;
-        CanDelete = vehicle is not null;
-        _device = vehicle?.BluetoothDeviceAddress is { } address
-            ? new BluetoothDeviceInfo(vehicle.BluetoothDeviceName ?? address, address)
-            : null;
-        await LoadBluetoothDevicesAsync();
-    }
-
-    private async Task LoadBluetoothDevicesAsync()
-    {
-        ShowBluetoothAccessButton = _bluetooth.IsSupported && !_permissions.HasBluetoothAccess;
-        _devices = await _bluetooth.GetPairedDevicesAsync();
-        HasNoBluetoothDevices = _bluetooth.IsSupported && !ShowBluetoothAccessButton && _devices.Count == 0;
-
-        // Keep a stored device selectable even while it is out of reach or the list is not accessible.
-        var devices = _device is { } stored && _devices.All(d => d.Address != stored.Address)
-            ? _devices.Append(stored).ToList()
-            : _devices;
-        var choices = devices.Select(d => new Choice(d.Name, d.Address, Icons.Bluetooth))
-            .Prepend(new Choice(AppResources.VehicleBluetoothNone, string.Empty, Icons.Car));
-        BluetoothGroup = new ChoiceGroupViewModel(
-            AppResources.VehicleBluetoothTitle,
-            _device?.Address ?? string.Empty,
-            choices,
-            value => _device = devices.FirstOrDefault(d => d.Address == (string)value),
-            AppResources.VehicleBluetoothHint);
-    }
 
     private void SetCoordinate(GeoCoordinate? coordinate)
     {

@@ -3,7 +3,7 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Admin-tier page adding or editing one place or the vehicle.
+/// Admin-tier page adding or editing one place.
 /// </summary>
 public partial class PlaceEditPage : ContentPage
 {

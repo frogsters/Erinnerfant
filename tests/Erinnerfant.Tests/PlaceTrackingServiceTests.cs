@@ -174,19 +174,78 @@ public sealed class PlaceTrackingServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Bluetooth_WatchesTheDevicesOfAllVehicles()
+    {
+        await AddVehicleAsync("00:11:22:33:44:55", "Golf");
+        await AddVehicleAsync("AA:BB:CC:DD:EE:FF", "Auto von Anna");
+        await AddVehicleAsync(null, "Moped");
+
+        await _service.SetTrackingEnabledAsync(true);
+
+        Assert.Equivalent(new[] { "00:11:22:33:44:55", "AA:BB:CC:DD:EE:FF" }, _bluetooth.WatchedAddresses);
+    }
+
+    [Fact]
+    public async Task VehicleBluetooth_AttributesEachTripToTheVehicleThatConnected()
+    {
+        var golf = await AddVehicleAsync("00:11:22:33:44:55", "Golf");
+        var polo = await AddVehicleAsync("AA:BB:CC:DD:EE:FF", "Auto von Anna");
+        await _service.SetTrackingEnabledAsync(true);
+
+        _bluetooth.Raise("aa:bb:cc:dd:ee:ff", isConnected: true);
+        await WaitUntilAsync(() => Task.FromResult(_service.Status.Mode == TrackingMode.Driving));
+        Assert.Equal(polo.Id, Assert.Single(await _db.History.GetOpenTripsAsync()).VehiclePlaceId);
+
+        _time.Now = _time.Now.AddMinutes(20);
+        _bluetooth.Raise("AA:BB:CC:DD:EE:FF", isConnected: false);
+        await WaitUntilAsync(() => Task.FromResult(_service.Status.Mode != TrackingMode.Driving));
+        Assert.Empty(await _db.History.GetOpenTripsAsync());
+
+        _time.Now = _time.Now.AddHours(2);
+        _bluetooth.Raise("00:11:22:33:44:55", isConnected: true);
+        await WaitUntilAsync(() => Task.FromResult(_service.Status.Mode == TrackingMode.Driving));
+        Assert.Equal(golf.Id, Assert.Single(await _db.History.GetOpenTripsAsync()).VehiclePlaceId);
+
+        _time.Now = _time.Now.AddMinutes(10);
+        _bluetooth.Raise("00:11:22:33:44:55", isConnected: false);
+        await WaitUntilAsync(() => Task.FromResult(_service.Status.Mode != TrackingMode.Driving));
+
+        Assert.Equal(1, (await _db.Places.GetPlaceAsync(golf.Id))?.VisitCount);
+        Assert.Equal(1, (await _db.Places.GetPlaceAsync(polo.Id))?.VisitCount);
+    }
+
+    [Fact]
+    public async Task TheTrip_EndsOnlyWhenNoVehicleDeviceIsConnectedAnymore()
+    {
+        await AddVehicleAsync("00:11:22:33:44:55", "Golf");
+        await AddVehicleAsync("AA:BB:CC:DD:EE:FF", "Auto von Anna");
+        await _service.SetTrackingEnabledAsync(true);
+
+        _bluetooth.Raise("00:11:22:33:44:55", isConnected: true);
+        await WaitUntilAsync(() => Task.FromResult(_service.Status.Mode == TrackingMode.Driving));
+        _bluetooth.Raise("AA:BB:CC:DD:EE:FF", isConnected: true);
+        _bluetooth.Raise("00:11:22:33:44:55", isConnected: false);
+        await Task.Delay(100);
+        Assert.Single(await _db.History.GetOpenTripsAsync());
+
+        _bluetooth.Raise("AA:BB:CC:DD:EE:FF", isConnected: false);
+        await WaitUntilAsync(async () => (await _db.History.GetOpenTripsAsync()).Count == 0);
+    }
+
+    [Fact]
     public async Task Bluetooth_IsNotWatchedWithoutAccessOrDevice()
     {
         await AddVehicleAsync("00:11:22:33:44:55");
         _permissions.HasBluetoothAccess = false;
         await _service.SetTrackingEnabledAsync(true);
-        Assert.Null(_bluetooth.WatchedAddress);
+        Assert.Empty(_bluetooth.WatchedAddresses);
 
         _permissions.HasBluetoothAccess = true;
-        var vehicle = await _db.Places.GetVehicleAsync();
-        vehicle!.BluetoothDeviceAddress = null;
+        var vehicle = Assert.Single(await _db.Places.GetVehiclesAsync());
+        vehicle.BluetoothDeviceAddress = null;
         await _db.Places.SavePlaceAsync(vehicle);
         await _service.SyncTrackingAsync();
-        Assert.Null(_bluetooth.WatchedAddress);
+        Assert.Empty(_bluetooth.WatchedAddresses);
     }
 
     [Fact]
@@ -258,12 +317,12 @@ public sealed class PlaceTrackingServiceTests : IAsyncLifetime
         await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => _service.SetRetentionAsync((RawDataRetention)6));
     }
 
-    private async Task<Place> AddVehicleAsync(string? bluetoothAddress)
+    private async Task<Place> AddVehicleAsync(string? bluetoothAddress, string name = "Auto")
     {
         var vehicle = new Place
         {
             Id = Guid.NewGuid(),
-            Name = "Auto",
+            Name = name,
             Source = PlaceSource.Vehicle,
             BluetoothDeviceAddress = bluetoothAddress,
             CreatedAtUtc = Start

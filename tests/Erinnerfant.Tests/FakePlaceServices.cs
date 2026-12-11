@@ -94,19 +94,24 @@ internal sealed class FakeBluetoothVehicleMonitor : IBluetoothVehicleMonitor
 {
     public bool IsSupported { get; set; } = true;
 
-    public string? WatchedAddress { get; private set; }
+    public IReadOnlyList<string> WatchedAddresses { get; private set; } = [];
+
+    public string? WatchedAddress => WatchedAddresses.FirstOrDefault();
 
     public List<BluetoothDeviceInfo> PairedDevices { get; } = new();
 
     public event EventHandler<VehicleConnectionChangedEventArgs>? ConnectionChanged;
 
-    public void Raise(bool isConnected) => ConnectionChanged?.Invoke(this, new VehicleConnectionChangedEventArgs(WatchedAddress ?? string.Empty, isConnected));
+    public void Raise(bool isConnected) => Raise(WatchedAddress ?? string.Empty, isConnected);
+
+    public void Raise(string deviceAddress, bool isConnected) =>
+        ConnectionChanged?.Invoke(this, new VehicleConnectionChangedEventArgs(deviceAddress, isConnected));
 
     public Task<IReadOnlyList<BluetoothDeviceInfo>> GetPairedDevicesAsync() => Task.FromResult<IReadOnlyList<BluetoothDeviceInfo>>(PairedDevices);
 
-    public void Start(string deviceAddress) => WatchedAddress = deviceAddress;
+    public void Start(IReadOnlyCollection<string> deviceAddresses) => WatchedAddresses = deviceAddresses.ToList();
 
-    public void Stop() => WatchedAddress = null;
+    public void Stop() => WatchedAddresses = [];
 }
 
 internal sealed class FakePlaceTrackingService : IPlaceTrackingService

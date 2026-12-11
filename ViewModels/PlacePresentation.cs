@@ -45,14 +45,17 @@ public static class PlacePresentation
         _ => AppResources.PlaceIconNone
     };
 
-    /// <summary>Gets the detail line of a place: address or origin, and the number of visits.</summary>
+    /// <summary>Gets the detail line of a place: address or origin, and the number of visits (trips for a vehicle).</summary>
     public static string GetDetail(Place place)
     {
         ArgumentNullException.ThrowIfNull(place);
-        var origin = place.Address
-            ?? (place.Source == PlaceSource.AutoDetected ? AppResources.PlaceSourceAutoDetected : AppResources.PlaceSourceManual);
+        var origin = place.Source == PlaceSource.Vehicle
+            ? GetVehicleOrigin(place)
+            : place.Address
+                ?? (place.Source == PlaceSource.AutoDetected ? AppResources.PlaceSourceAutoDetected : AppResources.PlaceSourceManual);
+        var countFormat = place.Source == PlaceSource.Vehicle ? AppResources.VehicleTripCountFormat : AppResources.PlaceVisitCountFormat;
         return place.VisitCount > 0
-            ? $"{origin} · {string.Format(AppResources.PlaceVisitCountFormat, place.VisitCount)}"
+            ? $"{origin} · {string.Format(countFormat, place.VisitCount)}"
             : origin;
     }
 
@@ -87,4 +90,10 @@ public static class PlacePresentation
             _ => Icons.Walk
         }
         : string.Empty;
+
+    private static string GetVehicleOrigin(Place vehicle)
+    {
+        var device = vehicle.BluetoothDeviceName ?? vehicle.BluetoothDeviceAddress;
+        return device is null ? AppResources.PlacesVehicleMotion : string.Format(AppResources.PlacesVehicleBluetoothFormat, device);
+    }
 }

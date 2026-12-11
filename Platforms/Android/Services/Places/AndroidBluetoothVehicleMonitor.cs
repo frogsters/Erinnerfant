@@ -8,7 +8,7 @@ using AndroidApplication = Android.App.Application;
 namespace Erinnerfant.Platforms.Android.Services.Places;
 
 /// <summary>
-/// Watches the vehicle's Bluetooth device through the system's ACL connect and disconnect broadcasts.
+/// Watches the Bluetooth devices of the vehicles through the system's ACL connect and disconnect broadcasts.
 /// The receiver lives as long as the process, which the tracking's foreground service keeps alive.
 /// </summary>
 /// <remarks>A device that is already connected when watching starts is only noticed at its next change.</remarks>
@@ -18,7 +18,7 @@ public sealed class AndroidBluetoothVehicleMonitor : IBluetoothVehicleMonitor
     private readonly ILogger<AndroidBluetoothVehicleMonitor> _logger;
     private readonly object _lock = new();
     private AclReceiver? _receiver;
-    private string? _deviceAddress;
+    private HashSet<string> _deviceAddresses = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AndroidBluetoothVehicleMonitor"/> class.
@@ -62,12 +62,18 @@ public sealed class AndroidBluetoothVehicleMonitor : IBluetoothVehicleMonitor
     }
 
     /// <inheritdoc />
-    public void Start(string deviceAddress)
+    public void Start(IReadOnlyCollection<string> deviceAddresses)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(deviceAddress);
+        ArgumentNullException.ThrowIfNull(deviceAddresses);
+        var addresses = new HashSet<string>(deviceAddresses.Where(a => !string.IsNullOrWhiteSpace(a)), StringComparer.OrdinalIgnoreCase);
+        if (addresses.Count == 0)
+        {
+            throw new ArgumentException("At least one device address is required.", nameof(deviceAddresses));
+        }
+
         lock (_lock)
         {
-            _deviceAddress = deviceAddress;
+            _deviceAddresses = addresses;
             if (_receiver is not null)
             {
                 return;
@@ -78,7 +84,7 @@ public sealed class AndroidBluetoothVehicleMonitor : IBluetoothVehicleMonitor
             filter.AddAction(BluetoothDevice.ActionAclDisconnected);
             _receiver = new AclReceiver(this);
             ContextCompat.RegisterReceiver(AndroidApplication.Context, _receiver, filter, ContextCompat.ReceiverExported);
-            _logger.LogInformation("Watching the vehicle's Bluetooth device");
+            _logger.LogInformation("Watching the Bluetooth devices of {Count} vehicle(s)", addresses.Count);
         }
     }
 
@@ -87,7 +93,7 @@ public sealed class AndroidBluetoothVehicleMonitor : IBluetoothVehicleMonitor
     {
         lock (_lock)
         {
-            _deviceAddress = null;
+            _deviceAddresses = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             if (_receiver is null)
             {
                 return;
@@ -104,8 +110,13 @@ public sealed class AndroidBluetoothVehicleMonitor : IBluetoothVehicleMonitor
         var device = OperatingSystem.IsAndroidVersionAtLeast(33)
             ? intent.GetParcelableExtra(BluetoothDevice.ExtraDevice, Java.Lang.Class.FromType(typeof(BluetoothDevice))) as BluetoothDevice
             : GetDeviceBeforeAndroid13(intent);
-        var watched = _deviceAddress;
-        if (device?.Address is not { } address || watched is null || !string.Equals(address, watched, StringComparison.OrdinalIgnoreCase))
+        HashSet<string> watched;
+        lock (_lock)
+        {
+            watched = _deviceAddresses;
+        }
+
+        if (device?.Address is not { } address || !watched.Contains(address))
         {
             return;
         }

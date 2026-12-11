@@ -878,6 +878,9 @@
   <data name="PlaceVisitCountFormat" xml:space="preserve">
     <value>{0}× besucht</value>
   </data>
+  <data name="VehicleTripCountFormat" xml:space="preserve">
+    <value>{0}× gefahren</value>
+  </data>
   <data name="PlaceKeepButton" xml:space="preserve">
     <value>Behalten</value>
   </data>
@@ -915,7 +918,10 @@
     <value>Automatisch erkannt</value>
   </data>
   <data name="PlacesVehicleTitle" xml:space="preserve">
-    <value>Auto</value>
+    <value>Autos</value>
+  </data>
+  <data name="PlacesVehiclesIntro" xml:space="preserve">
+    <value>Jedes Auto bekommt einen eigenen Namen und, wenn möglich, ein eigenes Bluetooth-Gerät. So ordnet Erinnerfant jede Fahrt dem richtigen Auto zu.</value>
   </data>
   <data name="PlacesVehicleNone" xml:space="preserve">
     <value>Kein Auto eingerichtet. Fahrten werden an der Geschwindigkeit erkannt.</value>
@@ -926,11 +932,8 @@
   <data name="PlacesVehicleMotion" xml:space="preserve">
     <value>Fahrten werden an der Geschwindigkeit erkannt.</value>
   </data>
-  <data name="PlacesVehicleSetUpButton" xml:space="preserve">
-    <value>Auto einrichten</value>
-  </data>
-  <data name="PlacesVehicleEditButton" xml:space="preserve">
-    <value>Auto bearbeiten</value>
+  <data name="PlacesVehicleAddButton" xml:space="preserve">
+    <value>Auto hinzufügen</value>
   </data>
   <data name="PlaceEditNewTitle" xml:space="preserve">
     <value>Neuer Ort</value>
@@ -938,8 +941,11 @@
   <data name="PlaceEditTitle" xml:space="preserve">
     <value>Ort bearbeiten</value>
   </data>
-  <data name="PlaceEditVehicleTitle" xml:space="preserve">
-    <value>Auto einrichten</value>
+  <data name="VehicleEditNewTitle" xml:space="preserve">
+    <value>Neues Auto</value>
+  </data>
+  <data name="VehicleEditTitle" xml:space="preserve">
+    <value>Auto bearbeiten</value>
   </data>
   <data name="PlaceNamePlaceholder" xml:space="preserve">
     <value>Name, z. B. Zuhause</value>
@@ -1017,16 +1023,13 @@
     <value>Dieser Ort wurde automatisch erkannt. Nur der Name lässt sich ändern.</value>
   </data>
   <data name="VehicleNamePlaceholder" xml:space="preserve">
-    <value>Name, z. B. Auto</value>
-  </data>
-  <data name="VehicleDefaultName" xml:space="preserve">
-    <value>Auto</value>
+    <value>Name, z. B. Golf oder Auto von Anna</value>
   </data>
   <data name="VehicleBluetoothTitle" xml:space="preserve">
     <value>Bluetooth-Gerät im Auto</value>
   </data>
   <data name="VehicleBluetoothHint" xml:space="preserve">
-    <value>Verbindet sich das Handy mit diesem Gerät, beginnt eine Fahrt.</value>
+    <value>Verbindet sich das Handy mit diesem Gerät, beginnt eine Fahrt mit diesem Auto. Jedes Gerät kann nur einem Auto zugeordnet werden.</value>
   </data>
   <data name="VehicleBluetoothNone" xml:space="preserve">
     <value>Kein Gerät: Erkennung über die Geschwindigkeit</value>
@@ -1036,6 +1039,12 @@
   </data>
   <data name="VehicleBluetoothEmpty" xml:space="preserve">
     <value>Keine gekoppelten Bluetooth-Geräte gefunden.</value>
+  </data>
+  <data name="VehicleDeleteConfirmTitle" xml:space="preserve">
+    <value>Auto löschen?</value>
+  </data>
+  <data name="VehicleDeleteConfirmMessageFormat" xml:space="preserve">
+    <value>„{0}“ wird gelöscht. Bisherige Fahrten bleiben gespeichert.</value>
   </data>
   <data name="FeatureContactsTitle" xml:space="preserve">
     <value>Kontaktgruppen und Anruf-Erinnerungen</value>

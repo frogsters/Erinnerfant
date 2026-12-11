@@ -77,11 +77,11 @@ public sealed class PlaceServiceTests : IAsyncLifetime
         var many = await AddSuggestionAsync("Billa", visits: 7);
         var dismissed = await AddSuggestionAsync("Parkplatz");
         await _service.DeletePlaceAsync(dismissed.Id);
-        await _service.SaveVehicleAsync("Auto", null);
+        await _service.SaveVehicleAsync(null, "Auto", null);
 
         Assert.Equal(["Zuhause"], (await _service.GetPlacesAsync()).Select(p => p.Name));
         Assert.Equal([many.Id, few.Id], (await _service.GetSuggestionsAsync()).Select(p => p.Id));
-        Assert.Equal("Auto", (await _service.GetVehicleAsync())?.Name);
+        Assert.Equal("Auto", Assert.Single(await _service.GetVehiclesAsync()).Name);
     }
 
     [Fact]
@@ -162,16 +162,16 @@ public sealed class PlaceServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task SaveVehicle_CreatesThenUpdatesTheSingleVehicleAndResyncsTracking()
+    public async Task SaveVehicle_CreatesThenUpdatesAVehicleAndResyncsTracking()
     {
-        var created = await _service.SaveVehicleAsync(" Auto ", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
-        var updated = await _service.SaveVehicleAsync("Golf", null);
+        var created = await _service.SaveVehicleAsync(null, " Auto ", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
+        var updated = await _service.SaveVehicleAsync(created.Id, "Golf", null);
 
         Assert.Equal(created.Id, updated.Id);
-        var vehicle = await _service.GetVehicleAsync();
-        Assert.NotNull(vehicle);
+        var vehicle = Assert.Single(await _service.GetVehiclesAsync());
         Assert.Equal("Golf", vehicle.Name);
         Assert.Equal(PlaceIcon.Car, vehicle.Icon);
+        Assert.Equal(PlaceSource.Vehicle, vehicle.Source);
         Assert.Null(vehicle.BluetoothDeviceAddress);
         Assert.Null(vehicle.BluetoothDeviceName);
         Assert.False(vehicle.HasCoordinates);
@@ -181,22 +181,88 @@ public sealed class PlaceServiceTests : IAsyncLifetime
     [Fact]
     public async Task SaveVehicle_StoresTheBluetoothDevice()
     {
-        await _service.SaveVehicleAsync("Auto", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
+        await _service.SaveVehicleAsync(null, "Auto", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
 
-        var vehicle = await _service.GetVehicleAsync();
-        Assert.Equal("00:11:22:33:44:55", vehicle?.BluetoothDeviceAddress);
-        Assert.Equal("VW Radio", vehicle?.BluetoothDeviceName);
+        var vehicle = Assert.Single(await _service.GetVehiclesAsync());
+        Assert.Equal("00:11:22:33:44:55", vehicle.BluetoothDeviceAddress);
+        Assert.Equal("VW Radio", vehicle.BluetoothDeviceName);
     }
 
     [Fact]
-    public async Task DeletingTheVehicle_StopsItsBluetoothTriggerThroughASync()
+    public async Task SaveVehicle_KeepsSeveralVehiclesOrderedByNameEachWithItsOwnDevice()
     {
-        var vehicle = await _service.SaveVehicleAsync("Auto", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
+        await _service.SaveVehicleAsync(null, "Golf", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
+        await _service.SaveVehicleAsync(null, "Auto von Anna", new BluetoothDeviceInfo("Mini BT", "AA:BB:CC:DD:EE:FF"));
+        await _service.SaveVehicleAsync(null, "Fahrrad-Anhänger", null);
 
-        await _service.DeletePlaceAsync(vehicle.Id);
+        var vehicles = await _service.GetVehiclesAsync();
 
-        Assert.Null(await _service.GetVehicleAsync());
-        Assert.Equal(2, _tracking.SyncCount);
+        Assert.Equal(["Auto von Anna", "Fahrrad-Anhänger", "Golf"], vehicles.Select(v => v.Name));
+        Assert.Equal(["AA:BB:CC:DD:EE:FF", null, "00:11:22:33:44:55"], vehicles.Select(v => v.BluetoothDeviceAddress));
+        Assert.Equal(3, _tracking.SyncCount);
+    }
+
+    [Fact]
+    public async Task SaveVehicle_RejectsABluetoothDeviceOfAnotherVehicle()
+    {
+        var golf = await _service.SaveVehicleAsync(null, "Golf", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
+
+        await Assert.ThrowsAsync<InvalidOperationException>(
+            () => _service.SaveVehicleAsync(null, "Polo", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55".ToLowerInvariant())));
+        var again = await _service.SaveVehicleAsync(golf.Id, "Golf GTI", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
+
+        Assert.Equal(golf.Id, again.Id);
+        Assert.Single(await _service.GetVehiclesAsync());
+    }
+
+    [Fact]
+    public async Task SaveVehicle_RejectsAnEmptyNameAndPlacesThatAreNoVehicles()
+    {
+        var place = await _service.SaveManualPlaceAsync(Input());
+
+        await Assert.ThrowsAsync<ArgumentException>(() => _service.SaveVehicleAsync(null, " ", null));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.SaveVehicleAsync(place.Id, "Auto", null));
+        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.SaveVehicleAsync(Guid.NewGuid(), "Auto", null));
+    }
+
+    [Fact]
+    public async Task DeletingAVehicle_RemovesOnlyThatVehicleAndResyncsTheBluetoothTriggers()
+    {
+        var golf = await _service.SaveVehicleAsync(null, "Golf", new BluetoothDeviceInfo("VW Radio", "00:11:22:33:44:55"));
+        var polo = await _service.SaveVehicleAsync(null, "Polo", new BluetoothDeviceInfo("Polo BT", "AA:BB:CC:DD:EE:FF"));
+
+        await _service.DeletePlaceAsync(golf.Id);
+
+        Assert.Equal(polo.Id, Assert.Single(await _service.GetVehiclesAsync()).Id);
+        Assert.Equal(3, _tracking.SyncCount);
+    }
+
+    [Fact]
+    public async Task LegacySingleVehicle_AppearsInTheListAndKeepsItsDevice()
+    {
+        // The single vehicle of earlier versions is a plain vehicle place; no migration is needed.
+        var legacy = new Place
+        {
+            Id = Guid.NewGuid(),
+            Name = "Auto",
+            Source = PlaceSource.Vehicle,
+            Status = PlaceStatus.Active,
+            Icon = PlaceIcon.Car,
+            BluetoothDeviceAddress = "00:11:22:33:44:55",
+            BluetoothDeviceName = "VW Radio",
+            VisitCount = 12,
+            CreatedAtUtc = Monday
+        };
+        await _db.Places.SavePlaceAsync(legacy);
+
+        var vehicles = await _service.GetVehiclesAsync();
+        await _service.SaveVehicleAsync(null, "Zweitwagen", null);
+
+        Assert.Equal(legacy.Id, vehicles.Single().Id);
+        var kept = await _db.Places.GetPlaceAsync(legacy.Id);
+        Assert.Equal(12, kept?.VisitCount);
+        Assert.Equal("VW Radio", kept?.BluetoothDeviceName);
+        Assert.Equal(2, (await _service.GetVehiclesAsync()).Count);
     }
 
     private static ManualPlaceInput Input(

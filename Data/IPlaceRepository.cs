@@ -14,8 +14,8 @@ public interface IPlaceRepository
     /// <summary>Gets a place by id, or <c>null</c> if it does not exist.</summary>
     Task<Place?> GetPlaceAsync(Guid id);
 
-    /// <summary>Gets the vehicle place, or <c>null</c> if no vehicle is configured.</summary>
-    Task<Place?> GetVehicleAsync();
+    /// <summary>Gets the vehicle places of the household ordered by name; empty if no vehicle is configured.</summary>
+    Task<IReadOnlyList<Place>> GetVehiclesAsync();
 
     /// <summary>Inserts or updates a place.</summary>
     Task SavePlaceAsync(Place place);

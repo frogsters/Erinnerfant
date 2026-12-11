@@ -2567,6 +2567,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to {0}× gefahren.
+        /// </summary>
+        public static string VehicleTripCountFormat {
+            get {
+                return ResourceManager.GetString("VehicleTripCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Behalten.
         /// </summary>
         public static string PlaceKeepButton {
@@ -2675,11 +2684,20 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Auto.
+        ///   Looks up a localized string similar to Autos.
         /// </summary>
         public static string PlacesVehicleTitle {
             get {
                 return ResourceManager.GetString("PlacesVehicleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jedes Auto bekommt einen eigenen Namen und, wenn möglich, ein eigenes Bluetooth-Gerät. So ordnet Erinnerfant jede Fahrt dem richtigen Auto zu..
+        /// </summary>
+        public static string PlacesVehiclesIntro {
+            get {
+                return ResourceManager.GetString("PlacesVehiclesIntro", resourceCulture);
             }
         }
 
@@ -2711,20 +2729,11 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Auto einrichten.
+        ///   Looks up a localized string similar to Auto hinzufügen.
         /// </summary>
-        public static string PlacesVehicleSetUpButton {
+        public static string PlacesVehicleAddButton {
             get {
-                return ResourceManager.GetString("PlacesVehicleSetUpButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Auto bearbeiten.
-        /// </summary>
-        public static string PlacesVehicleEditButton {
-            get {
-                return ResourceManager.GetString("PlacesVehicleEditButton", resourceCulture);
+                return ResourceManager.GetString("PlacesVehicleAddButton", resourceCulture);
             }
         }
 
@@ -2747,11 +2756,20 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Auto einrichten.
+        ///   Looks up a localized string similar to Neues Auto.
         /// </summary>
-        public static string PlaceEditVehicleTitle {
+        public static string VehicleEditNewTitle {
             get {
-                return ResourceManager.GetString("PlaceEditVehicleTitle", resourceCulture);
+                return ResourceManager.GetString("VehicleEditNewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto bearbeiten.
+        /// </summary>
+        public static string VehicleEditTitle {
+            get {
+                return ResourceManager.GetString("VehicleEditTitle", resourceCulture);
             }
         }
 
@@ -2981,20 +2999,11 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Name, z. B. Auto.
+        ///   Looks up a localized string similar to Name, z. B. Golf oder Auto von Anna.
         /// </summary>
         public static string VehicleNamePlaceholder {
             get {
                 return ResourceManager.GetString("VehicleNamePlaceholder", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Auto.
-        /// </summary>
-        public static string VehicleDefaultName {
-            get {
-                return ResourceManager.GetString("VehicleDefaultName", resourceCulture);
             }
         }
 
@@ -3008,7 +3017,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Verbindet sich das Handy mit diesem Gerät, beginnt eine Fahrt..
+        ///   Looks up a localized string similar to Verbindet sich das Handy mit diesem Gerät, beginnt eine Fahrt mit diesem Auto. Jedes Gerät kann nur einem Auto zugeordnet werden..
         /// </summary>
         public static string VehicleBluetoothHint {
             get {
@@ -3040,6 +3049,24 @@ namespace Erinnerfant.Resources.Strings {
         public static string VehicleBluetoothEmpty {
             get {
                 return ResourceManager.GetString("VehicleBluetoothEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto löschen?.
+        /// </summary>
+        public static string VehicleDeleteConfirmTitle {
+            get {
+                return ResourceManager.GetString("VehicleDeleteConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“ wird gelöscht. Bisherige Fahrten bleiben gespeichert..
+        /// </summary>
+        public static string VehicleDeleteConfirmMessageFormat {
+            get {
+                return ResourceManager.GetString("VehicleDeleteConfirmMessageFormat", resourceCulture);
             }
         }
 

@@ -1,8 +1,8 @@
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// Picks the photo of a picture puzzle round from the shared data pool (issue #19): a random contact photo (#18), or a
-/// built-in photo while there are none, so the puzzle is playable right away.
+/// Picks the photo of a picture puzzle round: one of the own photos (issue #19) that is large enough, or a built-in
+/// photo while there is none, so the puzzle is playable right away. Contact photos are never used.
 /// </summary>
 public interface IPuzzlePhotoSource
 {

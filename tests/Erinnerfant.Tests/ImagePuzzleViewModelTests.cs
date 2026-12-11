@@ -374,7 +374,7 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
         var random = new FixedRandomProvider(0.3);
         var scoring = new ScoringEngine(_db.Scores, _db.HighScores, _time, NullLogger<ScoringEngine>.Instance);
         var adaptive = new AdaptiveEngine(_db.Scores, _db.QuizControls, random, _time);
-        var engine = new ImagePuzzleEngine(new PuzzlePhotoSource(new FakeDataPoolService(), random, NullLogger<PuzzlePhotoSource>.Instance), random);
+        var engine = new ImagePuzzleEngine(new PuzzlePhotoSource([], new FakeImageSizeReader(), random, NullLogger<PuzzlePhotoSource>.Instance), random);
         return new ImagePuzzleViewModel(
             engine,
             adaptive,

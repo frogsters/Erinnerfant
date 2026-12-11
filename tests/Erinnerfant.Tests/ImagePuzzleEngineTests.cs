@@ -1,5 +1,4 @@
 using Erinnerfant.Models.Quiz;
-using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Quiz;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -7,40 +6,102 @@ namespace Erinnerfant.Tests;
 
 public class ImagePuzzleEngineTests
 {
-    private readonly FakeDataPoolService _dataPool = new();
+    private readonly FakeImageSizeReader _sizes = new();
 
     [Fact]
-    public async Task PhotoSource_PicksARandomActiveContactPhoto()
+    public async Task PhotoSource_PicksARandomOwnPhotoThatIsLargeEnough()
     {
-        _dataPool.Contacts.Add(Contact("Anna", "content://photos/anna"));
-        _dataPool.Contacts.Add(Contact("Bert", photo: null));
-        _dataPool.Contacts.Add(Contact("Clara", "content://photos/clara"));
-        _dataPool.Contacts.Add(Contact("Old", "content://photos/old", isActive: false));
+        var provider = new FakePuzzlePhotoProvider(Diary("a"), Diary("b"), Diary("c"));
+        Large("a", "b", "c");
 
-        var first = await Source(0.1).PickAsync();
-        var last = await Source(0.99).PickAsync();
+        var first = await Source(0.1, provider).PickAsync();
+        var last = await Source(0.99, provider).PickAsync();
 
-        Assert.Equal(new PuzzlePhoto("content://photos/anna", PuzzlePhotoKind.ContactPhoto), first);
-        Assert.Equal(new PuzzlePhoto("content://photos/clara", PuzzlePhotoKind.ContactPhoto), last);
+        Assert.Equal(Diary("a"), first);
+        Assert.Equal(Diary("c"), last);
     }
 
     [Fact]
-    public async Task PhotoSource_UsesABuiltInPhotoWithoutContactPhotos()
+    public async Task PhotoSource_NeverUsesContactPhotos()
     {
-        _dataPool.Contacts.Add(Contact("Bert", photo: null));
+        var provider = new FakePuzzlePhotoProvider(new PuzzlePhoto("content://contacts/anna", PuzzlePhotoKind.ContactPhoto));
+        _sizes.Sizes["content://contacts/anna"] = new PhotoSize(4000, 3000);
 
-        var photo = await Source(0.5).PickAsync();
+        var photo = await Source(0, provider).PickAsync();
+
+        Assert.Equal(PuzzlePhotoKind.BuiltIn, photo.Kind);
+        Assert.Empty(_sizes.Reads);
+    }
+
+    [Theory]
+    [InlineData(799, 2000)]
+    [InlineData(2000, 799)]
+    [InlineData(96, 96)]
+    public async Task PhotoSource_SkipsPhotosBelowTheMinimumOnEitherSide(int width, int height)
+    {
+        var provider = new FakePuzzlePhotoProvider(Diary("small"), Diary("big"));
+        _sizes.Sizes["small"] = new PhotoSize(width, height);
+        Large("big");
+
+        var photo = await Source(0, provider).PickAsync();
+
+        Assert.Equal(Diary("big"), photo);
+    }
+
+    [Fact]
+    public async Task PhotoSource_AcceptsExactlyTheMinimumSize()
+    {
+        var provider = new FakePuzzlePhotoProvider(Diary("edge"));
+        _sizes.Sizes["edge"] = new PhotoSize(PhotoSize.MinimumPuzzleSide, PhotoSize.MinimumPuzzleSide);
+
+        Assert.Equal(Diary("edge"), await Source(0, provider).PickAsync());
+    }
+
+    [Fact]
+    public async Task PhotoSource_UsesABuiltInPhotoWhenNoOwnPhotoIsLargeEnoughOrReadable()
+    {
+        var provider = new FakePuzzlePhotoProvider(Diary("small"), Diary("unreadable"));
+        _sizes.Sizes["small"] = new PhotoSize(300, 300);
+
+        var photo = await Source(0.5, provider).PickAsync();
 
         Assert.Equal(PuzzlePhotoKind.BuiltIn, photo.Kind);
         Assert.Equal(GameArt.BuiltInPuzzlePhotos[1], photo.Source);
     }
 
     [Fact]
-    public async Task PhotoSource_UsesABuiltInPhotoWhenTheDataPoolFails()
+    public async Task PhotoSource_UsesABuiltInPhotoWithoutAnyProvider()
     {
-        _dataPool.Failure = new InvalidOperationException("broken");
-
         Assert.Equal(PuzzlePhotoKind.BuiltIn, (await Source(0).PickAsync()).Kind);
+    }
+
+    [Fact]
+    public async Task PhotoSource_KeepsGoingWhenOneProviderFails()
+    {
+        var broken = new FakePuzzlePhotoProvider { Failure = new InvalidOperationException("broken") };
+        var working = new FakePuzzlePhotoProvider(Diary("a"));
+        Large("a");
+
+        Assert.Equal(Diary("a"), await Source(0, broken, working).PickAsync());
+    }
+
+    [Fact]
+    public async Task PhotoSource_MeasuresOnlyAFewPhotosPerRound()
+    {
+        var provider = new FakePuzzlePhotoProvider(Enumerable.Range(0, 30).Select(i => Diary($"p{i}")).ToArray());
+
+        var photo = await Source(0, provider).PickAsync();
+
+        Assert.Equal(PuzzlePhotoKind.BuiltIn, photo.Kind);
+        Assert.True(_sizes.Reads.Count <= 8);
+    }
+
+    [Fact]
+    public void PhotoSize_NeedsBothSidesAtTheMinimum()
+    {
+        Assert.True(new PhotoSize(800, 1200).IsLargeEnoughForPuzzle);
+        Assert.False(new PhotoSize(799, 1200).IsLargeEnoughForPuzzle);
+        Assert.False(new PhotoSize(1200, 799).IsLargeEnoughForPuzzle);
     }
 
     [Theory]
@@ -68,8 +129,9 @@ public class ImagePuzzleEngineTests
     [InlineData(9)]
     public async Task CreateRound_UsesTheFixedLevelAndAPhotoOfTheDataPool(int level)
     {
-        _dataPool.Contacts.Add(Contact("Anna", "content://photos/anna"));
-        var engine = new ImagePuzzleEngine(Source(0.25), new FixedRandomProvider(0.25));
+        var provider = new FakePuzzlePhotoProvider(Diary("own/anna"));
+        Large("own/anna");
+        var engine = new ImagePuzzleEngine(Source(0.25, provider), new FixedRandomProvider(0.25));
 
         var round = await engine.CreateRoundAsync(level);
 
@@ -78,7 +140,7 @@ public class ImagePuzzleEngineTests
         Assert.Equal(round.Level.RotatesPieces, round.Board.AllowsRotation);
         Assert.Equal((int)(0.25 * int.MaxValue), round.Seed);
         Assert.Equal(ImagePuzzleBoard.CreateShuffled(round.Level.GridSize, round.Level.RotatesPieces, round.Seed).SaveState(), round.Board.SaveState());
-        Assert.Equal(PuzzlePhotoKind.ContactPhoto, round.Photo.Kind);
+        Assert.Equal(PuzzlePhotoKind.DiaryPhoto, round.Photo.Kind);
     }
 
     [Fact]
@@ -111,6 +173,24 @@ public class ImagePuzzleEngineTests
         var board = ImagePuzzleBoard.CreateShuffled(3, false, 1);
 
         var restored = engine.Restore(new GameSession { QuizType = QuizType.ImagePuzzle, DifficultyLevel = 3, BoardState = board.SaveState() });
+
+        Assert.Equal(PuzzlePhotoKind.BuiltIn, restored.Photo.Kind);
+    }
+
+    [Fact]
+    public void KeptGame_WithAContactPhotoContinuesWithABuiltInPhoto()
+    {
+        var engine = new ImagePuzzleEngine(Source(0.5), new FixedRandomProvider(0.5));
+        var board = ImagePuzzleBoard.CreateShuffled(3, false, 1);
+
+        var restored = engine.Restore(new GameSession
+        {
+            QuizType = QuizType.ImagePuzzle,
+            DifficultyLevel = 3,
+            BoardState = board.SaveState(),
+            PhotoSource = "content://contacts/anna",
+            PhotoKind = PuzzlePhotoKind.ContactPhoto
+        });
 
         Assert.Equal(PuzzlePhotoKind.BuiltIn, restored.Photo.Kind);
     }
@@ -182,9 +262,16 @@ public class ImagePuzzleEngineTests
         return directory?.FullName ?? throw new DirectoryNotFoundException("The repository root was not found.");
     }
 
-    private PuzzlePhotoSource Source(double random) =>
-        new(_dataPool, new FixedRandomProvider(random), NullLogger<PuzzlePhotoSource>.Instance);
+    private static PuzzlePhoto Diary(string source) => new(source, PuzzlePhotoKind.DiaryPhoto);
 
-    private static DataPoolContact Contact(string name, string? photo, bool isActive = true) =>
-        new(Guid.NewGuid(), name, null, Models.ContactImportance.Unmarked, isActive, null, photo);
+    private void Large(params string[] sources)
+    {
+        foreach (var source in sources)
+        {
+            _sizes.Sizes[source] = new PhotoSize(3000, 2000);
+        }
+    }
+
+    private PuzzlePhotoSource Source(double random, params IPuzzlePhotoCandidateProvider[] providers) =>
+        new(providers, _sizes, new FixedRandomProvider(random), NullLogger<PuzzlePhotoSource>.Instance);
 }

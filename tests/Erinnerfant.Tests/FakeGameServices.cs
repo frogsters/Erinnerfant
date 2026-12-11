@@ -1,3 +1,4 @@
+using Erinnerfant.Models.Quiz;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Speech;
 
@@ -21,4 +22,25 @@ internal sealed class FakeTextToSpeechService : ITextToSpeechService
         Spoken.Add(text);
         return Task.FromResult(true);
     }
+}
+
+internal sealed class FakeImageSizeReader : IImageSizeReader
+{
+    public Dictionary<string, PhotoSize> Sizes { get; } = new(StringComparer.Ordinal);
+
+    public List<string> Reads { get; } = [];
+
+    public Task<PhotoSize?> ReadAsync(string source, CancellationToken cancellationToken = default)
+    {
+        Reads.Add(source);
+        return Task.FromResult(Sizes.TryGetValue(source, out var size) ? size : (PhotoSize?)null);
+    }
+}
+
+internal sealed class FakePuzzlePhotoProvider(params PuzzlePhoto[] photos) : IPuzzlePhotoCandidateProvider
+{
+    public Exception? Failure { get; set; }
+
+    public Task<IReadOnlyList<PuzzlePhoto>> GetCandidatesAsync(CancellationToken cancellationToken = default) =>
+        Failure is null ? Task.FromResult<IReadOnlyList<PuzzlePhoto>>(photos) : Task.FromException<IReadOnlyList<PuzzlePhoto>>(Failure);
 }

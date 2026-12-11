@@ -223,6 +223,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IPlayerService, PlayerService>();
         builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
         builder.Services.AddSingleton<IAdaptiveEngine, AdaptiveEngine>();
+        builder.Services.AddSingleton<IImageSizeReader, MauiImageSizeReader>();
         builder.Services.AddSingleton<IPuzzlePhotoSource, PuzzlePhotoSource>();
         builder.Services.AddSingleton<IImagePuzzleEngine, ImagePuzzleEngine>();
         builder.Services.AddSingleton<IGameImageStore, MauiGameImageStore>();

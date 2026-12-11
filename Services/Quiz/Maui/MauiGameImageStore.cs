@@ -6,20 +6,22 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Quiz.Maui;
 
 /// <summary>
-/// <see cref="IGameImageStore"/> copying bundled illustrations and contact photos into the app's cache folder, so every
-/// puzzle piece reads the same local file.
+/// <see cref="IGameImageStore"/> copying bundled illustrations and own photos into the app's cache folder, so every
+/// puzzle piece reads the same local file. A photo that is too small for the puzzle is replaced by a built-in photo.
 /// </summary>
 public sealed class MauiGameImageStore : IGameImageStore
 {
     private const string CacheFolderName = "games";
     private readonly SemaphoreSlim _gate = new(1, 1);
+    private readonly IImageSizeReader _sizes;
     private readonly ILogger<MauiGameImageStore> _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MauiGameImageStore"/> class.
     /// </summary>
-    public MauiGameImageStore(ILogger<MauiGameImageStore> logger)
+    public MauiGameImageStore(IImageSizeReader sizes, ILogger<MauiGameImageStore> logger)
     {
+        _sizes = sizes;
         _logger = logger;
     }
 
@@ -30,12 +32,12 @@ public sealed class MauiGameImageStore : IGameImageStore
         var file = photo.Kind == PuzzlePhotoKind.BuiltIn
             ? await GetArtFileAsync(photo.Source, cancellationToken)
             : await CopyPhotoAsync(photo.Source, cancellationToken);
-        if (file is not null)
+        if (file is not null && (photo.Kind == PuzzlePhotoKind.BuiltIn || await IsLargeEnoughAsync(file, cancellationToken)))
         {
             return file;
         }
 
-        // A contact photo that is gone or no longer readable must not end the game.
+        // A photo that is gone, unreadable or too small must not end the game or make it blurry.
         return await GetArtFileAsync(GameArt.BuiltInPuzzlePhotos[0], cancellationToken)
             ?? throw new FileNotFoundException("The built-in puzzle photo is missing.", GameArt.BuiltInPuzzlePhotos[0]);
     }
@@ -66,6 +68,18 @@ public sealed class MauiGameImageStore : IGameImageStore
         {
             _gate.Release();
         }
+    }
+
+    private async Task<bool> IsLargeEnoughAsync(string file, CancellationToken cancellationToken)
+    {
+        var size = await _sizes.ReadAsync(file, cancellationToken);
+        if (size is { IsLargeEnoughForPuzzle: true })
+        {
+            return true;
+        }
+
+        _logger.LogWarning("A puzzle photo is smaller than {Minimum} pixels, a built-in photo is used instead", PhotoSize.MinimumPuzzleSide);
+        return false;
     }
 
     private async Task<string?> CopyPhotoAsync(string source, CancellationToken cancellationToken)

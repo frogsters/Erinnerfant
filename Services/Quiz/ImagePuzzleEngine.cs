@@ -43,8 +43,10 @@ public sealed class ImagePuzzleEngine : IImagePuzzleEngine
 
         var parameters = ImagePuzzleLevelCatalog.Get(session.DifficultyLevel);
         var board = ImagePuzzleBoard.Restore(parameters.GridSize, parameters.RotatesPieces, session.BoardState, session.Moves);
-        var photo = string.IsNullOrWhiteSpace(session.PhotoSource)
-            ? new PuzzlePhoto(GameArt.BuiltInPuzzlePhotos[0], PuzzlePhotoKind.BuiltIn)
+
+        // Games kept with a contact photo (before 1.11.1) continue with a built-in photo, as contact photos are too small.
+        var photo = string.IsNullOrWhiteSpace(session.PhotoSource) || session.PhotoKind == PuzzlePhotoKind.ContactPhoto
+            ? GameArt.PickBuiltInPhoto(session.Seed / (double)int.MaxValue)
             : new PuzzlePhoto(session.PhotoSource, session.PhotoKind);
         return new ImagePuzzleRound(parameters, session.Seed, photo, board);
     }

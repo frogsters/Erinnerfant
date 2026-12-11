@@ -28,6 +28,27 @@ public class AppSettingsStorageTests
         Assert.Equal(settings, loaded);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void MuteCardTones_RoundTripsThroughItsOwnKey(bool muted)
+    {
+        var stored = AppSettingsStorage.ToStoredValues(new AppSettings(MuteCardTones: muted));
+
+        Assert.Equal(muted ? "true" : "false", stored["settings.muteCardTones"]);
+        var loaded = AppSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+        Assert.Equal(muted, loaded.MuteCardTones);
+    }
+
+    [Fact]
+    public void SettingsWithoutTheCardToneKey_KeepTheToneOn()
+    {
+        var settings = AppSettingsStorage.FromStoredValues(
+            key => key == AppSettingsStorage.TextScaleKey ? "Large" : null, NullLogger.Instance);
+
+        Assert.False(settings.MuteCardTones);
+    }
+
     [Fact]
     public void ToStoredValues_KeepsTheKeysOfEarlierVersions()
     {

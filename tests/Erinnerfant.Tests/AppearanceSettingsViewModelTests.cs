@@ -41,6 +41,20 @@ public class AppearanceSettingsViewModelTests
         Assert.Equal(TextScale.ExtraSmall, (TextScale)group.Options.Single(o => o.IsSelected).Value);
     }
 
+    [Fact]
+    public void CardToneChoice_IsOnByDefaultAndMutesWhenChosen()
+    {
+        var group = CreateViewModel().Groups.Single(g => g.Title == AppResources.SettingsCardToneTitle);
+
+        Assert.Equal([false, true], group.Options.Select(o => (bool)o.Value));
+        Assert.False((bool)group.Options.Single(o => o.IsSelected).Value);
+
+        group.Options[1].SelectCommand.Execute(null);
+
+        Assert.True(_settings.Current.MuteCardTones);
+        Assert.Equal(TextScale.Normal, _settings.Current.TextScale);
+    }
+
     private static ChoiceGroupViewModel TextSizeGroup(AppearanceSettingsViewModel viewModel) =>
         viewModel.Groups.Single(g => g.Title == AppResources.SettingsTextScaleTitle);
 

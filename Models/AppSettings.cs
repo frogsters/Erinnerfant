@@ -59,8 +59,13 @@ public enum TextScale
 /// Whether normal-contrast palettes follow the Material You wallpaper colors where the device supports them.
 /// High contrast always keeps its fixed palettes.
 /// </param>
+/// <param name="MuteCardTones">
+/// Whether the deep alert tone of newly arriving proactive cards is silenced while the app is open (issue #24).
+/// System notifications in the background are not affected.
+/// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
     TextScale TextScale = TextScale.Normal,
-    bool UseDynamicColors = true);
+    bool UseDynamicColors = true,
+    bool MuteCardTones = false);

@@ -1508,4 +1508,16 @@
   <data name="DiaryWidgetActionLog" xml:space="preserve">
     <value>Etwas eintragen</value>
   </data>
+  <data name="SettingsCardToneTitle" xml:space="preserve">
+    <value>Ton bei neuen Hinweiskarten</value>
+  </data>
+  <data name="SettingsCardToneHint" xml:space="preserve">
+    <value>Ein tiefer, lauter Ton meldet neue Hinweiskarten, solange die App offen ist. Benachrichtigungen im Hintergrund bleiben davon unberührt.</value>
+  </data>
+  <data name="CardToneOn" xml:space="preserve">
+    <value>Ton an</value>
+  </data>
+  <data name="CardToneMuted" xml:space="preserve">
+    <value>Stumm</value>
+  </data>
 </root>

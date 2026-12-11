@@ -4455,5 +4455,41 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DiaryWidgetActionLog", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ton bei neuen Hinweiskarten.
+        /// </summary>
+        public static string SettingsCardToneTitle {
+            get {
+                return ResourceManager.GetString("SettingsCardToneTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein tiefer, lauter Ton meldet neue Hinweiskarten, solange die App offen ist. Benachrichtigungen im H[rest of string was truncated].
+        /// </summary>
+        public static string SettingsCardToneHint {
+            get {
+                return ResourceManager.GetString("SettingsCardToneHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ton an.
+        /// </summary>
+        public static string CardToneOn {
+            get {
+                return ResourceManager.GetString("CardToneOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stumm.
+        /// </summary>
+        public static string CardToneMuted {
+            get {
+                return ResourceManager.GetString("CardToneMuted", resourceCulture);
+            }
+        }
     }
 }

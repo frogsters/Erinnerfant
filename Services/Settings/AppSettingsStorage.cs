@@ -21,6 +21,9 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.UseDynamicColors"/> (added in 1.5).</summary>
     public const string DynamicColorsKey = "settings.dynamicColors";
 
+    /// <summary>Key of <see cref="AppSettings.MuteCardTones"/> (added with the proactive cards of issue #24).</summary>
+    public const string MuteCardTonesKey = "settings.muteCardTones";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -32,7 +35,8 @@ public static class AppSettingsStorage
             [ThemeKey] = SettingsValueParser.ToStoredValue(settings.Theme),
             [ContrastKey] = SettingsValueParser.ToStoredValue(settings.Contrast),
             [TextScaleKey] = SettingsValueParser.ToStoredValue(settings.TextScale),
-            [DynamicColorsKey] = SettingsValueParser.ToStoredValue(settings.UseDynamicColors)
+            [DynamicColorsKey] = SettingsValueParser.ToStoredValue(settings.UseDynamicColors),
+            [MuteCardTonesKey] = SettingsValueParser.ToStoredValue(settings.MuteCardTones)
         };
     }
 
@@ -48,7 +52,8 @@ public static class AppSettingsStorage
             Read(read, ThemeKey, Defaults.Theme, SettingsValueParser.TryParse, logger),
             Read(read, ContrastKey, Defaults.Contrast, SettingsValueParser.TryParse, logger),
             Read(read, TextScaleKey, Defaults.TextScale, SettingsValueParser.TryParse, logger),
-            Read(read, DynamicColorsKey, Defaults.UseDynamicColors, SettingsValueParser.TryParseFlag, logger));
+            Read(read, DynamicColorsKey, Defaults.UseDynamicColors, SettingsValueParser.TryParseFlag, logger),
+            Read(read, MuteCardTonesKey, Defaults.MuteCardTones, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

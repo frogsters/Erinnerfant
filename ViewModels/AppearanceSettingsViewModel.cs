@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model for the appearance settings (theme, contrast, colors, text size).
+/// View model for the appearance settings (theme, contrast, colors, text size and the alert tone of the proactive cards).
 /// Changes are saved immediately and applied live by the theme service.
 /// </summary>
 public class AppearanceSettingsViewModel : ViewModelBase
@@ -85,6 +85,17 @@ public class AppearanceSettingsViewModel : ViewModelBase
                 new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge)
             },
             value => Save(s => s with { TextScale = (TextScale)value })));
+
+        groups.Add(new(
+            AppResources.SettingsCardToneTitle,
+            current.MuteCardTones,
+            new Choice[]
+            {
+                new(AppResources.CardToneOn, false),
+                new(AppResources.CardToneMuted, true)
+            },
+            value => Save(s => s with { MuteCardTones = (bool)value }),
+            AppResources.SettingsCardToneHint));
 
         Groups = groups;
     }

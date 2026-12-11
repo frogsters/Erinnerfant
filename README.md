@@ -7,13 +7,13 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 ## Features
 
 - Initial setup with the user's name (in caregiver mode)
-- Daily event log ("Was war heute wichtig?") – text or German speech input
+- Daily event log ("Was war heute wichtig?") – text or German speech input via a compact microphone icon inside the text box
 - Spaced recall: logged events are asked again after 1, 3, 7, 14, 30 and 60 days
 - Upcoming appointments from the device calendar (Android) plus locally stored ones
-- Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
+- Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; while typing, up to five suggestions from earlier entries (also of finished lists) can be added with one tap; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
 - Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event for spaced recall (see [Calls](#calls))
-- Senior-friendly UI: flyout menu, large touch targets, calm card design
-- Settings: theme (light/dark/system), contrast (normal/high, WCAG AA/AAA) and text size (normal/large/extra large), applied live and saved
+- Senior-friendly UI: flyout menu, compact cards with touch targets of at least 48 dp, calm design
+- Settings: theme (light/dark/system), contrast (normal/high, WCAG AA/AAA) and text size (small/normal/large/extra large), applied live and saved
 - Two-tier security: the senior uses the daily functions without any PIN; settings, setup, people and roles are only visible in caregiver mode, opened with a separate four-digit admin PIN. Optional app lock with fingerprint/face and a user PIN as fallback (see [Security](#security))
 - Feature packages: the caregiver switches packages (Basis, Gedächtnis-Plus, Familie, KI-Helfer) and single functions per installation; switched-off functions disappear from menu and start page (see [Feature Flags](#feature-flags))
 - Prepared AI helpers (recall questions, simpler texts, better speech input, OCR) behind `IAiService`, off by default and only via our own backend (see [AI Module](#ai-module))
@@ -75,7 +75,7 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`) |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`) |
 | `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository` |
 | `Services/` | App services behind interfaces (lists, calls, recall, security, feature flags, AI, network, speech, calendar, navigation, dialogs, routes) |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
@@ -85,7 +85,7 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 | `Resources/Themes/` | Four palettes (light/dark × normal/high contrast) and base font sizes, swapped at runtime by `ThemeService` |
 | `Resources/Fonts/` | Material Icons (Outlined, Apache-2.0, see `licenses/`) |
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
-| `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`) |
+| `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `MicrophoneIconButton`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
 | `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job); iOS/Mac Catalyst unverified |
 | `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check in sync |
@@ -97,6 +97,8 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 - Services are registered in `MauiProgram.cs` against interfaces and injected via constructors.
 - UI texts live only in `AppResources.resx`; XAML uses `{x:Static strings:AppResources.Key}`. After adding a key, regenerate `AppResources.Designer.cs` (Visual Studio / Rider do this automatically).
 - Pages use named styles from `Styles.xaml` instead of local sizes and colors; never `StaticResource` for palette colors or font sizes.
+- Speech input sits as `MicrophoneIconButton` at the trailing edge of the text box, so the primary action ("Speichern", "Hinzufügen") stays the leading button.
+- Settings enums are stored by name in the preferences and have fixed values (new members are appended), so existing settings keep their meaning.
 - New palette colors must be added to all four `Resources/Themes/*.xaml`; `PaletteContrastTests` checks the contrast.
 - Comments only where the code is not self-explanatory.
 - Database schema changes go through the model classes: `SqliteConnectionProvider` calls `CreateTableAsync` for every table, which adds new tables and columns to existing databases. Enum values are stored as integers, so new members are appended only.
@@ -109,6 +111,7 @@ Lists are deliberately simple notes, not a to-do app:
 
 - `IListService` covers the use cases: create (`CreateListAsync`), overview with progress (`GetActiveListsAsync`), add (`AddItemAsync`), check/uncheck (`SetItemCheckedAsync`) and finish (`ArchiveListAsync`, sets `IsActive = false`).
 - Checking an entry creates an `Event` with `Source = EventSource.List` and `SourceReferenceId = ListItem.Id` and schedules its recall; unchecking removes that event and its recall tasks. A failure here is logged but never blocks the check mark.
+- Suggestions while typing (`GetItemSuggestionsAsync`, ranked by `ListItemSuggestionRanker`): entries of all lists including finished ones, case-insensitive; texts starting with the input first, then texts with a word starting with it, then other matches; within those the same list type first, then frequency, then most recent use. Casing variants are merged (most common casing wins), entries still open in the current list are skipped, at most five are returned. The page waits 200 ms after the last keystroke and cancels outdated lookups.
 - `ListType.Medications` is only a label for a simple note. Recurring items (medication intake, daily routines) will be a separate `ScheduledItem` module; lists have no recurrence.
 
 ## Calls

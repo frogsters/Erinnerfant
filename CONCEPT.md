@@ -47,6 +47,17 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Anrufe, Hilfe-Anrufe und Wegbeschreibungen lösen die Fixierung kurz und bieten sie bei der Rückkehr wieder an
    - „Als Startbildschirm (Launcher) erlauben“: Erinnerfant als Home-App eines fest eingerichteten Senioren-Handys; erst nach dem Einschalten bietet Android die App als Startbildschirm an („Standard-Startbildschirm wählen“)
 
+7. **Elefant-Tamagotchi** (Gamification, standardmäßig an, nur in der normalen Ansicht)
+   - Der Erinnerfant lebt im Kopfbereich der Startseite: Himmel mit Wiese oder Wüste, das Wetter rückt neben die Uhrzeit, der Elefant steht rechts
+   - Gefüttert wird er in einem gleitenden Fenster von 48 Stunden nur aus Alltag und sozialen Kontakten: Anrufe mit bekannten Kontakten, erkannte Orte & Wege, Tagebuch-Einträge und Spielzeit – nie aus Spielergebnissen; ausgeschlossene Einträge zählen nicht, abgeschaltete Funktionen machen ihn nicht hungrig
+   - Stimmungen: **Glücklich** (ab 65 % Erfüllung oder zwei voll erfüllten Bereichen, tänzelt), **Traurig** (25–64 %, müde), **Sauer** (unter 25 %, komisch grummelig; für Betreuende auf „Höchstens traurig“ begrenzbar)
+   - Eingangsanimation und ruhige Stimmungs-Bewegung, bei „Animationen reduzieren“ ohne Bewegung; Antippen öffnet die Futter-Übersicht
+   - Einstellungen unter „Darstellung“: Erinnerfant anzeigen, Landschaft (Wiese/Wüste), Stimmung „Sauer“
+
+8. **Kennzahlen-Dashboard** (Betreuer-Bereich)
+   - Kurven für Anrufe mit Kontakten, Wege & Orte, Tagebuch-Einträge, Spielzeit und Gesamtaktivität
+   - Zeiträume 7 Tage und 1 Monat (täglich), 3 Monate (wöchentlich), 1 Jahr und 3 Jahre (monatlich) mit Summe und Durchschnitt
+
 ### Nicht im MVP
 - Spiele und Quizzes
 - Einkaufslisten

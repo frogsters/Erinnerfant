@@ -1,6 +1,7 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging;
@@ -14,6 +15,7 @@ namespace Erinnerfant.Services.Calls;
 /// <remarks>
 /// Only answered or made calls with talk time get a notification, and only if they ended within
 /// <see cref="NotificationWindow"/>, so switching the feature on never notifies about old calls.
+/// Every conversation seen is also passed to the <see cref="IContactCallTracker"/> for the contacts' last call.
 /// </remarks>
 public sealed class CallLogService : ICallLogService
 {
@@ -34,6 +36,7 @@ public sealed class CallLogService : ICallLogService
     private readonly IPersonRepository _people;
     private readonly IRecallService _recallService;
     private readonly IFeatureFlagService _features;
+    private readonly IContactCallTracker _contactCalls;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CallLogService> _logger;
 
@@ -49,6 +52,7 @@ public sealed class CallLogService : ICallLogService
         IPersonRepository people,
         IRecallService recallService,
         IFeatureFlagService features,
+        IContactCallTracker contactCalls,
         TimeProvider timeProvider,
         ILogger<CallLogService> logger)
     {
@@ -60,6 +64,7 @@ public sealed class CallLogService : ICallLogService
         _people = people;
         _recallService = recallService;
         _features = features;
+        _contactCalls = contactCalls;
         _timeProvider = timeProvider;
         _logger = logger;
     }
@@ -94,6 +99,7 @@ public sealed class CallLogService : ICallLogService
         }
 
         var entries = await _reader.GetRecentCallsAsync(CheckedEntryCount, cancellationToken);
+        await RecordContactCallsAsync(entries);
         var newest = entries
             .Where(e => e.IsCompletedConversation)
             .MaxBy(e => e.TimestampUtc);
@@ -154,6 +160,8 @@ public sealed class CallLogService : ICallLogService
             return Array.Empty<RecentCall>();
         }
 
+        await RecordContactCallsAsync(entries);
+
         var records = await _calls.GetByExternalIdsAsync(entries.Select(e => e.ExternalCallId));
         var people = await _people.GetPeopleAsync();
         var result = new List<RecentCall>(entries.Count);
@@ -186,6 +194,7 @@ public sealed class CallLogService : ICallLogService
         var call = CallRecord.FromEntry(entry, person?.Id);
         if (await _calls.TryAddAsync(call))
         {
+            await RecordContactCallsAsync([entry]);
             return call;
         }
 
@@ -287,6 +296,9 @@ public sealed class CallLogService : ICallLogService
         await _calls.SaveAsync(call);
         _logger.LogInformation("Manual call {CallRecordId} recorded", call.Id);
 
+        var personName = note.PersonId is { } personId ? (await _people.GetPersonAsync(personId))?.Name : null;
+        await _contactCalls.RecordCallsAsync([new ContactCall(null, call.ContactName ?? personName, call.TimestampUtc)]);
+
         return await SaveCallNoteAsync(call.Id, note.PersonId, note.Note);
     }
 
@@ -312,6 +324,9 @@ public sealed class CallLogService : ICallLogService
             _logger.LogError(ex, "Updating the call log monitoring failed");
         }
     }
+
+    private Task RecordContactCallsAsync(IEnumerable<CallLogEntry> entries) =>
+        _contactCalls.RecordCallsAsync(entries.Where(e => e.IsCompletedConversation).Select(ContactCall.FromEntry));
 
     private static Person? MatchPerson(IEnumerable<Person> people, string? contactName)
     {

@@ -7,6 +7,7 @@ using Erinnerfant.Services.Accessibility;
 using Erinnerfant.Services.Ai;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Diagnostics;
 using Erinnerfant.Services.Diagnostics.Maui;
 using Erinnerfant.Services.Features;
@@ -111,6 +112,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IRawDataRetentionService, RawDataRetentionService>();
         builder.Services.AddSingleton<IPlaceTrackingService, PlaceTrackingService>();
         builder.Services.AddSingleton<IPlaceService, PlaceService>();
+        builder.Services.AddSingleton<IContactRepository, ContactRepository>();
+        builder.Services.AddSingleton<IContactCallTracker, ContactCallTracker>();
         builder.Services.AddSingleton<ICallLogService, CallLogService>();
         builder.Services.AddSingleton<IPendingCallNoteCoordinator, PendingCallNoteCoordinator>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();

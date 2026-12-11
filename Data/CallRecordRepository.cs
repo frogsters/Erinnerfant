@@ -55,6 +55,17 @@ public sealed class CallRecordRepository : ICallRecordRepository
     }
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<CallRecord>> GetSinceAsync(DateTime fromUtc)
+    {
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<CallRecord>()
+            .Where(c => c.TimestampUtc >= fromUtc)
+            .OrderBy(c => c.TimestampUtc)
+            .ToListAsync()
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<bool> TryAddAsync(CallRecord record)
     {
         ArgumentNullException.ThrowIfNull(record);

@@ -23,6 +23,9 @@ public interface ICallRecordRepository
     /// <returns><c>true</c> if the record was inserted, <c>false</c> if the call was already known.</returns>
     Task<bool> TryAddAsync(CallRecord record);
 
+    /// <summary>Gets the calls that started at or after <paramref name="fromUtc"/>, oldest first.</summary>
+    Task<IReadOnlyList<CallRecord>> GetSinceAsync(DateTime fromUtc);
+
     /// <summary>Inserts or updates a call.</summary>
     Task SaveAsync(CallRecord record);
 }

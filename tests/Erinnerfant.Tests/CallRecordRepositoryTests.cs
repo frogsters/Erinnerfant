@@ -125,6 +125,23 @@ public sealed class CallRecordRepositoryTests : IAsyncLifetime
         Assert.Equal(CallTime.AddSeconds(seconds), entry.EndedAtUtc);
     }
 
+    [Fact]
+    public async Task GetSince_ReturnsCallsFromTheGivenInstantOldestFirst()
+    {
+        var older = NewRecord("1");
+        older.TimestampUtc = CallTime.AddDays(-10);
+        var newer = NewRecord("2");
+        var newest = NewRecord(null);
+        newest.TimestampUtc = CallTime.AddHours(1);
+        await _db.Calls.SaveAsync(newest);
+        await _db.Calls.SaveAsync(older);
+        await _db.Calls.SaveAsync(newer);
+
+        var calls = await _db.Calls.GetSinceAsync(CallTime);
+
+        Assert.Equal(new[] { newer.Id, newest.Id }, calls.Select(c => c.Id));
+    }
+
     private static CallRecord NewRecord(string? externalCallId) => new()
     {
         Id = Guid.NewGuid(),

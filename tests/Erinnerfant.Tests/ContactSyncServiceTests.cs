@@ -12,13 +12,15 @@ public sealed class ContactSyncServiceTests : IAsyncLifetime
     private readonly TestDatabase _db = new();
     private readonly FixedTimeProvider _time = new(Now);
     private readonly FakeDeviceContactReader _reader = new();
+    private readonly FakeCallLogReader _callLog = new();
     private readonly FeatureFlagService _features;
     private readonly ContactSyncService _service;
 
     public ContactSyncServiceTests()
     {
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
-        _service = new ContactSyncService(_reader, _db.Contacts, _features, _time, NullLogger<ContactSyncService>.Instance);
+        var tracker = new ContactCallTracker(_db.Contacts, _db.Calls, _callLog, _time, NullLogger<ContactCallTracker>.Instance);
+        _service = new ContactSyncService(_reader, _db.Contacts, tracker, _features, _time, NullLogger<ContactSyncService>.Instance);
     }
 
     public Task InitializeAsync() => _features.InitializeAsync();
@@ -149,6 +151,23 @@ public sealed class ContactSyncServiceTests : IAsyncLifetime
         Assert.Equal(ContactGroup.Friends, stored.Group);
         Assert.Equal(ContactImportance.Star, stored.Importance);
         Assert.Single(await _db.Contacts.GetContactsAsync());
+    }
+
+    [Fact]
+    public async Task Sync_NewContacts_GetTheirLastCallFromStoredCallsAndTheCallLog()
+    {
+        await _db.Calls.SaveAsync(new CallRecord { Id = Guid.NewGuid(), PhoneNumber = "+43 664 1234567", TimestampUtc = Now.UtcDateTime.AddDays(-20) });
+        _callLog.Entries.Add(new CallLogEntry { ExternalCallId = "1", PhoneNumber = "06641234567", DurationSeconds = 60, Direction = CallDirection.Incoming, TimestampUtc = Now.UtcDateTime.AddDays(-5) });
+        _callLog.Entries.Add(new CallLogEntry { ExternalCallId = "2", PhoneNumber = "06641234567", Direction = CallDirection.Missed, TimestampUtc = Now.UtcDateTime.AddDays(-1) });
+        _callLog.Entries.Add(new CallLogEntry { ExternalCallId = "3", PhoneNumber = "0676 7654321", DurationSeconds = 30, Direction = CallDirection.Outgoing, TimestampUtc = Now.UtcDateTime.AddDays(-2) });
+        _reader.Contacts.Add(new DeviceContact("1", "Mama", ["0664 1234567"]));
+        _reader.Contacts.Add(new DeviceContact("2", "Anna", ["0699 1111111"]));
+
+        await _service.SyncAsync();
+
+        var contacts = await _db.Contacts.GetContactsAsync();
+        Assert.Null(contacts.Single(c => c.DisplayName == "Anna").LastCalledAtUtc);
+        Assert.Equal(Now.UtcDateTime.AddDays(-5), contacts.Single(c => c.DisplayName == "Mama").LastCalledAtUtc);
     }
 
     [Fact]

@@ -11,12 +11,14 @@ namespace Erinnerfant.Services.Contacts;
 /// <remarks>
 /// Contacts are matched by <see cref="SocialContact.DeviceContactId"/>. A contact missing from the address
 /// book is never deleted: it is marked inactive and keeps its group and importance, so it is reactivated
-/// unchanged if it comes back. Only the admin deletes contacts for good.
+/// unchanged if it comes back. Only the admin deletes contacts for good. New, changed and returning
+/// contacts get their last call from the calls already known.
 /// </remarks>
 public sealed class ContactSyncService : IContactSyncService
 {
     private readonly IDeviceContactReader _reader;
     private readonly IContactRepository _contacts;
+    private readonly IContactCallTracker _contactCalls;
     private readonly IFeatureFlagService _features;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ContactSyncService> _logger;
@@ -27,12 +29,14 @@ public sealed class ContactSyncService : IContactSyncService
     public ContactSyncService(
         IDeviceContactReader reader,
         IContactRepository contacts,
+        IContactCallTracker contactCalls,
         IFeatureFlagService features,
         TimeProvider timeProvider,
         ILogger<ContactSyncService> logger)
     {
         _reader = reader;
         _contacts = contacts;
+        _contactCalls = contactCalls;
         _features = features;
         _timeProvider = timeProvider;
         _logger = logger;
@@ -71,6 +75,11 @@ public sealed class ContactSyncService : IContactSyncService
             _logger.LogInformation(
                 "Contacts synced: {Added} added, {Updated} updated, {Deactivated} deactivated, {Reactivated} reactivated",
                 result.Added, result.Updated, result.Deactivated, result.Reactivated);
+            if (result.Added + result.Updated + result.Reactivated > 0)
+            {
+                await _contactCalls.RefreshAsync(cancellationToken);
+            }
+
             return result;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)

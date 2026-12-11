@@ -1,5 +1,6 @@
 using Erinnerfant.Models;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -23,8 +24,9 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         var recall = new RecallService(_db.Database, new RecallScheduler(), _time, NullLogger<RecallService>.Instance);
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
         _service = new CallLogService(
-            _reader, _notifications, _scheduler, _db.Calls, _db.Database, _db.People, recall, _features, _time,
-            NullLogger<CallLogService>.Instance);
+            _reader, _notifications, _scheduler, _db.Calls, _db.Database, _db.People, recall, _features,
+            new ContactCallTracker(_db.Contacts, _db.Calls, _reader, _time, NullLogger<ContactCallTracker>.Instance),
+            _time, NullLogger<CallLogService>.Instance);
     }
 
     public Task InitializeAsync() => _features.InitializeAsync();
@@ -341,6 +343,62 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         _reader.HasAccess = false;
         await _service.SyncMonitoringAsync();
         Assert.False(_scheduler.IsScheduled);
+    }
+
+    [Fact]
+    public async Task Check_UpdatesTheLastCallOfMatchingContacts()
+    {
+        var mama = await AddContactAsync("Mama", "0664 1234567");
+        _reader.Entries.Add(Call("1", minutesAgo: 10));
+        _reader.Entries.Add(Call("2", minutesAgo: 5, direction: CallDirection.Missed, seconds: 0));
+
+        await _service.CheckForNewCallAsync();
+
+        Assert.Equal(Call("1", minutesAgo: 10).TimestampUtc, (await _db.Contacts.GetContactAsync(mama.Id))?.LastCalledAtUtc);
+    }
+
+    [Fact]
+    public async Task Check_WithFeatureDisabled_LeavesTheContactsUntouched()
+    {
+        var mama = await AddContactAsync("Mama", "0664 1234567");
+        await _features.SetFeatureEnabledAsync(FeatureNames.CallLog, false);
+        _reader.Entries.Add(Call("1", minutesAgo: 10));
+
+        await _service.CheckForNewCallAsync();
+
+        Assert.Null((await _db.Contacts.GetContactAsync(mama.Id))?.LastCalledAtUtc);
+    }
+
+    [Fact]
+    public async Task GetRecentCalls_NeverMovesTheLastCallBackwards()
+    {
+        var mama = await AddContactAsync("Mama", "0664 1234567");
+        var latest = Now.UtcDateTime.AddMinutes(-1);
+        await _db.Contacts.UpdateLastCalledAsync(mama.Id, latest);
+        _reader.Entries.Add(Call("1", minutesAgo: 600));
+
+        await _service.GetRecentCallsAsync();
+
+        Assert.Equal(latest, (await _db.Contacts.GetContactAsync(mama.Id))?.LastCalledAtUtc);
+    }
+
+    [Fact]
+    public async Task SaveManualCallNote_UpdatesTheLastCallOfTheContactWithThePersonsName()
+    {
+        var mama = await AddContactAsync("Mama", "0664 1234567");
+        var person = await AddPersonAsync("Mama");
+
+        await _service.SaveManualCallNoteAsync(new ManualCallNote(person.Id, null, CallDirection.Outgoing, "Rezept besprochen"));
+
+        Assert.Equal(Now.UtcDateTime, (await _db.Contacts.GetContactAsync(mama.Id))?.LastCalledAtUtc);
+    }
+
+    private async Task<SocialContact> AddContactAsync(string name, string number)
+    {
+        var contact = new SocialContact { Id = Guid.NewGuid(), DeviceContactId = name, DisplayName = name, CreatedAtUtc = Now.UtcDateTime, UpdatedAtUtc = Now.UtcDateTime };
+        var phone = new ContactPhoneNumber { Id = Guid.NewGuid(), ContactId = contact.Id, Number = number, MatchKey = PhoneNumberMatcher.GetMatchKey(number)! };
+        await _db.Contacts.ApplySyncAsync([new SocialContactDetails(contact, [phone])], []);
+        return contact;
     }
 
     private CallLogEntry Call(

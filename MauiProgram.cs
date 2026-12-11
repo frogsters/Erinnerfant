@@ -3,9 +3,12 @@ using CommunityToolkit.Maui.Media;
 using Erinnerfant.Data;
 using Erinnerfant.Resources;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Ai;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
+using Erinnerfant.Services.Network;
+using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Recall;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Security.Maui;
@@ -76,6 +79,16 @@ public static class MauiProgram
         builder.Services.AddSingleton<ISecurityService, SecurityService>();
         builder.Services.AddSingleton<IAdminSessionService, AdminSessionService>();
         builder.Services.AddSingleton<IUserLockService, UserLockService>();
+        builder.Services.AddSingleton(Connectivity.Current);
+        builder.Services.AddSingleton<IConnectivityChecker, MauiConnectivityChecker>();
+
+        // AI requests only ever go to our own backend; no backend is configured yet, so AI reports Unavailable.
+        builder.Services.AddSingleton(new AiBackendOptions());
+        builder.Services.AddSingleton<IAiBackendClient>(services => new HttpAiBackendClient(
+            new HttpClient(),
+            services.GetRequiredService<AiBackendOptions>(),
+            services.GetRequiredService<ILogger<HttpAiBackendClient>>()));
+        builder.Services.AddSingleton<IAiService, NoOpAiService>();
 
         // ViewModels
         builder.Services.AddTransient<VoiceInputViewModel>();

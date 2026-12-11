@@ -26,6 +26,9 @@ public interface ICallRecordRepository
     /// <summary>Gets the calls that started at or after <paramref name="fromUtc"/>, oldest first.</summary>
     Task<IReadOnlyList<CallRecord>> GetSinceAsync(DateTime fromUtc);
 
+    /// <summary>Gets the calls that started in [<paramref name="fromUtc"/>, <paramref name="toUtc"/>), oldest first.</summary>
+    Task<IReadOnlyList<CallRecord>> GetBetweenAsync(DateTime fromUtc, DateTime toUtc);
+
     /// <summary>Inserts or updates a call.</summary>
     Task SaveAsync(CallRecord record);
 }

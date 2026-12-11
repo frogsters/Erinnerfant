@@ -142,6 +142,26 @@ public sealed class CallRecordRepositoryTests : IAsyncLifetime
         Assert.Equal(new[] { newer.Id, newest.Id }, calls.Select(c => c.Id));
     }
 
+    [Fact]
+    public async Task GetBetween_ReturnsCallsOfTheHalfOpenPeriodOldestFirst()
+    {
+        var before = NewRecord("1");
+        before.TimestampUtc = CallTime.AddTicks(-1);
+        var first = NewRecord("2");
+        var second = NewRecord("3");
+        second.TimestampUtc = CallTime.AddHours(23);
+        var atEnd = NewRecord("4");
+        atEnd.TimestampUtc = CallTime.AddDays(1);
+        foreach (var record in new[] { atEnd, second, before, first })
+        {
+            await _db.Calls.SaveAsync(record);
+        }
+
+        var calls = await _db.Calls.GetBetweenAsync(CallTime, CallTime.AddDays(1));
+
+        Assert.Equal(new[] { first.Id, second.Id }, calls.Select(c => c.Id));
+    }
+
     private static CallRecord NewRecord(string? externalCallId) => new()
     {
         Id = Guid.NewGuid(),

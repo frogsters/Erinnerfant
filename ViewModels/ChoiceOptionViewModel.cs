@@ -22,6 +22,7 @@ public partial class ChoiceOptionViewModel : ObservableObject
     {
         ArgumentNullException.ThrowIfNull(choice);
         Title = choice.Title;
+        ShortTitle = choice.ShortTitle ?? choice.Title;
         Value = choice.Value;
         Glyph = choice.Glyph;
         _select = select;
@@ -29,6 +30,9 @@ public partial class ChoiceOptionViewModel : ObservableObject
 
     /// <summary>Gets the localized caption.</summary>
     public string Title { get; }
+
+    /// <summary>Gets the compact caption for tight layouts; the full <see cref="Title"/> if none was given.</summary>
+    public string ShortTitle { get; }
 
     /// <summary>Gets the value stored when this option is chosen.</summary>
     public object Value { get; }

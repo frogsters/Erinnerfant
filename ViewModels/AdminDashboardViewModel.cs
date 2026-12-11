@@ -38,7 +38,7 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         RangeGroup = new(
             AppResources.AdminDashboardRangeTitle,
             _range,
-            Enum.GetValues<MetricRange>().Select(r => new Choice(GetRangeTitle(r), r)),
+            Enum.GetValues<MetricRange>().Select(r => new Choice(GetRangeTitle(r), r, ShortTitle: GetRangeShortTitle(r))),
             value =>
             {
                 _range = (MetricRange)value;
@@ -105,6 +105,16 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         MetricRange.ThreeMonths => AppResources.MetricRangeThreeMonths,
         MetricRange.OneYear => AppResources.MetricRangeOneYear,
         _ => AppResources.MetricRangeThreeYears
+    };
+
+    /// <summary>Gets the compact name of a period for the selector row, e.g. "3 M".</summary>
+    public static string GetRangeShortTitle(MetricRange range) => range switch
+    {
+        MetricRange.SevenDays => AppResources.MetricRangeSevenDaysShort,
+        MetricRange.OneMonth => AppResources.MetricRangeOneMonthShort,
+        MetricRange.ThreeMonths => AppResources.MetricRangeThreeMonthsShort,
+        MetricRange.OneYear => AppResources.MetricRangeOneYearShort,
+        _ => AppResources.MetricRangeThreeYearsShort
     };
 
     /// <summary>Gets the German name of a key figure.</summary>

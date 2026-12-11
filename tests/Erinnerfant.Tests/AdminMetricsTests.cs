@@ -118,6 +118,8 @@ public class AdminMetricsTests
         var viewModel = new AdminDashboardViewModel(metrics, admin, NullLogger<AdminDashboardViewModel>.Instance);
 
         Assert.Equal(["7 Tage", "1 Monat", "3 Monate", "1 Jahr", "3 Jahre"], viewModel.RangeGroup.Options.Select(o => o.Title));
+        Assert.Equal(["7 T", "1 M", "3 M", "1 J", "3 J"], viewModel.RangeGroup.Options.Select(o => o.ShortTitle));
+        Assert.Equal("7 Tage, " + AppResources.CommonSelectedHint, viewModel.RangeGroup.Options[0].AccessibleName);
         await viewModel.LoadCommand.ExecuteAsync(null);
         Assert.True(viewModel.IsEmpty);
 

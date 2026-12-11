@@ -15,6 +15,38 @@
                 <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
                 <themes:SettingsSizes />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- One period of the selector row: equal width, a tap target of at least 48, the full name for screen readers. -->
+            <DataTemplate x:Key="RangeSegmentTemplate" x:DataType="vm:ChoiceOptionViewModel">
+                <Border Style="{StaticResource OptionBorder}"
+                        FlexLayout.Grow="1"
+                        FlexLayout.Basis="0"
+                        Margin="2,0"
+                        Padding="2"
+                        StrokeShape="RoundRectangle 12"
+                        SemanticProperties.Description="{Binding AccessibleName}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                    </Border.GestureRecognizers>
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                            <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                            <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           LineBreakMode="NoWrap"
+                           Text="{Binding ShortTitle}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </Border>
+            </DataTemplate>
         </ResourceDictionary>
     </ContentPage.Resources>
 
@@ -33,6 +65,12 @@
                            Text="{Binding TotalText}" />
                     <Label Style="{StaticResource SecondaryLabel}"
                            Text="{Binding AverageText}" />
+                    <!-- The periods side by side directly above the curve. -->
+                    <FlexLayout x:Name="RangeSelector"
+                                Direction="Row"
+                                Wrap="NoWrap"
+                                BindableLayout.ItemsSource="{Binding RangeGroup.Options}"
+                                BindableLayout.ItemTemplate="{StaticResource RangeSegmentTemplate}" />
                     <controls:MetricLineChartView HeightRequest="220"
                                                   Points="{Binding Points}"
                                                   LineColor="{DynamicResource Primary}"
@@ -50,15 +88,6 @@
 
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.AdminDashboardHint}" />
-
-            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
-                <Label Style="{StaticResource SubheadlineLabel}"
-                       SemanticProperties.HeadingLevel="Level2"
-                       Text="{Binding RangeGroup.Title}" />
-                <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                     BindableLayout.ItemsSource="{Binding RangeGroup.Options}"
-                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
-            </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                 <Label Style="{StaticResource SubheadlineLabel}"

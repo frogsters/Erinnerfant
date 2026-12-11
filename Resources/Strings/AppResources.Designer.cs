@@ -5312,7 +5312,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Das fertig gelöste Bild ähnelt.
+        ///   Looks up a localized string similar to Das fertig gelöste Bild.
         /// </summary>
         public static string PuzzleSolvedPictureDescription {
             get {
@@ -6471,6 +6471,51 @@ namespace Erinnerfant.Resources.Strings {
         public static string AdminDashboardRangeTitle {
             get {
                 return ResourceManager.GetString("AdminDashboardRangeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 7 T.
+        /// </summary>
+        public static string MetricRangeSevenDaysShort {
+            get {
+                return ResourceManager.GetString("MetricRangeSevenDaysShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 M.
+        /// </summary>
+        public static string MetricRangeOneMonthShort {
+            get {
+                return ResourceManager.GetString("MetricRangeOneMonthShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 3 M.
+        /// </summary>
+        public static string MetricRangeThreeMonthsShort {
+            get {
+                return ResourceManager.GetString("MetricRangeThreeMonthsShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 J.
+        /// </summary>
+        public static string MetricRangeOneYearShort {
+            get {
+                return ResourceManager.GetString("MetricRangeOneYearShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 3 J.
+        /// </summary>
+        public static string MetricRangeThreeYearsShort {
+            get {
+                return ResourceManager.GetString("MetricRangeThreeYearsShort", resourceCulture);
             }
         }
 

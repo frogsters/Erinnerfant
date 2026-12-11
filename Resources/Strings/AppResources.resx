@@ -2180,6 +2180,21 @@
   <data name="AdminDashboardRangeTitle" xml:space="preserve">
     <value>Zeitraum</value>
   </data>
+  <data name="MetricRangeSevenDaysShort" xml:space="preserve">
+    <value>7 T</value>
+  </data>
+  <data name="MetricRangeOneMonthShort" xml:space="preserve">
+    <value>1 M</value>
+  </data>
+  <data name="MetricRangeThreeMonthsShort" xml:space="preserve">
+    <value>3 M</value>
+  </data>
+  <data name="MetricRangeOneYearShort" xml:space="preserve">
+    <value>1 J</value>
+  </data>
+  <data name="MetricRangeThreeYearsShort" xml:space="preserve">
+    <value>3 J</value>
+  </data>
   <data name="MetricRangeSevenDays" xml:space="preserve">
     <value>7 Tage</value>
   </data>

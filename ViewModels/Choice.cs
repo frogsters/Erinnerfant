@@ -6,4 +6,5 @@ namespace Erinnerfant.ViewModels;
 /// <param name="Title">Localized caption.</param>
 /// <param name="Value">Value reported when the choice is selected.</param>
 /// <param name="Glyph">Optional icon glyph from <see cref="Resources.Icons"/>.</param>
-public sealed record Choice(string Title, object Value, string? Glyph = null);
+/// <param name="ShortTitle">Optional compact caption for tight layouts such as a segmented row; defaults to the title.</param>
+public sealed record Choice(string Title, object Value, string? Glyph = null, string? ShortTitle = null);

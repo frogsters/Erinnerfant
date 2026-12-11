@@ -494,4 +494,136 @@
         </Border>
     </DataTemplate>
 
+    <!--
+        Start page of issue #29: the full-bleed header in the app color, the help strip flush beneath it, frameless
+        contact avatars, place tiles with subtle pictures and the context menu anchored beneath the tapped item.
+    -->
+    <x:Double x:Key="DashboardAvatarSize">56</x:Double>
+
+    <Style x:Key="DashboardClockLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeClock}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource OnDashboardHeader}" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <Style x:Key="DashboardCompactTimeLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource OnDashboardHeader}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <Style x:Key="DashboardHeaderTextLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnDashboardHeaderSecondary}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <Style x:Key="DashboardHeaderDateLabel" TargetType="Label" BasedOn="{StaticResource DashboardHeaderTextLabel}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
+    </Style>
+
+    <Style x:Key="DashboardWeatherIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnDashboardHeader}" />
+    </Style>
+
+    <Style x:Key="DashboardCompactWeatherIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnDashboardHeader}" />
+    </Style>
+
+    <!-- Prominent help strip: the red help button, full width without corners, flush beneath the header. -->
+    <Style x:Key="DashboardHelpStripButton" TargetType="Button" BasedOn="{StaticResource EmergencyButton}">
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="Margin" Value="0" />
+    </Style>
+
+    <!-- Compact help strip: no frame and no red fill, only the calm red text "Hilfe anfordern". -->
+    <Style x:Key="DashboardHelpCompactButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="TextColor" Value="{DynamicResource DashboardHelpCompactText}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+    </Style>
+
+    <Style x:Key="DashboardSectionTitleLabel" TargetType="Label" BasedOn="{StaticResource SubheadlineLabel}">
+        <Setter Property="Margin" Value="0,8,0,0" />
+    </Style>
+
+    <Style x:Key="DashboardAvatarBorder" TargetType="Border">
+        <Setter Property="WidthRequest" Value="{StaticResource DashboardAvatarSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource DashboardAvatarSize}" />
+        <Setter Property="StrokeShape" Value="Ellipse" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="InputTransparent" Value="True" />
+    </Style>
+
+    <Style x:Key="DashboardInitialsLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <!-- Small three-dot button of start page items; its touch area keeps the minimum of 48. -->
+    <Style x:Key="DashboardMoreButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="DashboardTileBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource SettingsTileMinHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource TilePadding}" />
+    </Style>
+
+    <Style x:Key="DashboardArrivalLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource CardFontSizeSecondary}" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+    </Style>
+
+    <Style x:Key="AnchoredMenuBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="Margin" Value="0,6,0,0" />
+        <Setter Property="Shadow">
+            <Shadow Brush="#000000" Opacity="0.14" Radius="14" Offset="0,4" />
+        </Setter>
+    </Style>
+
+    <!-- One entry of an anchored context menu: icon and caption, a full-width touch target. -->
+    <DataTemplate x:Key="MenuActionTemplate" x:DataType="vm:MenuActionViewModel">
+        <Grid ColumnDefinitions="Auto,*"
+              ColumnSpacing="{DynamicResource SpacingSM}"
+              Padding="8,0"
+              MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+              SemanticProperties.Description="{Binding Title}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding Command}" />
+            </Grid.GestureRecognizers>
+            <Label Style="{StaticResource IconLabel}"
+                   Text="{Binding Glyph}" />
+            <Label Grid.Column="1"
+                   VerticalOptions="Center"
+                   Text="{Binding Title}" />
+        </Grid>
+    </DataTemplate>
+
 </ResourceDictionary>

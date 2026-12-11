@@ -13,5 +13,6 @@
     <x:Double x:Key="FontSizeButton">24</x:Double>
     <x:Double x:Key="FontSizeInput">24</x:Double>
     <x:Double x:Key="FontSizeIcon">28</x:Double>
+    <x:Double x:Key="FontSizeClock">60</x:Double>
 
 </ResourceDictionary>

@@ -3,6 +3,7 @@ using CommunityToolkit.Maui.Media;
 using Erinnerfant.Data;
 using Erinnerfant.Resources;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Accessibility;
 using Erinnerfant.Services.Ai;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Calls;
@@ -91,6 +92,17 @@ public static class MauiProgram
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
+#if ANDROID
+        builder.Services.AddSingleton<IDynamicColorProvider, Platforms.Android.Services.AndroidDynamicColorProvider>();
+        builder.Services.AddSingleton<ISystemAccessibilityService, Platforms.Android.Services.AndroidSystemAccessibilityService>();
+        builder.Services.AddSingleton<ISystemBarService, Platforms.Android.Services.AndroidSystemBarService>();
+#else
+        builder.Services.AddSingleton<IDynamicColorProvider, UnsupportedDynamicColorProvider>();
+        builder.Services.AddSingleton<ISystemAccessibilityService, DefaultSystemAccessibilityService>();
+        builder.Services.AddSingleton<ISystemBarService, ToolkitSystemBarService>();
+#endif
+
+        // Resolved by the App constructor: it and its dependencies must not create pages or controls (see issue #16).
         builder.Services.AddSingleton<IThemeService, ThemeService>();
         builder.Services.AddSingleton(SpeechToText.Default);
         builder.Services.AddSingleton<ISpeechToTextService, ToolkitSpeechToTextService>();

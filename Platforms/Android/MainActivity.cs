@@ -1,8 +1,10 @@
 using Android.App;
 using Android.Content;
 using Android.Content.PM;
+using Android.Content.Res;
 using Android.OS;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Theming;
 
 namespace Erinnerfant;
 
@@ -20,6 +22,8 @@ public class MainActivity : MauiAppCompatActivity
     {
         base.OnCreate(savedInstanceState);
 
+        GetService<ISystemBarService>()?.Reapply();
+
         // A restored activity still carries its launch intent, which was handled before.
         if (savedInstanceState is null)
         {
@@ -28,11 +32,30 @@ public class MainActivity : MauiAppCompatActivity
     }
 
     /// <inheritdoc />
+    protected override void OnResume()
+    {
+        base.OnResume();
+
+        // Wallpaper colors, font scale and contrast may have changed in the system settings meanwhile.
+        GetService<IThemeService>()?.Refresh();
+    }
+
+    /// <inheritdoc />
+    public override void OnConfigurationChanged(Configuration newConfig)
+    {
+        base.OnConfigurationChanged(newConfig);
+        GetService<IThemeService>()?.Refresh();
+    }
+
+    /// <inheritdoc />
     protected override void OnNewIntent(Intent? intent)
     {
         base.OnNewIntent(intent);
         ForwardCallNoteRequest(intent);
     }
+
+    private static T? GetService<T>()
+        where T : class => IPlatformApplication.Current?.Services.GetService<T>();
 
     /// <summary>
     /// Hands a tap on the "Worum ging es?" notification to the <see cref="IPendingCallNoteCoordinator"/>;
@@ -47,6 +70,6 @@ public class MainActivity : MauiAppCompatActivity
             return;
         }
 
-        IPlatformApplication.Current?.Services.GetService<IPendingCallNoteCoordinator>()?.Request(callRecordId);
+        GetService<IPendingCallNoteCoordinator>()?.Request(callRecordId);
     }
 }

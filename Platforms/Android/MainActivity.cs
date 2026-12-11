@@ -5,6 +5,7 @@ using Android.Content.Res;
 using Android.OS;
 using AndroidX.Activity;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Theming;
 
 namespace Erinnerfant;
@@ -14,11 +15,14 @@ namespace Erinnerfant;
 /// Back navigation, including the Android 11+ back gesture and predictive back, goes through the AndroidX
 /// <c>OnBackPressedDispatcher</c> that <see cref="MauiAppCompatActivity"/> registers; this activity must not
 /// override the deprecated <c>OnBackPressed</c>.
+/// The fixed Java name is the target of the optional home launcher alias in <c>AndroidManifest.xml</c> (issue #30);
+/// <see cref="LaunchMode.SingleTask"/> lets the home button return to this instance instead of starting a second one.
 /// </remarks>
 [Activity(
+    Name = "at.erinnerfant.app.MainActivity",
     Theme = "@style/Erinnerfant.SplashTheme",
     MainLauncher = true,
-    LaunchMode = LaunchMode.SingleTop,
+    LaunchMode = LaunchMode.SingleTask,
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode
         | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 public class MainActivity : MauiAppCompatActivity
@@ -46,6 +50,7 @@ public class MainActivity : MauiAppCompatActivity
 
         // Wallpaper colors, font scale and contrast may have changed in the system settings meanwhile.
         GetService<IThemeService>()?.Refresh();
+        GetService<IKioskService>()?.OnAppResumed();
     }
 
     /// <inheritdoc />

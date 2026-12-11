@@ -16,6 +16,7 @@ using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Emergency;
 using Erinnerfant.Services.Emergency.Maui;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
@@ -115,6 +116,12 @@ public static class MauiProgram
         builder.Services.AddSingleton(Geolocation.Default);
         builder.Services.AddSingleton<IPlaceGeocoder, MauiPlaceGeocoder>();
         builder.Services.AddSingleton<ICurrentLocationProvider, MauiCurrentLocationProvider>();
+#if ANDROID
+        builder.Services.AddSingleton<IKioskPlatform, Platforms.Android.Services.AndroidKioskPlatform>();
+#else
+        builder.Services.AddSingleton<IKioskPlatform, UnsupportedKioskPlatform>();
+#endif
+        builder.Services.AddSingleton<IKioskService, KioskService>();
         builder.Services.AddSingleton(Map.Default);
         builder.Services.AddSingleton<IMapLauncher, MauiMapLauncher>();
 

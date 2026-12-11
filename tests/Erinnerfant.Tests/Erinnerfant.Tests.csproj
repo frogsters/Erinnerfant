@@ -66,7 +66,7 @@
     <None Include="..\..\Services\Places\PlaceTrackingService.cs;..\..\Services\Places\PlaceLearningService.cs;..\..\Services\Places\DriveTripRecorder.cs;..\..\Services\Places\RawDataRetentionService.cs;..\..\Services\Places\Maui\*.cs;..\..\Platforms\Android\Services\Places\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Calls\CallLogService.cs;..\..\Services\Contacts\Contact*Service.cs;..\..\Services\Contacts\ContactCallTracker.cs;..\..\Data\ContactRepository.cs;..\..\Platforms\Android\Services\Contacts\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Emergency\*.cs;..\..\Services\Emergency\Maui\*.cs;..\..\Platforms\Android\Services\Emergency\*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\Platforms\Android\Services\AndroidDynamicColorProvider.cs;..\..\Platforms\Android\Services\AndroidSystemAccessibilityService.cs;..\..\Platforms\Android\Services\AndroidSystemBarService.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Platforms\Android\Services\AndroidDynamicColorProvider.cs;..\..\Platforms\Android\Services\AndroidSystemAccessibilityService.cs;..\..\Platforms\Android\Services\AndroidSystemBarService.cs;..\..\Platforms\Android\Services\AndroidKioskPlatform.cs;..\..\Platforms\Android\MainActivity.cs;..\..\Services\Kiosk\KioskService.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

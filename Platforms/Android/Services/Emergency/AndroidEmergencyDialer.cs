@@ -3,6 +3,7 @@ using Android.Content;
 using Android.Content.PM;
 using AndroidX.Core.Content;
 using Erinnerfant.Services.Emergency;
+using Erinnerfant.Services.Kiosk;
 using Microsoft.Extensions.Logging;
 using AndroidApplication = Android.App.Application;
 using AndroidUri = Android.Net.Uri;
@@ -11,17 +12,20 @@ namespace Erinnerfant.Platforms.Android.Services.Emergency;
 
 /// <summary>
 /// <see cref="IEmergencyDialer"/> placing the call directly with <c>CALL_PHONE</c>, or opening the dialer with the
-/// number when the permission was not granted.
+/// number when the permission was not granted. A pinned kiosk mode is paused first, as Android does not start the
+/// phone app while another app is pinned.
 /// </summary>
 public sealed class AndroidEmergencyDialer : IEmergencyDialer
 {
+    private readonly IKioskService _kiosk;
     private readonly ILogger<AndroidEmergencyDialer> _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AndroidEmergencyDialer"/> class.
     /// </summary>
-    public AndroidEmergencyDialer(ILogger<AndroidEmergencyDialer> logger)
+    public AndroidEmergencyDialer(IKioskService kiosk, ILogger<AndroidEmergencyDialer> logger)
     {
+        _kiosk = kiosk;
         _logger = logger;
     }
 
@@ -54,7 +58,11 @@ public sealed class AndroidEmergencyDialer : IEmergencyDialer
                 intent.AddFlags(ActivityFlags.NewTask);
             }
 
-            await MainThread.InvokeOnMainThreadAsync(() => context.StartActivity(intent));
+            await MainThread.InvokeOnMainThreadAsync(() =>
+            {
+                _kiosk.PrepareForExternalApp();
+                context.StartActivity(intent);
+            });
             _logger.LogInformation("Call started ({Mode})", canCall ? "direct" : "dialer");
             return true;
         }

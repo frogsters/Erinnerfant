@@ -836,4 +836,7 @@
   <data name="CallNoteVoiceRecognized" xml:space="preserve">
     <value>Stimmt das so? Dann tippe auf „Speichern“.</value>
   </data>
+  <data name="PlaceAutoFallbackNameFormat" xml:space="preserve">
+    <value>Häufiger Ort {0}</value>
+  </data>
 </root>

@@ -2439,5 +2439,14 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("CallNoteVoiceRecognized", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Häufiger Ort {0}.
+        /// </summary>
+        public static string PlaceAutoFallbackNameFormat {
+            get {
+                return ResourceManager.GetString("PlaceAutoFallbackNameFormat", resourceCulture);
+            }
+        }
     }
 }

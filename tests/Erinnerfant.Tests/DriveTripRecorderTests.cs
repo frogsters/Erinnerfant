@@ -47,6 +47,24 @@ public sealed class DriveTripRecorderTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task EndedTrip_StoresTheDistanceAlongItsSamples()
+    {
+        await AddVehicleAsync(Address);
+        await _recorder.UpdateAsync(MotionState.Stationary, Address, Now);
+        var tripId = _recorder.CurrentTripId!.Value;
+        for (var i = 0; i < 3; i++)
+        {
+            // About 1.11 km per 0.01 degrees of latitude.
+            await _db.History.AddSampleAsync(new LocationSample { Id = Guid.NewGuid(), TripId = tripId, TimestampUtc = Now.AddMinutes(i), Latitude = 48.20 + (i * 0.01), Longitude = 16.37, AccuracyMeters = 10 });
+        }
+
+        await _recorder.UpdateAsync(MotionState.Stationary, null, Now.AddMinutes(10));
+
+        var trip = await _db.History.GetTripAsync(tripId);
+        Assert.InRange(trip!.DistanceMeters!.Value, 2200, 2250);
+    }
+
+    [Fact]
     public async Task MotionTrip_WithAVehicleWithoutBluetooth_IsAssignedToTheVehicle()
     {
         var vehicle = await AddVehicleAsync(bluetoothAddress: null);

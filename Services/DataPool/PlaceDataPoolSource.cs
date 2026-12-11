@@ -1,24 +1,31 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Places;
+using Erinnerfant.Services.Settings;
 
 namespace Erinnerfant.Services.DataPool;
 
 /// <summary>
 /// Data pool source of the <see cref="PlaceVisit"/>s: stays at known places and trips with the vehicle.
-/// Visits of clusters without a place yet and of places the admin deleted are left out.
+/// Visits of clusters without a place yet and of places the admin deleted are left out. Trips with the vehicle below
+/// the plausibility thresholds of the settings stay in the pool but are marked <see cref="DataPoolEntry.IsImplausible"/>.
 /// </summary>
 public sealed class PlaceDataPoolSource : IDataPoolSource
 {
     private readonly IPlaceRepository _places;
+    private readonly ILocationHistoryRepository _history;
+    private readonly ISettingsService _settings;
     private readonly TimeProvider _timeProvider;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PlaceDataPoolSource"/> class.
     /// </summary>
-    public PlaceDataPoolSource(IPlaceRepository places, TimeProvider timeProvider)
+    public PlaceDataPoolSource(IPlaceRepository places, ILocationHistoryRepository history, ISettingsService settings, TimeProvider timeProvider)
     {
         _places = places;
+        _history = history;
+        _settings = settings;
         _timeProvider = timeProvider;
     }
 
@@ -41,6 +48,9 @@ public sealed class PlaceDataPoolSource : IDataPoolSource
         var places = (await _places.GetPlacesAsync(includeDismissed: true))
             .Where(p => p.Status != PlaceStatus.Dismissed)
             .ToDictionary(p => p.Id);
+        var tripIds = visits.Select(v => v.DriveTripId).OfType<Guid>().ToList();
+        var trips = (await _history.GetTripsAsync(tripIds)).ToDictionary(t => t.Id);
+        var settings = _settings.Current;
 
         var entries = new List<DataPoolEntry>(visits.Count);
         foreach (var visit in visits)
@@ -51,6 +61,8 @@ public sealed class PlaceDataPoolSource : IDataPoolSource
             }
 
             var duration = visit.DepartedAtUtc - visit.ArrivedAtUtc;
+            var isVehicleTrip = place.Source == PlaceSource.Vehicle;
+            var trip = visit.DriveTripId is { } tripId ? trips.GetValueOrDefault(tripId) : null;
             entries.Add(new DataPoolEntry
             {
                 Kind = DataPoolSourceKind.Place,
@@ -61,8 +73,10 @@ public sealed class PlaceDataPoolSource : IDataPoolSource
                 Duration = duration > TimeSpan.Zero ? duration : null,
                 RelatedPlaceId = place.Id,
                 PlaceIcon = place.Icon,
-                IsVehicleTrip = place.Source == PlaceSource.Vehicle,
-                IsExcludedFromScoring = visit.IsExcludedFromScoring
+                IsVehicleTrip = isVehicleTrip,
+                DistanceMeters = trip?.DistanceMeters,
+                IsImplausible = isVehicleTrip && !TripPlausibility.IsPlausible(duration, trip?.DistanceMeters, settings),
+                IsExcludedFromScoring = visit.IsExcludedFromScoring || trip?.IsExcludedFromScoring == true
             });
         }
 

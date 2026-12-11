@@ -30,6 +30,12 @@ public class DriveTrip
     public Guid? VehiclePlaceId { get; set; }
 
     /// <summary>
+    /// Gets or sets the distance driven in meters, summed up from the trip's location samples when it ended; <c>null</c>
+    /// for open trips and trips recorded before version 1.8.
+    /// </summary>
+    public double? DistanceMeters { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the admin excluded this record from scoring and proactive evaluation
     /// (soft exclude, issues #22 and #26); the raw record is kept for audit and can be included again.
     /// </summary>

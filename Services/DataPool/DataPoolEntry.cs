@@ -59,6 +59,21 @@ public sealed record DataPoolEntry
     /// </summary>
     public bool IsExcludedFromScoring { get; init; }
 
+    /// <summary>Gets the distance of a trip with the vehicle in meters, or <c>null</c> if unknown or no trip.</summary>
+    public double? DistanceMeters { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the entry fails a plausibility filter, e.g. a trip with the vehicle shorter than
+    /// the minimum duration or distance; it stays logged but does not count in scoring.
+    /// </summary>
+    public bool IsImplausible { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the entry counts in scoring and proactive evaluation: it is neither excluded by the
+    /// admin nor implausible.
+    /// </summary>
+    public bool IsScorable => !IsExcludedFromScoring && !IsImplausible;
+
     /// <summary>
     /// Gets the kind of stored record behind the entry, which the admin can exclude from scoring, or <c>null</c> for
     /// entries without such a record, e.g. appointments of the device calendar.

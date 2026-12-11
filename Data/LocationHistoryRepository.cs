@@ -7,6 +7,8 @@ namespace Erinnerfant.Data;
 /// </summary>
 public sealed class LocationHistoryRepository : ILocationHistoryRepository
 {
+    private const int MaxParametersPerQuery = 500;
+
     private readonly ISqliteConnectionProvider _connectionProvider;
 
     /// <summary>
@@ -68,6 +70,29 @@ public sealed class LocationHistoryRepository : ILocationHistoryRepository
     {
         var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
         return await db.Table<DriveTrip>().OrderBy(t => t.StartedAtUtc).ToListAsync().ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<DriveTrip>> GetTripsAsync(IReadOnlyCollection<Guid> ids)
+    {
+        ArgumentNullException.ThrowIfNull(ids);
+        if (ids.Count == 0)
+        {
+            return [];
+        }
+
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        var trips = new List<DriveTrip>(ids.Count);
+
+        // Chunks keep the statements within SQLite's parameter limit for any number of trips.
+        // A list instead of the chunk array: sqlite-net translates List.Contains to IN, but not the span-based array overload.
+        foreach (var chunk in ids.Distinct().Chunk(MaxParametersPerQuery))
+        {
+            var chunkIds = chunk.ToList();
+            trips.AddRange(await db.Table<DriveTrip>().Where(t => chunkIds.Contains(t.Id)).ToListAsync().ConfigureAwait(false));
+        }
+
+        return trips;
     }
 
     /// <inheritdoc />

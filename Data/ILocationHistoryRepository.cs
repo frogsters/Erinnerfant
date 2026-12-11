@@ -25,6 +25,9 @@ public interface ILocationHistoryRepository
     /// <summary>Gets all trips ordered by start.</summary>
     Task<IReadOnlyList<DriveTrip>> GetTripsAsync();
 
+    /// <summary>Gets the trips with the given ids; unknown ids are skipped.</summary>
+    Task<IReadOnlyList<DriveTrip>> GetTripsAsync(IReadOnlyCollection<Guid> ids);
+
     /// <summary>Inserts or updates a trip.</summary>
     Task SaveTripAsync(DriveTrip trip);
 

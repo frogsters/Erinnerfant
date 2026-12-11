@@ -17,6 +17,7 @@ public sealed class DataPoolSourcesTests : IAsyncLifetime
     private readonly FixedTimeProvider _time = new(new DateTimeOffset(2026, 12, 11, 20, 0, 0, TimeSpan.Zero), Zone);
     private readonly FeatureFlagService _features;
     private readonly StubCalendarService _calendar = new();
+    private readonly FakeSettingsService _settings = new();
 
     public DataPoolSourcesTests()
     {
@@ -104,7 +105,7 @@ public sealed class DataPoolSourcesTests : IAsyncLifetime
         await AddVisitAsync(placeId: null, arrived.AddHours(3), TimeSpan.FromMinutes(30));
         await AddVisitAsync(billa.Id, arrived.AddDays(1), TimeSpan.FromMinutes(30));
 
-        var entries = await new PlaceDataPoolSource(_db.Places, _time).GetEntriesAsync(DataPoolRange.ForDay(Day));
+        var entries = await new PlaceDataPoolSource(_db.Places, _db.History, _settings, _time).GetEntriesAsync(DataPoolRange.ForDay(Day));
 
         Assert.Equal(2, entries.Count);
         var stay = entries.Single(e => e.Title == "Billa");
@@ -119,7 +120,7 @@ public sealed class DataPoolSourcesTests : IAsyncLifetime
     [Fact]
     public async Task Places_WithoutVisits_DoNotLoadThePlaces()
     {
-        var entries = await new PlaceDataPoolSource(_db.Places, _time).GetEntriesAsync(DataPoolRange.ForDay(Day));
+        var entries = await new PlaceDataPoolSource(_db.Places, _db.History, _settings, _time).GetEntriesAsync(DataPoolRange.ForDay(Day));
 
         Assert.Empty(entries);
     }
@@ -180,7 +181,7 @@ public sealed class DataPoolSourcesTests : IAsyncLifetime
         await _db.Database.SaveEventAsync(NewEvent("Kuchen gebacken", Day, new DateTime(2026, 12, 11, 10, 0, 0, DateTimeKind.Utc)));
 
         var pool = new DataPoolService(
-            [new EventDataPoolSource(_db.Database, _time), new AppointmentDataPoolSource(_calendar, _time), new PlaceDataPoolSource(_db.Places, _time), CallSource()],
+            [new EventDataPoolSource(_db.Database, _time), new AppointmentDataPoolSource(_calendar, _time), new PlaceDataPoolSource(_db.Places, _db.History, _settings, _time), CallSource()],
             _db.Contacts,
             _features,
             NullLogger<DataPoolService>.Instance);
@@ -189,6 +190,67 @@ public sealed class DataPoolSourcesTests : IAsyncLifetime
         Assert.True(result.IsComplete);
         Assert.Equal(new[] { "Zuhause", "Kuchen gebacken", "Arzt", "Mama" }, result.Entries.Select(e => e.Title));
         Assert.Equal("Telefonat mit Mama: Essen am Sonntag", result.Entries[^1].Detail);
+    }
+
+    [Fact]
+    public async Task VehicleTrips_BelowTheThresholds_StayLoggedButAreImplausible()
+    {
+        var car = await AddPlaceAsync("Auto", PlaceSource.Vehicle, PlaceStatus.Active, PlaceIcon.Car);
+        var start = new DateTime(2026, 12, 11, 8, 0, 0, DateTimeKind.Utc);
+        var valid = await AddTripVisitAsync(car.Id, start, TimeSpan.FromMinutes(5), distanceMeters: 2000);
+        var tooShort = await AddTripVisitAsync(car.Id, start.AddHours(1), TimeSpan.FromMinutes(4.9), distanceMeters: 5000);
+        var tooNear = await AddTripVisitAsync(car.Id, start.AddHours(2), TimeSpan.FromMinutes(20), distanceMeters: 1999);
+        var unknownDistance = await AddTripVisitAsync(car.Id, start.AddHours(3), TimeSpan.FromMinutes(20), distanceMeters: null);
+
+        var entries = await new PlaceDataPoolSource(_db.Places, _db.History, _settings, _time).GetEntriesAsync(DataPoolRange.ForDay(Day));
+
+        Assert.Equal(4, entries.Count);
+        var plausible = entries.Single(e => e.SourceEntityId == valid);
+        Assert.True(plausible.IsScorable);
+        Assert.Equal(2000, plausible.DistanceMeters);
+        Assert.All(entries.Where(e => e.SourceEntityId != valid), e => Assert.True(e.IsImplausible));
+        Assert.False(entries.Single(e => e.SourceEntityId == tooShort).IsScorable);
+        Assert.False(entries.Single(e => e.SourceEntityId == tooNear).IsScorable);
+        Assert.False(entries.Single(e => e.SourceEntityId == unknownDistance).IsScorable);
+    }
+
+    [Fact]
+    public async Task VehicleTrips_FollowTheThresholdsOfTheSettings()
+    {
+        var car = await AddPlaceAsync("Auto", PlaceSource.Vehicle, PlaceStatus.Active, PlaceIcon.Car);
+        var trip = await AddTripVisitAsync(car.Id, new DateTime(2026, 12, 11, 8, 0, 0, DateTimeKind.Utc), TimeSpan.FromMinutes(3), distanceMeters: 1200);
+        _settings.Save(_settings.Current with { MinimumTripMinutes = 2, MinimumTripMeters = 1000 });
+
+        var entry = Assert.Single(await new PlaceDataPoolSource(_db.Places, _db.History, _settings, _time).GetEntriesAsync(DataPoolRange.ForDay(Day)));
+
+        Assert.Equal(trip, entry.SourceEntityId);
+        Assert.True(entry.IsScorable);
+    }
+
+    [Fact]
+    public async Task Stays_AreNeverImplausibleButCanBeExcluded()
+    {
+        var billa = await AddPlaceAsync("Billa", PlaceSource.AutoDetected, PlaceStatus.Active, PlaceIcon.Shop);
+        await AddVisitAsync(billa.Id, new DateTime(2026, 12, 11, 8, 0, 0, DateTimeKind.Utc), TimeSpan.FromMinutes(1));
+        var source = new PlaceDataPoolSource(_db.Places, _db.History, _settings, _time);
+        var stay = Assert.Single(await source.GetEntriesAsync(DataPoolRange.ForDay(Day)));
+        Assert.True(stay.IsScorable);
+
+        await _db.ScoringExclusions.SetExcludedAsync(ScoredRecordKind.PlaceVisit, stay.SourceEntityId, isExcluded: true);
+
+        var excluded = Assert.Single(await source.GetEntriesAsync(DataPoolRange.ForDay(Day)));
+        Assert.False(excluded.IsImplausible);
+        Assert.True(excluded.IsExcludedFromScoring);
+        Assert.False(excluded.IsScorable);
+    }
+
+    private async Task<Guid> AddTripVisitAsync(Guid vehicleId, DateTime startUtc, TimeSpan duration, double? distanceMeters)
+    {
+        var trip = new DriveTrip { Id = Guid.NewGuid(), StartedAtUtc = startUtc, EndedAtUtc = startUtc + duration, VehiclePlaceId = vehicleId, DistanceMeters = distanceMeters };
+        await _db.History.SaveTripAsync(trip);
+        var visit = new PlaceVisit { Id = Guid.NewGuid(), PlaceId = vehicleId, DriveTripId = trip.Id, ArrivedAtUtc = startUtc, DepartedAtUtc = startUtc + duration };
+        await _db.Places.SaveVisitAsync(visit, cluster: null, place: null);
+        return visit.Id;
     }
 
     private CallDataPoolSource CallSource() =>

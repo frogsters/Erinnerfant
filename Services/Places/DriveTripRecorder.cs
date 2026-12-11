@@ -96,8 +96,9 @@ public sealed class DriveTripRecorder : IDriveTripRecorder
     private async Task EndAsync(DriveTrip trip, DateTime endedAtUtc)
     {
         trip.EndedAtUtc = endedAtUtc < trip.StartedAtUtc ? trip.StartedAtUtc : endedAtUtc;
+        trip.DistanceMeters = TripDistance.Calculate(await _history.GetTripSamplesAsync(trip.Id));
         await _history.SaveTripAsync(trip);
-        _logger.LogInformation("Trip {TripId} ended", trip.Id);
+        _logger.LogInformation("Trip {TripId} ended after {Distance:F0} m", trip.Id, trip.DistanceMeters);
 
         if (trip.VehiclePlaceId is not { } vehicleId || await _places.GetPlaceAsync(vehicleId) is not { } vehicle)
         {

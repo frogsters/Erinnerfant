@@ -38,13 +38,18 @@ public sealed class DatabaseService : IDatabaseService
     }
 
     /// <inheritdoc />
-    public async Task<IReadOnlyList<Event>> GetEventsForDateAsync(DateTime date)
+    public Task<IReadOnlyList<Event>> GetEventsForDateAsync(DateTime date) =>
+        GetEventsAsync(date.Date, date.Date.AddDays(1));
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<Event>> GetEventsAsync(DateTime fromDate, DateTime toDate)
     {
-        var start = date.Date;
-        var end = start.AddDays(1);
+        var start = fromDate.Date;
+        var end = toDate.Date;
         var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
         return await db.Table<Event>()
             .Where(e => e.Date >= start && e.Date < end)
+            .OrderBy(e => e.Date)
             .ToListAsync()
             .ConfigureAwait(false);
     }

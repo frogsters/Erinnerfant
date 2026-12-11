@@ -173,6 +173,7 @@ public sealed class ListServiceTests : IAsyncLifetime
         Assert.Equal(EventSource.List, evt!.Source);
         Assert.Equal("Einkauf: Milch erledigt", evt.Title);
         Assert.Equal(Now.Date, evt.Date);
+        Assert.Equal(Now.UtcDateTime, evt.LoggedAtUtc);
         Assert.Equal(person.Id, evt.CreatedByPersonId);
 
         var dueTomorrow = await _db.Database.GetDueRecallTasksAsync(Now.Date.AddDays(1));

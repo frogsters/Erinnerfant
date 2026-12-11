@@ -20,6 +20,7 @@ public partial class LogEventViewModel : ViewModelBase
     private readonly IPersonRepository _people;
     private readonly IRecallService _recallService;
     private readonly INavigationService _navigation;
+    private readonly TimeProvider _timeProvider;
     private bool _capturedByVoice;
 
     [ObservableProperty]
@@ -37,6 +38,7 @@ public partial class LogEventViewModel : ViewModelBase
         IRecallService recallService,
         VoiceInputViewModel voice,
         INavigationService navigation,
+        TimeProvider timeProvider,
         ILogger<LogEventViewModel> logger)
         : base(logger)
     {
@@ -44,6 +46,7 @@ public partial class LogEventViewModel : ViewModelBase
         _people = people;
         _recallService = recallService;
         _navigation = navigation;
+        _timeProvider = timeProvider;
         Voice = voice;
     }
 
@@ -69,7 +72,8 @@ public partial class LogEventViewModel : ViewModelBase
         var newEvent = new Event
         {
             Id = Guid.NewGuid(),
-            Date = DateTime.Today,
+            Date = _timeProvider.GetLocalNow().Date,
+            LoggedAtUtc = _timeProvider.GetUtcNow().UtcDateTime,
             Title = EventText.Trim(),
             Source = _capturedByVoice ? EventSource.Voice : EventSource.Manual,
             CreatedByPersonId = person.Id

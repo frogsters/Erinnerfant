@@ -39,6 +39,12 @@ public class Event
     [Indexed]
     public DateTime Date { get; set; }
 
+    /// <summary>
+    /// Gets or sets when the event happened or was logged in UTC; orders the events of a day in the diary.
+    /// <c>null</c> for events of app versions before 1.5, which only know their <see cref="Date"/>.
+    /// </summary>
+    public DateTime? LoggedAtUtc { get; set; }
+
     /// <summary>Gets or sets the short description of the event.</summary>
     public string Title { get; set; } = string.Empty;
 

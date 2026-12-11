@@ -218,6 +218,7 @@ public sealed class ListService : IListService
         {
             Id = Guid.NewGuid(),
             Date = _timeProvider.GetLocalNow().Date,
+            LoggedAtUtc = _timeProvider.GetUtcNow().UtcDateTime,
             Title = string.Format(AppResources.ListEventTitleFormat, list.Title, item.Text),
             Source = EventSource.List,
             SourceReferenceId = item.Id,

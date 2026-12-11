@@ -49,6 +49,27 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task GetEventsAsync_ReturnsTheEventsOfTheDayRangeOrderedByDayWithTheirLogTime()
+    {
+        var loggedAt = new DateTime(2026, 12, 11, 9, 30, 0, DateTimeKind.Utc);
+        var before = NewEvent(EventSource.Manual, referenceId: null, Day.AddDays(-1));
+        var first = NewEvent(EventSource.Manual, referenceId: null, Day);
+        first.LoggedAtUtc = loggedAt;
+        var second = NewEvent(EventSource.Voice, referenceId: null, Day.AddDays(1));
+        var after = NewEvent(EventSource.Manual, referenceId: null, Day.AddDays(2));
+        foreach (var evt in new[] { after, second, before, first })
+        {
+            await _db.Database.SaveEventAsync(evt);
+        }
+
+        var events = await _db.Database.GetEventsAsync(Day.AddHours(15), Day.AddDays(2).AddHours(3));
+
+        Assert.Equal(new[] { first.Id, second.Id }, events.Select(e => e.Id));
+        Assert.Equal(loggedAt, events[0].LoggedAtUtc);
+        Assert.Null(events[1].LoggedAtUtc);
+    }
+
+    [Fact]
     public async Task UpdateEventAsync_UnknownEvent_Throws()
     {
         await Assert.ThrowsAsync<KeyNotFoundException>(() => _db.Database.UpdateEventAsync(NewEvent(EventSource.Manual, referenceId: null)));
@@ -95,6 +116,7 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
                 var evt = await database.GetEventAsync(eventId);
                 Assert.Equal("Arzttermin", evt?.Title);
                 Assert.Null(evt!.SourceReferenceId);
+                Assert.Null(evt.LoggedAtUtc);
 
                 var lists = new ListRepository(provider);
                 Assert.Empty(await lists.GetListsAsync(isActive: true));
@@ -106,10 +128,10 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
         }
     }
 
-    private static Event NewEvent(EventSource source, Guid? referenceId) => new()
+    private static Event NewEvent(EventSource source, Guid? referenceId, DateTime? date = null) => new()
     {
         Id = Guid.NewGuid(),
-        Date = Day,
+        Date = date ?? Day,
         Title = "Ereignis",
         Source = source,
         SourceReferenceId = referenceId

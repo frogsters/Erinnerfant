@@ -264,6 +264,7 @@ public sealed class CallLogService : ICallLogService
             {
                 Id = Guid.NewGuid(),
                 Date = TimeZoneInfo.ConvertTimeFromUtc(call.TimestampUtc, _timeProvider.LocalTimeZone).Date,
+                LoggedAtUtc = call.TimestampUtc,
                 Title = title,
                 Source = EventSource.CallLog,
                 SourceReferenceId = call.Id,

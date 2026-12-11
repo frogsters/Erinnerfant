@@ -208,6 +208,7 @@ public sealed class CallLogServiceTests : IAsyncLifetime
 
         // Called 23:20 UTC, which is already the next day in the user's time zone (UTC+1).
         Assert.Equal(new DateTime(2026, 12, 12), stored.Date);
+        Assert.Equal(call.TimestampUtc, stored.LoggedAtUtc);
         Assert.Contains(await _db.Database.GetDueRecallTasksAsync(new DateTime(2027, 1, 1)), t => t.EventId == evt.Id);
     }
 

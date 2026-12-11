@@ -115,6 +115,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IContactRepository, ContactRepository>();
         builder.Services.AddSingleton<IContactCallTracker, ContactCallTracker>();
         builder.Services.AddSingleton<IContactReminderService, ContactReminderService>();
+        builder.Services.AddSingleton<IContactService, ContactService>();
         builder.Services.AddSingleton<ICallLogService, CallLogService>();
         builder.Services.AddSingleton<IPendingCallNoteCoordinator, PendingCallNoteCoordinator>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();

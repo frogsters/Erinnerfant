@@ -62,6 +62,8 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<LocationSample>().ConfigureAwait(false);
             await connection.CreateTableAsync<DriveTrip>().ConfigureAwait(false);
             await connection.CreateTableAsync<PlaceTrackingSettings>().ConfigureAwait(false);
+            await connection.CreateTableAsync<SocialContact>().ConfigureAwait(false);
+            await connection.CreateTableAsync<ContactPhoneNumber>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
 
             _logger.LogInformation("Database initialized at {Path}", _options.DatabasePath);

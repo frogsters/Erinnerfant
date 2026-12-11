@@ -105,6 +105,47 @@ public sealed class DatabaseUpgradeTests
         }
     }
 
+    [Fact]
+    public async Task OpeningADatabaseWithPlaces_KeepsPlacesAndCallsAndAddsTheContactTables()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"erinnerfant-v15-{Guid.NewGuid():N}.db3");
+        var day = new DateTime(2026, 12, 11, 12, 0, 0);
+        var placeId = Guid.NewGuid();
+        try
+        {
+            // The schema after the places (#14): every table of the current models except the contact tables (#18).
+            var legacy = new SQLiteAsyncConnection(path);
+            await legacy.CreateTablesAsync(CreateFlags.None, typeof(Person), typeof(Event), typeof(Appointment), typeof(RecallTask), typeof(List));
+            await legacy.CreateTablesAsync(CreateFlags.None, typeof(ListItem), typeof(FeaturePackage), typeof(FeatureFlag), typeof(CallRecord), typeof(Place));
+            await legacy.InsertAsync(new CallRecord { Id = Guid.NewGuid(), ExternalCallId = "7", PhoneNumber = "+43 664 1234567", TimestampUtc = day });
+            await legacy.InsertAsync(new Place { Id = placeId, Name = "Zuhause", CreatedAtUtc = day });
+            await legacy.CloseAsync();
+
+            var provider = new SqliteConnectionProvider(new DatabaseOptions(path), NullLogger<SqliteConnectionProvider>.Instance);
+            await using (provider)
+            {
+                Assert.NotNull(await new CallRecordRepository(provider).GetByExternalIdAsync("7"));
+                Assert.Equal("Zuhause", (await new PlaceRepository(provider).GetPlaceAsync(placeId))?.Name);
+
+                var contacts = new ContactRepository(provider);
+                Assert.Empty(await contacts.GetContactsAsync());
+                var contact = new SocialContact { Id = Guid.NewGuid(), DeviceContactId = "lookup-1", DisplayName = "Mama", CreatedAtUtc = day, UpdatedAtUtc = day };
+                await contacts.ApplySyncAsync(
+                    [new SocialContactDetails(contact, [new ContactPhoneNumber { Id = Guid.NewGuid(), ContactId = contact.Id, Number = "0664 1234567", MatchKey = "1234567" }])],
+                    []);
+                var loaded = Assert.Single(await contacts.GetContactsAsync());
+                Assert.True(loaded.IsActive);
+                Assert.Null(loaded.Group);
+                Assert.Equal(ContactImportance.Unmarked, loaded.Importance);
+                Assert.Single(await contacts.FindPhoneNumbersAsync(["1234567"]));
+            }
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
     private static async Task AssertPlaceTablesWorkAsync(ISqliteConnectionProvider provider, DateTime day)
     {
         var settings = await new PlaceTrackingSettingsStore(provider).GetAsync();

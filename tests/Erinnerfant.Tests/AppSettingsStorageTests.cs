@@ -165,4 +165,42 @@ public class AppSettingsStorageTests
 
         Assert.Equal(new AppSettings(), settings);
     }
+
+    [Theory]
+    [InlineData(true, HelpButtonStyle.Compact, "true", "Compact")]
+    [InlineData(false, HelpButtonStyle.Hidden, "false", "Hidden")]
+    [InlineData(true, HelpButtonStyle.Prominent, "true", "Prominent")]
+    public void DashboardSettings_RoundTripThroughTheirOwnKeys(bool simpleView, HelpButtonStyle style, string storedFlag, string storedStyle)
+    {
+        var stored = AppSettingsStorage.ToStoredValues(new AppSettings(SimpleView: simpleView, HelpButtonStyle: style));
+
+        Assert.Equal(storedFlag, stored["settings.simpleView"]);
+        Assert.Equal(storedStyle, stored["settings.helpButtonStyle"]);
+        var loaded = AppSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+        Assert.Equal(simpleView, loaded.SimpleView);
+        Assert.Equal(style, loaded.HelpButtonStyle);
+    }
+
+    [Fact]
+    public void SettingsWithoutTheDashboardKeys_KeepTheDecorationsAndTheProminentHelpButton()
+    {
+        var stored = new Dictionary<string, string> { ["settings.theme"] = "Dark" };
+
+        var settings = AppSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+
+        Assert.False(settings.SimpleView);
+        Assert.Equal(HelpButtonStyle.Prominent, settings.HelpButtonStyle);
+    }
+
+    [Theory]
+    [InlineData("Loud")]
+    [InlineData("7")]
+    public void InvalidHelpButtonStyle_FallsBackToProminent(string stored)
+    {
+        var settings = AppSettingsStorage.FromStoredValues(
+            key => key == AppSettingsStorage.HelpButtonStyleKey ? stored : null,
+            NullLogger.Instance);
+
+        Assert.Equal(HelpButtonStyle.Prominent, settings.HelpButtonStyle);
+    }
 }

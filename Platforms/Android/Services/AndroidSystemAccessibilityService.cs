@@ -3,13 +3,14 @@ using Android.Content;
 using Android.Views.Accessibility;
 using Erinnerfant.Services.Accessibility;
 using Microsoft.Extensions.Logging;
+using GlobalSettings = Android.Provider.Settings.Global;
 using SecureSettings = Android.Provider.Settings.Secure;
 
 namespace Erinnerfant.Platforms.Android.Services;
 
 /// <summary>
 /// Reads the Android accessibility preferences that matter for Erinnerfant: the system font scale,
-/// "high contrast text" and, on Android 14+, the system contrast level. Call <see cref="Refresh"/> on resume
+/// "high contrast text", on Android 14+ the system contrast level, and whether animations are removed. Call <see cref="Refresh"/> on resume
 /// and on configuration changes; the activity does so.
 /// </summary>
 public sealed class AndroidSystemAccessibilityService : ISystemAccessibilityService
@@ -55,7 +56,21 @@ public sealed class AndroidSystemAccessibilityService : ISystemAccessibilityServ
     {
         var context = Platform.CurrentActivity ?? Platform.AppContext;
         var fontScale = context.Resources?.Configuration?.FontScale ?? 1f;
-        return new SystemAccessibilityState(fontScale, IsHighContrastEnabled(context));
+        return new SystemAccessibilityState(fontScale, IsHighContrastEnabled(context), AreAnimationsReduced(context));
+    }
+
+    /// <summary>"Remove animations" and the developer option sets the animator duration scale to zero.</summary>
+    private bool AreAnimationsReduced(Context context)
+    {
+        try
+        {
+            return GlobalSettings.GetFloat(context.ContentResolver, GlobalSettings.AnimatorDurationScale, 1f) == 0f;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Reading the animation scale failed; assuming animations are on");
+            return false;
+        }
     }
 
     private bool IsHighContrastEnabled(Context context)

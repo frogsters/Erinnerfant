@@ -33,6 +33,12 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.MinimumTripMeters"/>.</summary>
     public const string MinimumTripMetersKey = "settings.minimumTripMeters";
 
+    /// <summary>Key of <see cref="AppSettings.SimpleView"/> (added with the dashboard of issue #29).</summary>
+    public const string SimpleViewKey = "settings.simpleView";
+
+    /// <summary>Key of <see cref="AppSettings.HelpButtonStyle"/> (added with the dashboard of issue #29).</summary>
+    public const string HelpButtonStyleKey = "settings.helpButtonStyle";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -48,7 +54,9 @@ public static class AppSettingsStorage
             [MuteCardTonesKey] = SettingsValueParser.ToStoredValue(settings.MuteCardTones),
             [MinimumCallSecondsKey] = SettingsValueParser.ToStoredValue(settings.MinimumCallSeconds),
             [MinimumTripMinutesKey] = SettingsValueParser.ToStoredValue(settings.MinimumTripMinutes),
-            [MinimumTripMetersKey] = SettingsValueParser.ToStoredValue(settings.MinimumTripMeters)
+            [MinimumTripMetersKey] = SettingsValueParser.ToStoredValue(settings.MinimumTripMeters),
+            [SimpleViewKey] = SettingsValueParser.ToStoredValue(settings.SimpleView),
+            [HelpButtonStyleKey] = SettingsValueParser.ToStoredValue(settings.HelpButtonStyle)
         };
     }
 
@@ -68,7 +76,9 @@ public static class AppSettingsStorage
             Read(read, MuteCardTonesKey, Defaults.MuteCardTones, SettingsValueParser.TryParseFlag, logger),
             Read(read, MinimumCallSecondsKey, Defaults.MinimumCallSeconds, InRange(EvaluationLimits.IsValidMinimumCallSeconds), logger),
             Read(read, MinimumTripMinutesKey, Defaults.MinimumTripMinutes, InRange(EvaluationLimits.IsValidMinimumTripMinutes), logger),
-            Read(read, MinimumTripMetersKey, Defaults.MinimumTripMeters, InRange(EvaluationLimits.IsValidMinimumTripMeters), logger));
+            Read(read, MinimumTripMetersKey, Defaults.MinimumTripMeters, InRange(EvaluationLimits.IsValidMinimumTripMeters), logger),
+            Read(read, SimpleViewKey, Defaults.SimpleView, SettingsValueParser.TryParseFlag, logger),
+            Read(read, HelpButtonStyleKey, Defaults.HelpButtonStyle, SettingsValueParser.TryParse, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

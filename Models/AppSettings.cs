@@ -49,6 +49,20 @@ public enum TextScale
     ExtraSmall = 4
 }
 
+/// <summary>How the red help button is shown on the start page (issue #29).</summary>
+/// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
+public enum HelpButtonStyle
+{
+    /// <summary>Full-width red strip directly beneath the header.</summary>
+    Prominent = 0,
+
+    /// <summary>Frameless full-width strip with only the calm red text "Hilfe anfordern".</summary>
+    Compact = 1,
+
+    /// <summary>No help button on the start page.</summary>
+    Hidden = 2
+}
+
 /// <summary>
 /// User-selectable appearance settings.
 /// </summary>
@@ -69,6 +83,10 @@ public enum TextScale
 /// </param>
 /// <param name="MinimumTripMinutes">Minimum duration of a vehicle trip, in minutes, for it to count in scoring (issues #22, #26).</param>
 /// <param name="MinimumTripMeters">Minimum distance of a vehicle trip, in meters, for it to count in scoring (issues #22, #26).</param>
+/// <param name="SimpleView">
+/// Whether the start page leaves out decorative pictures and the ambient background (issue #29); high contrast always does.
+/// </param>
+/// <param name="HelpButtonStyle">How the red help button is shown on the start page (issue #29).</param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
@@ -77,4 +95,6 @@ public sealed record AppSettings(
     bool MuteCardTones = false,
     int MinimumCallSeconds = EvaluationLimits.DefaultMinimumCallSeconds,
     int MinimumTripMinutes = EvaluationLimits.DefaultMinimumTripMinutes,
-    int MinimumTripMeters = EvaluationLimits.DefaultMinimumTripMeters);
+    int MinimumTripMeters = EvaluationLimits.DefaultMinimumTripMeters,
+    bool SimpleView = false,
+    HelpButtonStyle HelpButtonStyle = HelpButtonStyle.Prominent);

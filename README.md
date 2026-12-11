@@ -22,6 +22,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Settings: theme (light/dark/system), contrast (device/normal/high, WCAG AA/AAA), colors (Material You or Erinnerfant blue, Android 12+) and text size (very small/small/normal/large/extra large) with proportional spacing, applied live and saved; all settings pages use the fixed size "Sehr klein" and open from a compact tile start page
 - Android 11+ UI: Material You dynamic colors with guaranteed WCAG contrast, edge-to-edge layout, respect for the system font size and high contrast, predictive back gesture (see [Appearance and Accessibility](#appearance-and-accessibility))
 - Two-tier security: the senior uses the daily functions without any PIN; settings, setup, people and roles are only visible in caregiver mode, opened with a separate four-digit admin PIN. Optional app lock with fingerprint/face and a user PIN as fallback (see [Security](#security))
+- Optional kiosk mode ("Kioskmodus", Android, off by default): pins Erinnerfant to the screen on start so it is not left by accident, and can make it the home app of a dedicated senior phone (see [Kiosk Mode](#kiosk-mode))
 - Feature packages: the caregiver switches packages (Basis, Gedächtnis-Plus, Familie, KI-Helfer) and single functions per installation; switched-off functions disappear from menu and start page (see [Feature Flags](#feature-flags))
 - Prepared AI helpers (recall questions, simpler texts, better speech input, OCR) behind `IAiService`, off by default and only via our own backend (see [AI Module](#ai-module))
 
@@ -84,7 +85,7 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 |--------|---------|
 | `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`, `SocialContact`, `ContactPhoneNumber`, `ContactGroup`, `ContactImportance`, `EmergencyAlertRecord`, `EmergencyAlertStatus`, `EmergencySettings`, `ProactiveCard`, `ProactiveDelivery`, `ScoredRecordKind`, `EvaluationLimits`) |
 | `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository`, `IPlaceRepository`, `ILocationHistoryRepository`, `IPlaceTrackingSettingsStore`, `IContactRepository`, `IEmergencyAlertRepository`, `IEmergencySettingsStore`, `ICardRepository`, `IProactiveDeliveryRepository`, `IScoringExclusionRepository` |
-| `Services/` | App services behind interfaces (data pool, proactive cards and worker, games (quiz, scoring and adaptive engines), diary summary, lists, calls, places, contacts, help button, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
+| `Services/` | App services behind interfaces (data pool, proactive cards and worker, games (quiz, scoring and adaptive engines), diary summary, lists, calls, places, contacts, help button, kiosk mode, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -94,7 +95,7 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `InteractiveWidgetCard`, `MicrophoneIconButton`, `TrackingStatusBanner`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
-| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor, address book, help button location and call); iOS/Mac Catalyst unverified |
+| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor, address book, help button location and call, kiosk screen pinning and home launcher alias); iOS/Mac Catalyst unverified |
 | `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check and the location tracking in sync |
 | `tools/` | `android-smoke-test.sh`: installs and cold-starts an APK and fails on a crash |
 
@@ -259,7 +260,7 @@ Two tiers keep the daily use by the senior apart from the administration by fami
 
 | | User tier (senior) | Admin tier (caregiver) |
 |---|---|---|
-| Sees | Start (Hilfe-Knopf, Tagebuch-Widget), Tagebuch, Protokoll, Termine, Listen, Anrufe | additionally Einstellungen with the tiles Darstellung, PIN & Personen, Notfall (Hilfe-Knopf), Kontakte, Orte, Funktionen, Einrichtung |
+| Sees | Start (Hilfe-Knopf, Tagebuch-Widget), Tagebuch, Protokoll, Termine, Listen, Anrufe | additionally Einstellungen with the tiles Darstellung, PIN & Personen, Notfall (Hilfe-Knopf), Kontakte, Orte, Hinweise, Funktionen, Kioskmodus, Einrichtung |
 | Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
 | Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
 | Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
@@ -269,6 +270,17 @@ Two tiers keep the daily use by the senior apart from the administration by fami
 - `IAdminSessionService` holds the in-memory caregiver session (starts locked, `Lock(AdminLockReason)`); it deliberately does not depend on `IBiometricAuthService`.
 - `IUserLockService` locks the user tier on start and on return from the background while a user PIN exists; biometric unlock (`IBiometricAuthService`: Android `BiometricPrompt` on Android 9+, iOS `LAContext`) can only be enabled with a user PIN as fallback, and every failed, canceled or unavailable prompt falls back to it.
 - `AdminRoutes` lists the admin pages. The menu hides them, `AppAccessCoordinator` cancels any Shell navigation to them while the admin tier is locked and leaves them when it gets locked; the security and people view models check the session again. New admin pages (e.g. medication or appointment settings) only need to be added to `AdminRoutes`.
+
+## Kiosk Mode
+
+Optional kiosk mode for a dedicated senior phone ([#30](https://github.com/frogsters/Erinnerfant/issues/30)). Both parts are **off by default** and live in the admin tier (settings tile **Kioskmodus**), so the admin PIN guards every switch.
+
+- **Im Kioskmodus starten** (`settings.startInKioskMode`): when the main activity resumes, `IKioskService` calls `Activity.StartLockTask()` if `ActivityManager.LockTaskModeState` is `None`. Without a device owner this is Android screen pinning ("App anheften"): Android asks once to confirm, then Home and Recents are blocked. Unpinning: hold Back and Recents together (with gesture navigation: swipe up from the bottom and hold). Recommended on the device: *Einstellungen → Sicherheit → App anheften → Vor dem Loslösen nach PIN fragen*.
+- **No repeated prompts:** at most one automatic attempt per app session. If the user declines or unpins, Erinnerfant only asks again on the next app start or via **Kioskmodus jetzt starten**; **Kioskmodus jetzt beenden** unpins right away. Every platform call is guarded and logged; nothing crashes when screen pinning is turned off in the system.
+- **Other apps:** Android does not start other apps while one is pinned. Phone calls (contacts, help button, emergency contact), map navigation and the home app settings therefore end the pinning briefly (`IKioskService.PrepareForExternalApp`), and it is offered again when Erinnerfant returns.
+- **Als Startbildschirm (Launcher) erlauben** (`settings.enableHomeLauncher`): `AndroidManifest.xml` declares `.KioskLauncherAlias`, an `activity-alias` of `MainActivity` with `MAIN` + `HOME` + `DEFAULT`, `android:enabled="false"` and `android:exported="true"`. Normal installs therefore never see the "choose home app" picker. The setting enables or disables the alias with `PackageManager.SetComponentEnabledSetting` (and re-aligns it on start); **Standard-Startbildschirm wählen** opens `Settings.ActionHomeSettings`. When the setting is turned off, Android returns to the previous launcher.
+- `MainActivity` has the fixed Java name `at.erinnerfant.app.MainActivity` (the alias target) and `LaunchMode.SingleTask`, so the home button returns to the running instance instead of creating a second one. Changing the Java name in 1.10.0 may remove an existing home screen icon once; add it again from the app drawer.
+- Layering: `IKioskService`/`KioskService` (session rules, unit-tested) on `IKioskPlatform` (`AndroidKioskPlatform`, `UnsupportedKioskPlatform` elsewhere).
 
 ## Feature Flags
 

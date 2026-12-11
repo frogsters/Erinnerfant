@@ -42,6 +42,11 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Hinweise gestapelt mit eigener Eingangszeit, Lieblingskontakte als runde Bilder, Orte als Kacheln mit dezenten Bildern
    - Menüs öffnen direkt unter dem angetippten Element; „Einfache Darstellung“ ohne Verzierungen, bei hohem Kontrast immer
 
+6. **Optionaler Kioskmodus** (Android, standardmäßig aus, nur im Betreuer-Bereich)
+   - „Im Kioskmodus starten“: Bildschirmfixierung („App anheften“) beim App-Start, damit die App nicht versehentlich verlassen wird; höchstens eine Nachfrage pro Sitzung, „Kioskmodus jetzt starten/beenden“ in den Einstellungen
+   - Anrufe, Hilfe-Anrufe und Wegbeschreibungen lösen die Fixierung kurz und bieten sie bei der Rückkehr wieder an
+   - „Als Startbildschirm (Launcher) erlauben“: Erinnerfant als Home-App eines fest eingerichteten Senioren-Handys; erst nach dem Einschalten bietet Android die App als Startbildschirm an („Standard-Startbildschirm wählen“)
+
 ### Nicht im MVP
 - Spiele und Quizzes
 - Einkaufslisten

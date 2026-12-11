@@ -332,4 +332,25 @@
   <data name="CreateListSaveButton" xml:space="preserve">
     <value>Liste anlegen</value>
   </data>
+  <data name="NavLists" xml:space="preserve">
+    <value>Listen</value>
+  </data>
+  <data name="ListsTitle" xml:space="preserve">
+    <value>Meine Listen</value>
+  </data>
+  <data name="ListsNewButton" xml:space="preserve">
+    <value>Neue Liste</value>
+  </data>
+  <data name="ListsEmpty" xml:space="preserve">
+    <value>Noch keine Listen</value>
+  </data>
+  <data name="ListsEmptyHint" xml:space="preserve">
+    <value>Tippe auf „Neue Liste“, zum Beispiel für den nächsten Einkauf.</value>
+  </data>
+  <data name="ListProgressFormat" xml:space="preserve">
+    <value>{0} von {1} erledigt</value>
+  </data>
+  <data name="ListProgressEmpty" xml:space="preserve">
+    <value>Noch keine Einträge</value>
+  </data>
 </root>

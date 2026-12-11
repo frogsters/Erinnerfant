@@ -30,6 +30,11 @@
         Route="{x:Static services:Routes.Appointments}" />
 
     <ShellContent
+        Title="{x:Static strings:AppResources.NavLists}"
+        ContentTemplate="{DataTemplate views:ListsPage}"
+        Route="{x:Static services:Routes.Lists}" />
+
+    <ShellContent
         Title="{x:Static strings:AppResources.NavSetup}"
         ContentTemplate="{DataTemplate views:SetupPage}"
         Route="{x:Static services:Routes.Setup}" />

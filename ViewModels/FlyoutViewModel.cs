@@ -20,6 +20,7 @@ public class FlyoutViewModel
             new NavigationItemViewModel(Routes.LogEvent, AppResources.NavLogEvent, Icons.LogEvent, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Recall, AppResources.NavRecall, Icons.Recall, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Appointments, AppResources.NavAppointments, Icons.Appointments, navigation.GoToAsync),
+            new NavigationItemViewModel(Routes.Lists, AppResources.NavLists, Icons.Lists, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Setup, AppResources.NavSetup, Icons.Setup, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Settings, AppResources.NavSettings, Icons.Settings, navigation.GoToAsync)
         };

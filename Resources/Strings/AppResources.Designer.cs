@@ -927,5 +927,68 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("CreateListSaveButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Listen.
+        /// </summary>
+        public static string NavLists {
+            get {
+                return ResourceManager.GetString("NavLists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Meine Listen.
+        /// </summary>
+        public static string ListsTitle {
+            get {
+                return ResourceManager.GetString("ListsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neue Liste.
+        /// </summary>
+        public static string ListsNewButton {
+            get {
+                return ResourceManager.GetString("ListsNewButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Listen.
+        /// </summary>
+        public static string ListsEmpty {
+            get {
+                return ResourceManager.GetString("ListsEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf „Neue Liste“, zum Beispiel für den nächsten Einkauf..
+        /// </summary>
+        public static string ListsEmptyHint {
+            get {
+                return ResourceManager.GetString("ListsEmptyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} erledigt.
+        /// </summary>
+        public static string ListProgressFormat {
+            get {
+                return ResourceManager.GetString("ListProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Einträge.
+        /// </summary>
+        public static string ListProgressEmpty {
+            get {
+                return ResourceManager.GetString("ListProgressEmpty", resourceCulture);
+            }
+        }
     }
 }

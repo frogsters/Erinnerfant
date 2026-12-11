@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.ListsPage"
+             x:DataType="vm:ListsViewModel"
+             Title="{x:Static strings:AppResources.ListsTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="{x:Static strings:AppResources.ListsNewButton}"
+                    Command="{Binding CreateListCommand}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding HasNoLists}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           Text="{x:Static strings:AppResources.ListsEmpty}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.ListsEmptyHint}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Lists}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ListCardViewModel">
+                        <Border Style="{StaticResource CardBorder}"
+                                MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                SemanticProperties.Description="{Binding AccessibleName}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                                <Label Style="{StaticResource IconLabel}"
+                                       Text="{Binding Glyph}" />
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Style="{StaticResource TextGroupLayout}"
+                                                     VerticalOptions="Center">
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{Binding Title}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding TypeName}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding ProgressText}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource IconLabel}"
+                                       Text="{x:Static res:Icons.ChevronRight}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

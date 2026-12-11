@@ -10,9 +10,8 @@
 
   <!-- MAUI-free domain logic is linked from the app project, which cannot be referenced from net10.0. -->
   <ItemGroup>
-    <Compile Include="..\..\Models\Event.cs" Link="Linked\Models\Event.cs" />
-    <Compile Include="..\..\Models\RecallTask.cs" Link="Linked\Models\RecallTask.cs" />
-    <Compile Include="..\..\Models\AppSettings.cs" Link="Linked\Models\AppSettings.cs" />
+    <Compile Include="..\..\Models\*.cs" Link="Linked\Models\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Data\*.cs" Link="Linked\Data\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Theming\ThemeResolver.cs" Link="Linked\Services\Theming\ThemeResolver.cs" />
     <Compile Include="..\..\Services\Recall\IRecallScheduler.cs" Link="Linked\Services\Recall\IRecallScheduler.cs" />
     <Compile Include="..\..\Services\Recall\RecallScheduler.cs" Link="Linked\Services\Recall\RecallScheduler.cs" />
@@ -27,6 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />
     <PackageReference Include="xunit" Version="2.9.3" />

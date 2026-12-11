@@ -1,0 +1,32 @@
+using Erinnerfant.Data;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>
+/// A real SQLite database in a temporary file, deleted on dispose.
+/// </summary>
+internal sealed class TestDatabase : IAsyncDisposable
+{
+    private readonly string _path = Path.Combine(Path.GetTempPath(), $"erinnerfant-test-{Guid.NewGuid():N}.db3");
+    private readonly SqliteConnectionProvider _provider;
+
+    public TestDatabase()
+    {
+        _provider = new SqliteConnectionProvider(new DatabaseOptions(_path), NullLogger<SqliteConnectionProvider>.Instance);
+        Lists = new ListRepository(_provider);
+        Database = new DatabaseService(_provider);
+    }
+
+    public ISqliteConnectionProvider Provider => _provider;
+
+    public ListRepository Lists { get; }
+
+    public DatabaseService Database { get; }
+
+    public async ValueTask DisposeAsync()
+    {
+        await _provider.DisposeAsync();
+        File.Delete(_path);
+    }
+}

@@ -95,6 +95,33 @@
             <controls:TrackingStatusBanner Indicator="{Binding TrackingIndicator}"
                                            IsVisible="{Binding TrackingIndicator.IsActive}" />
 
+            <!-- A game left in the middle (issue #27): kept and offered to continue -->
+            <Border Style="{StaticResource CardBorder}"
+                    MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                    IsVisible="{Binding OpenGame.HasOpenGame}"
+                    SemanticProperties.Description="{Binding OpenGame.AccessibleText}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenGame.ContinueCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                     Spacing="{DynamicResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Games}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   Text="{x:Static strings:AppResources.OpenGameTitle}" />
+                            <Label Style="{StaticResource CardDetailLabel}"
+                                   Text="{Binding OpenGame.Text}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Button Text="{x:Static strings:AppResources.OpenGameContinueButton}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.OpenGameContinueDescription}"
+                            Command="{Binding OpenGame.ContinueCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Optional diary widget: a rule-based summary of one day, browsed by swiping; a tap opens the diary -->
             <controls:InteractiveWidgetCard IsVisible="{Binding DiaryWidget.IsAvailable}"
                                             PrimaryCommand="{Binding DiaryWidget.OpenDiaryCommand}"

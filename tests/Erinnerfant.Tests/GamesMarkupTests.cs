@@ -1,0 +1,52 @@
+using System.Xml.Linq;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>Guards the game pages of issues #26 and #27.</summary>
+public class GamesMarkupTests
+{
+    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
+
+    [Fact]
+    public void PuzzlePage_KeepsThePlayerBarOnTopAndWhoIsPlayingOverEverything()
+    {
+        var root = Content("ImagePuzzlePage.xaml");
+        var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
+        var game = layers[1];
+
+        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("PlayerBar", game.Elements().First().Name.LocalName);
+        Assert.Equal("{Binding PlayerBar}", (string?)game.Elements().First().Attribute("BindingContext"));
+        Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
+        Assert.Equal("{Binding PlayerPicker}", (string?)layers[^1].Attribute("BindingContext"));
+    }
+
+    [Fact]
+    public void PuzzlePage_OffersLaterRotateAndEndOnlyWhilePlaying()
+    {
+        var footer = Assert.Single(Content("ImagePuzzlePage.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "GameFooter");
+        var commands = footer.Elements().Select(e => (string?)e.Attribute("Command")).ToList();
+
+        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
+        Assert.Equal(["{Binding ContinueLaterCommand}", "{Binding RotateCommand}", "{Binding EndGameCommand}"], commands);
+    }
+
+    [Fact]
+    public void PuzzlePage_OffersNoSwipeToDismiss()
+    {
+        Assert.DoesNotContain(Content("ImagePuzzlePage.xaml").Descendants(), e => e.Name.LocalName is "SwipeGestureRecognizer" or "SwipeView");
+    }
+
+    [Fact]
+    public void StartPage_OffersTheOpenGameBeforeTheDiaryWidget()
+    {
+        var elements = Content("MainPage.xaml").DescendantsAndSelf().ToList();
+        var openGame = elements.FindIndex(e => (string?)e.Attribute("IsVisible") == "{Binding OpenGame.HasOpenGame}");
+        var diary = elements.FindIndex(e => e.Name.LocalName == "InteractiveWidgetCard");
+
+        Assert.True(openGame >= 0 && openGame < diary);
+    }
+
+    private static XElement Content(string page) =>
+        XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements().First();
+}

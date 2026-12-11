@@ -4,6 +4,7 @@ using Erinnerfant.Data;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
@@ -11,7 +12,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// Start page (dashboard) view model: the greeting, the action to log what happened, the red help button, the
-/// location tracking indicator and the optional diary widget. The full diary has its own page in the bottom
+/// location tracking indicator, a game left in the middle and the optional diary widget. The full diary has its own page in the bottom
 /// navigation.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
@@ -20,6 +21,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
+    private readonly IQuizInvitationService _quizInvitations;
     private bool _setupOffered;
 
     [ObservableProperty]
@@ -42,12 +44,16 @@ public partial class MainViewModel : ViewModelBase
         TrackingIndicatorViewModel trackingIndicator,
         EmergencyHelpViewModel emergencyHelp,
         DiaryWidgetViewModel diaryWidget,
+        OpenGameCardViewModel openGame,
+        IQuizInvitationService quizInvitations,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
         TrackingIndicator = trackingIndicator;
         EmergencyHelp = emergencyHelp;
         DiaryWidget = diaryWidget;
+        OpenGame = openGame;
+        _quizInvitations = quizInvitations;
         _people = people;
         _navigation = navigation;
         _adminSession = adminSession;
@@ -66,6 +72,9 @@ public partial class MainViewModel : ViewModelBase
 
     /// <summary>Gets the optional diary widget with the summary of one day.</summary>
     public DiaryWidgetViewModel DiaryWidget { get; }
+
+    /// <summary>Gets the card of a game left in the middle.</summary>
+    public OpenGameCardViewModel OpenGame { get; }
 
     /// <summary>Loads the greeting and the diary widget and delivers help requests kept offline.</summary>
     [RelayCommand]
@@ -100,9 +109,24 @@ public partial class MainViewModel : ViewModelBase
             await EmergencyHelp.RetryQueuedAsync();
         }
 
-        // The widget handles its own errors and stays hidden while the diary is off.
+        // The widget and the open game card handle their own errors and stay hidden while their feature is off.
         await DiaryWidget.LoadCommand.ExecuteAsync(null);
+        await OpenGame.LoadCommand.ExecuteAsync(null);
+        await RefreshQuizInvitationAsync();
     });
+
+    private async Task RefreshQuizInvitationAsync()
+    {
+        try
+        {
+            await _quizInvitations.RefreshAsync();
+        }
+        catch (Exception ex)
+        {
+            // The invitation is a friendly extra; the start page stays usable without it.
+            Logger.LogError(ex, "Refreshing the game invitation failed");
+        }
+    }
 
     private void RefreshFeatures()
     {

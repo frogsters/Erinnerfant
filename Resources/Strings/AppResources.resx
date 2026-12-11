@@ -633,7 +633,7 @@
     <value>Familie</value>
   </data>
   <data name="FeaturePackageFamilyDescription" xml:space="preserve">
-    <value>Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender, Notizen zu Telefonaten und wichtige Orte.</value>
+    <value>Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender, Notizen zu Telefonaten, wichtige Orte und Kontaktgruppen.</value>
   </data>
   <data name="FeaturePackageAiHelperTitle" xml:space="preserve">
     <value>KI-Helfer</value>
@@ -1090,5 +1090,8 @@
   </data>
   <data name="VehicleBluetoothEmpty" xml:space="preserve">
     <value>Keine gekoppelten Bluetooth-Geräte gefunden.</value>
+  </data>
+  <data name="FeatureContactsTitle" xml:space="preserve">
+    <value>Kontaktgruppen und Anruf-Erinnerungen</value>
   </data>
 </root>

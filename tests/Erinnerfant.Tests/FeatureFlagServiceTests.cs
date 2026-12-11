@@ -54,6 +54,7 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
     [InlineData(FeatureNames.DeviceCalendar)]
     [InlineData(FeatureNames.CallLog)]
     [InlineData(FeatureNames.Places)]
+    [InlineData(FeatureNames.Contacts)]
     public void BaseMemoryPlusAndFamilyFeatures_AreEnabledByDefault(string feature)
     {
         Assert.True(_service.IsEnabled(feature));
@@ -207,6 +208,26 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
         Assert.True(reloaded.IsEnabled(FeatureNames.Places));
         var family = (await _db.Features.GetPackagesAsync()).Single(p => p.Name == FeaturePackageNames.Family);
         Assert.Contains(family.Features, f => f.Name == FeatureNames.Places && f.IsEnabled);
+    }
+
+    [Fact]
+    public async Task Initialize_AddsContactsEnabledToADatabaseSeededBeforeIssue18()
+    {
+        var db = await _db.Provider.GetConnectionAsync();
+        await db.ExecuteAsync($"DELETE FROM {nameof(FeatureFlag)} WHERE Name = ?", FeatureNames.Contacts);
+
+        using var reloaded = CreateService();
+        await reloaded.InitializeAsync();
+
+        Assert.True(reloaded.IsEnabled(FeatureNames.Contacts));
+        var family = (await _db.Features.GetPackagesAsync()).Single(p => p.Name == FeaturePackageNames.Family);
+        Assert.Contains(family.Features, f => f.Name == FeatureNames.Contacts && f.IsEnabled);
+    }
+
+    [Fact]
+    public void Contacts_BelongsToTheFamilyPackage()
+    {
+        Assert.Equal(FeaturePackageNames.Family, FeatureCatalog.FindPackageOf(FeatureNames.Contacts)?.Name);
     }
 
     [Fact]

@@ -24,7 +24,7 @@ public static class FeatureCatalog
         new FeaturePackageDefinition(
             FeaturePackageNames.Family,
             IsEnabledByDefault: true,
-            new[] { FeatureNames.DeviceCalendar, FeatureNames.CallLog, FeatureNames.Places }),
+            new[] { FeatureNames.DeviceCalendar, FeatureNames.CallLog, FeatureNames.Places, FeatureNames.Contacts }),
         new FeaturePackageDefinition(
             FeaturePackageNames.AiHelper,
             IsEnabledByDefault: false,

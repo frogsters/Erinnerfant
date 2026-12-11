@@ -1829,7 +1829,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender, Notizen zu Telefonaten und wichtige Orte..
+        ///   Looks up a localized string similar to Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender, Notizen zu Telefonaten, wichtige Orte und Kontaktgruppen..
         /// </summary>
         public static string FeaturePackageFamilyDescription {
             get {
@@ -3202,6 +3202,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string VehicleBluetoothEmpty {
             get {
                 return ResourceManager.GetString("VehicleBluetoothEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontaktgruppen und Anruf-Erinnerungen.
+        /// </summary>
+        public static string FeatureContactsTitle {
+            get {
+                return ResourceManager.GetString("FeatureContactsTitle", resourceCulture);
             }
         }
     }

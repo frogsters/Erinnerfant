@@ -33,6 +33,9 @@ public static class FeatureNames
     /// <summary>Places: manual places, automatic place detection and vehicle trips from background location tracking.</summary>
     public const string Places = "Places";
 
+    /// <summary>Contact groups: social contacts with an importance rating and gentle call reminders.</summary>
+    public const string Contacts = "Contacts";
+
     /// <summary>AI helper: generate recall questions.</summary>
     public const string AiGenerateQuestions = "AiGenerateQuestions";
 

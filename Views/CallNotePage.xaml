@@ -8,7 +8,7 @@
              x:DataType="vm:CallNoteViewModel"
              Title="{x:Static strings:AppResources.CallNoteTitle}">
 
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"

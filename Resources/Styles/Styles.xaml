@@ -40,6 +40,14 @@
         <Setter Property="Shell.FlyoutBackgroundColor" Value="{DynamicResource Surface}" />
     </Style>
 
+    <!--
+        Root scroll view of every page. The window is edge-to-edge (Android 11+): obey status bar, display cutout,
+        gesture navigation bar and keyboard, so neither content nor the bottom actions slip underneath them.
+    -->
+    <Style x:Key="PageScrollView" TargetType="ScrollView">
+        <Setter Property="SafeAreaEdges" Value="All" />
+    </Style>
+
     <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
         <Setter Property="Padding" Value="{StaticResource PagePadding}" />
         <Setter Property="Spacing" Value="{StaticResource SpacingM}" />

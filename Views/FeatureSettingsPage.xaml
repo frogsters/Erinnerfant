@@ -52,7 +52,7 @@
         </DataTemplate>
     </ContentPage.Resources>
 
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"

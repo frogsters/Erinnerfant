@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Launch theme: MAUI's splash (splash.svg on the brand color) plus edge-to-edge window flags, so the
+        first frame already matches the edge-to-edge app window. MAUI switches to its main theme in OnCreate.
+    -->
+    <style name="Erinnerfant.SplashTheme" parent="Maui.SplashTheme">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
+</resources>

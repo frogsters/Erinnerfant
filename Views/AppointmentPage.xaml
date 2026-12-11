@@ -8,7 +8,7 @@
              x:DataType="vm:AppointmentViewModel"
              Title="{x:Static strings:AppResources.AppointmentsTitle}">
 
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"

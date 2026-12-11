@@ -3,14 +3,20 @@ using Android.Content;
 using Android.Content.PM;
 using Android.Content.Res;
 using Android.OS;
+using AndroidX.Activity;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Theming;
 
 namespace Erinnerfant;
 
 /// <summary>Main Android activity hosting the MAUI app.</summary>
+/// <remarks>
+/// Back navigation, including the Android 11+ back gesture and predictive back, goes through the AndroidX
+/// <c>OnBackPressedDispatcher</c> that <see cref="MauiAppCompatActivity"/> registers; this activity must not
+/// override the deprecated <c>OnBackPressed</c>.
+/// </remarks>
 [Activity(
-    Theme = "@style/Maui.SplashTheme",
+    Theme = "@style/Erinnerfant.SplashTheme",
     MainLauncher = true,
     LaunchMode = LaunchMode.SingleTop,
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode
@@ -22,6 +28,8 @@ public class MainActivity : MauiAppCompatActivity
     {
         base.OnCreate(savedInstanceState);
 
+        // Draw behind transparent system bars and the display cutout; MAUI's safe area handling insets the content.
+        EdgeToEdge.Enable(this);
         GetService<ISystemBarService>()?.Reapply();
 
         // A restored activity still carries its launch intent, which was handled before.

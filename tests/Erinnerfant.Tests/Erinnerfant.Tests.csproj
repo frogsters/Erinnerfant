@@ -31,6 +31,13 @@
 
   <ItemGroup>
     <None Include="..\..\Resources\Themes\*.xaml" Link="Themes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Resources\Styles\Styles.xaml" Link="Markup\Styles\Styles.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Views\*.xaml" Link="Markup\Views\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Controls\*.xaml" Link="Markup\Controls\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Platforms\Android\AndroidManifest.xml" Link="Markup\Android\AndroidManifest.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Platforms\Android\Resources\values\styles.xml" Link="Markup\Android\styles.xml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\App.xaml.cs" Link="Markup\Startup\App.xaml.cs" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Services\Theming\Maui\ThemeService.cs" Link="Markup\Startup\ThemeService.cs" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

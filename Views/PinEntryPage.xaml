@@ -9,7 +9,7 @@
              Title="{Binding Title}"
              Shell.NavBarIsVisible="False">
 
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}"
                              MaximumWidthRequest="480"
                              VerticalOptions="Center">

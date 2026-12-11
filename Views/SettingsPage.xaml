@@ -7,7 +7,7 @@
              x:DataType="vm:SettingsViewModel"
              Title="{x:Static strings:AppResources.SettingsTitle}">
 
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"

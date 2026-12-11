@@ -7,7 +7,7 @@
              x:DataType="vm:SetupViewModel"
              Title="{x:Static strings:AppResources.SetupTitle}">
 
-    <ScrollView>
+    <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}"
                              VerticalOptions="Center">
             <Label Style="{StaticResource ErrorLabel}"

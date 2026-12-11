@@ -9,6 +9,7 @@ public static class AdminRoutes
     {
         Routes.Settings,
         Routes.AppearanceSettings,
+        Routes.KioskSettings,
         Routes.Setup,
         Routes.SecuritySettings,
         Routes.PersonEdit,

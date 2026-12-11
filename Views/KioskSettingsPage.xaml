@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.KioskSettingsPage"
+             x:DataType="vm:KioskSettingsViewModel"
+             Title="{x:Static strings:AppResources.KioskSettingsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.KioskIntro}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.KioskUnsupported}"
+                   IsVisible="{Binding IsUnsupported}" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingL}"
+                                 IsVisible="{Binding IsSupported}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding StartGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{Binding Title}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Hint}" />
+                    <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                         BindableLayout.ItemsSource="{Binding Options}"
+                                         BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                        <Label Text="{Binding StatusText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{Binding ToggleButtonText}"
+                                Command="{Binding ToggleCommand}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.KioskExternalAppsHint}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding LauncherGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{Binding Title}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Hint}" />
+                    <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                         BindableLayout.ItemsSource="{Binding Options}"
+                                         BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding CanChooseHome}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                        <Label Text="{Binding HomeStatusText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.KioskChooseHomeButton}"
+                                Command="{Binding ChooseHomeCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

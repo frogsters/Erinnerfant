@@ -5904,5 +5904,176 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DashboardContactHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kioskmodus.
+        /// </summary>
+        public static string SettingsTileKiosk {
+            get {
+                return ResourceManager.GetString("SettingsTileKiosk", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App anheften und Startbildschirm.
+        /// </summary>
+        public static string SettingsTileKioskHint {
+            get {
+                return ResourceManager.GetString("SettingsTileKioskHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kioskmodus.
+        /// </summary>
+        public static string KioskSettingsTitle {
+            get {
+                return ResourceManager.GetString("KioskSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für ein fest eingerichtetes Erinnerfant-Handy: Die App bleibt im Vordergrund und kann nicht versehentlich verlassen werden. Beide Möglichkeiten sind standardmäßig aus..
+        /// </summary>
+        public static string KioskIntro {
+            get {
+                return ResourceManager.GetString("KioskIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Kioskmodus ist auf diesem Gerät nicht verfügbar..
+        /// </summary>
+        public static string KioskUnsupported {
+            get {
+                return ResourceManager.GetString("KioskUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Im Kioskmodus starten.
+        /// </summary>
+        public static string KioskStartTitle {
+            get {
+                return ResourceManager.GetString("KioskStartTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beim Öffnen von Erinnerfant startet Android die Bildschirmfixierung („App anheften“). Android fragt einmal nach, ob die App angeheftet werden soll. Lösen: Zurück und Übersicht gleichzeitig gedrückt halten, bzw. bei Gestensteuerung vom unteren Rand nach oben wischen und halten. Tipp: In den Android-Einstellungen „Vor dem Loslösen nach PIN fragen“ einschalten..
+        /// </summary>
+        public static string KioskStartHint {
+            get {
+                return ResourceManager.GetString("KioskStartHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus.
+        /// </summary>
+        public static string KioskOff {
+            get {
+                return ResourceManager.GetString("KioskOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein.
+        /// </summary>
+        public static string KioskOn {
+            get {
+                return ResourceManager.GetString("KioskOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Kioskmodus ist gerade aktiv..
+        /// </summary>
+        public static string KioskStatusActive {
+            get {
+                return ResourceManager.GetString("KioskStatusActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Kioskmodus ist gerade nicht aktiv..
+        /// </summary>
+        public static string KioskStatusInactive {
+            get {
+                return ResourceManager.GetString("KioskStatusInactive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kioskmodus jetzt starten.
+        /// </summary>
+        public static string KioskStartNowButton {
+            get {
+                return ResourceManager.GetString("KioskStartNowButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kioskmodus jetzt beenden.
+        /// </summary>
+        public static string KioskStopNowButton {
+            get {
+                return ResourceManager.GetString("KioskStopNowButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bei Anrufen, Hilfe-Anrufen und Wegbeschreibungen wird die Fixierung kurz gelöst, weil Android angeheftet keine anderen Apps öffnet. Bei der Rückkehr fragt Android erneut nach dem Anheften..
+        /// </summary>
+        public static string KioskExternalAppsHint {
+            get {
+                return ResourceManager.GetString("KioskExternalAppsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Als Startbildschirm (Launcher) erlauben.
+        /// </summary>
+        public static string KioskLauncherTitle {
+            get {
+                return ResourceManager.GetString("KioskLauncherTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant kann den normalen Startbildschirm ersetzen: Die Home-Taste führt dann immer zurück zur Startseite. Nach dem Einschalten unten „Standard-Startbildschirm wählen“ tippen und Erinnerfant auswählen. Beim Ausschalten kehrt Android zum bisherigen Startbildschirm zurück..
+        /// </summary>
+        public static string KioskLauncherHint {
+            get {
+                return ResourceManager.GetString("KioskLauncherHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard-Startbildschirm wählen.
+        /// </summary>
+        public static string KioskChooseHomeButton {
+            get {
+                return ResourceManager.GetString("KioskChooseHomeButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant ist der Standard-Startbildschirm..
+        /// </summary>
+        public static string KioskHomeIsDefault {
+            get {
+                return ResourceManager.GetString("KioskHomeIsDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant ist noch nicht der Standard-Startbildschirm..
+        /// </summary>
+        public static string KioskHomeIsNotDefault {
+            get {
+                return ResourceManager.GetString("KioskHomeIsNotDefault", resourceCulture);
+            }
+        }
     }
 }

@@ -1,0 +1,141 @@
+using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Kiosk;
+using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
+using Microsoft.Extensions.Logging;
+
+namespace Erinnerfant.ViewModels;
+
+/// <summary>
+/// View model of the kiosk mode settings (issue #30): screen pinning on start, the optional home launcher and actions
+/// to start or end the pinning right away. The page belongs to the admin tier, so the admin PIN guards every switch.
+/// </summary>
+public partial class KioskSettingsViewModel : AdminViewModelBase
+{
+    private readonly ISettingsService _settings;
+    private readonly IKioskService _kiosk;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="KioskSettingsViewModel"/> class.
+    /// </summary>
+    public KioskSettingsViewModel(
+        ISettingsService settings,
+        IKioskService kiosk,
+        IAdminSessionService adminSession,
+        ILogger<KioskSettingsViewModel> logger)
+        : base(adminSession, logger)
+    {
+        _settings = settings;
+        _kiosk = kiosk;
+        var current = settings.Current;
+
+        StartGroup = new(
+            AppResources.KioskStartTitle,
+            current.StartInKioskMode,
+            OnOffChoices(),
+            value => Save(s => s with { StartInKioskMode = (bool)value }),
+            AppResources.KioskStartHint);
+        LauncherGroup = new(
+            AppResources.KioskLauncherTitle,
+            current.EnableHomeLauncher,
+            OnOffChoices(),
+            value => Save(s => s with { EnableHomeLauncher = (bool)value }),
+            AppResources.KioskLauncherHint);
+    }
+
+    /// <summary>Gets the choice whether the app starts in kiosk mode.</summary>
+    public ChoiceGroupViewModel StartGroup { get; }
+
+    /// <summary>Gets the choice whether the app may serve as home app.</summary>
+    public ChoiceGroupViewModel LauncherGroup { get; }
+
+    /// <summary>Gets a value indicating whether the device supports the kiosk mode.</summary>
+    public bool IsSupported => _kiosk.IsSupported;
+
+    /// <summary>Gets a value indicating whether the note about a missing kiosk mode is shown.</summary>
+    public bool IsUnsupported => !IsSupported;
+
+    /// <summary>Gets a value indicating whether the app is pinned right now.</summary>
+    public bool IsActive => _kiosk.IsActive;
+
+    /// <summary>Gets the current state of the pinning as a sentence.</summary>
+    public string StatusText => IsActive ? AppResources.KioskStatusActive : AppResources.KioskStatusInactive;
+
+    /// <summary>Gets the caption of the button starting or ending the pinning.</summary>
+    public string ToggleButtonText => IsActive ? AppResources.KioskStopNowButton : AppResources.KioskStartNowButton;
+
+    /// <summary>Gets a value indicating whether the home launcher may be chosen, which needs the setting on.</summary>
+    public bool CanChooseHome => IsSupported && _settings.Current.EnableHomeLauncher;
+
+    /// <summary>Gets whether the app is the default home app, as a sentence.</summary>
+    public string HomeStatusText => _kiosk.IsDefaultHomeApp ? AppResources.KioskHomeIsDefault : AppResources.KioskHomeIsNotDefault;
+
+    /// <summary>Reads the current state again; called whenever the page appears, e.g. back from the system settings.</summary>
+    [RelayCommand]
+    private void Refresh() => NotifyStateChanged();
+
+    /// <summary>Starts or ends the pinning right away.</summary>
+    [RelayCommand]
+    private Task ToggleAsync() => RunAdminAsync(() =>
+    {
+        var succeeded = IsActive ? _kiosk.TryStop() : _kiosk.TryStart();
+        NotifyStateChanged();
+        if (!succeeded)
+        {
+            ErrorMessage = AppResources.ErrorGeneric;
+        }
+
+        return Task.CompletedTask;
+    });
+
+    /// <summary>Opens the system settings for choosing the default home app.</summary>
+    [RelayCommand]
+    private Task ChooseHomeAsync() => RunAdminAsync(() =>
+    {
+        if (!_kiosk.TryOpenHomeSettings())
+        {
+            ErrorMessage = AppResources.ErrorGeneric;
+        }
+
+        return Task.CompletedTask;
+    });
+
+    private static Choice[] OnOffChoices() => new Choice[]
+    {
+        new(AppResources.KioskOff, false),
+        new(AppResources.KioskOn, true)
+    };
+
+    private void Save(Func<AppSettings, AppSettings> change)
+    {
+        if (!AdminSession.IsAdminUnlocked)
+        {
+            Logger.LogWarning("Saving the kiosk settings refused: admin tier is locked");
+            return;
+        }
+
+        try
+        {
+            ErrorMessage = null;
+            _settings.Save(change(_settings.Current));
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Saving the kiosk settings failed");
+            ErrorMessage = AppResources.ErrorGeneric;
+        }
+
+        NotifyStateChanged();
+    }
+
+    private void NotifyStateChanged()
+    {
+        OnPropertyChanged(nameof(IsActive));
+        OnPropertyChanged(nameof(StatusText));
+        OnPropertyChanged(nameof(ToggleButtonText));
+        OnPropertyChanged(nameof(CanChooseHome));
+        OnPropertyChanged(nameof(HomeStatusText));
+    }
+}

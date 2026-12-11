@@ -1991,4 +1991,61 @@
   <data name="DashboardContactHint" xml:space="preserve">
     <value>Tippen ruft an. Lange drücken für weitere Möglichkeiten.</value>
   </data>
+  <data name="SettingsTileKiosk" xml:space="preserve">
+    <value>Kioskmodus</value>
+  </data>
+  <data name="SettingsTileKioskHint" xml:space="preserve">
+    <value>App anheften und Startbildschirm</value>
+  </data>
+  <data name="KioskSettingsTitle" xml:space="preserve">
+    <value>Kioskmodus</value>
+  </data>
+  <data name="KioskIntro" xml:space="preserve">
+    <value>Für ein fest eingerichtetes Erinnerfant-Handy: Die App bleibt im Vordergrund und kann nicht versehentlich verlassen werden. Beide Möglichkeiten sind standardmäßig aus.</value>
+  </data>
+  <data name="KioskUnsupported" xml:space="preserve">
+    <value>Der Kioskmodus ist auf diesem Gerät nicht verfügbar.</value>
+  </data>
+  <data name="KioskStartTitle" xml:space="preserve">
+    <value>Im Kioskmodus starten</value>
+  </data>
+  <data name="KioskStartHint" xml:space="preserve">
+    <value>Beim Öffnen von Erinnerfant startet Android die Bildschirmfixierung („App anheften“). Android fragt einmal nach, ob die App angeheftet werden soll. Lösen: Zurück und Übersicht gleichzeitig gedrückt halten, bzw. bei Gestensteuerung vom unteren Rand nach oben wischen und halten. Tipp: In den Android-Einstellungen „Vor dem Loslösen nach PIN fragen“ einschalten.</value>
+  </data>
+  <data name="KioskOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="KioskOn" xml:space="preserve">
+    <value>Ein</value>
+  </data>
+  <data name="KioskStatusActive" xml:space="preserve">
+    <value>Der Kioskmodus ist gerade aktiv.</value>
+  </data>
+  <data name="KioskStatusInactive" xml:space="preserve">
+    <value>Der Kioskmodus ist gerade nicht aktiv.</value>
+  </data>
+  <data name="KioskStartNowButton" xml:space="preserve">
+    <value>Kioskmodus jetzt starten</value>
+  </data>
+  <data name="KioskStopNowButton" xml:space="preserve">
+    <value>Kioskmodus jetzt beenden</value>
+  </data>
+  <data name="KioskExternalAppsHint" xml:space="preserve">
+    <value>Bei Anrufen, Hilfe-Anrufen und Wegbeschreibungen wird die Fixierung kurz gelöst, weil Android angeheftet keine anderen Apps öffnet. Bei der Rückkehr fragt Android erneut nach dem Anheften.</value>
+  </data>
+  <data name="KioskLauncherTitle" xml:space="preserve">
+    <value>Als Startbildschirm (Launcher) erlauben</value>
+  </data>
+  <data name="KioskLauncherHint" xml:space="preserve">
+    <value>Erinnerfant kann den normalen Startbildschirm ersetzen: Die Home-Taste führt dann immer zurück zur Startseite. Nach dem Einschalten unten „Standard-Startbildschirm wählen“ tippen und Erinnerfant auswählen. Beim Ausschalten kehrt Android zum bisherigen Startbildschirm zurück.</value>
+  </data>
+  <data name="KioskChooseHomeButton" xml:space="preserve">
+    <value>Standard-Startbildschirm wählen</value>
+  </data>
+  <data name="KioskHomeIsDefault" xml:space="preserve">
+    <value>Erinnerfant ist der Standard-Startbildschirm.</value>
+  </data>
+  <data name="KioskHomeIsNotDefault" xml:space="preserve">
+    <value>Erinnerfant ist noch nicht der Standard-Startbildschirm.</value>
+  </data>
 </root>

@@ -26,6 +26,9 @@ public static class Icons
     /// <summary>Person.</summary>
     public const string Setup = "\ue7fd";
 
+    /// <summary>Kiosk mode settings (push_pin).</summary>
+    public const string Kiosk = "\uf10d";
+
     /// <summary>Gear.</summary>
     public const string Settings = "\ue8b8";
 

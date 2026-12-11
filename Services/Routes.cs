@@ -26,6 +26,9 @@ public static class Routes
     /// <summary>Sub-page for theme, contrast, colors and text size (admin tier).</summary>
     public const string AppearanceSettings = "AppearanceSettingsPage";
 
+    /// <summary>Sub-page for the optional kiosk mode: screen pinning on start and the home launcher (admin tier, issue #30).</summary>
+    public const string KioskSettings = "KioskSettingsPage";
+
     /// <summary>Location of the initial setup below the settings start page, for <see cref="INavigationService.GoToAsync"/>.</summary>
     public const string SettingsSetup = Settings + "/" + Setup;
 

@@ -87,6 +87,12 @@ public enum HelpButtonStyle
 /// Whether the start page leaves out decorative pictures and the ambient background (issue #29); high contrast always does.
 /// </param>
 /// <param name="HelpButtonStyle">How the red help button is shown on the start page (issue #29).</param>
+/// <param name="StartInKioskMode">
+/// Whether the app pins its screen (Android screen pinning) on every start, so it is not left by accident (issue #30).
+/// </param>
+/// <param name="EnableHomeLauncher">
+/// Whether Erinnerfant is offered to Android as a home app (launcher) for a dedicated device (issue #30).
+/// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
@@ -97,4 +103,6 @@ public sealed record AppSettings(
     int MinimumTripMinutes = EvaluationLimits.DefaultMinimumTripMinutes,
     int MinimumTripMeters = EvaluationLimits.DefaultMinimumTripMeters,
     bool SimpleView = false,
-    HelpButtonStyle HelpButtonStyle = HelpButtonStyle.Prominent);
+    HelpButtonStyle HelpButtonStyle = HelpButtonStyle.Prominent,
+    bool StartInKioskMode = false,
+    bool EnableHomeLauncher = false);

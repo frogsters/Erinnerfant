@@ -39,6 +39,12 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.HelpButtonStyle"/> (added with the dashboard of issue #29).</summary>
     public const string HelpButtonStyleKey = "settings.helpButtonStyle";
 
+    /// <summary>Key of <see cref="AppSettings.StartInKioskMode"/> (added with the kiosk mode of issue #30).</summary>
+    public const string StartInKioskModeKey = "settings.startInKioskMode";
+
+    /// <summary>Key of <see cref="AppSettings.EnableHomeLauncher"/> (added with the kiosk mode of issue #30).</summary>
+    public const string EnableHomeLauncherKey = "settings.enableHomeLauncher";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -56,7 +62,9 @@ public static class AppSettingsStorage
             [MinimumTripMinutesKey] = SettingsValueParser.ToStoredValue(settings.MinimumTripMinutes),
             [MinimumTripMetersKey] = SettingsValueParser.ToStoredValue(settings.MinimumTripMeters),
             [SimpleViewKey] = SettingsValueParser.ToStoredValue(settings.SimpleView),
-            [HelpButtonStyleKey] = SettingsValueParser.ToStoredValue(settings.HelpButtonStyle)
+            [HelpButtonStyleKey] = SettingsValueParser.ToStoredValue(settings.HelpButtonStyle),
+            [StartInKioskModeKey] = SettingsValueParser.ToStoredValue(settings.StartInKioskMode),
+            [EnableHomeLauncherKey] = SettingsValueParser.ToStoredValue(settings.EnableHomeLauncher)
         };
     }
 
@@ -78,7 +86,9 @@ public static class AppSettingsStorage
             Read(read, MinimumTripMinutesKey, Defaults.MinimumTripMinutes, InRange(EvaluationLimits.IsValidMinimumTripMinutes), logger),
             Read(read, MinimumTripMetersKey, Defaults.MinimumTripMeters, InRange(EvaluationLimits.IsValidMinimumTripMeters), logger),
             Read(read, SimpleViewKey, Defaults.SimpleView, SettingsValueParser.TryParseFlag, logger),
-            Read(read, HelpButtonStyleKey, Defaults.HelpButtonStyle, SettingsValueParser.TryParse, logger));
+            Read(read, HelpButtonStyleKey, Defaults.HelpButtonStyle, SettingsValueParser.TryParse, logger),
+            Read(read, StartInKioskModeKey, Defaults.StartInKioskMode, SettingsValueParser.TryParseFlag, logger),
+            Read(read, EnableHomeLauncherKey, Defaults.EnableHomeLauncher, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

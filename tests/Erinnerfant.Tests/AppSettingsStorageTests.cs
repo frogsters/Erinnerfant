@@ -203,4 +203,43 @@ public class AppSettingsStorageTests
 
         Assert.Equal(HelpButtonStyle.Prominent, settings.HelpButtonStyle);
     }
+
+    [Fact]
+    public void KioskSettings_AreOffByDefaultAndForSettingsOfEarlierVersions()
+    {
+        var settings = AppSettingsStorage.FromStoredValues(
+            key => key == AppSettingsStorage.HelpButtonStyleKey ? "Compact" : null, NullLogger.Instance);
+
+        Assert.False(new AppSettings().StartInKioskMode);
+        Assert.False(new AppSettings().EnableHomeLauncher);
+        Assert.False(settings.StartInKioskMode);
+        Assert.False(settings.EnableHomeLauncher);
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    [InlineData(true, true)]
+    public void KioskSettings_RoundTripThroughTheirOwnKeys(bool startInKioskMode, bool enableHomeLauncher)
+    {
+        var stored = AppSettingsStorage.ToStoredValues(
+            new AppSettings(StartInKioskMode: startInKioskMode, EnableHomeLauncher: enableHomeLauncher));
+
+        Assert.Equal(startInKioskMode ? "true" : "false", stored["settings.startInKioskMode"]);
+        Assert.Equal(enableHomeLauncher ? "true" : "false", stored["settings.enableHomeLauncher"]);
+        var loaded = AppSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+        Assert.Equal(startInKioskMode, loaded.StartInKioskMode);
+        Assert.Equal(enableHomeLauncher, loaded.EnableHomeLauncher);
+    }
+
+    [Theory]
+    [InlineData(AppSettingsStorage.StartInKioskModeKey)]
+    [InlineData(AppSettingsStorage.EnableHomeLauncherKey)]
+    public void InvalidKioskValues_KeepTheKioskModeOff(string key)
+    {
+        var settings = AppSettingsStorage.FromStoredValues(k => k == key ? "maybe" : null, NullLogger.Instance);
+
+        Assert.False(settings.StartInKioskMode);
+        Assert.False(settings.EnableHomeLauncher);
+    }
 }

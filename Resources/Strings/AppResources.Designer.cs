@@ -3600,5 +3600,23 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DiaryCallOtherFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ich brauche Hilfe..
+        /// </summary>
+        public static string EmergencyAlertMessage {
+            get {
+                return ResourceManager.GetString("EmergencyAlertMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} braucht Hilfe..
+        /// </summary>
+        public static string EmergencyAlertMessageWithName {
+            get {
+                return ResourceManager.GetString("EmergencyAlertMessageWithName", resourceCulture);
+            }
+        }
     }
 }

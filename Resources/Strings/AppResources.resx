@@ -1223,4 +1223,10 @@
   <data name="DiaryCallOtherFormat" xml:space="preserve">
     <value>Anruf: {0}</value>
   </data>
+  <data name="EmergencyAlertMessage" xml:space="preserve">
+    <value>Ich brauche Hilfe.</value>
+  </data>
+  <data name="EmergencyAlertMessageWithName" xml:space="preserve">
+    <value>{0} braucht Hilfe.</value>
+  </data>
 </root>

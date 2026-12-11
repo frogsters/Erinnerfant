@@ -9,7 +9,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model for the appearance settings (theme, contrast, colors, text size and the alert tone of the proactive cards).
+/// View model for the appearance settings (theme, contrast, simple view, colors, text size, the alert tone of the proactive
+/// cards and the help button style of the start page).
 /// Changes are saved immediately and applied live by the theme service.
 /// </summary>
 public class AppearanceSettingsViewModel : ViewModelBase
@@ -55,7 +56,17 @@ public class AppearanceSettingsViewModel : ViewModelBase
                     new(AppResources.ContrastNormal, ContrastMode.Normal),
                     new(AppResources.ContrastHigh, ContrastMode.High)
                 },
-                value => Save(s => s with { Contrast = (ContrastMode)value }))
+                value => Save(s => s with { Contrast = (ContrastMode)value })),
+            new(
+                AppResources.SettingsSimpleViewTitle,
+                current.SimpleView,
+                new Choice[]
+                {
+                    new(AppResources.SimpleViewOff, false),
+                    new(AppResources.SimpleViewOn, true)
+                },
+                value => Save(s => s with { SimpleView = (bool)value }),
+                AppResources.SettingsSimpleViewHint)
         };
 
         // The color choice only exists where Material You does (Android 12+).
@@ -96,6 +107,18 @@ public class AppearanceSettingsViewModel : ViewModelBase
             },
             value => Save(s => s with { MuteCardTones = (bool)value }),
             AppResources.SettingsCardToneHint));
+
+        groups.Add(new(
+            AppResources.SettingsHelpButtonTitle,
+            current.HelpButtonStyle,
+            new Choice[]
+            {
+                new(AppResources.HelpButtonProminent, HelpButtonStyle.Prominent),
+                new(AppResources.HelpButtonCompact, HelpButtonStyle.Compact),
+                new(AppResources.HelpButtonHidden, HelpButtonStyle.Hidden)
+            },
+            value => Save(s => s with { HelpButtonStyle = (HelpButtonStyle)value }),
+            AppResources.SettingsHelpButtonHint));
 
         Groups = groups;
     }

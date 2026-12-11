@@ -425,7 +425,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Farben, Kontrast, Schrift.
+        ///   Looks up a localized string similar to Farben, Kontrast, Schrift, Startseite.
         /// </summary>
         public static string SettingsTileAppearanceHint {
             get {

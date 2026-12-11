@@ -55,6 +55,45 @@ public class AppearanceSettingsViewModelTests
         Assert.Equal(TextScale.Normal, _settings.Current.TextScale);
     }
 
+    [Fact]
+    public void SimpleViewChoice_IsOffByDefaultAndSavesWhenChosen()
+    {
+        var group = CreateViewModel().Groups.Single(g => g.Title == AppResources.SettingsSimpleViewTitle);
+
+        Assert.Equal([false, true], group.Options.Select(o => (bool)o.Value));
+        Assert.False((bool)group.Options.Single(o => o.IsSelected).Value);
+        Assert.True(group.HasHint);
+
+        group.Options[1].SelectCommand.Execute(null);
+
+        Assert.True(_settings.Current.SimpleView);
+    }
+
+    [Fact]
+    public void HelpButtonChoice_OffersProminentCompactAndHidden()
+    {
+        var group = CreateViewModel().Groups.Single(g => g.Title == AppResources.SettingsHelpButtonTitle);
+
+        Assert.Equal(
+            [HelpButtonStyle.Prominent, HelpButtonStyle.Compact, HelpButtonStyle.Hidden],
+            group.Options.Select(o => (HelpButtonStyle)o.Value));
+        Assert.Equal(HelpButtonStyle.Prominent, (HelpButtonStyle)group.Options.Single(o => o.IsSelected).Value);
+
+        group.Options[1].SelectCommand.Execute(null);
+
+        Assert.Equal(HelpButtonStyle.Compact, _settings.Current.HelpButtonStyle);
+    }
+
+    [Fact]
+    public void StoredHiddenHelpButton_IsShownAsSelected()
+    {
+        _settings.Save(new AppSettings(HelpButtonStyle: HelpButtonStyle.Hidden));
+
+        var group = CreateViewModel().Groups.Single(g => g.Title == AppResources.SettingsHelpButtonTitle);
+
+        Assert.Equal(HelpButtonStyle.Hidden, (HelpButtonStyle)group.Options.Single(o => o.IsSelected).Value);
+    }
+
     private static ChoiceGroupViewModel TextSizeGroup(AppearanceSettingsViewModel viewModel) =>
         viewModel.Groups.Single(g => g.Title == AppResources.SettingsTextScaleTitle);
 

@@ -165,7 +165,7 @@
     <value>Darstellung</value>
   </data>
   <data name="SettingsTileAppearanceHint" xml:space="preserve">
-    <value>Farben, Kontrast, Schrift</value>
+    <value>Farben, Kontrast, Schrift, Startseite</value>
   </data>
   <data name="SettingsTileSetup" xml:space="preserve">
     <value>Einrichtung</value>

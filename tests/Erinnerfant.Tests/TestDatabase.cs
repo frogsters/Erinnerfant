@@ -23,6 +23,8 @@ internal sealed class TestDatabase : IAsyncDisposable
         History = new LocationHistoryRepository(_provider);
         TrackingSettings = new PlaceTrackingSettingsStore(_provider);
         Contacts = new ContactRepository(_provider);
+        EmergencyAlerts = new EmergencyAlertRepository(_provider);
+        EmergencySettings = new EmergencySettingsStore(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -44,6 +46,10 @@ internal sealed class TestDatabase : IAsyncDisposable
     public PlaceTrackingSettingsStore TrackingSettings { get; }
 
     public ContactRepository Contacts { get; }
+
+    public EmergencyAlertRepository EmergencyAlerts { get; }
+
+    public EmergencySettingsStore EmergencySettings { get; }
 
     public async ValueTask DisposeAsync()
     {

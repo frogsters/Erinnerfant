@@ -365,4 +365,73 @@
   <data name="BiometricPromptUsePin" xml:space="preserve">
     <value>PIN eingeben</value>
   </data>
+  <data name="PinUnlockAdminTitle" xml:space="preserve">
+    <value>Betreuer-Zugang</value>
+  </data>
+  <data name="PinUnlockAdminPrompt" xml:space="preserve">
+    <value>Bitte den Betreuer-PIN eingeben.</value>
+  </data>
+  <data name="PinCreateAdminTitle" xml:space="preserve">
+    <value>Betreuer-PIN festlegen</value>
+  </data>
+  <data name="PinCreateAdminPrompt" xml:space="preserve">
+    <value>Für Angehörige und Betreuer: Wähle einen 4-stelligen Betreuer-PIN. Er schützt Einstellungen, Einrichtung und Personenverwaltung.</value>
+  </data>
+  <data name="PinChangeAdminTitle" xml:space="preserve">
+    <value>Betreuer-PIN ändern</value>
+  </data>
+  <data name="PinChangeAdminPrompt" xml:space="preserve">
+    <value>Bitte den neuen 4-stelligen Betreuer-PIN eingeben.</value>
+  </data>
+  <data name="PinConfirmAdminPrompt" xml:space="preserve">
+    <value>Bitte den Betreuer-PIN zur Bestätigung noch einmal eingeben.</value>
+  </data>
+  <data name="PinSetUserTitle" xml:space="preserve">
+    <value>Nutzer-PIN festlegen</value>
+  </data>
+  <data name="PinSetUserPrompt" xml:space="preserve">
+    <value>Bitte einen 4-stelligen Nutzer-PIN wählen. Damit wird die App beim Öffnen entsperrt.</value>
+  </data>
+  <data name="PinConfirmUserPrompt" xml:space="preserve">
+    <value>Bitte den Nutzer-PIN zur Bestätigung noch einmal eingeben.</value>
+  </data>
+  <data name="PinUnlockUserTitle" xml:space="preserve">
+    <value>Erinnerfant entsperren</value>
+  </data>
+  <data name="PinUnlockUserPrompt" xml:space="preserve">
+    <value>Bitte deinen PIN eingeben.</value>
+  </data>
+  <data name="PinErrorWrong" xml:space="preserve">
+    <value>Der PIN stimmt nicht. Noch {0} Versuche.</value>
+  </data>
+  <data name="PinErrorWrongOneLeft" xml:space="preserve">
+    <value>Der PIN stimmt nicht. Noch ein Versuch.</value>
+  </data>
+  <data name="PinErrorLockedOut" xml:space="preserve">
+    <value>Zu viele falsche Versuche. Bitte in {0} Sekunden noch einmal versuchen.</value>
+  </data>
+  <data name="PinErrorMismatch" xml:space="preserve">
+    <value>Die beiden Eingaben waren verschieden. Bitte noch einmal von vorne.</value>
+  </data>
+  <data name="PinErrorSameAsOther" xml:space="preserve">
+    <value>Dieser PIN ist schon für die andere Ebene vergeben. Bitte einen anderen PIN wählen.</value>
+  </data>
+  <data name="PinErrorNotConfigured" xml:space="preserve">
+    <value>Es ist noch kein PIN festgelegt.</value>
+  </data>
+  <data name="PinProgressFormat" xml:space="preserve">
+    <value>{0} von {1} Ziffern eingegeben</value>
+  </data>
+  <data name="PinKeyBackspace" xml:space="preserve">
+    <value>Letzte Ziffer löschen</value>
+  </data>
+  <data name="PinKeyClear" xml:space="preserve">
+    <value>Eingabe löschen</value>
+  </data>
+  <data name="PinUseBiometricsButton" xml:space="preserve">
+    <value>Mit Fingerabdruck oder Gesicht</value>
+  </data>
+  <data name="PinBiometricFallbackHint" xml:space="preserve">
+    <value>Nicht erkannt. Bitte den PIN eingeben.</value>
+  </data>
 </root>

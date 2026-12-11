@@ -1026,5 +1026,212 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("BiometricPromptUsePin", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-Zugang.
+        /// </summary>
+        public static string PinUnlockAdminTitle {
+            get {
+                return ResourceManager.GetString("PinUnlockAdminTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte den Betreuer-PIN eingeben..
+        /// </summary>
+        public static string PinUnlockAdminPrompt {
+            get {
+                return ResourceManager.GetString("PinUnlockAdminPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-PIN festlegen.
+        /// </summary>
+        public static string PinCreateAdminTitle {
+            get {
+                return ResourceManager.GetString("PinCreateAdminTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für Angehörige und Betreuer: Wähle einen 4-stelligen Betreuer-PIN. Er schützt Einstellungen, Einrichtung und Personenverwaltung..
+        /// </summary>
+        public static string PinCreateAdminPrompt {
+            get {
+                return ResourceManager.GetString("PinCreateAdminPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-PIN ändern.
+        /// </summary>
+        public static string PinChangeAdminTitle {
+            get {
+                return ResourceManager.GetString("PinChangeAdminTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte den neuen 4-stelligen Betreuer-PIN eingeben..
+        /// </summary>
+        public static string PinChangeAdminPrompt {
+            get {
+                return ResourceManager.GetString("PinChangeAdminPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte den Betreuer-PIN zur Bestätigung noch einmal eingeben..
+        /// </summary>
+        public static string PinConfirmAdminPrompt {
+            get {
+                return ResourceManager.GetString("PinConfirmAdminPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzer-PIN festlegen.
+        /// </summary>
+        public static string PinSetUserTitle {
+            get {
+                return ResourceManager.GetString("PinSetUserTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte einen 4-stelligen Nutzer-PIN wählen. Damit wird die App beim Öffnen entsperrt..
+        /// </summary>
+        public static string PinSetUserPrompt {
+            get {
+                return ResourceManager.GetString("PinSetUserPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte den Nutzer-PIN zur Bestätigung noch einmal eingeben..
+        /// </summary>
+        public static string PinConfirmUserPrompt {
+            get {
+                return ResourceManager.GetString("PinConfirmUserPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant entsperren.
+        /// </summary>
+        public static string PinUnlockUserTitle {
+            get {
+                return ResourceManager.GetString("PinUnlockUserTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte deinen PIN eingeben..
+        /// </summary>
+        public static string PinUnlockUserPrompt {
+            get {
+                return ResourceManager.GetString("PinUnlockUserPrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der PIN stimmt nicht. Noch {0} Versuche..
+        /// </summary>
+        public static string PinErrorWrong {
+            get {
+                return ResourceManager.GetString("PinErrorWrong", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der PIN stimmt nicht. Noch ein Versuch..
+        /// </summary>
+        public static string PinErrorWrongOneLeft {
+            get {
+                return ResourceManager.GetString("PinErrorWrongOneLeft", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zu viele falsche Versuche. Bitte in {0} Sekunden noch einmal versuchen..
+        /// </summary>
+        public static string PinErrorLockedOut {
+            get {
+                return ResourceManager.GetString("PinErrorLockedOut", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die beiden Eingaben waren verschieden. Bitte noch einmal von vorne..
+        /// </summary>
+        public static string PinErrorMismatch {
+            get {
+                return ResourceManager.GetString("PinErrorMismatch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dieser PIN ist schon für die andere Ebene vergeben. Bitte einen anderen PIN wählen..
+        /// </summary>
+        public static string PinErrorSameAsOther {
+            get {
+                return ResourceManager.GetString("PinErrorSameAsOther", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es ist noch kein PIN festgelegt..
+        /// </summary>
+        public static string PinErrorNotConfigured {
+            get {
+                return ResourceManager.GetString("PinErrorNotConfigured", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} Ziffern eingegeben.
+        /// </summary>
+        public static string PinProgressFormat {
+            get {
+                return ResourceManager.GetString("PinProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Ziffer löschen.
+        /// </summary>
+        public static string PinKeyBackspace {
+            get {
+                return ResourceManager.GetString("PinKeyBackspace", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eingabe löschen.
+        /// </summary>
+        public static string PinKeyClear {
+            get {
+                return ResourceManager.GetString("PinKeyClear", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mit Fingerabdruck oder Gesicht.
+        /// </summary>
+        public static string PinUseBiometricsButton {
+            get {
+                return ResourceManager.GetString("PinUseBiometricsButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nicht erkannt. Bitte den PIN eingeben..
+        /// </summary>
+        public static string PinBiometricFallbackHint {
+            get {
+                return ResourceManager.GetString("PinBiometricFallbackHint", resourceCulture);
+            }
+        }
     }
 }

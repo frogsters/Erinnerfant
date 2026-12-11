@@ -20,6 +20,8 @@
     <x:Double x:Key="InputMinHeight">64</x:Double>
     <x:Double x:Key="CardCornerRadius">20</x:Double>
     <x:Double x:Key="CheckMarkSize">56</x:Double>
+    <x:Double x:Key="PinKeySize">80</x:Double>
+    <x:Double x:Key="PinDotSize">28</x:Double>
     <Thickness x:Key="PagePadding">24,16,24,32</Thickness>
     <Thickness x:Key="CardPadding">20</Thickness>
 
@@ -182,6 +184,22 @@
         <Setter Property="CornerRadius" Value="28" />
     </Style>
 
+    <Style x:Key="PinKeyButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="BorderColor" Value="{DynamicResource InputStroke}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />
+        <Setter Property="HeightRequest" Value="{StaticResource PinKeySize}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="20" />
+    </Style>
+
+    <Style x:Key="PinIconKeyButton" TargetType="Button" BasedOn="{StaticResource PinKeyButton}">
+        <Setter Property="FontFamily" Value="{x:Static res:Icons.FontAlias}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeIcon}" />
+    </Style>
+
     <!-- Cards and inputs -->
     <Style x:Key="CardBorder" TargetType="Border">
         <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
@@ -209,6 +227,15 @@
         <Setter Property="VerticalOptions" Value="Center" />
         <!-- The whole entry card is the touch target. -->
         <Setter Property="InputTransparent" Value="True" />
+    </Style>
+
+    <Style x:Key="PinDotBorder" TargetType="Border">
+        <Setter Property="WidthRequest" Value="{StaticResource PinDotSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource PinDotSize}" />
+        <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+        <Setter Property="StrokeThickness" Value="3" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
     </Style>
 
     <Style x:Key="NavItemBorder" TargetType="Border">

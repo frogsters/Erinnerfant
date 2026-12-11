@@ -1,0 +1,28 @@
+using Erinnerfant.ViewModels;
+
+namespace Erinnerfant.Views;
+
+/// <summary>
+/// Large four-digit PIN keypad for unlocking a tier or setting up a PIN.
+/// </summary>
+public partial class PinEntryPage : ContentPage
+{
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PinEntryPage"/> class.
+    /// </summary>
+    public PinEntryPage(PinEntryViewModel viewModel)
+    {
+        InitializeComponent();
+        BindingContext = viewModel;
+    }
+
+    /// <summary>Gets the view model, e.g. to configure the page when it is shown without Shell navigation.</summary>
+    public PinEntryViewModel ViewModel => (PinEntryViewModel)BindingContext;
+
+    /// <inheritdoc />
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await ViewModel.LoadCommand.ExecuteAsync(null);
+    }
+}

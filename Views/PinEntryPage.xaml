@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PinEntryPage"
+             x:DataType="vm:PinEntryViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}"
+                             MaximumWidthRequest="480"
+                             VerticalOptions="Center">
+
+            <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                <Label Style="{StaticResource HeadlineLabel}"
+                       HorizontalTextAlignment="Center"
+                       SemanticProperties.HeadingLevel="Level1"
+                       Text="{Binding Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       HorizontalTextAlignment="Center"
+                       Text="{Binding Prompt}" />
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout HorizontalOptions="Center"
+                                   Spacing="{StaticResource SpacingL}"
+                                   SemanticProperties.Description="{Binding ProgressDescription}"
+                                   BindableLayout.ItemsSource="{Binding Dots}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PinDotViewModel">
+                        <Border Style="{StaticResource PinDotBorder}"
+                                AutomationProperties.IsInAccessibleTree="False">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsFilled}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   HorizontalTextAlignment="Center"
+                   SemanticProperties.Description="{Binding ErrorMessage}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Grid ColumnDefinitions="*,*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="{StaticResource SpacingM}"
+                  RowSpacing="{StaticResource SpacingM}">
+                <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource PinKeyButton}" Text="1" Command="{Binding EnterDigitCommand}" CommandParameter="1" />
+                <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource PinKeyButton}" Text="2" Command="{Binding EnterDigitCommand}" CommandParameter="2" />
+                <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource PinKeyButton}" Text="3" Command="{Binding EnterDigitCommand}" CommandParameter="3" />
+                <Button Grid.Row="1" Grid.Column="0" Style="{StaticResource PinKeyButton}" Text="4" Command="{Binding EnterDigitCommand}" CommandParameter="4" />
+                <Button Grid.Row="1" Grid.Column="1" Style="{StaticResource PinKeyButton}" Text="5" Command="{Binding EnterDigitCommand}" CommandParameter="5" />
+                <Button Grid.Row="1" Grid.Column="2" Style="{StaticResource PinKeyButton}" Text="6" Command="{Binding EnterDigitCommand}" CommandParameter="6" />
+                <Button Grid.Row="2" Grid.Column="0" Style="{StaticResource PinKeyButton}" Text="7" Command="{Binding EnterDigitCommand}" CommandParameter="7" />
+                <Button Grid.Row="2" Grid.Column="1" Style="{StaticResource PinKeyButton}" Text="8" Command="{Binding EnterDigitCommand}" CommandParameter="8" />
+                <Button Grid.Row="2" Grid.Column="2" Style="{StaticResource PinKeyButton}" Text="9" Command="{Binding EnterDigitCommand}" CommandParameter="9" />
+                <Button Grid.Row="3" Grid.Column="0" Style="{StaticResource PinIconKeyButton}"
+                        Text="{x:Static res:Icons.Close}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PinKeyClear}"
+                        Command="{Binding ClearCommand}" />
+                <Button Grid.Row="3" Grid.Column="1" Style="{StaticResource PinKeyButton}" Text="0" Command="{Binding EnterDigitCommand}" CommandParameter="0" />
+                <Button Grid.Row="3" Grid.Column="2" Style="{StaticResource PinIconKeyButton}"
+                        Text="{x:Static res:Icons.Backspace}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PinKeyBackspace}"
+                        Command="{Binding BackspaceCommand}" />
+            </Grid>
+
+            <Button Text="{x:Static strings:AppResources.PinUseBiometricsButton}"
+                    Command="{Binding UseBiometricsCommand}"
+                    IsVisible="{Binding CanUseBiometrics}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonCancel}"
+                    Command="{Binding CancelCommand}"
+                    IsVisible="{Binding CanCancel}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

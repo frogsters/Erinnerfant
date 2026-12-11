@@ -350,14 +350,14 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         string? number = "+43 664 1234567",
         CallDirection direction = CallDirection.Incoming,
         int seconds = 120) => new()
-    {
-        ExternalCallId = id,
-        ContactName = contact,
-        PhoneNumber = number,
-        Direction = direction,
-        DurationSeconds = seconds,
-        TimestampUtc = Now.UtcDateTime.AddMinutes(-minutesAgo).AddSeconds(-seconds)
-    };
+        {
+            ExternalCallId = id,
+            ContactName = contact,
+            PhoneNumber = number,
+            Direction = direction,
+            DurationSeconds = seconds,
+            TimestampUtc = Now.UtcDateTime.AddMinutes(-minutesAgo).AddSeconds(-seconds)
+        };
 
     private async Task<Person> AddPersonAsync(string name, bool isPrimary = false)
     {

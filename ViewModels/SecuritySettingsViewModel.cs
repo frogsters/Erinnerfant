@@ -4,14 +4,15 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Admin-tier settings: admin PIN, optional user PIN, biometric unlock of the user tier and the
-/// people of the household with their roles.
+/// Admin-tier settings: admin PIN, optional user PIN, biometric unlock of the user tier, the entry to the
+/// help button settings and the people of the household with their roles.
 /// </summary>
 public partial class SecuritySettingsViewModel : AdminViewModelBase
 {
@@ -20,6 +21,7 @@ public partial class SecuritySettingsViewModel : AdminViewModelBase
     private readonly IPersonRepository _people;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
+    private readonly IFeatureFlagService _features;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(UserPinStatus), nameof(UserPinButtonText))]
@@ -35,6 +37,9 @@ public partial class SecuritySettingsViewModel : AdminViewModelBase
     [ObservableProperty]
     private bool canChangeBiometrics;
 
+    [ObservableProperty]
+    private bool isEmergencyHelpAvailable;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="SecuritySettingsViewModel"/> class.
     /// </summary>
@@ -45,9 +50,11 @@ public partial class SecuritySettingsViewModel : AdminViewModelBase
         IPersonRepository people,
         INavigationService navigation,
         IDialogService dialogs,
+        IFeatureFlagService features,
         ILogger<SecuritySettingsViewModel> logger)
         : base(adminSession, logger)
     {
+        _features = features;
         _security = security;
         _biometrics = biometrics;
         _people = people;
@@ -74,6 +81,7 @@ public partial class SecuritySettingsViewModel : AdminViewModelBase
     private Task LoadAsync() => RunAdminAsync(async () =>
     {
         await RefreshSecurityStateAsync();
+        IsEmergencyHelpAvailable = _features.IsEnabled(FeatureNames.EmergencyHelp);
 
         var people = await _people.GetPeopleAsync();
         People.Clear();
@@ -118,6 +126,9 @@ public partial class SecuritySettingsViewModel : AdminViewModelBase
             BiometricStatus = AppResources.SecurityBiometricNotConfirmed;
         }
     });
+
+    [RelayCommand]
+    private Task OpenEmergencySettingsAsync() => RunAdminAsync(() => _navigation.PushAsync(Routes.EmergencySettings));
 
     [RelayCommand]
     private Task AddPersonAsync() => RunAdminAsync(() =>

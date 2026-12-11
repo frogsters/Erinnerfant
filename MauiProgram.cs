@@ -216,6 +216,7 @@ public static class MauiProgram
         builder.Services.AddTransient<PinEntryViewModel>();
         builder.Services.AddTransient<SecuritySettingsViewModel>();
         builder.Services.AddTransient<PersonEditViewModel>();
+        builder.Services.AddTransient<EmergencySettingsViewModel>();
         builder.Services.AddTransient<FeatureSettingsViewModel>();
         builder.Services.AddTransient<CallLogViewModel>();
         builder.Services.AddTransient<CallNoteViewModel>();
@@ -240,6 +241,7 @@ public static class MauiProgram
         builder.Services.AddTransient<PinEntryPage>();
         builder.Services.AddTransient<SecuritySettingsPage>();
         builder.Services.AddTransient<PersonEditPage>();
+        builder.Services.AddTransient<EmergencySettingsPage>();
         builder.Services.AddTransient<FeatureSettingsPage>();
         builder.Services.AddTransient<CallLogPage>();
         builder.Services.AddTransient<CallNotePage>();

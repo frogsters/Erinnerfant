@@ -25,6 +25,7 @@
     <Compile Include="..\..\Services\Network\*.cs" Link="Linked\Services\Network\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Diagnostics\*.cs" Link="Linked\Services\Diagnostics\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Routes.cs" Link="Linked\Services\Routes.cs" />
+    <Compile Include="..\..\Services\INavigationService.cs" Link="Linked\Services\INavigationService.cs" />
     <Compile Include="..\..\Resources\Strings\AppResources.Designer.cs" Link="Linked\Resources\Strings\AppResources.Designer.cs" />
     <EmbeddedResource Include="..\..\Resources\Strings\AppResources.resx" Link="Linked\Resources\Strings\AppResources.resx" LogicalName="Erinnerfant.Resources.Strings.AppResources.resources" />
     <Compile Include="..\..\Services\Accessibility\*.cs" Link="Linked\Services\Accessibility\%(Filename)%(Extension)" />
@@ -35,7 +36,7 @@
 
   <!-- MAUI-free view models of the diary timeline and the help button with the presentation helpers they use. -->
   <ItemGroup>
-    <Compile Include="..\..\ViewModels\ViewModelBase.cs;..\..\ViewModels\Diary*.cs;..\..\ViewModels\EmergencyHelp*.cs;..\..\ViewModels\CallPresentation.cs;..\..\ViewModels\PlacePresentation.cs" Link="Linked\ViewModels\%(Filename)%(Extension)" />
+    <Compile Include="..\..\ViewModels\ViewModelBase.cs;..\..\ViewModels\Diary*.cs;..\..\ViewModels\EmergencyHelp*.cs;..\..\ViewModels\EmergencySettingsViewModel.cs;..\..\ViewModels\AdminViewModelBase.cs;..\..\ViewModels\CallPresentation.cs;..\..\ViewModels\PlacePresentation.cs" Link="Linked\ViewModels\%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>

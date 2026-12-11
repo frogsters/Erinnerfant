@@ -1283,4 +1283,67 @@
   <data name="EmergencyDismissDescription" xml:space="preserve">
     <value>Hinweis zum Hilferuf schließen</value>
   </data>
+  <data name="EmergencySettingsTitle" xml:space="preserve">
+    <value>Hilfe-Knopf</value>
+  </data>
+  <data name="EmergencySettingsIntro" xml:space="preserve">
+    <value>Der rote Hilfe-Knopf auf der Startseite sendet nach einer kurzen Wartezeit zum Abbrechen den aktuellen Standort an alle Personen mit der Rolle „Admin“.</value>
+  </data>
+  <data name="EmergencyRecipientsTitle" xml:space="preserve">
+    <value>Wer benachrichtigt wird</value>
+  </data>
+  <data name="EmergencyRecipientsFormat" xml:space="preserve">
+    <value>Benachrichtigt werden: {0}</value>
+  </data>
+  <data name="EmergencyRecipientsNone" xml:space="preserve">
+    <value>Noch niemand: Lege unter „Sicherheit“ eine Person mit der Rolle „Admin“ an.</value>
+  </data>
+  <data name="EmergencyPushNotConfigured" xml:space="preserve">
+    <value>Hinweis: Für den Versand an die Angehörigen wird der Erinnerfant-Server benötigt, der noch nicht verfügbar ist. Bis dahin werden Hilferufe nur auf diesem Gerät gespeichert.</value>
+  </data>
+  <data name="EmergencyCallTitle" xml:space="preserve">
+    <value>Erster Notfallkontakt</value>
+  </data>
+  <data name="EmergencyContactNamePlaceholder" xml:space="preserve">
+    <value>Name, z. B. Tochter Anna</value>
+  </data>
+  <data name="EmergencyPhonePlaceholder" xml:space="preserve">
+    <value>Telefonnummer</value>
+  </data>
+  <data name="EmergencyAutoCallTitle" xml:space="preserve">
+    <value>Ersten Notfallkontakt automatisch anrufen</value>
+  </data>
+  <data name="EmergencyAutoCallOn" xml:space="preserve">
+    <value>Ein: Nach dem Hilferuf wird der Notfallkontakt angerufen.</value>
+  </data>
+  <data name="EmergencyAutoCallOff" xml:space="preserve">
+    <value>Aus: Es wird niemand automatisch angerufen.</value>
+  </data>
+  <data name="EmergencyAutoCallEnableButton" xml:space="preserve">
+    <value>Automatischen Anruf einschalten</value>
+  </data>
+  <data name="EmergencyAutoCallDisableButton" xml:space="preserve">
+    <value>Automatischen Anruf ausschalten</value>
+  </data>
+  <data name="EmergencyCallPermissionMissing" xml:space="preserve">
+    <value>Ohne Telefon-Berechtigung öffnet sich nur die Wählansicht, dann ist noch ein Tippen auf „Anrufen“ nötig.</value>
+  </data>
+  <data name="EmergencyPhoneInvalid" xml:space="preserve">
+    <value>Bitte gib eine gültige Telefonnummer ein (Ziffern, Leerzeichen, +, /, - und Klammern).</value>
+  </data>
+  <data name="EmergencyPhoneRequired" xml:space="preserve">
+    <value>Für den automatischen Anruf wird eine Telefonnummer benötigt.</value>
+  </data>
+  <data name="EmergencySaveButton" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="SecurityEmergencyTitle" xml:space="preserve">
+    <value>Hilfe-Knopf</value>
+  </data>
+  <data name="SecurityEmergencyDescription" xml:space="preserve">
+    <value>Wer bei einem Hilferuf benachrichtigt und wer angerufen wird.</value>
+  </data>
+  <data name="SecurityEmergencyButton" xml:space="preserve">
+    <value>Hilfe-Knopf einrichten</value>
+  </data>
 </root>

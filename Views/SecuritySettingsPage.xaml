@@ -69,6 +69,26 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Help button: who is notified and who is called -->
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding IsEmergencyHelpAvailable}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Emergency}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{x:Static strings:AppResources.SecurityEmergencyTitle}" />
+                    </Grid>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.SecurityEmergencyDescription}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.SecurityEmergencyButton}"
+                            Command="{Binding OpenEmergencySettingsCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- People and roles -->
             <Label Style="{StaticResource SubheadlineLabel}"
                    SemanticProperties.HeadingLevel="Level2"

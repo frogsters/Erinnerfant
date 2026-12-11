@@ -3780,5 +3780,194 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("EmergencyDismissDescription", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe-Knopf.
+        /// </summary>
+        public static string EmergencySettingsTitle {
+            get {
+                return ResourceManager.GetString("EmergencySettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der rote Hilfe-Knopf auf der Startseite sendet nach einer kurzen Wartezeit zum Abbrechen den aktuellen Standort an alle Personen mit der Rolle „Admin“..
+        /// </summary>
+        public static string EmergencySettingsIntro {
+            get {
+                return ResourceManager.GetString("EmergencySettingsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wer benachrichtigt wird.
+        /// </summary>
+        public static string EmergencyRecipientsTitle {
+            get {
+                return ResourceManager.GetString("EmergencyRecipientsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigt werden: {0}.
+        /// </summary>
+        public static string EmergencyRecipientsFormat {
+            get {
+                return ResourceManager.GetString("EmergencyRecipientsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch niemand: Lege unter „Sicherheit“ eine Person mit der Rolle „Admin“ an..
+        /// </summary>
+        public static string EmergencyRecipientsNone {
+            get {
+                return ResourceManager.GetString("EmergencyRecipientsNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweis: Für den Versand an die Angehörigen wird der Erinnerfant-Server benötigt, der noch nicht verfügbar ist. Bis dahin werden Hilferufe nur auf diesem Gerät gespeichert..
+        /// </summary>
+        public static string EmergencyPushNotConfigured {
+            get {
+                return ResourceManager.GetString("EmergencyPushNotConfigured", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erster Notfallkontakt.
+        /// </summary>
+        public static string EmergencyCallTitle {
+            get {
+                return ResourceManager.GetString("EmergencyCallTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name, z. B. Tochter Anna.
+        /// </summary>
+        public static string EmergencyContactNamePlaceholder {
+            get {
+                return ResourceManager.GetString("EmergencyContactNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonnummer.
+        /// </summary>
+        public static string EmergencyPhonePlaceholder {
+            get {
+                return ResourceManager.GetString("EmergencyPhonePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ersten Notfallkontakt automatisch anrufen.
+        /// </summary>
+        public static string EmergencyAutoCallTitle {
+            get {
+                return ResourceManager.GetString("EmergencyAutoCallTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein: Nach dem Hilferuf wird der Notfallkontakt angerufen..
+        /// </summary>
+        public static string EmergencyAutoCallOn {
+            get {
+                return ResourceManager.GetString("EmergencyAutoCallOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus: Es wird niemand automatisch angerufen..
+        /// </summary>
+        public static string EmergencyAutoCallOff {
+            get {
+                return ResourceManager.GetString("EmergencyAutoCallOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatischen Anruf einschalten.
+        /// </summary>
+        public static string EmergencyAutoCallEnableButton {
+            get {
+                return ResourceManager.GetString("EmergencyAutoCallEnableButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatischen Anruf ausschalten.
+        /// </summary>
+        public static string EmergencyAutoCallDisableButton {
+            get {
+                return ResourceManager.GetString("EmergencyAutoCallDisableButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Telefon-Berechtigung öffnet sich nur die Wählansicht, dann ist noch ein Tippen auf „Anrufen“ nötig..
+        /// </summary>
+        public static string EmergencyCallPermissionMissing {
+            get {
+                return ResourceManager.GetString("EmergencyCallPermissionMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte gib eine gültige Telefonnummer ein (Ziffern, Leerzeichen, +, /, - und Klammern)..
+        /// </summary>
+        public static string EmergencyPhoneInvalid {
+            get {
+                return ResourceManager.GetString("EmergencyPhoneInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für den automatischen Anruf wird eine Telefonnummer benötigt..
+        /// </summary>
+        public static string EmergencyPhoneRequired {
+            get {
+                return ResourceManager.GetString("EmergencyPhoneRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string EmergencySaveButton {
+            get {
+                return ResourceManager.GetString("EmergencySaveButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe-Knopf.
+        /// </summary>
+        public static string SecurityEmergencyTitle {
+            get {
+                return ResourceManager.GetString("SecurityEmergencyTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wer bei einem Hilferuf benachrichtigt und wer angerufen wird..
+        /// </summary>
+        public static string SecurityEmergencyDescription {
+            get {
+                return ResourceManager.GetString("SecurityEmergencyDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe-Knopf einrichten.
+        /// </summary>
+        public static string SecurityEmergencyButton {
+            get {
+                return ResourceManager.GetString("SecurityEmergencyButton", resourceCulture);
+            }
+        }
     }
 }

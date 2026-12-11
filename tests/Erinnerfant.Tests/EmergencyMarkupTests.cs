@@ -63,6 +63,27 @@ public class EmergencyMarkupTests
         Assert.False(setters.ContainsKey("HeightRequest"));
     }
 
+    [Fact]
+    public void SettingsPage_IsAnEdgeToEdgeAdminPageWithAPhoneKeyboard()
+    {
+        var elements = Descendants("Views/EmergencySettingsPage.xaml").ToList();
+
+        Assert.Equal("{StaticResource PageScrollView}", (string?)elements.First(e => e.Name.LocalName == "ScrollView").Attribute("Style"));
+        Assert.Contains(elements, e => e.Name.LocalName == "Entry" && (string?)e.Attribute("Keyboard") == "Telephone");
+        Assert.Contains(elements, e => (string?)e.Attribute("Command") == "{Binding ToggleAutoCallCommand}");
+        Assert.All(elements.Where(e => e.Name.LocalName == "Button"), button => Assert.Null(button.Attribute("HeightRequest")));
+    }
+
+    [Fact]
+    public void SecuritySettings_LinkToTheHelpButtonSettingsWhileTheFeatureIsOn()
+    {
+        var button = Assert.Single(
+            Descendants("Views/SecuritySettingsPage.xaml"),
+            e => (string?)e.Attribute("Command") == "{Binding OpenEmergencySettingsCommand}");
+
+        Assert.Contains(button.Ancestors(), a => (string?)a.Attribute("IsVisible") == "{Binding IsEmergencyHelpAvailable}");
+    }
+
     private static IEnumerable<XElement> Descendants(string file) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(file)).Descendants();
 }

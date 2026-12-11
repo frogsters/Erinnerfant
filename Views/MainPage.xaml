@@ -94,6 +94,39 @@
 
             <controls:TrackingStatusBanner Indicator="{Binding TrackingIndicator}"
                                            IsVisible="{Binding TrackingIndicator.IsActive}" />
+
+            <!-- Optional diary widget: a rule-based summary of one day, browsed by swiping; a tap opens the diary -->
+            <controls:InteractiveWidgetCard IsVisible="{Binding DiaryWidget.IsAvailable}"
+                                            PrimaryCommand="{Binding DiaryWidget.OpenDiaryCommand}"
+                                            SecondaryCommand="{Binding DiaryWidget.ShowActionsCommand}"
+                                            PreviousCommand="{Binding DiaryWidget.PreviousDayCommand}"
+                                            NextCommand="{Binding DiaryWidget.NextDayCommand}"
+                                            Description="{Binding DiaryWidget.AccessibleText}"
+                                            Hint="{x:Static strings:AppResources.DiaryWidgetHint}"
+                                            PreviousDescription="{x:Static strings:AppResources.DiaryPreviousDayDescription}"
+                                            NextDescription="{x:Static strings:AppResources.DiaryNextDayDescription}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Diary}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   SemanticProperties.HeadingLevel="Level2"
+                                   Text="{Binding DiaryWidget.DayHeadline}" />
+                            <Label Style="{StaticResource CardDetailLabel}"
+                                   Text="{Binding DiaryWidget.DateText}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Label Text="{Binding DiaryWidget.SummaryText}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DiaryIncompleteHint}"
+                           IsVisible="{Binding DiaryWidget.IsIncomplete}" />
+                    <Label Style="{StaticResource ErrorLabel}"
+                           Text="{Binding DiaryWidget.ErrorMessage}"
+                           IsVisible="{Binding DiaryWidget.HasError}" />
+                </VerticalStackLayout>
+            </controls:InteractiveWidgetCard>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

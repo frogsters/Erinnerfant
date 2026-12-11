@@ -10,8 +10,9 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Start page (dashboard) view model: the greeting, the action to log what happened, the red help button and the
-/// location tracking indicator. The diary has its own page in the bottom navigation.
+/// Start page (dashboard) view model: the greeting, the action to log what happened, the red help button, the
+/// location tracking indicator and the optional diary widget. The full diary has its own page in the bottom
+/// navigation.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
@@ -40,11 +41,13 @@ public partial class MainViewModel : ViewModelBase
         IFeatureFlagService features,
         TrackingIndicatorViewModel trackingIndicator,
         EmergencyHelpViewModel emergencyHelp,
+        DiaryWidgetViewModel diaryWidget,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
         TrackingIndicator = trackingIndicator;
         EmergencyHelp = emergencyHelp;
+        DiaryWidget = diaryWidget;
         _people = people;
         _navigation = navigation;
         _adminSession = adminSession;
@@ -61,7 +64,10 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the red help button with its undo countdown and confirmation.</summary>
     public EmergencyHelpViewModel EmergencyHelp { get; }
 
-    /// <summary>Loads the greeting and delivers help requests kept offline.</summary>
+    /// <summary>Gets the optional diary widget with the summary of one day.</summary>
+    public DiaryWidgetViewModel DiaryWidget { get; }
+
+    /// <summary>Loads the greeting and the diary widget and delivers help requests kept offline.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
@@ -93,12 +99,16 @@ public partial class MainViewModel : ViewModelBase
         {
             await EmergencyHelp.RetryQueuedAsync();
         }
+
+        // The widget handles its own errors and stays hidden while the diary is off.
+        await DiaryWidget.LoadCommand.ExecuteAsync(null);
     });
 
     private void RefreshFeatures()
     {
         IsLogEventAvailable = _features.IsEnabled(FeatureNames.DailyLog);
         IsEmergencyHelpAvailable = _features.IsEnabled(FeatureNames.EmergencyHelp);
+        DiaryWidget.RefreshAvailability();
     }
 
     [RelayCommand]

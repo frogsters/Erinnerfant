@@ -4401,5 +4401,59 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("WidgetDefaultDescription", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch, {0}: {1}.
+        /// </summary>
+        public static string DiaryWidgetAccessibleFormat {
+            get {
+                return ResourceManager.GetString("DiaryWidgetAccessibleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen öffnet das Tagebuch. Wischen nach links oder rechts blättert durch die Tage..
+        /// </summary>
+        public static string DiaryWidgetHint {
+            get {
+                return ResourceManager.GetString("DiaryWidgetHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch.
+        /// </summary>
+        public static string DiaryWidgetActionsTitle {
+            get {
+                return ResourceManager.GetString("DiaryWidgetActionsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zu heute.
+        /// </summary>
+        public static string DiaryWidgetActionToday {
+            get {
+                return ResourceManager.GetString("DiaryWidgetActionToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ganzes Tagebuch öffnen.
+        /// </summary>
+        public static string DiaryWidgetActionOpen {
+            get {
+                return ResourceManager.GetString("DiaryWidgetActionOpen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Etwas eintragen.
+        /// </summary>
+        public static string DiaryWidgetActionLog {
+            get {
+                return ResourceManager.GetString("DiaryWidgetActionLog", resourceCulture);
+            }
+        }
     }
 }

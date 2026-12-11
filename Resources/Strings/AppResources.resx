@@ -1490,4 +1490,22 @@
   <data name="WidgetDefaultDescription" xml:space="preserve">
     <value>Kachel</value>
   </data>
+  <data name="DiaryWidgetAccessibleFormat" xml:space="preserve">
+    <value>Tagebuch, {0}: {1}</value>
+  </data>
+  <data name="DiaryWidgetHint" xml:space="preserve">
+    <value>Tippen öffnet das Tagebuch. Wischen nach links oder rechts blättert durch die Tage.</value>
+  </data>
+  <data name="DiaryWidgetActionsTitle" xml:space="preserve">
+    <value>Tagebuch</value>
+  </data>
+  <data name="DiaryWidgetActionToday" xml:space="preserve">
+    <value>Zurück zu heute</value>
+  </data>
+  <data name="DiaryWidgetActionOpen" xml:space="preserve">
+    <value>Ganzes Tagebuch öffnen</value>
+  </data>
+  <data name="DiaryWidgetActionLog" xml:space="preserve">
+    <value>Etwas eintragen</value>
+  </data>
 </root>

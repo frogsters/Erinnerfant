@@ -48,6 +48,24 @@
                     </Grid>
                 </Border>
 
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                     IsVisible="{Binding HasSuggestions}">
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.ListDetailSuggestionsHint}" />
+                    <FlexLayout Wrap="Wrap"
+                                AlignItems="Start"
+                                BindableLayout.ItemsSource="{Binding Suggestions}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ItemSuggestionViewModel">
+                                <Button Style="{StaticResource SuggestionChipButton}"
+                                        Text="{Binding Text}"
+                                        SemanticProperties.Description="{Binding AccessibleName}"
+                                        Command="{Binding SelectCommand}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+
                 <Button Text="{x:Static strings:AppResources.ListDetailAddButton}"
                         Command="{Binding AddItemCommand}" />
             </VerticalStackLayout>

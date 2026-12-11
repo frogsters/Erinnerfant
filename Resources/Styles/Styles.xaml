@@ -199,6 +199,20 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Tappable entry suggestion below a text input. -->
+    <Style x:Key="SuggestionChipButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="BorderColor" Value="{DynamicResource Primary}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="Margin" Value="0,0,8,8" />
+    </Style>
+
     <Style x:Key="PinKeyButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
         <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />

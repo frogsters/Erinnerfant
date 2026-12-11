@@ -16,7 +16,10 @@ namespace Erinnerfant.Platforms.Android.Services;
 /// </summary>
 public sealed class AndroidCallNotificationService : ICallNotificationService
 {
-    private const string ChannelId = "call_notes";
+    /// <summary>Versioned, as Android keeps the sound of an existing channel; v2 carries the elephant trumpet (issue #33).</summary>
+    private const string ChannelId = "call_notes_v2";
+
+    private const string LegacyChannelId = "call_notes";
 
     private readonly ILogger<AndroidCallNotificationService> _logger;
 
@@ -67,6 +70,7 @@ public sealed class AndroidCallNotificationService : ICallNotificationService
             .SetStyle(new NotificationCompat.BigTextStyle().BigText(text))!
             .SetPriority(NotificationCompat.PriorityHigh)!
             .SetCategory(NotificationCompat.CategoryReminder)!
+            .SetSound(AndroidAppTone.Uri)!
             .SetAutoCancel(true)!
             .SetContentIntent(openNote)!
             .AddAction(Resource.Drawable.ic_stat_call_note, AppResources.CallNoteAskButton, openNote)!
@@ -94,6 +98,8 @@ public sealed class AndroidCallNotificationService : ICallNotificationService
         {
             Description = AppResources.CallNotificationChannelDescription
         };
+        AndroidAppTone.ApplyTo(channel);
         Manager.CreateNotificationChannel(channel);
+        Manager.DeleteNotificationChannel(LegacyChannelId);
     }
 }

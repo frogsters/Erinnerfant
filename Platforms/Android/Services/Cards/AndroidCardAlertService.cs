@@ -1,35 +1,39 @@
 using Android.App;
 using Android.Content;
-using Android.Media;
 using AndroidX.Core.App;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Cards;
+using Erinnerfant.Services.Notifications;
 using Microsoft.Extensions.Logging;
 using AndroidApplication = Android.App.Application;
-using AndroidUri = Android.Net.Uri;
 
 namespace Erinnerfant.Platforms.Android.Services.Cards;
 
 /// <summary>
-/// <see cref="ICardAlertService"/> on Android: the deep tone of <c>Resources/raw/card_alert.wav</c> at full player
-/// volume in the foreground, and in the background a notification in the dedicated high-importance channel
-/// <see cref="ChannelId"/> with the same tone and vibration.
+/// <see cref="ICardAlertService"/> on Android: the elephant trumpet of <see cref="IAppTonePlayer"/> in the foreground, and
+/// in the background a notification in the dedicated high-importance channel <see cref="ChannelId"/> with the same tone
+/// and vibration (issues #24, #33).
 /// </summary>
 public sealed class AndroidCardAlertService : ICardAlertService
 {
     /// <summary>Id of the notification channel of the proactive cards.</summary>
-    public const string ChannelId = "proactive_cards";
+    /// <remarks>Versioned, as Android keeps the sound of an existing channel; v2 carries the elephant trumpet (issue #33).</remarks>
+    public const string ChannelId = "proactive_cards_v2";
+
+    private const string LegacyChannelId = "proactive_cards";
 
     private static readonly long[] VibrationPattern = [0, 600, 250, 600];
 
+    private readonly IAppTonePlayer _tones;
     private readonly ILogger<AndroidCardAlertService> _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AndroidCardAlertService"/> class.
     /// </summary>
-    public AndroidCardAlertService(ILogger<AndroidCardAlertService> logger)
+    public AndroidCardAlertService(IAppTonePlayer tones, ILogger<AndroidCardAlertService> logger)
     {
+        _tones = tones;
         _logger = logger;
     }
 
@@ -37,14 +41,6 @@ public sealed class AndroidCardAlertService : ICardAlertService
 
     private static NotificationManagerCompat Manager =>
         NotificationManagerCompat.From(AppContext) ?? throw new InvalidOperationException("The notification manager is unavailable.");
-
-    private static AndroidUri ToneUri =>
-        AndroidUri.Parse($"{ContentResolver.SchemeAndroidResource}://{AppContext.PackageName}/{Resource.Raw.card_alert}")!;
-
-    private static AudioAttributes ToneAttributes => new AudioAttributes.Builder()
-        .SetUsage(AudioUsageKind.Notification)!
-        .SetContentType(AudioContentType.Sonification)!
-        .Build()!;
 
     /// <inheritdoc />
     public bool IsAppInForeground
@@ -58,21 +54,10 @@ public sealed class AndroidCardAlertService : ICardAlertService
     }
 
     /// <inheritdoc />
-    public Task PlayToneAsync(CancellationToken cancellationToken = default)
+    public async Task PlayToneAsync(CancellationToken cancellationToken = default)
     {
-        cancellationToken.ThrowIfCancellationRequested();
-        var sessionId = ((AudioManager?)AppContext.GetSystemService(Context.AudioService))?.GenerateAudioSessionId() ?? 0;
-        var player = MediaPlayer.Create(AppContext, Resource.Raw.card_alert, ToneAttributes, sessionId);
-        if (player is null)
-        {
-            _logger.LogWarning("The card tone could not be prepared");
-            return Task.CompletedTask;
-        }
-
-        player.SetVolume(1f, 1f);
-        player.Completion += (_, _) => player.Release();
-        player.Start();
-        return Task.CompletedTask;
+        var result = await _tones.PlayStartToneAsync(cancellationToken).ConfigureAwait(false);
+        _logger.LogDebug("Card tone: {Result}", result);
     }
 
     /// <inheritdoc />
@@ -106,7 +91,7 @@ public sealed class AndroidCardAlertService : ICardAlertService
             .SetPriority(NotificationCompat.PriorityMax)!
             .SetCategory(NotificationCompat.CategoryReminder)!
             .SetVisibility(NotificationCompat.VisibilityPublic)!
-            .SetSound(ToneUri)!
+            .SetSound(AndroidAppTone.Uri)!
             .SetVibrate(VibrationPattern)!
             .SetAutoCancel(true)!
             .SetContentIntent(open)!
@@ -134,9 +119,10 @@ public sealed class AndroidCardAlertService : ICardAlertService
             Description = AppResources.CardNotificationChannelDescription,
             LockscreenVisibility = NotificationVisibility.Public
         };
-        channel.SetSound(ToneUri, ToneAttributes);
+        AndroidAppTone.ApplyTo(channel);
         channel.EnableVibration(true);
         channel.SetVibrationPattern(VibrationPattern);
         Manager.CreateNotificationChannel(channel);
+        Manager.DeleteNotificationChannel(LegacyChannelId);
     }
 }

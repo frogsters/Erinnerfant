@@ -1,113 +1,73 @@
-using System.Globalization;
-using Erinnerfant.Models;
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
-using Erinnerfant.Services.Accessibility;
-using Erinnerfant.Services.Settings;
-using Erinnerfant.Services.Theming;
+using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model for the appearance settings (theme, contrast, colors, text size).
-/// Changes are saved immediately and applied live by the theme service.
+/// View model of the settings start page: one compact tile per settings area. Areas of disabled features
+/// are hidden, and every area opens only while the admin tier is unlocked.
 /// </summary>
-public class SettingsViewModel : ViewModelBase
+public partial class SettingsViewModel : AdminViewModelBase
 {
-    private readonly ISettingsService _settings;
+    private readonly IFeatureFlagService _features;
+    private readonly INavigationService _navigation;
+    private readonly IReadOnlyList<SettingsTileViewModel> _allTiles;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SettingsViewModel"/> class.
     /// </summary>
     public SettingsViewModel(
-        ISettingsService settings,
-        IDynamicColorProvider dynamicColors,
-        ISystemAccessibilityService accessibility,
+        IAdminSessionService adminSession,
+        IFeatureFlagService features,
+        INavigationService navigation,
         ILogger<SettingsViewModel> logger)
-        : base(logger)
+        : base(adminSession, logger)
     {
-        _settings = settings;
-        var current = settings.Current;
-        var system = accessibility.Current;
-
-        SystemFontHint = system.IsFontEnlarged
-            ? string.Format(CultureInfo.CurrentCulture, AppResources.SettingsSystemFontHintFormat, system.FontScale)
-            : null;
-
-        var groups = new List<ChoiceGroupViewModel>
+        _features = features;
+        _navigation = navigation;
+        _allTiles = new[]
         {
-            new(
-                AppResources.SettingsThemeTitle,
-                current.Theme,
-                new Choice[]
-                {
-                    new(AppResources.ThemeSystem, ThemeMode.System),
-                    new(AppResources.ThemeLight, ThemeMode.Light),
-                    new(AppResources.ThemeDark, ThemeMode.Dark)
-                },
-                value => Save(s => s with { Theme = (ThemeMode)value })),
-            new(
-                AppResources.SettingsContrastTitle,
-                current.Contrast,
-                new Choice[]
-                {
-                    new(AppResources.ContrastSystem, ContrastMode.System),
-                    new(AppResources.ContrastNormal, ContrastMode.Normal),
-                    new(AppResources.ContrastHigh, ContrastMode.High)
-                },
-                value => Save(s => s with { Contrast = (ContrastMode)value }))
+            Tile(Routes.AppearanceSettings, AppResources.SettingsTileAppearance, AppResources.SettingsTileAppearanceHint, Icons.Settings),
+            Tile(Routes.SecuritySettings, AppResources.SettingsTileSecurity, AppResources.SettingsTileSecurityHint, Icons.Security),
+            Tile(Routes.EmergencySettings, AppResources.SettingsTileEmergency, AppResources.SettingsTileEmergencyHint, Icons.Emergency),
+            Tile(Routes.Contacts, AppResources.SettingsTileContacts, AppResources.SettingsTileContactsHint, Icons.Contacts),
+            Tile(Routes.Places, AppResources.SettingsTilePlaces, AppResources.SettingsTilePlacesHint, Icons.Place),
+            Tile(Routes.FeatureSettings, AppResources.SettingsTileFeatures, AppResources.SettingsTileFeaturesHint, Icons.Features),
+            Tile(Routes.Setup, AppResources.SettingsTileSetup, AppResources.SettingsTileSetupHint, Icons.Setup)
         };
-
-        // The color choice only exists where Material You does (Android 12+).
-        if (dynamicColors.IsSupported)
-        {
-            groups.Add(new(
-                AppResources.SettingsColorsTitle,
-                current.UseDynamicColors,
-                new Choice[]
-                {
-                    new(AppResources.ColorsDynamic, true),
-                    new(AppResources.ColorsErinnerfant, false)
-                },
-                value => Save(s => s with { UseDynamicColors = (bool)value }),
-                AppResources.SettingsColorsHint));
-        }
-
-        groups.Add(new(
-            AppResources.SettingsTextScaleTitle,
-            current.TextScale,
-            new Choice[]
-            {
-                new(AppResources.TextScaleExtraSmall, TextScale.ExtraSmall),
-                new(AppResources.TextScaleSmall, TextScale.Small),
-                new(AppResources.TextScaleNormal, TextScale.Normal),
-                new(AppResources.TextScaleLarge, TextScale.Large),
-                new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge)
-            },
-            value => Save(s => s with { TextScale = (TextScale)value })));
-
-        Groups = groups;
     }
 
-    /// <summary>Gets the settings groups shown on the page.</summary>
-    public IReadOnlyList<ChoiceGroupViewModel> Groups { get; }
+    /// <summary>Gets the tiles of the available settings areas.</summary>
+    public ObservableCollection<SettingsTileViewModel> Tiles { get; } = new();
 
-    /// <summary>Gets the note about an enlarged system font, or <c>null</c> if the system font is not enlarged.</summary>
-    public string? SystemFontHint { get; }
-
-    /// <summary>Gets whether <see cref="SystemFontHint"/> is shown.</summary>
-    public bool HasSystemFontHint => SystemFontHint is not null;
-
-    private void Save(Func<AppSettings, AppSettings> change)
+    /// <summary>Shows the tiles of all areas whose feature is enabled; called whenever the page appears.</summary>
+    [RelayCommand]
+    private void Load()
     {
+        ErrorMessage = null;
         try
         {
-            _settings.Save(change(_settings.Current));
+            Tiles.Clear();
+            foreach (var tile in _allTiles.Where(t => FeatureRoutes.IsAvailable(t.Route, _features)))
+            {
+                Tiles.Add(tile);
+            }
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Saving settings failed");
+            Logger.LogError(ex, "Loading the settings areas failed");
             ErrorMessage = AppResources.ErrorGeneric;
         }
     }
+
+    private SettingsTileViewModel Tile(string route, string title, string description, string glyph) =>
+        new(route, title, description, glyph, OpenAsync);
+
+    private Task OpenAsync(string route) => RunAdminAsync(() => _navigation.PushAsync(route), nameof(OpenAsync));
 }

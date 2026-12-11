@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Xml.Linq;
 
 namespace Erinnerfant.Tests;
@@ -7,6 +8,7 @@ public class AccessibilityMarkupTests
 {
     private const string HeadingLevel = "SemanticProperties.HeadingLevel";
     private const string Description = "SemanticProperties.Description";
+    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
 
     public static TheoryData<string> MarkupFiles => new(
         new[] { "Views", "Controls" }
@@ -49,6 +51,7 @@ public class AccessibilityMarkupTests
     [InlineData("ListItemBorder")]
     [InlineData("OptionBorder")]
     [InlineData("NavItemBorder")]
+    [InlineData("SettingsTileBorder")]
     public void TextTargets_GrowWithTheTextInsteadOfClipping(string style)
     {
         var setters = XamlStyles.Find(style).Elements().Where(e => e.Name.LocalName == "Setter")
@@ -68,6 +71,17 @@ public class AccessibilityMarkupTests
         Assert.False(setters.ContainsKey("WidthRequest"));
         Assert.Equal("{StaticResource ButtonMinHeight}", setters["MinimumHeightRequest"]);
         Assert.Equal("{StaticResource ButtonMinHeight}", setters["MinimumWidthRequest"]);
+    }
+
+    [Fact]
+    public void SettingsTiles_KeepATouchTargetOfAtLeast48()
+    {
+        var styles = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Root!;
+        var minHeight = styles.Elements().Single(e => (string?)e.Attribute(X + "Key") == "SettingsTileMinHeight");
+
+        Assert.True(double.Parse(minHeight.Value, CultureInfo.InvariantCulture) >= 48);
+        Assert.Equal("{StaticResource SettingsTileMinHeight}", XamlStyles.Find("SettingsTileBorder").Elements()
+            .Single(e => (string?)e.Attribute("Property") == "MinimumHeightRequest").Attribute("Value")!.Value);
     }
 
     private static IEnumerable<XElement> Elements(string file, string name) =>

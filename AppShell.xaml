@@ -35,33 +35,8 @@
         Route="{x:Static services:Routes.CallLog}" />
 
     <ShellContent
-        Title="{x:Static strings:AppResources.NavSetup}"
-        ContentTemplate="{DataTemplate views:SetupPage}"
-        Route="{x:Static services:Routes.Setup}" />
-
-    <ShellContent
         Title="{x:Static strings:AppResources.NavSettings}"
         ContentTemplate="{DataTemplate views:SettingsPage}"
         Route="{x:Static services:Routes.Settings}" />
-
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavSecurity}"
-        ContentTemplate="{DataTemplate views:SecuritySettingsPage}"
-        Route="{x:Static services:Routes.SecuritySettings}" />
-
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavPlaces}"
-        ContentTemplate="{DataTemplate views:PlacesPage}"
-        Route="{x:Static services:Routes.Places}" />
-
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavContacts}"
-        ContentTemplate="{DataTemplate views:ContactsPage}"
-        Route="{x:Static services:Routes.Contacts}" />
-
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavFeatures}"
-        ContentTemplate="{DataTemplate views:FeatureSettingsPage}"
-        Route="{x:Static services:Routes.FeatureSettings}" />
 
 </Shell>

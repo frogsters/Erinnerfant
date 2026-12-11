@@ -3,7 +3,7 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Page for choosing theme, contrast, colors and text size.
+/// Settings start page with a compact tile per settings area (admin tier).
 /// </summary>
 public partial class SettingsPage : ContentPage
 {
@@ -14,5 +14,15 @@ public partial class SettingsPage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
+    }
+
+    /// <inheritdoc />
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (BindingContext is SettingsViewModel vm)
+        {
+            vm.LoadCommand.Execute(null);
+        }
     }
 }

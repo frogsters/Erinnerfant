@@ -101,15 +101,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Einrichten.
-        /// </summary>
-        public static string NavSetup {
-            get {
-                return ResourceManager.GetString("NavSetup", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Guten Tag.
         /// </summary>
         public static string MainGreeting {
@@ -403,6 +394,168 @@ namespace Erinnerfant.Resources.Strings {
         public static string SettingsTitle {
             get {
                 return ResourceManager.GetString("SettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung.
+        /// </summary>
+        public static string AppearanceSettingsTitle {
+            get {
+                return ResourceManager.GetString("AppearanceSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einstellungen.
+        /// </summary>
+        public static string SettingsHeadline {
+            get {
+                return ResourceManager.GetString("SettingsHeadline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wähle einen Bereich aus..
+        /// </summary>
+        public static string SettingsIntro {
+            get {
+                return ResourceManager.GetString("SettingsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung.
+        /// </summary>
+        public static string SettingsTileAppearance {
+            get {
+                return ResourceManager.GetString("SettingsTileAppearance", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Farben, Kontrast, Schrift.
+        /// </summary>
+        public static string SettingsTileAppearanceHint {
+            get {
+                return ResourceManager.GetString("SettingsTileAppearanceHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einrichtung.
+        /// </summary>
+        public static string SettingsTileSetup {
+            get {
+                return ResourceManager.GetString("SettingsTileSetup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name der Hauptperson.
+        /// </summary>
+        public static string SettingsTileSetupHint {
+            get {
+                return ResourceManager.GetString("SettingsTileSetupHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to PIN &amp; Personen.
+        /// </summary>
+        public static string SettingsTileSecurity {
+            get {
+                return ResourceManager.GetString("SettingsTileSecurity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to PINs, Fingerabdruck, Rollen.
+        /// </summary>
+        public static string SettingsTileSecurityHint {
+            get {
+                return ResourceManager.GetString("SettingsTileSecurityHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Notfall.
+        /// </summary>
+        public static string SettingsTileEmergency {
+            get {
+                return ResourceManager.GetString("SettingsTileEmergency", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe-Knopf und Notfallkontakt.
+        /// </summary>
+        public static string SettingsTileEmergencyHint {
+            get {
+                return ResourceManager.GetString("SettingsTileEmergencyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte.
+        /// </summary>
+        public static string SettingsTilePlaces {
+            get {
+                return ResourceManager.GetString("SettingsTilePlaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte, Autos, Standort.
+        /// </summary>
+        public static string SettingsTilePlacesHint {
+            get {
+                return ResourceManager.GetString("SettingsTilePlacesHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte.
+        /// </summary>
+        public static string SettingsTileContacts {
+            get {
+                return ResourceManager.GetString("SettingsTileContacts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gruppen und Wichtigkeit.
+        /// </summary>
+        public static string SettingsTileContactsHint {
+            get {
+                return ResourceManager.GetString("SettingsTileContactsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Funktionen.
+        /// </summary>
+        public static string SettingsTileFeatures {
+            get {
+                return ResourceManager.GetString("SettingsTileFeatures", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Pakete ein- und ausschalten.
+        /// </summary>
+        public static string SettingsTileFeaturesHint {
+            get {
+                return ResourceManager.GetString("SettingsTileFeaturesHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1}.
+        /// </summary>
+        public static string SettingsTileAccessibleNameFormat {
+            get {
+                return ResourceManager.GetString("SettingsTileAccessibleNameFormat", resourceCulture);
             }
         }
 
@@ -1219,15 +1372,6 @@ namespace Erinnerfant.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Sicherheit &amp; PIN.
         /// </summary>
-        public static string NavSecurity {
-            get {
-                return ResourceManager.GetString("NavSecurity", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Sicherheit &amp; PIN.
-        /// </summary>
         public static string SecurityTitle {
             get {
                 return ResourceManager.GetString("SecurityTitle", resourceCulture);
@@ -1582,15 +1726,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string PersonPrimaryCannotDelete {
             get {
                 return ResourceManager.GetString("PersonPrimaryCannotDelete", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Funktionen.
-        /// </summary>
-        public static string NavFeatures {
-            get {
-                return ResourceManager.GetString("NavFeatures", resourceCulture);
             }
         }
 
@@ -2356,15 +2491,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string PlaceTrackingNotificationText {
             get {
                 return ResourceManager.GetString("PlaceTrackingNotificationText", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Orte.
-        /// </summary>
-        public static string NavPlaces {
-            get {
-                return ResourceManager.GetString("NavPlaces", resourceCulture);
             }
         }
 
@@ -3175,15 +3301,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string ContactReminderSinceLongTime {
             get {
                 return ResourceManager.GetString("ContactReminderSinceLongTime", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Kontakte.
-        /// </summary>
-        public static string NavContacts {
-            get {
-                return ResourceManager.GetString("NavContacts", resourceCulture);
             }
         }
 

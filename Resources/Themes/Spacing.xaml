@@ -23,5 +23,8 @@
     <Thickness x:Key="OptionPadding">16,6</Thickness>
     <Thickness x:Key="InputPadding">16,4</Thickness>
     <Thickness x:Key="ButtonPadding">20,10</Thickness>
+    <Thickness x:Key="TilePadding">12</Thickness>
+    <!-- Half the gap between two tiles; every tile is surrounded by it. -->
+    <Thickness x:Key="TileGutter">4</Thickness>
 
 </ResourceDictionary>

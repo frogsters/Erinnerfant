@@ -14,11 +14,17 @@ public static class Routes
     /// <summary>Upcoming appointments.</summary>
     public const string Appointments = "AppointmentPage";
 
-    /// <summary>Initial setup.</summary>
+    /// <summary>Sub-page of the settings for the initial setup (admin tier).</summary>
     public const string Setup = "SetupPage";
 
-    /// <summary>Appearance settings.</summary>
+    /// <summary>Settings start page with one tile per settings area (admin tier).</summary>
     public const string Settings = "SettingsPage";
+
+    /// <summary>Sub-page for theme, contrast, colors and text size (admin tier).</summary>
+    public const string AppearanceSettings = "AppearanceSettingsPage";
+
+    /// <summary>Location of the initial setup below the settings start page, for <see cref="INavigationService.GoToAsync"/>.</summary>
+    public const string SettingsSetup = Settings + "/" + Setup;
 
     /// <summary>Overview of the active lists.</summary>
     public const string Lists = "ListsPage";
@@ -32,7 +38,7 @@ public static class Routes
     /// <summary>Sub-page for entering or setting a four-digit PIN.</summary>
     public const string PinEntry = "PinEntryPage";
 
-    /// <summary>Security settings: PINs, biometrics and people with roles (admin tier).</summary>
+    /// <summary>Sub-page of the settings for PINs, biometrics and people with roles (admin tier).</summary>
     public const string SecuritySettings = "SecuritySettingsPage";
 
     /// <summary>Sub-page adding or editing one person (admin tier).</summary>
@@ -41,7 +47,7 @@ public static class Routes
     /// <summary>Sub-page setting up the help button and the first emergency contact (admin tier).</summary>
     public const string EmergencySettings = "EmergencySettingsPage";
 
-    /// <summary>Feature packages and individual features switched per installation (admin tier).</summary>
+    /// <summary>Sub-page of the settings switching feature packages and individual features (admin tier).</summary>
     public const string FeatureSettings = "FeatureSettingsPage";
 
     /// <summary>Recent phone calls and manual call entry.</summary>
@@ -50,7 +56,7 @@ public static class Routes
     /// <summary>Sub-page capturing what a phone call was about.</summary>
     public const string CallNote = "CallNotePage";
 
-    /// <summary>Places, suggestions, vehicle and location tracking settings (admin tier).</summary>
+    /// <summary>Sub-page of the settings for places, suggestions, vehicles and location tracking (admin tier).</summary>
     public const string Places = "PlacesPage";
 
     /// <summary>Sub-page adding or editing one place (admin tier).</summary>
@@ -59,7 +65,7 @@ public static class Routes
     /// <summary>Sub-page adding or editing one vehicle of the household (admin tier).</summary>
     public const string VehicleEdit = "VehicleEditPage";
 
-    /// <summary>Contact groups with importance ratings and the address book sync (admin tier).</summary>
+    /// <summary>Sub-page of the settings for contact groups, importance ratings and the address book sync (admin tier).</summary>
     public const string Contacts = "ContactsPage";
 
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>

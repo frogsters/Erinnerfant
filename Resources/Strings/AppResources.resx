@@ -56,9 +56,6 @@
   <data name="NavAppointments" xml:space="preserve">
     <value>Termine</value>
   </data>
-  <data name="NavSetup" xml:space="preserve">
-    <value>Einrichten</value>
-  </data>
   <data name="MainGreeting" xml:space="preserve">
     <value>Guten Tag</value>
   </data>
@@ -157,6 +154,60 @@
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Einstellungen</value>
+  </data>
+  <data name="AppearanceSettingsTitle" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="SettingsHeadline" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="SettingsIntro" xml:space="preserve">
+    <value>Wähle einen Bereich aus.</value>
+  </data>
+  <data name="SettingsTileAppearance" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="SettingsTileAppearanceHint" xml:space="preserve">
+    <value>Farben, Kontrast, Schrift</value>
+  </data>
+  <data name="SettingsTileSetup" xml:space="preserve">
+    <value>Einrichtung</value>
+  </data>
+  <data name="SettingsTileSetupHint" xml:space="preserve">
+    <value>Name der Hauptperson</value>
+  </data>
+  <data name="SettingsTileSecurity" xml:space="preserve">
+    <value>PIN &amp; Personen</value>
+  </data>
+  <data name="SettingsTileSecurityHint" xml:space="preserve">
+    <value>PINs, Fingerabdruck, Rollen</value>
+  </data>
+  <data name="SettingsTileEmergency" xml:space="preserve">
+    <value>Notfall</value>
+  </data>
+  <data name="SettingsTileEmergencyHint" xml:space="preserve">
+    <value>Hilfe-Knopf und Notfallkontakt</value>
+  </data>
+  <data name="SettingsTilePlaces" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="SettingsTilePlacesHint" xml:space="preserve">
+    <value>Orte, Autos, Standort</value>
+  </data>
+  <data name="SettingsTileContacts" xml:space="preserve">
+    <value>Kontakte</value>
+  </data>
+  <data name="SettingsTileContactsHint" xml:space="preserve">
+    <value>Gruppen und Wichtigkeit</value>
+  </data>
+  <data name="SettingsTileFeatures" xml:space="preserve">
+    <value>Funktionen</value>
+  </data>
+  <data name="SettingsTileFeaturesHint" xml:space="preserve">
+    <value>Pakete ein- und ausschalten</value>
+  </data>
+  <data name="SettingsTileAccessibleNameFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
   </data>
   <data name="SettingsThemeTitle" xml:space="preserve">
     <value>Darstellung</value>
@@ -428,9 +479,6 @@
   <data name="NavCaregiverModeActive" xml:space="preserve">
     <value>Betreuer-Modus aktiv</value>
   </data>
-  <data name="NavSecurity" xml:space="preserve">
-    <value>Sicherheit &amp; PIN</value>
-  </data>
   <data name="SecurityTitle" xml:space="preserve">
     <value>Sicherheit &amp; PIN</value>
   </data>
@@ -550,9 +598,6 @@
   </data>
   <data name="PersonPrimaryCannotDelete" xml:space="preserve">
     <value>Der Hauptnutzer kann nicht gelöscht werden.</value>
-  </data>
-  <data name="NavFeatures" xml:space="preserve">
-    <value>Funktionen</value>
   </data>
   <data name="FeaturesTitle" xml:space="preserve">
     <value>Funktionen</value>
@@ -808,9 +853,6 @@
   </data>
   <data name="PlaceTrackingNotificationText" xml:space="preserve">
     <value>Erinnerfant merkt sich, an welchen Orten Sie waren.</value>
-  </data>
-  <data name="NavPlaces" xml:space="preserve">
-    <value>Orte</value>
   </data>
   <data name="PlacesTitle" xml:space="preserve">
     <value>Orte</value>
@@ -1081,9 +1123,6 @@
   </data>
   <data name="ContactReminderSinceLongTime" xml:space="preserve">
     <value>längerer Zeit</value>
-  </data>
-  <data name="NavContacts" xml:space="preserve">
-    <value>Kontakte</value>
   </data>
   <data name="ContactsTitle" xml:space="preserve">
     <value>Kontaktgruppen</value>

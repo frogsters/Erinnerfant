@@ -1,0 +1,113 @@
+using System.Globalization;
+using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Accessibility;
+using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
+using Microsoft.Extensions.Logging;
+
+namespace Erinnerfant.ViewModels;
+
+/// <summary>
+/// View model for the appearance settings (theme, contrast, colors, text size).
+/// Changes are saved immediately and applied live by the theme service.
+/// </summary>
+public class AppearanceSettingsViewModel : ViewModelBase
+{
+    private readonly ISettingsService _settings;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="AppearanceSettingsViewModel"/> class.
+    /// </summary>
+    public AppearanceSettingsViewModel(
+        ISettingsService settings,
+        IDynamicColorProvider dynamicColors,
+        ISystemAccessibilityService accessibility,
+        ILogger<AppearanceSettingsViewModel> logger)
+        : base(logger)
+    {
+        _settings = settings;
+        var current = settings.Current;
+        var system = accessibility.Current;
+
+        SystemFontHint = system.IsFontEnlarged
+            ? string.Format(CultureInfo.CurrentCulture, AppResources.SettingsSystemFontHintFormat, system.FontScale)
+            : null;
+
+        var groups = new List<ChoiceGroupViewModel>
+        {
+            new(
+                AppResources.SettingsThemeTitle,
+                current.Theme,
+                new Choice[]
+                {
+                    new(AppResources.ThemeSystem, ThemeMode.System),
+                    new(AppResources.ThemeLight, ThemeMode.Light),
+                    new(AppResources.ThemeDark, ThemeMode.Dark)
+                },
+                value => Save(s => s with { Theme = (ThemeMode)value })),
+            new(
+                AppResources.SettingsContrastTitle,
+                current.Contrast,
+                new Choice[]
+                {
+                    new(AppResources.ContrastSystem, ContrastMode.System),
+                    new(AppResources.ContrastNormal, ContrastMode.Normal),
+                    new(AppResources.ContrastHigh, ContrastMode.High)
+                },
+                value => Save(s => s with { Contrast = (ContrastMode)value }))
+        };
+
+        // The color choice only exists where Material You does (Android 12+).
+        if (dynamicColors.IsSupported)
+        {
+            groups.Add(new(
+                AppResources.SettingsColorsTitle,
+                current.UseDynamicColors,
+                new Choice[]
+                {
+                    new(AppResources.ColorsDynamic, true),
+                    new(AppResources.ColorsErinnerfant, false)
+                },
+                value => Save(s => s with { UseDynamicColors = (bool)value }),
+                AppResources.SettingsColorsHint));
+        }
+
+        groups.Add(new(
+            AppResources.SettingsTextScaleTitle,
+            current.TextScale,
+            new Choice[]
+            {
+                new(AppResources.TextScaleExtraSmall, TextScale.ExtraSmall),
+                new(AppResources.TextScaleSmall, TextScale.Small),
+                new(AppResources.TextScaleNormal, TextScale.Normal),
+                new(AppResources.TextScaleLarge, TextScale.Large),
+                new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge)
+            },
+            value => Save(s => s with { TextScale = (TextScale)value })));
+
+        Groups = groups;
+    }
+
+    /// <summary>Gets the settings groups shown on the page.</summary>
+    public IReadOnlyList<ChoiceGroupViewModel> Groups { get; }
+
+    /// <summary>Gets the note about an enlarged system font, or <c>null</c> if the system font is not enlarged.</summary>
+    public string? SystemFontHint { get; }
+
+    /// <summary>Gets whether <see cref="SystemFontHint"/> is shown.</summary>
+    public bool HasSystemFontHint => SystemFontHint is not null;
+
+    private void Save(Func<AppSettings, AppSettings> change)
+    {
+        try
+        {
+            _settings.Save(change(_settings.Current));
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Saving settings failed");
+            ErrorMessage = AppResources.ErrorGeneric;
+        }
+    }
+}

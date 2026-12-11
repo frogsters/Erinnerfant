@@ -5,8 +5,10 @@ namespace Erinnerfant.Services;
 /// </summary>
 public interface INavigationService
 {
-    /// <summary>Navigates to the top-level page registered under <paramref name="route"/>.</summary>
-    /// <param name="route">One of the top-level <see cref="Routes"/> constants.</param>
+    /// <summary>Navigates to the top-level page registered under <paramref name="route"/>, replacing the page stack.</summary>
+    /// <param name="route">
+    /// One of the top-level <see cref="Routes"/> constants, optionally followed by sub-pages such as <see cref="Routes.SettingsSetup"/>.
+    /// </param>
     Task GoToAsync(string route);
 
     /// <summary>Opens a sub-page on top of the current page.</summary>

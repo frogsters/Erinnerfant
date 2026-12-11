@@ -52,12 +52,8 @@ public partial class FlyoutViewModel : ObservableObject
         };
         _adminItems = new[]
         {
-            new NavigationItemViewModel(Routes.Settings, AppResources.NavSettings, Icons.Settings, navigation.GoToAsync),
-            new NavigationItemViewModel(Routes.Setup, AppResources.NavSetup, Icons.Setup, navigation.GoToAsync),
-            new NavigationItemViewModel(Routes.SecuritySettings, AppResources.NavSecurity, Icons.Security, navigation.GoToAsync),
-            new NavigationItemViewModel(Routes.Places, AppResources.NavPlaces, Icons.Place, navigation.GoToAsync),
-            new NavigationItemViewModel(Routes.Contacts, AppResources.NavContacts, Icons.Contacts, navigation.GoToAsync),
-            new NavigationItemViewModel(Routes.FeatureSettings, AppResources.NavFeatures, Icons.Features, navigation.GoToAsync)
+            // The settings areas are tiles of the settings start page.
+            new NavigationItemViewModel(Routes.Settings, AppResources.NavSettings, Icons.Settings, navigation.GoToAsync)
         };
 
         _adminSession.StateChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshItems);

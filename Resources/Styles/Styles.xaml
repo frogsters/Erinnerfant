@@ -16,6 +16,7 @@
     <!-- Touch targets and shapes (not user-scalable, so targets never shrink below 48) -->
     <x:Double x:Key="ButtonMinHeight">56</x:Double>
     <x:Double x:Key="EmergencyButtonMinHeight">72</x:Double>
+    <x:Double x:Key="SettingsTileMinHeight">96</x:Double>
     <x:Double x:Key="InputMinHeight">52</x:Double>
     <x:Double x:Key="CardCornerRadius">20</x:Double>
     <x:Double x:Key="CheckMarkSize">44</x:Double>
@@ -50,6 +51,15 @@
 
     <Style x:Key="ListLayout" TargetType="VerticalStackLayout">
         <Setter Property="Spacing" Value="{DynamicResource SpacingSM}" />
+    </Style>
+
+    <!-- Grid of equally wide tiles, e.g. the settings start page; each tile sets FlexLayout.Basis. -->
+    <Style x:Key="TileGridLayout" TargetType="FlexLayout">
+        <Setter Property="Direction" Value="Row" />
+        <Setter Property="Wrap" Value="Wrap" />
+        <Setter Property="AlignItems" Value="Stretch" />
+        <Setter Property="AlignContent" Value="Start" />
+        <Setter Property="JustifyContent" Value="Start" />
     </Style>
 
     <Style x:Key="TextGroupLayout" TargetType="VerticalStackLayout">
@@ -294,6 +304,12 @@
     <Style x:Key="ListItemBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="Padding" Value="{DynamicResource ListItemPadding}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+    </Style>
+
+    <!-- Compact keyword tile of the settings start page; the whole tile is the touch target. -->
+    <Style x:Key="SettingsTileBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Padding" Value="{DynamicResource TilePadding}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource SettingsTileMinHeight}" />
     </Style>
 
     <!-- Read-only line of the diary timeline: compact, as a day can have many entries. -->

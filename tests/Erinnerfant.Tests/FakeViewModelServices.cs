@@ -1,5 +1,11 @@
+using System.Diagnostics.CodeAnalysis;
+using Erinnerfant.Models;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Accessibility;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
 
 namespace Erinnerfant.Tests;
 
@@ -59,4 +65,66 @@ internal sealed class FakeDialogService : IDialogService
 
     public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) =>
         Task.FromResult<string?>(null);
+}
+
+internal sealed class FakeFeatureFlagService : IFeatureFlagService
+{
+    public HashSet<string> Disabled { get; } = new(StringComparer.Ordinal);
+
+    public event EventHandler? FlagsChanged
+    {
+        add { }
+        remove { }
+    }
+
+    public bool IsEnabled(string featureName) => !Disabled.Contains(featureName);
+
+    public bool IsPackageEnabled(string packageName) => true;
+
+    public IReadOnlyList<FeaturePackageState> GetPackages() => [];
+
+    public Task InitializeAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
+
+    public Task SetFeatureEnabledAsync(string featureName, bool isEnabled) => throw new NotSupportedException();
+
+    public Task SetPackageEnabledAsync(string packageName, bool isEnabled) => throw new NotSupportedException();
+}
+
+internal sealed class FakeSettingsService : ISettingsService
+{
+    public AppSettings Current { get; private set; } = new();
+
+    public event EventHandler<AppSettings>? Changed;
+
+    public void Save(AppSettings settings)
+    {
+        Current = settings;
+        Changed?.Invoke(this, settings);
+    }
+}
+
+internal sealed class FakeDynamicColorProvider : IDynamicColorProvider
+{
+    public bool IsSupported { get; set; }
+
+    public bool TryGetSeed([NotNullWhen(true)] out DynamicColorSeed? seed)
+    {
+        seed = null;
+        return false;
+    }
+}
+
+internal sealed class FakeSystemAccessibilityService : ISystemAccessibilityService
+{
+    public SystemAccessibilityState Current { get; set; } = SystemAccessibilityState.Default;
+
+    public event EventHandler<SystemAccessibilityState>? Changed
+    {
+        add { }
+        remove { }
+    }
+
+    public void Refresh()
+    {
+    }
 }

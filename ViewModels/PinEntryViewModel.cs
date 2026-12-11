@@ -68,7 +68,7 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
 
     /// <summary>Creates the navigation parameters that open the PIN entry.</summary>
     /// <param name="mode">Purpose of the entry.</param>
-    /// <param name="returnRoute">Top-level route opened after the admin tier has been unlocked.</param>
+    /// <param name="returnRoute">Top-level route, optionally with sub-pages, opened after the admin tier has been unlocked.</param>
     public static IDictionary<string, object> CreateParameters(PinEntryMode mode, string? returnRoute = null)
     {
         var parameters = new Dictionary<string, object> { [ModeParameter] = mode };
@@ -90,7 +90,7 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
 
     /// <summary>Sets the purpose of the entry and resets the input.</summary>
     /// <param name="mode">Purpose of the entry.</param>
-    /// <param name="returnRoute">Top-level route opened after the admin tier has been unlocked.</param>
+    /// <param name="returnRoute">Top-level route, optionally with sub-pages, opened after the admin tier has been unlocked.</param>
     public void Configure(PinEntryMode mode, string? returnRoute = null)
     {
         _mode = mode;

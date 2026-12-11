@@ -16,6 +16,15 @@ public partial class AppShell : Shell
     public AppShell(FlyoutViewModel flyout)
     {
         InitializeComponent();
+
+        // Every settings area is a sub-page of the settings start page, so the back button leads to its tiles.
+        Routing.RegisterRoute(Routes.AppearanceSettings, typeof(AppearanceSettingsPage));
+        Routing.RegisterRoute(Routes.Setup, typeof(SetupPage));
+        Routing.RegisterRoute(Routes.SecuritySettings, typeof(SecuritySettingsPage));
+        Routing.RegisterRoute(Routes.Places, typeof(PlacesPage));
+        Routing.RegisterRoute(Routes.Contacts, typeof(ContactsPage));
+        Routing.RegisterRoute(Routes.FeatureSettings, typeof(FeatureSettingsPage));
+
         Routing.RegisterRoute(Routes.CreateList, typeof(CreateListPage));
         Routing.RegisterRoute(Routes.ListDetail, typeof(ListDetailPage));
         Routing.RegisterRoute(Routes.PinEntry, typeof(PinEntryPage));

@@ -19,48 +19,47 @@
 
     <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource HeadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level1"
+                   Text="{x:Static strings:AppResources.SettingsHeadline}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.SettingsIntro}" />
+
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <!-- The preview keeps the app's own text size, as this page itself always uses the fixed settings size. -->
-            <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
-                    <Label FontSize="{DynamicResource AppTierFontSizeSubheadline}"
-                           FontAttributes="Bold"
-                           Text="{x:Static strings:AppResources.SettingsPreviewTitle}" />
-                    <Label FontSize="{DynamicResource AppTierFontSizeBody}"
-                           Text="{x:Static strings:AppResources.SettingsPreview}" />
-                </VerticalStackLayout>
-            </Border>
-
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.SettingsFixedTextScaleHint}" />
-
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{Binding SystemFontHint}"
-                   IsVisible="{Binding HasSystemFontHint}" />
-
-            <VerticalStackLayout Spacing="{DynamicResource SpacingL}"
-                                 BindableLayout.ItemsSource="{Binding Groups}">
+            <!-- Two tiles per row; tiles of one row share the height of the tallest. -->
+            <FlexLayout Style="{StaticResource TileGridLayout}"
+                        BindableLayout.ItemsSource="{Binding Tiles}">
                 <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="vm:ChoiceGroupViewModel">
-                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
-                            <Label Style="{StaticResource SubheadlineLabel}"
-                                   SemanticProperties.HeadingLevel="Level2"
-                                   Text="{Binding Title}" />
+                    <DataTemplate x:DataType="vm:SettingsTileViewModel">
+                        <ContentView FlexLayout.Basis="50%"
+                                     Padding="{DynamicResource TileGutter}">
+                            <Border Style="{StaticResource SettingsTileBorder}"
+                                    SemanticProperties.Description="{Binding AccessibleName}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                                </Border.GestureRecognizers>
 
-                            <Label Style="{StaticResource SecondaryLabel}"
-                                   Text="{Binding Hint}"
-                                   IsVisible="{Binding HasHint}" />
-
-                            <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                                 BindableLayout.ItemsSource="{Binding Options}"
-                                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
-                        </VerticalStackLayout>
+                                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                                    <Label Style="{StaticResource IconLabel}"
+                                           HorizontalOptions="Start"
+                                           Text="{Binding Glyph}" />
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           LineBreakMode="TailTruncation"
+                                           Text="{Binding Title}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           MaxLines="2"
+                                           LineBreakMode="TailTruncation"
+                                           Text="{Binding Description}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </ContentView>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
+            </FlexLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

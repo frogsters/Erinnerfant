@@ -71,7 +71,7 @@ public class SettingsTypographyTests
     public void AppearancePreview_ShowsTheAppWideTextSize()
     {
         var fontKeys = ThemeSizeResources.FontSizes().Keys.Select(SettingsTypography.GetAppTierKey).ToHashSet();
-        var previewSizes = LoadPage(Routes.Settings).Descendants()
+        var previewSizes = LoadPage(Routes.AppearanceSettings).Descendants()
             .Where(e => e.Name.LocalName == "Label")
             .Select(e => (string?)e.Attribute("FontSize"))
             .OfType<string>()

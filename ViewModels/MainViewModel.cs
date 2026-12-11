@@ -99,11 +99,11 @@ public partial class MainViewModel : ViewModelBase
             _setupOffered = true;
             if (_adminSession.IsAdminUnlocked)
             {
-                await _navigation.GoToAsync(Routes.Setup);
+                await _navigation.GoToAsync(Routes.SettingsSetup);
             }
             else
             {
-                await _navigation.PushAsync(Routes.PinEntry, PinEntryViewModel.CreateParameters(PinEntryMode.UnlockAdmin, Routes.Setup));
+                await _navigation.PushAsync(Routes.PinEntry, PinEntryViewModel.CreateParameters(PinEntryMode.UnlockAdmin, Routes.SettingsSetup));
             }
 
             return;

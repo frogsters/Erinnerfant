@@ -16,6 +16,7 @@ public partial class AppShell : Shell
     public AppShell(FlyoutViewModel flyout)
     {
         InitializeComponent();
+        Routing.RegisterRoute(Routes.CreateList, typeof(CreateListPage));
         Routing.RegisterRoute(Routes.ListDetail, typeof(ListDetailPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };

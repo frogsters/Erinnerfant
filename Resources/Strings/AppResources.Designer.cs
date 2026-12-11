@@ -873,5 +873,59 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ListNotFound", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neue Liste.
+        /// </summary>
+        public static string CreateListTitle {
+            get {
+                return ResourceManager.GetString("CreateListTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie soll die Liste heißen?.
+        /// </summary>
+        public static string CreateListNameQuestion {
+            get {
+                return ResourceManager.GetString("CreateListNameQuestion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to z. B. Einkauf Samstag.
+        /// </summary>
+        public static string CreateListNamePlaceholder {
+            get {
+                return ResourceManager.GetString("CreateListNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte gib der Liste zuerst einen Namen..
+        /// </summary>
+        public static string CreateListNameRequired {
+            get {
+                return ResourceManager.GetString("CreateListNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was für eine Liste ist das?.
+        /// </summary>
+        public static string CreateListTypeQuestion {
+            get {
+                return ResourceManager.GetString("CreateListTypeQuestion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Liste anlegen.
+        /// </summary>
+        public static string CreateListSaveButton {
+            get {
+                return ResourceManager.GetString("CreateListSaveButton", resourceCulture);
+            }
+        }
     }
 }

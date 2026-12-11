@@ -314,4 +314,22 @@
   <data name="ListNotFound" xml:space="preserve">
     <value>Diese Liste gibt es nicht mehr.</value>
   </data>
+  <data name="CreateListTitle" xml:space="preserve">
+    <value>Neue Liste</value>
+  </data>
+  <data name="CreateListNameQuestion" xml:space="preserve">
+    <value>Wie soll die Liste heißen?</value>
+  </data>
+  <data name="CreateListNamePlaceholder" xml:space="preserve">
+    <value>z. B. Einkauf Samstag</value>
+  </data>
+  <data name="CreateListNameRequired" xml:space="preserve">
+    <value>Bitte gib der Liste zuerst einen Namen.</value>
+  </data>
+  <data name="CreateListTypeQuestion" xml:space="preserve">
+    <value>Was für eine Liste ist das?</value>
+  </data>
+  <data name="CreateListSaveButton" xml:space="preserve">
+    <value>Liste anlegen</value>
+  </data>
 </root>

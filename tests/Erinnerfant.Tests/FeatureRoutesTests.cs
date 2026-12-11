@@ -23,6 +23,7 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
 
     [Theory]
     [InlineData(Routes.LogEvent, FeatureNames.DailyLog)]
+    [InlineData(Routes.Diary, FeatureNames.Diary)]
     [InlineData(Routes.Appointments, FeatureNames.Appointments)]
     [InlineData(Routes.Lists, FeatureNames.Lists)]
     [InlineData(Routes.ListDetail, FeatureNames.Lists)]
@@ -73,5 +74,17 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
         Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Contacts}", _features));
         Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Contacts}/{Routes.ContactEdit}?contactId=1", _features));
         Assert.True(FeatureRoutes.IsAvailable($"//{Routes.CallLog}", _features));
+    }
+
+    [Fact]
+    public async Task DisabledDiary_BlocksTheDiaryPageButNeverTheStartPage()
+    {
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Diary}?day=2026-12-10", _features));
+
+        await _features.SetFeatureEnabledAsync(FeatureNames.Diary, false);
+
+        Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Diary}", _features));
+        Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Diary}?day=2026-12-10", _features));
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Main}", _features));
     }
 }

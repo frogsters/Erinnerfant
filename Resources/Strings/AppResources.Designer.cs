@@ -4140,5 +4140,14 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("SecurityEmergencyButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch und Tages-Zusammenfassung.
+        /// </summary>
+        public static string FeatureDiaryTitle {
+            get {
+                return ResourceManager.GetString("FeatureDiaryTitle", resourceCulture);
+            }
+        }
     }
 }

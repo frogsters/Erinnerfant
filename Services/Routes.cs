@@ -5,8 +5,11 @@ namespace Erinnerfant.Services;
 /// </summary>
 public static class Routes
 {
-    /// <summary>Start page with the diary timeline and the main actions.</summary>
+    /// <summary>Start page (dashboard) with the main actions and the optional diary widget.</summary>
     public const string Main = "MainPage";
+
+    /// <summary>Standalone diary: the flat timeline of one day at a time, a main entry of the bottom navigation.</summary>
+    public const string Diary = "DiaryPage";
 
     /// <summary>Daily event log.</summary>
     public const string LogEvent = "LogEventPage";

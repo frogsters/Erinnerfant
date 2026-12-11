@@ -1403,4 +1403,7 @@
   <data name="SecurityEmergencyButton" xml:space="preserve">
     <value>Hilfe-Knopf einrichten</value>
   </data>
+  <data name="FeatureDiaryTitle" xml:space="preserve">
+    <value>Tagebuch und Tages-Zusammenfassung</value>
+  </data>
 </root>

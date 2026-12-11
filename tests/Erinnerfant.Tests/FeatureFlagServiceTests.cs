@@ -46,6 +46,7 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
 
     [Theory]
     [InlineData(FeatureNames.DailyLog)]
+    [InlineData(FeatureNames.Diary)]
     [InlineData(FeatureNames.Appointments)]
     [InlineData(FeatureNames.Lists)]
     [InlineData(FeatureNames.VoiceInput)]
@@ -237,6 +238,40 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
         Assert.True(reloaded.IsEnabled(FeatureNames.Contacts));
         var family = (await _db.Features.GetPackagesAsync()).Single(p => p.Name == FeaturePackageNames.Family);
         Assert.Contains(family.Features, f => f.Name == FeatureNames.Contacts && f.IsEnabled);
+    }
+
+    [Fact]
+    public async Task Initialize_AddsDiaryEnabledToADatabaseSeededBeforeIssue25()
+    {
+        var db = await _db.Provider.GetConnectionAsync();
+        await db.ExecuteAsync($"DELETE FROM {nameof(FeatureFlag)} WHERE Name = ?", FeatureNames.Diary);
+
+        using var reloaded = CreateService();
+        await reloaded.InitializeAsync();
+
+        Assert.True(reloaded.IsEnabled(FeatureNames.Diary));
+        var basePackage = (await _db.Features.GetPackagesAsync()).Single(p => p.Name == FeaturePackageNames.Base);
+        Assert.Contains(basePackage.Features, f => f.Name == FeatureNames.Diary && f.IsEnabled);
+    }
+
+    [Fact]
+    public async Task Diary_CanBeSwitchedOffAndOnIndependently()
+    {
+        await _service.SetFeatureEnabledAsync(FeatureNames.Diary, false);
+
+        Assert.False(_service.IsEnabled(FeatureNames.Diary));
+        Assert.True(_service.IsEnabled(FeatureNames.DailyLog));
+
+        await _service.SetFeatureEnabledAsync(FeatureNames.Diary, true);
+
+        Assert.True(_service.IsEnabled(FeatureNames.Diary));
+    }
+
+    [Fact]
+    public void Diary_BelongsToTheBasePackageAndKeepsItsStoredKey()
+    {
+        Assert.Equal(FeaturePackageNames.Base, FeatureCatalog.FindPackageOf(FeatureNames.Diary)?.Name);
+        Assert.Equal("Diary", FeatureNames.Diary);
     }
 
     [Fact]

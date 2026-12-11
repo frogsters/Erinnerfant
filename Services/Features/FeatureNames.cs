@@ -21,6 +21,9 @@ public static class FeatureNames
     /// <summary>Red help button on the start page sending the position to the admin contacts.</summary>
     public const string EmergencyHelp = "EmergencyHelp";
 
+    /// <summary>Diary: the standalone diary page of the bottom navigation and the diary widget of the start page.</summary>
+    public const string Diary = "Diary";
+
     /// <summary>
     /// Checked list entries become events of the diary. The key dates from the former spaced recall and stays,
     /// as it is stored; the recall feature itself ("Recall") was removed with issue #19.

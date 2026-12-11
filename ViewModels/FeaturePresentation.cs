@@ -36,6 +36,7 @@ public static class FeaturePresentation
     public static string GetFeatureTitle(string featureName) => featureName switch
     {
         FeatureNames.DailyLog => AppResources.FeatureDailyLogTitle,
+        FeatureNames.Diary => AppResources.FeatureDiaryTitle,
         FeatureNames.Appointments => AppResources.FeatureAppointmentsTitle,
         FeatureNames.Lists => AppResources.FeatureListsTitle,
         FeatureNames.VoiceInput => AppResources.FeatureVoiceInputTitle,

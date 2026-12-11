@@ -48,7 +48,12 @@ public enum TextScale
 /// <param name="Theme">Light, dark or system theme.</param>
 /// <param name="Contrast">Normal or high contrast.</param>
 /// <param name="TextScale">Text size.</param>
+/// <param name="UseDynamicColors">
+/// Whether normal-contrast palettes follow the Material You wallpaper colors where the device supports them.
+/// High contrast always keeps its fixed palettes.
+/// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.Normal,
-    TextScale TextScale = TextScale.Normal);
+    TextScale TextScale = TextScale.Normal,
+    bool UseDynamicColors = true);

@@ -33,6 +33,7 @@ public class ThemeResolverTests
         Assert.Equal(ThemeMode.System, settings.Theme);
         Assert.Equal(ContrastMode.Normal, settings.Contrast);
         Assert.Equal(TextScale.Normal, settings.TextScale);
+        Assert.True(settings.UseDynamicColors);
     }
 
     [Theory]

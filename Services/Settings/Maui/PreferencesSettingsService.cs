@@ -8,10 +8,6 @@ namespace Erinnerfant.Services.Settings.Maui;
 /// </summary>
 public sealed class PreferencesSettingsService : ISettingsService
 {
-    private const string ThemeKey = "settings.theme";
-    private const string ContrastKey = "settings.contrast";
-    private const string TextScaleKey = "settings.textScale";
-
     private readonly IPreferences _preferences;
     private readonly ILogger<PreferencesSettingsService> _logger;
     private AppSettings _current;
@@ -23,7 +19,7 @@ public sealed class PreferencesSettingsService : ISettingsService
     {
         _preferences = preferences;
         _logger = logger;
-        _current = Load();
+        _current = AppSettingsStorage.FromStoredValues(key => _preferences.Get(key, (string?)null), logger);
     }
 
     /// <inheritdoc />
@@ -41,30 +37,14 @@ public sealed class PreferencesSettingsService : ISettingsService
             return;
         }
 
-        _preferences.Set(ThemeKey, SettingsValueParser.ToStoredValue(settings.Theme));
-        _preferences.Set(ContrastKey, SettingsValueParser.ToStoredValue(settings.Contrast));
-        _preferences.Set(TextScaleKey, SettingsValueParser.ToStoredValue(settings.TextScale));
+        foreach (var (key, value) in AppSettingsStorage.ToStoredValues(settings))
+        {
+            _preferences.Set(key, value);
+        }
+
         _current = settings;
 
         _logger.LogInformation("Settings saved: {Settings}", settings);
         Changed?.Invoke(this, settings);
-    }
-
-    private AppSettings Load() => new(
-        Read(ThemeKey, ThemeMode.System),
-        Read(ContrastKey, ContrastMode.Normal),
-        Read(TextScaleKey, TextScale.Normal));
-
-    private T Read<T>(string key, T fallback)
-        where T : struct, Enum
-    {
-        var stored = _preferences.Get(key, SettingsValueParser.ToStoredValue(fallback));
-        if (SettingsValueParser.TryParse<T>(stored, out var value))
-        {
-            return value;
-        }
-
-        _logger.LogWarning("Invalid stored value '{Value}' for {Key}; using {Fallback}", stored, key, fallback);
-        return fallback;
     }
 }

@@ -1,11 +1,14 @@
 namespace Erinnerfant.Services.Settings;
 
 /// <summary>
-/// Converts settings enums to and from the strings kept in the platform preferences.
+/// Converts settings values to and from the strings kept in the platform preferences.
 /// Names are stored instead of numbers, so reordering or adding enum members never changes stored settings.
 /// </summary>
 public static class SettingsValueParser
 {
+    private const string TrueValue = "true";
+    private const string FalseValue = "false";
+
     /// <summary>Gets the value stored for <paramref name="value"/>.</summary>
     public static string ToStoredValue<T>(T value)
         where T : struct, Enum => value.ToString();
@@ -21,5 +24,15 @@ public static class SettingsValueParser
         return !string.IsNullOrWhiteSpace(stored)
             && Enum.TryParse(stored.Trim(), ignoreCase: false, out value)
             && Enum.IsDefined(value);
+    }
+
+    /// <summary>Gets the value stored for a switch.</summary>
+    public static string ToStoredValue(bool value) => value ? TrueValue : FalseValue;
+
+    /// <summary>Parses a stored switch; only the values written by <see cref="ToStoredValue(bool)"/> are accepted.</summary>
+    public static bool TryParseFlag(string? stored, out bool value)
+    {
+        value = stored == TrueValue;
+        return stored is TrueValue or FalseValue;
     }
 }

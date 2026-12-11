@@ -1,6 +1,6 @@
 # Erinnerfant
 
-Cross-platform .NET MAUI app for seniors with mild forgetfulness: log what happened today, recall it the next day and keep upcoming appointments in view.
+Cross-platform .NET MAUI app for seniors with mild forgetfulness: log what happened today, look back at it in a simple diary and keep appointments in view.
 
 The full product concept (vision, target group, MVP scope, data model, later features) is in **[CONCEPT.md](CONCEPT.md)** and is the reference for all work in this repository.
 
@@ -8,10 +8,10 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 
 - Initial setup with the user's name (in caregiver mode)
 - Daily event log ("Was war heute wichtig?") – text or German speech input via a compact microphone icon inside the text box
-- Spaced recall: logged events are asked again after 1, 3, 7, 14, 30 and 60 days
-- Upcoming appointments from the device calendar (Android) plus locally stored ones
-- Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; while typing, up to five suggestions from earlier entries (also of finished lists) can be added with one tap; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
-- Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event for spaced recall (see [Calls](#calls))
+- Diary on the start page ("Tagebuch"): a calm timeline of the day with logged events, appointments, places and calls, a short look back at yesterday, arrow buttons and swipes to page through the days and a large **Heute** button (see [Diary](#diary))
+- Appointments from the device calendar (Android) plus locally stored ones
+- Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; while typing, up to five suggestions from earlier entries (also of finished lists) can be added with one tap; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event in the diary ("Einkauf: Milch erledigt").
+- Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event and is shown with its call in the diary (see [Calls](#calls))
 - Places ("Orte", Android): the caregiver enters important places by hand; an optional background location tracking (off by default, always visible while running) learns frequently visited places and suggests them, detects car trips by Bluetooth or speed and keeps raw data for 12, 24 or 36 months (see [Places](#places))
 - Contact groups ("Kontakte", Android address book): the caregiver sorts contacts into Familie, Freunde and Bekannte and marks the closest ones with a star or a heart (icons only, never numbers); the start page then suggests a call now and then in warm words ("Du hast Mama seit drei Wochen nicht angerufen. Ruf doch mal wieder an."), based on the calls the app already knows (see [Contact Groups](#contact-groups))
 - Senior-friendly UI: flyout menu, compact cards with touch targets of at least 48 dp, calm design
@@ -78,9 +78,9 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`, `SocialContact`, `ContactPhoneNumber`, `ContactGroup`, `ContactImportance`) |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`, `SocialContact`, `ContactPhoneNumber`, `ContactGroup`, `ContactImportance`) |
 | `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository`, `IPlaceRepository`, `ILocationHistoryRepository`, `IPlaceTrackingSettingsStore`, `IContactRepository` |
-| `Services/` | App services behind interfaces (lists, calls, places, contacts, recall, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
+| `Services/` | App services behind interfaces (data pool, lists, calls, places, contacts, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -120,12 +120,21 @@ The Android 11+ UI upgrade ([#20](https://github.com/frogsters/Erinnerfant/issue
 - **Gesture navigation:** back goes through the AndroidX `OnBackPressedDispatcher` registered by MAUI; the manifest opts into predictive back (`enableOnBackInvokedCallback`). The flyout opens with the menu button. Future horizontal swipe gestures (e.g. the diary timeline, #19) must keep clear of the system gesture insets at the left and right edge (`WindowInsetsCompat.Type.SystemGestures()`, typically about 24 dp), where Android reserves the back gesture.
 - **Live updates:** `ThemeService` re-applies only when an input changed (settings, device theme, wallpaper colors, system accessibility); `MainActivity` triggers `IThemeService.Refresh` on resume and on configuration changes.
 
+## Diary
+
+The start page is a flat diary timeline ([#19](https://github.com/frogsters/Erinnerfant/issues/19)); it replaces the former recall screen.
+
+- **Layout** (`MainPage`, `MainViewModel` + `DiaryTimelineViewModel`): the log button stays on top, followed by the tracking banner and the contact reminder. Below, a navigation row with a left arrow ("Vorheriger Tag"), a large centered **Heute** button and a right arrow ("Nächster Tag", disabled on today), then the day as a large heading ("Heute", "Gestern", "Vorgestern", "Vor 5 Tagen") with the date. Swiping left shows the next day, swiping right the previous one. Appointments and lists follow at the bottom.
+- **Entries** (`DiaryEntryViewModel`, `DiaryPresentation`): time (or none for events logged before version 1.5), title and detail, ordered by time. Logged events, appointments (from `DeviceCalendar`), place visits (`Places`; car trips as "Fahrt: …") and calls (`CallLog`; named after the person, the contact or the call log, with the call note as detail). Today additionally shows a compact preview of yesterday (at most four entries) that opens yesterday when tapped. Empty days show a calm message; if a source could not be read, a quiet hint says that some entries may be missing. The timeline follows today over midnight.
+- **Shared data pool** (`Services/DataPool/`, MAUI-free): `IDataPoolService` merges read-only `DataPoolEntry` records of a `DataPoolRange` from one `IDataPoolSource` per kind (`EventDataPoolSource`, `AppointmentDataPoolSource`, `PlaceDataPoolSource`, `CallDataPoolSource`) and offers the social contacts via `GetContactsAsync`. Sources of disabled features are skipped; a failing source is logged and reported in `DataPoolResult.FailedSources`, it never throws to the UI. The pool is the common layer for the diary and the later quizzes; it never writes.
+- `Event.LoggedAtUtc` (new, nullable) records when an event was logged, so the diary can order a day by time; older events keep `null`.
+
 ## Lists
 
 Lists are deliberately simple notes, not a to-do app:
 
 - `IListService` covers the use cases: create (`CreateListAsync`), overview with progress (`GetActiveListsAsync`), add (`AddItemAsync`), check/uncheck (`SetItemCheckedAsync`) and finish (`ArchiveListAsync`, sets `IsActive = false`).
-- Checking an entry creates an `Event` with `Source = EventSource.List` and `SourceReferenceId = ListItem.Id` and schedules its recall; unchecking removes that event and its recall tasks. A failure here is logged but never blocks the check mark.
+- Checking an entry creates an `Event` with `Source = EventSource.List` and `SourceReferenceId = ListItem.Id` (shown in the diary, if `ListDiaryEvents` is on); unchecking removes that event. A failure here is logged but never blocks the check mark.
 - Suggestions while typing (`GetItemSuggestionsAsync`, ranked by `ListItemSuggestionRanker`): entries of all lists including finished ones, case-insensitive; texts starting with the input first, then texts with a word starting with it, then other matches; within those the same list type first, then frequency, then most recent use. Casing variants are merged (most common casing wins), entries still open in the current list are skipped, at most five are returned. The page waits 200 ms after the last keystroke and cancels outdated lookups.
 - `ListType.Medications` is only a label for a simple note. Recurring items (medication intake, daily routines) will be a separate `ScheduledItem` module; lists have no recurrence.
 
@@ -142,13 +151,13 @@ Notes on phone calls as memory aids ([#10](https://github.com/frogsters/Erinnerf
 
 - `ICallLogService` / `CallLogService` holds the logic and is MAUI-free. `CheckForNewCallAsync` takes the newest *completed conversation* (answered or made, talk time > 0; missed, rejected and unconnected calls are ignored) that ended within the last two hours and has not been processed. It inserts a `CallRecord` with the unique `ExternalCallId` atomically (`INSERT OR IGNORE`), so no call is ever announced twice, even if the periodic and the change-triggered job run at the same time. While notifications are not allowed the call is not recorded and is announced once they are, within the window.
 - The contact name is matched to a `Person` by name (trimmed, ignoring case); the user can confirm or change the person on the note page.
-- A note is an `Event` with `Source = EventSource.CallLog`, `SourceReferenceId = CallRecord.Id` and the new `Event.PersonId` linking the caller; it gets a spaced recall like every logged event ("Telefonat mit Anna: Sie kommt am Sonntag zum Essen"). A second note on the same call updates the event and keeps its recall schedule. Manual calls are `CallRecord`s without `ExternalCallId`.
+- A note is an `Event` with `Source = EventSource.CallLog`, `SourceReferenceId = CallRecord.Id` and the new `Event.PersonId` linking the caller ("Telefonat mit Anna: Sie kommt am Sonntag zum Essen"); the diary shows it as the detail of its call. A second note on the same call updates the event. Manual calls are `CallRecord`s without `ExternalCallId`.
 - Notification tap → `MainActivity` (intent action `CallNoteLaunch.Action` with the call id) → `IPendingCallNoteCoordinator` → `AppAccessCoordinator` opens `//CallLogPage/CallNotePage` with voice input started, but only once the shell is shown, the user tier is unlocked and the feature is on. Nothing of this runs in the `App` constructor (#16).
 - Permissions are requested on the "Anrufe" page with one button (`ICallPermissionService`). Every path checks them again and exits quietly without them: the background job does nothing, the page offers manual entry. Switching the feature off cancels the background jobs and hides the page. Note for a later Play Store release: `READ_CALL_LOG` is a restricted permission that needs a declaration in the Play Console.
 
 ## Places
 
-Places as the basis for later memory aids ([#14](https://github.com/frogsters/Erinnerfant/issues/14)), behind the feature `Places` in the `Family` package. This step only collects data; quizzes, recall events from places and the evaluation of driving behavior follow in later issues.
+Places as the basis for later memory aids ([#14](https://github.com/frogsters/Erinnerfant/issues/14)), behind the feature `Places` in the `Family` package. This step only collects data; quizzes on places and the evaluation of driving behavior follow in later issues.
 
 - **One place type:** `Place` with `PlaceSource` (`Manual`, `AutoDetected`, `Vehicle`) and `PlaceStatus` (`Active`, `Suggested`, `Dismissed`), name, optional address, symbol (`PlaceIcon`) and radius. The vehicle is a place without coordinates and with an optional Bluetooth device; there is one vehicle per installation.
 - **Admin page "Orte"** (`PlacesPage`, `PlaceEditPage`, both in `AdminRoutes` and mapped to `Places` in `FeatureRoutes`): tracking switch with permission flow, retention, suggestions (**Behalten**, **Umbenennen**, **Löschen**), stored places, vehicle. Manual places get name, address (search via the platform geocoder) or the current position, radius (50–500 m) and symbol. Automatically detected places can only be renamed; no coordinate input. `IPlaceService` holds these use cases.
@@ -179,7 +188,7 @@ Two tiers keep the daily use by the senior apart from the administration by fami
 
 | | User tier (senior) | Admin tier (caregiver) |
 |---|---|---|
-| Sees | Start, Protokoll, Erinnern, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN, Orte, Kontakte, Funktionen |
+| Sees | Start (Tagebuch), Protokoll, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN, Orte, Kontakte, Funktionen |
 | Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
 | Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
 | Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
@@ -199,14 +208,16 @@ Feature activation per installation ([#15](https://github.com/frogsters/Erinnerf
   | Package | Features | Default |
   |---------|----------|---------|
   | `Base` (Basis) | `DailyLog`, `Appointments`, `Lists`, `VoiceInput` | on |
-  | `MemoryPlus` (Gedächtnis-Plus) | `Recall`, `ListRecallEvents` | on |
+  | `MemoryPlus` (Gedächtnis-Plus) | `ListRecallEvents` (constant `ListDiaryEvents`) | on |
   | `Family` (Familie) | `DeviceCalendar`, `CallLog`, `Places`, `Contacts` | on |
   | `AiHelper` (KI-Helfer) | `AiGenerateQuestions`, `AiSimplifyText`, `AiImproveSpeech`, `AiOcr` | **off** |
+
+  The former spaced recall (`Recall`) was removed with [#19](https://github.com/frogsters/Erinnerfant/issues/19). Its stored flag and the `RecallTask` table of older databases are left untouched but no longer read.
 
 - `FeaturePackage` (`Id`, unique `Name`, `IsEnabled`, `Features`) and `FeatureFlag` (`Id`, unique `Name`, `IsEnabled`, `PackageId`) are SQLite tables, added to existing databases on first start. On every start `FeatureFlagService.InitializeAsync` adds missing catalog entries with their defaults and keeps the admin's earlier choices.
 - `IFeatureFlagService.IsEnabled(featureName)` is synchronous and served from an in-memory snapshot, so view models and XAML can ask it on the UI thread; until the stored switches are loaded the catalog defaults apply. A feature is enabled when its flag is on, its package is on and the installation is entitled to the package. Unknown features are disabled. `FlagsChanged` lets menu, start page and route guard react immediately.
 - `SetPackageEnabledAsync` switches a package together with all its features; `SetFeatureEnabledAsync` switches a single feature. Both are used by the admin-only page **Funktionen** (`FeatureSettingsPage`, listed in `AdminRoutes`).
-- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `CallLog` in `CallLogService` and the background job, `Places` in `PlaceTrackingService`, `Contacts` in `ContactSyncService` and `ContactReminderService`, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
+- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListDiaryEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `CallLog` in `CallLogService` and the background job, `Places` in `PlaceTrackingService`, `Contacts` in `ContactSyncService` and `ContactReminderService`, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
 - `IPackageEntitlementProvider` is the licensing hook per package. The MVP's `LocalPackageEntitlementProvider` entitles everything; a later license key or monthly flat-rate subscription (planned for `AiHelper`, no per-token billing) only needs a new implementation, no change in callers.
 - New features: add a constant to `FeatureNames`, put it into a package in `FeatureCatalog`, add its German name to `FeaturePresentation` / `AppResources.resx` and, for pages, map the route in `FeatureRoutes`.
 
@@ -226,4 +237,4 @@ The AI helpers live in `Services/Ai/` and are prepared, not yet active:
 
 ## Roadmap
 
-Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: the diary ([#19](https://github.com/frogsters/Erinnerfant/issues/19)), memory aids built on the collected places, functional contact groups (doctors, garages), the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).
+Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: quizzes on the shared data pool of the diary, memory aids built on the collected places, functional contact groups (doctors, garages), the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).

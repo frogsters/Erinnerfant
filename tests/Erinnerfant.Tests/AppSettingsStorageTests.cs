@@ -130,4 +130,39 @@ public class AppSettingsStorageTests
     {
         Assert.False(SettingsValueParser.TryParseFlag(stored, out _));
     }
+
+    [Fact]
+    public void EvaluationThresholds_DefaultToSixtySecondsFiveMinutesAndTwoKilometers()
+    {
+        var settings = AppSettingsStorage.FromStoredValues(_ => null, NullLogger.Instance);
+
+        Assert.Equal(60, settings.MinimumCallSeconds);
+        Assert.Equal(5, settings.MinimumTripMinutes);
+        Assert.Equal(2000, settings.MinimumTripMeters);
+    }
+
+    [Fact]
+    public void EvaluationThresholds_RoundTripThroughTheirOwnKeys()
+    {
+        var settings = new AppSettings(MinimumCallSeconds: 30, MinimumTripMinutes: 10, MinimumTripMeters: 3000);
+        var stored = AppSettingsStorage.ToStoredValues(settings);
+
+        Assert.Equal("30", stored[AppSettingsStorage.MinimumCallSecondsKey]);
+        Assert.Equal("10", stored[AppSettingsStorage.MinimumTripMinutesKey]);
+        Assert.Equal("3000", stored[AppSettingsStorage.MinimumTripMetersKey]);
+        Assert.Equal(settings, AppSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance));
+    }
+
+    [Theory]
+    [InlineData(AppSettingsStorage.MinimumCallSecondsKey, "29")]
+    [InlineData(AppSettingsStorage.MinimumCallSecondsKey, "abc")]
+    [InlineData(AppSettingsStorage.MinimumCallSecondsKey, "1e3")]
+    [InlineData(AppSettingsStorage.MinimumTripMinutesKey, "0")]
+    [InlineData(AppSettingsStorage.MinimumTripMetersKey, "99")]
+    public void EvaluationThresholds_OutOfRange_FallBackToDefaults(string key, string value)
+    {
+        var settings = AppSettingsStorage.FromStoredValues(k => k == key ? value : null, NullLogger.Instance);
+
+        Assert.Equal(new AppSettings(), settings);
+    }
 }

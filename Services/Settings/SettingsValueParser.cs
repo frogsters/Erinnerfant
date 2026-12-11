@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace Erinnerfant.Services.Settings;
 
 /// <summary>
@@ -35,4 +37,11 @@ public static class SettingsValueParser
         value = stored == TrueValue;
         return stored is TrueValue or FalseValue;
     }
+
+    /// <summary>Converts a whole number to its stored, culture-invariant form.</summary>
+    public static string ToStoredValue(int value) => value.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>Parses a stored whole number; only plain culture-invariant digits with an optional sign are accepted.</summary>
+    public static bool TryParseNumber(string? stored, out int value) =>
+        int.TryParse(stored, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out value);
 }

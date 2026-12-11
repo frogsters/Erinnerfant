@@ -63,9 +63,18 @@ public enum TextScale
 /// Whether the deep alert tone of newly arriving proactive cards is silenced while the app is open (issue #24).
 /// System notifications in the background are not affected.
 /// </param>
+/// <param name="MinimumCallSeconds">
+/// Minimum duration of a call, in seconds, for a contact to count as contacted (issue #22); the admin can lower it from
+/// 60 down to 30 seconds, see <see cref="EvaluationLimits"/>.
+/// </param>
+/// <param name="MinimumTripMinutes">Minimum duration of a vehicle trip, in minutes, for it to count in scoring (issues #22, #26).</param>
+/// <param name="MinimumTripMeters">Minimum distance of a vehicle trip, in meters, for it to count in scoring (issues #22, #26).</param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
     TextScale TextScale = TextScale.Normal,
     bool UseDynamicColors = true,
-    bool MuteCardTones = false);
+    bool MuteCardTones = false,
+    int MinimumCallSeconds = EvaluationLimits.DefaultMinimumCallSeconds,
+    int MinimumTripMinutes = EvaluationLimits.DefaultMinimumTripMinutes,
+    int MinimumTripMeters = EvaluationLimits.DefaultMinimumTripMeters);

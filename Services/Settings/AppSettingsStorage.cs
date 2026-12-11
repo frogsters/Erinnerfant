@@ -24,6 +24,15 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.MuteCardTones"/> (added with the proactive cards of issue #24).</summary>
     public const string MuteCardTonesKey = "settings.muteCardTones";
 
+    /// <summary>Key of <see cref="AppSettings.MinimumCallSeconds"/>.</summary>
+    public const string MinimumCallSecondsKey = "settings.minimumCallSeconds";
+
+    /// <summary>Key of <see cref="AppSettings.MinimumTripMinutes"/>.</summary>
+    public const string MinimumTripMinutesKey = "settings.minimumTripMinutes";
+
+    /// <summary>Key of <see cref="AppSettings.MinimumTripMeters"/>.</summary>
+    public const string MinimumTripMetersKey = "settings.minimumTripMeters";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -36,7 +45,10 @@ public static class AppSettingsStorage
             [ContrastKey] = SettingsValueParser.ToStoredValue(settings.Contrast),
             [TextScaleKey] = SettingsValueParser.ToStoredValue(settings.TextScale),
             [DynamicColorsKey] = SettingsValueParser.ToStoredValue(settings.UseDynamicColors),
-            [MuteCardTonesKey] = SettingsValueParser.ToStoredValue(settings.MuteCardTones)
+            [MuteCardTonesKey] = SettingsValueParser.ToStoredValue(settings.MuteCardTones),
+            [MinimumCallSecondsKey] = SettingsValueParser.ToStoredValue(settings.MinimumCallSeconds),
+            [MinimumTripMinutesKey] = SettingsValueParser.ToStoredValue(settings.MinimumTripMinutes),
+            [MinimumTripMetersKey] = SettingsValueParser.ToStoredValue(settings.MinimumTripMeters)
         };
     }
 
@@ -53,10 +65,17 @@ public static class AppSettingsStorage
             Read(read, ContrastKey, Defaults.Contrast, SettingsValueParser.TryParse, logger),
             Read(read, TextScaleKey, Defaults.TextScale, SettingsValueParser.TryParse, logger),
             Read(read, DynamicColorsKey, Defaults.UseDynamicColors, SettingsValueParser.TryParseFlag, logger),
-            Read(read, MuteCardTonesKey, Defaults.MuteCardTones, SettingsValueParser.TryParseFlag, logger));
+            Read(read, MuteCardTonesKey, Defaults.MuteCardTones, SettingsValueParser.TryParseFlag, logger),
+            Read(read, MinimumCallSecondsKey, Defaults.MinimumCallSeconds, InRange(EvaluationLimits.IsValidMinimumCallSeconds), logger),
+            Read(read, MinimumTripMinutesKey, Defaults.MinimumTripMinutes, InRange(EvaluationLimits.IsValidMinimumTripMinutes), logger),
+            Read(read, MinimumTripMetersKey, Defaults.MinimumTripMeters, InRange(EvaluationLimits.IsValidMinimumTripMeters), logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);
+
+    /// <summary>Parses a stored number and accepts it only within the allowed range.</summary>
+    private static Parser<int> InRange(Func<int, bool> isValid) =>
+        (string stored, out int value) => SettingsValueParser.TryParseNumber(stored, out value) && isValid(value);
 
     private static T Read<T>(Func<string, string?> read, string key, T fallback, Parser<T> parse, ILogger logger)
     {

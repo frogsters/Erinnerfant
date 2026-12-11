@@ -135,31 +135,13 @@ public sealed partial class CardFeedViewModel : ViewModelBase
         OnPropertyChanged(nameof(HasCards));
     }
 
-    private Task RunPrimaryAsync(ProactiveCardViewModel card) => RunSafeAsync(async () =>
-    {
-        var payload = card.Card.PrimaryActionPayload;
-        switch (card.Card.PrimaryAction)
-        {
-            case ProactiveCardAction.Call when !string.IsNullOrWhiteSpace(payload):
-                // Calling fulfills the reminder; a failed start keeps the card.
-                if (await _phone.CallAsync(payload))
-                {
-                    await _cards.CompleteAsync(card.Id);
-                }
-
-                break;
-            case ProactiveCardAction.Navigate when !string.IsNullOrWhiteSpace(payload):
-                await _navigation.GoToAsync(payload);
-                break;
-            default:
-                if (card.HasSecondaryActions)
-                {
-                    await ChooseActionAsync(card);
-                }
-
-                break;
-        }
-    });
+    private Task RunPrimaryAsync(ProactiveCardViewModel card) => RunSafeAsync(() =>
+        ProactiveCardPrimaryAction.RunAsync(
+            card.Card,
+            _cards,
+            _phone,
+            _navigation,
+            () => card.HasSecondaryActions ? ChooseActionAsync(card) : Task.CompletedTask));
 
     private Task ShowActionsAsync(ProactiveCardViewModel card) => RunSafeAsync(() => ChooseActionAsync(card));
 

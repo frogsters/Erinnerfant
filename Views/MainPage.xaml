@@ -7,41 +7,126 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.MainPage"
              x:DataType="vm:MainViewModel"
-             Title="{x:Static strings:AppResources.AppTitle}">
+             Title="{x:Static strings:AppResources.AppTitle}"
+             BackgroundColor="{DynamicResource DashboardFlatBackground}"
+             Shell.BackgroundColor="{DynamicResource DashboardHeader}"
+             Shell.ForegroundColor="{DynamicResource OnDashboardHeader}"
+             Shell.TitleColor="{DynamicResource OnDashboardHeader}">
 
-    <ScrollView Style="{StaticResource PageScrollView}">
-        <VerticalStackLayout Style="{StaticResource PageLayout}">
-            <Label Style="{StaticResource ErrorLabel}"
-                   Text="{Binding ErrorMessage}"
-                   IsVisible="{Binding HasError}" />
+    <ContentPage.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+    </ContentPage.Resources>
 
-            <Label Style="{StaticResource SubheadlineLabel}"
-                   Text="{Binding Greeting}" />
+    <!--
+        Start page of issue #29: the header in the app color continues the title bar edge to edge, the help strip sits
+        flush beneath it and both stay at the top while the content below scrolls.
+    -->
+    <Grid RowDefinitions="Auto,*"
+          SafeAreaEdges="All">
+        <controls:AmbientBackgroundView Grid.RowSpan="2"
+                                        IsVisible="{Binding Appearance.ShowDecorations}"
+                                        TopColor="{DynamicResource DashboardAmbientTop}"
+                                        MiddleColor="{DynamicResource DashboardAmbientMiddle}"
+                                        BottomColor="{DynamicResource DashboardAmbientBottom}"
+                                        WaveCoolColor="{DynamicResource DashboardWaveCool}"
+                                        WaveFreshColor="{DynamicResource DashboardWaveFresh}"
+                                        WaveWarmColor="{DynamicResource DashboardWaveWarm}"
+                                        WaveOpacity="{DynamicResource DashboardWaveOpacity}" />
 
-            <controls:ActionCard Glyph="{x:Static res:Icons.LogEvent}"
-                                 Text="{x:Static strings:AppResources.MainLogEventButton}"
-                                 Command="{Binding GoToLogEventCommand}"
-                                 IsVisible="{Binding IsLogEventAvailable}" />
+        <VerticalStackLayout x:Name="StickyTop"
+                             Spacing="0">
+            <!-- Clock, date and weather; collapses to a slim bar while scrolling or above the hints. -->
+            <Grid x:Name="HeaderPanel"
+                  BackgroundColor="{DynamicResource DashboardHeader}"
+                  Padding="20,4,20,16"
+                  IsClippedToBounds="True"
+                  SemanticProperties.Description="{Binding Header.AccessibleText}">
+                <Grid x:Name="ExpandedHeader"
+                      ColumnDefinitions="*,Auto"
+                      ColumnSpacing="{DynamicResource SpacingM}"
+                      VerticalOptions="Start">
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Style="{StaticResource DashboardClockLabel}"
+                               Text="{Binding Header.TimeText}" />
+                        <Label Style="{StaticResource DashboardHeaderDateLabel}"
+                               Text="{Binding Header.DateText}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         IsVisible="{Binding Header.HasWeather}">
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
+                                               HorizontalOptions="End">
+                            <Label Style="{StaticResource DashboardWeatherIconLabel}"
+                                   Text="{Binding Header.WeatherGlyph}" />
+                            <Label Style="{StaticResource DashboardCompactTimeLabel}"
+                                   Text="{Binding Header.TemperatureText}" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                               HorizontalTextAlignment="End"
+                               Text="{Binding Header.WeatherText}" />
+                    </VerticalStackLayout>
+                </Grid>
 
-            <!-- Red help button: a tap starts a short undo countdown, then the position goes to all admin contacts -->
-            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                <Grid x:Name="CompactHeader"
+                      ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="{DynamicResource SpacingSM}"
+                      VerticalOptions="Start"
+                      Opacity="0">
+                    <Label Style="{StaticResource DashboardCompactTimeLabel}"
+                           Text="{Binding Header.TimeText}" />
+                    <Label Grid.Column="1"
+                           Style="{StaticResource DashboardHeaderTextLabel}"
+                           LineBreakMode="TailTruncation"
+                           MaxLines="1"
+                           Text="{Binding Header.DateText}"
+                           IsVisible="{Binding Header.ShowsCompactDate}" />
+                    <HorizontalStackLayout Grid.Column="2"
+                                           Spacing="{DynamicResource SpacingXS}"
+                                           IsVisible="{Binding Header.HasWeather}">
+                        <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
+                               Text="{Binding Header.WeatherGlyph}" />
+                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                               Text="{Binding Header.TemperatureText}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Grid>
+
+            <!-- Help strip: a tap starts a short undo countdown, then the position goes to all admin contacts. -->
+            <VerticalStackLayout Spacing="0"
                                  IsVisible="{Binding IsEmergencyHelpAvailable}">
-                <Button Style="{StaticResource EmergencyButton}"
-                        Text="{x:Static strings:AppResources.MainHelpButton}"
-                        ContentLayout="Left,12"
-                        Command="{Binding EmergencyHelp.RequestHelpCommand}"
-                        IsVisible="{Binding EmergencyHelp.IsIdle}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
-                    <Button.ImageSource>
-                        <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
-                                         Glyph="{x:Static res:Icons.Emergency}"
-                                         Color="{DynamicResource OnEmergency}"
-                                         Size="32" />
-                    </Button.ImageSource>
-                </Button>
+                <VerticalStackLayout Spacing="0"
+                                     IsVisible="{Binding EmergencyHelp.IsIdle}">
+                    <Button Style="{StaticResource DashboardHelpStripButton}"
+                            Text="{x:Static strings:AppResources.MainHelpButton}"
+                            ContentLayout="Left,12"
+                            Command="{Binding EmergencyHelp.RequestHelpCommand}"
+                            IsVisible="{Binding Appearance.IsHelpProminent}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
+                        <Button.ImageSource>
+                            <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                             Glyph="{x:Static res:Icons.Emergency}"
+                                             Color="{DynamicResource OnEmergency}"
+                                             Size="32" />
+                        </Button.ImageSource>
+                    </Button>
+                    <Button Style="{StaticResource DashboardHelpCompactButton}"
+                            Text="{x:Static strings:AppResources.MainHelpCompactButton}"
+                            ContentLayout="Left,8"
+                            Command="{Binding EmergencyHelp.RequestHelpCommand}"
+                            IsVisible="{Binding Appearance.IsHelpCompact}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
+                        <Button.ImageSource>
+                            <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                             Glyph="{x:Static res:Icons.Emergency}"
+                                             Color="{DynamicResource DashboardHelpCompactText}"
+                                             Size="24" />
+                        </Button.ImageSource>
+                    </Button>
+                </VerticalStackLayout>
 
                 <!-- Undo countdown with a large cancel button against accidental taps -->
                 <Border Style="{StaticResource CardBorder}"
+                        Margin="16,12"
                         Stroke="{DynamicResource EmergencyStrokeBrush}"
                         StrokeThickness="2"
                         IsVisible="{Binding EmergencyHelp.IsCountingDown}">
@@ -59,6 +144,7 @@
                 </Border>
 
                 <Border Style="{StaticResource CardBorder}"
+                        Margin="16,12"
                         IsVisible="{Binding EmergencyHelp.IsSending}">
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <ActivityIndicator IsRunning="{Binding EmergencyHelp.IsSending}"
@@ -72,6 +158,7 @@
 
                 <!-- Calm confirmation of what happened -->
                 <Border Style="{StaticResource CardBorder}"
+                        Margin="16,12"
                         IsVisible="{Binding EmergencyHelp.HasConfirmation}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
                                          Spacing="{DynamicResource SpacingSM}">
@@ -91,69 +178,240 @@
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>
-
-            <controls:TrackingStatusBanner Indicator="{Binding TrackingIndicator}"
-                                           IsVisible="{Binding TrackingIndicator.IsActive}" />
-
-            <!-- A game left in the middle (issue #27): kept and offered to continue -->
-            <Border Style="{StaticResource CardBorder}"
-                    MinimumHeightRequest="{StaticResource ButtonMinHeight}"
-                    IsVisible="{Binding OpenGame.HasOpenGame}"
-                    SemanticProperties.Description="{Binding OpenGame.AccessibleText}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding OpenGame.ContinueCommand}" />
-                </Border.GestureRecognizers>
-                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                     Spacing="{DynamicResource SpacingM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
-                        <Label Style="{StaticResource IconLabel}"
-                               Text="{x:Static res:Icons.Games}" />
-                        <VerticalStackLayout Grid.Column="1"
-                                             VerticalOptions="Center">
-                            <Label Style="{StaticResource SubheadlineLabel}"
-                                   Text="{x:Static strings:AppResources.OpenGameTitle}" />
-                            <Label Style="{StaticResource CardDetailLabel}"
-                                   Text="{Binding OpenGame.Text}" />
-                        </VerticalStackLayout>
-                    </Grid>
-                    <Button Text="{x:Static strings:AppResources.OpenGameContinueButton}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.OpenGameContinueDescription}"
-                            Command="{Binding OpenGame.ContinueCommand}" />
-                </VerticalStackLayout>
-            </Border>
-
-            <!-- Optional diary widget: a rule-based summary of one day, browsed by swiping; a tap opens the diary -->
-            <controls:InteractiveWidgetCard IsVisible="{Binding DiaryWidget.IsAvailable}"
-                                            PrimaryCommand="{Binding DiaryWidget.OpenDiaryCommand}"
-                                            SecondaryCommand="{Binding DiaryWidget.ShowActionsCommand}"
-                                            PreviousCommand="{Binding DiaryWidget.PreviousDayCommand}"
-                                            NextCommand="{Binding DiaryWidget.NextDayCommand}"
-                                            Description="{Binding DiaryWidget.AccessibleText}"
-                                            Hint="{x:Static strings:AppResources.DiaryWidgetHint}"
-                                            PreviousDescription="{x:Static strings:AppResources.DiaryPreviousDayDescription}"
-                                            NextDescription="{x:Static strings:AppResources.DiaryNextDayDescription}">
-                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
-                        <Label Style="{StaticResource IconLabel}"
-                               Text="{x:Static res:Icons.Diary}" />
-                        <VerticalStackLayout Grid.Column="1"
-                                             VerticalOptions="Center">
-                            <Label Style="{StaticResource SubheadlineLabel}"
-                                   SemanticProperties.HeadingLevel="Level2"
-                                   Text="{Binding DiaryWidget.DayHeadline}" />
-                            <Label Style="{StaticResource CardDetailLabel}"
-                                   Text="{Binding DiaryWidget.DateText}" />
-                        </VerticalStackLayout>
-                    </Grid>
-                    <Label Text="{Binding DiaryWidget.SummaryText}" />
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           Text="{x:Static strings:AppResources.DiaryIncompleteHint}"
-                           IsVisible="{Binding DiaryWidget.IsIncomplete}" />
-                    <Label Style="{StaticResource ErrorLabel}"
-                           Text="{Binding DiaryWidget.ErrorMessage}"
-                           IsVisible="{Binding DiaryWidget.HasError}" />
-                </VerticalStackLayout>
-            </controls:InteractiveWidgetCard>
         </VerticalStackLayout>
-    </ScrollView>
+
+        <ScrollView x:Name="ContentScroll"
+                    Grid.Row="1"
+                    Scrolled="OnContentScrolled">
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
+
+                <!-- Stacked hints (variant B): newest first, each with only its own arrival time. -->
+                <VerticalStackLayout x:Name="NoticeStack"
+                                     Spacing="{DynamicResource SpacingSM}"
+                                     IsVisible="{Binding HeadsUp.HasNotices}"
+                                     BindableLayout.ItemsSource="{Binding HeadsUp.Notices}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HeadsUpNoticeViewModel">
+                            <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                                <controls:ProactiveCardView BindingContext="{Binding Card}" />
+                                <Label Style="{StaticResource DashboardArrivalLabel}"
+                                       Margin="4,0"
+                                       Text="{Binding ArrivalText}" />
+                                <Label Margin="4,0"
+                                       Text="{Binding DetailText}"
+                                       IsVisible="{Binding IsDetailVisible}" />
+                                <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
+                                                            IsOpen="{Binding IsMenuOpen}"
+                                                            IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
+                                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
+                                                         BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
+                                </controls:AnchoredMenuPanel>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{Binding HeadsUp.MoreText}"
+                        Command="{Binding HeadsUp.OpenAllCommand}"
+                        IsVisible="{Binding HeadsUp.HasMore}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.HeadsUpMoreDescription}" />
+
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       Text="{Binding Greeting}" />
+
+                <controls:ActionCard Glyph="{x:Static res:Icons.LogEvent}"
+                                     Text="{x:Static strings:AppResources.MainLogEventButton}"
+                                     Command="{Binding GoToLogEventCommand}"
+                                     IsVisible="{Binding IsLogEventAvailable}" />
+
+                <controls:TrackingStatusBanner Indicator="{Binding TrackingIndicator}"
+                                               IsVisible="{Binding TrackingIndicator.IsActive}" />
+
+                <!-- A game left in the middle (issue #27): kept and offered to continue -->
+                <Border Style="{StaticResource CardBorder}"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        IsVisible="{Binding OpenGame.HasOpenGame}"
+                        SemanticProperties.Description="{Binding OpenGame.AccessibleText}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenGame.ContinueCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                         Spacing="{DynamicResource SpacingM}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Games}" />
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center">
+                                <Label Style="{StaticResource SubheadlineLabel}"
+                                       Text="{x:Static strings:AppResources.OpenGameTitle}" />
+                                <Label Style="{StaticResource CardDetailLabel}"
+                                       Text="{Binding OpenGame.Text}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Button Text="{x:Static strings:AppResources.OpenGameContinueButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.OpenGameContinueDescription}"
+                                Command="{Binding OpenGame.ContinueCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Favorite contacts: round avatars without a surrounding card; a tap calls, a long press opens the menu. -->
+                <VerticalStackLayout x:Name="ContactsSection"
+                                     Spacing="{DynamicResource SpacingXS}"
+                                     IsVisible="{Binding Contacts.IsAvailable}">
+                    <Label Style="{StaticResource DashboardSectionTitleLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.DashboardContactsTitle}" />
+                    <Label Style="{StaticResource ErrorLabel}"
+                           Text="{Binding Contacts.ErrorMessage}"
+                           IsVisible="{Binding Contacts.HasError}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Contacts.Contacts}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ContactAvatarViewModel">
+                                <VerticalStackLayout Spacing="0"
+                                                     Padding="0,0,0,8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                          ColumnSpacing="{DynamicResource SpacingM}"
+                                          MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                          SemanticProperties.Description="{Binding AccessibleName}"
+                                          SemanticProperties.Hint="{x:Static strings:AppResources.DashboardContactHint}">
+                                        <Grid.Behaviors>
+                                            <controls:PressBehavior Command="{Binding CallCommand}"
+                                                                    LongPressCommand="{Binding OpenMenuCommand}" />
+                                        </Grid.Behaviors>
+                                        <Border Style="{StaticResource DashboardAvatarBorder}">
+                                            <Grid>
+                                                <Label Style="{StaticResource DashboardInitialsLabel}"
+                                                       Text="{Binding Initials}"
+                                                       IsVisible="{Binding ShowsInitials}" />
+                                                <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
+                                                       Aspect="AspectFill"
+                                                       IsVisible="{Binding HasPhoto}"
+                                                       AutomationProperties.IsInAccessibleTree="False" />
+                                            </Grid>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             VerticalOptions="Center">
+                                            <Label Style="{StaticResource CardTitleLabel}"
+                                                   Text="{Binding Name}"
+                                                   MaxLines="1"
+                                                   LineBreakMode="TailTruncation" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding RoleText}"
+                                                   IsVisible="{Binding HasRole}" />
+                                        </VerticalStackLayout>
+                                        <Button Grid.Column="2"
+                                                Style="{StaticResource DashboardMoreButton}"
+                                                Text="{x:Static res:Icons.MoreHoriz}"
+                                                Command="{Binding ToggleMenuCommand}"
+                                                IsVisible="{Binding HasMenu}"
+                                                SemanticProperties.Description="{Binding MoreActionsDescription}" />
+                                    </Grid>
+                                    <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
+                                                                IsOpen="{Binding IsMenuOpen}"
+                                                                IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
+                                                             BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
+                                    </controls:AnchoredMenuPanel>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Places: tiles with a subtle picture of the kind of place; a tap shows it on the map. -->
+                <VerticalStackLayout x:Name="PlacesSection"
+                                     Spacing="{DynamicResource SpacingSM}"
+                                     IsVisible="{Binding Places.IsAvailable}">
+                    <Label Style="{StaticResource DashboardSectionTitleLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.DashboardPlacesTitle}" />
+                    <Label Style="{StaticResource ErrorLabel}"
+                           Text="{Binding Places.ErrorMessage}"
+                           IsVisible="{Binding Places.HasError}" />
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                         BindableLayout.ItemsSource="{Binding Places.Places}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlaceTileViewModel">
+                                <VerticalStackLayout Spacing="0">
+                                    <Border Style="{StaticResource DashboardTileBorder}"
+                                            SemanticProperties.Description="{Binding AccessibleName}"
+                                            SemanticProperties.Hint="{x:Static strings:AppResources.DashboardPlaceHint}">
+                                        <Border.Behaviors>
+                                            <controls:PressBehavior Command="{Binding OpenCommand}"
+                                                                    LongPressCommand="{Binding OpenMenuCommand}" />
+                                        </Border.Behaviors>
+                                        <Grid ColumnDefinitions="Auto,*,Auto"
+                                              ColumnSpacing="{DynamicResource SpacingSM}">
+                                            <controls:PlaceTileArtView Grid.ColumnSpan="3"
+                                                                       Art="{Binding Art}"
+                                                                       ArtColor="{DynamicResource DashboardPlaceArt}"
+                                                                       IsVisible="{DynamicResource DashboardShowDecorations}" />
+                                            <Label Style="{StaticResource IconLabel}"
+                                                   Text="{Binding Glyph}" />
+                                            <VerticalStackLayout Grid.Column="1"
+                                                                 VerticalOptions="Center">
+                                                <Label Style="{StaticResource CardTitleLabel}"
+                                                       Text="{Binding Name}" />
+                                                <Label Style="{StaticResource CardDetailLabel}"
+                                                       Text="{Binding Detail}"
+                                                       IsVisible="{Binding HasDetail}" />
+                                            </VerticalStackLayout>
+                                            <Button Grid.Column="2"
+                                                    Style="{StaticResource DashboardMoreButton}"
+                                                    Text="{x:Static res:Icons.MoreHoriz}"
+                                                    Command="{Binding ToggleMenuCommand}"
+                                                    IsVisible="{Binding HasMenu}"
+                                                    SemanticProperties.Description="{Binding MoreActionsDescription}" />
+                                        </Grid>
+                                    </Border>
+                                    <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
+                                                                IsOpen="{Binding IsMenuOpen}"
+                                                                IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
+                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
+                                                             BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
+                                    </controls:AnchoredMenuPanel>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Optional diary widget: a rule-based summary of one day, browsed by swiping; a tap opens the diary -->
+                <controls:InteractiveWidgetCard IsVisible="{Binding DiaryWidget.IsAvailable}"
+                                                PrimaryCommand="{Binding DiaryWidget.OpenDiaryCommand}"
+                                                SecondaryCommand="{Binding DiaryWidget.ShowActionsCommand}"
+                                                PreviousCommand="{Binding DiaryWidget.PreviousDayCommand}"
+                                                NextCommand="{Binding DiaryWidget.NextDayCommand}"
+                                                Description="{Binding DiaryWidget.AccessibleText}"
+                                                Hint="{x:Static strings:AppResources.DiaryWidgetHint}"
+                                                PreviousDescription="{x:Static strings:AppResources.DiaryPreviousDayDescription}"
+                                                NextDescription="{x:Static strings:AppResources.DiaryNextDayDescription}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Diary}" />
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center">
+                                <Label Style="{StaticResource SubheadlineLabel}"
+                                       SemanticProperties.HeadingLevel="Level2"
+                                       Text="{Binding DiaryWidget.DayHeadline}" />
+                                <Label Style="{StaticResource CardDetailLabel}"
+                                       Text="{Binding DiaryWidget.DateText}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Label Text="{Binding DiaryWidget.SummaryText}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.DiaryIncompleteHint}"
+                               IsVisible="{Binding DiaryWidget.IsIncomplete}" />
+                        <Label Style="{StaticResource ErrorLabel}"
+                               Text="{Binding DiaryWidget.ErrorMessage}"
+                               IsVisible="{Binding DiaryWidget.HasError}" />
+                    </VerticalStackLayout>
+                </controls:InteractiveWidgetCard>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
 </ContentPage>

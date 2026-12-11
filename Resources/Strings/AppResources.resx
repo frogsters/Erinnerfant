@@ -1988,4 +1988,7 @@
   <data name="HelpButtonHidden" xml:space="preserve">
     <value>Aus – nicht anzeigen</value>
   </data>
+  <data name="DashboardContactHint" xml:space="preserve">
+    <value>Tippen ruft an. Lange drücken für weitere Möglichkeiten.</value>
+  </data>
 </root>

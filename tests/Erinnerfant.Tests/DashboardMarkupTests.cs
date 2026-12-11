@@ -2,7 +2,7 @@ using System.Xml.Linq;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Guards the calm start page (dashboard) of issue #25 with its optional diary widget.</summary>
+/// <summary>Guards the calm start page (dashboard) of issues #25 and #29 with its optional diary widget.</summary>
 public class DashboardMarkupTests
 {
     private const string MainPage = "Views/MainPage.xaml";
@@ -35,15 +35,103 @@ public class DashboardMarkupTests
     }
 
     [Fact]
-    public void StartPage_OrdersLogActionHelpButtonAndDiaryWidget()
+    public void StartPage_OrdersHelpStripLogActionAndDiaryWidget()
     {
         var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
         var logAction = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding GoToLogEventCommand}");
         var help = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding EmergencyHelp.RequestHelpCommand}");
         var widget = elements.IndexOf(Widget(elements));
 
-        Assert.True(logAction >= 0 && logAction < help && help < widget);
+        Assert.True(help >= 0 && help < logAction && logAction < widget);
     }
+
+    [Fact]
+    public void Header_IsTheFullWidthBandInTheHeaderColorContinuingTheTitleBar()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Root!;
+        var header = Named(root.Descendants(), "HeaderPanel");
+
+        Assert.Equal("{DynamicResource DashboardHeader}", (string?)header.Attribute("BackgroundColor"));
+        Assert.Equal("{DynamicResource DashboardHeader}", (string?)root.Attribute("Shell.BackgroundColor"));
+        Assert.Null(header.Attribute("Margin"));
+        Assert.Equal("{Binding Header.AccessibleText}", (string?)header.Attribute("SemanticProperties.Description"));
+        Assert.DoesNotContain(header.Ancestors(), a => a.Name.LocalName == "ScrollView");
+    }
+
+    [Fact]
+    public void CompactHeader_ShowsTheDateOnlyAboveTheHints()
+    {
+        var compact = Named(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), "CompactHeader");
+
+        Assert.Contains(compact.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Header.DateText}"
+            && (string?)e.Attribute("IsVisible") == "{Binding Header.ShowsCompactDate}");
+        Assert.Contains(compact.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Header.WeatherGlyph}");
+    }
+
+    [Fact]
+    public void AmbientBackground_IsOnlyDrawnInTheNormalView()
+    {
+        var ambient = Assert.Single(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), e => e.Name.LocalName == "AmbientBackgroundView");
+
+        Assert.Equal("{Binding Appearance.ShowDecorations}", (string?)ambient.Attribute("IsVisible"));
+    }
+
+    [Theory]
+    [InlineData("ContactsSection")]
+    [InlineData("PlacesSection")]
+    public void Sections_OpenTheirMenuAnchoredBeneathTheItem(string section)
+    {
+        var items = Named(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), section).Descendants().ToList();
+        var press = Assert.Single(items, e => e.Name.LocalName == "PressBehavior");
+        var more = Assert.Single(items, e => (string?)e.Attribute("Command") == "{Binding ToggleMenuCommand}");
+        var menu = Assert.Single(items, e => e.Name.LocalName == "AnchoredMenuPanel");
+
+        Assert.Equal("{Binding OpenMenuCommand}", (string?)press.Attribute("LongPressCommand"));
+        Assert.Equal("{Binding MoreActionsDescription}", (string?)more.Attribute("SemanticProperties.Description"));
+        Assert.Equal("{Binding IsMenuOpen}", (string?)menu.Attribute("IsOpen"));
+
+        // The menu follows the tapped item directly in the same item template.
+        var item = press.Parent!.Parent!;
+        Assert.Same(item.Parent, menu.Parent);
+        Assert.Same(menu, item.ElementsAfterSelf().First());
+    }
+
+    [Fact]
+    public void Contacts_AreRoundAvatarsWithoutASurroundingCard()
+    {
+        var section = Named(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), "ContactsSection");
+        var borders = section.DescendantsAndSelf().Where(e => e.Name.LocalName is "Border" or "Frame").ToList();
+
+        var avatar = Assert.Single(borders);
+        Assert.Equal("{StaticResource DashboardAvatarBorder}", (string?)avatar.Attribute("Style"));
+        Assert.Equal("Ellipse", (string?)XamlStyles.Find("DashboardAvatarBorder").Elements()
+            .Single(e => (string?)e.Attribute("Property") == "StrokeShape").Attribute("Value"));
+    }
+
+    [Fact]
+    public void PlaceTiles_DrawTheirPictureOnlyInTheNormalView()
+    {
+        var art = Assert.Single(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), e => e.Name.LocalName == "PlaceTileArtView");
+
+        Assert.Equal("{Binding Art}", (string?)art.Attribute("Art"));
+        Assert.Equal("{DynamicResource DashboardShowDecorations}", (string?)art.Attribute("IsVisible"));
+    }
+
+    [Fact]
+    public void Notices_StackBeneathTheHeaderWithTheirOwnArrivalTime()
+    {
+        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
+        var stack = Named(elements, "NoticeStack");
+        var greeting = elements.FindIndex(e => (string?)e.Attribute("Text") == "{Binding Greeting}");
+
+        Assert.Equal("{Binding HeadsUp.Notices}", (string?)stack.Attribute("BindableLayout.ItemsSource"));
+        Assert.Contains(stack.Descendants(), e => (string?)e.Attribute("Text") == "{Binding ArrivalText}");
+        Assert.Contains(stack.Descendants(), e => e.Name.LocalName == "AnchoredMenuPanel");
+        Assert.InRange(elements.IndexOf(stack), 0, greeting - 1);
+    }
+
+    private static XElement Named(IEnumerable<XElement> elements, string name) =>
+        Assert.Single(elements, e => (string?)e.Attribute(XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Name") == name);
 
     private static XElement Widget(IEnumerable<XElement>? elements = null) =>
         Assert.Single(

@@ -11,9 +11,10 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Start page (dashboard) view model: the greeting, the action to log what happened, the red help button, the
-/// location tracking indicator, a game left in the middle and the optional diary widget. The full diary has its own page in the bottom
-/// navigation.
+/// Start page (dashboard) view model: the header with clock and weather, the help strip beneath it, the stacked hints,
+/// the greeting, the action to log what happened, the location tracking indicator, a game left in the middle, the
+/// favorite contacts, the places and the optional diary widget (issue #29). The full diary has its own page in the
+/// bottom navigation.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
@@ -22,6 +23,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
     private readonly IQuizInvitationService _quizInvitations;
+    private readonly AnchoredMenuCoordinator _menus;
     private bool _setupOffered;
 
     [ObservableProperty]
@@ -46,6 +48,12 @@ public partial class MainViewModel : ViewModelBase
         DiaryWidgetViewModel diaryWidget,
         OpenGameCardViewModel openGame,
         IQuizInvitationService quizInvitations,
+        DashboardHeaderViewModel header,
+        DashboardAppearanceViewModel appearance,
+        HeadsUpStackViewModel headsUp,
+        DashboardContactsViewModel contacts,
+        DashboardPlacesViewModel places,
+        AnchoredMenuCoordinator menus,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
@@ -53,6 +61,12 @@ public partial class MainViewModel : ViewModelBase
         EmergencyHelp = emergencyHelp;
         DiaryWidget = diaryWidget;
         OpenGame = openGame;
+        Header = header;
+        Appearance = appearance;
+        HeadsUp = headsUp;
+        Contacts = contacts;
+        Places = places;
+        _menus = menus;
         _quizInvitations = quizInvitations;
         _people = people;
         _navigation = navigation;
@@ -62,6 +76,8 @@ public partial class MainViewModel : ViewModelBase
         // The start page lives as long as the shell, so the subscription does not outlive it.
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshFeatures);
         RefreshFeatures();
+
+        HeadsUp.HasNoticesChanged += (_, hasNotices) => Header.UpdateNotices(hasNotices);
     }
 
     /// <summary>Gets the location tracking indicator, shown while positions are recorded.</summary>
@@ -75,6 +91,38 @@ public partial class MainViewModel : ViewModelBase
 
     /// <summary>Gets the card of a game left in the middle.</summary>
     public OpenGameCardViewModel OpenGame { get; }
+
+    /// <summary>Gets the header with clock, date and weather that collapses while scrolling.</summary>
+    public DashboardHeaderViewModel Header { get; }
+
+    /// <summary>Gets the decorations, the help strip style and whether animations run.</summary>
+    public DashboardAppearanceViewModel Appearance { get; }
+
+    /// <summary>Gets the stacked hints beneath the header.</summary>
+    public HeadsUpStackViewModel HeadsUp { get; }
+
+    /// <summary>Gets the favorite contacts as round avatars.</summary>
+    public DashboardContactsViewModel Contacts { get; }
+
+    /// <summary>Gets the place tiles.</summary>
+    public DashboardPlacesViewModel Places { get; }
+
+    /// <summary>Starts the clock and follows settings and hints while the start page is shown.</summary>
+    public void Activate()
+    {
+        Appearance.Activate();
+        HeadsUp.Activate();
+        Header.Start();
+    }
+
+    /// <summary>Stops the clock, closes open menus and stops following changes when the start page is left.</summary>
+    public void Deactivate()
+    {
+        _menus.CloseAll();
+        Header.Stop();
+        HeadsUp.Deactivate();
+        Appearance.Deactivate();
+    }
 
     /// <summary>Loads the greeting and the diary widget and delivers help requests kept offline.</summary>
     [RelayCommand]
@@ -112,6 +160,11 @@ public partial class MainViewModel : ViewModelBase
         // The widget and the open game card handle their own errors and stay hidden while their feature is off.
         await DiaryWidget.LoadCommand.ExecuteAsync(null);
         await OpenGame.LoadCommand.ExecuteAsync(null);
+        await Task.WhenAll(
+            HeadsUp.LoadCommand.ExecuteAsync(null),
+            Contacts.LoadCommand.ExecuteAsync(null),
+            Places.LoadCommand.ExecuteAsync(null),
+            Header.RefreshWeatherAsync());
         await RefreshQuizInvitationAsync();
     });
 

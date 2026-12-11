@@ -48,5 +48,6 @@ public class GamesMarkupTests
     }
 
     private static XElement Content(string page) =>
-        XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements().First();
+        XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements()
+            .First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));
 }

@@ -47,6 +47,9 @@ public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
     /// <summary>Gets a value indicating whether a photo is shown over the initials.</summary>
     public bool HasPhoto => !string.IsNullOrWhiteSpace(PhotoUri);
 
+    /// <summary>Gets a value indicating whether the initials stand in for a missing photo.</summary>
+    public bool ShowsInitials => !HasPhoto;
+
     /// <summary>Gets up to two initials, shown when there is no photo.</summary>
     public string Initials { get; }
 

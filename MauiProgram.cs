@@ -115,6 +115,8 @@ public static class MauiProgram
         builder.Services.AddSingleton(Geolocation.Default);
         builder.Services.AddSingleton<IPlaceGeocoder, MauiPlaceGeocoder>();
         builder.Services.AddSingleton<ICurrentLocationProvider, MauiCurrentLocationProvider>();
+        builder.Services.AddSingleton(Map.Default);
+        builder.Services.AddSingleton<IMapLauncher, MauiMapLauncher>();
 
         // The start page weather sends only a coarse position to Open-Meteo, which needs no API key (issue #29).
         builder.Services.AddSingleton(new WeatherOptions());
@@ -264,6 +266,12 @@ public static class MauiProgram
         // ViewModels
         builder.Services.AddTransient<VoiceInputViewModel>();
         builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddSingleton<AnchoredMenuCoordinator>();
+        builder.Services.AddTransient<DashboardHeaderViewModel>();
+        builder.Services.AddTransient<DashboardAppearanceViewModel>();
+        builder.Services.AddTransient<HeadsUpStackViewModel>();
+        builder.Services.AddTransient<DashboardContactsViewModel>();
+        builder.Services.AddTransient<DashboardPlacesViewModel>();
         builder.Services.AddTransient<DiaryTimelineViewModel>();
         builder.Services.AddTransient<CardFeedViewModel>();
         builder.Services.AddTransient<DiaryViewModel>();

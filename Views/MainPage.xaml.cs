@@ -1,34 +1,139 @@
 using System.ComponentModel;
+using Erinnerfant.Services.Dashboard;
 using Erinnerfant.ViewModels;
 
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Start page (dashboard): greeting, the action to log what happened, the red help button and the optional
-/// diary widget.
+/// Start page (dashboard) of issue #29: the header with clock and weather that collapses while scrolling, the sticky
+/// help strip, the stacked hints, contacts, places and the optional diary widget.
 /// </summary>
 public partial class MainPage : ContentPage
 {
+    /// <summary>Resource key telling item templates whether pictures and gradients are drawn.</summary>
+    private const string ShowDecorationsKey = "DashboardShowDecorations";
+
+    /// <summary>Resource key telling item templates whether menus are revealed with a short animation.</summary>
+    private const string AnimationsEnabledKey = "DashboardAnimationsEnabled";
+
+    private const string HeaderAnimationName = "DashboardHeader";
+    private const uint HeaderAnimationMilliseconds = 220;
+    private const uint NoticeAnimationMilliseconds = 260;
+    private const double NoticeSlideOffset = -16;
+
+    private readonly MainViewModel _viewModel;
+    private double _expandedHeaderHeight;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="MainPage"/> class.
     /// </summary>
     public MainPage(MainViewModel viewModel)
     {
         InitializeComponent();
+        _viewModel = viewModel;
         BindingContext = viewModel;
+        ApplyAppearanceResources();
 
-        // The page lives as long as the shell, so the subscription does not outlive it.
+        // The page lives as long as the shell, so the subscriptions do not outlive it.
         viewModel.EmergencyHelp.PropertyChanged += OnEmergencyHelpChanged;
+        viewModel.Appearance.PropertyChanged += OnAppearanceChanged;
+        viewModel.Header.ModeChanged += OnHeaderModeChanged;
+        HeaderPanel.SizeChanged += OnHeaderSizeChanged;
+        NoticeStack.ChildAdded += OnNoticeAdded;
     }
 
     /// <inheritdoc />
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        if (BindingContext is MainViewModel vm)
+        _viewModel.Activate();
+        await _viewModel.LoadCommand.ExecuteAsync(null);
+    }
+
+    /// <inheritdoc />
+    protected override void OnDisappearing()
+    {
+        _viewModel.Deactivate();
+        base.OnDisappearing();
+    }
+
+    private void OnContentScrolled(object? sender, ScrolledEventArgs e) => _viewModel.Header.UpdateScroll(e.ScrollY);
+
+    private void OnAppearanceChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DashboardAppearanceViewModel.Appearance))
         {
-            await vm.LoadCommand.ExecuteAsync(null);
+            ApplyAppearanceResources();
         }
+    }
+
+    private void ApplyAppearanceResources()
+    {
+        Resources[ShowDecorationsKey] = _viewModel.Appearance.ShowDecorations;
+        Resources[AnimationsEnabledKey] = _viewModel.Appearance.AnimationsEnabled;
+    }
+
+    private void OnHeaderSizeChanged(object? sender, EventArgs e)
+    {
+        // Remembers the natural height of the large header, the target when it expands again.
+        if (_viewModel.Header.IsExpanded && HeaderPanel.HeightRequest < 0 && !HeaderPanel.AnimationIsRunning(HeaderAnimationName))
+        {
+            _expandedHeaderHeight = HeaderPanel.Height;
+        }
+    }
+
+    private void OnHeaderModeChanged(object? sender, DashboardHeaderMode mode)
+    {
+        var expand = mode == DashboardHeaderMode.Expanded;
+        var targetHeight = expand ? _expandedHeaderHeight : CompactHeader.Height + HeaderPanel.Padding.VerticalThickness;
+        var startHeight = HeaderPanel.Height;
+
+        HeaderPanel.AbortAnimation(HeaderAnimationName);
+        if (!_viewModel.Appearance.AnimationsEnabled || startHeight <= 0 || targetHeight <= 0)
+        {
+            SetHeaderFinalState(expand, targetHeight);
+            return;
+        }
+
+        var animation = new Animation
+        {
+            { 0, 1, new Animation(v => HeaderPanel.HeightRequest = v, startHeight, targetHeight, Easing.CubicOut) },
+            { 0, 1, new Animation(v => ExpandedHeader.Opacity = v, ExpandedHeader.Opacity, expand ? 1 : 0, Easing.CubicOut) },
+            { 0, 1, new Animation(v => CompactHeader.Opacity = v, CompactHeader.Opacity, expand ? 0 : 1, Easing.CubicOut) }
+        };
+        animation.Commit(
+            HeaderPanel,
+            HeaderAnimationName,
+            length: HeaderAnimationMilliseconds,
+            finished: (_, cancelled) =>
+            {
+                if (!cancelled)
+                {
+                    SetHeaderFinalState(expand, targetHeight);
+                }
+            });
+    }
+
+    private void SetHeaderFinalState(bool expanded, double compactHeight)
+    {
+        // Expanded, the header takes its natural height again so text size changes still fit.
+        HeaderPanel.HeightRequest = expanded || compactHeight <= 0 ? -1 : compactHeight;
+        ExpandedHeader.Opacity = expanded ? 1 : 0;
+        CompactHeader.Opacity = expanded ? 0 : 1;
+    }
+
+    private async void OnNoticeAdded(object? sender, ElementEventArgs e)
+    {
+        if (e.Element is not View notice || !_viewModel.Appearance.AnimationsEnabled)
+        {
+            return;
+        }
+
+        notice.Opacity = 0;
+        notice.TranslationY = NoticeSlideOffset;
+        await Task.WhenAll(
+            notice.FadeToAsync(1, NoticeAnimationMilliseconds, Easing.CubicOut),
+            notice.TranslateToAsync(0, 0, NoticeAnimationMilliseconds, Easing.CubicOut));
     }
 
     /// <summary>Reads the countdown start and the confirmation aloud, as they appear without the senior moving focus.</summary>

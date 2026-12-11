@@ -5895,5 +5895,14 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("HelpButtonHidden", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen ruft an. Lange drücken für weitere Möglichkeiten..
+        /// </summary>
+        public static string DashboardContactHint {
+            get {
+                return ResourceManager.GetString("DashboardContactHint", resourceCulture);
+            }
+        }
     }
 }

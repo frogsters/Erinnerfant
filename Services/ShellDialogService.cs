@@ -5,7 +5,13 @@ namespace Erinnerfant.Services;
 /// </summary>
 public sealed class ShellDialogService : IDialogService
 {
+    private const int MaxPromptLength = 60;
+
     /// <inheritdoc />
     public Task<bool> ConfirmAsync(string title, string message, string accept, string cancel) =>
         Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
+
+    /// <inheritdoc />
+    public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) =>
+        Shell.Current.DisplayPromptAsync(title, message, accept, cancel, maxLength: MaxPromptLength, initialValue: initialValue ?? string.Empty);
 }

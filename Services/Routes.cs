@@ -49,4 +49,10 @@ public static class Routes
 
     /// <summary>Sub-page capturing what a phone call was about.</summary>
     public const string CallNote = "CallNotePage";
+
+    /// <summary>Places, suggestions, vehicle and location tracking settings (admin tier).</summary>
+    public const string Places = "PlacesPage";
+
+    /// <summary>Sub-page adding or editing one place or the vehicle (admin tier).</summary>
+    public const string PlaceEdit = "PlaceEditPage";
 }

@@ -1980,5 +1980,50 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("CallDurationMinutesFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonate.
+        /// </summary>
+        public static string CallNotificationChannelName {
+            get {
+                return ResourceManager.GetString("CallNotificationChannelName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fragt nach einem Telefonat, worum es ging..
+        /// </summary>
+        public static string CallNotificationChannelDescription {
+            get {
+                return ResourceManager.GetString("CallNotificationChannelDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonat mit {0}.
+        /// </summary>
+        public static string CallNotificationTitleFormat {
+            get {
+                return ResourceManager.GetString("CallNotificationTitleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} telefoniert. Tippe hier und erzähle kurz, worum es ging..
+        /// </summary>
+        public static string CallNotificationTextFormat {
+            get {
+                return ResourceManager.GetString("CallNotificationTextFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Worum ging es?.
+        /// </summary>
+        public static string CallNoteAskButton {
+            get {
+                return ResourceManager.GetString("CallNoteAskButton", resourceCulture);
+            }
+        }
     }
 }

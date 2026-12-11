@@ -683,4 +683,19 @@
   <data name="CallDurationMinutesFormat" xml:space="preserve">
     <value>{0} Minuten</value>
   </data>
+  <data name="CallNotificationChannelName" xml:space="preserve">
+    <value>Telefonate</value>
+  </data>
+  <data name="CallNotificationChannelDescription" xml:space="preserve">
+    <value>Fragt nach einem Telefonat, worum es ging.</value>
+  </data>
+  <data name="CallNotificationTitleFormat" xml:space="preserve">
+    <value>Telefonat mit {0}</value>
+  </data>
+  <data name="CallNotificationTextFormat" xml:space="preserve">
+    <value>{0} telefoniert. Tippe hier und erzähle kurz, worum es ging.</value>
+  </data>
+  <data name="CallNoteAskButton" xml:space="preserve">
+    <value>Worum ging es?</value>
+  </data>
 </root>

@@ -17,11 +17,11 @@
                 <Label Text="{x:Static strings:AppResources.SettingsPreview}" />
             </Border>
 
-            <VerticalStackLayout Spacing="{StaticResource SpacingXL}"
+            <VerticalStackLayout Spacing="{StaticResource SpacingL}"
                                  BindableLayout.ItemsSource="{Binding Groups}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:ChoiceGroupViewModel">
-                        <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                        <VerticalStackLayout Spacing="{StaticResource SpacingS}">
                             <Label Style="{StaticResource SubheadlineLabel}"
                                    SemanticProperties.HeadingLevel="Level2"
                                    Text="{Binding Title}" />

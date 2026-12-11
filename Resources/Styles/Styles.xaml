@@ -14,17 +14,18 @@
 
     <!-- Spacing scale and touch targets (not user-scalable) -->
     <x:Double x:Key="SpacingS">8</x:Double>
+    <x:Double x:Key="SpacingSM">12</x:Double>
     <x:Double x:Key="SpacingM">16</x:Double>
     <x:Double x:Key="SpacingL">24</x:Double>
     <x:Double x:Key="SpacingXL">32</x:Double>
-    <x:Double x:Key="ButtonMinHeight">72</x:Double>
-    <x:Double x:Key="InputMinHeight">64</x:Double>
+    <x:Double x:Key="ButtonMinHeight">56</x:Double>
+    <x:Double x:Key="InputMinHeight">52</x:Double>
     <x:Double x:Key="CardCornerRadius">20</x:Double>
-    <x:Double x:Key="CheckMarkSize">56</x:Double>
+    <x:Double x:Key="CheckMarkSize">44</x:Double>
     <x:Double x:Key="PinKeySize">80</x:Double>
     <x:Double x:Key="PinDotSize">28</x:Double>
-    <Thickness x:Key="PagePadding">24,16,24,32</Thickness>
-    <Thickness x:Key="CardPadding">20</Thickness>
+    <Thickness x:Key="PagePadding">16,12,16,24</Thickness>
+    <Thickness x:Key="CardPadding">16</Thickness>
 
     <!-- Pages and shell -->
     <Style TargetType="Page" ApplyToDerivedTypes="True">
@@ -41,11 +42,11 @@
 
     <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
         <Setter Property="Padding" Value="{StaticResource PagePadding}" />
-        <Setter Property="Spacing" Value="{StaticResource SpacingL}" />
+        <Setter Property="Spacing" Value="{StaticResource SpacingM}" />
     </Style>
 
     <Style x:Key="ListLayout" TargetType="VerticalStackLayout">
-        <Setter Property="Spacing" Value="{StaticResource SpacingM}" />
+        <Setter Property="Spacing" Value="{StaticResource SpacingSM}" />
     </Style>
 
     <Style x:Key="TextGroupLayout" TargetType="VerticalStackLayout">
@@ -117,8 +118,8 @@
         <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
-        <Setter Property="Padding" Value="24,14" />
-        <Setter Property="CornerRadius" Value="18" />
+        <Setter Property="Padding" Value="20,10" />
+        <Setter Property="CornerRadius" Value="16" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
@@ -220,14 +221,14 @@
         <Setter Property="StrokeThickness" Value="1" />
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
         <Setter Property="Padding" Value="{StaticResource CardPadding}" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
         <Setter Property="Shadow">
             <Shadow Brush="#000000" Opacity="0.10" Radius="12" Offset="0,3" />
         </Setter>
     </Style>
 
     <Style x:Key="ListItemBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
-        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="Padding" Value="12,6" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
     </Style>
 
@@ -237,7 +238,7 @@
         <Setter Property="Stroke" Value="{DynamicResource InputStrokeBrush}" />
         <Setter Property="StrokeThickness" Value="3" />
         <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 12" />
         <Setter Property="VerticalOptions" Value="Center" />
         <!-- The whole entry card is the touch target. -->
         <Setter Property="InputTransparent" Value="True" />
@@ -265,8 +266,8 @@
         <Setter Property="StrokeThickness" Value="2" />
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
-        <Setter Property="Padding" Value="20,8" />
-        <Setter Property="StrokeShape" Value="RoundRectangle 18" />
+        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 16" />
     </Style>
 
     <Style x:Key="InputBorder" TargetType="Border">
@@ -289,7 +290,7 @@
     </Style>
 
     <Style TargetType="Editor" BasedOn="{StaticResource InputBase}">
-        <Setter Property="MinimumHeightRequest" Value="180" />
+        <Setter Property="MinimumHeightRequest" Value="120" />
         <Setter Property="AutoSize" Value="TextChanges" />
     </Style>
 

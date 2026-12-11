@@ -11,6 +11,8 @@ using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Diagnostics;
 using Erinnerfant.Services.Diagnostics.Maui;
+using Erinnerfant.Services.Emergency;
+using Erinnerfant.Services.Emergency.Maui;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Network;
@@ -127,6 +129,26 @@ public static class MauiProgram
         builder.Services.AddSingleton<IContactSyncService, ContactSyncService>();
         builder.Services.AddSingleton<ICallLogService, CallLogService>();
         builder.Services.AddSingleton<IPendingCallNoteCoordinator, PendingCallNoteCoordinator>();
+
+        // Help button: no push backend exists yet, so help requests are kept on the device as QueuedOffline.
+        builder.Services.AddSingleton(new EmergencyOptions());
+        builder.Services.AddSingleton(new EmergencyPushOptions());
+        builder.Services.AddSingleton<IEmergencyAlertRepository, EmergencyAlertRepository>();
+        builder.Services.AddSingleton<IEmergencySettingsStore, EmergencySettingsStore>();
+        builder.Services.AddSingleton<IEmergencyPushClient>(services => new HttpEmergencyPushClient(
+            new HttpClient(),
+            services.GetRequiredService<EmergencyPushOptions>(),
+            services.GetRequiredService<ILogger<HttpEmergencyPushClient>>()));
+#if ANDROID
+        builder.Services.AddSingleton<IEmergencyLocationProvider, Platforms.Android.Services.Emergency.AndroidEmergencyLocationProvider>();
+        builder.Services.AddSingleton<IEmergencyDialer, Platforms.Android.Services.Emergency.AndroidEmergencyDialer>();
+#else
+        builder.Services.AddSingleton(PhoneDialer.Default);
+        builder.Services.AddSingleton<IEmergencyLocationProvider, MauiEmergencyLocationProvider>();
+        builder.Services.AddSingleton<IEmergencyDialer, MauiEmergencyDialer>();
+#endif
+        builder.Services.AddSingleton<IEmergencyAlertDispatcher, EmergencyAlertDispatcher>();
+        builder.Services.AddSingleton<IEmergencyHelpService, EmergencyHelpService>();
 
         // The shared read-only data pool of the diary and future quizzes; new sources are added here only.
         builder.Services.AddSingleton<IDataPoolSource, EventDataPoolSource>();

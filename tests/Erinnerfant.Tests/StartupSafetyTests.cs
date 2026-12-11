@@ -47,6 +47,18 @@ public partial class StartupSafetyTests
         "AndroidContactPermissionService"
     };
 
+    /// <summary>The help button services, created with the start page, and their platform implementations.</summary>
+    public static TheoryData<string> EmergencyServices => new()
+    {
+        "EmergencyAlertDispatcher",
+        "EmergencyHelpService",
+        "HttpEmergencyPushClient",
+        "MauiEmergencyLocationProvider",
+        "MauiEmergencyDialer",
+        "AndroidEmergencyLocationProvider",
+        "AndroidEmergencyDialer"
+    };
+
     [Fact]
     public void App_OnlyDependsOnTheAccessCoordinatorAndTheThemeService()
     {
@@ -80,6 +92,30 @@ public partial class StartupSafetyTests
         var parameters = ConstructorParameterTypes($"{type}.cs", type);
 
         Assert.All(parameters, parameter => Assert.Matches(NonUiDependency(), parameter));
+    }
+
+    [Theory]
+    [MemberData(nameof(EmergencyServices))]
+    public void EmergencyServices_OnlyDependOnInterfacesOptionsAndTheClock(string type)
+    {
+        var parameters = ConstructorParameterTypes($"{type}.cs", type);
+
+        Assert.All(parameters, parameter => Assert.Matches(NonUiOrHttpDependency(), parameter));
+    }
+
+    [Fact]
+    public void EmergencyServices_AreRegisteredOnceAndPlatformServicesForAndroidAndOtherPlatforms()
+    {
+        var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IEmergencyLocationProvider,").Count);
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IEmergencyDialer,").Count);
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IEmergencyPushClient>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IEmergencyAlertRepository, EmergencyAlertRepository>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IEmergencySettingsStore, EmergencySettingsStore>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IEmergencyAlertDispatcher, EmergencyAlertDispatcher>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IEmergencyHelpService, EmergencyHelpService>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton\(new EmergencyOptions\(\)\)"));
     }
 
     [Fact]
@@ -155,4 +191,7 @@ public partial class StartupSafetyTests
 
     [GeneratedRegex(@"^(I[A-Z]\w*(<\w+>)?|TimeProvider|\w+Options)$")]
     private static partial Regex NonUiDependency();
+
+    [GeneratedRegex(@"^(I[A-Z]\w*(<\w+>)?|TimeProvider|\w+Options|HttpClient)$")]
+    private static partial Regex NonUiOrHttpDependency();
 }

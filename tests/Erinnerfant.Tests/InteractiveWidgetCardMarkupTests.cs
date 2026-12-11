@@ -11,7 +11,22 @@ public class InteractiveWidgetCardMarkupTests
     private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
 
     private static readonly Lazy<XElement> RootGrid = new(() =>
-        XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Control)).Root!.Elements().Single(e => e.Name.LocalName == "Grid"));
+        TemplateElement().Elements().Single(e => e.Name.LocalName == "Grid"));
+
+    [Fact]
+    public void Template_IsAssignedToContentNotToTheCardContentProperty()
+    {
+        // Regression of the 1.7 black screen: with CardContent as content property, an implicit root child became
+        // the card content and was placed inside its own Body, a parent cycle that hung the UI thread on start.
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Control)).Root!;
+
+        Assert.All(root.Elements(), e => Assert.Contains('.', e.Name.LocalName));
+        Assert.Contains(TemplateElement().Descendants(), e => (string?)e.Attribute(X + "Name") == "Body");
+    }
+
+    private static XElement TemplateElement() =>
+        XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Control)).Root!.Elements()
+            .Single(e => e.Name.LocalName == "ContentView.Content");
 
     [Fact]
     public void Card_HandlesTapLongPressAndBothSwipes()

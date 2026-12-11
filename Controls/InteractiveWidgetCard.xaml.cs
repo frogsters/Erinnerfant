@@ -134,8 +134,31 @@ public partial class InteractiveWidgetCard : ContentView
         set => SetValue(NextDescriptionProperty, value);
     }
 
-    private static void OnCardContentChanged(BindableObject bindable, object oldValue, object newValue) =>
-        ((InteractiveWidgetCard)bindable).Body.Content = newValue as View;
+    private static void OnCardContentChanged(BindableObject bindable, object oldValue, object newValue)
+    {
+        var card = (InteractiveWidgetCard)bindable;
+        var content = newValue as View;
+        if (content is not null && card.IsAncestorOfBody(content))
+        {
+            // Placing an ancestor inside Body creates a parent cycle that hangs the UI thread instead of failing.
+            throw new InvalidOperationException("The card content must not contain the card's own template.");
+        }
+
+        card.Body.Content = content;
+    }
+
+    private bool IsAncestorOfBody(Element candidate)
+    {
+        for (Element? element = Body; element is not null && !ReferenceEquals(element, this); element = element.Parent)
+        {
+            if (ReferenceEquals(element, candidate))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 
     private static void OnCommandsChanged(BindableObject bindable, object oldValue, object newValue) =>
         ((InteractiveWidgetCard)bindable).UpdateCommands();

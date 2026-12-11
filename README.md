@@ -13,6 +13,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; while typing, up to five suggestions from earlier entries (also of finished lists) can be added with one tap; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
 - Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event for spaced recall (see [Calls](#calls))
 - Places ("Orte", Android): the caregiver enters important places by hand; an optional background location tracking (off by default, always visible while running) learns frequently visited places and suggests them, detects car trips by Bluetooth or speed and keeps raw data for 12, 24 or 36 months (see [Places](#places))
+- Contact groups ("Kontakte", Android address book): the caregiver sorts contacts into Familie, Freunde and Bekannte and marks the closest ones with a star or a heart (icons only, never numbers); the start page then suggests a call now and then in warm words ("Du hast Mama seit drei Wochen nicht angerufen. Ruf doch mal wieder an."), based on the calls the app already knows (see [Contact Groups](#contact-groups))
 - Senior-friendly UI: flyout menu, compact cards with touch targets of at least 48 dp, calm design
 - Settings: theme (light/dark/system), contrast (device/normal/high, WCAG AA/AAA), colors (Material You or Erinnerfant blue, Android 12+) and text size (small/normal/large/extra large), applied live and saved
 - Android 11+ UI: Material You dynamic colors with guaranteed WCAG contrast, edge-to-edge layout, respect for the system font size and high contrast, predictive back gesture (see [Appearance and Accessibility](#appearance-and-accessibility))
@@ -77,9 +78,9 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`) |
-| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository`, `IPlaceRepository`, `ILocationHistoryRepository`, `IPlaceTrackingSettingsStore` |
-| `Services/` | App services behind interfaces (lists, calls, places, recall, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`, `SocialContact`, `ContactPhoneNumber`, `ContactGroup`, `ContactImportance`) |
+| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository`, `IPlaceRepository`, `ILocationHistoryRepository`, `IPlaceTrackingSettingsStore`, `IContactRepository` |
+| `Services/` | App services behind interfaces (lists, calls, places, contacts, recall, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -89,7 +90,7 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `MicrophoneIconButton`, `TrackingStatusBanner`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
-| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor); iOS/Mac Catalyst unverified |
+| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor, address book); iOS/Mac Catalyst unverified |
 | `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check and the location tracking in sync |
 | `tools/` | `android-smoke-test.sh`: installs and cold-starts an APK and fails on a crash |
 
@@ -161,13 +162,24 @@ Places as the basis for later memory aids ([#14](https://github.com/frogsters/Er
 - **Retention:** `RawDataRetentionService` deletes trips and their samples after 12, 24 (default) or 36 months, checked at most once a day; places, clusters and visits are condensed data and are kept.
 - Known limits: the tracking does not restart after a device reboot until the app is opened; a Bluetooth device that is already connected when the tracking starts is only noticed at its next connection. For a Play Store release, background location needs a declaration in the Play Console.
 
+## Contact Groups
+
+Social contacts with an importance rating ([#18](https://github.com/frogsters/Erinnerfant/issues/18)), behind the feature `Contacts` in the `Family` package. Functional groups (doctors, garages), any evaluation of call behavior and quizzes are not part of this step.
+
+- **Data model:** `SocialContact` (`DeviceContactId` = Android lookup key, unique; `DisplayName`, `Email`, `PhotoUri`, `Group`, `Importance`, `IsActive`, `LastCalledAtUtc`, `CreatedAtUtc`, `UpdatedAtUtc`) and its `ContactPhoneNumber`s in their own table with an indexed `MatchKey`. `ContactGroup` has the three social groups `Family`, `Friends`, `Acquaintances`; `Group` is `null` until the caregiver assigns one. `ContactImportance` has exactly three levels: `Unmarked` (no icon), `Star`, `Heart`. Both tables are added to existing databases on first start.
+- **Importance stays internal:** it is shown only as an icon (star, heart; a dash in the selection for "unmarked"), announced by name for screen readers, and only sets how soon a reminder appears. No number, interval or rating text is ever shown.
+- **Sync** (`IContactSyncService`): reads the address book via `IDeviceContactReader` (Android: `ContactsContract` with `READ_CONTACTS`, requested on the contacts page via `IContactPermissionService`; other platforms register `Unsupported*` no-ops). New contacts are imported without group and unmarked; changed name, numbers, e-mail or photo are updated. A contact missing from the address book is **marked inactive, never deleted** – it keeps its group and rating and is reactivated unchanged when it comes back. The sync runs when the caregiver opens the page (if access is granted) and with **Jetzt abgleichen**.
+- **Admin page "Kontakte"** (`ContactsPage`, `ContactEditPage`, both in `AdminRoutes` and mapped to `Contacts` in `FeatureRoutes`): contacts per group, a name search for contacts without a group (`ContactSearch`, at most 30 at once), inactive contacts grayed out with "Kontakt nicht mehr vorhanden". The edit page sets the group and the icon rating (`IContactService`); only inactive contacts can be removed for good, after a confirmation.
+- **Last call (link to [#10](https://github.com/frogsters/Erinnerfant/issues/10)):** `IContactCallTracker` moves `LastCalledAtUtc` forward whenever `CallLogService` sees conversations (background check, call list, tracked calls, manual notes). Numbers are compared with `PhoneNumberMatcher` (formatting, `+43`/`0043`/`0` prefixes ignored; indexed lookup by the last seven digits, then a suffix comparison); calls without a usable number match a contact only by a unique name. The update is atomic and never moves backwards. After a sync and before reminders (at most hourly) the stored calls of the last year and the latest 500 call log entries are taken into account. Missed calls do not count.
+- **Gentle reminders** (`IContactReminderService`, `ContactReminderPolicy`): only active contacts in a group. Internal cadence: heart after one week, star after two weeks, unmarked after four weeks since the last call (or since the import if never called). The most overdue contact is shown on the start page, one at a time; the time is put in words ("einer Woche" … "längerer Zeit"), never pressure ("Ruf doch mal wieder an.").
+
 ## Security
 
 Two tiers keep the daily use by the senior apart from the administration by family members or caregivers ([#13](https://github.com/frogsters/Erinnerfant/issues/13), [#12](https://github.com/frogsters/Erinnerfant/issues/12)):
 
 | | User tier (senior) | Admin tier (caregiver) |
 |---|---|---|
-| Sees | Start, Protokoll, Erinnern, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN, Orte, Funktionen |
+| Sees | Start, Protokoll, Erinnern, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN, Orte, Kontakte, Funktionen |
 | Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
 | Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
 | Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
@@ -176,7 +188,7 @@ Two tiers keep the daily use by the senior apart from the administration by fami
 - `ISecurityService` stores the admin PIN and the optional user PIN separately as salted PBKDF2-SHA256 hashes (`IPinHasher`, constant-time comparison) in `SecureStorage` (`ISecureKeyValueStore`), never in plain text, preferences or SQLite. Both PINs have exactly four digits and must differ. After five wrong attempts a PIN is locked for 30 seconds. The encrypted values are excluded from Android backups, because their keystore keys cannot be restored.
 - `IAdminSessionService` holds the in-memory caregiver session (starts locked, `Lock(AdminLockReason)`); it deliberately does not depend on `IBiometricAuthService`.
 - `IUserLockService` locks the user tier on start and on return from the background while a user PIN exists; biometric unlock (`IBiometricAuthService`: Android `BiometricPrompt` on Android 9+, iOS `LAContext`) can only be enabled with a user PIN as fallback, and every failed, canceled or unavailable prompt falls back to it.
-- `AdminRoutes` lists the admin pages. The menu hides them, `AppAccessCoordinator` cancels any Shell navigation to them while the admin tier is locked and leaves them when it gets locked; the security and people view models check the session again. New admin pages (contact groups, medication or appointment settings) only need to be added to `AdminRoutes`.
+- `AdminRoutes` lists the admin pages. The menu hides them, `AppAccessCoordinator` cancels any Shell navigation to them while the admin tier is locked and leaves them when it gets locked; the security and people view models check the session again. New admin pages (e.g. medication or appointment settings) only need to be added to `AdminRoutes`.
 
 ## Feature Flags
 
@@ -188,13 +200,13 @@ Feature activation per installation ([#15](https://github.com/frogsters/Erinnerf
   |---------|----------|---------|
   | `Base` (Basis) | `DailyLog`, `Appointments`, `Lists`, `VoiceInput` | on |
   | `MemoryPlus` (Gedächtnis-Plus) | `Recall`, `ListRecallEvents` | on |
-  | `Family` (Familie) | `DeviceCalendar`, `CallLog`, `Places` | on |
+  | `Family` (Familie) | `DeviceCalendar`, `CallLog`, `Places`, `Contacts` | on |
   | `AiHelper` (KI-Helfer) | `AiGenerateQuestions`, `AiSimplifyText`, `AiImproveSpeech`, `AiOcr` | **off** |
 
 - `FeaturePackage` (`Id`, unique `Name`, `IsEnabled`, `Features`) and `FeatureFlag` (`Id`, unique `Name`, `IsEnabled`, `PackageId`) are SQLite tables, added to existing databases on first start. On every start `FeatureFlagService.InitializeAsync` adds missing catalog entries with their defaults and keeps the admin's earlier choices.
 - `IFeatureFlagService.IsEnabled(featureName)` is synchronous and served from an in-memory snapshot, so view models and XAML can ask it on the UI thread; until the stored switches are loaded the catalog defaults apply. A feature is enabled when its flag is on, its package is on and the installation is entitled to the package. Unknown features are disabled. `FlagsChanged` lets menu, start page and route guard react immediately.
 - `SetPackageEnabledAsync` switches a package together with all its features; `SetFeatureEnabledAsync` switches a single feature. Both are used by the admin-only page **Funktionen** (`FeatureSettingsPage`, listed in `AdminRoutes`).
-- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `CallLog` in `CallLogService` and the background job, `Places` in `PlaceTrackingService`, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
+- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `CallLog` in `CallLogService` and the background job, `Places` in `PlaceTrackingService`, `Contacts` in `ContactSyncService` and `ContactReminderService`, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
 - `IPackageEntitlementProvider` is the licensing hook per package. The MVP's `LocalPackageEntitlementProvider` entitles everything; a later license key or monthly flat-rate subscription (planned for `AiHelper`, no per-token billing) only needs a new implementation, no change in callers.
 - New features: add a constant to `FeatureNames`, put it into a package in `FeatureCatalog`, add its German name to `FeaturePresentation` / `AppResources.resx` and, for pages, map the route in `FeatureRoutes`.
 
@@ -214,4 +226,4 @@ The AI helpers live in `Services/Ai/` and are prepared, not yet active:
 
 ## Roadmap
 
-Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: contact groups ([#18](https://github.com/frogsters/Erinnerfant/issues/18)) and the diary ([#19](https://github.com/frogsters/Erinnerfant/issues/19)), memory aids built on the collected places, the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).
+Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: the diary ([#19](https://github.com/frogsters/Erinnerfant/issues/19)), memory aids built on the collected places, functional contact groups (doctors, garages), the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).

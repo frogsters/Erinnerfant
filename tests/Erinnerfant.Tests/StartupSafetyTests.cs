@@ -18,6 +18,19 @@ public partial class StartupSafetyTests
         "AndroidSystemBarService"
     };
 
+    /// <summary>The location tracking, resolved by the access coordinator, and the implementations it depends on.</summary>
+    public static TheoryData<string> PlaceTrackingStartupServices => new()
+    {
+        "PlaceTrackingService",
+        "PlaceLearningService",
+        "DriveTripRecorder",
+        "RawDataRetentionService",
+        "MauiPlaceGeocoder",
+        "AndroidLocationTrackingPlatformService",
+        "AndroidLocationPermissionService",
+        "AndroidBluetoothVehicleMonitor"
+    };
+
     [Fact]
     public void App_OnlyDependsOnTheAccessCoordinatorAndTheThemeService()
     {
@@ -33,6 +46,26 @@ public partial class StartupSafetyTests
         var parameters = ConstructorParameterTypes($"{type}.cs", type);
 
         Assert.All(parameters, parameter => Assert.Matches(InterfaceName(), parameter));
+    }
+
+    [Theory]
+    [MemberData(nameof(PlaceTrackingStartupServices))]
+    public void PlaceTrackingStartupServices_OnlyDependOnInterfacesOptionsAndTheClock(string type)
+    {
+        var parameters = ConstructorParameterTypes($"{type}.cs", type);
+
+        Assert.All(parameters, parameter => Assert.Matches(NonUiDependency(), parameter));
+    }
+
+    [Fact]
+    public void PlaceTrackingPlatformServices_AreRegisteredForAndroidAndOtherPlatforms()
+    {
+        var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<ILocationTrackingPlatformService,").Count);
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<ILocationPermissionService,").Count);
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IBluetoothVehicleMonitor,").Count);
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IPlaceTrackingService, PlaceTrackingService>"));
     }
 
     [Fact]
@@ -66,4 +99,7 @@ public partial class StartupSafetyTests
 
     [GeneratedRegex(@"^I[A-Z]\w*(<\w+>)?$")]
     private static partial Regex InterfaceName();
+
+    [GeneratedRegex(@"^(I[A-Z]\w*(<\w+>)?|TimeProvider|\w+Options)$")]
+    private static partial Regex NonUiDependency();
 }

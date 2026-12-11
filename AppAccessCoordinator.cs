@@ -1,6 +1,7 @@
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Security;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
@@ -13,7 +14,8 @@ namespace Erinnerfant;
 /// the admin tier is locked and pages of disabled features, leaves such pages when they become
 /// unavailable, locks the admin tier when the app goes to the background and shows the optional
 /// user-tier lock screen on start and on return from the background. It also opens the call note page
-/// requested by the "Worum ging es?" notification once the shell is shown and unlocked.
+/// requested by the "Worum ging es?" notification once the shell is shown and unlocked, and keeps the
+/// location tracking in line with the feature, the switch and the permissions.
 /// </summary>
 public sealed class AppAccessCoordinator
 {
@@ -22,6 +24,7 @@ public sealed class AppAccessCoordinator
     private readonly IFeatureFlagService _features;
     private readonly ICallLogService _callLog;
     private readonly IPendingCallNoteCoordinator _pendingCallNotes;
+    private readonly IPlaceTrackingService _placeTracking;
     private readonly IServiceProvider _services;
     private readonly ILogger<AppAccessCoordinator> _logger;
     private AppShell? _shell;
@@ -43,6 +46,7 @@ public sealed class AppAccessCoordinator
         IFeatureFlagService features,
         ICallLogService callLog,
         IPendingCallNoteCoordinator pendingCallNotes,
+        IPlaceTrackingService placeTracking,
         IServiceProvider services,
         ILogger<AppAccessCoordinator> logger)
     {
@@ -51,6 +55,7 @@ public sealed class AppAccessCoordinator
         _features = features;
         _callLog = callLog;
         _pendingCallNotes = pendingCallNotes;
+        _placeTracking = placeTracking;
         _services = services;
         _logger = logger;
 
@@ -110,6 +115,9 @@ public sealed class AppAccessCoordinator
         // Never throws; keeps the background call check in line with the feature and the permission.
         await _callLog.SyncMonitoringAsync();
 
+        // Never throws; runs alongside the UI because recording finished stays may take a while.
+        _ = _placeTracking.SyncTrackingAsync();
+
         await MainThread.InvokeOnMainThreadAsync(async () =>
         {
             await SyncLockScreenAsync();
@@ -146,6 +154,9 @@ public sealed class AppAccessCoordinator
         }
 
         _wasStopped = false;
+
+        // Picks up permissions granted or withdrawn in the system settings meanwhile.
+        _ = _placeTracking.SyncTrackingAsync();
         try
         {
             await _userLock.LockIfEnabledAsync();

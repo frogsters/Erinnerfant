@@ -13,6 +13,8 @@ using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
+using Erinnerfant.Services.Places;
+using Erinnerfant.Services.Places.Maui;
 using Erinnerfant.Services.Recall;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Security.Maui;
@@ -85,6 +87,30 @@ public static class MauiProgram
         builder.Services.AddSingleton<ICallMonitorScheduler, UnsupportedCallMonitorScheduler>();
         builder.Services.AddSingleton<ICallPermissionService, UnsupportedCallPermissionService>();
 #endif
+        builder.Services.AddSingleton<IPlaceRepository, PlaceRepository>();
+        builder.Services.AddSingleton<ILocationHistoryRepository, LocationHistoryRepository>();
+        builder.Services.AddSingleton<IPlaceTrackingSettingsStore, PlaceTrackingSettingsStore>();
+#if ANDROID
+        builder.Services.AddSingleton<ILocationTrackingPlatformService, Platforms.Android.Services.Places.AndroidLocationTrackingPlatformService>();
+        builder.Services.AddSingleton<ILocationPermissionService, Platforms.Android.Services.Places.AndroidLocationPermissionService>();
+        builder.Services.AddSingleton<IBluetoothVehicleMonitor, Platforms.Android.Services.Places.AndroidBluetoothVehicleMonitor>();
+#else
+        // Background location tracking is only built for Android so far.
+        builder.Services.AddSingleton<ILocationTrackingPlatformService, UnsupportedLocationTrackingPlatformService>();
+        builder.Services.AddSingleton<ILocationPermissionService, UnsupportedLocationPermissionService>();
+        builder.Services.AddSingleton<IBluetoothVehicleMonitor, UnsupportedBluetoothVehicleMonitor>();
+#endif
+        builder.Services.AddSingleton(Geocoding.Default);
+        builder.Services.AddSingleton(Geolocation.Default);
+        builder.Services.AddSingleton<IPlaceGeocoder, MauiPlaceGeocoder>();
+        builder.Services.AddSingleton<ICurrentLocationProvider, MauiCurrentLocationProvider>();
+        builder.Services.AddSingleton(new PlaceDetectionOptions());
+        builder.Services.AddSingleton(new DrivingDetectionOptions());
+        builder.Services.AddSingleton<IPlaceLearningService, PlaceLearningService>();
+        builder.Services.AddSingleton<IDriveTripRecorder, DriveTripRecorder>();
+        builder.Services.AddSingleton<IRawDataRetentionService, RawDataRetentionService>();
+        builder.Services.AddSingleton<IPlaceTrackingService, PlaceTrackingService>();
+        builder.Services.AddSingleton<IPlaceService, PlaceService>();
         builder.Services.AddSingleton<ICallLogService, CallLogService>();
         builder.Services.AddSingleton<IPendingCallNoteCoordinator, PendingCallNoteCoordinator>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();

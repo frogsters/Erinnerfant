@@ -13,14 +13,15 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; while typing, up to five suggestions from earlier entries (also of finished lists) can be added with one tap; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
 - Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event for spaced recall (see [Calls](#calls))
 - Senior-friendly UI: flyout menu, compact cards with touch targets of at least 48 dp, calm design
-- Settings: theme (light/dark/system), contrast (normal/high, WCAG AA/AAA) and text size (small/normal/large/extra large), applied live and saved
+- Settings: theme (light/dark/system), contrast (device/normal/high, WCAG AA/AAA), colors (Material You or Erinnerfant blue, Android 12+) and text size (small/normal/large/extra large), applied live and saved
+- Android 11+ UI: Material You dynamic colors with guaranteed WCAG contrast, edge-to-edge layout, respect for the system font size and high contrast, predictive back gesture (see [Appearance and Accessibility](#appearance-and-accessibility))
 - Two-tier security: the senior uses the daily functions without any PIN; settings, setup, people and roles are only visible in caregiver mode, opened with a separate four-digit admin PIN. Optional app lock with fingerprint/face and a user PIN as fallback (see [Security](#security))
 - Feature packages: the caregiver switches packages (Basis, Gedächtnis-Plus, Familie, KI-Helfer) and single functions per installation; switched-off functions disappear from menu and start page (see [Feature Flags](#feature-flags))
 - Prepared AI helpers (recall questions, simpler texts, better speech input, OCR) behind `IAiService`, off by default and only via our own backend (see [AI Module](#ai-module))
 
 ## Tech Stack
 
-- .NET 10 (LTS) + .NET MAUI 10 (Android, iOS)
+- .NET 10 (LTS) + .NET MAUI 10 (Android 11 / API 30 and newer, iOS)
 - MVVM with CommunityToolkit.Mvvm, CommunityToolkit.Maui (speech-to-text)
 - SQLite via sqlite-net (local-first, data stays on the device)
 - Microsoft.Extensions.DependencyInjection and Logging
@@ -77,12 +78,12 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 |--------|---------|
 | `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`) |
 | `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository` |
-| `Services/` | App services behind interfaces (lists, calls, recall, security, feature flags, AI, network, speech, calendar, navigation, dialogs, routes) |
+| `Services/` | App services behind interfaces (lists, calls, recall, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
 | `Resources/Styles/` | `Styles.xaml` – central styles; colors and font sizes are `DynamicResource` |
-| `Resources/Themes/` | Four palettes (light/dark × normal/high contrast) and base font sizes, swapped at runtime by `ThemeService` |
+| `Resources/Themes/` | Four palettes (light/dark × normal/high contrast) and base font sizes, swapped at runtime by `ThemeService`; the normal-contrast palettes are the fallback for Material You colors |
 | `Resources/Fonts/` | Material Icons (Outlined, Apache-2.0, see `licenses/`) |
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `MicrophoneIconButton`) |
@@ -99,11 +100,23 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 - Pages use named styles from `Styles.xaml` instead of local sizes and colors; never `StaticResource` for palette colors or font sizes.
 - Speech input sits as `MicrophoneIconButton` at the trailing edge of the text box, so the primary action ("Speichern", "Hinzufügen") stays the leading button.
 - Settings enums are stored by name in the preferences and have fixed values (new members are appended), so existing settings keep their meaning.
-- New palette colors must be added to all four `Resources/Themes/*.xaml`; `PaletteContrastTests` checks the contrast.
+- New palette colors must be added to all four `Resources/Themes/*.xaml`, to `ThemeColorKeys`/`ThemePalette` and, if they carry text, to `PaletteContrastRules`; `PaletteContrastTests` checks the XAML palettes, `DynamicPaletteBuilder` enforces the same rules on Material You colors.
+- The root `ScrollView` of every page uses `PageScrollView` (edge-to-edge safe areas); headlines declare `SemanticProperties.HeadingLevel`, icon-only buttons and tappable cards a `SemanticProperties.Description`. Controls with text use `MinimumHeightRequest`, never a fixed `HeightRequest`. `AccessibilityMarkupTests` and `EdgeToEdgeConfigurationTests` check this.
+- Back navigation only through MAUI (`OnBackButtonPressed`) and the AndroidX `OnBackPressedDispatcher`; never override the deprecated `Activity.OnBackPressed`.
 - Comments only where the code is not self-explanatory.
 - Database schema changes go through the model classes: `SqliteConnectionProvider` calls `CreateTableAsync` for every table, which adds new tables and columns to existing databases. Enum values are stored as integers, so new members are appended only.
 - `Models`, `Data` and the domain services must stay MAUI-free so they can be tested.
 - Nothing that `App` depends on may create pages or controls in its constructor: they would be built before `App.xaml` has loaded the styles and fail on `StaticResource` (#16). Create the shell in `CreateWindow`.
+
+## Appearance and Accessibility
+
+The Android 11+ UI upgrade ([#20](https://github.com/frogsters/Erinnerfant/issues/20)) builds on the minimum version API 30 and keeps the senior-friendly ergonomics (touch targets of at least 48 dp, 56 dp buttons and rows, calm layout):
+
+- **Material You (Android 12+):** `AndroidDynamicColorProvider` reads the wallpaper tonal palettes (`system_accent1/2_*`, `system_neutral1/2_*`). `DynamicPaletteBuilder` maps them onto the normal-contrast palette and runs `ColorContrastHelper` (WCAG 2.x) over every pair in `PaletteContrastRules`: text needs 4.5:1, outlines 3:1; colors that miss it are moved towards black or white. If no accessible palette results, the Erinnerfant palette (`#1D5BBF`) stays. On Android 11 and other platforms `UnsupportedDynamicColorProvider` keeps the Erinnerfant palette. High contrast is never tinted: `LightHigh`/`DarkHigh` keep their fixed AAA colors. Setting "Farben" (only on Android 12+): "Dynamische Systemfarben (Material You)" (default) or "Erinnerfant-Blau", stored as `settings.dynamicColors`.
+- **System accessibility:** `AndroidSystemAccessibilityService` reads the system font scale and high contrast (high contrast text; on Android 14+ also the contrast level "high"). Contrast "Wie das Gerät" (default for new installations) follows the device; an explicit "Normal" or "Hoch" always wins. Android scales the text by the system font size itself; `ThemeResolver.GetEffectiveFontScale` reduces the in-app text size so the combined scale stays at most 2.0 (never below the system size), so large text is not clipped. The settings page notes an enlarged system font.
+- **Edge-to-edge:** `MainActivity` calls `EdgeToEdge.Enable`; `Erinnerfant.SplashTheme` (based on `Maui.SplashTheme`, so `splash.svg` stays) starts with transparent bars and the cutout mode `shortEdges`. MAUI's window inset listener pads the content: the root `ScrollView` of every page obeys status bar, display cutout, gesture bar and keyboard (`SafeAreaEdges="All"`). `AndroidSystemBarService` switches the bar icons via `WindowInsetsControllerCompat` whenever light/dark changes and gives the bars the page color on Android 11–14.
+- **Gesture navigation:** back goes through the AndroidX `OnBackPressedDispatcher` registered by MAUI; the manifest opts into predictive back (`enableOnBackInvokedCallback`). The flyout opens with the menu button. Future horizontal swipe gestures (e.g. the diary timeline, #19) must keep clear of the system gesture insets at the left and right edge (`WindowInsetsCompat.Type.SystemGestures()`, typically about 24 dp), where Android reserves the back gesture.
+- **Live updates:** `ThemeService` re-applies only when an input changed (settings, device theme, wallpaper colors, system accessibility); `MainActivity` triggers `IThemeService.Refresh` on resume and on configuration changes.
 
 ## Lists
 

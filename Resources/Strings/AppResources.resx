@@ -624,7 +624,7 @@
     <value>Gedächtnis-Plus</value>
   </data>
   <data name="FeaturePackageMemoryPlusDescription" xml:space="preserve">
-    <value>Gedächtnistraining: Abgehakte Listeneinträge erscheinen im Tagebuch, Quizfragen zum Alltag folgen.</value>
+    <value>Gedächtnistraining: Abgehakte Listeneinträge erscheinen im Tagebuch, dazu Spiele wie das Bilder-Puzzle.</value>
   </data>
   <data name="FeaturePackageFamilyTitle" xml:space="preserve">
     <value>Familie</value>
@@ -1615,5 +1615,77 @@
   </data>
   <data name="ScoringStateImplausible" xml:space="preserve">
     <value>Zu kurz, wird nicht ausgewertet</value>
+  </data>
+  <data name="NavGames" xml:space="preserve">
+    <value>Spiele</value>
+  </data>
+  <data name="FeatureGamesTitle" xml:space="preserve">
+    <value>Spiele mit Bilder-Puzzle und täglicher Spieleinladung</value>
+  </data>
+  <data name="PlayerGuestName" xml:space="preserve">
+    <value>Gast</value>
+  </data>
+  <data name="PlayerMainUserFallbackName" xml:space="preserve">
+    <value>Ich</value>
+  </data>
+  <data name="PlayerPickerTitle" xml:space="preserve">
+    <value>Wer spielt?</value>
+  </data>
+  <data name="PlayerPickerHint" xml:space="preserve">
+    <value>Tippe auf das passende Bild. Spiele von Gästen werden nicht gewertet.</value>
+  </data>
+  <data name="PlayerMainUserHint" xml:space="preserve">
+    <value>Wird gewertet</value>
+  </data>
+  <data name="PlayerGuestHint" xml:space="preserve">
+    <value>Spielt ohne Wertung mit</value>
+  </data>
+  <data name="PlayerChooseDescriptionFormat" xml:space="preserve">
+    <value>{0} spielt. {1}</value>
+  </data>
+  <data name="PlayerBarDescriptionFormat" xml:space="preserve">
+    <value>Es spielt: {0}</value>
+  </data>
+  <data name="PlayerSwitchButton" xml:space="preserve">
+    <value>Wechseln</value>
+  </data>
+  <data name="PlayerSwitchDescription" xml:space="preserve">
+    <value>Spieler wechseln</value>
+  </data>
+  <data name="PlayerSwitchCancelButton" xml:space="preserve">
+    <value>Weiterspielen wie bisher</value>
+  </data>
+  <data name="PuzzleBriefingGoalFormat" xml:space="preserve">
+    <value>Setze das Foto aus {0} Teilen wieder zusammen: Ziehe ein Teil auf seinen Platz oder tippe zwei Teile nacheinander an, um sie zu tauschen.</value>
+  </data>
+  <data name="PuzzleBriefingHelperGrid" xml:space="preserve">
+    <value>Ein grüner Rahmen zeigt dir, dass ein Teil richtig liegt, und das kleine Vorschaubild hilft dir dabei.</value>
+  </data>
+  <data name="PuzzleBriefingRotation" xml:space="preserve">
+    <value>Manche Teile liegen verdreht – tippe ein Teil an und dann auf „Drehen“, bis es gerade steht.</value>
+  </data>
+  <data name="PuzzleBriefingTimeLimitFormat" xml:space="preserve">
+    <value>Du hast dafür {0} Zeit.</value>
+  </data>
+  <data name="PuzzleBriefingNoTimeLimit" xml:space="preserve">
+    <value>Lass dir Zeit, es gibt kein Zeitlimit.</value>
+  </data>
+  <data name="DurationSecondsFormat" xml:space="preserve">
+    <value>{0} Sekunden</value>
+  </data>
+  <data name="DurationMinutesFormat" xml:space="preserve">
+    <value>{0} Minuten</value>
+  </data>
+  <data name="DurationMinutesSecondsFormat" xml:space="preserve">
+    <value>{0} Minuten und {1} Sekunden</value>
+  </data>
+  <data name="QuizInvitationTitle" xml:space="preserve">
+    <value>Zeit für eine kleine Spielrunde</value>
+  </data>
+  <data name="QuizInvitationProgressFormat" xml:space="preserve">
+    <value>{0} von {1} erledigt – tippe, um zu spielen.</value>
+  </data>
+  <data name="QuizInvitationDetail" xml:space="preserve">
+    <value>Ein paar kurze Spiele am Tag halten den Kopf fit. Es gibt keinen Zwang: Mit „Später erinnern“ kommt die Karte in ein paar Stunden wieder.</value>
   </data>
 </root>

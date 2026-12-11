@@ -21,7 +21,9 @@ public static class FeatureRoutes
         [Routes.VehicleEdit] = FeatureNames.Places,
         [Routes.Contacts] = FeatureNames.Contacts,
         [Routes.ContactEdit] = FeatureNames.Contacts,
-        [Routes.EmergencySettings] = FeatureNames.EmergencyHelp
+        [Routes.EmergencySettings] = FeatureNames.EmergencyHelp,
+        [Routes.Games] = FeatureNames.Games,
+        [Routes.ImagePuzzle] = FeatureNames.Games
     };
 
     /// <summary>Gets the feature <paramref name="route"/> belongs to, or <c>null</c> for pages that are always available.</summary>

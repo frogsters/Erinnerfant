@@ -46,6 +46,7 @@ public static class FeaturePresentation
         FeatureNames.CallLog => AppResources.FeatureCallLogTitle,
         FeatureNames.Places => AppResources.FeaturePlacesTitle,
         FeatureNames.Contacts => AppResources.FeatureContactsTitle,
+        FeatureNames.Games => AppResources.FeatureGamesTitle,
         FeatureNames.AiGenerateQuestions => AppResources.FeatureAiGenerateQuestionsTitle,
         FeatureNames.AiSimplifyText => AppResources.FeatureAiSimplifyTextTitle,
         FeatureNames.AiImproveSpeech => AppResources.FeatureAiImproveSpeechTitle,

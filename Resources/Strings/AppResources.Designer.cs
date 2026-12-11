@@ -1802,7 +1802,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Gedächtnistraining: Abgehakte Listeneinträge erscheinen im Tagebuch, Quizfragen zum Alltag folgen..
+        ///   Looks up a localized string similar to Gedächtnistraining: Abgehakte Listeneinträge erscheinen im Tagebuch, dazu Spiele wie das Bilder-Puzzle..
         /// </summary>
         public static string FeaturePackageMemoryPlusDescription {
             get {
@@ -4777,6 +4777,222 @@ namespace Erinnerfant.Resources.Strings {
         public static string ScoringStateImplausible {
             get {
                 return ResourceManager.GetString("ScoringStateImplausible", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele.
+        /// </summary>
+        public static string NavGames {
+            get {
+                return ResourceManager.GetString("NavGames", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele mit Bilder-Puzzle und täglicher Spieleinladung.
+        /// </summary>
+        public static string FeatureGamesTitle {
+            get {
+                return ResourceManager.GetString("FeatureGamesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gast.
+        /// </summary>
+        public static string PlayerGuestName {
+            get {
+                return ResourceManager.GetString("PlayerGuestName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ich.
+        /// </summary>
+        public static string PlayerMainUserFallbackName {
+            get {
+                return ResourceManager.GetString("PlayerMainUserFallbackName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wer spielt?.
+        /// </summary>
+        public static string PlayerPickerTitle {
+            get {
+                return ResourceManager.GetString("PlayerPickerTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf das passende Bild. Spiele von Gästen werden nicht gewertet..
+        /// </summary>
+        public static string PlayerPickerHint {
+            get {
+                return ResourceManager.GetString("PlayerPickerHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wird gewertet.
+        /// </summary>
+        public static string PlayerMainUserHint {
+            get {
+                return ResourceManager.GetString("PlayerMainUserHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spielt ohne Wertung mit.
+        /// </summary>
+        public static string PlayerGuestHint {
+            get {
+                return ResourceManager.GetString("PlayerGuestHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} spielt. {1}.
+        /// </summary>
+        public static string PlayerChooseDescriptionFormat {
+            get {
+                return ResourceManager.GetString("PlayerChooseDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es spielt: {0}.
+        /// </summary>
+        public static string PlayerBarDescriptionFormat {
+            get {
+                return ResourceManager.GetString("PlayerBarDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wechseln.
+        /// </summary>
+        public static string PlayerSwitchButton {
+            get {
+                return ResourceManager.GetString("PlayerSwitchButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spieler wechseln.
+        /// </summary>
+        public static string PlayerSwitchDescription {
+            get {
+                return ResourceManager.GetString("PlayerSwitchDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiterspielen wie bisher.
+        /// </summary>
+        public static string PlayerSwitchCancelButton {
+            get {
+                return ResourceManager.GetString("PlayerSwitchCancelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Setze das Foto aus {0} Teilen wieder zusammen: Ziehe ein Teil auf seinen Platz oder tippe zwei Teile[rest of string was truncated].
+        /// </summary>
+        public static string PuzzleBriefingGoalFormat {
+            get {
+                return ResourceManager.GetString("PuzzleBriefingGoalFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein grüner Rahmen zeigt dir, dass ein Teil richtig liegt, und das kleine Vorschaubild hilft dir dabe[rest of string was truncated].
+        /// </summary>
+        public static string PuzzleBriefingHelperGrid {
+            get {
+                return ResourceManager.GetString("PuzzleBriefingHelperGrid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Manche Teile liegen verdreht – tippe ein Teil an und dann auf „Drehen“, bis es gerade steht..
+        /// </summary>
+        public static string PuzzleBriefingRotation {
+            get {
+                return ResourceManager.GetString("PuzzleBriefingRotation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du hast dafür {0} Zeit..
+        /// </summary>
+        public static string PuzzleBriefingTimeLimitFormat {
+            get {
+                return ResourceManager.GetString("PuzzleBriefingTimeLimitFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lass dir Zeit, es gibt kein Zeitlimit..
+        /// </summary>
+        public static string PuzzleBriefingNoTimeLimit {
+            get {
+                return ResourceManager.GetString("PuzzleBriefingNoTimeLimit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Sekunden.
+        /// </summary>
+        public static string DurationSecondsFormat {
+            get {
+                return ResourceManager.GetString("DurationSecondsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Minuten.
+        /// </summary>
+        public static string DurationMinutesFormat {
+            get {
+                return ResourceManager.GetString("DurationMinutesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Minuten und {1} Sekunden.
+        /// </summary>
+        public static string DurationMinutesSecondsFormat {
+            get {
+                return ResourceManager.GetString("DurationMinutesSecondsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeit für eine kleine Spielrunde.
+        /// </summary>
+        public static string QuizInvitationTitle {
+            get {
+                return ResourceManager.GetString("QuizInvitationTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} erledigt – tippe, um zu spielen..
+        /// </summary>
+        public static string QuizInvitationProgressFormat {
+            get {
+                return ResourceManager.GetString("QuizInvitationProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein paar kurze Spiele am Tag halten den Kopf fit. Es gibt keinen Zwang: Mit „Später erinnern“ kommt [rest of string was truncated].
+        /// </summary>
+        public static string QuizInvitationDetail {
+            get {
+                return ResourceManager.GetString("QuizInvitationDetail", resourceCulture);
             }
         }
     }

@@ -125,7 +125,7 @@ public sealed class FeatureFlagServiceTests : IAsyncLifetime
         await reloaded.InitializeAsync();
 
         var package = reloaded.GetPackages().Single(p => p.Name == FeaturePackageNames.MemoryPlus);
-        Assert.Equal(new[] { FeatureNames.ListDiaryEvents }, package.Features.Select(f => f.Name));
+        Assert.Equal(new[] { FeatureNames.ListDiaryEvents, FeatureNames.Games }, package.Features.Select(f => f.Name));
         Assert.False(reloaded.IsEnabled("Recall"));
         Assert.True(reloaded.IsEnabled(FeatureNames.ListDiaryEvents));
         Assert.Equal(1, await connection.ExecuteScalarAsync<int>("SELECT COUNT(*) FROM FeatureFlag WHERE Name = 'Recall'"));

@@ -42,6 +42,9 @@ public static class FeatureNames
     /// <summary>Contact groups: social contacts with an importance rating and gentle call reminders.</summary>
     public const string Contacts = "Contacts";
 
+    /// <summary>Games: the games menu, the picture puzzle and the daily game invitation (issues #26, #27).</summary>
+    public const string Games = "Games";
+
     /// <summary>AI helper: generate recall questions.</summary>
     public const string AiGenerateQuestions = "AiGenerateQuestions";
 

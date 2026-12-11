@@ -1,0 +1,23 @@
+using Erinnerfant.Models.Quiz;
+
+namespace Erinnerfant.Services.Quiz;
+
+/// <summary>
+/// The playable games of the training system (issue #26); new games are added here once they are playable.
+/// </summary>
+public static class QuizCatalog
+{
+    private static readonly QuizDefinition[] Definitions =
+    [
+        new(QuizType.ImagePuzzle, CognitiveDimension.SpatialOrientation, ImagePuzzleLevelCatalog.StandardLevelCount, ImagePuzzleLevelCatalog.MaxLevel)
+    ];
+
+    /// <summary>Gets the playable games in menu order.</summary>
+    public static IReadOnlyList<QuizDefinition> All => Definitions;
+
+    /// <summary>Gets the definition of a playable game.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The game is not playable.</exception>
+    public static QuizDefinition Get(QuizType quizType) =>
+        Definitions.FirstOrDefault(d => d.QuizType == quizType)
+        ?? throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game is not playable.");
+}

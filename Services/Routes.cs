@@ -77,6 +77,15 @@ public static class Routes
     /// <summary>Sub-page listing the recorded entries of the last days to exclude single ones from evaluation (admin tier).</summary>
     public const string ScoringRecords = "ScoringRecordsPage";
 
+    /// <summary>Games menu with the illustrated game tiles, a random game and the personal bests (issues #26, #27).</summary>
+    public const string Games = "GamesPage";
+
+    /// <summary>Sub-page of the games menu playing the picture puzzle, starting with "Wer spielt?" (issue #27).</summary>
+    public const string ImagePuzzle = "ImagePuzzlePage";
+
+    /// <summary>Location of the picture puzzle below the games menu, e.g. to continue a kept game from the start page.</summary>
+    public const string GamesImagePuzzle = Games + "/" + ImagePuzzle;
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

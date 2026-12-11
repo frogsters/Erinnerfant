@@ -51,8 +51,10 @@ internal sealed class FakeDataPoolService : IDataPoolService
         return new DataPoolResult(entries, FailedSources);
     }
 
+    public List<DataPoolContact> Contacts { get; } = new();
+
     public Task<IReadOnlyList<DataPoolContact>> GetContactsAsync(CancellationToken cancellationToken = default) =>
-        Task.FromResult<IReadOnlyList<DataPoolContact>>([]);
+        Failure is not null ? Task.FromException<IReadOnlyList<DataPoolContact>>(Failure) : Task.FromResult<IReadOnlyList<DataPoolContact>>(Contacts.ToList());
 }
 
 /// <summary>Builds data pool entries of every kind for the diary tests.</summary>

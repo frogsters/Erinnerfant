@@ -22,4 +22,10 @@ public class Person
 
     /// <summary>Gets or sets the role in the two-tier security concept; defaults to <see cref="PersonRole.User"/>.</summary>
     public PersonRole Role { get; set; } = PersonRole.User;
+
+    /// <summary>
+    /// Gets or sets the path of the person's photo in the app data folder, or <c>null</c>; the "Wer spielt?" tile of the
+    /// primary user shows it (issue #26).
+    /// </summary>
+    public string? PhotoPath { get; set; }
 }

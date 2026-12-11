@@ -260,6 +260,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IPuzzlePhotoCandidateProvider, UserPhotoPoolPuzzleProvider>();
         builder.Services.AddSingleton<IPuzzlePhotoSource, PuzzlePhotoSource>();
         builder.Services.AddSingleton<IImagePuzzleEngine, ImagePuzzleEngine>();
+        builder.Services.AddSingleton<IFindHugoEngine, FindHugoEngine>();
         builder.Services.AddSingleton<IGameImageStore, MauiGameImageStore>();
         builder.Services.AddSingleton<IQuizInvitationService, QuizInvitationService>();
         builder.Services.AddSingleton(TextToSpeech.Default);
@@ -353,6 +354,7 @@ public static class MauiProgram
         builder.Services.AddTransient<OpenGameCardViewModel>();
         builder.Services.AddTransient<GamesViewModel>();
         builder.Services.AddTransient<ImagePuzzleViewModel>();
+        builder.Services.AddTransient<FindHugoViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -388,6 +390,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ScoringRecordsPage>();
         builder.Services.AddTransient<GamesPage>();
         builder.Services.AddTransient<ImagePuzzlePage>();
+        builder.Services.AddTransient<FindHugoPage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

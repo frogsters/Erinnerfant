@@ -61,6 +61,26 @@ public class GamesMarkupTests
         Assert.True(openGame >= 0 && openGame < diary);
     }
 
+    [Fact]
+    public void FindHugoPage_FollowsTheGameLayoutWithTheCardTableAboveTheResult()
+    {
+        var root = Content("FindHugoPage.xaml");
+        var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
+        var elements = root.Descendants().ToList();
+        var board = Assert.Single(elements, e => e.Name.LocalName == "FindHugoBoardView");
+        var result = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "ResultCard");
+        var footer = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "GameFooter");
+
+        Assert.Equal("PlayerBar", layers[1].Elements().First().Name.LocalName);
+        Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
+        Assert.Equal("{Binding RevealCardCommand}", (string?)board.Attribute("RevealCommand"));
+        Assert.Equal("{Binding ShowsBoard}", (string?)board.Parent!.Attribute("IsVisible"));
+        Assert.True(elements.IndexOf(board) < elements.IndexOf(result));
+        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
+        Assert.Contains(elements, e => (string?)e.Attribute("Command") == "{Binding FlipCardsCommand}" && (string?)e.Attribute("IsVisible") == "{Binding CanFlipByHand}");
+        Assert.DoesNotContain(elements, e => e.Name.LocalName is "SwipeGestureRecognizer" or "SwipeView");
+    }
+
     private static XElement Content(string page) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements()
             .First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));

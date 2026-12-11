@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The games menu (issues #26, #27): an illustrated tile per game with the adaptive level and the personal best, a manual
+/// The games menu (issues #26, #27, #28): an illustrated tile per game with the adaptive level and the personal best, a manual
 /// level choice and a random game. A kept game is offered to continue before a new one replaces it.
 /// </summary>
 public sealed partial class GamesViewModel : ViewModelBase
@@ -88,18 +88,21 @@ public sealed partial class GamesViewModel : ViewModelBase
     private GameTileViewModel CreateTile(QuizType quizType) => quizType switch
     {
         QuizType.ImagePuzzle => new GameTileViewModel(quizType, AppResources.GamesImagePuzzleTitle, AppResources.GamesImagePuzzleSubtitle, PlayAsync, ChooseLevelAsync),
+        QuizType.FindHugo => new GameTileViewModel(quizType, AppResources.GamesFindHugoTitle, AppResources.GamesFindHugoSubtitle, PlayAsync, ChooseLevelAsync),
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no tile.")
     };
 
     private static string GetTileArt(QuizType quizType) => quizType switch
     {
         QuizType.ImagePuzzle => GameArt.ImagePuzzleTile,
+        QuizType.FindHugo => GameArt.FindHugoTile,
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no illustration.")
     };
 
     private static string GetRoute(QuizType quizType) => quizType switch
     {
         QuizType.ImagePuzzle => Routes.ImagePuzzle,
+        QuizType.FindHugo => Routes.FindHugo,
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no page.")
     };
 

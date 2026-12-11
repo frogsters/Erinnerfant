@@ -95,6 +95,12 @@ public static class Routes
     /// <summary>Location of the picture puzzle below the games menu, e.g. to continue a kept game from the start page.</summary>
     public const string GamesImagePuzzle = Games + "/" + ImagePuzzle;
 
+    /// <summary>Sub-page of the games menu playing "Finde Hugo", starting with "Wer spielt?" (issue #28).</summary>
+    public const string FindHugo = "FindHugoPage";
+
+    /// <summary>Location of "Finde Hugo" below the games menu, e.g. to continue a kept game from the start page.</summary>
+    public const string GamesFindHugo = Games + "/" + FindHugo;
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

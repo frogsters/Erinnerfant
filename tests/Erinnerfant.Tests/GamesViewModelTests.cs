@@ -26,7 +26,9 @@ public sealed class GamesViewModelTests : IAsyncDisposable
 
         await vm.LoadCommand.ExecuteAsync(null);
 
-        var tile = Assert.Single(vm.Tiles);
+        Assert.Equal(["Bilder-Puzzle", "Finde Hugo"], vm.Tiles.Select(t => t.Title));
+        Assert.Equal("/cache/" + GameArt.FindHugoTile, vm.Tiles[1].ImageFile);
+        var tile = vm.Tiles[0];
         Assert.Equal("Bilder-Puzzle", tile.Title);
         Assert.Equal("/cache/" + GameArt.ImagePuzzleTile, tile.ImageFile);
         Assert.Equal("Deine Stufe: 1", tile.LevelText);
@@ -70,7 +72,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
 
         await vm.SurpriseCommand.ExecuteAsync(null);
 
-        Assert.Equal(Routes.ImagePuzzle, Assert.Single(_navigation.Pushed).Route);
+        Assert.Contains(Assert.Single(_navigation.Pushed).Route, new[] { Routes.ImagePuzzle, Routes.FindHugo });
     }
 
     [Fact]
@@ -155,8 +157,39 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         return new ImagePuzzleEngine(new PuzzlePhotoSource([], random, NullLogger<PuzzlePhotoSource>.Instance), random);
     }
 
+    [Fact]
+    public async Task OpenGameCard_ShowsAKeptFindHugoGameAndContinuesIt()
+    {
+        var round = await CreateFindHugoEngine().CreateRoundAsync(12);
+        round.Board.FlipFaceDown();
+        round.Board.Reveal(Enumerable.Range(0, round.Board.CardCount).First(round.Board.IsTarget));
+        await _db.GameSessions.SaveAsync(round.ToSession(Guid.NewGuid(), PlayerKind.MainUser, TimeSpan.FromSeconds(5), Now.UtcDateTime, Now.UtcDateTime));
+        var card = CreateCard();
+
+        await card.LoadCommand.ExecuteAsync(null);
+        await card.ContinueCommand.ExecuteAsync(null);
+
+        Assert.True(card.HasOpenGame);
+        Assert.Equal("Finde Hugo, Stufe 12: 1 von 3 Karten gefunden.", card.Text);
+        Assert.Equal([Routes.GamesFindHugo], _navigation.Visited);
+    }
+
+    [Fact]
+    public async Task PlayFindHugo_OpensItsPage()
+    {
+        var vm = CreateGames();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        await vm.Tiles[1].PlayCommand.ExecuteAsync(null);
+
+        Assert.Equal(Routes.FindHugo, Assert.Single(_navigation.Pushed).Route);
+    }
+
     private OpenGameCardViewModel CreateCard() =>
-        new(_db.GameSessions, CreateEngine(), _features, _navigation, NullLogger<OpenGameCardViewModel>.Instance);
+        new(_db.GameSessions, CreateEngine(), CreateFindHugoEngine(), _features, _navigation, NullLogger<OpenGameCardViewModel>.Instance);
+
+    private static FindHugoEngine CreateFindHugoEngine() =>
+        new(new FakeUserPhotoPoolService(), new FixedRandomProvider(0.6), NullLogger<FindHugoEngine>.Instance);
 
     private GamesViewModel CreateGames() => new(
         new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time),

@@ -12,13 +12,14 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The open game card of the start page (issue #27): a game left in the middle is kept and offered to continue with
+/// The open game card of the start page (issues #27, #28): a game left in the middle is kept and offered to continue with
 /// "Weiterspielen".
 /// </summary>
 public sealed partial class OpenGameCardViewModel : ObservableObject
 {
     private readonly IGameSessionRepository _sessions;
     private readonly IImagePuzzleEngine _engine;
+    private readonly IFindHugoEngine _findHugo;
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
     private readonly ILogger<OpenGameCardViewModel> _logger;
@@ -29,18 +30,22 @@ public sealed partial class OpenGameCardViewModel : ObservableObject
     [ObservableProperty]
     private string text = string.Empty;
 
+    private string _route = Routes.GamesImagePuzzle;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="OpenGameCardViewModel"/> class.
     /// </summary>
     public OpenGameCardViewModel(
         IGameSessionRepository sessions,
         IImagePuzzleEngine engine,
+        IFindHugoEngine findHugo,
         IFeatureFlagService features,
         INavigationService navigation,
         ILogger<OpenGameCardViewModel> logger)
     {
         _sessions = sessions;
         _engine = engine;
+        _findHugo = findHugo;
         _features = features;
         _navigation = navigation;
         _logger = logger;
@@ -56,17 +61,17 @@ public sealed partial class OpenGameCardViewModel : ObservableObject
         try
         {
             var session = _features.IsEnabled(FeatureNames.Games) ? await _sessions.GetLatestAsync() : null;
-            if (session?.QuizType != QuizType.ImagePuzzle)
+            if (session?.QuizType is not (QuizType.ImagePuzzle or QuizType.FindHugo))
             {
                 HasOpenGame = false;
                 return;
             }
 
             var culture = CultureInfo.CurrentCulture;
+            _route = session.QuizType == QuizType.FindHugo ? Routes.GamesFindHugo : Routes.GamesImagePuzzle;
             try
             {
-                var board = _engine.Restore(session).Board;
-                Text = string.Format(culture, AppResources.OpenGameImagePuzzleFormat, session.DifficultyLevel, board.CorrectCount, board.PieceCount);
+                Text = session.QuizType == QuizType.FindHugo ? DescribeFindHugo(session, culture) : DescribeImagePuzzle(session, culture);
             }
             catch (FormatException)
             {
@@ -90,11 +95,23 @@ public sealed partial class OpenGameCardViewModel : ObservableObject
     {
         try
         {
-            await _navigation.GoToAsync(Routes.GamesImagePuzzle);
+            await _navigation.GoToAsync(_route);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Opening the open game failed");
         }
+    }
+
+    private string DescribeImagePuzzle(GameSession session, CultureInfo culture)
+    {
+        var board = _engine.Restore(session).Board;
+        return string.Format(culture, AppResources.OpenGameImagePuzzleFormat, session.DifficultyLevel, board.CorrectCount, board.PieceCount);
+    }
+
+    private string DescribeFindHugo(GameSession session, CultureInfo culture)
+    {
+        var board = _findHugo.Restore(session).Board;
+        return string.Format(culture, AppResources.OpenGameFindHugoFormat, session.DifficultyLevel, board.Hits, board.TargetCopies);
     }
 }

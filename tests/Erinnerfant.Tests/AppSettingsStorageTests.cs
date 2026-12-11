@@ -54,6 +54,29 @@ public class AppSettingsStorageTests
         Assert.Equal(new AppSettings(ThemeMode.Light, ContrastMode.High, TextScale.Large, UseDynamicColors: true), settings);
     }
 
+    [Fact]
+    public void ExtraSmall_IsStoredByNameAndLoadsAgain()
+    {
+        var stored = AppSettingsStorage.ToStoredValues(new AppSettings(TextScale: TextScale.ExtraSmall));
+
+        Assert.Equal("ExtraSmall", stored["settings.textScale"]);
+        var loaded = AppSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+        Assert.Equal(TextScale.ExtraSmall, loaded.TextScale);
+    }
+
+    [Theory]
+    [InlineData("Small", TextScale.Small)]
+    [InlineData("Normal", TextScale.Normal)]
+    [InlineData("Large", TextScale.Large)]
+    [InlineData("ExtraLarge", TextScale.ExtraLarge)]
+    public void TextScalesOfEarlierVersions_KeepTheirMeaning(string stored, TextScale expected)
+    {
+        var settings = AppSettingsStorage.FromStoredValues(
+            key => key == AppSettingsStorage.TextScaleKey ? stored : null, NullLogger.Instance);
+
+        Assert.Equal(expected, settings.TextScale);
+    }
+
     [Theory]
     [InlineData("settings.theme", "Sepia")]
     [InlineData("settings.contrast", "")]

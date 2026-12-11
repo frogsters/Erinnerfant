@@ -200,6 +200,9 @@
   <data name="SettingsTextScaleTitle" xml:space="preserve">
     <value>Schriftgröße</value>
   </data>
+  <data name="TextScaleExtraSmall" xml:space="preserve">
+    <value>Sehr klein</value>
+  </data>
   <data name="TextScaleSmall" xml:space="preserve">
     <value>Klein</value>
   </data>

@@ -10,12 +10,14 @@ public class SettingsValueParserTests
     [InlineData(TextScale.Large, 1)]
     [InlineData(TextScale.ExtraLarge, 2)]
     [InlineData(TextScale.Small, 3)]
+    [InlineData(TextScale.ExtraSmall, 4)]
     public void TextScale_KeepsStableNumericValues(TextScale scale, int expected)
     {
         Assert.Equal(expected, (int)scale);
     }
 
     [Theory]
+    [InlineData(TextScale.ExtraSmall)]
     [InlineData(TextScale.Small)]
     [InlineData(TextScale.Normal)]
     [InlineData(TextScale.Large)]

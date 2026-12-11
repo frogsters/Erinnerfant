@@ -98,6 +98,8 @@ public class ThemeResolverTests
     [InlineData(TextScale.Large, 2.0, 1.0)]
     [InlineData(TextScale.Small, 2.0, 0.85)]
     [InlineData(TextScale.Small, 0.85, 0.85)]
+    [InlineData(TextScale.ExtraSmall, 1.0, 0.75)]
+    [InlineData(TextScale.ExtraSmall, 2.0, 0.75)]
     [InlineData(TextScale.Large, 0.85, 1.2)]
     public void GetEffectiveFontScale_RespectsTheSystemFontScale(TextScale scale, double systemFontScale, double expected)
     {
@@ -105,6 +107,7 @@ public class ThemeResolverTests
     }
 
     [Theory]
+    [InlineData(TextScale.ExtraSmall)]
     [InlineData(TextScale.Small)]
     [InlineData(TextScale.Normal)]
     [InlineData(TextScale.Large)]
@@ -142,6 +145,7 @@ public class ThemeResolverTests
     }
 
     [Theory]
+    [InlineData(TextScale.ExtraSmall, 0.75)]
     [InlineData(TextScale.Small, 0.85)]
     [InlineData(TextScale.Normal, 1.0)]
     [InlineData(TextScale.Large, 1.2)]
@@ -152,9 +156,9 @@ public class ThemeResolverTests
     }
 
     [Fact]
-    public void GetFontScale_OrdersOptionsFromSmallToExtraLarge()
+    public void GetFontScale_OrdersOptionsFromExtraSmallToExtraLarge()
     {
-        var scales = new[] { TextScale.Small, TextScale.Normal, TextScale.Large, TextScale.ExtraLarge }
+        var scales = new[] { TextScale.ExtraSmall, TextScale.Small, TextScale.Normal, TextScale.Large, TextScale.ExtraLarge }
             .Select(ThemeResolver.GetFontScale)
             .ToArray();
 
@@ -162,10 +166,11 @@ public class ThemeResolverTests
         Assert.Equal(scales.Length, scales.Distinct().Count());
     }
 
-    [Fact]
-    public void Small_KeepsEveryBaseFontSizeLegible()
+    [Theory]
+    [InlineData(TextScale.Small, 16)]
+    [InlineData(TextScale.ExtraSmall, 14)]
+    public void SmallTiers_KeepEveryBaseFontSizeLegible(TextScale scale, double minimumLegibleSize)
     {
-        const double minimumLegibleSize = 16;
         var path = Path.Combine(AppContext.BaseDirectory, "Themes", "Sizes.xaml");
         var sizes = XDocument.Load(path).Root!.Elements()
             .Select(e => double.Parse(e.Value, CultureInfo.InvariantCulture))
@@ -173,7 +178,7 @@ public class ThemeResolverTests
 
         Assert.NotEmpty(sizes);
         Assert.All(sizes, size => Assert.True(
-            Math.Round(size * ThemeResolver.GetFontScale(TextScale.Small)) >= minimumLegibleSize,
-            $"Base size {size} drops below {minimumLegibleSize} at text size Small."));
+            Math.Round(size * ThemeResolver.GetFontScale(scale)) >= minimumLegibleSize,
+            $"Base size {size} drops below {minimumLegibleSize} at text size {scale}."));
     }
 }

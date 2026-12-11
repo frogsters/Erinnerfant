@@ -43,7 +43,10 @@ public enum TextScale
     ExtraLarge = 2,
 
     /// <summary>Smaller text that fits more content on the screen.</summary>
-    Small = 3
+    Small = 3,
+
+    /// <summary>Smallest text; also the fixed size of all settings pages.</summary>
+    ExtraSmall = 4
 }
 
 /// <summary>

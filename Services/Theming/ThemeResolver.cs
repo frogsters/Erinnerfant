@@ -79,6 +79,7 @@ public static class ThemeResolver
     /// <summary>Gets the factor applied to all base font sizes.</summary>
     public static double GetFontScale(TextScale scale) => scale switch
     {
+        TextScale.ExtraSmall => 0.75,
         TextScale.Small => 0.85,
         TextScale.Large => 1.2,
         TextScale.ExtraLarge => 1.4,

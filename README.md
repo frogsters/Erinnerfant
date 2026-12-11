@@ -59,6 +59,17 @@ dotnet publish Erinnerfant.csproj -f net10.0-android -c Release -p:AndroidPackag
 
 On Linux only the Android target is built; iOS and Mac Catalyst are added automatically on macOS.
 
+Startup smoke test on a connected device or emulator (x86_64 emulator images also run arm64 APKs):
+
+```bash
+tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.app-Signed.apk
+```
+
+### Diagnostics
+
+- Debug builds validate the whole DI graph on start (`ValidateOnBuild`, `ValidateScopes`).
+- Unhandled exceptions (`AppDomain`, unobserved tasks, Android) are logged and the last one is kept in `last-crash.txt` in the app data directory (`CrashLog`); a crash of the previous run is logged on the next start.
+
 ## Project Structure
 
 | Folder | Purpose |
@@ -76,7 +87,8 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
 | `Platforms/` | Platform entry points and native services (calendar, biometrics); iOS/Mac Catalyst unverified |
-| `AppAccessCoordinator.cs` | Enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen |
+| `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen |
+| `tools/` | `android-smoke-test.sh`: installs and cold-starts an APK and fails on a crash |
 
 ## Conventions
 
@@ -88,6 +100,7 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 - Comments only where the code is not self-explanatory.
 - Database schema changes go through the model classes: `SqliteConnectionProvider` calls `CreateTableAsync` for every table, which adds new tables and columns to existing databases. Enum values are stored as integers, so new members are appended only.
 - `Models`, `Data` and the domain services must stay MAUI-free so they can be tested.
+- Nothing that `App` depends on may create pages or controls in its constructor: they would be built before `App.xaml` has loaded the styles and fail on `StaticResource` (#16). Create the shell in `CreateWindow`.
 
 ## Lists
 

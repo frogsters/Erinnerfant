@@ -5,6 +5,7 @@ using Erinnerfant.Resources;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Ai;
 using Erinnerfant.Services.Calendar;
+using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Diagnostics;
 using Erinnerfant.Services.Diagnostics.Maui;
 using Erinnerfant.Services.Features;
@@ -68,6 +69,21 @@ public static class MauiProgram
 #else
         builder.Services.AddSingleton<IDeviceCalendarSource, UnsupportedDeviceCalendarSource>();
 #endif
+        builder.Services.AddSingleton<ICallRecordRepository, CallRecordRepository>();
+#if ANDROID
+        builder.Services.AddSingleton<ICallLogReader, Platforms.Android.Services.AndroidCallLogReader>();
+        builder.Services.AddSingleton<ICallNotificationService, Platforms.Android.Services.AndroidCallNotificationService>();
+        builder.Services.AddSingleton<ICallMonitorScheduler, Platforms.Android.Services.AndroidCallMonitorScheduler>();
+        builder.Services.AddSingleton<ICallPermissionService, Platforms.Android.Services.AndroidCallPermissionService>();
+#else
+        // iOS keeps the call history locked: calls are entered manually there.
+        builder.Services.AddSingleton<ICallLogReader, UnsupportedCallLogReader>();
+        builder.Services.AddSingleton<ICallNotificationService, UnsupportedCallNotificationService>();
+        builder.Services.AddSingleton<ICallMonitorScheduler, UnsupportedCallMonitorScheduler>();
+        builder.Services.AddSingleton<ICallPermissionService, UnsupportedCallPermissionService>();
+#endif
+        builder.Services.AddSingleton<ICallLogService, CallLogService>();
+        builder.Services.AddSingleton<IPendingCallNoteCoordinator, PendingCallNoteCoordinator>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();
         builder.Services.AddSingleton(TimeProvider.System);

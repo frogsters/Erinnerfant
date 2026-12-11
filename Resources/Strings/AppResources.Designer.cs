@@ -6075,5 +6075,357 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("KioskHomeIsNotDefault", resourceCulture);
             }
         }
+    
+
+        /// <summary>
+        ///   Looks up a localized string similar to Glücklich.
+        /// </summary>
+        public static string TamagotchiMoodHappy {
+            get {
+                return ResourceManager.GetString("TamagotchiMoodHappy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Traurig.
+        /// </summary>
+        public static string TamagotchiMoodSad {
+            get {
+                return ResourceManager.GetString("TamagotchiMoodSad", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sauer.
+        /// </summary>
+        public static string TamagotchiMoodAngry {
+            get {
+                return ResourceManager.GetString("TamagotchiMoodAngry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist satt und tänzelt vor Freude..
+        /// </summary>
+        public static string TamagotchiStatusHappy {
+            get {
+                return ResourceManager.GetString("TamagotchiStatusHappy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist ein bisschen hungrig und müde..
+        /// </summary>
+        public static string TamagotchiStatusSad {
+            get {
+                return ResourceManager.GetString("TamagotchiStatusSad", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant grummelt – er hat schon länger nichts zu futtern bekommen..
+        /// </summary>
+        public static string TamagotchiStatusAngry {
+            get {
+                return ResourceManager.GetString("TamagotchiStatusAngry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiter so! Jedes Telefonat, jeder Weg und jedes Spiel macht ihm Freude..
+        /// </summary>
+        public static string TamagotchiEncouragementHappy {
+            get {
+                return ResourceManager.GetString("TamagotchiEncouragementHappy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein Anruf, ein kurzer Weg oder ein Tagebuch-Eintrag muntert ihn wieder auf..
+        /// </summary>
+        public static string TamagotchiEncouragementSad {
+            get {
+                return ResourceManager.GetString("TamagotchiEncouragementSad", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Sorge: Schon ein Telefonat oder ein kleiner Spaziergang stimmt ihn wieder fröhlich..
+        /// </summary>
+        public static string TamagotchiEncouragementAngry {
+            get {
+                return ResourceManager.GetString("TamagotchiEncouragementAngry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Futter-Übersicht.
+        /// </summary>
+        public static string TamagotchiFeedTitle {
+            get {
+                return ResourceManager.GetString("TamagotchiFeedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das hat den Erinnerfant in den letzten {0} Stunden gefüttert:.
+        /// </summary>
+        public static string TamagotchiFeedIntroFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiFeedIntroFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es zählt, was Sie erleben – Spielergebnisse zählen nie, nur die Zeit, die Sie spielen..
+        /// </summary>
+        public static string TamagotchiFeedHint {
+            get {
+                return ResourceManager.GetString("TamagotchiFeedHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe.
+        /// </summary>
+        public static string TamagotchiCategoryCalls {
+            get {
+                return ResourceManager.GetString("TamagotchiCategoryCalls", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wege &amp; Orte.
+        /// </summary>
+        public static string TamagotchiCategoryPlaces {
+            get {
+                return ResourceManager.GetString("TamagotchiCategoryPlaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch.
+        /// </summary>
+        public static string TamagotchiCategoryDiary {
+            get {
+                return ResourceManager.GetString("TamagotchiCategoryDiary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spielzeit.
+        /// </summary>
+        public static string TamagotchiCategoryGames {
+            get {
+                return ResourceManager.GetString("TamagotchiCategoryGames", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} Telefonaten.
+        /// </summary>
+        public static string TamagotchiCallsFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiCallsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} Orten.
+        /// </summary>
+        public static string TamagotchiPlacesFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiPlacesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} Einträgen.
+        /// </summary>
+        public static string TamagotchiDiaryFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiDiaryFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} Minuten.
+        /// </summary>
+        public static string TamagotchiGamesFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiGamesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nicht eingeschaltet.
+        /// </summary>
+        public static string TamagotchiCategoryOff {
+            get {
+                return ResourceManager.GetString("TamagotchiCategoryOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Satt.
+        /// </summary>
+        public static string TamagotchiCategoryFed {
+            get {
+                return ResourceManager.GetString("TamagotchiCategoryFed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1}.
+        /// </summary>
+        public static string TamagotchiCategoryAccessibleFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiCategoryAccessibleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant, Stimmung {0}. {1}.
+        /// </summary>
+        public static string TamagotchiMascotAccessibleFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiMascotAccessibleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen zeigt die Futter-Übersicht..
+        /// </summary>
+        public static string TamagotchiMascotHint {
+            get {
+                return ResourceManager.GetString("TamagotchiMascotHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string TamagotchiFeedClose {
+            get {
+                return ResourceManager.GetString("TamagotchiFeedClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Futter-Übersicht schließen.
+        /// </summary>
+        public static string TamagotchiFeedCloseDescription {
+            get {
+                return ResourceManager.GetString("TamagotchiFeedCloseDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant im Kopfbereich.
+        /// </summary>
+        public static string SettingsTamagotchiTitle {
+            get {
+                return ResourceManager.GetString("SettingsTamagotchiTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Elefant auf der Startseite freut sich über Anrufe, Wege, Tagebuch-Einträge und Spielzeit der letzten 48 Stunden. Spielergebnisse zählen nie. Er erscheint nur in der normalen Ansicht, nicht bei einfacher Darstellung oder hohem Kontrast..
+        /// </summary>
+        public static string SettingsTamagotchiHint {
+            get {
+                return ResourceManager.GetString("SettingsTamagotchiHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anzeigen.
+        /// </summary>
+        public static string TamagotchiShow {
+            get {
+                return ResourceManager.GetString("TamagotchiShow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus.
+        /// </summary>
+        public static string TamagotchiHide {
+            get {
+                return ResourceManager.GetString("TamagotchiHide", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Landschaft des Erinnerfanten.
+        /// </summary>
+        public static string SettingsTamagotchiSceneTitle {
+            get {
+                return ResourceManager.GetString("SettingsTamagotchiSceneTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gilt, wenn der Erinnerfant angezeigt wird..
+        /// </summary>
+        public static string SettingsTamagotchiSceneHint {
+            get {
+                return ResourceManager.GetString("SettingsTamagotchiSceneHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wiese.
+        /// </summary>
+        public static string TamagotchiSceneMeadow {
+            get {
+                return ResourceManager.GetString("TamagotchiSceneMeadow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wüste.
+        /// </summary>
+        public static string TamagotchiSceneDesert {
+            get {
+                return ResourceManager.GetString("TamagotchiSceneDesert", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stimmung „Sauer“.
+        /// </summary>
+        public static string SettingsTamagotchiGrumpyTitle {
+            get {
+                return ResourceManager.GetString("SettingsTamagotchiGrumpyTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wirkt „Sauer“ zu streng, wird der Erinnerfant bei wenig Aktivität höchstens traurig..
+        /// </summary>
+        public static string SettingsTamagotchiGrumpyHint {
+            get {
+                return ResourceManager.GetString("SettingsTamagotchiGrumpyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erlaubt.
+        /// </summary>
+        public static string TamagotchiGrumpyAllowed {
+            get {
+                return ResourceManager.GetString("TamagotchiGrumpyAllowed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Höchstens traurig.
+        /// </summary>
+        public static string TamagotchiGrumpyCapped {
+            get {
+                return ResourceManager.GetString("TamagotchiGrumpyCapped", resourceCulture);
+            }
+        }
     }
 }

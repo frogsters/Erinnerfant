@@ -53,6 +53,7 @@ public partial class MainViewModel : ViewModelBase
         HeadsUpStackViewModel headsUp,
         DashboardContactsViewModel contacts,
         DashboardPlacesViewModel places,
+        DashboardTamagotchiViewModel tamagotchi,
         AnchoredMenuCoordinator menus,
         ILogger<MainViewModel> logger)
         : base(logger)
@@ -66,6 +67,7 @@ public partial class MainViewModel : ViewModelBase
         HeadsUp = headsUp;
         Contacts = contacts;
         Places = places;
+        Tamagotchi = tamagotchi;
         _menus = menus;
         _quizInvitations = quizInvitations;
         _people = people;
@@ -78,6 +80,15 @@ public partial class MainViewModel : ViewModelBase
         RefreshFeatures();
 
         HeadsUp.HasNoticesChanged += (_, hasNotices) => Header.UpdateNotices(hasNotices);
+        Header.ModeChanged += (_, _) => UpdateTamagotchiLayout();
+        Appearance.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(DashboardAppearanceViewModel.Appearance))
+            {
+                UpdateTamagotchiLayout();
+            }
+        };
+        UpdateTamagotchiLayout();
     }
 
     /// <summary>Gets the location tracking indicator, shown while positions are recorded.</summary>
@@ -107,10 +118,14 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the place tiles.</summary>
     public DashboardPlacesViewModel Places { get; }
 
+    /// <summary>Gets the elephant in the header with its feed overview.</summary>
+    public DashboardTamagotchiViewModel Tamagotchi { get; }
+
     /// <summary>Starts the clock and follows settings and hints while the start page is shown.</summary>
     public void Activate()
     {
         Appearance.Activate();
+        UpdateTamagotchiLayout();
         HeadsUp.Activate();
         Header.Start();
     }
@@ -119,6 +134,7 @@ public partial class MainViewModel : ViewModelBase
     public void Deactivate()
     {
         _menus.CloseAll();
+        Tamagotchi.CloseFeedCommand.Execute(null);
         Header.Stop();
         HeadsUp.Deactivate();
         Appearance.Deactivate();
@@ -164,6 +180,7 @@ public partial class MainViewModel : ViewModelBase
             HeadsUp.LoadCommand.ExecuteAsync(null),
             Contacts.LoadCommand.ExecuteAsync(null),
             Places.LoadCommand.ExecuteAsync(null),
+            Tamagotchi.LoadCommand.ExecuteAsync(null),
             Header.RefreshWeatherAsync());
         await RefreshQuizInvitationAsync();
     });
@@ -180,6 +197,8 @@ public partial class MainViewModel : ViewModelBase
             Logger.LogError(ex, "Refreshing the game invitation failed");
         }
     }
+
+    private void UpdateTamagotchiLayout() => Tamagotchi.UpdateLayout(Appearance.Appearance, Header.Mode);
 
     private void RefreshFeatures()
     {

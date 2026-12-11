@@ -282,6 +282,7 @@ public static class MauiProgram
         builder.Services.AddTransient<HeadsUpStackViewModel>();
         builder.Services.AddTransient<DashboardContactsViewModel>();
         builder.Services.AddTransient<DashboardPlacesViewModel>();
+        builder.Services.AddTransient<DashboardTamagotchiViewModel>();
         builder.Services.AddTransient<DiaryTimelineViewModel>();
         builder.Services.AddTransient<CardFeedViewModel>();
         builder.Services.AddTransient<DiaryViewModel>();

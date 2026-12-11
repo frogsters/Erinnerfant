@@ -2048,4 +2048,121 @@
   <data name="KioskHomeIsNotDefault" xml:space="preserve">
     <value>Erinnerfant ist noch nicht der Standard-Startbildschirm.</value>
   </data>
+  <data name="TamagotchiMoodHappy" xml:space="preserve">
+    <value>Glücklich</value>
+  </data>
+  <data name="TamagotchiMoodSad" xml:space="preserve">
+    <value>Traurig</value>
+  </data>
+  <data name="TamagotchiMoodAngry" xml:space="preserve">
+    <value>Sauer</value>
+  </data>
+  <data name="TamagotchiStatusHappy" xml:space="preserve">
+    <value>Der Erinnerfant ist satt und tänzelt vor Freude.</value>
+  </data>
+  <data name="TamagotchiStatusSad" xml:space="preserve">
+    <value>Der Erinnerfant ist ein bisschen hungrig und müde.</value>
+  </data>
+  <data name="TamagotchiStatusAngry" xml:space="preserve">
+    <value>Der Erinnerfant grummelt – er hat schon länger nichts zu futtern bekommen.</value>
+  </data>
+  <data name="TamagotchiEncouragementHappy" xml:space="preserve">
+    <value>Weiter so! Jedes Telefonat, jeder Weg und jedes Spiel macht ihm Freude.</value>
+  </data>
+  <data name="TamagotchiEncouragementSad" xml:space="preserve">
+    <value>Ein Anruf, ein kurzer Weg oder ein Tagebuch-Eintrag muntert ihn wieder auf.</value>
+  </data>
+  <data name="TamagotchiEncouragementAngry" xml:space="preserve">
+    <value>Keine Sorge: Schon ein Telefonat oder ein kleiner Spaziergang stimmt ihn wieder fröhlich.</value>
+  </data>
+  <data name="TamagotchiFeedTitle" xml:space="preserve">
+    <value>Futter-Übersicht</value>
+  </data>
+  <data name="TamagotchiFeedIntroFormat" xml:space="preserve">
+    <value>Das hat den Erinnerfant in den letzten {0} Stunden gefüttert:</value>
+  </data>
+  <data name="TamagotchiFeedHint" xml:space="preserve">
+    <value>Es zählt, was Sie erleben – Spielergebnisse zählen nie, nur die Zeit, die Sie spielen.</value>
+  </data>
+  <data name="TamagotchiCategoryCalls" xml:space="preserve">
+    <value>Anrufe</value>
+  </data>
+  <data name="TamagotchiCategoryPlaces" xml:space="preserve">
+    <value>Wege &amp; Orte</value>
+  </data>
+  <data name="TamagotchiCategoryDiary" xml:space="preserve">
+    <value>Tagebuch</value>
+  </data>
+  <data name="TamagotchiCategoryGames" xml:space="preserve">
+    <value>Spielzeit</value>
+  </data>
+  <data name="TamagotchiCallsFormat" xml:space="preserve">
+    <value>{0} von {1} Telefonaten</value>
+  </data>
+  <data name="TamagotchiPlacesFormat" xml:space="preserve">
+    <value>{0} von {1} Orten</value>
+  </data>
+  <data name="TamagotchiDiaryFormat" xml:space="preserve">
+    <value>{0} von {1} Einträgen</value>
+  </data>
+  <data name="TamagotchiGamesFormat" xml:space="preserve">
+    <value>{0} von {1} Minuten</value>
+  </data>
+  <data name="TamagotchiCategoryOff" xml:space="preserve">
+    <value>Nicht eingeschaltet</value>
+  </data>
+  <data name="TamagotchiCategoryFed" xml:space="preserve">
+    <value>Satt</value>
+  </data>
+  <data name="TamagotchiCategoryAccessibleFormat" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="TamagotchiMascotAccessibleFormat" xml:space="preserve">
+    <value>Erinnerfant, Stimmung {0}. {1}</value>
+  </data>
+  <data name="TamagotchiMascotHint" xml:space="preserve">
+    <value>Tippen zeigt die Futter-Übersicht.</value>
+  </data>
+  <data name="TamagotchiFeedClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="TamagotchiFeedCloseDescription" xml:space="preserve">
+    <value>Futter-Übersicht schließen</value>
+  </data>
+  <data name="SettingsTamagotchiTitle" xml:space="preserve">
+    <value>Erinnerfant im Kopfbereich</value>
+  </data>
+  <data name="SettingsTamagotchiHint" xml:space="preserve">
+    <value>Der Elefant auf der Startseite freut sich über Anrufe, Wege, Tagebuch-Einträge und Spielzeit der letzten 48 Stunden. Spielergebnisse zählen nie. Er erscheint nur in der normalen Ansicht, nicht bei einfacher Darstellung oder hohem Kontrast.</value>
+  </data>
+  <data name="TamagotchiShow" xml:space="preserve">
+    <value>Anzeigen</value>
+  </data>
+  <data name="TamagotchiHide" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="SettingsTamagotchiSceneTitle" xml:space="preserve">
+    <value>Landschaft des Erinnerfanten</value>
+  </data>
+  <data name="SettingsTamagotchiSceneHint" xml:space="preserve">
+    <value>Gilt, wenn der Erinnerfant angezeigt wird.</value>
+  </data>
+  <data name="TamagotchiSceneMeadow" xml:space="preserve">
+    <value>Wiese</value>
+  </data>
+  <data name="TamagotchiSceneDesert" xml:space="preserve">
+    <value>Wüste</value>
+  </data>
+  <data name="SettingsTamagotchiGrumpyTitle" xml:space="preserve">
+    <value>Stimmung „Sauer“</value>
+  </data>
+  <data name="SettingsTamagotchiGrumpyHint" xml:space="preserve">
+    <value>Wirkt „Sauer“ zu streng, wird der Erinnerfant bei wenig Aktivität höchstens traurig.</value>
+  </data>
+  <data name="TamagotchiGrumpyAllowed" xml:space="preserve">
+    <value>Erlaubt</value>
+  </data>
+  <data name="TamagotchiGrumpyCapped" xml:space="preserve">
+    <value>Höchstens traurig</value>
+  </data>
 </root>

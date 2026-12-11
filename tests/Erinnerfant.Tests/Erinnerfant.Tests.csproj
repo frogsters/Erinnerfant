@@ -15,6 +15,7 @@
     <Compile Include="..\..\Services\Lists\*.cs" Link="Linked\Services\Lists\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Recall\*.cs" Link="Linked\Services\Recall\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Security\*.cs" Link="Linked\Services\Security\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Routes.cs" Link="Linked\Services\Routes.cs" />
     <Compile Include="..\..\Resources\Strings\AppResources.Designer.cs" Link="Linked\Resources\Strings\AppResources.Designer.cs" />
     <EmbeddedResource Include="..\..\Resources\Strings\AppResources.resx" Link="Linked\Resources\Strings\AppResources.resx" LogicalName="Erinnerfant.Resources.Strings.AppResources.resources" />
     <Compile Include="..\..\Services\Theming\ThemeResolver.cs" Link="Linked\Services\Theming\ThemeResolver.cs" />

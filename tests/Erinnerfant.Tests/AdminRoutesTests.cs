@@ -1,0 +1,42 @@
+using Erinnerfant.Services;
+using Erinnerfant.Services.Security;
+
+namespace Erinnerfant.Tests;
+
+public sealed class AdminRoutesTests
+{
+    [Theory]
+    [InlineData("//SettingsPage")]
+    [InlineData("//SetupPage")]
+    [InlineData("//SecuritySettingsPage")]
+    [InlineData("//SecuritySettingsPage/PersonEditPage?personId=42")]
+    [InlineData("PersonEditPage")]
+    [InlineData("SettingsPage")]
+    public void AdminLocations_RequireAdmin(string location)
+    {
+        Assert.True(AdminRoutes.RequiresAdmin(location));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("//MainPage")]
+    [InlineData("//LogEventPage")]
+    [InlineData("//RecallPage")]
+    [InlineData("//AppointmentPage")]
+    [InlineData("//ListsPage/ListDetailPage?listId=1")]
+    [InlineData("//MainPage/PinEntryPage")]
+    [InlineData("//ListsPage?from=SettingsPage")]
+    public void DailyLocations_StayOpen(string? location)
+    {
+        Assert.False(AdminRoutes.RequiresAdmin(location));
+    }
+
+    [Fact]
+    public void CoreRoutes_AreNeverAdminRoutes()
+    {
+        var core = new[] { Routes.Main, Routes.LogEvent, Routes.Recall, Routes.Appointments, Routes.Lists, Routes.ListDetail, Routes.CreateList, Routes.PinEntry };
+
+        Assert.DoesNotContain(core, AdminRoutes.Contains);
+    }
+}

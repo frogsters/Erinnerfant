@@ -19,6 +19,7 @@
     <Compile Include="..\..\Services\Calendar\*.cs" Link="Linked\Services\Calendar\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Ai\*.cs" Link="Linked\Services\Ai\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Network\*.cs" Link="Linked\Services\Network\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Diagnostics\*.cs" Link="Linked\Services\Diagnostics\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Routes.cs" Link="Linked\Services\Routes.cs" />
     <Compile Include="..\..\Resources\Strings\AppResources.Designer.cs" Link="Linked\Resources\Strings\AppResources.Designer.cs" />
     <EmbeddedResource Include="..\..\Resources\Strings\AppResources.resx" Link="Linked\Resources\Strings\AppResources.resx" LogicalName="Erinnerfant.Resources.Strings.AppResources.resources" />

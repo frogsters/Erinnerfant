@@ -35,6 +35,11 @@
         Route="{x:Static services:Routes.Lists}" />
 
     <ShellContent
+        Title="{x:Static strings:AppResources.NavCalls}"
+        ContentTemplate="{DataTemplate views:CallLogPage}"
+        Route="{x:Static services:Routes.CallLog}" />
+
+    <ShellContent
         Title="{x:Static strings:AppResources.NavSetup}"
         ContentTemplate="{DataTemplate views:SetupPage}"
         Route="{x:Static services:Routes.Setup}" />

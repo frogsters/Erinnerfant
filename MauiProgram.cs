@@ -134,6 +134,8 @@ public static class MauiProgram
         builder.Services.AddTransient<SecuritySettingsViewModel>();
         builder.Services.AddTransient<PersonEditViewModel>();
         builder.Services.AddTransient<FeatureSettingsViewModel>();
+        builder.Services.AddTransient<CallLogViewModel>();
+        builder.Services.AddTransient<CallNoteViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
         // Shell and pages
@@ -152,6 +154,8 @@ public static class MauiProgram
         builder.Services.AddTransient<SecuritySettingsPage>();
         builder.Services.AddTransient<PersonEditPage>();
         builder.Services.AddTransient<FeatureSettingsPage>();
+        builder.Services.AddTransient<CallLogPage>();
+        builder.Services.AddTransient<CallNotePage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

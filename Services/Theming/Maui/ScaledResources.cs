@@ -10,9 +10,10 @@ internal static class ScaledResources
     /// <summary>
     /// Creates the app-wide dictionary with every font size scaled by <paramref name="fontScale"/> and every spacing
     /// value by <paramref name="spacingScale"/>. Each font size is also stored under its app tier key
-    /// (<see cref="SettingsTypography.GetAppTierKey"/>), which settings pages do not override.
+    /// (<see cref="SettingsTypography.GetAppTierKey"/>), which settings pages do not override, and scaled by
+    /// <paramref name="cardFontScale"/> under its card key (<see cref="CardTypography.GetKey"/>).
     /// </summary>
-    public static ResourceDictionary CreateAppWide(double fontScale, double spacingScale)
+    public static ResourceDictionary CreateAppWide(double fontScale, double spacingScale, double cardFontScale)
     {
         var scaled = new ResourceDictionary();
         AddTo(scaled, fontScale, spacingScale);
@@ -21,6 +22,7 @@ internal static class ScaledResources
             if (value is double size)
             {
                 scaled[SettingsTypography.GetAppTierKey(key)] = SizeScaler.ScaleFontSize(size, fontScale);
+                scaled[CardTypography.GetKey(key)] = SizeScaler.ScaleFontSize(size, cardFontScale);
             }
         }
 

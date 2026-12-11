@@ -121,21 +121,23 @@ public sealed class ThemeService : IThemeService
             var colors = ApplyDynamicColors(palette, inputs);
             var fontScale = ThemeResolver.GetEffectiveFontScale(settings.TextScale, inputs.Accessibility.FontScale);
             var spacingScale = SizeScaler.GetSpacingScale(settings.TextScale);
+            var cardFontScale = CardTypography.GetFontScale(settings.TextScale, inputs.Accessibility.FontScale);
 
             var dictionaries = app.Resources.MergedDictionaries;
             Replace(dictionaries, ref _palette, palette);
-            Replace(dictionaries, ref _sizes, ScaledResources.CreateAppWide(fontScale, spacingScale));
+            Replace(dictionaries, ref _sizes, ScaledResources.CreateAppWide(fontScale, spacingScale, cardFontScale));
             _applied = inputs;
 
             _systemBars.Apply(new SystemBarAppearance(colors.PageBackground, ThemeResolver.IsDark(inputs.Palette)));
             _logger.LogInformation(
-                "Applied palette {Palette} (dynamic colors: {Dynamic}) with text scale {Scale} ({Factor:F2} at system font scale {SystemScale:F2}, spacing {SpacingFactor:F2})",
+                "Applied palette {Palette} (dynamic colors: {Dynamic}) with text scale {Scale} ({Factor:F2} at system font scale {SystemScale:F2}, spacing {SpacingFactor:F2}, cards {CardFactor:F2})",
                 inputs.Palette,
                 inputs.Seed is not null,
                 settings.TextScale,
                 fontScale,
                 inputs.Accessibility.FontScale,
-                spacingScale);
+                spacingScale,
+                cardFontScale);
         }
         catch (Exception ex)
         {

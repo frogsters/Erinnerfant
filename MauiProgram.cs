@@ -28,6 +28,8 @@ using Erinnerfant.Services.Settings.Maui;
 using Erinnerfant.Services.Speech;
 using Erinnerfant.Services.Theming;
 using Erinnerfant.Services.Theming.Maui;
+using Erinnerfant.Services.Threading;
+using Erinnerfant.Services.Threading.Maui;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 using Microsoft.Extensions.Logging;
@@ -149,6 +151,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IEmergencyLocationProvider, MauiEmergencyLocationProvider>();
         builder.Services.AddSingleton<IEmergencyDialer, MauiEmergencyDialer>();
 #endif
+        builder.Services.AddSingleton<IPhoneCallLauncher>(services => services.GetRequiredService<IEmergencyDialer>());
         builder.Services.AddSingleton<IEmergencyAlertDispatcher, EmergencyAlertDispatcher>();
         builder.Services.AddSingleton<IEmergencyHelpService, EmergencyHelpService>();
 
@@ -172,6 +175,7 @@ public static class MauiProgram
 
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();
+        builder.Services.AddSingleton<IUiDispatcher, MainThreadUiDispatcher>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();

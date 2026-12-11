@@ -13,6 +13,12 @@ public interface IDialogService
     /// <returns><c>true</c> if the user confirmed.</returns>
     Task<bool> ConfirmAsync(string title, string message, string accept, string cancel);
 
+    /// <summary>Shows a message with a single button to close it.</summary>
+    /// <param name="title">Dialog title.</param>
+    /// <param name="message">The message.</param>
+    /// <param name="cancel">Caption of the closing button.</param>
+    Task AlertAsync(string title, string message, string cancel);
+
     /// <summary>Asks the user to enter a short text.</summary>
     /// <param name="title">Dialog title.</param>
     /// <param name="message">Explanation of what to enter.</param>

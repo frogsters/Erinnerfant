@@ -55,12 +55,12 @@ public sealed class AndroidEmergencyDialer : IEmergencyDialer
             }
 
             await MainThread.InvokeOnMainThreadAsync(() => context.StartActivity(intent));
-            _logger.LogInformation("Emergency call started ({Mode})", canCall ? "direct" : "dialer");
+            _logger.LogInformation("Call started ({Mode})", canCall ? "direct" : "dialer");
             return true;
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Starting the emergency call failed");
+            _logger.LogError(ex, "Starting the call failed");
             return false;
         }
     }

@@ -69,6 +69,14 @@ internal sealed class FakeDialogService : IDialogService
         return Task.FromResult(ConfirmResult);
     }
 
+    public List<(string Title, string Message)> Alerts { get; } = new();
+
+    public Task AlertAsync(string title, string message, string cancel)
+    {
+        Alerts.Add((title, message));
+        return Task.CompletedTask;
+    }
+
     public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) =>
         Task.FromResult<string?>(null);
 

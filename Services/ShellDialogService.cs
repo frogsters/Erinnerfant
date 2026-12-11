@@ -12,6 +12,10 @@ public sealed class ShellDialogService : IDialogService
         Shell.Current.DisplayAlertAsync(title, message, accept, cancel);
 
     /// <inheritdoc />
+    public Task AlertAsync(string title, string message, string cancel) =>
+        Shell.Current.DisplayAlertAsync(title, message, cancel);
+
+    /// <inheritdoc />
     public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) =>
         Shell.Current.DisplayPromptAsync(title, message, accept, cancel, maxLength: MaxPromptLength, initialValue: initialValue ?? string.Empty);
 

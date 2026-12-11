@@ -27,25 +27,30 @@
             <VerticalStackLayout Style="{StaticResource ListLayout}">
                 <controls:ActionCard Glyph="{x:Static res:Icons.LogEvent}"
                                      Text="{x:Static strings:AppResources.MainLogEventButton}"
-                                     Command="{Binding GoToLogEventCommand}" />
+                                     Command="{Binding GoToLogEventCommand}"
+                                     IsVisible="{Binding IsLogEventAvailable}" />
                 <controls:ActionCard Glyph="{x:Static res:Icons.Recall}"
                                      Text="{x:Static strings:AppResources.MainRecallButton}"
-                                     Command="{Binding GoToRecallCommand}" />
+                                     Command="{Binding GoToRecallCommand}"
+                                     IsVisible="{Binding IsRecallAvailable}" />
                 <controls:ActionCard Glyph="{x:Static res:Icons.Appointments}"
                                      Text="{x:Static strings:AppResources.MainAppointmentsButton}"
-                                     Command="{Binding GoToAppointmentsCommand}" />
+                                     Command="{Binding GoToAppointmentsCommand}"
+                                     IsVisible="{Binding IsAppointmentsAvailable}" />
                 <controls:ActionCard Glyph="{x:Static res:Icons.Lists}"
                                      Text="{x:Static strings:AppResources.MainListsButton}"
-                                     Command="{Binding GoToListsCommand}" />
+                                     Command="{Binding GoToListsCommand}"
+                                     IsVisible="{Binding IsListsAvailable}" />
             </VerticalStackLayout>
 
             <Label Style="{StaticResource SubheadlineLabel}"
                    SemanticProperties.HeadingLevel="Level2"
-                   Text="{x:Static strings:AppResources.MainUpcomingAppointments}" />
+                   Text="{x:Static strings:AppResources.MainUpcomingAppointments}"
+                   IsVisible="{Binding IsAppointmentsAvailable}" />
 
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.AppointmentsEmpty}"
-                   IsVisible="{Binding HasNoAppointments}" />
+                   IsVisible="{Binding ShowNoAppointmentsHint}" />
 
             <VerticalStackLayout Style="{StaticResource ListLayout}"
                                  BindableLayout.ItemsSource="{Binding Appointments}">

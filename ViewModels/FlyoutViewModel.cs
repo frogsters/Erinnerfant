@@ -4,18 +4,20 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model of the flyout menu: the daily functions for everyone, the admin pages only while the
-/// admin tier is unlocked, and the caregiver access at the bottom.
+/// View model of the flyout menu: the enabled daily functions for everyone, the admin pages only while
+/// the admin tier is unlocked, and the caregiver access at the bottom.
 /// </summary>
 public partial class FlyoutViewModel : ObservableObject
 {
     private readonly IAdminSessionService _adminSession;
+    private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
     private readonly ILogger<FlyoutViewModel> _logger;
     private readonly IReadOnlyList<NavigationItemViewModel> _userItems;
@@ -29,9 +31,14 @@ public partial class FlyoutViewModel : ObservableObject
     /// <summary>
     /// Initializes a new instance of the <see cref="FlyoutViewModel"/> class.
     /// </summary>
-    public FlyoutViewModel(IAdminSessionService adminSession, INavigationService navigation, ILogger<FlyoutViewModel> logger)
+    public FlyoutViewModel(
+        IAdminSessionService adminSession,
+        IFeatureFlagService features,
+        INavigationService navigation,
+        ILogger<FlyoutViewModel> logger)
     {
         _adminSession = adminSession;
+        _features = features;
         _navigation = navigation;
         _logger = logger;
 
@@ -51,6 +58,7 @@ public partial class FlyoutViewModel : ObservableObject
         };
 
         _adminSession.StateChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshItems);
+        _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshItems);
         RefreshItems();
     }
 
@@ -102,7 +110,8 @@ public partial class FlyoutViewModel : ObservableObject
     {
         IsAdminUnlocked = _adminSession.IsAdminUnlocked;
         Items.Clear();
-        foreach (var item in IsAdminUnlocked ? _userItems.Concat(_adminItems) : _userItems)
+        var items = IsAdminUnlocked ? _userItems.Concat(_adminItems) : _userItems;
+        foreach (var item in items.Where(i => FeatureRoutes.IsAvailable(i.Route, _features)))
         {
             item.IsSelected = item.Route == _currentRoute;
             Items.Add(item);

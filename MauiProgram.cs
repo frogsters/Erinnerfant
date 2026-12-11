@@ -4,6 +4,7 @@ using Erinnerfant.Data;
 using Erinnerfant.Resources;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Recall;
 using Erinnerfant.Services.Security;
@@ -42,6 +43,9 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
         builder.Services.AddSingleton<IPersonRepository, PersonRepository>();
         builder.Services.AddSingleton<IListRepository, ListRepository>();
+        builder.Services.AddSingleton<IFeatureFlagRepository, FeatureFlagRepository>();
+        builder.Services.AddSingleton<IPackageEntitlementProvider, LocalPackageEntitlementProvider>();
+        builder.Services.AddSingleton<IFeatureFlagService, FeatureFlagService>();
         builder.Services.AddSingleton<ICalendarService, CalendarService>();
 #if ANDROID
         builder.Services.AddSingleton<IDeviceCalendarSource, Platforms.Android.Services.AndroidDeviceCalendarSource>();

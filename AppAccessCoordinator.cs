@@ -1,4 +1,5 @@
 using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
@@ -7,15 +8,17 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant;
 
 /// <summary>
-/// Enforces the two-tier security concept in the UI: blocks admin routes while the admin tier is
-/// locked, leaves admin pages when it gets locked, locks it when the app goes to the background and
-/// shows the optional user-tier lock screen on start and on return from the background.
+/// Enforces the two-tier security concept and the feature flags in the UI: blocks admin routes while
+/// the admin tier is locked and pages of disabled features, leaves such pages when they become
+/// unavailable, locks the admin tier when the app goes to the background and shows the optional
+/// user-tier lock screen on start and on return from the background.
 /// </summary>
 public sealed class AppAccessCoordinator
 {
     private readonly AppShell _shell;
     private readonly IAdminSessionService _adminSession;
     private readonly IUserLockService _userLock;
+    private readonly IFeatureFlagService _features;
     private readonly IServiceProvider _services;
     private readonly ILogger<AppAccessCoordinator> _logger;
     private Window? _window;
@@ -29,23 +32,26 @@ public sealed class AppAccessCoordinator
         AppShell shell,
         IAdminSessionService adminSession,
         IUserLockService userLock,
+        IFeatureFlagService features,
         IServiceProvider services,
         ILogger<AppAccessCoordinator> logger)
     {
         _shell = shell;
         _adminSession = adminSession;
         _userLock = userLock;
+        _features = features;
         _services = services;
         _logger = logger;
 
         _shell.Navigating += OnShellNavigating;
         _adminSession.StateChanged += OnAdminSessionChanged;
         _userLock.StateChanged += OnUserLockChanged;
+        _features.FlagsChanged += OnFlagsChanged;
     }
 
     /// <summary>
-    /// Creates the app window. It shows an empty page until the user lock state is known, so no
-    /// personal data flashes up before the lock screen.
+    /// Creates the app window. It shows an empty page until the feature flags are loaded and the user
+    /// lock state is known, so neither personal data nor disabled features flash up.
     /// </summary>
     public Window CreateWindow()
     {
@@ -64,6 +70,8 @@ public sealed class AppAccessCoordinator
 
     private async Task ShowInitialPageAsync()
     {
+        await _features.InitializeAsync();
+
         try
         {
             await _userLock.LockIfEnabledAsync();
@@ -83,6 +91,11 @@ public sealed class AppAccessCoordinator
         if (!_adminSession.IsAdminUnlocked && AdminRoutes.RequiresAdmin(target))
         {
             _logger.LogWarning("Navigation to {Target} blocked: admin tier is locked", target);
+            e.Cancel();
+        }
+        else if (!FeatureRoutes.IsAvailable(target, _features))
+        {
+            _logger.LogWarning("Navigation to {Target} blocked: feature is disabled", target);
             e.Cancel();
         }
     }
@@ -113,23 +126,30 @@ public sealed class AppAccessCoordinator
 
     private void OnAdminSessionChanged(object? sender, EventArgs e)
     {
-        if (_adminSession.IsAdminUnlocked)
+        if (!_adminSession.IsAdminUnlocked)
         {
-            return;
+            LeaveIf(AdminRoutes.RequiresAdmin, "Leaving the admin area after locking failed");
         }
+    }
 
+    private void OnFlagsChanged(object? sender, EventArgs e) =>
+        LeaveIf(location => !FeatureRoutes.IsAvailable(location, _features), "Leaving the page of a disabled feature failed");
+
+    /// <summary>Returns to the start page if <paramref name="mustLeave"/> applies to the current location.</summary>
+    private void LeaveIf(Func<string?, bool> mustLeave, string errorMessage)
+    {
         MainThread.BeginInvokeOnMainThread(async () =>
         {
             try
             {
-                if (AdminRoutes.RequiresAdmin(_shell.CurrentState?.Location?.OriginalString))
+                if (mustLeave(_shell.CurrentState?.Location?.OriginalString))
                 {
                     await _shell.GoToAsync($"//{Routes.Main}");
                 }
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Leaving the admin area after locking failed");
+                _logger.LogError(ex, "{Message}", errorMessage);
             }
         });
     }

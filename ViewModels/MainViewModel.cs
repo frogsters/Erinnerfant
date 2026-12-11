@@ -5,13 +5,15 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Start page view model showing today's date, upcoming appointments and quick actions.
+/// Start page view model showing today's date, upcoming appointments and the quick actions of the
+/// enabled features.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
@@ -21,7 +23,21 @@ public partial class MainViewModel : ViewModelBase
     private readonly ICalendarService _calendarService;
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
+    private readonly IFeatureFlagService _features;
     private bool _setupOffered;
+
+    [ObservableProperty]
+    private bool isLogEventAvailable;
+
+    [ObservableProperty]
+    private bool isRecallAvailable;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowNoAppointmentsHint))]
+    private bool isAppointmentsAvailable;
+
+    [ObservableProperty]
+    private bool isListsAvailable;
 
     [ObservableProperty]
     private string todayDate = string.Empty;
@@ -30,7 +46,7 @@ public partial class MainViewModel : ViewModelBase
     private string greeting = AppResources.MainGreeting;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasNoAppointments))]
+    [NotifyPropertyChangedFor(nameof(ShowNoAppointmentsHint))]
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
     /// <summary>
@@ -41,6 +57,7 @@ public partial class MainViewModel : ViewModelBase
         ICalendarService calendarService,
         INavigationService navigation,
         IAdminSessionService adminSession,
+        IFeatureFlagService features,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
@@ -48,10 +65,15 @@ public partial class MainViewModel : ViewModelBase
         _calendarService = calendarService;
         _navigation = navigation;
         _adminSession = adminSession;
+        _features = features;
+
+        // The start page lives as long as the shell, so the subscription does not outlive it.
+        _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshFeatures);
+        RefreshFeatures();
     }
 
-    /// <summary>Gets a value indicating whether there are no upcoming appointments to show.</summary>
-    public bool HasNoAppointments => Appointments.Count == 0;
+    /// <summary>Gets a value indicating whether the hint about missing upcoming appointments is shown.</summary>
+    public bool ShowNoAppointmentsHint => IsAppointmentsAvailable && Appointments.Count == 0;
 
     /// <summary>Loads greeting, date and upcoming appointments.</summary>
     [RelayCommand]
@@ -80,8 +102,19 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
 
-        Appointments = await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, UpcomingDays);
+        RefreshFeatures();
+        Appointments = IsAppointmentsAvailable
+            ? await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, UpcomingDays)
+            : Array.Empty<Appointment>();
     });
+
+    private void RefreshFeatures()
+    {
+        IsLogEventAvailable = _features.IsEnabled(FeatureNames.DailyLog);
+        IsRecallAvailable = _features.IsEnabled(FeatureNames.Recall);
+        IsAppointmentsAvailable = _features.IsEnabled(FeatureNames.Appointments);
+        IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
+    }
 
     [RelayCommand]
     private Task GoToLogEventAsync() => _navigation.GoToAsync(Routes.LogEvent);

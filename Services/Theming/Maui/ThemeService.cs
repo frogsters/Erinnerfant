@@ -5,7 +5,7 @@ using Erinnerfant.Resources.Themes;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
-namespace Erinnerfant.Services.Theming;
+namespace Erinnerfant.Services.Theming.Maui;
 
 /// <summary>
 /// Applies theme, contrast and text size by swapping resource dictionaries at runtime.

@@ -1,7 +1,7 @@
 using Erinnerfant.Models;
 using Microsoft.Extensions.Logging;
 
-namespace Erinnerfant.Services.Settings;
+namespace Erinnerfant.Services.Settings.Maui;
 
 /// <summary>
 /// <see cref="ISettingsService"/> storing values in the platform preferences.

@@ -54,6 +54,12 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.TamagotchiAllowGrumpyMood"/> (added with the elephant of issue #31).</summary>
     public const string TamagotchiAllowGrumpyMoodKey = "settings.tamagotchiAllowGrumpyMood";
 
+    /// <summary>Key of <see cref="AppSettings.CallNoteReminderChannel"/> (added with the call reminder of issue #33).</summary>
+    public const string CallNoteReminderChannelKey = "settings.callNoteReminderChannel";
+
+    /// <summary>Key of <see cref="AppSettings.DemoMode"/> (added with the demo mode of issue #33).</summary>
+    public const string DemoModeKey = "settings.demoMode";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -76,7 +82,9 @@ public static class AppSettingsStorage
             [EnableHomeLauncherKey] = SettingsValueParser.ToStoredValue(settings.EnableHomeLauncher),
             [ShowTamagotchiKey] = SettingsValueParser.ToStoredValue(settings.ShowTamagotchi),
             [TamagotchiSceneKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiScene),
-            [TamagotchiAllowGrumpyMoodKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiAllowGrumpyMood)
+            [TamagotchiAllowGrumpyMoodKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiAllowGrumpyMood),
+            [CallNoteReminderChannelKey] = SettingsValueParser.ToStoredValue(settings.CallNoteReminderChannel),
+            [DemoModeKey] = SettingsValueParser.ToStoredValue(settings.DemoMode)
         };
     }
 
@@ -103,7 +111,9 @@ public static class AppSettingsStorage
             Read(read, EnableHomeLauncherKey, Defaults.EnableHomeLauncher, SettingsValueParser.TryParseFlag, logger),
             Read(read, ShowTamagotchiKey, Defaults.ShowTamagotchi, SettingsValueParser.TryParseFlag, logger),
             Read(read, TamagotchiSceneKey, Defaults.TamagotchiScene, SettingsValueParser.TryParse, logger),
-            Read(read, TamagotchiAllowGrumpyMoodKey, Defaults.TamagotchiAllowGrumpyMood, SettingsValueParser.TryParseFlag, logger));
+            Read(read, TamagotchiAllowGrumpyMoodKey, Defaults.TamagotchiAllowGrumpyMood, SettingsValueParser.TryParseFlag, logger),
+            Read(read, CallNoteReminderChannelKey, Defaults.CallNoteReminderChannel, SettingsValueParser.TryParse, logger),
+            Read(read, DemoModeKey, Defaults.DemoMode, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

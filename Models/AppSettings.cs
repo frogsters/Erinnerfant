@@ -74,6 +74,20 @@ public enum TamagotchiScene
     Desert = 1
 }
 
+/// <summary>How the reminder to note a finished phone call reaches the user (issue #33).</summary>
+/// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
+public enum CallNoteReminderChannel
+{
+    /// <summary>Android system notification and hint card on the start page.</summary>
+    Both = 0,
+
+    /// <summary>Only the classic Android system notification.</summary>
+    AndroidNotificationOnly = 1,
+
+    /// <summary>Only the hint card on the start page.</summary>
+    DashboardCardOnly = 2
+}
+
 /// <summary>
 /// User-selectable appearance settings.
 /// </summary>
@@ -112,6 +126,11 @@ public enum TamagotchiScene
 /// <param name="TamagotchiAllowGrumpyMood">
 /// Whether the elephant may become grumpy when neglected; off, its lowest mood is sad (issue #31).
 /// </param>
+/// <param name="CallNoteReminderChannel">How the reminder to note a finished phone call is delivered (issue #33).</param>
+/// <param name="DemoMode">
+/// Whether the demo mode accelerates the elephant, its visitors and the start page hints to minutes and seconds, only
+/// for testing and presentations (issue #33).
+/// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
@@ -127,4 +146,6 @@ public sealed record AppSettings(
     bool EnableHomeLauncher = false,
     bool ShowTamagotchi = true,
     TamagotchiScene TamagotchiScene = TamagotchiScene.Meadow,
-    bool TamagotchiAllowGrumpyMood = true);
+    bool TamagotchiAllowGrumpyMood = true,
+    CallNoteReminderChannel CallNoteReminderChannel = CallNoteReminderChannel.Both,
+    bool DemoMode = false);

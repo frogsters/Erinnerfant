@@ -14,7 +14,7 @@ public static class PlacePresentation
     public static IReadOnlyList<PlaceIcon> SelectableIcons { get; } =
     [
         PlaceIcon.None, PlaceIcon.Home, PlaceIcon.Family, PlaceIcon.Doctor, PlaceIcon.Pharmacy,
-        PlaceIcon.Shop, PlaceIcon.Church, PlaceIcon.Park
+        PlaceIcon.Shop, PlaceIcon.Church, PlaceIcon.Park, PlaceIcon.School
     ];
 
     /// <summary>Gets the glyph of a place symbol.</summary>
@@ -28,6 +28,7 @@ public static class PlacePresentation
         PlaceIcon.Church => Icons.Church,
         PlaceIcon.Park => Icons.Park,
         PlaceIcon.Car => Icons.Car,
+        PlaceIcon.School => Icons.School,
         _ => Icons.Place
     };
 
@@ -42,6 +43,7 @@ public static class PlacePresentation
         PlaceIcon.Church => AppResources.PlaceIconChurch,
         PlaceIcon.Park => AppResources.PlaceIconPark,
         PlaceIcon.Car => AppResources.PlaceIconCar,
+        PlaceIcon.School => AppResources.PlaceIconSchool,
         _ => AppResources.PlaceIconNone
     };
 

@@ -5535,5 +5535,365 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("OpenGameContinueDescription", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schule.
+        /// </summary>
+        public static string PlaceIconSchool {
+            get {
+                return ResourceManager.GetString("PlaceIconSchool", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eingegangen {0}.
+        /// </summary>
+        public static string HeadsUpArrivedFormat {
+            get {
+                return ResourceManager.GetString("HeadsUpArrivedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eingegangen gestern, {0}.
+        /// </summary>
+        public static string HeadsUpArrivedYesterdayFormat {
+            get {
+                return ResourceManager.GetString("HeadsUpArrivedYesterdayFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eingegangen am {0}, {1}.
+        /// </summary>
+        public static string HeadsUpArrivedOnFormat {
+            get {
+                return ResourceManager.GetString("HeadsUpArrivedOnFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 weiterer Hinweis im Tagebuch.
+        /// </summary>
+        public static string HeadsUpMoreOne {
+            get {
+                return ResourceManager.GetString("HeadsUpMoreOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} weitere Hinweise im Tagebuch.
+        /// </summary>
+        public static string HeadsUpMoreFormat {
+            get {
+                return ResourceManager.GetString("HeadsUpMoreFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Hinweise im Tagebuch öffnen.
+        /// </summary>
+        public static string HeadsUpMoreDescription {
+            get {
+                return ResourceManager.GetString("HeadsUpMoreDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sonnig.
+        /// </summary>
+        public static string WeatherClear {
+            get {
+                return ResourceManager.GetString("WeatherClear", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klar.
+        /// </summary>
+        public static string WeatherClearNight {
+            get {
+                return ResourceManager.GetString("WeatherClearNight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Leicht bewölkt.
+        /// </summary>
+        public static string WeatherPartlyCloudy {
+            get {
+                return ResourceManager.GetString("WeatherPartlyCloudy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bewölkt.
+        /// </summary>
+        public static string WeatherCloudy {
+            get {
+                return ResourceManager.GetString("WeatherCloudy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nebel.
+        /// </summary>
+        public static string WeatherFog {
+            get {
+                return ResourceManager.GetString("WeatherFog", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nieselregen.
+        /// </summary>
+        public static string WeatherDrizzle {
+            get {
+                return ResourceManager.GetString("WeatherDrizzle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Regen.
+        /// </summary>
+        public static string WeatherRain {
+            get {
+                return ResourceManager.GetString("WeatherRain", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schnee.
+        /// </summary>
+        public static string WeatherSnow {
+            get {
+                return ResourceManager.GetString("WeatherSnow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gewitter.
+        /// </summary>
+        public static string WeatherThunderstorm {
+            get {
+                return ResourceManager.GetString("WeatherThunderstorm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}°.
+        /// </summary>
+        public static string WeatherTemperatureFormat {
+            get {
+                return ResourceManager.GetString("WeatherTemperatureFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wetter: {0}, {1}..
+        /// </summary>
+        public static string WeatherAccessibleFormat {
+            get {
+                return ResourceManager.GetString("WeatherAccessibleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es ist {0} Uhr, {1}..
+        /// </summary>
+        public static string DashboardClockAccessibleFormat {
+            get {
+                return ResourceManager.GetString("DashboardClockAccessibleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to dddd, d. MMMM.
+        /// </summary>
+        public static string DashboardDateFormat {
+            get {
+                return ResourceManager.GetString("DashboardDateFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Aktionen für {0}.
+        /// </summary>
+        public static string DashboardMoreActionsFormat {
+            get {
+                return ResourceManager.GetString("DashboardMoreActionsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte.
+        /// </summary>
+        public static string DashboardContactsTitle {
+            get {
+                return ResourceManager.GetString("DashboardContactsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Meine Orte.
+        /// </summary>
+        public static string DashboardPlacesTitle {
+            get {
+                return ResourceManager.GetString("DashboardPlacesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen zeigt den Ort auf der Karte. Lange drücken für weitere Möglichkeiten..
+        /// </summary>
+        public static string DashboardPlaceHint {
+            get {
+                return ResourceManager.GetString("DashboardPlaceHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für diesen Kontakt ist keine Telefonnummer gespeichert..
+        /// </summary>
+        public static string DashboardContactNoNumber {
+            get {
+                return ResourceManager.GetString("DashboardContactNoNumber", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Karte konnte nicht geöffnet werden..
+        /// </summary>
+        public static string DashboardMapUnavailable {
+            get {
+                return ResourceManager.GetString("DashboardMapUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufen.
+        /// </summary>
+        public static string MenuActionCall {
+            get {
+                return ResourceManager.GetString("MenuActionCall", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Anrufe.
+        /// </summary>
+        public static string MenuActionRecentCalls {
+            get {
+                return ResourceManager.GetString("MenuActionRecentCalls", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf der Karte zeigen.
+        /// </summary>
+        public static string MenuActionShowOnMap {
+            get {
+                return ResourceManager.GetString("MenuActionShowOnMap", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weg dorthin.
+        /// </summary>
+        public static string MenuActionDirections {
+            get {
+                return ResourceManager.GetString("MenuActionDirections", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe anfordern.
+        /// </summary>
+        public static string MainHelpCompactButton {
+            get {
+                return ResourceManager.GetString("MainHelpCompactButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einfache Darstellung.
+        /// </summary>
+        public static string SettingsSimpleViewTitle {
+            get {
+                return ResourceManager.GetString("SettingsSimpleViewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blendet auf der Startseite die Bilder der Orte und den zarten Farbverlauf im Hintergrund aus. Bei ho[rest of string was truncated].
+        /// </summary>
+        public static string SettingsSimpleViewHint {
+            get {
+                return ResourceManager.GetString("SettingsSimpleViewHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus – mit Bildern und Farbverlauf.
+        /// </summary>
+        public static string SimpleViewOff {
+            get {
+                return ResourceManager.GetString("SimpleViewOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein – ruhige, flächige Startseite.
+        /// </summary>
+        public static string SimpleViewOn {
+            get {
+                return ResourceManager.GetString("SimpleViewOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe-Button auf der Startseite.
+        /// </summary>
+        public static string SettingsHelpButtonTitle {
+            get {
+                return ResourceManager.GetString("SettingsHelpButtonTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bestimmt, wie der Hilfe-Button direkt unter der Uhr erscheint..
+        /// </summary>
+        public static string SettingsHelpButtonHint {
+            get {
+                return ResourceManager.GetString("SettingsHelpButtonHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auffällig – roter Streifen.
+        /// </summary>
+        public static string HelpButtonProminent {
+            get {
+                return ResourceManager.GetString("HelpButtonProminent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dezent – roter Text „Hilfe anfordern“.
+        /// </summary>
+        public static string HelpButtonCompact {
+            get {
+                return ResourceManager.GetString("HelpButtonCompact", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus – nicht anzeigen.
+        /// </summary>
+        public static string HelpButtonHidden {
+            get {
+                return ResourceManager.GetString("HelpButtonHidden", resourceCulture);
+            }
+        }
     }
 }

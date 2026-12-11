@@ -1,0 +1,63 @@
+using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Models;
+using Erinnerfant.Services.Dashboard;
+
+namespace Erinnerfant.ViewModels;
+
+/// <summary>
+/// One place tile on the start page (issue #29) with a subtle picture behind it, e.g. a house or a pharmacy cross.
+/// A tap shows the place on the map, the three-dot button or a long press opens the menu beneath it.
+/// </summary>
+public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
+{
+    private readonly Func<Task> _open;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PlaceTileViewModel"/> class.
+    /// </summary>
+    /// <param name="place">The place shown.</param>
+    /// <param name="open">Shows the place on the map.</param>
+    /// <param name="actions">The secondary actions of the menu.</param>
+    /// <param name="coordinator">Keeps only one menu open.</param>
+    public PlaceTileViewModel(
+        Place place,
+        Func<Task> open,
+        IEnumerable<(string Title, string Glyph, Func<Task> Run)> actions,
+        AnchoredMenuCoordinator coordinator)
+        : base(coordinator)
+    {
+        ArgumentNullException.ThrowIfNull(place);
+        Id = place.Id;
+        Name = place.Name;
+        Detail = place.Address ?? string.Empty;
+        Glyph = PlacePresentation.GetGlyph(place.Icon);
+        Art = PlaceTileArtResolver.For(place.Icon);
+        _open = open;
+        SetMenuActions(actions);
+    }
+
+    /// <summary>Gets the place's id.</summary>
+    public Guid Id { get; }
+
+    /// <summary>Gets the name.</summary>
+    public string Name { get; }
+
+    /// <summary>Gets the address; empty if unknown.</summary>
+    public string Detail { get; }
+
+    /// <summary>Gets a value indicating whether an address is shown.</summary>
+    public bool HasDetail => Detail.Length > 0;
+
+    /// <summary>Gets the place symbol.</summary>
+    public string Glyph { get; }
+
+    /// <summary>Gets the picture drawn behind the tile.</summary>
+    public PlaceTileArt Art { get; }
+
+    /// <inheritdoc />
+    public override string AccessibleName => Name;
+
+    /// <summary>Shows the place on the map.</summary>
+    [RelayCommand]
+    private Task OpenAsync() => _open();
+}

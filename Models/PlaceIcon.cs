@@ -29,5 +29,8 @@ public enum PlaceIcon
     Park = 7,
 
     /// <summary>Car.</summary>
-    Car = 8
+    Car = 8,
+
+    /// <summary>School, e.g. of a grandchild.</summary>
+    School = 9
 }

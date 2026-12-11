@@ -1,0 +1,157 @@
+using System.Globalization;
+using CommunityToolkit.Mvvm.ComponentModel;
+using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Dashboard;
+using Erinnerfant.Services.Threading;
+using Erinnerfant.Services.Weather;
+using Microsoft.Extensions.Logging;
+
+namespace Erinnerfant.ViewModels;
+
+/// <summary>
+/// The full-bleed start page header (issue #29): live clock, date and weather. It is large at the top, a slim bar with
+/// time and date while hints are shown and a compact bar with only time and weather icon after scrolling down.
+/// </summary>
+/// <remarks>The clock only ticks between <see cref="Start"/> and <see cref="Stop"/>, i.e. while the page is shown.</remarks>
+public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposable
+{
+    private readonly TimeProvider _timeProvider;
+    private readonly IWeatherService _weather;
+    private readonly IUiDispatcher _dispatcher;
+    private readonly DashboardHeaderState _state = new();
+    private ITimer? _clockTimer;
+
+    [ObservableProperty]
+    private string timeText = string.Empty;
+
+    [ObservableProperty]
+    private string dateText = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasWeather), nameof(WeatherGlyph), nameof(TemperatureText), nameof(WeatherText), nameof(AccessibleText))]
+    private WeatherSnapshot? weather;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DashboardHeaderViewModel"/> class.
+    /// </summary>
+    public DashboardHeaderViewModel(
+        TimeProvider timeProvider,
+        IWeatherService weather,
+        IUiDispatcher dispatcher,
+        ILogger<DashboardHeaderViewModel> logger)
+        : base(logger)
+    {
+        _timeProvider = timeProvider;
+        _weather = weather;
+        _dispatcher = dispatcher;
+        UpdateClock();
+    }
+
+    /// <summary>Raised after <see cref="Mode"/> changed, so the page can animate the header.</summary>
+    public event EventHandler<DashboardHeaderMode>? ModeChanged;
+
+    /// <summary>Gets the current header size.</summary>
+    public DashboardHeaderMode Mode => _state.Mode;
+
+    /// <summary>Gets a value indicating whether the large header is shown.</summary>
+    public bool IsExpanded => Mode == DashboardHeaderMode.Expanded;
+
+    /// <summary>Gets a value indicating whether one of the slim bars is shown.</summary>
+    public bool IsCompact => !IsExpanded;
+
+    /// <summary>Gets a value indicating whether the slim bar shows the date: only above hints, never after scrolling.</summary>
+    public bool ShowsCompactDate => Mode == DashboardHeaderMode.NoticeBar;
+
+    /// <summary>Gets a value indicating whether a weather is known.</summary>
+    public bool HasWeather => Weather is not null;
+
+    /// <summary>Gets the weather icon.</summary>
+    public string WeatherGlyph => Weather is null ? string.Empty : WeatherPresentation.GetGlyph(Weather);
+
+    /// <summary>Gets the temperature, e.g. "3°".</summary>
+    public string TemperatureText => Weather is null ? string.Empty : WeatherPresentation.GetTemperatureText(Weather);
+
+    /// <summary>Gets the short condition text.</summary>
+    public string WeatherText => Weather is null ? string.Empty : WeatherPresentation.GetText(Weather);
+
+    /// <summary>Gets the text read by screen readers for the whole header.</summary>
+    public string AccessibleText
+    {
+        get
+        {
+            var clock = string.Format(CultureInfo.CurrentCulture, AppResources.DashboardClockAccessibleFormat, TimeText, DateText);
+            return Weather is null
+                ? clock
+                : string.Join(" ", clock, string.Format(CultureInfo.CurrentCulture, AppResources.WeatherAccessibleFormat, WeatherText, TemperatureText));
+        }
+    }
+
+    /// <summary>Starts the clock, aligned to the next full minute.</summary>
+    public void Start()
+    {
+        UpdateClock();
+        _clockTimer?.Dispose();
+        var now = _timeProvider.GetLocalNow();
+        var untilNextMinute = TimeSpan.FromSeconds(60 - now.Second) - TimeSpan.FromMilliseconds(now.Millisecond);
+        _clockTimer = _timeProvider.CreateTimer(_ => _dispatcher.Post(UpdateClock), null, untilNextMinute, TimeSpan.FromMinutes(1));
+    }
+
+    /// <summary>Stops the clock while the page is not shown.</summary>
+    public void Stop()
+    {
+        _clockTimer?.Dispose();
+        _clockTimer = null;
+    }
+
+    /// <summary>Loads the weather; without one the header simply leaves it out.</summary>
+    public async Task RefreshWeatherAsync()
+    {
+        try
+        {
+            Weather = await _weather.GetCurrentAsync();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Loading the weather failed");
+        }
+    }
+
+    /// <summary>The page scrolled to <paramref name="offset"/>.</summary>
+    public void UpdateScroll(double offset)
+    {
+        if (_state.UpdateScroll(offset))
+        {
+            OnModeChanged();
+        }
+    }
+
+    /// <summary>Hints appeared or disappeared above the page content.</summary>
+    public void UpdateNotices(bool hasNotices)
+    {
+        if (_state.UpdateNotices(hasNotices))
+        {
+            OnModeChanged();
+        }
+    }
+
+    /// <inheritdoc />
+    public void Dispose() => Stop();
+
+    /// <summary>Reads the time again; runs every minute while started.</summary>
+    internal void UpdateClock()
+    {
+        var now = _timeProvider.GetLocalNow();
+        TimeText = now.ToString("HH:mm", CultureInfo.CurrentCulture);
+        DateText = now.ToString(AppResources.DashboardDateFormat, CultureInfo.CurrentCulture);
+        OnPropertyChanged(nameof(AccessibleText));
+    }
+
+    private void OnModeChanged()
+    {
+        OnPropertyChanged(nameof(Mode));
+        OnPropertyChanged(nameof(IsExpanded));
+        OnPropertyChanged(nameof(IsCompact));
+        OnPropertyChanged(nameof(ShowsCompactDate));
+        ModeChanged?.Invoke(this, Mode);
+    }
+}

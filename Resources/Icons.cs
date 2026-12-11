@@ -187,4 +187,55 @@ public static class Icons
 
     /// <summary>Material "switch_account": change who is playing.</summary>
     public const string SwitchAccount = "\ue9ed";
+
+    /// <summary>Material "school": a school.</summary>
+    public const string School = "\ue80c";
+
+    /// <summary>Material "more_horiz": the three-dot button of start page items.</summary>
+    public const string MoreHoriz = "\ue5d3";
+
+    /// <summary>Material "wb_sunny": clear sky by day.</summary>
+    public const string WeatherClear = "\ue430";
+
+    /// <summary>Material "nights_stay": clear sky at night.</summary>
+    public const string WeatherClearNight = "\uea46";
+
+    /// <summary>Material "wb_cloudy": partly cloudy.</summary>
+    public const string WeatherPartlyCloudy = "\ue42d";
+
+    /// <summary>Material "cloud": overcast.</summary>
+    public const string WeatherCloudy = "\ue2bd";
+
+    /// <summary>Material "dehaze": fog.</summary>
+    public const string WeatherFog = "\ue3c7";
+
+    /// <summary>Material "water_drop": drizzle.</summary>
+    public const string WeatherDrizzle = "\ue798";
+
+    /// <summary>Material "umbrella": rain.</summary>
+    public const string WeatherRain = "\uf1ad";
+
+    /// <summary>Material "ac_unit": snow.</summary>
+    public const string WeatherSnow = "\ueb3b";
+
+    /// <summary>Material "thunderstorm": thunderstorm.</summary>
+    public const string WeatherThunderstorm = "\uebdb";
+
+    /// <summary>Material "map": show a place on the map.</summary>
+    public const string Map = "\ue55b";
+
+    /// <summary>Material "directions": the way to a place.</summary>
+    public const string Directions = "\ue52e";
+
+    /// <summary>Material "history": recent calls.</summary>
+    public const string History = "\ue889";
+
+    /// <summary>Material "snooze": remind later.</summary>
+    public const string Snooze = "\ue046";
+
+    /// <summary>Material "visibility_off": hide.</summary>
+    public const string Hide = "\ue8f5";
+
+    /// <summary>Material "subject": read the full text.</summary>
+    public const string ReadMore = "\ue8d2";
 }

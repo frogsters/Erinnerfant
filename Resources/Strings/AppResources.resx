@@ -1868,4 +1868,124 @@
   <data name="OpenGameContinueDescription" xml:space="preserve">
     <value>Offenes Spiel weiterspielen</value>
   </data>
+  <data name="PlaceIconSchool" xml:space="preserve">
+    <value>Schule</value>
+  </data>
+  <data name="HeadsUpArrivedFormat" xml:space="preserve">
+    <value>Eingegangen {0}</value>
+  </data>
+  <data name="HeadsUpArrivedYesterdayFormat" xml:space="preserve">
+    <value>Eingegangen gestern, {0}</value>
+  </data>
+  <data name="HeadsUpArrivedOnFormat" xml:space="preserve">
+    <value>Eingegangen am {0}, {1}</value>
+  </data>
+  <data name="HeadsUpMoreOne" xml:space="preserve">
+    <value>1 weiterer Hinweis im Tagebuch</value>
+  </data>
+  <data name="HeadsUpMoreFormat" xml:space="preserve">
+    <value>{0} weitere Hinweise im Tagebuch</value>
+  </data>
+  <data name="HeadsUpMoreDescription" xml:space="preserve">
+    <value>Alle Hinweise im Tagebuch öffnen</value>
+  </data>
+  <data name="WeatherClear" xml:space="preserve">
+    <value>Sonnig</value>
+  </data>
+  <data name="WeatherClearNight" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="WeatherPartlyCloudy" xml:space="preserve">
+    <value>Leicht bewölkt</value>
+  </data>
+  <data name="WeatherCloudy" xml:space="preserve">
+    <value>Bewölkt</value>
+  </data>
+  <data name="WeatherFog" xml:space="preserve">
+    <value>Nebel</value>
+  </data>
+  <data name="WeatherDrizzle" xml:space="preserve">
+    <value>Nieselregen</value>
+  </data>
+  <data name="WeatherRain" xml:space="preserve">
+    <value>Regen</value>
+  </data>
+  <data name="WeatherSnow" xml:space="preserve">
+    <value>Schnee</value>
+  </data>
+  <data name="WeatherThunderstorm" xml:space="preserve">
+    <value>Gewitter</value>
+  </data>
+  <data name="WeatherTemperatureFormat" xml:space="preserve">
+    <value>{0}°</value>
+  </data>
+  <data name="WeatherAccessibleFormat" xml:space="preserve">
+    <value>Wetter: {0}, {1}.</value>
+  </data>
+  <data name="DashboardClockAccessibleFormat" xml:space="preserve">
+    <value>Es ist {0} Uhr, {1}.</value>
+  </data>
+  <data name="DashboardDateFormat" xml:space="preserve">
+    <value>dddd, d. MMMM</value>
+  </data>
+  <data name="DashboardMoreActionsFormat" xml:space="preserve">
+    <value>Weitere Aktionen für {0}</value>
+  </data>
+  <data name="DashboardContactsTitle" xml:space="preserve">
+    <value>Kontakte</value>
+  </data>
+  <data name="DashboardPlacesTitle" xml:space="preserve">
+    <value>Meine Orte</value>
+  </data>
+  <data name="DashboardPlaceHint" xml:space="preserve">
+    <value>Tippen zeigt den Ort auf der Karte. Lange drücken für weitere Möglichkeiten.</value>
+  </data>
+  <data name="DashboardContactNoNumber" xml:space="preserve">
+    <value>Für diesen Kontakt ist keine Telefonnummer gespeichert.</value>
+  </data>
+  <data name="DashboardMapUnavailable" xml:space="preserve">
+    <value>Die Karte konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="MenuActionCall" xml:space="preserve">
+    <value>Anrufen</value>
+  </data>
+  <data name="MenuActionRecentCalls" xml:space="preserve">
+    <value>Letzte Anrufe</value>
+  </data>
+  <data name="MenuActionShowOnMap" xml:space="preserve">
+    <value>Auf der Karte zeigen</value>
+  </data>
+  <data name="MenuActionDirections" xml:space="preserve">
+    <value>Weg dorthin</value>
+  </data>
+  <data name="MainHelpCompactButton" xml:space="preserve">
+    <value>Hilfe anfordern</value>
+  </data>
+  <data name="SettingsSimpleViewTitle" xml:space="preserve">
+    <value>Einfache Darstellung</value>
+  </data>
+  <data name="SettingsSimpleViewHint" xml:space="preserve">
+    <value>Blendet auf der Startseite die Bilder der Orte und den zarten Farbverlauf im Hintergrund aus. Bei hohem Kontrast ist die einfache Darstellung immer aktiv.</value>
+  </data>
+  <data name="SimpleViewOff" xml:space="preserve">
+    <value>Aus – mit Bildern und Farbverlauf</value>
+  </data>
+  <data name="SimpleViewOn" xml:space="preserve">
+    <value>Ein – ruhige, flächige Startseite</value>
+  </data>
+  <data name="SettingsHelpButtonTitle" xml:space="preserve">
+    <value>Hilfe-Button auf der Startseite</value>
+  </data>
+  <data name="SettingsHelpButtonHint" xml:space="preserve">
+    <value>Bestimmt, wie der Hilfe-Button direkt unter der Uhr erscheint.</value>
+  </data>
+  <data name="HelpButtonProminent" xml:space="preserve">
+    <value>Auffällig – roter Streifen</value>
+  </data>
+  <data name="HelpButtonCompact" xml:space="preserve">
+    <value>Dezent – roter Text „Hilfe anfordern“</value>
+  </data>
+  <data name="HelpButtonHidden" xml:space="preserve">
+    <value>Aus – nicht anzeigen</value>
+  </data>
 </root>

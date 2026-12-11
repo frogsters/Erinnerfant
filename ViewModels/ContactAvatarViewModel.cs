@@ -1,0 +1,65 @@
+using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Models;
+
+namespace Erinnerfant.ViewModels;
+
+/// <summary>
+/// One contact on the start page (issue #29): a round photo or initials, the name and the group, on the page
+/// background without a surrounding box. A tap calls, the three-dot button or a long press opens the menu beneath it.
+/// </summary>
+public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
+{
+    private readonly Func<Task> _call;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ContactAvatarViewModel"/> class.
+    /// </summary>
+    /// <param name="contact">The contact shown.</param>
+    /// <param name="call">Calls the contact.</param>
+    /// <param name="actions">The secondary actions of the menu.</param>
+    /// <param name="coordinator">Keeps only one menu open.</param>
+    public ContactAvatarViewModel(
+        SocialContact contact,
+        Func<Task> call,
+        IEnumerable<(string Title, string Glyph, Func<Task> Run)> actions,
+        AnchoredMenuCoordinator coordinator)
+        : base(coordinator)
+    {
+        ArgumentNullException.ThrowIfNull(contact);
+        Id = contact.Id;
+        Name = contact.DisplayName;
+        PhotoUri = contact.PhotoUri;
+        RoleText = contact.Group is null ? string.Empty : ContactPresentation.GetGroupTitle(contact.Group);
+        Initials = ProactiveCardViewModel.GetInitials(contact.DisplayName);
+        _call = call;
+        SetMenuActions(actions);
+    }
+
+    /// <summary>Gets the contact's id.</summary>
+    public Guid Id { get; }
+
+    /// <summary>Gets the display name.</summary>
+    public string Name { get; }
+
+    /// <summary>Gets the photo URI, or <c>null</c>.</summary>
+    public string? PhotoUri { get; }
+
+    /// <summary>Gets a value indicating whether a photo is shown over the initials.</summary>
+    public bool HasPhoto => !string.IsNullOrWhiteSpace(PhotoUri);
+
+    /// <summary>Gets up to two initials, shown when there is no photo.</summary>
+    public string Initials { get; }
+
+    /// <summary>Gets the group, e.g. "Familie"; empty for contacts without a group.</summary>
+    public string RoleText { get; }
+
+    /// <summary>Gets a value indicating whether a group is shown.</summary>
+    public bool HasRole => RoleText.Length > 0;
+
+    /// <inheritdoc />
+    public override string AccessibleName => HasRole ? $"{Name}, {RoleText}" : Name;
+
+    /// <summary>Calls the contact.</summary>
+    [RelayCommand]
+    private Task CallAsync() => _call();
+}

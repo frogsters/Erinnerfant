@@ -38,6 +38,7 @@ public partial class MainPage : ContentPage
         viewModel.EmergencyHelp.PropertyChanged += OnEmergencyHelpChanged;
         viewModel.Appearance.PropertyChanged += OnAppearanceChanged;
         viewModel.Header.ModeChanged += OnHeaderModeChanged;
+        viewModel.Tamagotchi.PropertyChanged += OnTamagotchiChanged;
         HeaderPanel.SizeChanged += OnHeaderSizeChanged;
         NoticeStack.ChildAdded += OnNoticeAdded;
     }
@@ -48,13 +49,24 @@ public partial class MainPage : ContentPage
         base.OnAppearing();
         _viewModel.Activate();
         await _viewModel.LoadCommand.ExecuteAsync(null);
+        await Mascot.PlayEntranceAsync();
     }
 
     /// <inheritdoc />
     protected override void OnDisappearing()
     {
+        Mascot.Stop();
         _viewModel.Deactivate();
         base.OnDisappearing();
+    }
+
+    private async void OnTamagotchiChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        // The feed overview opens at the top of the content, right beneath the elephant.
+        if (e.PropertyName == nameof(DashboardTamagotchiViewModel.IsFeedOpen) && _viewModel.Tamagotchi.IsFeedOpen)
+        {
+            await ContentScroll.ScrollToAsync(0, 0, _viewModel.Appearance.AnimationsEnabled);
+        }
     }
 
     private void OnContentScrolled(object? sender, ScrolledEventArgs e) => _viewModel.Header.UpdateScroll(e.ScrollY);

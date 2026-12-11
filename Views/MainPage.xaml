@@ -45,26 +45,72 @@
                       ColumnDefinitions="*,Auto"
                       ColumnSpacing="{DynamicResource SpacingM}"
                       VerticalOptions="Start">
+                    <!-- Sky and landscape of the elephant (issue #31), filling the header beyond its padding. -->
+                    <controls:TamagotchiHeaderBackdropView Grid.ColumnSpan="2"
+                                                           Margin="-20,-4,-20,-16"
+                                                           IsVisible="{Binding Tamagotchi.ShowScene}"
+                                                           Scene="{Binding Tamagotchi.Scene}"
+                                                           Mood="{Binding Tamagotchi.Mood}"
+                                                           SkyTopColor="{DynamicResource DashboardSkyTop}"
+                                                           SkyBottomColor="{DynamicResource DashboardSkyBottom}"
+                                                           MeadowColor="{DynamicResource DashboardMeadow}"
+                                                           MeadowShadeColor="{DynamicResource DashboardMeadowShade}"
+                                                           DesertColor="{DynamicResource DashboardDesert}"
+                                                           DesertShadeColor="{DynamicResource DashboardDesertShade}" />
                     <VerticalStackLayout VerticalOptions="Center">
-                        <Label Style="{StaticResource DashboardClockLabel}"
-                               Text="{Binding Header.TimeText}" />
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingM}">
+                            <Label Style="{StaticResource DashboardClockLabel}"
+                                   Text="{Binding Header.TimeText}" />
+                            <!-- With the elephant the weather moves beside the clock. -->
+                            <HorizontalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                   VerticalOptions="Center"
+                                                   IsVisible="{Binding Tamagotchi.WeatherBesideClock}">
+                                <HorizontalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                       IsVisible="{Binding Header.HasWeather}">
+                                    <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
+                                           Text="{Binding Header.WeatherGlyph}" />
+                                    <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                                           VerticalOptions="Center"
+                                           Text="{Binding Header.TemperatureText}" />
+                                </HorizontalStackLayout>
+                            </HorizontalStackLayout>
+                        </HorizontalStackLayout>
                         <Label Style="{StaticResource DashboardHeaderDateLabel}"
                                Text="{Binding Header.DateText}" />
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1"
                                          VerticalOptions="Center"
-                                         IsVisible="{Binding Header.HasWeather}">
-                        <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
-                                               HorizontalOptions="End">
-                            <Label Style="{StaticResource DashboardWeatherIconLabel}"
-                                   Text="{Binding Header.WeatherGlyph}" />
-                            <Label Style="{StaticResource DashboardCompactTimeLabel}"
-                                   Text="{Binding Header.TemperatureText}" />
-                        </HorizontalStackLayout>
-                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
-                               HorizontalTextAlignment="End"
-                               Text="{Binding Header.WeatherText}" />
+                                         IsVisible="{Binding Tamagotchi.WeatherAtRight}">
+                        <VerticalStackLayout IsVisible="{Binding Header.HasWeather}">
+                            <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
+                                                   HorizontalOptions="End">
+                                <Label Style="{StaticResource DashboardWeatherIconLabel}"
+                                       Text="{Binding Header.WeatherGlyph}" />
+                                <Label Style="{StaticResource DashboardCompactTimeLabel}"
+                                       Text="{Binding Header.TemperatureText}" />
+                            </HorizontalStackLayout>
+                            <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                                   HorizontalTextAlignment="End"
+                                   Text="{Binding Header.WeatherText}" />
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
+                    <!-- The elephant stands on the horizon; a tap opens its feed overview. -->
+                    <controls:ElephantMascotView x:Name="Mascot"
+                                                 Grid.Column="1"
+                                                 WidthRequest="112"
+                                                 HeightRequest="96"
+                                                 Margin="0,0,0,-14"
+                                                 VerticalOptions="End"
+                                                 IsVisible="{Binding Tamagotchi.ShowMascot}"
+                                                 IsActive="{Binding Tamagotchi.ShowMascot}"
+                                                 IsAnimated="{Binding Tamagotchi.AnimationsEnabled}"
+                                                 Mood="{Binding Tamagotchi.Mood}"
+                                                 SemanticProperties.Description="{Binding Tamagotchi.AccessibleText}"
+                                                 SemanticProperties.Hint="{x:Static strings:AppResources.TamagotchiMascotHint}">
+                        <controls:ElephantMascotView.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Tamagotchi.ToggleFeedCommand}" />
+                        </controls:ElephantMascotView.GestureRecognizers>
+                    </controls:ElephantMascotView>
                 </Grid>
 
                 <Grid x:Name="CompactHeader"
@@ -187,6 +233,63 @@
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding ErrorMessage}"
                        IsVisible="{Binding HasError}" />
+
+                <!-- Feed overview of the elephant (issue #31): what fed it in the last 48 hours, never quiz results. -->
+                <Border Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding Tamagotchi.IsFeedOpen}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                         Spacing="{DynamicResource SpacingSM}">
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="{DynamicResource SpacingM}">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   SemanticProperties.HeadingLevel="Level2"
+                                   Text="{x:Static strings:AppResources.TamagotchiFeedTitle}" />
+                            <Label Grid.Column="1"
+                                   Style="{StaticResource CardDetailLabel}"
+                                   VerticalOptions="Center"
+                                   Text="{Binding Tamagotchi.MoodTitle}" />
+                        </Grid>
+                        <Label Text="{Binding Tamagotchi.StatusText}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding Tamagotchi.FeedIntro}" />
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                             BindableLayout.ItemsSource="{Binding Tamagotchi.FeedItems}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DashboardTamagotchiFeedItem">
+                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                          ColumnSpacing="{DynamicResource SpacingM}"
+                                          SemanticProperties.Description="{Binding AccessibleText}">
+                                        <Label Style="{StaticResource IconLabel}"
+                                               VerticalOptions="Center"
+                                               Text="{Binding Glyph}" />
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Spacing="{DynamicResource SpacingXS}">
+                                            <Label Style="{StaticResource CardTitleLabel}"
+                                                   Text="{Binding Title}" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding ValueText}" />
+                                            <ProgressBar Progress="{Binding Fill}"
+                                                         ProgressColor="{DynamicResource Primary}"
+                                                         IsVisible="{Binding IsAvailable}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2"
+                                               Style="{StaticResource IconLabel}"
+                                               VerticalOptions="Center"
+                                               Text="{x:Static res:Icons.CheckCircle}"
+                                               IsVisible="{Binding IsFed}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                        <Label Text="{Binding Tamagotchi.EncouragementText}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.TamagotchiFeedHint}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.TamagotchiFeedClose}"
+                                Command="{Binding Tamagotchi.CloseFeedCommand}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.TamagotchiFeedCloseDescription}" />
+                    </VerticalStackLayout>
+                </Border>
 
                 <!-- Stacked hints (variant B): newest first, each with only its own arrival time. -->
                 <VerticalStackLayout x:Name="NoticeStack"

@@ -261,6 +261,8 @@ public static class MauiProgram
         builder.Services.AddTransient<VehicleEditViewModel>();
         builder.Services.AddTransient<ContactsViewModel>();
         builder.Services.AddTransient<ContactEditViewModel>();
+        builder.Services.AddTransient<ProactiveSettingsViewModel>();
+        builder.Services.AddTransient<ScoringRecordsViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -289,6 +291,8 @@ public static class MauiProgram
         builder.Services.AddTransient<VehicleEditPage>();
         builder.Services.AddTransient<ContactsPage>();
         builder.Services.AddTransient<ContactEditPage>();
+        builder.Services.AddTransient<ProactiveSettingsPage>();
+        builder.Services.AddTransient<ScoringRecordsPage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

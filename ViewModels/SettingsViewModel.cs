@@ -38,6 +38,7 @@ public partial class SettingsViewModel : AdminViewModelBase
             Tile(Routes.EmergencySettings, AppResources.SettingsTileEmergency, AppResources.SettingsTileEmergencyHint, Icons.Emergency),
             Tile(Routes.Contacts, AppResources.SettingsTileContacts, AppResources.SettingsTileContactsHint, Icons.Contacts),
             Tile(Routes.Places, AppResources.SettingsTilePlaces, AppResources.SettingsTilePlacesHint, Icons.Place),
+            Tile(Routes.ProactiveSettings, AppResources.SettingsTileProactive, AppResources.SettingsTileProactiveHint, Icons.Notifications),
             Tile(Routes.FeatureSettings, AppResources.SettingsTileFeatures, AppResources.SettingsTileFeaturesHint, Icons.Features),
             Tile(Routes.Setup, AppResources.SettingsTileSetup, AppResources.SettingsTileSetupHint, Icons.Setup)
         };

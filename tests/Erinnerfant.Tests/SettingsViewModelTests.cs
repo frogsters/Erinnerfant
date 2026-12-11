@@ -13,7 +13,7 @@ public partial class SettingsViewModelTests
 {
     /// <summary>Admin pages that are opened from within a settings area instead of from a tile.</summary>
     private static readonly string[] DetailPages =
-        [Routes.Settings, Routes.PersonEdit, Routes.PlaceEdit, Routes.VehicleEdit, Routes.ContactEdit];
+        [Routes.Settings, Routes.PersonEdit, Routes.PlaceEdit, Routes.VehicleEdit, Routes.ContactEdit, Routes.ScoringRecords];
 
     private readonly FakeAdminSession _session = new();
     private readonly FakeFeatureFlagService _features = new();
@@ -33,7 +33,7 @@ public partial class SettingsViewModelTests
         Assert.Equal(
             [
                 Routes.AppearanceSettings, Routes.SecuritySettings, Routes.EmergencySettings, Routes.Contacts,
-                Routes.Places, Routes.FeatureSettings, Routes.Setup
+                Routes.Places, Routes.ProactiveSettings, Routes.FeatureSettings, Routes.Setup
             ],
             _viewModel.Tiles.Select(t => t.Route));
         Assert.False(_viewModel.HasError);

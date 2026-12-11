@@ -71,6 +71,12 @@ public static class Routes
     /// <summary>Sub-page of the settings for contact groups, importance ratings and the address book sync (admin tier).</summary>
     public const string Contacts = "ContactsPage";
 
+    /// <summary>Sub-page of the settings for the proactive hints: minimum call duration and trip thresholds (admin tier).</summary>
+    public const string ProactiveSettings = "ProactiveSettingsPage";
+
+    /// <summary>Sub-page listing the recorded entries of the last days to exclude single ones from evaluation (admin tier).</summary>
+    public const string ScoringRecords = "ScoringRecordsPage";
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

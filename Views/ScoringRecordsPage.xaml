@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.ScoringRecordsPage"
+             x:DataType="vm:ScoringRecordsViewModel"
+             Title="{x:Static strings:AppResources.ScoringRecordsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.ScoringRecordsIntro}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.ScoringRecordsEmpty}"
+                   IsVisible="{Binding IsEmpty}" />
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Records}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ScoringRecordViewModel">
+                        <!-- Records that are not evaluated are dimmed; the state line says why. -->
+                        <Border Style="{StaticResource OptionBorder}"
+                                SemanticProperties.Description="{Binding AccessibleName}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsCounted}" Value="False">
+                                    <Setter Property="Opacity" Value="0.6" />
+                                </DataTrigger>
+                            </Border.Triggers>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+                                <Label Style="{StaticResource IconLabel}"
+                                       VerticalOptions="Center"
+                                       Text="{Binding Glyph}" />
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Style="{StaticResource TextGroupLayout}"
+                                                     VerticalOptions="Center">
+                                    <Label Style="{StaticResource CardDetailLabel}" Text="{Binding TimeText}" />
+                                    <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Text}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding Detail}"
+                                           IsVisible="{Binding HasDetail}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           FontAttributes="Bold"
+                                           Text="{Binding StateText}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource IconLabel}"
+                                       VerticalOptions="Center"
+                                       Text="{x:Static res:Icons.CheckCircle}"
+                                       IsVisible="{Binding IsCounted}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

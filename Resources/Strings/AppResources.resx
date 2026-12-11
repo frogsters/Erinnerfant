@@ -1556,4 +1556,64 @@
   <data name="ContactReminderAgainAltFormat" xml:space="preserve">
     <value>{0} freut sich sicher, schon wieder von dir zu hören. Ruf doch kurz an.</value>
   </data>
+  <data name="SettingsTileProactive" xml:space="preserve">
+    <value>Hinweise</value>
+  </data>
+  <data name="SettingsTileProactiveHint" xml:space="preserve">
+    <value>Anrufdauer, Fahrten und Regeln für Hinweise</value>
+  </data>
+  <data name="ProactiveSettingsTitle" xml:space="preserve">
+    <value>Hinweise</value>
+  </data>
+  <data name="ProactiveSettingsRulesFormat" xml:space="preserve">
+    <value>Erinnerfant zeigt höchstens {0} Hinweis pro Stunde und {1} Hinweise am Tag. Von {2:HH:mm} bis {3:HH:mm} Uhr bleibt es ruhig. Wird ein Hinweis weggelegt, kommt diese Art erst am nächsten Tag wieder.</value>
+  </data>
+  <data name="SettingsMinimumCallTitle" xml:space="preserve">
+    <value>Mindestdauer eines Anrufs</value>
+  </data>
+  <data name="SettingsMinimumCallHint" xml:space="preserve">
+    <value>Kürzere Anrufe zählen nicht als Kontakt.</value>
+  </data>
+  <data name="SettingsSecondsFormat" xml:space="preserve">
+    <value>{0} Sekunden</value>
+  </data>
+  <data name="SettingsMinimumTripTimeTitle" xml:space="preserve">
+    <value>Mindestdauer einer Fahrt</value>
+  </data>
+  <data name="SettingsMinimumTripHint" xml:space="preserve">
+    <value>Kürzere Fahrten bleiben im Tagebuch, werden aber nicht ausgewertet.</value>
+  </data>
+  <data name="SettingsMinutesFormat" xml:space="preserve">
+    <value>{0} Minuten</value>
+  </data>
+  <data name="SettingsMinimumTripDistanceTitle" xml:space="preserve">
+    <value>Mindeststrecke einer Fahrt</value>
+  </data>
+  <data name="SettingsKilometersFormat" xml:space="preserve">
+    <value>{0:0.#} km</value>
+  </data>
+  <data name="ScoringRecordsOpen" xml:space="preserve">
+    <value>Erfasste Einträge prüfen</value>
+  </data>
+  <data name="ScoringRecordsTitle" xml:space="preserve">
+    <value>Erfasste Einträge</value>
+  </data>
+  <data name="ScoringRecordsIntro" xml:space="preserve">
+    <value>Anrufe, Orte, Fahrten und Ereignisse der letzten 7 Tage. Tippe einen Eintrag an, um ihn von der Auswertung auszunehmen oder wieder aufzunehmen. Gelöscht wird nichts.</value>
+  </data>
+  <data name="ScoringRecordsEmpty" xml:space="preserve">
+    <value>In den letzten 7 Tagen wurde nichts erfasst.</value>
+  </data>
+  <data name="ScoringRecordTimeFormat" xml:space="preserve">
+    <value>{0:ddd, d. MMM, HH:mm}</value>
+  </data>
+  <data name="ScoringStateCounted" xml:space="preserve">
+    <value>Wird ausgewertet</value>
+  </data>
+  <data name="ScoringStateExcluded" xml:space="preserve">
+    <value>Ausgenommen</value>
+  </data>
+  <data name="ScoringStateImplausible" xml:space="preserve">
+    <value>Zu kurz, wird nicht ausgewertet</value>
+  </data>
 </root>

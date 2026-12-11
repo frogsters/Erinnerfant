@@ -4599,5 +4599,185 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ContactReminderAgainAltFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweise.
+        /// </summary>
+        public static string SettingsTileProactive {
+            get {
+                return ResourceManager.GetString("SettingsTileProactive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufdauer, Fahrten und Regeln für Hinweise.
+        /// </summary>
+        public static string SettingsTileProactiveHint {
+            get {
+                return ResourceManager.GetString("SettingsTileProactiveHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweise.
+        /// </summary>
+        public static string ProactiveSettingsTitle {
+            get {
+                return ResourceManager.GetString("ProactiveSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant zeigt höchstens {0} Hinweis pro Stunde und {1} Hinweise am Tag. Von {2:HH:mm} bis {3:HH:mm} Uhr bleibt es ruhig. Wird ein Hinweis weggelegt, kommt diese Art erst am nächsten Tag wieder..
+        /// </summary>
+        public static string ProactiveSettingsRulesFormat {
+            get {
+                return ResourceManager.GetString("ProactiveSettingsRulesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mindestdauer eines Anrufs.
+        /// </summary>
+        public static string SettingsMinimumCallTitle {
+            get {
+                return ResourceManager.GetString("SettingsMinimumCallTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kürzere Anrufe zählen nicht als Kontakt..
+        /// </summary>
+        public static string SettingsMinimumCallHint {
+            get {
+                return ResourceManager.GetString("SettingsMinimumCallHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Sekunden.
+        /// </summary>
+        public static string SettingsSecondsFormat {
+            get {
+                return ResourceManager.GetString("SettingsSecondsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mindestdauer einer Fahrt.
+        /// </summary>
+        public static string SettingsMinimumTripTimeTitle {
+            get {
+                return ResourceManager.GetString("SettingsMinimumTripTimeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kürzere Fahrten bleiben im Tagebuch, werden aber nicht ausgewertet..
+        /// </summary>
+        public static string SettingsMinimumTripHint {
+            get {
+                return ResourceManager.GetString("SettingsMinimumTripHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Minuten.
+        /// </summary>
+        public static string SettingsMinutesFormat {
+            get {
+                return ResourceManager.GetString("SettingsMinutesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mindeststrecke einer Fahrt.
+        /// </summary>
+        public static string SettingsMinimumTripDistanceTitle {
+            get {
+                return ResourceManager.GetString("SettingsMinimumTripDistanceTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:0.#} km.
+        /// </summary>
+        public static string SettingsKilometersFormat {
+            get {
+                return ResourceManager.GetString("SettingsKilometersFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erfasste Einträge prüfen.
+        /// </summary>
+        public static string ScoringRecordsOpen {
+            get {
+                return ResourceManager.GetString("ScoringRecordsOpen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erfasste Einträge.
+        /// </summary>
+        public static string ScoringRecordsTitle {
+            get {
+                return ResourceManager.GetString("ScoringRecordsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe, Orte, Fahrten und Ereignisse der letzten 7 Tage. Tippe einen Eintrag an, um ihn von der Auswertung auszunehmen oder wieder aufzunehmen. Gelöscht wird nichts..
+        /// </summary>
+        public static string ScoringRecordsIntro {
+            get {
+                return ResourceManager.GetString("ScoringRecordsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to In den letzten 7 Tagen wurde nichts erfasst..
+        /// </summary>
+        public static string ScoringRecordsEmpty {
+            get {
+                return ResourceManager.GetString("ScoringRecordsEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:ddd, d. MMM, HH:mm}.
+        /// </summary>
+        public static string ScoringRecordTimeFormat {
+            get {
+                return ResourceManager.GetString("ScoringRecordTimeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wird ausgewertet.
+        /// </summary>
+        public static string ScoringStateCounted {
+            get {
+                return ResourceManager.GetString("ScoringStateCounted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausgenommen.
+        /// </summary>
+        public static string ScoringStateExcluded {
+            get {
+                return ResourceManager.GetString("ScoringStateExcluded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zu kurz, wird nicht ausgewertet.
+        /// </summary>
+        public static string ScoringStateImplausible {
+            get {
+                return ResourceManager.GetString("ScoringStateImplausible", resourceCulture);
+            }
+        }
     }
 }

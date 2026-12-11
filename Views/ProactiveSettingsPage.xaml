@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.ProactiveSettingsPage"
+             x:DataType="vm:ProactiveSettingsViewModel"
+             Title="{x:Static strings:AppResources.ProactiveSettingsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding RulesText}" />
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingL}"
+                                 BindableLayout.ItemsSource="{Binding Groups}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ChoiceGroupViewModel">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   SemanticProperties.HeadingLevel="Level2"
+                                   Text="{Binding Title}" />
+
+                            <Label Style="{StaticResource SecondaryLabel}"
+                                   Text="{Binding Hint}"
+                                   IsVisible="{Binding HasHint}" />
+
+                            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                                 BindableLayout.ItemsSource="{Binding Options}"
+                                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.ScoringRecordsOpen}"
+                    Command="{Binding OpenRecordsCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

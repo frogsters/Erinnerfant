@@ -18,7 +18,9 @@ public static class AdminRoutes
         Routes.PlaceEdit,
         Routes.VehicleEdit,
         Routes.Contacts,
-        Routes.ContactEdit
+        Routes.ContactEdit,
+        Routes.ProactiveSettings,
+        Routes.ScoringRecords
     };
 
     /// <summary>Gets every route of the admin tier; all of them are settings pages.</summary>

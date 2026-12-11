@@ -3,7 +3,7 @@ using Erinnerfant.Models;
 namespace Erinnerfant.Data;
 
 /// <summary>
-/// Local persistence for people, events and recall tasks.
+/// Local persistence for people, events, appointments and recall tasks.
 /// </summary>
 public interface IDatabaseService
 {
@@ -24,6 +24,14 @@ public interface IDatabaseService
 
     /// <summary>Gets an event by id, or <c>null</c> if it does not exist.</summary>
     Task<Event?> GetEventAsync(Guid id);
+
+    /// <summary>Gets the event derived from the given entity, or <c>null</c> if there is none.</summary>
+    /// <param name="source">Source of the derived event.</param>
+    /// <param name="referenceId">Id of the entity, see <see cref="Event.SourceReferenceId"/>.</param>
+    Task<Event?> GetEventBySourceReferenceAsync(EventSource source, Guid referenceId);
+
+    /// <summary>Deletes an event together with all of its recall tasks.</summary>
+    Task DeleteEventAsync(Guid id);
 
     /// <summary>Inserts or updates a recall task.</summary>
     Task SaveRecallTaskAsync(RecallTask task);

@@ -675,5 +675,14 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("SettingsSelectedHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: {1} erledigt.
+        /// </summary>
+        public static string ListEventTitleFormat {
+            get {
+                return ResourceManager.GetString("ListEventTitleFormat", resourceCulture);
+            }
+        }
     }
 }

@@ -248,4 +248,7 @@
   <data name="SettingsSelectedHint" xml:space="preserve">
     <value>Ausgewählt</value>
   </data>
+  <data name="ListEventTitleFormat" xml:space="preserve">
+    <value>{0}: {1} erledigt</value>
+  </data>
 </root>

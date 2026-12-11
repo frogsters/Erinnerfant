@@ -1,5 +1,7 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Recall;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Lists;
@@ -7,10 +9,15 @@ namespace Erinnerfant.Services.Lists;
 /// <summary>
 /// Default <see cref="IListService"/> on top of <see cref="IListRepository"/>.
 /// </summary>
+/// <remarks>
+/// Checking off an entry creates an <see cref="Event"/> with <see cref="EventSource.List"/> and schedules
+/// its recall, so done errands become part of memory training. Unchecking removes that event again.
+/// </remarks>
 public sealed class ListService : IListService
 {
     private readonly IListRepository _repository;
     private readonly IDatabaseService _database;
+    private readonly IRecallService _recallService;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ListService> _logger;
 
@@ -20,11 +27,13 @@ public sealed class ListService : IListService
     public ListService(
         IListRepository repository,
         IDatabaseService database,
+        IRecallService recallService,
         TimeProvider timeProvider,
         ILogger<ListService> logger)
     {
         _repository = repository;
         _database = database;
+        _recallService = recallService;
         _timeProvider = timeProvider;
         _logger = logger;
     }
@@ -111,6 +120,8 @@ public sealed class ListService : IListService
         item.IsChecked = isChecked;
         item.CheckedAt = isChecked ? UtcNow : null;
         await _repository.UpdateItemAsync(item);
+        await SyncListEventAsync(item);
+
         _logger.LogInformation("Item {ItemId} {State}", item.Id, isChecked ? "checked" : "unchecked");
         return item;
     }
@@ -132,6 +143,62 @@ public sealed class ListService : IListService
     private async Task<List> GetExistingListAsync(Guid listId) =>
         await _repository.GetListAsync(listId)
             ?? throw new KeyNotFoundException($"List {listId} does not exist.");
+
+    private async Task SyncListEventAsync(ListItem item)
+    {
+        // The check mark is what the user asked for; memory training must never make it fail.
+        try
+        {
+            if (item.IsChecked)
+            {
+                await CreateListEventAsync(item);
+            }
+            else
+            {
+                await DeleteListEventAsync(item.Id);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Updating the recall event of list item {ItemId} failed", item.Id);
+        }
+    }
+
+    private async Task CreateListEventAsync(ListItem item)
+    {
+        var existing = await _database.GetEventBySourceReferenceAsync(EventSource.List, item.Id);
+        if (existing is not null)
+        {
+            return;
+        }
+
+        var list = await GetExistingListAsync(item.ListId);
+        var evt = new Event
+        {
+            Id = Guid.NewGuid(),
+            Date = _timeProvider.GetLocalNow().Date,
+            Title = string.Format(AppResources.ListEventTitleFormat, list.Title, item.Text),
+            Source = EventSource.List,
+            SourceReferenceId = item.Id,
+            CreatedByPersonId = await GetCurrentPersonIdAsync()
+        };
+
+        await _database.SaveEventAsync(evt);
+        await _recallService.ScheduleForNewEventAsync(evt);
+        _logger.LogDebug("Recall event {EventId} created for list item {ItemId}", evt.Id, item.Id);
+    }
+
+    private async Task DeleteListEventAsync(Guid itemId)
+    {
+        var existing = await _database.GetEventBySourceReferenceAsync(EventSource.List, itemId);
+        if (existing is null)
+        {
+            return;
+        }
+
+        await _database.DeleteEventAsync(existing.Id);
+        _logger.LogDebug("Recall event {EventId} removed for list item {ItemId}", existing.Id, itemId);
+    }
 
     private async Task<Guid> GetCurrentPersonIdAsync()
     {

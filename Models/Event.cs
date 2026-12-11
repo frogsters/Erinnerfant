@@ -17,7 +17,10 @@ public enum EventSource
     Calendar,
 
     /// <summary>Derived from the call log.</summary>
-    CallLog
+    CallLog,
+
+    /// <summary>Created automatically when a list entry was checked off.</summary>
+    List
 }
 
 /// <summary>
@@ -38,6 +41,13 @@ public class Event
 
     /// <summary>Gets or sets how the event was captured.</summary>
     public EventSource Source { get; set; }
+
+    /// <summary>
+    /// Gets or sets the id of the entity the event was derived from, e.g. the <see cref="ListItem"/>
+    /// for <see cref="EventSource.List"/>; <c>null</c> for events entered by the user.
+    /// </summary>
+    [Indexed]
+    public Guid? SourceReferenceId { get; set; }
 
     /// <summary>Gets or sets the person who logged the event.</summary>
     public Guid CreatedByPersonId { get; set; }

@@ -27,7 +27,10 @@ public interface IListService
     /// <exception cref="InvalidOperationException">The list has already been finished.</exception>
     Task<ListItem> AddItemAsync(Guid listId, string text);
 
-    /// <summary>Checks an entry off or unchecks it; setting the current state again has no effect.</summary>
+    /// <summary>
+    /// Checks an entry off or unchecks it; setting the current state again has no effect.
+    /// Checking creates a recall <see cref="Event"/> with <see cref="EventSource.List"/>, unchecking removes it.
+    /// </summary>
     /// <param name="itemId">The entry.</param>
     /// <param name="isChecked">The new state.</param>
     /// <returns>The updated entry.</returns>

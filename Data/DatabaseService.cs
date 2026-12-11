@@ -71,6 +71,27 @@ public sealed class DatabaseService : IDatabaseService
     }
 
     /// <inheritdoc />
+    public async Task<Event?> GetEventBySourceReferenceAsync(EventSource source, Guid referenceId)
+    {
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<Event>()
+            .Where(e => e.Source == source && e.SourceReferenceId == referenceId)
+            .FirstOrDefaultAsync()
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task DeleteEventAsync(Guid id)
+    {
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        await db.RunInTransactionAsync(connection =>
+        {
+            connection.Table<RecallTask>().Delete(t => t.EventId == id);
+            connection.Delete<Event>(id);
+        }).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task SaveRecallTaskAsync(RecallTask task)
     {
         ArgumentNullException.ThrowIfNull(task);

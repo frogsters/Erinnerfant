@@ -3,23 +3,22 @@ using Erinnerfant.Services.Theming;
 namespace Erinnerfant;
 
 /// <summary>
-/// Application root hosting the <see cref="AppShell"/>.
+/// Application root; the window and the access rules are handled by <see cref="AppAccessCoordinator"/>.
 /// </summary>
 public partial class App : Application
 {
-    private readonly IServiceProvider _services;
+    private readonly AppAccessCoordinator _access;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="App"/> class and applies the saved appearance.
     /// </summary>
-    public App(IServiceProvider services, IThemeService themeService)
+    public App(AppAccessCoordinator access, IThemeService themeService)
     {
-        _services = services;
+        _access = access;
         InitializeComponent();
         themeService.Initialize();
     }
 
     /// <inheritdoc />
-    protected override Window CreateWindow(IActivationState? activationState) =>
-        new(_services.GetRequiredService<AppShell>());
+    protected override Window CreateWindow(IActivationState? activationState) => _access.CreateWindow();
 }

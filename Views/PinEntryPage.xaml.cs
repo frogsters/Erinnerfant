@@ -25,4 +25,8 @@ public partial class PinEntryPage : ContentPage
         base.OnAppearing();
         await ViewModel.LoadCommand.ExecuteAsync(null);
     }
+
+    /// <inheritdoc />
+    /// <remarks>The lock screen of the user tier cannot be dismissed with the back button.</remarks>
+    protected override bool OnBackButtonPressed() => !ViewModel.CanCancel || base.OnBackButtonPressed();
 }

@@ -89,6 +89,7 @@ public static class MauiProgram
 
         // Shell and pages
         builder.Services.AddSingleton<AppShell>();
+        builder.Services.AddSingleton<AppAccessCoordinator>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<LogEventPage>();
         builder.Services.AddTransient<RecallPage>();

@@ -46,6 +46,19 @@
                                      IsVisible="{Binding IsListsAvailable}" />
             </VerticalStackLayout>
 
+            <!-- Gentle call reminder of the contact groups -->
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding HasContactReminder}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.Call}" />
+                    <Label Grid.Column="1"
+                           Style="{StaticResource CardTitleLabel}"
+                           VerticalOptions="Center"
+                           Text="{Binding ContactReminder}" />
+                </Grid>
+            </Border>
+
             <Label Style="{StaticResource SubheadlineLabel}"
                    SemanticProperties.HeadingLevel="Level2"
                    Text="{x:Static strings:AppResources.MainUpcomingAppointments}"

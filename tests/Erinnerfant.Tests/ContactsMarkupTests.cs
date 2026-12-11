@@ -54,6 +54,15 @@ public class ContactsMarkupTests
         Assert.Equal("{Binding IsInactive}", (string?)delete.Attribute("IsVisible"));
     }
 
+    [Fact]
+    public void StartPage_ShowsTheReminderTextOnlyWhenOneIsDue()
+    {
+        var reminder = Assert.Single(Elements("Views/MainPage.xaml", "Label"), l => (string?)l.Attribute("Text") == "{Binding ContactReminder}");
+        var card = reminder.Ancestors().First(e => e.Name.LocalName == "Border");
+
+        Assert.Equal("{Binding HasContactReminder}", (string?)card.Attribute("IsVisible"));
+    }
+
     [Theory]
     [InlineData(nameof(AppResources.ContactImportanceUnmarked))]
     [InlineData(nameof(AppResources.ContactImportanceStar))]

@@ -5,6 +5,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
@@ -13,7 +14,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// Start page view model showing today's date, upcoming appointments, the quick actions of the
-/// enabled features and the location tracking indicator.
+/// enabled features, the location tracking indicator and a gentle call reminder.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
@@ -21,6 +22,7 @@ public partial class MainViewModel : ViewModelBase
 
     private readonly IPersonRepository _people;
     private readonly ICalendarService _calendarService;
+    private readonly IContactReminderService _contactReminders;
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
@@ -49,12 +51,17 @@ public partial class MainViewModel : ViewModelBase
     [NotifyPropertyChangedFor(nameof(ShowNoAppointmentsHint))]
     private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasContactReminder))]
+    private string? contactReminder;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="MainViewModel"/> class.
     /// </summary>
     public MainViewModel(
         IPersonRepository people,
         ICalendarService calendarService,
+        IContactReminderService contactReminders,
         INavigationService navigation,
         IAdminSessionService adminSession,
         IFeatureFlagService features,
@@ -65,6 +72,7 @@ public partial class MainViewModel : ViewModelBase
         TrackingIndicator = trackingIndicator;
         _people = people;
         _calendarService = calendarService;
+        _contactReminders = contactReminders;
         _navigation = navigation;
         _adminSession = adminSession;
         _features = features;
@@ -80,7 +88,10 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the hint about missing upcoming appointments is shown.</summary>
     public bool ShowNoAppointmentsHint => IsAppointmentsAvailable && Appointments.Count == 0;
 
-    /// <summary>Loads greeting, date and upcoming appointments.</summary>
+    /// <summary>Gets a value indicating whether a gentle call reminder is shown.</summary>
+    public bool HasContactReminder => !string.IsNullOrEmpty(ContactReminder);
+
+    /// <summary>Loads greeting, date, upcoming appointments and the most due call reminder.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
@@ -111,6 +122,9 @@ public partial class MainViewModel : ViewModelBase
         Appointments = IsAppointmentsAvailable
             ? await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, UpcomingDays)
             : Array.Empty<Appointment>();
+
+        // One suggestion at a time keeps the start page calm.
+        ContactReminder = (await _contactReminders.GetDueRemindersAsync(maxCount: 1)).FirstOrDefault()?.Text;
     });
 
     private void RefreshFeatures()

@@ -38,6 +38,9 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
 
 5. **Übersicht**
    - Große Startseite mit Datum, Terminen und Aktionsbuttons
+   - Kopfbereich in der App-Farbe mit großer Uhr, Datum und Wetter, der beim Scrollen zu einer schmalen Leiste wird; darunter fest der Hilfe-Streifen (Auffällig, Dezent oder Aus)
+   - Hinweise gestapelt mit eigener Eingangszeit, Lieblingskontakte als runde Bilder, Orte als Kacheln mit dezenten Bildern
+   - Menüs öffnen direkt unter dem angetippten Element; „Einfache Darstellung“ ohne Verzierungen, bei hohem Kontrast immer
 
 ### Nicht im MVP
 - Spiele und Quizzes

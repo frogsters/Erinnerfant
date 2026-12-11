@@ -53,10 +53,17 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Stimmungen: **Glücklich** (ab 65 % Erfüllung oder zwei voll erfüllten Bereichen, tänzelt), **Traurig** (25–64 %, müde), **Sauer** (unter 25 %, komisch grummelig; für Betreuende auf „Höchstens traurig“ begrenzbar)
    - Eingangsanimation und ruhige Stimmungs-Bewegung, bei „Animationen reduzieren“ ohne Bewegung; Antippen öffnet die Futter-Übersicht
    - Einstellungen unter „Darstellung“: Erinnerfant anzeigen, Landschaft (Wiese/Wüste), Stimmung „Sauer“
+   - Soziale Besucher-Tiere: nach Anrufen mit bekannten Kontakten besuchen ihn kleine Tiere (Wiese: Vogel und Igel, Wüste: Erdmännchen und Fennek)
 
 8. **Kennzahlen-Dashboard** (Betreuer-Bereich)
    - Kurven für Anrufe mit Kontakten, Wege & Orte, Tagebuch-Einträge, Spielzeit und Gesamtaktivität
    - Zeiträume 7 Tage und 1 Monat (täglich), 3 Monate (wöchentlich), 1 Jahr und 3 Jahre (monatlich) mit Summe und Durchschnitt
+
+9. **Anruf-Erinnerung, Startton und Demo-Modus** (#33)
+   - Nach einem beendeten Anruf erinnert Erinnerfant freundlich daran, kurz zu notieren, worum es ging – wahlweise als Android-Benachrichtigung, als Hinweis-Karte im Dashboard oder beides (Standard); keine SMS
+   - Jede App-Nachricht beginnt mit einem festen, etwa einsekündigen Elefantentröten: warmer, tiefer Grundton mit gut hörbarem höherem Anteil für ältere Ohren, nicht aufdringlich; Stumm- und Nicht-stören-Modus werden beachtet; „Ton testen“ in den Einstellungen
+   - Demo-Modus (ein Schalter im Betreuer-Bereich, standardmäßig aus): Fütterung und Stimmung in 1–3 Minuten, Besucher-Tiere alle 90 Sekunden, Hinweise kommen und gehen in 20–45 Sekunden; echte Daten bleiben unverändert
+   - Hilferuf: die erste Kontaktperson erhält vor dem Anruf automatisch eine SMS mit Google-Maps-Link zur Position; scheitert die SMS, wird trotzdem sofort angerufen (offen: Feinortung im Setup oder erst beim Einrichten des Hilfe-Knopfs)
 
 ### Nicht im MVP
 - Spiele und Quizzes

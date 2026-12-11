@@ -67,11 +67,58 @@ public sealed class DatabaseUpgradeTests
                 var calls = new CallRecordRepository(provider);
                 Assert.True(await calls.TryAddAsync(new CallRecord { Id = Guid.NewGuid(), ExternalCallId = "1", TimestampUtc = day }));
                 Assert.NotNull(await calls.GetByExternalIdAsync("1"));
+
+                await AssertPlaceTablesWorkAsync(provider, day);
             }
         }
         finally
         {
             File.Delete(path);
         }
+    }
+
+    [Fact]
+    public async Task OpeningAVersion14Database_KeepsCallsAndListsAndAddsThePlaceTables()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"erinnerfant-v14-{Guid.NewGuid():N}.db3");
+        var day = new DateTime(2026, 12, 10, 18, 0, 0);
+        var callId = Guid.NewGuid();
+        try
+        {
+            // The 1.4 schema: every table of the current models except the ones added for places (#14).
+            var legacy = new SQLiteAsyncConnection(path);
+            await legacy.CreateTablesAsync(CreateFlags.None, typeof(Person), typeof(Event), typeof(Appointment), typeof(RecallTask), typeof(List));
+            await legacy.CreateTablesAsync(CreateFlags.None, typeof(ListItem), typeof(FeaturePackage), typeof(FeatureFlag), typeof(CallRecord));
+            await legacy.InsertAsync(new CallRecord { Id = callId, ExternalCallId = "42", ContactName = "Anna", TimestampUtc = day });
+            await legacy.CloseAsync();
+
+            var provider = new SqliteConnectionProvider(new DatabaseOptions(path), NullLogger<SqliteConnectionProvider>.Instance);
+            await using (provider)
+            {
+                Assert.Equal(callId, (await new CallRecordRepository(provider).GetByExternalIdAsync("42"))?.Id);
+                await AssertPlaceTablesWorkAsync(provider, day);
+            }
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+    }
+
+    private static async Task AssertPlaceTablesWorkAsync(ISqliteConnectionProvider provider, DateTime day)
+    {
+        var settings = await new PlaceTrackingSettingsStore(provider).GetAsync();
+        Assert.False(settings.IsTrackingEnabled);
+        Assert.Equal(RawDataRetention.TwentyFourMonths, settings.Retention);
+
+        var places = new PlaceRepository(provider);
+        Assert.Empty(await places.GetPlacesAsync(includeDismissed: true));
+        await places.SavePlaceAsync(new Place { Id = Guid.NewGuid(), Name = "Zuhause", Latitude = 48.2, Longitude = 16.4, CreatedAtUtc = day });
+        Assert.Single(await places.GetPlacesAsync());
+
+        var history = new LocationHistoryRepository(provider);
+        await history.AddSampleAsync(new LocationSample { Id = Guid.NewGuid(), TimestampUtc = day, Latitude = 48.2, Longitude = 16.4 });
+        Assert.Single(await history.GetSamplesAsync(day, 10));
+        Assert.Empty(await history.GetOpenTripsAsync());
     }
 }

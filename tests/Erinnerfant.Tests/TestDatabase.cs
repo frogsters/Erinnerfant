@@ -19,6 +19,9 @@ internal sealed class TestDatabase : IAsyncDisposable
         People = new PersonRepository(_provider);
         Features = new FeatureFlagRepository(_provider);
         Calls = new CallRecordRepository(_provider);
+        Places = new PlaceRepository(_provider);
+        History = new LocationHistoryRepository(_provider);
+        TrackingSettings = new PlaceTrackingSettingsStore(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -32,6 +35,12 @@ internal sealed class TestDatabase : IAsyncDisposable
     public FeatureFlagRepository Features { get; }
 
     public CallRecordRepository Calls { get; }
+
+    public PlaceRepository Places { get; }
+
+    public LocationHistoryRepository History { get; }
+
+    public PlaceTrackingSettingsStore TrackingSettings { get; }
 
     public async ValueTask DisposeAsync()
     {

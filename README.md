@@ -11,6 +11,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Spaced recall: logged events are asked again after 1, 3, 7, 14, 30 and 60 days
 - Upcoming appointments from the device calendar (Android) plus locally stored ones
 - Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
+- Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event for spaced recall (see [Calls](#calls))
 - Senior-friendly UI: flyout menu, large touch targets, calm card design
 - Settings: theme (light/dark/system), contrast (normal/high, WCAG AA/AAA) and text size (normal/large/extra large), applied live and saved
 - Two-tier security: the senior uses the daily functions without any PIN; settings, setup, people and roles are only visible in caregiver mode, opened with a separate four-digit admin PIN. Optional app lock with fingerprint/face and a user PIN as fallback (see [Security](#security))
@@ -74,9 +75,9 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`) |
-| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository` |
-| `Services/` | App services behind interfaces (lists, recall, security, feature flags, AI, network, speech, calendar, navigation, dialogs, routes) |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`) |
+| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository` |
+| `Services/` | App services behind interfaces (lists, calls, recall, security, feature flags, AI, network, speech, calendar, navigation, dialogs, routes) |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -86,8 +87,8 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
-| `Platforms/` | Platform entry points and native services (calendar, biometrics); iOS/Mac Catalyst unverified |
-| `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen |
+| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job); iOS/Mac Catalyst unverified |
+| `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check in sync |
 | `tools/` | `android-smoke-test.sh`: installs and cold-starts an APK and fails on a crash |
 
 ## Conventions
@@ -110,13 +111,30 @@ Lists are deliberately simple notes, not a to-do app:
 - Checking an entry creates an `Event` with `Source = EventSource.List` and `SourceReferenceId = ListItem.Id` and schedules its recall; unchecking removes that event and its recall tasks. A failure here is logged but never blocks the check mark.
 - `ListType.Medications` is only a label for a simple note. Recurring items (medication intake, daily routines) will be a separate `ScheduledItem` module; lists have no recurrence.
 
+## Calls
+
+Notes on phone calls as memory aids ([#10](https://github.com/frogsters/Erinnerfant/issues/10)), behind the feature `CallLog` in the `Family` package:
+
+| | Android | iOS (and other platforms) |
+|---|---|---|
+| Call detection | `AndroidCallLogReader` reads number, cached contact name, duration, direction and time from `CallLog.Calls` (`READ_CALL_LOG`) | none – iOS keeps the call history locked (`UnsupportedCallLogReader.IsSupported == false`) |
+| Background check | `CallLogMonitorJobService` (`JobScheduler`): a persisted periodic job every 15 minutes (the Android minimum) plus a one-shot job triggered by call log changes that reacts within about a minute; re-armed after each run and on app start | – |
+| Prompt | `AndroidCallNotificationService`: high-importance channel "Telefonate", notification "Telefonat mit Anna – 3 Minuten telefoniert" with the action button **„Worum ging es?“** (`POST_NOTIFICATIONS` on Android 13+) | – |
+| Entry | "Anrufe" page: recent calls with a „Worum ging es?“ button each, plus manual entry | "Anrufe" page: manual entry with contact selection |
+
+- `ICallLogService` / `CallLogService` holds the logic and is MAUI-free. `CheckForNewCallAsync` takes the newest *completed conversation* (answered or made, talk time > 0; missed, rejected and unconnected calls are ignored) that ended within the last two hours and has not been processed. It inserts a `CallRecord` with the unique `ExternalCallId` atomically (`INSERT OR IGNORE`), so no call is ever announced twice, even if the periodic and the change-triggered job run at the same time. While notifications are not allowed the call is not recorded and is announced once they are, within the window.
+- The contact name is matched to a `Person` by name (trimmed, ignoring case); the user can confirm or change the person on the note page.
+- A note is an `Event` with `Source = EventSource.CallLog`, `SourceReferenceId = CallRecord.Id` and the new `Event.PersonId` linking the caller; it gets a spaced recall like every logged event ("Telefonat mit Anna: Sie kommt am Sonntag zum Essen"). A second note on the same call updates the event and keeps its recall schedule. Manual calls are `CallRecord`s without `ExternalCallId`.
+- Notification tap → `MainActivity` (intent action `CallNoteLaunch.Action` with the call id) → `IPendingCallNoteCoordinator` → `AppAccessCoordinator` opens `//CallLogPage/CallNotePage` with voice input started, but only once the shell is shown, the user tier is unlocked and the feature is on. Nothing of this runs in the `App` constructor (#16).
+- Permissions are requested on the "Anrufe" page with one button (`ICallPermissionService`). Every path checks them again and exits quietly without them: the background job does nothing, the page offers manual entry. Switching the feature off cancels the background jobs and hides the page. Note for a later Play Store release: `READ_CALL_LOG` is a restricted permission that needs a declaration in the Play Console.
+
 ## Security
 
 Two tiers keep the daily use by the senior apart from the administration by family members or caregivers ([#13](https://github.com/frogsters/Erinnerfant/issues/13), [#12](https://github.com/frogsters/Erinnerfant/issues/12)):
 
 | | User tier (senior) | Admin tier (caregiver) |
 |---|---|---|
-| Sees | Start, Protokoll, Erinnern, Listen, Termine | additionally Einstellungen, Einrichten, Sicherheit & PIN |
+| Sees | Start, Protokoll, Erinnern, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN |
 | Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
 | Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
 | Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
@@ -137,13 +155,13 @@ Feature activation per installation ([#15](https://github.com/frogsters/Erinnerf
   |---------|----------|---------|
   | `Base` (Basis) | `DailyLog`, `Appointments`, `Lists`, `VoiceInput` | on |
   | `MemoryPlus` (Gedächtnis-Plus) | `Recall`, `ListRecallEvents` | on |
-  | `Family` (Familie) | `DeviceCalendar` | on |
+  | `Family` (Familie) | `DeviceCalendar`, `CallLog` | on |
   | `AiHelper` (KI-Helfer) | `AiGenerateQuestions`, `AiSimplifyText`, `AiImproveSpeech`, `AiOcr` | **off** |
 
 - `FeaturePackage` (`Id`, unique `Name`, `IsEnabled`, `Features`) and `FeatureFlag` (`Id`, unique `Name`, `IsEnabled`, `PackageId`) are SQLite tables, added to existing databases on first start. On every start `FeatureFlagService.InitializeAsync` adds missing catalog entries with their defaults and keeps the admin's earlier choices.
 - `IFeatureFlagService.IsEnabled(featureName)` is synchronous and served from an in-memory snapshot, so view models and XAML can ask it on the UI thread; until the stored switches are loaded the catalog defaults apply. A feature is enabled when its flag is on, its package is on and the installation is entitled to the package. Unknown features are disabled. `FlagsChanged` lets menu, start page and route guard react immediately.
 - `SetPackageEnabledAsync` switches a package together with all its features; `SetFeatureEnabledAsync` switches a single feature. Both are used by the admin-only page **Funktionen** (`FeatureSettingsPage`, listed in `AdminRoutes`).
-- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
+- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `CallLog` in `CallLogService` and the background job, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
 - `IPackageEntitlementProvider` is the licensing hook per package. The MVP's `LocalPackageEntitlementProvider` entitles everything; a later license key or monthly flat-rate subscription (planned for `AiHelper`, no per-token billing) only needs a new implementation, no change in callers.
 - New features: add a constant to `FeatureNames`, put it into a package in `FeatureCatalog`, add its German name to `FeaturePresentation` / `AppResources.resx` and, for pages, map the route in `FeatureRoutes`.
 

@@ -3,7 +3,8 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:res="clr-namespace:Erinnerfant.Resources">
+    xmlns:res="clr-namespace:Erinnerfant.Resources"
+    xmlns:vm="clr-namespace:Erinnerfant.ViewModels">
 
     <!--
         Central styles. Colors (Resources/Themes/*Palette) and font sizes (Resources/Themes/Sizes)
@@ -232,5 +233,51 @@
         <Setter Property="MinimumHeightRequest" Value="180" />
         <Setter Property="AutoSize" Value="TextChanges" />
     </Style>
+
+    <!-- Shared item templates -->
+    <DataTemplate x:Key="ChoiceOptionTemplate" x:DataType="vm:ChoiceOptionViewModel">
+        <Border Style="{StaticResource OptionBorder}"
+                SemanticProperties.Description="{Binding AccessibleName}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SelectCommand}" />
+            </Border.GestureRecognizers>
+            <Border.Triggers>
+                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                </DataTrigger>
+            </Border.Triggers>
+
+            <!-- Margins instead of ColumnSpacing, so options without icon are not indented. -->
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Label Style="{StaticResource IconLabel}"
+                       Margin="0,0,16,0"
+                       Text="{Binding Glyph}"
+                       IsVisible="{Binding HasGlyph}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                            <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <Label Grid.Column="1"
+                       Style="{StaticResource CardTitleLabel}"
+                       VerticalOptions="Center"
+                       Text="{Binding Title}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                            <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <Label Grid.Column="2"
+                       Style="{StaticResource IconLabel}"
+                       Margin="16,0,0,0"
+                       TextColor="{DynamicResource OnPrimary}"
+                       Text="{x:Static res:Icons.Check}"
+                       IsVisible="{Binding IsSelected}" />
+            </Grid>
+        </Border>
+    </DataTemplate>
 
 </ResourceDictionary>

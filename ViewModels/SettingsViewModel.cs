@@ -24,40 +24,40 @@ public class SettingsViewModel : ViewModelBase
 
         Groups = new[]
         {
-            new SettingGroupViewModel(
+            new ChoiceGroupViewModel(
                 AppResources.SettingsThemeTitle,
                 current.Theme,
-                new (string, object)[]
+                new Choice[]
                 {
-                    (AppResources.ThemeSystem, ThemeMode.System),
-                    (AppResources.ThemeLight, ThemeMode.Light),
-                    (AppResources.ThemeDark, ThemeMode.Dark)
+                    new(AppResources.ThemeSystem, ThemeMode.System),
+                    new(AppResources.ThemeLight, ThemeMode.Light),
+                    new(AppResources.ThemeDark, ThemeMode.Dark)
                 },
                 value => Save(s => s with { Theme = (ThemeMode)value })),
-            new SettingGroupViewModel(
+            new ChoiceGroupViewModel(
                 AppResources.SettingsContrastTitle,
                 current.Contrast,
-                new (string, object)[]
+                new Choice[]
                 {
-                    (AppResources.ContrastNormal, ContrastMode.Normal),
-                    (AppResources.ContrastHigh, ContrastMode.High)
+                    new(AppResources.ContrastNormal, ContrastMode.Normal),
+                    new(AppResources.ContrastHigh, ContrastMode.High)
                 },
                 value => Save(s => s with { Contrast = (ContrastMode)value })),
-            new SettingGroupViewModel(
+            new ChoiceGroupViewModel(
                 AppResources.SettingsTextScaleTitle,
                 current.TextScale,
-                new (string, object)[]
+                new Choice[]
                 {
-                    (AppResources.TextScaleNormal, TextScale.Normal),
-                    (AppResources.TextScaleLarge, TextScale.Large),
-                    (AppResources.TextScaleExtraLarge, TextScale.ExtraLarge)
+                    new(AppResources.TextScaleNormal, TextScale.Normal),
+                    new(AppResources.TextScaleLarge, TextScale.Large),
+                    new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge)
                 },
                 value => Save(s => s with { TextScale = (TextScale)value }))
         };
     }
 
     /// <summary>Gets the settings groups shown on the page.</summary>
-    public IReadOnlyList<SettingGroupViewModel> Groups { get; }
+    public IReadOnlyList<ChoiceGroupViewModel> Groups { get; }
 
     private void Save(Func<AppSettings, AppSettings> change)
     {

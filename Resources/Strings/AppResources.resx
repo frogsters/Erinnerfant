@@ -245,7 +245,7 @@
   <data name="SettingsPreview" xml:space="preserve">
     <value>So sieht dein Text aus. Alle Änderungen gelten sofort.</value>
   </data>
-  <data name="SettingsSelectedHint" xml:space="preserve">
+  <data name="CommonSelectedHint" xml:space="preserve">
     <value>Ausgewählt</value>
   </data>
   <data name="ListEventTitleFormat" xml:space="preserve">

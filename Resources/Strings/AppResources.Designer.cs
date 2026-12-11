@@ -670,9 +670,9 @@ namespace Erinnerfant.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Ausgewählt.
         /// </summary>
-        public static string SettingsSelectedHint {
+        public static string CommonSelectedHint {
             get {
-                return ResourceManager.GetString("SettingsSelectedHint", resourceCulture);
+                return ResourceManager.GetString("CommonSelectedHint", resourceCulture);
             }
         }
 

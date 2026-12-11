@@ -842,4 +842,16 @@
   <data name="FeaturePlacesTitle" xml:space="preserve">
     <value>Orte merken</value>
   </data>
+  <data name="PlaceTrackingChannelName" xml:space="preserve">
+    <value>Ortung</value>
+  </data>
+  <data name="PlaceTrackingChannelDescription" xml:space="preserve">
+    <value>Zeigt an, solange Erinnerfant Orte erkennt.</value>
+  </data>
+  <data name="PlaceTrackingNotificationTitle" xml:space="preserve">
+    <value>Ortung ist eingeschaltet</value>
+  </data>
+  <data name="PlaceTrackingNotificationText" xml:space="preserve">
+    <value>Erinnerfant merkt sich, an welchen Orten Sie waren.</value>
+  </data>
 </root>

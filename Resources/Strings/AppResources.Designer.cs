@@ -2457,5 +2457,41 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("FeaturePlacesTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung.
+        /// </summary>
+        public static string PlaceTrackingChannelName {
+            get {
+                return ResourceManager.GetString("PlaceTrackingChannelName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt an, solange Erinnerfant Orte erkennt..
+        /// </summary>
+        public static string PlaceTrackingChannelDescription {
+            get {
+                return ResourceManager.GetString("PlaceTrackingChannelDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung ist eingeschaltet.
+        /// </summary>
+        public static string PlaceTrackingNotificationTitle {
+            get {
+                return ResourceManager.GetString("PlaceTrackingNotificationTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant merkt sich, an welchen Orten Sie waren..
+        /// </summary>
+        public static string PlaceTrackingNotificationText {
+            get {
+                return ResourceManager.GetString("PlaceTrackingNotificationText", resourceCulture);
+            }
+        }
     }
 }

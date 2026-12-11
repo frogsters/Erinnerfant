@@ -33,6 +33,7 @@
     <Compile Include="..\..\Services\Weather\*.cs" Link="Linked\Services\Weather\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Dashboard\*.cs" Link="Linked\Services\Dashboard\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Kiosk\*.cs" Link="Linked\Services\Kiosk\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Gamification\*.cs" Link="Linked\Services\Gamification\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Routes.cs" Link="Linked\Services\Routes.cs" />
     <Compile Include="..\..\Services\INavigationService.cs" Link="Linked\Services\INavigationService.cs" />
     <Compile Include="..\..\Services\IDialogService.cs" Link="Linked\Services\IDialogService.cs" />

@@ -16,6 +16,7 @@ using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Emergency;
 using Erinnerfant.Services.Emergency.Maui;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Gamification;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Network;
@@ -212,6 +213,8 @@ public static class MauiProgram
 
         // Games (#26, #27): data pool -> quiz engine -> scoring engine -> adaptive engine, guests never stored.
         builder.Services.AddSingleton<IScoreRepository, ScoreRepository>();
+        builder.Services.AddSingleton(new TamagotchiOptions());
+        builder.Services.AddSingleton<ITamagotchiService, TamagotchiService>();
         builder.Services.AddSingleton<IQuizHighScoreRepository, QuizHighScoreRepository>();
         builder.Services.AddSingleton<IGameSessionRepository, GameSessionRepository>();
         builder.Services.AddSingleton<IQuizControlRepository, QuizControlRepository>();

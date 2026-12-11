@@ -53,6 +53,7 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<RecallTask>().ConfigureAwait(false);
             await connection.CreateTableAsync<List>().ConfigureAwait(false);
             await connection.CreateTableAsync<ListItem>().ConfigureAwait(false);
+            await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
 
             _logger.LogInformation("Database initialized at {Path}", _options.DatabasePath);
             _connection = connection;
@@ -66,6 +67,21 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
         finally
         {
             _initLock.Release();
+        }
+    }
+
+    /// <summary>
+    /// Assigns <see cref="PersonRole.User"/> to people stored before roles existed; the column added by
+    /// the table migration is <c>NULL</c> for them.
+    /// </summary>
+    private async Task BackfillPersonRolesAsync(SQLiteAsyncConnection connection)
+    {
+        var migrated = await connection
+            .ExecuteAsync($"UPDATE {nameof(Person)} SET {nameof(Person.Role)} = ? WHERE {nameof(Person.Role)} IS NULL", (int)PersonRole.User)
+            .ConfigureAwait(false);
+        if (migrated > 0)
+        {
+            _logger.LogInformation("Assigned the default role to {Count} existing people", migrated);
         }
     }
 

@@ -19,4 +19,7 @@ public class Person
 
     /// <summary>Gets or sets a value indicating whether this person is the app's primary user.</summary>
     public bool IsPrimaryUser { get; set; }
+
+    /// <summary>Gets or sets the role in the two-tier security concept; defaults to <see cref="PersonRole.User"/>.</summary>
+    public PersonRole Role { get; set; } = PersonRole.User;
 }

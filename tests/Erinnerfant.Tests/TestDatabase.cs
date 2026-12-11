@@ -25,6 +25,7 @@ internal sealed class TestDatabase : IAsyncDisposable
         Contacts = new ContactRepository(_provider);
         EmergencyAlerts = new EmergencyAlertRepository(_provider);
         EmergencySettings = new EmergencySettingsStore(_provider);
+        Cards = new CardRepository(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -50,6 +51,8 @@ internal sealed class TestDatabase : IAsyncDisposable
     public EmergencyAlertRepository EmergencyAlerts { get; }
 
     public EmergencySettingsStore EmergencySettings { get; }
+
+    public CardRepository Cards { get; }
 
     public async ValueTask DisposeAsync()
     {

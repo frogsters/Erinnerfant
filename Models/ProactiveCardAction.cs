@@ -1,0 +1,16 @@
+namespace Erinnerfant.Models;
+
+/// <summary>
+/// Main action of a <see cref="ProactiveCard"/>, run on tap; stored as a number, so existing values must never change.
+/// </summary>
+public enum ProactiveCardAction
+{
+    /// <summary>No main action; a tap opens the secondary actions, if any.</summary>
+    None = 0,
+
+    /// <summary>Calls the phone number in <see cref="ProactiveCard.PrimaryActionPayload"/> directly.</summary>
+    Call = 1,
+
+    /// <summary>Navigates to the shell location in <see cref="ProactiveCard.PrimaryActionPayload"/>.</summary>
+    Navigate = 2
+}

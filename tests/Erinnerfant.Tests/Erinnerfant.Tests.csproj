@@ -11,6 +11,7 @@
   <!-- MAUI-free domain logic is linked from the app project, which cannot be referenced from net10.0. -->
   <ItemGroup>
     <Compile Include="..\..\Models\*.cs" Link="Linked\Models\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Models\Quiz\*.cs" Link="Linked\Models\Quiz\%(Filename)%(Extension)" />
     <Compile Include="..\..\Data\*.cs" Link="Linked\Data\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Calls\*.cs" Link="Linked\Services\Calls\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Cards\*.cs" Link="Linked\Services\Cards\%(Filename)%(Extension)" />

@@ -1,4 +1,5 @@
 using Erinnerfant.Models;
+using Erinnerfant.Models.Quiz;
 using Microsoft.Extensions.Logging;
 using SQLite;
 
@@ -68,6 +69,11 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<EmergencySettings>().ConfigureAwait(false);
             await connection.CreateTableAsync<ProactiveCard>().ConfigureAwait(false);
             await connection.CreateTableAsync<ProactiveDelivery>().ConfigureAwait(false);
+            await connection.CreateTableAsync<ScoreEntry>().ConfigureAwait(false);
+            await connection.CreateTableAsync<GameAbortEntry>().ConfigureAwait(false);
+            await connection.CreateTableAsync<QuizHighScore>().ConfigureAwait(false);
+            await connection.CreateTableAsync<GameSession>().ConfigureAwait(false);
+            await connection.CreateTableAsync<QuizControl>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
             await BackfillScoringExclusionAsync(connection).ConfigureAwait(false);
 

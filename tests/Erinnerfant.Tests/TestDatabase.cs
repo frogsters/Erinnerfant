@@ -28,6 +28,10 @@ internal sealed class TestDatabase : IAsyncDisposable
         Cards = new CardRepository(_provider);
         ScoringExclusions = new ScoringExclusionRepository(_provider);
         ProactiveDeliveries = new ProactiveDeliveryRepository(_provider);
+        Scores = new ScoreRepository(_provider);
+        HighScores = new QuizHighScoreRepository(_provider);
+        GameSessions = new GameSessionRepository(_provider);
+        QuizControls = new QuizControlRepository(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -59,6 +63,14 @@ internal sealed class TestDatabase : IAsyncDisposable
     public ScoringExclusionRepository ScoringExclusions { get; }
 
     public ProactiveDeliveryRepository ProactiveDeliveries { get; }
+
+    public ScoreRepository Scores { get; }
+
+    public QuizHighScoreRepository HighScores { get; }
+
+    public GameSessionRepository GameSessions { get; }
+
+    public QuizControlRepository QuizControls { get; }
 
     public async ValueTask DisposeAsync()
     {

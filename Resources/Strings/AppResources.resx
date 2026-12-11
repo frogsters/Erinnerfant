@@ -434,4 +434,13 @@
   <data name="PinBiometricFallbackHint" xml:space="preserve">
     <value>Nicht erkannt. Bitte den PIN eingeben.</value>
   </data>
+  <data name="NavCaregiverAccess" xml:space="preserve">
+    <value>Betreuer-Zugang</value>
+  </data>
+  <data name="NavCaregiverExit" xml:space="preserve">
+    <value>Betreuer-Modus beenden</value>
+  </data>
+  <data name="NavCaregiverModeActive" xml:space="preserve">
+    <value>Betreuer-Modus aktiv</value>
+  </data>
 </root>

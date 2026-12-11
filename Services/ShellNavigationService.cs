@@ -21,7 +21,6 @@ public sealed class ShellNavigationService : INavigationService
     public Task GoToAsync(string route)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(route);
-        Shell.Current.FlyoutIsPresented = false;
         return NavigateAsync($"//{route}", parameters: null);
     }
 
@@ -46,6 +45,7 @@ public sealed class ShellNavigationService : INavigationService
     {
         try
         {
+            Shell.Current.FlyoutIsPresented = false;
             if (parameters is null)
             {
                 await Shell.Current.GoToAsync(location);

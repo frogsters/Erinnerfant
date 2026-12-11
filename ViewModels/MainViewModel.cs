@@ -5,6 +5,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
+using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -19,6 +20,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly IPersonRepository _people;
     private readonly ICalendarService _calendarService;
     private readonly INavigationService _navigation;
+    private readonly IAdminSessionService _adminSession;
     private bool _setupOffered;
 
     [ObservableProperty]
@@ -38,12 +40,14 @@ public partial class MainViewModel : ViewModelBase
         IPersonRepository people,
         ICalendarService calendarService,
         INavigationService navigation,
+        IAdminSessionService adminSession,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
         _people = people;
         _calendarService = calendarService;
         _navigation = navigation;
+        _adminSession = adminSession;
     }
 
     /// <summary>Gets a value indicating whether there are no upcoming appointments to show.</summary>
@@ -62,8 +66,17 @@ public partial class MainViewModel : ViewModelBase
 
         if (person is null && !_setupOffered)
         {
+            // Setup belongs to the admin tier: the caregiver unlocks it, or creates the admin PIN first.
             _setupOffered = true;
-            await _navigation.GoToAsync(Routes.Setup);
+            if (_adminSession.IsAdminUnlocked)
+            {
+                await _navigation.GoToAsync(Routes.Setup);
+            }
+            else
+            {
+                await _navigation.PushAsync(Routes.PinEntry, PinEntryViewModel.CreateParameters(PinEntryMode.UnlockAdmin, Routes.Setup));
+            }
+
             return;
         }
 

@@ -1233,5 +1233,32 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PinBiometricFallbackHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-Zugang.
+        /// </summary>
+        public static string NavCaregiverAccess {
+            get {
+                return ResourceManager.GetString("NavCaregiverAccess", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-Modus beenden.
+        /// </summary>
+        public static string NavCaregiverExit {
+            get {
+                return ResourceManager.GetString("NavCaregiverExit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-Modus aktiv.
+        /// </summary>
+        public static string NavCaregiverModeActive {
+            get {
+                return ResourceManager.GetString("NavCaregiverModeActive", resourceCulture);
+            }
+        }
     }
 }

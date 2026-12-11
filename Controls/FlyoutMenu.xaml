@@ -6,7 +6,7 @@
              x:Class="Erinnerfant.Controls.FlyoutMenu"
              x:DataType="vm:FlyoutViewModel">
 
-    <Grid RowDefinitions="Auto,*"
+    <Grid RowDefinitions="Auto,*,Auto"
           BackgroundColor="{DynamicResource Surface}">
 
         <VerticalStackLayout Grid.Row="0"
@@ -15,7 +15,14 @@
                    Text="{x:Static strings:AppResources.AppTitle}"
                    SemanticProperties.HeadingLevel="Level1" />
             <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.NavMenuTagline}" />
+                   Text="{Binding HeaderHint}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsAdminUnlocked}" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                        <Setter Property="FontAttributes" Value="Bold" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
         </VerticalStackLayout>
 
         <ScrollView Grid.Row="1">
@@ -59,5 +66,24 @@
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
         </ScrollView>
+
+        <!-- Calm caregiver entry, separated from the daily functions. -->
+        <Border Grid.Row="2"
+                Style="{StaticResource NavItemBorder}"
+                Margin="16,8,16,24"
+                SemanticProperties.Description="{Binding AccessTitle}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleAccessCommand}" />
+            </Border.GestureRecognizers>
+            <Grid ColumnDefinitions="48,*" ColumnSpacing="12">
+                <Label Style="{StaticResource IconLabel}"
+                       TextColor="{DynamicResource TextSecondary}"
+                       Text="{Binding AccessGlyph}" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource SecondaryLabel}"
+                       VerticalOptions="Center"
+                       Text="{Binding AccessTitle}" />
+            </Grid>
+        </Border>
     </Grid>
 </ContentView>

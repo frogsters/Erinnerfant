@@ -1,0 +1,69 @@
+using System.Text.RegularExpressions;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>
+/// Guards issue #16: everything resolved while the <c>App</c> constructor runs must not create pages or
+/// controls, because <c>Styles.xaml</c> is only loaded by <c>App.InitializeComponent()</c>.
+/// </summary>
+public partial class StartupSafetyTests
+{
+    /// <summary>The theme service and every implementation it depends on at startup.</summary>
+    public static TheoryData<string> ThemeStartupServices => new()
+    {
+        "ThemeService",
+        "ToolkitSystemBarService",
+        "AndroidDynamicColorProvider",
+        "AndroidSystemAccessibilityService",
+        "AndroidSystemBarService"
+    };
+
+    [Fact]
+    public void App_OnlyDependsOnTheAccessCoordinatorAndTheThemeService()
+    {
+        var parameters = ConstructorParameterTypes("App.xaml.cs", "App");
+
+        Assert.Equal(new[] { "AppAccessCoordinator", "IThemeService" }, parameters);
+    }
+
+    [Theory]
+    [MemberData(nameof(ThemeStartupServices))]
+    public void ThemeStartupServices_OnlyDependOnInterfaces(string type)
+    {
+        var parameters = ConstructorParameterTypes($"{type}.cs", type);
+
+        Assert.All(parameters, parameter => Assert.Matches(InterfaceName(), parameter));
+    }
+
+    [Fact]
+    public void ThemeServiceDependencies_AreRegisteredForAndroidAndOtherPlatforms()
+    {
+        var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+        var services = ConstructorParameterTypes("ThemeService.cs", "ThemeService").Where(p => !p.StartsWith("ILogger", StringComparison.Ordinal));
+
+        foreach (var service in services)
+        {
+            var registrations = Regex.Matches(program, $@"AddSingleton<{service},").Count;
+            Assert.True(registrations is 1 or 2, $"{service} is registered {registrations} times.");
+        }
+
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IDynamicColorProvider,").Count);
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<ISystemAccessibilityService,").Count);
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<ISystemBarService,").Count);
+    }
+
+    private static string[] ConstructorParameterTypes(string file, string type)
+    {
+        var source = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", file));
+        var match = Regex.Match(source, $@"public {type}\((?<parameters>[^)]*)\)");
+        Assert.True(match.Success, $"No public constructor found in {file}.");
+
+        return match.Groups["parameters"].Value
+            .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .Select(parameter => parameter[..parameter.LastIndexOf(' ')].Trim())
+            .ToArray();
+    }
+
+    [GeneratedRegex(@"^I[A-Z]\w*(<\w+>)?$")]
+    private static partial Regex InterfaceName();
+}

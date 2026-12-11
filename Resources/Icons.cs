@@ -32,6 +32,9 @@ public static class Icons
     /// <summary>Right chevron.</summary>
     public const string ChevronRight = "\ue5cc";
 
+    /// <summary>Left chevron.</summary>
+    public const string ChevronLeft = "\ue5cb";
+
     /// <summary>Microphone.</summary>
     public const string Microphone = "\ue029";
 

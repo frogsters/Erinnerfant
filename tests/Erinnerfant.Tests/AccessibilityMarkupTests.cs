@@ -26,7 +26,7 @@ public class AccessibilityMarkupTests
     [MemberData(nameof(MarkupFiles))]
     public void IconOnlyButtons_HaveAnAccessibleName(string file)
     {
-        var iconButtons = Elements(file, "Button").Where(e => HasStyle(e, "PinIconKeyButton"))
+        var iconButtons = Elements(file, "Button").Where(e => HasStyle(e, "PinIconKeyButton") || HasStyle(e, "IconButton"))
             .Concat(Elements(file, "MicrophoneIconButton"));
 
         Assert.All(iconButtons, button => Assert.False(string.IsNullOrWhiteSpace((string?)button.Attribute(Description))));
@@ -55,6 +55,18 @@ public class AccessibilityMarkupTests
 
         Assert.False(setters.ContainsKey("HeightRequest"), $"{style} fixes its height and would clip large text.");
         Assert.True(setters.ContainsKey("MinimumHeightRequest"), $"{style} needs a minimum touch target height.");
+    }
+
+    [Fact]
+    public void IconButtons_KeepATouchTargetOfAtLeast48InBothDirections()
+    {
+        var setters = XamlStyles.Find("IconButton").Elements().Where(e => e.Name.LocalName == "Setter")
+            .ToDictionary(e => (string)e.Attribute("Property")!, e => (string)e.Attribute("Value")!);
+
+        Assert.False(setters.ContainsKey("HeightRequest"));
+        Assert.False(setters.ContainsKey("WidthRequest"));
+        Assert.Equal("{StaticResource ButtonMinHeight}", setters["MinimumHeightRequest"]);
+        Assert.Equal("{StaticResource ButtonMinHeight}", setters["MinimumWidthRequest"]);
     }
 
     private static IEnumerable<XElement> Elements(string file, string name) =>

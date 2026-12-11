@@ -146,29 +146,11 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Anstehende Termine.
-        /// </summary>
-        public static string MainUpcomingAppointments {
-            get {
-                return ResourceManager.GetString("MainUpcomingAppointments", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Was war heute wichtig?.
         /// </summary>
         public static string MainLogEventButton {
             get {
                 return ResourceManager.GetString("MainLogEventButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Was ist gestern passiert?.
-        /// </summary>
-        public static string MainRecallButton {
-            get {
-                return ResourceManager.GetString("MainRecallButton", resourceCulture);
             }
         }
 

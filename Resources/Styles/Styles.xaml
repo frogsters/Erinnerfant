@@ -207,6 +207,17 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Icon-only button, e.g. the day arrows of the diary timeline; needs SemanticProperties.Description. -->
+    <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="FontFamily" Value="{x:Static res:Icons.FontAlias}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeIcon}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource ButtonMinHeight}" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="CornerRadius" Value="28" />
+    </Style>
+
     <!-- Tappable entry suggestion below a text input. -->
     <Style x:Key="SuggestionChipButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
@@ -252,6 +263,11 @@
     <Style x:Key="ListItemBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="Padding" Value="12,6" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+    </Style>
+
+    <!-- Read-only line of the diary timeline: compact, as a day can have many entries. -->
+    <Style x:Key="DiaryEntryBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Padding" Value="12,10" />
     </Style>
 
     <Style x:Key="CheckMarkBorder" TargetType="Border">

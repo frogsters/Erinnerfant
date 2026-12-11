@@ -71,14 +71,8 @@
   <data name="MainDateFormat" xml:space="preserve">
     <value>dddd, dd. MMMM yyyy</value>
   </data>
-  <data name="MainUpcomingAppointments" xml:space="preserve">
-    <value>Anstehende Termine</value>
-  </data>
   <data name="MainLogEventButton" xml:space="preserve">
     <value>Was war heute wichtig?</value>
-  </data>
-  <data name="MainRecallButton" xml:space="preserve">
-    <value>Was ist gestern passiert?</value>
   </data>
   <data name="MainAppointmentsButton" xml:space="preserve">
     <value>Welche Termine stehen an?</value>

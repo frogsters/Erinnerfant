@@ -1,10 +1,8 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
-using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
@@ -13,15 +11,12 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Start page view model showing today's date, upcoming appointments, the quick actions of the
-/// enabled features, the location tracking indicator and a gentle call reminder.
+/// Start page view model: the greeting, the action to log what happened, the location tracking indicator,
+/// a gentle call reminder and the diary timeline, followed by the quick actions of the enabled features.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
-    private const int UpcomingDays = 3;
-
     private readonly IPersonRepository _people;
-    private readonly ICalendarService _calendarService;
     private readonly IContactReminderService _contactReminders;
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
@@ -32,24 +27,13 @@ public partial class MainViewModel : ViewModelBase
     private bool isLogEventAvailable;
 
     [ObservableProperty]
-    private bool isRecallAvailable;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowNoAppointmentsHint))]
     private bool isAppointmentsAvailable;
 
     [ObservableProperty]
     private bool isListsAvailable;
 
     [ObservableProperty]
-    private string todayDate = string.Empty;
-
-    [ObservableProperty]
     private string greeting = AppResources.MainGreeting;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowNoAppointmentsHint))]
-    private IReadOnlyList<Appointment> appointments = Array.Empty<Appointment>();
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasContactReminder))]
@@ -60,18 +44,18 @@ public partial class MainViewModel : ViewModelBase
     /// </summary>
     public MainViewModel(
         IPersonRepository people,
-        ICalendarService calendarService,
         IContactReminderService contactReminders,
         INavigationService navigation,
         IAdminSessionService adminSession,
         IFeatureFlagService features,
         TrackingIndicatorViewModel trackingIndicator,
+        DiaryTimelineViewModel timeline,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
         TrackingIndicator = trackingIndicator;
+        Timeline = timeline;
         _people = people;
-        _calendarService = calendarService;
         _contactReminders = contactReminders;
         _navigation = navigation;
         _adminSession = adminSession;
@@ -85,18 +69,16 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the location tracking indicator, shown while positions are recorded.</summary>
     public TrackingIndicatorViewModel TrackingIndicator { get; }
 
-    /// <summary>Gets a value indicating whether the hint about missing upcoming appointments is shown.</summary>
-    public bool ShowNoAppointmentsHint => IsAppointmentsAvailable && Appointments.Count == 0;
+    /// <summary>Gets the diary timeline showing one day at a time.</summary>
+    public DiaryTimelineViewModel Timeline { get; }
 
     /// <summary>Gets a value indicating whether a gentle call reminder is shown.</summary>
     public bool HasContactReminder => !string.IsNullOrEmpty(ContactReminder);
 
-    /// <summary>Loads greeting, date, upcoming appointments and the most due call reminder.</summary>
+    /// <summary>Loads the greeting, the most due call reminder and the shown day of the timeline.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        TodayDate = DateTime.Now.ToString(AppResources.MainDateFormat);
-
         var person = await _people.GetPrimaryPersonAsync();
         Greeting = person is null
             ? AppResources.MainGreeting
@@ -119,27 +101,23 @@ public partial class MainViewModel : ViewModelBase
         }
 
         RefreshFeatures();
-        Appointments = IsAppointmentsAvailable
-            ? await _calendarService.GetUpcomingAppointmentsAsync(DateTime.Today, UpcomingDays)
-            : Array.Empty<Appointment>();
 
         // One suggestion at a time keeps the start page calm.
         ContactReminder = (await _contactReminders.GetDueRemindersAsync(maxCount: 1)).FirstOrDefault()?.Text;
+
+        // The timeline handles its own errors, so a failing source never hides the rest of the page.
+        await Timeline.LoadCommand.ExecuteAsync(null);
     });
 
     private void RefreshFeatures()
     {
         IsLogEventAvailable = _features.IsEnabled(FeatureNames.DailyLog);
-        IsRecallAvailable = _features.IsEnabled(FeatureNames.Recall);
         IsAppointmentsAvailable = _features.IsEnabled(FeatureNames.Appointments);
         IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
     }
 
     [RelayCommand]
     private Task GoToLogEventAsync() => _navigation.GoToAsync(Routes.LogEvent);
-
-    [RelayCommand]
-    private Task GoToRecallAsync() => _navigation.GoToAsync(Routes.Recall);
 
     [RelayCommand]
     private Task GoToAppointmentsAsync() => _navigation.GoToAsync(Routes.Appointments);

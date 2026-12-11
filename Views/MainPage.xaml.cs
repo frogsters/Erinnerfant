@@ -3,7 +3,7 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Start page with greeting, date, upcoming appointments and main actions.
+/// Start page: greeting, the action to log what happened and the diary timeline of one day at a time.
 /// </summary>
 public partial class MainPage : ContentPage
 {

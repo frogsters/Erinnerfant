@@ -22,6 +22,8 @@ using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Places.Maui;
 using Erinnerfant.Services.Proactive;
+using Erinnerfant.Services.Quiz;
+using Erinnerfant.Services.Quiz.Maui;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Security.Maui;
 using Erinnerfant.Services.Settings;
@@ -188,6 +190,21 @@ public static class MauiProgram
         builder.Services.AddSingleton<IProactiveWorkerScheduler, UnsupportedProactiveWorkerScheduler>();
 #endif
 
+        // Games (#26, #27): data pool -> quiz engine -> scoring engine -> adaptive engine, guests never stored.
+        builder.Services.AddSingleton<IScoreRepository, ScoreRepository>();
+        builder.Services.AddSingleton<IQuizHighScoreRepository, QuizHighScoreRepository>();
+        builder.Services.AddSingleton<IGameSessionRepository, GameSessionRepository>();
+        builder.Services.AddSingleton<IQuizControlRepository, QuizControlRepository>();
+        builder.Services.AddSingleton<IPlayerService, PlayerService>();
+        builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
+        builder.Services.AddSingleton<IAdaptiveEngine, AdaptiveEngine>();
+        builder.Services.AddSingleton<IPuzzlePhotoSource, PuzzlePhotoSource>();
+        builder.Services.AddSingleton<IImagePuzzleEngine, ImagePuzzleEngine>();
+        builder.Services.AddSingleton<IGameImageStore, MauiGameImageStore>();
+        builder.Services.AddSingleton<IQuizInvitationService, QuizInvitationService>();
+        builder.Services.AddSingleton(TextToSpeech.Default);
+        builder.Services.AddSingleton<ITextToSpeechService, MauiTextToSpeechService>();
+
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();
         builder.Services.AddSingleton<IUiDispatcher, MainThreadUiDispatcher>();
@@ -263,6 +280,9 @@ public static class MauiProgram
         builder.Services.AddTransient<ContactEditViewModel>();
         builder.Services.AddTransient<ProactiveSettingsViewModel>();
         builder.Services.AddTransient<ScoringRecordsViewModel>();
+        builder.Services.AddTransient<OpenGameCardViewModel>();
+        builder.Services.AddTransient<GamesViewModel>();
+        builder.Services.AddTransient<ImagePuzzleViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -293,6 +313,8 @@ public static class MauiProgram
         builder.Services.AddTransient<ContactEditPage>();
         builder.Services.AddTransient<ProactiveSettingsPage>();
         builder.Services.AddTransient<ScoringRecordsPage>();
+        builder.Services.AddTransient<GamesPage>();
+        builder.Services.AddTransient<ImagePuzzlePage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

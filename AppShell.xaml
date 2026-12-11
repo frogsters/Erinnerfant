@@ -68,6 +68,11 @@
         Route="{x:Static services:Routes.LogEvent}" />
 
     <ShellContent
+        Title="{x:Static strings:AppResources.NavGames}"
+        ContentTemplate="{DataTemplate views:GamesPage}"
+        Route="{x:Static services:Routes.Games}" />
+
+    <ShellContent
         Title="{x:Static strings:AppResources.NavSettings}"
         ContentTemplate="{DataTemplate views:SettingsPage}"
         Route="{x:Static services:Routes.Settings}" />

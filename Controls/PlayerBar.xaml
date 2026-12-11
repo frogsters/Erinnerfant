@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.PlayerBar"
+             x:DataType="vm:PlayerBarViewModel">
+
+    <ContentView.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+    </ContentView.Resources>
+
+    <!-- Calm, always visible bar of issue #26: who is playing, and a button to change it. -->
+    <Border Style="{StaticResource CardBorder}"
+            Padding="{DynamicResource ListItemPadding}"
+            IsVisible="{Binding HasPlayer}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+            <Border Style="{StaticResource ProactiveCardAvatarBorder}"
+                    SemanticProperties.Description="{Binding AccessibleText}">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding ShowsInitials}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Grid>
+                    <Label Style="{StaticResource ProactiveCardInitialsLabel}"
+                           Text="{Binding Initials}"
+                           IsVisible="{Binding ShowsInitials}" />
+                    <Image Source="{Binding PhotoPath, Converter={StaticResource AvatarImageSource}}"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding HasPhoto}"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                </Grid>
+            </Border>
+            <Label Grid.Column="1"
+                   Style="{StaticResource CardTitleLabel}"
+                   Text="{Binding Name}"
+                   VerticalOptions="Center"
+                   MaxLines="1"
+                   LineBreakMode="TailTruncation"
+                   AutomationProperties.IsInAccessibleTree="False" />
+            <Button Grid.Column="2"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.PlayerSwitchButton}"
+                    SemanticProperties.Description="{x:Static strings:AppResources.PlayerSwitchDescription}"
+                    Command="{Binding SwitchCommand}" />
+        </Grid>
+    </Border>
+</ContentView>

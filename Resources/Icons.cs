@@ -169,4 +169,22 @@ public static class Icons
 
     /// <summary>Material "sos": the help button.</summary>
     public const string Emergency = "\uebf7";
+
+    /// <summary>Material "extension": a puzzle piece, the games menu.</summary>
+    public const string Games = "\uea28";
+
+    /// <summary>Material "volume_up": read a text aloud.</summary>
+    public const string VolumeUp = "\ue050";
+
+    /// <summary>Material "rotate_right": turn a puzzle piece.</summary>
+    public const string RotateRight = "\ue41a";
+
+    /// <summary>Material "timer": the time of a game.</summary>
+    public const string Timer = "\ue425";
+
+    /// <summary>Material "emoji_events": a personal best.</summary>
+    public const string Trophy = "\uea23";
+
+    /// <summary>Material "switch_account": change who is playing.</summary>
+    public const string SwitchAccount = "\ue9ed";
 }

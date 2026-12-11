@@ -1688,4 +1688,184 @@
   <data name="QuizInvitationDetail" xml:space="preserve">
     <value>Ein paar kurze Spiele am Tag halten den Kopf fit. Es gibt keinen Zwang: Mit „Später erinnern“ kommt die Karte in ein paar Stunden wieder.</value>
   </data>
+  <data name="GamesTitle" xml:space="preserve">
+    <value>Spiele</value>
+  </data>
+  <data name="GamesIntro" xml:space="preserve">
+    <value>Such dir ein Spiel aus – oder lass dich überraschen.</value>
+  </data>
+  <data name="GamesImagePuzzleTitle" xml:space="preserve">
+    <value>Bilder-Puzzle</value>
+  </data>
+  <data name="GamesImagePuzzleSubtitle" xml:space="preserve">
+    <value>Setze ein Foto wieder zusammen.</value>
+  </data>
+  <data name="GamesSurpriseTitle" xml:space="preserve">
+    <value>Überrasch mich</value>
+  </data>
+  <data name="GamesSurpriseSubtitle" xml:space="preserve">
+    <value>Ein Spiel in deiner passenden Stufe</value>
+  </data>
+  <data name="GamesRecommendedLevelFormat" xml:space="preserve">
+    <value>Deine Stufe: {0}</value>
+  </data>
+  <data name="GamesPersonalBestFormat" xml:space="preserve">
+    <value>Bestleistung: {0} Punkte auf Stufe {1}</value>
+  </data>
+  <data name="GamesNoPersonalBest" xml:space="preserve">
+    <value>Noch keine Bestleistung – leg los!</value>
+  </data>
+  <data name="GamesChooseLevelButton" xml:space="preserve">
+    <value>Stufe wählen</value>
+  </data>
+  <data name="GamesChooseLevelDescription" xml:space="preserve">
+    <value>Schwierigkeitsstufe selbst wählen</value>
+  </data>
+  <data name="GamesChooseLevelTitle" xml:space="preserve">
+    <value>Welche Stufe möchtest du spielen?</value>
+  </data>
+  <data name="GamesLevelOptionFormat" xml:space="preserve">
+    <value>Stufe {0}</value>
+  </data>
+  <data name="GamesOpenGameTitle" xml:space="preserve">
+    <value>Du hast noch ein offenes Spiel. Möchtest du es weiterspielen oder neu beginnen?</value>
+  </data>
+  <data name="GamesOpenGameContinue" xml:space="preserve">
+    <value>Weiterspielen</value>
+  </data>
+  <data name="GamesOpenGameNew" xml:space="preserve">
+    <value>Neu beginnen</value>
+  </data>
+  <data name="PuzzleTitle" xml:space="preserve">
+    <value>Bilder-Puzzle</value>
+  </data>
+  <data name="PuzzleLevelFormat" xml:space="preserve">
+    <value>Stufe {0}</value>
+  </data>
+  <data name="PuzzleBriefingHeadlineFormat" xml:space="preserve">
+    <value>Stufe {0} – so geht's</value>
+  </data>
+  <data name="PuzzleReadAloudButton" xml:space="preserve">
+    <value>Vorlesen</value>
+  </data>
+  <data name="PuzzleStopReadingButton" xml:space="preserve">
+    <value>Vorlesen beenden</value>
+  </data>
+  <data name="PuzzleReadAloudDescription" xml:space="preserve">
+    <value>Erklärung vorlesen lassen</value>
+  </data>
+  <data name="PuzzleStartButton" xml:space="preserve">
+    <value>Los geht's</value>
+  </data>
+  <data name="PuzzleRotateButton" xml:space="preserve">
+    <value>Drehen</value>
+  </data>
+  <data name="PuzzleRotateDescription" xml:space="preserve">
+    <value>Ausgewähltes Teil im Uhrzeigersinn drehen</value>
+  </data>
+  <data name="PuzzleLaterButton" xml:space="preserve">
+    <value>Später weiterspielen</value>
+  </data>
+  <data name="PuzzleLaterDescription" xml:space="preserve">
+    <value>Spiel aufheben und später weiterspielen</value>
+  </data>
+  <data name="PuzzleEndButton" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="PuzzleEndDescription" xml:space="preserve">
+    <value>Spiel beenden</value>
+  </data>
+  <data name="PuzzleMovesFormat" xml:space="preserve">
+    <value>{0} Züge</value>
+  </data>
+  <data name="PuzzleCorrectFormat" xml:space="preserve">
+    <value>{0} von {1} richtig</value>
+  </data>
+  <data name="PuzzleTimeLeftFormat" xml:space="preserve">
+    <value>Noch {0}</value>
+  </data>
+  <data name="PuzzleTimeElapsedFormat" xml:space="preserve">
+    <value>Zeit {0}</value>
+  </data>
+  <data name="PuzzleSelectHint" xml:space="preserve">
+    <value>Tippe ein zweites Teil an, um die beiden zu tauschen.</value>
+  </data>
+  <data name="PuzzleReferenceDescription" xml:space="preserve">
+    <value>Vorschau des fertigen Bildes</value>
+  </data>
+  <data name="PuzzleBoardDescription" xml:space="preserve">
+    <value>Puzzle-Feld</value>
+  </data>
+  <data name="PuzzlePieceDescriptionFormat" xml:space="preserve">
+    <value>Platz {0} von {1}</value>
+  </data>
+  <data name="PuzzlePieceCorrectSuffix" xml:space="preserve">
+    <value>, liegt richtig</value>
+  </data>
+  <data name="PuzzlePieceSelectedSuffix" xml:space="preserve">
+    <value>, ausgewählt</value>
+  </data>
+  <data name="PuzzlePraiseGreat" xml:space="preserve">
+    <value>Großartig gemacht!</value>
+  </data>
+  <data name="PuzzlePraiseGood" xml:space="preserve">
+    <value>Sehr gut gemacht!</value>
+  </data>
+  <data name="PuzzlePraiseDone" xml:space="preserve">
+    <value>Geschafft – schön gemacht!</value>
+  </data>
+  <data name="PuzzleResultFormat" xml:space="preserve">
+    <value>{0} Punkte · {1} Züge · {2} Minuten</value>
+  </data>
+  <data name="PuzzleTimeUpTitle" xml:space="preserve">
+    <value>Die Zeit ist um</value>
+  </data>
+  <data name="PuzzleTimeUpFormat" xml:space="preserve">
+    <value>Gut gekämpft: {0} von {1} Teilen lagen richtig – das sind {2} Punkte.</value>
+  </data>
+  <data name="PuzzleNewPersonalBest" xml:space="preserve">
+    <value>Neue persönliche Bestleistung!</value>
+  </data>
+  <data name="PuzzleGuestNotScored" xml:space="preserve">
+    <value>Runden von Gästen werden nicht gewertet.</value>
+  </data>
+  <data name="PuzzleNextRoundButton" xml:space="preserve">
+    <value>Nächste Runde</value>
+  </data>
+  <data name="PuzzleBackToGamesButton" xml:space="preserve">
+    <value>Zurück zu den Spielen</value>
+  </data>
+  <data name="PuzzleRestoreFailed" xml:space="preserve">
+    <value>Das aufgehobene Puzzle ließ sich nicht öffnen, deshalb beginnt ein neues.</value>
+  </data>
+  <data name="AbortTitle" xml:space="preserve">
+    <value>Möchtest du das Spiel beenden? Wenn du magst, sag uns warum.</value>
+  </data>
+  <data name="AbortKeepPlaying" xml:space="preserve">
+    <value>Weiterspielen</value>
+  </data>
+  <data name="AbortReasonTooHard" xml:space="preserve">
+    <value>Zu schwer</value>
+  </data>
+  <data name="AbortReasonTooLong" xml:space="preserve">
+    <value>Dauert zu lang</value>
+  </data>
+  <data name="AbortReasonNoMood" xml:space="preserve">
+    <value>Keine Lust</value>
+  </data>
+  <data name="AbortReasonNone" xml:space="preserve">
+    <value>Einfach beenden</value>
+  </data>
+  <data name="OpenGameTitle" xml:space="preserve">
+    <value>Offenes Spiel</value>
+  </data>
+  <data name="OpenGameImagePuzzleFormat" xml:space="preserve">
+    <value>Bilder-Puzzle, Stufe {0}: {1} von {2} Teilen liegen schon richtig.</value>
+  </data>
+  <data name="OpenGameContinueButton" xml:space="preserve">
+    <value>Weiterspielen</value>
+  </data>
+  <data name="OpenGameContinueDescription" xml:space="preserve">
+    <value>Offenes Spiel weiterspielen</value>
+  </data>
 </root>

@@ -4995,5 +4995,545 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("QuizInvitationDetail", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele.
+        /// </summary>
+        public static string GamesTitle {
+            get {
+                return ResourceManager.GetString("GamesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Such dir ein Spiel aus – oder lass dich überraschen..
+        /// </summary>
+        public static string GamesIntro {
+            get {
+                return ResourceManager.GetString("GamesIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bilder-Puzzle.
+        /// </summary>
+        public static string GamesImagePuzzleTitle {
+            get {
+                return ResourceManager.GetString("GamesImagePuzzleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Setze ein Foto wieder zusammen..
+        /// </summary>
+        public static string GamesImagePuzzleSubtitle {
+            get {
+                return ResourceManager.GetString("GamesImagePuzzleSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Überrasch mich.
+        /// </summary>
+        public static string GamesSurpriseTitle {
+            get {
+                return ResourceManager.GetString("GamesSurpriseTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein Spiel in deiner passenden Stufe.
+        /// </summary>
+        public static string GamesSurpriseSubtitle {
+            get {
+                return ResourceManager.GetString("GamesSurpriseSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deine Stufe: {0}.
+        /// </summary>
+        public static string GamesRecommendedLevelFormat {
+            get {
+                return ResourceManager.GetString("GamesRecommendedLevelFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bestleistung: {0} Punkte auf Stufe {1}.
+        /// </summary>
+        public static string GamesPersonalBestFormat {
+            get {
+                return ResourceManager.GetString("GamesPersonalBestFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Bestleistung – leg los!.
+        /// </summary>
+        public static string GamesNoPersonalBest {
+            get {
+                return ResourceManager.GetString("GamesNoPersonalBest", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe wählen.
+        /// </summary>
+        public static string GamesChooseLevelButton {
+            get {
+                return ResourceManager.GetString("GamesChooseLevelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schwierigkeitsstufe selbst wählen.
+        /// </summary>
+        public static string GamesChooseLevelDescription {
+            get {
+                return ResourceManager.GetString("GamesChooseLevelDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Stufe möchtest du spielen?.
+        /// </summary>
+        public static string GamesChooseLevelTitle {
+            get {
+                return ResourceManager.GetString("GamesChooseLevelTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}.
+        /// </summary>
+        public static string GamesLevelOptionFormat {
+            get {
+                return ResourceManager.GetString("GamesLevelOptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du hast noch ein offenes Spiel. Möchtest du es weiterspielen oder neu beginnen?.
+        /// </summary>
+        public static string GamesOpenGameTitle {
+            get {
+                return ResourceManager.GetString("GamesOpenGameTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiterspielen.
+        /// </summary>
+        public static string GamesOpenGameContinue {
+            get {
+                return ResourceManager.GetString("GamesOpenGameContinue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neu beginnen.
+        /// </summary>
+        public static string GamesOpenGameNew {
+            get {
+                return ResourceManager.GetString("GamesOpenGameNew", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bilder-Puzzle.
+        /// </summary>
+        public static string PuzzleTitle {
+            get {
+                return ResourceManager.GetString("PuzzleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}.
+        /// </summary>
+        public static string PuzzleLevelFormat {
+            get {
+                return ResourceManager.GetString("PuzzleLevelFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0} – so geht's.
+        /// </summary>
+        public static string PuzzleBriefingHeadlineFormat {
+            get {
+                return ResourceManager.GetString("PuzzleBriefingHeadlineFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorlesen.
+        /// </summary>
+        public static string PuzzleReadAloudButton {
+            get {
+                return ResourceManager.GetString("PuzzleReadAloudButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorlesen beenden.
+        /// </summary>
+        public static string PuzzleStopReadingButton {
+            get {
+                return ResourceManager.GetString("PuzzleStopReadingButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erklärung vorlesen lassen.
+        /// </summary>
+        public static string PuzzleReadAloudDescription {
+            get {
+                return ResourceManager.GetString("PuzzleReadAloudDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Los geht's.
+        /// </summary>
+        public static string PuzzleStartButton {
+            get {
+                return ResourceManager.GetString("PuzzleStartButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Drehen.
+        /// </summary>
+        public static string PuzzleRotateButton {
+            get {
+                return ResourceManager.GetString("PuzzleRotateButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausgewähltes Teil im Uhrzeigersinn drehen.
+        /// </summary>
+        public static string PuzzleRotateDescription {
+            get {
+                return ResourceManager.GetString("PuzzleRotateDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Später weiterspielen.
+        /// </summary>
+        public static string PuzzleLaterButton {
+            get {
+                return ResourceManager.GetString("PuzzleLaterButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiel aufheben und später weiterspielen.
+        /// </summary>
+        public static string PuzzleLaterDescription {
+            get {
+                return ResourceManager.GetString("PuzzleLaterDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beenden.
+        /// </summary>
+        public static string PuzzleEndButton {
+            get {
+                return ResourceManager.GetString("PuzzleEndButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiel beenden.
+        /// </summary>
+        public static string PuzzleEndDescription {
+            get {
+                return ResourceManager.GetString("PuzzleEndDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Züge.
+        /// </summary>
+        public static string PuzzleMovesFormat {
+            get {
+                return ResourceManager.GetString("PuzzleMovesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} richtig.
+        /// </summary>
+        public static string PuzzleCorrectFormat {
+            get {
+                return ResourceManager.GetString("PuzzleCorrectFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch {0}.
+        /// </summary>
+        public static string PuzzleTimeLeftFormat {
+            get {
+                return ResourceManager.GetString("PuzzleTimeLeftFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeit {0}.
+        /// </summary>
+        public static string PuzzleTimeElapsedFormat {
+            get {
+                return ResourceManager.GetString("PuzzleTimeElapsedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe ein zweites Teil an, um die beiden zu tauschen..
+        /// </summary>
+        public static string PuzzleSelectHint {
+            get {
+                return ResourceManager.GetString("PuzzleSelectHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorschau des fertigen Bildes.
+        /// </summary>
+        public static string PuzzleReferenceDescription {
+            get {
+                return ResourceManager.GetString("PuzzleReferenceDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Puzzle-Feld.
+        /// </summary>
+        public static string PuzzleBoardDescription {
+            get {
+                return ResourceManager.GetString("PuzzleBoardDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Platz {0} von {1}.
+        /// </summary>
+        public static string PuzzlePieceDescriptionFormat {
+            get {
+                return ResourceManager.GetString("PuzzlePieceDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to , liegt richtig.
+        /// </summary>
+        public static string PuzzlePieceCorrectSuffix {
+            get {
+                return ResourceManager.GetString("PuzzlePieceCorrectSuffix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to , ausgewählt.
+        /// </summary>
+        public static string PuzzlePieceSelectedSuffix {
+            get {
+                return ResourceManager.GetString("PuzzlePieceSelectedSuffix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Großartig gemacht!.
+        /// </summary>
+        public static string PuzzlePraiseGreat {
+            get {
+                return ResourceManager.GetString("PuzzlePraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sehr gut gemacht!.
+        /// </summary>
+        public static string PuzzlePraiseGood {
+            get {
+                return ResourceManager.GetString("PuzzlePraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschafft – schön gemacht!.
+        /// </summary>
+        public static string PuzzlePraiseDone {
+            get {
+                return ResourceManager.GetString("PuzzlePraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte · {1} Züge · {2} Minuten.
+        /// </summary>
+        public static string PuzzleResultFormat {
+            get {
+                return ResourceManager.GetString("PuzzleResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Zeit ist um.
+        /// </summary>
+        public static string PuzzleTimeUpTitle {
+            get {
+                return ResourceManager.GetString("PuzzleTimeUpTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gekämpft: {0} von {1} Teilen lagen richtig – das sind {2} Punkte..
+        /// </summary>
+        public static string PuzzleTimeUpFormat {
+            get {
+                return ResourceManager.GetString("PuzzleTimeUpFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neue persönliche Bestleistung!.
+        /// </summary>
+        public static string PuzzleNewPersonalBest {
+            get {
+                return ResourceManager.GetString("PuzzleNewPersonalBest", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Runden von Gästen werden nicht gewertet..
+        /// </summary>
+        public static string PuzzleGuestNotScored {
+            get {
+                return ResourceManager.GetString("PuzzleGuestNotScored", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Runde.
+        /// </summary>
+        public static string PuzzleNextRoundButton {
+            get {
+                return ResourceManager.GetString("PuzzleNextRoundButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zu den Spielen.
+        /// </summary>
+        public static string PuzzleBackToGamesButton {
+            get {
+                return ResourceManager.GetString("PuzzleBackToGamesButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das aufgehobene Puzzle ließ sich nicht öffnen, deshalb beginnt ein neues..
+        /// </summary>
+        public static string PuzzleRestoreFailed {
+            get {
+                return ResourceManager.GetString("PuzzleRestoreFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Möchtest du das Spiel beenden? Wenn du magst, sag uns warum..
+        /// </summary>
+        public static string AbortTitle {
+            get {
+                return ResourceManager.GetString("AbortTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiterspielen.
+        /// </summary>
+        public static string AbortKeepPlaying {
+            get {
+                return ResourceManager.GetString("AbortKeepPlaying", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zu schwer.
+        /// </summary>
+        public static string AbortReasonTooHard {
+            get {
+                return ResourceManager.GetString("AbortReasonTooHard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dauert zu lang.
+        /// </summary>
+        public static string AbortReasonTooLong {
+            get {
+                return ResourceManager.GetString("AbortReasonTooLong", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Lust.
+        /// </summary>
+        public static string AbortReasonNoMood {
+            get {
+                return ResourceManager.GetString("AbortReasonNoMood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einfach beenden.
+        /// </summary>
+        public static string AbortReasonNone {
+            get {
+                return ResourceManager.GetString("AbortReasonNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Offenes Spiel.
+        /// </summary>
+        public static string OpenGameTitle {
+            get {
+                return ResourceManager.GetString("OpenGameTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bilder-Puzzle, Stufe {0}: {1} von {2} Teilen liegen schon richtig..
+        /// </summary>
+        public static string OpenGameImagePuzzleFormat {
+            get {
+                return ResourceManager.GetString("OpenGameImagePuzzleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiterspielen.
+        /// </summary>
+        public static string OpenGameContinueButton {
+            get {
+                return ResourceManager.GetString("OpenGameContinueButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Offenes Spiel weiterspielen.
+        /// </summary>
+        public static string OpenGameContinueDescription {
+            get {
+                return ResourceManager.GetString("OpenGameContinueDescription", resourceCulture);
+            }
+        }
     }
 }

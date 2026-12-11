@@ -37,10 +37,32 @@ public class EdgeToEdgeConfigurationTests
     public void PageRoot_ObeysSystemBarsCutoutAndKeyboard(string page)
     {
         var root = XDocument.Load(MarkupPath("Views", page)).Root!;
-        var content = root.Elements().First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));
+        var content = Content(root);
 
-        Assert.Equal("ScrollView", content.Name.LocalName);
-        Assert.Equal("{StaticResource PageScrollView}", (string?)content.Attribute("Style"));
+        if (content.Name.LocalName == "Grid" && Content(content).Name.LocalName == "Image")
+        {
+            // A page with an illustrated backdrop: the image fills the screen, everything above it obeys the system bars.
+            Assert.All(content.Elements().Where(IsElement).Skip(1), ObeysSafeArea);
+            return;
+        }
+
+        ObeysSafeArea(content);
+    }
+
+    private static bool IsElement(XElement element) => !element.Name.LocalName.Contains('.', StringComparison.Ordinal);
+
+    private static XElement Content(XElement element) => element.Elements().First(IsElement);
+
+    private static void ObeysSafeArea(XElement content)
+    {
+        if (content.Name.LocalName == "ScrollView")
+        {
+            Assert.Equal("{StaticResource PageScrollView}", (string?)content.Attribute("Style"));
+        }
+        else
+        {
+            Assert.Equal("All", (string?)content.Attribute("SafeAreaEdges"));
+        }
     }
 
     [Fact]

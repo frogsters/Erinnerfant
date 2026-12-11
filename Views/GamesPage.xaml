@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.GamesPage"
+             x:DataType="vm:GamesViewModel"
+             Title="{x:Static strings:AppResources.GamesTitle}">
+
+    <!-- Games menu of issues #26/#27: a warm illustrated background with big, colorful game tiles. -->
+    <Grid>
+        <Image Source="{Binding BackgroundFile}"
+               Aspect="AspectFill"
+               AutomationProperties.IsInAccessibleTree="False" />
+
+        <ScrollView Style="{StaticResource PageScrollView}">
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <Border Style="{StaticResource CardBorder}" Opacity="0.94">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           Text="{x:Static strings:AppResources.GamesIntro}" />
+                </Border>
+
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
+
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Tiles}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GameTileViewModel">
+                            <Border Style="{StaticResource CardBorder}"
+                                    Padding="0"
+                                    StrokeShape="RoundRectangle 28"
+                                    StrokeThickness="4"
+                                    Stroke="#F9A825">
+                                <VerticalStackLayout>
+                                    <Image Source="{Binding ImageFile}"
+                                           Aspect="AspectFill"
+                                           HeightRequest="190"
+                                           SemanticProperties.Description="{Binding AccessibleText}">
+                                        <Image.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding PlayCommand}" />
+                                        </Image.GestureRecognizers>
+                                    </Image>
+                                    <VerticalStackLayout Padding="{DynamicResource CardPadding}"
+                                                         Spacing="{DynamicResource SpacingSM}">
+                                        <Label Style="{StaticResource HeadlineLabel}"
+                                               Text="{Binding Title}"
+                                               SemanticProperties.HeadingLevel="Level1" />
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{Binding Subtitle}"
+                                               AutomationProperties.IsInAccessibleTree="False" />
+                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                                            <Label Style="{StaticResource IconLabel}"
+                                                   Text="{x:Static res:Icons.Trophy}"
+                                                   TextColor="#F9A825" />
+                                            <VerticalStackLayout Grid.Column="1"
+                                                                 VerticalOptions="Center"
+                                                                 AutomationProperties.IsInAccessibleTree="False">
+                                                <Label Style="{StaticResource CardDetailLabel}"
+                                                       Text="{Binding LevelText}" />
+                                                <Label Style="{StaticResource CardDetailLabel}"
+                                                       Text="{Binding PersonalBestText}" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                        <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                                Command="{Binding PlayCommand}" />
+                                        <Button Style="{StaticResource SecondaryButton}"
+                                                Text="{x:Static strings:AppResources.GamesChooseLevelButton}"
+                                                SemanticProperties.Description="{x:Static strings:AppResources.GamesChooseLevelDescription}"
+                                                Command="{Binding ChooseLevelCommand}" />
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardBorder}"
+                        Padding="0"
+                        StrokeShape="RoundRectangle 28"
+                        StrokeThickness="4"
+                        Stroke="#EC407A"
+                        SemanticProperties.Description="{Binding SurpriseAccessibleText}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SurpriseCommand}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="120,*">
+                        <Image Source="{Binding SurpriseImageFile}"
+                               Aspect="AspectFill"
+                               HeightRequest="120"
+                               AutomationProperties.IsInAccessibleTree="False" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             Padding="{DynamicResource CardPadding}"
+                                             VerticalOptions="Center"
+                                             InputTransparent="True"
+                                             AutomationProperties.IsInAccessibleTree="False">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   Text="{x:Static strings:AppResources.GamesSurpriseTitle}" />
+                            <Label Style="{StaticResource CardDetailLabel}"
+                                   Text="{x:Static strings:AppResources.GamesSurpriseSubtitle}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

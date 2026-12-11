@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.PlayerPickerView"
+             x:DataType="vm:PlayerPickerViewModel"
+             BackgroundColor="{DynamicResource PageBackground}"
+             IsVisible="{Binding IsVisible}">
+
+    <ContentView.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+    </ContentView.Resources>
+
+    <!-- The unified "Wer spielt?" screen of issue #26: a big tile for the main user and one for a guest. -->
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource HeadlineLabel}"
+                   Text="{x:Static strings:AppResources.PlayerPickerTitle}"
+                   SemanticProperties.HeadingLevel="Level1" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PlayerPickerHint}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    MinimumHeightRequest="{StaticResource SettingsTileMinHeight}"
+                    SemanticProperties.Description="{Binding MainUserDescription}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ChooseMainUserCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                    <Border Style="{StaticResource ProactiveCardAvatarBorder}"
+                            WidthRequest="96"
+                            HeightRequest="96">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding MainUserShowsInitials}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <Grid>
+                            <Label Style="{StaticResource ProactiveCardInitialsLabel}"
+                                   Text="{Binding MainUserInitials}"
+                                   IsVisible="{Binding MainUserShowsInitials}" />
+                            <Image Source="{Binding MainUserPhoto, Converter={StaticResource AvatarImageSource}}"
+                                   Aspect="AspectFill"
+                                   IsVisible="{Binding MainUserHasPhoto}"
+                                   AutomationProperties.IsInAccessibleTree="False" />
+                        </Grid>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Style="{StaticResource TextGroupLayout}"
+                                         VerticalOptions="Center"
+                                         InputTransparent="True">
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{Binding MainUserName}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PlayerMainUserHint}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}"
+                    MinimumHeightRequest="{StaticResource SettingsTileMinHeight}"
+                    SemanticProperties.Description="{Binding GuestDescription}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ChooseGuestCommand}" />
+                </Border.GestureRecognizers>
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                    <Border Style="{StaticResource ProactiveCardAvatarBorder}"
+                            WidthRequest="96"
+                            HeightRequest="96">
+                        <Label Style="{StaticResource ProactiveCardIconLabel}"
+                               Text="{x:Static res:Icons.Person}" />
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1"
+                                         Style="{StaticResource TextGroupLayout}"
+                                         VerticalOptions="Center"
+                                         InputTransparent="True">
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{Binding GuestName}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PlayerGuestHint}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.PlayerSwitchCancelButton}"
+                    Command="{Binding CancelCommand}"
+                    IsVisible="{Binding CanCancel}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentView>

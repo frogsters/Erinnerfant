@@ -1,0 +1,169 @@
+using Erinnerfant.Models.Quiz;
+using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Quiz;
+using Erinnerfant.ViewModels;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+public sealed class GamesViewModelTests : IAsyncDisposable
+{
+    private static readonly DateTimeOffset Now = new(2026, 12, 11, 9, 0, 0, TimeSpan.Zero);
+    private readonly TestDatabase _db = new();
+    private readonly FixedTimeProvider _time = new(Now, QuizTestData.Vienna);
+    private readonly FakeNavigation _navigation = new();
+    private readonly FakeDialogService _dialogs = new();
+    private readonly FakeFeatureFlagService _features = new();
+
+    public ValueTask DisposeAsync() => _db.DisposeAsync();
+
+    [Fact]
+    public async Task Load_ShowsAnIllustratedTilePerGameWithLevelAndPersonalBest()
+    {
+        await _db.HighScores.SaveAsync(new QuizHighScore { QuizType = QuizType.ImagePuzzle, BestScore = 87.4, DifficultyLevel = 2, AchievedAtUtc = Now.UtcDateTime });
+        var vm = CreateGames();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        var tile = Assert.Single(vm.Tiles);
+        Assert.Equal("Bilder-Puzzle", tile.Title);
+        Assert.Equal("/cache/" + GameArt.ImagePuzzleTile, tile.ImageFile);
+        Assert.Equal("Deine Stufe: 1", tile.LevelText);
+        Assert.Equal("Bestleistung: 87 Punkte auf Stufe 2", tile.PersonalBestText);
+        Assert.Equal("/cache/" + GameArt.MenuBackground, vm.BackgroundFile);
+        Assert.Equal("/cache/" + GameArt.SurpriseTile, vm.SurpriseImageFile);
+    }
+
+    [Fact]
+    public async Task Play_OpensThePuzzleAtTheAdaptiveLevel()
+    {
+        var vm = CreateGames();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        await vm.Tiles[0].PlayCommand.ExecuteAsync(null);
+
+        var (route, parameters) = Assert.Single(_navigation.Pushed);
+        Assert.Equal(Routes.ImagePuzzle, route);
+        Assert.Empty(parameters!);
+    }
+
+    [Fact]
+    public async Task ChooseLevel_OffersTheUnlockedLevelsAndOpensTheChosenOne()
+    {
+        var vm = CreateGames();
+        await vm.LoadCommand.ExecuteAsync(null);
+        _dialogs.Choice = "Stufe 3";
+
+        await vm.Tiles[0].ChooseLevelCommand.ExecuteAsync(null);
+
+        Assert.Equal(ImagePuzzleLevelCatalog.StandardLevelCount, _dialogs.LastOptions.Count);
+        var (route, parameters) = Assert.Single(_navigation.Pushed);
+        Assert.Equal(Routes.ImagePuzzle, route);
+        Assert.Equal(3, parameters![ImagePuzzleViewModel.LevelParameter]);
+    }
+
+    [Fact]
+    public async Task Surprise_OpensAGame()
+    {
+        var vm = CreateGames();
+
+        await vm.SurpriseCommand.ExecuteAsync(null);
+
+        Assert.Equal(Routes.ImagePuzzle, Assert.Single(_navigation.Pushed).Route);
+    }
+
+    [Fact]
+    public async Task AKeptGame_CanBeContinued()
+    {
+        await KeepGameAsync();
+        var vm = CreateGames();
+        _dialogs.Choice = "Weiterspielen";
+
+        await vm.Tiles[0].PlayCommand.ExecuteAsync(null);
+
+        Assert.Empty(Assert.Single(_navigation.Pushed).Parameters!);
+        Assert.NotNull(await _db.GameSessions.GetAsync(QuizType.ImagePuzzle));
+    }
+
+    [Fact]
+    public async Task AKeptGame_EndsAsAnAbortWhenANewOneIsStarted()
+    {
+        await KeepGameAsync();
+        var vm = CreateGames();
+        _dialogs.Choice = "Neu beginnen";
+
+        await vm.Tiles[0].PlayCommand.ExecuteAsync(null);
+
+        Assert.Single(_navigation.Pushed);
+        Assert.Null(await _db.GameSessions.GetAsync(QuizType.ImagePuzzle));
+        Assert.Equal(GameAbortTrigger.EndedByUser, Assert.Single(await _db.Scores.GetAbortsAsync(DateTime.MinValue)).Trigger);
+    }
+
+    [Fact]
+    public async Task AKeptGame_StaysWhenTheQuestionIsCancelled()
+    {
+        await KeepGameAsync();
+        var vm = CreateGames();
+        _dialogs.Choice = null;
+
+        await vm.Tiles[0].PlayCommand.ExecuteAsync(null);
+
+        Assert.Empty(_navigation.Pushed);
+        Assert.NotNull(await _db.GameSessions.GetAsync(QuizType.ImagePuzzle));
+    }
+
+    [Fact]
+    public async Task OpenGameCard_ShowsTheKeptGameAndContinuesIt()
+    {
+        var session = await KeepGameAsync();
+        var card = CreateCard();
+
+        await card.LoadCommand.ExecuteAsync(null);
+        await card.ContinueCommand.ExecuteAsync(null);
+
+        Assert.True(card.HasOpenGame);
+        var board = ImagePuzzleBoard.Restore(3, false, session.BoardState, session.Moves);
+        Assert.Equal($"Bilder-Puzzle, Stufe 1: {board.CorrectCount} von 9 Teilen liegen schon richtig.", card.Text);
+        Assert.Equal([Routes.GamesImagePuzzle], _navigation.Visited);
+    }
+
+    [Fact]
+    public async Task OpenGameCard_IsHiddenWithoutAKeptGameOrWithTheGamesOff()
+    {
+        var card = CreateCard();
+        await card.LoadCommand.ExecuteAsync(null);
+        Assert.False(card.HasOpenGame);
+
+        await KeepGameAsync();
+        _features.Disabled.Add(FeatureNames.Games);
+        await card.LoadCommand.ExecuteAsync(null);
+        Assert.False(card.HasOpenGame);
+    }
+
+    private async Task<GameSession> KeepGameAsync()
+    {
+        var round = await CreateEngine().CreateRoundAsync(1);
+        var session = round.ToSession(Guid.NewGuid(), PlayerKind.MainUser, TimeSpan.FromSeconds(30), Now.UtcDateTime, Now.UtcDateTime);
+        await _db.GameSessions.SaveAsync(session);
+        return session;
+    }
+
+    private static ImagePuzzleEngine CreateEngine()
+    {
+        var random = new FixedRandomProvider(0.6);
+        return new ImagePuzzleEngine(new PuzzlePhotoSource(new FakeDataPoolService(), random, NullLogger<PuzzlePhotoSource>.Instance), random);
+    }
+
+    private OpenGameCardViewModel CreateCard() =>
+        new(_db.GameSessions, CreateEngine(), _features, _navigation, NullLogger<OpenGameCardViewModel>.Instance);
+
+    private GamesViewModel CreateGames() => new(
+        new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time),
+        new ScoringEngine(_db.Scores, _db.HighScores, _time, NullLogger<ScoringEngine>.Instance),
+        _db.GameSessions,
+        new FakeGameImageStore(),
+        _navigation,
+        _dialogs,
+        NullLogger<GamesViewModel>.Instance);
+}

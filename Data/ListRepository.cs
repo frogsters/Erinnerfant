@@ -97,6 +97,27 @@ public sealed class ListRepository : IListRepository
         }
     }
 
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<ListItemTextUsage>> GetItemTextUsageAsync()
+    {
+        const string sql = """
+            SELECT TRIM(i.Text) AS Text,
+                   l.Type AS ListType,
+                   COUNT(*) AS UseCount,
+                   MAX(COALESCE(i.CheckedAt, l.CreatedAt)) AS LastUsedAt
+            FROM ListItem i
+            INNER JOIN "List" l ON l.Id = i.ListId
+            WHERE TRIM(i.Text) <> ''
+            GROUP BY TRIM(i.Text), l.Type
+            """;
+
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        var rows = await db.QueryAsync<TextUsageRow>(sql).ConfigureAwait(false);
+        return rows
+            .Select(r => new ListItemTextUsage(r.Text, r.ListType, r.UseCount, DateTime.SpecifyKind(r.LastUsedAt, DateTimeKind.Utc)))
+            .ToArray();
+    }
+
     private sealed class ItemCountRow
     {
         public Guid ListId { get; set; }
@@ -104,5 +125,16 @@ public sealed class ListRepository : IListRepository
         public int Total { get; set; }
 
         public int CheckedCount { get; set; }
+    }
+
+    private sealed class TextUsageRow
+    {
+        public string Text { get; set; } = string.Empty;
+
+        public ListType ListType { get; set; }
+
+        public int UseCount { get; set; }
+
+        public DateTime LastUsedAt { get; set; }
     }
 }

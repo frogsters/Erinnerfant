@@ -139,6 +139,58 @@ public sealed class ListRepositoryTests : IAsyncLifetime
         Assert.Equal(new ListItemCounts(1, 0), counts[otherId]);
     }
 
+    [Fact]
+    public async Task GetItemTextUsageAsync_GroupsTrimmedTextsPerListTypeOverActiveAndFinishedLists()
+    {
+        var shopping = NewList("Einkauf", ListType.Shopping, new DateTime(2026, 12, 1, 8, 0, 0, DateTimeKind.Utc));
+        var finished = NewList("Alter Einkauf", ListType.Shopping, new DateTime(2026, 11, 1, 8, 0, 0, DateTimeKind.Utc));
+        finished.IsActive = false;
+        var packing = NewList("Reise", ListType.Packing);
+        await _db.Lists.SaveListAsync(shopping);
+        await _db.Lists.SaveListAsync(finished);
+        await _db.Lists.SaveListAsync(packing);
+        await AddItemAsync(shopping.Id, "Milch");
+        await AddItemAsync(finished.Id, " Milch ");
+        await AddItemAsync(finished.Id, "milch");
+        await AddItemAsync(packing.Id, "Milch");
+
+        var usage = await _db.Lists.GetItemTextUsageAsync();
+
+        Assert.Equal(3, usage.Count);
+        Assert.Equal(2, usage.Single(u => u.Text == "Milch" && u.ListType == ListType.Shopping).UseCount);
+        Assert.Equal(1, usage.Single(u => u.Text == "milch" && u.ListType == ListType.Shopping).UseCount);
+        Assert.Equal(1, usage.Single(u => u.Text == "Milch" && u.ListType == ListType.Packing).UseCount);
+    }
+
+    [Fact]
+    public async Task GetItemTextUsageAsync_UsesCheckTimeOrListCreationAsLastUse()
+    {
+        var created = new DateTime(2026, 12, 1, 8, 0, 0, DateTimeKind.Utc);
+        var checkedAt = new DateTime(2026, 12, 5, 17, 30, 0, DateTimeKind.Utc);
+        var list = NewList("Einkauf", ListType.Shopping, created);
+        await _db.Lists.SaveListAsync(list);
+        var bread = await AddItemAsync(list.Id, "Brot");
+        bread.IsChecked = true;
+        bread.CheckedAt = checkedAt;
+        await _db.Lists.UpdateItemAsync(bread);
+        await AddItemAsync(list.Id, "Butter");
+
+        var usage = await _db.Lists.GetItemTextUsageAsync();
+
+        var breadUsage = usage.Single(u => u.Text == "Brot");
+        Assert.Equal(checkedAt, breadUsage.LastUsedAt);
+        Assert.Equal(DateTimeKind.Utc, breadUsage.LastUsedAt.Kind);
+        Assert.Equal(created, usage.Single(u => u.Text == "Butter").LastUsedAt);
+    }
+
+    [Fact]
+    public async Task GetItemTextUsageAsync_WithoutEntries_IsEmpty()
+    {
+        await _db.Lists.SaveListAsync(NewList("Leer"));
+
+        Assert.Empty(await _db.Lists.GetItemTextUsageAsync());
+    }
+
     private static List NewList(string title, ListType type = ListType.Shopping, DateTime? createdAt = null) => new()
     {
         Id = Guid.NewGuid(),

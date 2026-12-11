@@ -33,4 +33,10 @@ public interface IListRepository
 
     /// <summary>Updates an existing entry.</summary>
     Task UpdateItemAsync(ListItem item);
+
+    /// <summary>
+    /// Gets how often each entry text was used per list type, over active and finished lists.
+    /// Texts are trimmed and grouped exactly; case-insensitive merging is left to the caller.
+    /// </summary>
+    Task<IReadOnlyList<ListItemTextUsage>> GetItemTextUsageAsync();
 }

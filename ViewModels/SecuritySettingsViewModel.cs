@@ -13,11 +13,10 @@ namespace Erinnerfant.ViewModels;
 /// Admin-tier settings: admin PIN, optional user PIN, biometric unlock of the user tier and the
 /// people of the household with their roles.
 /// </summary>
-public partial class SecuritySettingsViewModel : ViewModelBase
+public partial class SecuritySettingsViewModel : AdminViewModelBase
 {
     private readonly ISecurityService _security;
     private readonly IBiometricAuthService _biometrics;
-    private readonly IAdminSessionService _adminSession;
     private readonly IPersonRepository _people;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
@@ -47,11 +46,10 @@ public partial class SecuritySettingsViewModel : ViewModelBase
         INavigationService navigation,
         IDialogService dialogs,
         ILogger<SecuritySettingsViewModel> logger)
-        : base(logger)
+        : base(adminSession, logger)
     {
         _security = security;
         _biometrics = biometrics;
-        _adminSession = adminSession;
         _people = people;
         _navigation = navigation;
         _dialogs = dialogs;
@@ -139,17 +137,5 @@ public partial class SecuritySettingsViewModel : ViewModelBase
             : !available ? AppResources.SecurityBiometricUnavailable
             : !HasUserPin ? AppResources.SecurityBiometricNeedsUserPin
             : AppResources.SecurityBiometricOff;
-    }
-
-    /// <summary>Runs an action only while the admin tier is unlocked, as a second line of defense behind the route guard.</summary>
-    private Task RunAdminAsync(Func<Task> action, [System.Runtime.CompilerServices.CallerMemberName] string operation = "")
-    {
-        if (!_adminSession.IsAdminUnlocked)
-        {
-            Logger.LogWarning("{Operation} refused: admin tier is locked", operation);
-            return Task.CompletedTask;
-        }
-
-        return RunSafeAsync(action, operation);
     }
 }

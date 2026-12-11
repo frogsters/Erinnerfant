@@ -14,6 +14,8 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Senior-friendly UI: flyout menu, large touch targets, calm card design
 - Settings: theme (light/dark/system), contrast (normal/high, WCAG AA/AAA) and text size (normal/large/extra large), applied live and saved
 - Two-tier security: the senior uses the daily functions without any PIN; settings, setup, people and roles are only visible in caregiver mode, opened with a separate four-digit admin PIN. Optional app lock with fingerprint/face and a user PIN as fallback (see [Security](#security))
+- Feature packages: the caregiver switches packages (Basis, Gedächtnis-Plus, Familie, KI-Helfer) and single functions per installation; switched-off functions disappear from menu and start page (see [Feature Flags](#feature-flags))
+- Prepared AI helpers (recall questions, simpler texts, better speech input, OCR) behind `IAiService`, off by default and only via our own backend (see [AI Module](#ai-module))
 
 ## Tech Stack
 
@@ -61,9 +63,9 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`) |
-| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository` |
-| `Services/` | App services behind interfaces (lists, recall, security, speech, calendar, navigation, dialogs, routes) |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`) |
+| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository` |
+| `Services/` | App services behind interfaces (lists, recall, security, feature flags, AI, network, speech, calendar, navigation, dialogs, routes) |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -74,7 +76,7 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
 | `Platforms/` | Platform entry points and native services (calendar, biometrics); iOS/Mac Catalyst unverified |
-| `AppAccessCoordinator.cs` | Enforces the security tiers in the UI: route guard, lock on background, user lock screen |
+| `AppAccessCoordinator.cs` | Enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen |
 
 ## Conventions
 
@@ -111,6 +113,35 @@ Two tiers keep the daily use by the senior apart from the administration by fami
 - `IAdminSessionService` holds the in-memory caregiver session (starts locked, `Lock(AdminLockReason)`); it deliberately does not depend on `IBiometricAuthService`.
 - `IUserLockService` locks the user tier on start and on return from the background while a user PIN exists; biometric unlock (`IBiometricAuthService`: Android `BiometricPrompt` on Android 9+, iOS `LAContext`) can only be enabled with a user PIN as fallback, and every failed, canceled or unavailable prompt falls back to it.
 - `AdminRoutes` lists the admin pages. The menu hides them, `AppAccessCoordinator` cancels any Shell navigation to them while the admin tier is locked and leaves them when it gets locked; the security and people view models check the session again. New admin pages (contact groups, medication or appointment settings) only need to be added to `AdminRoutes`.
+
+## Feature Flags
+
+Feature activation per installation ([#15](https://github.com/frogsters/Erinnerfant/issues/15)):
+
+- `FeatureCatalog` (in `Services/Features/`) is the single source of truth: four packages with their features and defaults. Keys are constants in `FeaturePackageNames` and `FeatureNames`; they are stored in the database and must never change.
+
+  | Package | Features | Default |
+  |---------|----------|---------|
+  | `Base` (Basis) | `DailyLog`, `Appointments`, `Lists`, `VoiceInput` | on |
+  | `MemoryPlus` (Gedächtnis-Plus) | `Recall`, `ListRecallEvents` | on |
+  | `Family` (Familie) | `DeviceCalendar` | on |
+  | `AiHelper` (KI-Helfer) | `AiGenerateQuestions`, `AiSimplifyText`, `AiImproveSpeech`, `AiOcr` | **off** |
+
+- `FeaturePackage` (`Id`, unique `Name`, `IsEnabled`, `Features`) and `FeatureFlag` (`Id`, unique `Name`, `IsEnabled`, `PackageId`) are SQLite tables, added to existing databases on first start. On every start `FeatureFlagService.InitializeAsync` adds missing catalog entries with their defaults and keeps the admin's earlier choices.
+- `IFeatureFlagService.IsEnabled(featureName)` is synchronous and served from an in-memory snapshot, so view models and XAML can ask it on the UI thread; until the stored switches are loaded the catalog defaults apply. A feature is enabled when its flag is on, its package is on and the installation is entitled to the package. Unknown features are disabled. `FlagsChanged` lets menu, start page and route guard react immediately.
+- `SetPackageEnabledAsync` switches a package together with all its features; `SetFeatureEnabledAsync` switches a single feature. Both are used by the admin-only page **Funktionen** (`FeatureSettingsPage`, listed in `AdminRoutes`).
+- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
+- `IPackageEntitlementProvider` is the licensing hook per package. The MVP's `LocalPackageEntitlementProvider` entitles everything; a later license key or monthly flat-rate subscription (planned for `AiHelper`, no per-token billing) only needs a new implementation, no change in callers.
+- New features: add a constant to `FeatureNames`, put it into a package in `FeatureCatalog`, add its German name to `FeaturePresentation` / `AppResources.resx` and, for pages, map the route in `FeatureRoutes`.
+
+## AI Module
+
+The AI helpers live in `Services/Ai/` and are prepared, not yet active:
+
+- **Backend-only:** the app never talks to an external AI provider. `IAiService` sends requests through `IAiBackendClient` to our own ASP.NET Core backend (`AiBackendOptions.BaseAddress`, HTTPS only), which holds the provider credentials and calls the provider. No provider keys are on the device, and the provider can change without an app update.
+- `IAiService` offers `CheckAvailabilityAsync`, `GenerateRecallQuestionsAsync`, `SimplifyTextAsync`, `ImproveSpeechTranscriptAsync` and `ExtractTextFromImageAsync`. Every call returns an `AiResult<T>` with `AiServiceStatus` (`Success`, `Disabled`, `Offline`, `Unavailable`, `Error`), `Value` and a localized `ErrorMessage`; it never throws, so callers simply fall back to the AI-free behavior.
+- `NoOpAiService` is the registered stub. It checks in this order: the `AiHelper` package and the requested feature (off by default → `Disabled`), internet access via `IConnectivityChecker` (MAUI `Connectivity`, → `Offline`) and the backend's health endpoint via `HttpAiBackendClient` (not configured or unreachable → `Unavailable`). It does not process anything yet; unexpected errors are logged and reported as `Error`.
+- No backend is configured in `MauiProgram` yet. Once it exists, a real `IAiService` implementation replaces the stub in DI; callers stay unchanged.
 
 ## Workflow
 

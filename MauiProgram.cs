@@ -5,6 +5,8 @@ using Erinnerfant.Resources;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Ai;
 using Erinnerfant.Services.Calendar;
+using Erinnerfant.Services.Diagnostics;
+using Erinnerfant.Services.Diagnostics.Maui;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Network;
@@ -29,6 +31,9 @@ public static class MauiProgram
     /// <summary>Creates and configures the <see cref="MauiApp"/>.</summary>
     public static MauiApp CreateMauiApp()
     {
+        var crashLog = new CrashLog(Path.Combine(FileSystem.AppDataDirectory, CrashLog.DefaultFileName), TimeProvider.System);
+        CrashHandlers.Install(crashLog);
+
         var builder = MauiApp.CreateBuilder();
         builder
             .UseMauiApp<App>()
@@ -48,6 +53,7 @@ public static class MauiProgram
 #endif
 
         // Services
+        builder.Services.AddSingleton(crashLog);
         builder.Services.AddSingleton(new DatabaseOptions(Path.Combine(FileSystem.AppDataDirectory, DatabaseOptions.DefaultFileName)));
         builder.Services.AddSingleton<ISqliteConnectionProvider, SqliteConnectionProvider>();
         builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
@@ -131,6 +137,9 @@ public static class MauiProgram
         builder.Services.AddTransient<PersonEditPage>();
         builder.Services.AddTransient<FeatureSettingsPage>();
 
-        return builder.Build();
+        var app = builder.Build();
+        crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();
+        crashLog.ReportPreviousCrash();
+        return app;
     }
 }

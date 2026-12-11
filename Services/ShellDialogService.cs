@@ -14,4 +14,11 @@ public sealed class ShellDialogService : IDialogService
     /// <inheritdoc />
     public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) =>
         Shell.Current.DisplayPromptAsync(title, message, accept, cancel, maxLength: MaxPromptLength, initialValue: initialValue ?? string.Empty);
+
+    /// <inheritdoc />
+    public async Task<string?> ChooseAsync(string title, string cancel, IReadOnlyList<string> options)
+    {
+        var choice = await Shell.Current.DisplayActionSheetAsync(title, cancel, null, options.ToArray());
+        return choice is null || choice == cancel ? null : choice;
+    }
 }

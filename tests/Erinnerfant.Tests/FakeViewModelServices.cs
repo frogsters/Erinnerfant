@@ -32,9 +32,15 @@ internal sealed class FakeNavigation : INavigationService
 {
     public int BackCount { get; private set; }
 
+    public List<string> Visited { get; } = new();
+
     public List<(string Route, IDictionary<string, object>? Parameters)> Pushed { get; } = new();
 
-    public Task GoToAsync(string route) => Task.CompletedTask;
+    public Task GoToAsync(string route)
+    {
+        Visited.Add(route);
+        return Task.CompletedTask;
+    }
 
     public Task PushAsync(string route, IDictionary<string, object>? parameters = null)
     {
@@ -65,6 +71,17 @@ internal sealed class FakeDialogService : IDialogService
 
     public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) =>
         Task.FromResult<string?>(null);
+
+    /// <summary>Gets or sets the caption chosen by <see cref="ChooseAsync"/>; <c>null</c> cancels.</summary>
+    public string? Choice { get; set; }
+
+    public IReadOnlyList<string> LastOptions { get; private set; } = [];
+
+    public Task<string?> ChooseAsync(string title, string cancel, IReadOnlyList<string> options)
+    {
+        LastOptions = options;
+        return Task.FromResult(Choice);
+    }
 }
 
 internal sealed class FakeFeatureFlagService : IFeatureFlagService

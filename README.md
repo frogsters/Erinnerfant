@@ -6,13 +6,14 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 
 ## Features
 
-- Initial setup with the user's name
+- Initial setup with the user's name (in caregiver mode)
 - Daily event log ("Was war heute wichtig?") – text or German speech input
 - Spaced recall: logged events are asked again after 1, 3, 7, 14, 30 and 60 days
 - Upcoming appointments from the device calendar (Android) plus locally stored ones
 - Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
 - Senior-friendly UI: flyout menu, large touch targets, calm card design
 - Settings: theme (light/dark/system), contrast (normal/high, WCAG AA/AAA) and text size (normal/large/extra large), applied live and saved
+- Two-tier security: the senior uses the daily functions without any PIN; settings, setup, people and roles are only visible in caregiver mode, opened with a separate four-digit admin PIN. Optional app lock with fingerprint/face and a user PIN as fallback (see [Security](#security))
 
 ## Tech Stack
 
@@ -60,9 +61,9 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`) |
-| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IListRepository` |
-| `Services/` | App services behind interfaces (lists, recall, speech, calendar, navigation, dialogs, routes) |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`) |
+| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository` |
+| `Services/` | App services behind interfaces (lists, recall, security, speech, calendar, navigation, dialogs, routes) |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -72,7 +73,8 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
-| `Platforms/` | Platform entry points (Android; iOS/Mac Catalyst planned) |
+| `Platforms/` | Platform entry points and native services (calendar, biometrics); iOS/Mac Catalyst unverified |
+| `AppAccessCoordinator.cs` | Enforces the security tiers in the UI: route guard, lock on background, user lock screen |
 
 ## Conventions
 
@@ -92,6 +94,23 @@ Lists are deliberately simple notes, not a to-do app:
 - `IListService` covers the use cases: create (`CreateListAsync`), overview with progress (`GetActiveListsAsync`), add (`AddItemAsync`), check/uncheck (`SetItemCheckedAsync`) and finish (`ArchiveListAsync`, sets `IsActive = false`).
 - Checking an entry creates an `Event` with `Source = EventSource.List` and `SourceReferenceId = ListItem.Id` and schedules its recall; unchecking removes that event and its recall tasks. A failure here is logged but never blocks the check mark.
 - `ListType.Medications` is only a label for a simple note. Recurring items (medication intake, daily routines) will be a separate `ScheduledItem` module; lists have no recurrence.
+
+## Security
+
+Two tiers keep the daily use by the senior apart from the administration by family members or caregivers ([#13](https://github.com/frogsters/Erinnerfant/issues/13), [#12](https://github.com/frogsters/Erinnerfant/issues/12)):
+
+| | User tier (senior) | Admin tier (caregiver) |
+|---|---|---|
+| Sees | Start, Protokoll, Erinnern, Listen, Termine | additionally Einstellungen, Einrichten, Sicherheit & PIN |
+| Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
+| Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
+| Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
+
+- `Person.Role` (`PersonRole.User` / `PersonRole.Admin`, default `User`) marks family members and caregivers; existing databases get the column with `User` for everyone. The role describes a person and prepares the later remote family access; on the device the admin tier always requires the admin PIN.
+- `ISecurityService` stores the admin PIN and the optional user PIN separately as salted PBKDF2-SHA256 hashes (`IPinHasher`, constant-time comparison) in `SecureStorage` (`ISecureKeyValueStore`), never in plain text, preferences or SQLite. Both PINs have exactly four digits and must differ. After five wrong attempts a PIN is locked for 30 seconds. The encrypted values are excluded from Android backups, because their keystore keys cannot be restored.
+- `IAdminSessionService` holds the in-memory caregiver session (starts locked, `Lock(AdminLockReason)`); it deliberately does not depend on `IBiometricAuthService`.
+- `IUserLockService` locks the user tier on start and on return from the background while a user PIN exists; biometric unlock (`IBiometricAuthService`: Android `BiometricPrompt` on Android 9+, iOS `LAContext`) can only be enabled with a user PIN as fallback, and every failed, canceled or unavailable prompt falls back to it.
+- `AdminRoutes` lists the admin pages. The menu hides them, `AppAccessCoordinator` cancels any Shell navigation to them while the admin tier is locked and leaves them when it gets locked; the security and people view models check the session again. New admin pages (contact groups, medication or appointment settings) only need to be added to `AdminRoutes`.
 
 ## Workflow
 

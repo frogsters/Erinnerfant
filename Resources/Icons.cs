@@ -104,6 +104,15 @@ public static class Icons
     /// <summary>Crossed-out bell, used when notifications are off.</summary>
     public const string NotificationsOff = "\ue7f6";
 
+    /// <summary>Material "notifications": a general proactive card.</summary>
+    public const string Notifications = "\ue7f4";
+
+    /// <summary>Material "extension" (puzzle piece): a quiz invitation.</summary>
+    public const string Quiz = "\ue87b";
+
+    /// <summary>Material "play_circle_outline": a game to continue.</summary>
+    public const string PlayCircle = "\ue039";
+
     /// <summary>Material "location_on": a place, the tracking indicator.</summary>
     public const string Place = "\ue0c8";
 

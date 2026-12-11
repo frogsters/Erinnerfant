@@ -4509,5 +4509,77 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("CardNotificationChannelDescription", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mehr dazu.
+        /// </summary>
+        public static string CardActionInfo {
+            get {
+                return ResourceManager.GetString("CardActionInfo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Später erinnern.
+        /// </summary>
+        public static string CardActionLater {
+            get {
+                return ResourceManager.GetString("CardActionLater", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausblenden.
+        /// </summary>
+        public static string CardActionDismiss {
+            get {
+                return ResourceManager.GetString("CardActionDismiss", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string CommonClose {
+            get {
+                return ResourceManager.GetString("CommonClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}. {1}.
+        /// </summary>
+        public static string CardAccessibleFormat {
+            get {
+                return ResourceManager.GetString("CardAccessibleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen ruft {0} an. Lange drücken für weitere Möglichkeiten..
+        /// </summary>
+        public static string CardCallHintFormat {
+            get {
+                return ResourceManager.GetString("CardCallHintFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen öffnet den Hinweis. Lange drücken für weitere Möglichkeiten..
+        /// </summary>
+        public static string CardOpenHint {
+            get {
+                return ResourceManager.GetString("CardOpenHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen oder lange drücken für weitere Möglichkeiten..
+        /// </summary>
+        public static string CardActionsHint {
+            get {
+                return ResourceManager.GetString("CardActionsHint", resourceCulture);
+            }
+        }
     }
 }

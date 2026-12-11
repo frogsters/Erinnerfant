@@ -1526,4 +1526,28 @@
   <data name="CardNotificationChannelDescription" xml:space="preserve">
     <value>Neue Hinweise, z. B. wen du wieder einmal anrufen könntest. Laut, mit tiefem Ton und Vibration.</value>
   </data>
+  <data name="CardActionInfo" xml:space="preserve">
+    <value>Mehr dazu</value>
+  </data>
+  <data name="CardActionLater" xml:space="preserve">
+    <value>Später erinnern</value>
+  </data>
+  <data name="CardActionDismiss" xml:space="preserve">
+    <value>Ausblenden</value>
+  </data>
+  <data name="CommonClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="CardAccessibleFormat" xml:space="preserve">
+    <value>{0}. {1}</value>
+  </data>
+  <data name="CardCallHintFormat" xml:space="preserve">
+    <value>Tippen ruft {0} an. Lange drücken für weitere Möglichkeiten.</value>
+  </data>
+  <data name="CardOpenHint" xml:space="preserve">
+    <value>Tippen öffnet den Hinweis. Lange drücken für weitere Möglichkeiten.</value>
+  </data>
+  <data name="CardActionsHint" xml:space="preserve">
+    <value>Tippen oder lange drücken für weitere Möglichkeiten.</value>
+  </data>
 </root>

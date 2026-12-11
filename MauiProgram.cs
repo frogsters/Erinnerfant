@@ -172,6 +172,7 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<ICardAlertCoordinator, CardAlertCoordinator>();
         builder.Services.AddSingleton<ICardService, CardService>();
+        builder.Services.AddSingleton<IContactReminderCardPublisher, ContactReminderCardPublisher>();
 
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();

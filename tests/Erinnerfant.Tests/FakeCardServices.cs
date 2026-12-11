@@ -1,5 +1,9 @@
+using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
+using Erinnerfant.Services.Contacts;
+using Erinnerfant.Services.Threading;
 
 namespace Erinnerfant.Tests;
 
@@ -64,4 +68,68 @@ internal sealed class FakeCardAlertCoordinator : ICardAlertCoordinator
     }
 
     public void Withdraw(Guid cardId) => Withdrawn.Add(cardId);
+}
+
+internal sealed class FakePhoneCallLauncher : IPhoneCallLauncher
+{
+    public List<string> Called { get; } = new();
+
+    public bool Result { get; set; } = true;
+
+    public Task<bool> CallAsync(string phoneNumber)
+    {
+        Called.Add(phoneNumber);
+        return Task.FromResult(Result);
+    }
+}
+
+/// <summary>Runs posted work inline, as the tests run on a single thread.</summary>
+internal sealed class InlineUiDispatcher : IUiDispatcher
+{
+    public void Post(Action action) => action();
+}
+
+internal sealed class FakeContactReminders : IContactReminderService
+{
+    public List<ContactReminder> Reminders { get; } = new();
+
+    public Exception? Failure { get; set; }
+
+    public int LastMaxCount { get; private set; }
+
+    public Task<IReadOnlyList<ContactReminder>> GetDueRemindersAsync(int maxCount, CancellationToken cancellationToken = default)
+    {
+        LastMaxCount = maxCount;
+        return Failure is null
+            ? Task.FromResult<IReadOnlyList<ContactReminder>>(Reminders.Take(maxCount).ToList())
+            : Task.FromException<IReadOnlyList<ContactReminder>>(Failure);
+    }
+}
+
+/// <summary>
+/// <see cref="ICardRepository"/> in memory whose tasks complete synchronously, so card changes reach the feed
+/// deterministically within the publishing call.
+/// </summary>
+internal sealed class InMemoryCardRepository : ICardRepository
+{
+    private readonly Dictionary<Guid, ProactiveCard> _cards = new();
+
+    public Task SaveAsync(ProactiveCard card)
+    {
+        _cards[card.Id] = card;
+        return Task.CompletedTask;
+    }
+
+    public Task<ProactiveCard?> GetAsync(Guid id) => Task.FromResult(_cards.GetValueOrDefault(id));
+
+    public Task<ProactiveCard?> GetBySourceKeyAsync(string sourceKey) =>
+        Task.FromResult(_cards.Values.FirstOrDefault(c => c.SourceKey == sourceKey));
+
+    public Task<IReadOnlyList<ProactiveCard>> GetVisibleAsync(DateTime nowUtc) =>
+        Task.FromResult<IReadOnlyList<ProactiveCard>>(_cards.Values.Where(c => c.IsVisibleAt(nowUtc)).OrderBy(c => c.CreatedAtUtc).ThenBy(c => c.Id).ToList());
+
+    public Task<IReadOnlyList<ProactiveCard>> GetOpenByTypeAsync(ProactiveCardType cardType) =>
+        Task.FromResult<IReadOnlyList<ProactiveCard>>(_cards.Values
+            .Where(c => c.CardType == cardType && c.Status is ProactiveCardStatus.Active or ProactiveCardStatus.Parked)
+            .ToList());
 }

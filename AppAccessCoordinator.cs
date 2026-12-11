@@ -15,12 +15,12 @@ namespace Erinnerfant;
 /// </summary>
 public sealed class AppAccessCoordinator
 {
-    private readonly AppShell _shell;
     private readonly IAdminSessionService _adminSession;
     private readonly IUserLockService _userLock;
     private readonly IFeatureFlagService _features;
     private readonly IServiceProvider _services;
     private readonly ILogger<AppAccessCoordinator> _logger;
+    private AppShell? _shell;
     private Window? _window;
     private PinEntryPage? _lockPage;
     private bool _wasStopped;
@@ -28,22 +28,24 @@ public sealed class AppAccessCoordinator
     /// <summary>
     /// Initializes a new instance of the <see cref="AppAccessCoordinator"/> class.
     /// </summary>
+    /// <remarks>
+    /// The <see cref="AppShell"/> is deliberately not injected here: this class is a dependency of
+    /// <see cref="App"/>, and creating the shell before <c>App.InitializeComponent()</c> has loaded the
+    /// app resources makes its <c>StaticResource</c> lookups fail (see issue #16).
+    /// </remarks>
     public AppAccessCoordinator(
-        AppShell shell,
         IAdminSessionService adminSession,
         IUserLockService userLock,
         IFeatureFlagService features,
         IServiceProvider services,
         ILogger<AppAccessCoordinator> logger)
     {
-        _shell = shell;
         _adminSession = adminSession;
         _userLock = userLock;
         _features = features;
         _services = services;
         _logger = logger;
 
-        _shell.Navigating += OnShellNavigating;
         _adminSession.StateChanged += OnAdminSessionChanged;
         _userLock.StateChanged += OnUserLockChanged;
         _features.FlagsChanged += OnFlagsChanged;
@@ -61,6 +63,12 @@ public sealed class AppAccessCoordinator
             _window.Resumed -= OnWindowResumed;
         }
 
+        if (_shell is null)
+        {
+            _shell = _services.GetRequiredService<AppShell>();
+            _shell.Navigating += OnShellNavigating;
+        }
+
         _window = new Window(new ContentPage());
         _window.Stopped += OnWindowStopped;
         _window.Resumed += OnWindowResumed;
@@ -70,7 +78,15 @@ public sealed class AppAccessCoordinator
 
     private async Task ShowInitialPageAsync()
     {
-        await _features.InitializeAsync();
+        try
+        {
+            await _features.InitializeAsync();
+        }
+        catch (Exception ex)
+        {
+            // Never leave the window on the empty placeholder page.
+            _logger.LogError(ex, "Initializing the feature flags failed; using the defaults");
+        }
 
         try
         {
@@ -142,7 +158,7 @@ public sealed class AppAccessCoordinator
         {
             try
             {
-                if (mustLeave(_shell.CurrentState?.Location?.OriginalString))
+                if (_shell is not null && mustLeave(_shell.CurrentState?.Location?.OriginalString))
                 {
                     await _shell.GoToAsync($"//{Routes.Main}");
                 }
@@ -160,7 +176,7 @@ public sealed class AppAccessCoordinator
     /// <summary>Shows or hides the lock screen to match <see cref="IUserLockService.IsLocked"/>; idempotent.</summary>
     private async Task SyncLockScreenAsync()
     {
-        if (_window is null)
+        if (_window is null || _shell is null)
         {
             return;
         }

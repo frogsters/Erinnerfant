@@ -38,6 +38,9 @@ public static class Routes
     /// <summary>Sub-page adding or editing one person (admin tier).</summary>
     public const string PersonEdit = "PersonEditPage";
 
+    /// <summary>Sub-page setting up the help button and the first emergency contact (admin tier).</summary>
+    public const string EmergencySettings = "EmergencySettingsPage";
+
     /// <summary>Feature packages and individual features switched per installation (admin tier).</summary>
     public const string FeatureSettings = "FeatureSettingsPage";
 

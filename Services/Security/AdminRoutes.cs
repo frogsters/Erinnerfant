@@ -11,6 +11,7 @@ public static class AdminRoutes
         Routes.Setup,
         Routes.SecuritySettings,
         Routes.PersonEdit,
+        Routes.EmergencySettings,
         Routes.FeatureSettings,
         Routes.Places,
         Routes.PlaceEdit,

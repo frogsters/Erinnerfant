@@ -1229,4 +1229,7 @@
   <data name="EmergencyAlertMessageWithName" xml:space="preserve">
     <value>{0} braucht Hilfe.</value>
   </data>
+  <data name="FeatureEmergencyHelpTitle" xml:space="preserve">
+    <value>Hilfe-Knopf mit Standort</value>
+  </data>
 </root>

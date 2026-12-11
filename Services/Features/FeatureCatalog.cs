@@ -16,7 +16,7 @@ public static class FeatureCatalog
         new FeaturePackageDefinition(
             FeaturePackageNames.Base,
             IsEnabledByDefault: true,
-            new[] { FeatureNames.DailyLog, FeatureNames.Appointments, FeatureNames.Lists, FeatureNames.VoiceInput }),
+            new[] { FeatureNames.DailyLog, FeatureNames.Appointments, FeatureNames.Lists, FeatureNames.VoiceInput, FeatureNames.EmergencyHelp }),
         new FeaturePackageDefinition(
             FeaturePackageNames.MemoryPlus,
             IsEnabledByDefault: true,

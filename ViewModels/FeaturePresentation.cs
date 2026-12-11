@@ -39,6 +39,7 @@ public static class FeaturePresentation
         FeatureNames.Appointments => AppResources.FeatureAppointmentsTitle,
         FeatureNames.Lists => AppResources.FeatureListsTitle,
         FeatureNames.VoiceInput => AppResources.FeatureVoiceInputTitle,
+        FeatureNames.EmergencyHelp => AppResources.FeatureEmergencyHelpTitle,
         FeatureNames.ListDiaryEvents => AppResources.FeatureListDiaryEventsTitle,
         FeatureNames.DeviceCalendar => AppResources.FeatureDeviceCalendarTitle,
         FeatureNames.CallLog => AppResources.FeatureCallLogTitle,

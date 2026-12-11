@@ -3618,5 +3618,14 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("EmergencyAlertMessageWithName", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hilfe-Knopf mit Standort.
+        /// </summary>
+        public static string FeatureEmergencyHelpTitle {
+            get {
+                return ResourceManager.GetString("FeatureEmergencyHelpTitle", resourceCulture);
+            }
+        }
     }
 }

@@ -18,6 +18,9 @@ public static class FeatureNames
     /// <summary>Speech input with the microphone button.</summary>
     public const string VoiceInput = "VoiceInput";
 
+    /// <summary>Red help button on the start page sending the position to the admin contacts.</summary>
+    public const string EmergencyHelp = "EmergencyHelp";
+
     /// <summary>
     /// Checked list entries become events of the diary. The key dates from the former spaced recall and stays,
     /// as it is stored; the recall feature itself ("Recall") was removed with issue #19.

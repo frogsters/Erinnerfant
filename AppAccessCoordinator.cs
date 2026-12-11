@@ -1,4 +1,5 @@
 using Erinnerfant.Services;
+using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
 using Erinnerfant.ViewModels;
@@ -11,13 +12,16 @@ namespace Erinnerfant;
 /// Enforces the two-tier security concept and the feature flags in the UI: blocks admin routes while
 /// the admin tier is locked and pages of disabled features, leaves such pages when they become
 /// unavailable, locks the admin tier when the app goes to the background and shows the optional
-/// user-tier lock screen on start and on return from the background.
+/// user-tier lock screen on start and on return from the background. It also opens the call note page
+/// requested by the "Worum ging es?" notification once the shell is shown and unlocked.
 /// </summary>
 public sealed class AppAccessCoordinator
 {
     private readonly IAdminSessionService _adminSession;
     private readonly IUserLockService _userLock;
     private readonly IFeatureFlagService _features;
+    private readonly ICallLogService _callLog;
+    private readonly IPendingCallNoteCoordinator _pendingCallNotes;
     private readonly IServiceProvider _services;
     private readonly ILogger<AppAccessCoordinator> _logger;
     private AppShell? _shell;
@@ -37,18 +41,23 @@ public sealed class AppAccessCoordinator
         IAdminSessionService adminSession,
         IUserLockService userLock,
         IFeatureFlagService features,
+        ICallLogService callLog,
+        IPendingCallNoteCoordinator pendingCallNotes,
         IServiceProvider services,
         ILogger<AppAccessCoordinator> logger)
     {
         _adminSession = adminSession;
         _userLock = userLock;
         _features = features;
+        _callLog = callLog;
+        _pendingCallNotes = pendingCallNotes;
         _services = services;
         _logger = logger;
 
         _adminSession.StateChanged += OnAdminSessionChanged;
         _userLock.StateChanged += OnUserLockChanged;
         _features.FlagsChanged += OnFlagsChanged;
+        _pendingCallNotes.CallNoteRequested += OnCallNoteRequested;
     }
 
     /// <summary>
@@ -98,7 +107,14 @@ public sealed class AppAccessCoordinator
             _logger.LogError(ex, "Checking the user lock failed; opening the app unlocked");
         }
 
-        await MainThread.InvokeOnMainThreadAsync(SyncLockScreenAsync);
+        // Never throws; keeps the background call check in line with the feature and the permission.
+        await _callLog.SyncMonitoringAsync();
+
+        await MainThread.InvokeOnMainThreadAsync(async () =>
+        {
+            await SyncLockScreenAsync();
+            await OpenPendingCallNoteAsync();
+        });
     }
 
     private void OnShellNavigating(object? sender, ShellNavigatingEventArgs e)
@@ -171,7 +187,65 @@ public sealed class AppAccessCoordinator
     }
 
     private void OnUserLockChanged(object? sender, EventArgs e) =>
-        MainThread.BeginInvokeOnMainThread(async () => await SyncLockScreenAsync());
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            await SyncLockScreenAsync();
+            await OpenPendingCallNoteAsync();
+        });
+
+    private void OnCallNoteRequested(object? sender, EventArgs e) =>
+        MainThread.BeginInvokeOnMainThread(async () => await OpenPendingCallNoteAsync());
+
+    /// <summary>
+    /// Opens the call note page requested by the notification, with voice input ready. The request
+    /// stays pending while the shell is not shown yet or the user tier is locked.
+    /// </summary>
+    private async Task OpenPendingCallNoteAsync()
+    {
+        if (_window is null || _shell is null || _window.Page != _shell || _userLock.IsLocked || !_pendingCallNotes.HasPending)
+        {
+            return;
+        }
+
+        if (!_shell.IsLoaded)
+        {
+            _shell.Loaded -= OnShellLoaded;
+            _shell.Loaded += OnShellLoaded;
+            return;
+        }
+
+        if (!_pendingCallNotes.TryTake(out var callRecordId))
+        {
+            return;
+        }
+
+        if (!_features.IsEnabled(FeatureNames.CallLog))
+        {
+            _logger.LogInformation("Call note {CallRecordId} not opened: the feature is disabled", callRecordId);
+            return;
+        }
+
+        try
+        {
+            await _shell.GoToAsync(
+                $"//{Routes.CallLog}/{Routes.CallNote}",
+                CallNoteViewModel.CreateParameters(callRecordId, startVoiceInput: true));
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Opening the note on call {CallRecordId} failed", callRecordId);
+        }
+    }
+
+    private async void OnShellLoaded(object? sender, EventArgs e)
+    {
+        if (_shell is not null)
+        {
+            _shell.Loaded -= OnShellLoaded;
+        }
+
+        await OpenPendingCallNoteAsync();
+    }
 
     /// <summary>Shows or hides the lock screen to match <see cref="IUserLockService.IsLocked"/>; idempotent.</summary>
     private async Task SyncLockScreenAsync()

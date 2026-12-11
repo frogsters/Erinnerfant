@@ -38,6 +38,13 @@ public static class MauiProgram
 #if DEBUG
         builder.Logging.AddDebug();
         builder.Logging.SetMinimumLevel(LogLevel.Debug);
+
+        // Fail fast on unresolvable constructor parameters and lifetime mismatches in the whole DI graph.
+        builder.ConfigureContainer(new DefaultServiceProviderFactory(new ServiceProviderOptions
+        {
+            ValidateOnBuild = true,
+            ValidateScopes = true
+        }));
 #endif
 
         // Services

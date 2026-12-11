@@ -2072,7 +2072,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to {0} telefoniert. Tippe hier und erzähle kurz, worum es ging..
+        ///   Looks up a localized string similar to Schön, dass ihr {0} telefoniert habt! Magst du kurz erzählen, worum es ging? Tippe einfach hier..
         /// </summary>
         public static string CallNotificationTextFormat {
             get {
@@ -6698,5 +6698,203 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("AdminDashboardChartDescriptionFormat", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Demo-Hinweis.
+        /// </summary>
+        public static string DemoHintTitle {
+            get {
+                return ResourceManager.GetString("DemoHintTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to So erscheinen Hinweise auf der Startseite – im Demo-Modus alle paar Sekunden..
+        /// </summary>
+        public static string DemoHintText1 {
+            get {
+                return ResourceManager.GetString("DemoHintText1", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf die drei Punkte für „Später“ oder „Schließen“..
+        /// </summary>
+        public static string DemoHintText2 {
+            get {
+                return ResourceManager.GetString("DemoHintText2", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Im Demo-Modus kommen und gehen Hinweise im Sekundentakt..
+        /// </summary>
+        public static string DemoHintText3 {
+            get {
+                return ResourceManager.GetString("DemoHintText3", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gespräch mit {0}.
+        /// </summary>
+        public static string CallNoteCardTitleFormat {
+            get {
+                return ResourceManager.GetString("CallNoteCardTitleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schön, dass ihr telefoniert habt! Magst du kurz notieren, worum es ging?.
+        /// </summary>
+        public static string CallNoteCardText {
+            get {
+                return ResourceManager.GetString("CallNoteCardText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf den Hinweis, dann kannst du einfach erzählen, worum es im Gespräch ging. Erinnerfant schreibt es für dich ins Tagebuch..
+        /// </summary>
+        public static string CallNoteCardDetail {
+            get {
+                return ResourceManager.GetString("CallNoteCardDetail", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerung nach Anrufen.
+        /// </summary>
+        public static string CallReminderChannelTitle {
+            get {
+                return ResourceManager.GetString("CallReminderChannelTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nach einem beendeten Anruf erinnert Erinnerfant freundlich daran, kurz zu notieren, worum es ging..
+        /// </summary>
+        public static string CallReminderChannelHint {
+            get {
+                return ResourceManager.GetString("CallReminderChannelHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigung und Hinweis-Karte.
+        /// </summary>
+        public static string CallReminderChannelBoth {
+            get {
+                return ResourceManager.GetString("CallReminderChannelBoth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur Android-Benachrichtigung.
+        /// </summary>
+        public static string CallReminderChannelNotification {
+            get {
+                return ResourceManager.GetString("CallReminderChannelNotification", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur Hinweis-Karte auf der Startseite.
+        /// </summary>
+        public static string CallReminderChannelCard {
+            get {
+                return ResourceManager.GetString("CallReminderChannelCard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startton (Elefantentröten).
+        /// </summary>
+        public static string ToneTestTitle {
+            get {
+                return ResourceManager.GetString("ToneTestTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jede Nachricht von Erinnerfant beginnt mit einem kurzen, warmen Elefantentröten. Stumm- und Nicht-stören-Modus des Geräts werden beachtet..
+        /// </summary>
+        public static string ToneTestHint {
+            get {
+                return ResourceManager.GetString("ToneTestHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ton testen.
+        /// </summary>
+        public static string ToneTestButton {
+            get {
+                return ResourceManager.GetString("ToneTestButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Elefantentröten wurde abgespielt..
+        /// </summary>
+        public static string ToneTestPlayed {
+            get {
+                return ResourceManager.GetString("ToneTestPlayed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Gerät ist stumm oder im Nicht-stören-Modus – der Ton bleibt still..
+        /// </summary>
+        public static string ToneTestSilenced {
+            get {
+                return ResourceManager.GetString("ToneTestSilenced", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf diesem Gerät gibt es keinen Startton..
+        /// </summary>
+        public static string ToneTestUnsupported {
+            get {
+                return ResourceManager.GetString("ToneTestUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Demo-Modus.
+        /// </summary>
+        public static string DemoModeTitle {
+            get {
+                return ResourceManager.GetString("DemoModeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur zum Testen und Vorführen: Fütterung, Stimmung, Besucher-Tiere und Hinweise laufen in Minuten und Sekunden statt in Stunden und Tagen. Echte Daten bleiben unverändert..
+        /// </summary>
+        public static string DemoModeHint {
+            get {
+                return ResourceManager.GetString("DemoModeHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Mein Standort: {1}.
+        /// </summary>
+        public static string EmergencySmsWithLocationFormat {
+            get {
+                return ResourceManager.GetString("EmergencySmsWithLocationFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Mein Standort konnte leider nicht ermittelt werden..
+        /// </summary>
+        public static string EmergencySmsWithoutLocationFormat {
+            get {
+                return ResourceManager.GetString("EmergencySmsWithoutLocationFormat", resourceCulture);
+            }
+        }
+
     }
 }

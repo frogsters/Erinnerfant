@@ -714,7 +714,7 @@
     <value>Telefonat mit {0}</value>
   </data>
   <data name="CallNotificationTextFormat" xml:space="preserve">
-    <value>{0} telefoniert. Tippe hier und erzähle kurz, worum es ging.</value>
+    <value>Schön, dass ihr {0} telefoniert habt! Magst du kurz erzählen, worum es ging? Tippe einfach hier.</value>
   </data>
   <data name="CallNoteAskButton" xml:space="preserve">
     <value>Worum ging es?</value>
@@ -2254,5 +2254,71 @@
   </data>
   <data name="AdminDashboardChartDescriptionFormat" xml:space="preserve">
     <value>Kurve {0}, {1}: Höchstwert {2}, Durchschnitt {3}</value>
+  </data>
+  <data name="DemoHintTitle" xml:space="preserve">
+    <value>Demo-Hinweis</value>
+  </data>
+  <data name="DemoHintText1" xml:space="preserve">
+    <value>So erscheinen Hinweise auf der Startseite – im Demo-Modus alle paar Sekunden.</value>
+  </data>
+  <data name="DemoHintText2" xml:space="preserve">
+    <value>Tippe auf die drei Punkte für „Später“ oder „Schließen“.</value>
+  </data>
+  <data name="DemoHintText3" xml:space="preserve">
+    <value>Im Demo-Modus kommen und gehen Hinweise im Sekundentakt.</value>
+  </data>
+  <data name="CallNoteCardTitleFormat" xml:space="preserve">
+    <value>Gespräch mit {0}</value>
+  </data>
+  <data name="CallNoteCardText" xml:space="preserve">
+    <value>Schön, dass ihr telefoniert habt! Magst du kurz notieren, worum es ging?</value>
+  </data>
+  <data name="CallNoteCardDetail" xml:space="preserve">
+    <value>Tippe auf den Hinweis, dann kannst du einfach erzählen, worum es im Gespräch ging. Erinnerfant schreibt es für dich ins Tagebuch.</value>
+  </data>
+  <data name="CallReminderChannelTitle" xml:space="preserve">
+    <value>Erinnerung nach Anrufen</value>
+  </data>
+  <data name="CallReminderChannelHint" xml:space="preserve">
+    <value>Nach einem beendeten Anruf erinnert Erinnerfant freundlich daran, kurz zu notieren, worum es ging.</value>
+  </data>
+  <data name="CallReminderChannelBoth" xml:space="preserve">
+    <value>Benachrichtigung und Hinweis-Karte</value>
+  </data>
+  <data name="CallReminderChannelNotification" xml:space="preserve">
+    <value>Nur Android-Benachrichtigung</value>
+  </data>
+  <data name="CallReminderChannelCard" xml:space="preserve">
+    <value>Nur Hinweis-Karte auf der Startseite</value>
+  </data>
+  <data name="ToneTestTitle" xml:space="preserve">
+    <value>Startton (Elefantentröten)</value>
+  </data>
+  <data name="ToneTestHint" xml:space="preserve">
+    <value>Jede Nachricht von Erinnerfant beginnt mit einem kurzen, warmen Elefantentröten. Stumm- und Nicht-stören-Modus des Geräts werden beachtet.</value>
+  </data>
+  <data name="ToneTestButton" xml:space="preserve">
+    <value>Ton testen</value>
+  </data>
+  <data name="ToneTestPlayed" xml:space="preserve">
+    <value>Das Elefantentröten wurde abgespielt.</value>
+  </data>
+  <data name="ToneTestSilenced" xml:space="preserve">
+    <value>Das Gerät ist stumm oder im Nicht-stören-Modus – der Ton bleibt still.</value>
+  </data>
+  <data name="ToneTestUnsupported" xml:space="preserve">
+    <value>Auf diesem Gerät gibt es keinen Startton.</value>
+  </data>
+  <data name="DemoModeTitle" xml:space="preserve">
+    <value>Demo-Modus</value>
+  </data>
+  <data name="DemoModeHint" xml:space="preserve">
+    <value>Nur zum Testen und Vorführen: Fütterung, Stimmung, Besucher-Tiere und Hinweise laufen in Minuten und Sekunden statt in Stunden und Tagen. Echte Daten bleiben unverändert.</value>
+  </data>
+  <data name="EmergencySmsWithLocationFormat" xml:space="preserve">
+    <value>{0} Mein Standort: {1}</value>
+  </data>
+  <data name="EmergencySmsWithoutLocationFormat" xml:space="preserve">
+    <value>{0} Mein Standort konnte leider nicht ermittelt werden.</value>
   </data>
 </root>

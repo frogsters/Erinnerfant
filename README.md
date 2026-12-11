@@ -12,6 +12,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - Upcoming appointments from the device calendar (Android) plus locally stored ones
 - Simple lists (shopping, packing, tasks, errands, medications, other): add entries by text or voice, check them off with a large check mark; while typing, up to five suggestions from earlier entries (also of finished lists) can be added with one tap; checked entries stay visible (struck through) until the list is finished. Finished lists are hidden, never deleted. Every checked entry becomes an event for spaced recall ("Einkauf: Milch erledigt").
 - Notes on phone calls ("Anrufe"): on Android a background check notices a finished call and asks "Worum ging es?" in a notification; tapping it opens the note page with voice input ready. On iOS, and whenever the call log is not available, calls are entered manually with a contact. Every note becomes an event for spaced recall (see [Calls](#calls))
+- Places ("Orte", Android): the caregiver enters important places by hand; an optional background location tracking (off by default, always visible while running) learns frequently visited places and suggests them, detects car trips by Bluetooth or speed and keeps raw data for 12, 24 or 36 months (see [Places](#places))
 - Senior-friendly UI: flyout menu, compact cards with touch targets of at least 48 dp, calm design
 - Settings: theme (light/dark/system), contrast (device/normal/high, WCAG AA/AAA), colors (Material You or Erinnerfant blue, Android 12+) and text size (small/normal/large/extra large), applied live and saved
 - Android 11+ UI: Material You dynamic colors with guaranteed WCAG contrast, edge-to-edge layout, respect for the system font size and high contrast, predictive back gesture (see [Appearance and Accessibility](#appearance-and-accessibility))
@@ -76,9 +77,9 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 
 | Folder | Purpose |
 |--------|---------|
-| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`) |
-| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository` |
-| `Services/` | App services behind interfaces (lists, calls, recall, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
+| `Models/` | Domain entities (`Person`, `PersonRole`, `Event`, `Appointment`, `RecallTask`, `List`, `ListItem`, `ListType`, `FeaturePackage`, `FeatureFlag`, `CallRecord`, `CallLogEntry`, `CallDirection`, `ListItemTextUsage`, `Place`, `LocationSample`, `LocationCluster`, `PlaceVisit`, `DriveTrip`, `PlaceTrackingSettings`) |
+| `Data/` | Persistence: `ISqliteConnectionProvider` (one connection, creates/upgrades all tables), `IDatabaseService`, `IPersonRepository`, `IListRepository`, `IFeatureFlagRepository`, `ICallRecordRepository`, `IPlaceRepository`, `ILocationHistoryRepository`, `IPlaceTrackingSettingsStore` |
+| `Services/` | App services behind interfaces (lists, calls, places, recall, security, feature flags, AI, network, speech, calendar, theming, system accessibility, navigation, dialogs, routes); MAUI-bound implementations sit in `Maui/` subfolders |
 | `ViewModels/` | MVVM logic; all derive from `ViewModelBase` (busy state, error handling) |
 | `Views/` | XAML pages, no logic beyond binding |
 | `Resources/Strings/` | `AppResources.resx` – all German UI texts |
@@ -86,10 +87,10 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 | `Resources/Themes/` | Four palettes (light/dark × normal/high contrast) and base font sizes, swapped at runtime by `ThemeService`; the normal-contrast palettes are the fallback for Material You colors |
 | `Resources/Fonts/` | Material Icons (Outlined, Apache-2.0, see `licenses/`) |
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
-| `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `MicrophoneIconButton`) |
+| `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `MicrophoneIconButton`, `TrackingStatusBanner`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
-| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job); iOS/Mac Catalyst unverified |
-| `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check in sync |
+| `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor); iOS/Mac Catalyst unverified |
+| `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check and the location tracking in sync |
 | `tools/` | `android-smoke-test.sh`: installs and cold-starts an APK and fails on a crash |
 
 ## Conventions
@@ -144,13 +145,29 @@ Notes on phone calls as memory aids ([#10](https://github.com/frogsters/Erinnerf
 - Notification tap → `MainActivity` (intent action `CallNoteLaunch.Action` with the call id) → `IPendingCallNoteCoordinator` → `AppAccessCoordinator` opens `//CallLogPage/CallNotePage` with voice input started, but only once the shell is shown, the user tier is unlocked and the feature is on. Nothing of this runs in the `App` constructor (#16).
 - Permissions are requested on the "Anrufe" page with one button (`ICallPermissionService`). Every path checks them again and exits quietly without them: the background job does nothing, the page offers manual entry. Switching the feature off cancels the background jobs and hides the page. Note for a later Play Store release: `READ_CALL_LOG` is a restricted permission that needs a declaration in the Play Console.
 
+## Places
+
+Places as the basis for later memory aids ([#14](https://github.com/frogsters/Erinnerfant/issues/14)), behind the feature `Places` in the `Family` package. This step only collects data; quizzes, recall events from places and the evaluation of driving behavior follow in later issues.
+
+- **One place type:** `Place` with `PlaceSource` (`Manual`, `AutoDetected`, `Vehicle`) and `PlaceStatus` (`Active`, `Suggested`, `Dismissed`), name, optional address, symbol (`PlaceIcon`) and radius. The vehicle is a place without coordinates and with an optional Bluetooth device; there is one vehicle per installation.
+- **Admin page "Orte"** (`PlacesPage`, `PlaceEditPage`, both in `AdminRoutes` and mapped to `Places` in `FeatureRoutes`): tracking switch with permission flow, retention, suggestions (**Behalten**, **Umbenennen**, **Löschen**), stored places, vehicle. Manual places get name, address (search via the platform geocoder) or the current position, radius (50–500 m) and symbol. Automatically detected places can only be renamed; no coordinate input. `IPlaceService` holds these use cases.
+- **Tracking** (`IPlaceTrackingService`, MAUI-free): runs only while the feature is on, the per-installation switch is on (`PlaceTrackingSettings` in SQLite, so it is not restored from a backup; off by default) and background location is granted. Otherwise the status is `Off`, `PermissionMissing` or `Unsupported`. `AppAccessCoordinator` syncs it on start and on return from the background; the admin page syncs after every change.
+- **Platform abstraction:** `ILocationTrackingPlatformService`, `ILocationPermissionService`, `IBluetoothVehicleMonitor`, `IPlaceGeocoder`, `ICurrentLocationProvider`. Android: `LocationTrackingForegroundService` (foreground service of type `location`, `LocationManager` with the fused provider on Android 12+, otherwise GPS/network; sticky, resumes the tracking after the system restarted it) with the low-importance notification "Ortung ist eingeschaltet"; `AndroidBluetoothVehicleMonitor` listens to ACL connect/disconnect broadcasts. Other platforms register no-op `Unsupported*` services.
+- **Adaptive intervals** (`AdaptiveTrackingPolicy`): standing still → `Standby` (every 5 min, 50 m, low power); walking → `Moving` (30 s, 15 m, balanced); in a trip → `Driving` (15 s, 25 m, high accuracy). `MotionClassifier` decides from the positions of the last three minutes.
+- **Indicator:** `TrackingStatusBanner` shows the state and the power mode (battery saver, on foot, car) on the start page while tracking and always on the places page; Android additionally shows the permanent notification.
+- **Permissions (Android 11+):** first fine/coarse location while in use, then, after a German explanation, background location on the system settings page ("Immer zulassen"); on Android 12+ `BLUETOOTH_CONNECT` for the vehicle's device. The manifest declares `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION`, `BLUETOOTH` (up to API 30) and `BLUETOOTH_CONNECT`.
+- **Place detection:** raw positions are stored as `LocationSample`s. `StayDetector` finds stays of at least 10 minutes within 100 m; `PlaceLearningService` merges them into `LocationCluster`s (100 m) and records `PlaceVisit`s. A stay inside an existing place counts for it; from the 3rd visit of an unknown cluster an `AutoDetected`/`Suggested` place is created and named by reverse geocoding (`PlaceLabelBuilder`: point of interest, street, district or city), offline "Häufiger Ort 1, 2, …". Deleting a suggestion marks it `Dismissed` and suppresses its cluster, so the area is never suggested again; manual places and the vehicle are deleted, their visits are kept.
+- **Vehicle detection:** a Bluetooth connection to the vehicle's device starts a trip at once; without a device a trip starts after sustained speed above about 22 km/h on a mostly straight track (`TripDetector`) and ends after three minutes without driving. `DriveTrip`s and their samples are stored raw and are not evaluated yet; a finished trip counts as a visit of the vehicle.
+- **Retention:** `RawDataRetentionService` deletes trips and their samples after 12, 24 (default) or 36 months, checked at most once a day; places, clusters and visits are condensed data and are kept.
+- Known limits: the tracking does not restart after a device reboot until the app is opened; a Bluetooth device that is already connected when the tracking starts is only noticed at its next connection. For a Play Store release, background location needs a declaration in the Play Console.
+
 ## Security
 
 Two tiers keep the daily use by the senior apart from the administration by family members or caregivers ([#13](https://github.com/frogsters/Erinnerfant/issues/13), [#12](https://github.com/frogsters/Erinnerfant/issues/12)):
 
 | | User tier (senior) | Admin tier (caregiver) |
 |---|---|---|
-| Sees | Start, Protokoll, Erinnern, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN |
+| Sees | Start, Protokoll, Erinnern, Termine, Listen, Anrufe | additionally Einstellungen, Einrichten, Sicherheit & PIN, Orte, Funktionen |
 | Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
 | Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
 | Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
@@ -171,13 +188,13 @@ Feature activation per installation ([#15](https://github.com/frogsters/Erinnerf
   |---------|----------|---------|
   | `Base` (Basis) | `DailyLog`, `Appointments`, `Lists`, `VoiceInput` | on |
   | `MemoryPlus` (Gedächtnis-Plus) | `Recall`, `ListRecallEvents` | on |
-  | `Family` (Familie) | `DeviceCalendar`, `CallLog` | on |
+  | `Family` (Familie) | `DeviceCalendar`, `CallLog`, `Places` | on |
   | `AiHelper` (KI-Helfer) | `AiGenerateQuestions`, `AiSimplifyText`, `AiImproveSpeech`, `AiOcr` | **off** |
 
 - `FeaturePackage` (`Id`, unique `Name`, `IsEnabled`, `Features`) and `FeatureFlag` (`Id`, unique `Name`, `IsEnabled`, `PackageId`) are SQLite tables, added to existing databases on first start. On every start `FeatureFlagService.InitializeAsync` adds missing catalog entries with their defaults and keeps the admin's earlier choices.
 - `IFeatureFlagService.IsEnabled(featureName)` is synchronous and served from an in-memory snapshot, so view models and XAML can ask it on the UI thread; until the stored switches are loaded the catalog defaults apply. A feature is enabled when its flag is on, its package is on and the installation is entitled to the package. Unknown features are disabled. `FlagsChanged` lets menu, start page and route guard react immediately.
 - `SetPackageEnabledAsync` switches a package together with all its features; `SetFeatureEnabledAsync` switches a single feature. Both are used by the admin-only page **Funktionen** (`FeatureSettingsPage`, listed in `AdminRoutes`).
-- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `CallLog` in `CallLogService` and the background job, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
+- `FeatureRoutes` maps pages to features. The menu and the start page hide pages of disabled features, `AppAccessCoordinator` blocks navigation to them and leaves them when their feature is switched off. Services check their own features (`ListRecallEvents` in `ListService`, `DeviceCalendar` in `CalendarService`, `CallLog` in `CallLogService` and the background job, `Places` in `PlaceTrackingService`, `VoiceInput` in `VoiceInputViewModel`). Switching a feature off only hides it; stored data is kept.
 - `IPackageEntitlementProvider` is the licensing hook per package. The MVP's `LocalPackageEntitlementProvider` entitles everything; a later license key or monthly flat-rate subscription (planned for `AiHelper`, no per-token billing) only needs a new implementation, no change in callers.
 - New features: add a constant to `FeatureNames`, put it into a package in `FeatureCatalog`, add its German name to `FeaturePresentation` / `AppResources.resx` and, for pages, map the route in `FeatureRoutes`.
 
@@ -197,4 +214,4 @@ The AI helpers live in `Services/Ai/` and are prepared, not yet active:
 
 ## Roadmap
 
-Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).
+Planned work is tracked in the [GitHub issues](https://github.com/frogsters/Erinnerfant/issues). Next up: contact groups ([#18](https://github.com/frogsters/Erinnerfant/issues/18)) and the diary ([#19](https://github.com/frogsters/Erinnerfant/issues/19)), memory aids built on the collected places, the `ScheduledItem` module for recurring items such as medication times and daily routines, and building and verifying the iOS app on a Mac incl. EventKit calendar access (#6). Later features are listed in [CONCEPT.md](CONCEPT.md).

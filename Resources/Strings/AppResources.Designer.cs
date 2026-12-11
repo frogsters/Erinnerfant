@@ -1935,5 +1935,50 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("FeatureCallLogTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unbekannte Nummer.
+        /// </summary>
+        public static string CallUnknownCaller {
+            get {
+                return ResourceManager.GetString("CallUnknownCaller", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonat mit {0}: {1}.
+        /// </summary>
+        public static string CallEventTitleFormat {
+            get {
+                return ResourceManager.GetString("CallEventTitleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to unter 1 Minute.
+        /// </summary>
+        public static string CallDurationUnderOneMinute {
+            get {
+                return ResourceManager.GetString("CallDurationUnderOneMinute", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Minute.
+        /// </summary>
+        public static string CallDurationOneMinute {
+            get {
+                return ResourceManager.GetString("CallDurationOneMinute", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Minuten.
+        /// </summary>
+        public static string CallDurationMinutesFormat {
+            get {
+                return ResourceManager.GetString("CallDurationMinutesFormat", resourceCulture);
+            }
+        }
     }
 }

@@ -668,4 +668,19 @@
   <data name="FeatureCallLogTitle" xml:space="preserve">
     <value>Notizen zu Telefonaten</value>
   </data>
+  <data name="CallUnknownCaller" xml:space="preserve">
+    <value>Unbekannte Nummer</value>
+  </data>
+  <data name="CallEventTitleFormat" xml:space="preserve">
+    <value>Telefonat mit {0}: {1}</value>
+  </data>
+  <data name="CallDurationUnderOneMinute" xml:space="preserve">
+    <value>unter 1 Minute</value>
+  </data>
+  <data name="CallDurationOneMinute" xml:space="preserve">
+    <value>1 Minute</value>
+  </data>
+  <data name="CallDurationMinutesFormat" xml:space="preserve">
+    <value>{0} Minuten</value>
+  </data>
 </root>

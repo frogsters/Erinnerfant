@@ -72,6 +72,13 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Fehlen Fotos, springen zehn mitgelieferte Landschaftsbilder (1024 px) bzw. zehn gezeichnete Comic-Figuren mit erfundenen Namen (Hugo, Frieda, Otto …) ein; echte Fotos haben immer Vorrang, Comic-Figuren nie im Bilder-Puzzle
    - Von der Familie geschickte Fotos folgen in einer späteren Version
 
+11. **„Finde Hugo“** (#28)
+   - Kontaktkarten (echte Kontaktfotos, aufgefüllt mit den Comic-Figuren) liegen offen auf dem Spieltisch und werden eingeprägt; danach werden sie verdeckt und die genannte Person wird wiedergefunden – in höheren Stufen alle zwei oder drei Karten dieser Person
+   - 20 feste Stufen von 2×2 über 2×3, 3×3, 3×4, 4×4 und 4×5 bis 5×5 Karten
+   - Stufen 1–5: händisches Umdrehen mit „Karten umdrehen“, ganz ohne Zeitlimit; ab Stufe 6 drehen sich die Karten nach einer ruhigen Vorschau (12–18 Sekunden) von selbst um
+   - Richtig aufgedeckt: grüner Rahmen mit Haken, andere Person: roter Rahmen mit Kreuz; danach liegen alle Karten offen, mit „Nächste Stufe“, „Nochmal“ und „Zurück“
+   - Punkte für das Kurzzeitgedächtnis: Treffsicherheit (80 %) und Suchzeit (20 %); „Wer spielt?“, Vorlesen, Weiterspielen und Bestleistung wie bei allen Spielen
+
 ### Nicht im MVP
 - Spiele und Quizzes
 - Einkaufslisten

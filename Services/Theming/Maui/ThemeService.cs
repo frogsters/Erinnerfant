@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Theming.Maui;
 
 /// <summary>
-/// Applies theme, contrast, Material You colors and text size by swapping resource dictionaries at runtime.
+/// Applies theme, contrast, Material You colors, text size and the matching spacing by swapping resource dictionaries at runtime.
 /// Styles reference the swapped keys through <c>DynamicResource</c>, so no restart is needed.
 /// </summary>
 /// <remarks>
@@ -82,20 +82,6 @@ public sealed class ThemeService : IThemeService
         _ => new DarkHighPalette()
     };
 
-    private static ResourceDictionary CreateScaledSizes(double factor)
-    {
-        var scaled = new ResourceDictionary();
-        foreach (var (key, value) in new Sizes())
-        {
-            if (value is double size)
-            {
-                scaled[key] = Math.Round(size * factor);
-            }
-        }
-
-        return scaled;
-    }
-
     private static void Replace(ICollection<ResourceDictionary> dictionaries, ref ResourceDictionary? current, ResourceDictionary next)
     {
         if (current is not null)
@@ -134,20 +120,22 @@ public sealed class ThemeService : IThemeService
             var palette = CreatePalette(inputs.Palette);
             var colors = ApplyDynamicColors(palette, inputs);
             var fontScale = ThemeResolver.GetEffectiveFontScale(settings.TextScale, inputs.Accessibility.FontScale);
+            var spacingScale = SizeScaler.GetSpacingScale(settings.TextScale);
 
             var dictionaries = app.Resources.MergedDictionaries;
             Replace(dictionaries, ref _palette, palette);
-            Replace(dictionaries, ref _sizes, CreateScaledSizes(fontScale));
+            Replace(dictionaries, ref _sizes, ScaledResources.Create(fontScale, spacingScale));
             _applied = inputs;
 
             _systemBars.Apply(new SystemBarAppearance(colors.PageBackground, ThemeResolver.IsDark(inputs.Palette)));
             _logger.LogInformation(
-                "Applied palette {Palette} (dynamic colors: {Dynamic}) with text scale {Scale} ({Factor:F2} at system font scale {SystemScale:F2})",
+                "Applied palette {Palette} (dynamic colors: {Dynamic}) with text scale {Scale} ({Factor:F2} at system font scale {SystemScale:F2}, spacing {SpacingFactor:F2})",
                 inputs.Palette,
                 inputs.Seed is not null,
                 settings.TextScale,
                 fontScale,
-                inputs.Accessibility.FontScale);
+                inputs.Accessibility.FontScale,
+                spacingScale);
         }
         catch (Exception ex)
         {

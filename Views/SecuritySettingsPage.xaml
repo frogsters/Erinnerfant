@@ -19,7 +19,7 @@
 
             <!-- Admin PIN -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
                     <Label Style="{StaticResource SubheadlineLabel}"
                            SemanticProperties.HeadingLevel="Level2"
                            Text="{x:Static strings:AppResources.SecurityAdminPinTitle}" />
@@ -33,7 +33,7 @@
 
             <!-- User PIN -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
                     <Label Style="{StaticResource SubheadlineLabel}"
                            SemanticProperties.HeadingLevel="Level2"
                            Text="{x:Static strings:AppResources.SecurityUserPinTitle}" />
@@ -51,8 +51,8 @@
 
             <!-- Biometrics (user tier only) -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{x:Static res:Icons.Fingerprint}" />
                         <Label Grid.Column="1"
@@ -72,8 +72,8 @@
             <!-- Help button: who is notified and who is called -->
             <Border Style="{StaticResource CardBorder}"
                     IsVisible="{Binding IsEmergencyHelpAvailable}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{x:Static res:Icons.Emergency}" />
                         <Label Grid.Column="1"
@@ -104,7 +104,7 @@
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Command="{Binding OpenCommand}" />
                             </Border.GestureRecognizers>
-                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
                                 <Label Style="{StaticResource IconLabel}"
                                        Text="{x:Static res:Icons.Setup}" />
                                 <VerticalStackLayout Grid.Column="1"

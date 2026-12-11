@@ -19,7 +19,7 @@
 
             <!-- Compact microphone inside the input, so the save button stays the leading action. -->
             <Border Style="{StaticResource InputBorder}">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingS}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
                     <Editor Text="{Binding EventText}"
                             Placeholder="{x:Static strings:AppResources.LogEventPlaceholder}" />
                     <controls:MicrophoneIconButton Grid.Column="1"

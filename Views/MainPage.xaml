@@ -24,7 +24,7 @@
                                  IsVisible="{Binding IsLogEventAvailable}" />
 
             <!-- Red help button: a tap starts a short undo countdown, then the position goes to all admin contacts -->
-            <VerticalStackLayout Spacing="{StaticResource SpacingM}"
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
                                  IsVisible="{Binding IsEmergencyHelpAvailable}">
                 <Button Style="{StaticResource EmergencyButton}"
                         Text="{x:Static strings:AppResources.MainHelpButton}"
@@ -46,7 +46,7 @@
                         StrokeThickness="2"
                         IsVisible="{Binding EmergencyHelp.IsCountingDown}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                         Spacing="{StaticResource SpacingM}">
+                                         Spacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource SubheadlineLabel}"
                                Text="{Binding EmergencyHelp.CountdownText}"
                                SemanticProperties.Description="{Binding EmergencyHelp.CountdownText}" />
@@ -60,7 +60,7 @@
 
                 <Border Style="{StaticResource CardBorder}"
                         IsVisible="{Binding EmergencyHelp.IsSending}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <ActivityIndicator IsRunning="{Binding EmergencyHelp.IsSending}"
                                            Color="{DynamicResource Primary}" />
                         <Label Grid.Column="1"
@@ -74,8 +74,8 @@
                 <Border Style="{StaticResource CardBorder}"
                         IsVisible="{Binding EmergencyHelp.HasConfirmation}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                         Spacing="{StaticResource SpacingSM}">
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                                         Spacing="{DynamicResource SpacingSM}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                             <Label Style="{StaticResource IconLabel}"
                                    Text="{x:Static res:Icons.CheckCircle}"
                                    IsVisible="{Binding EmergencyHelp.IsSent}" />
@@ -98,7 +98,7 @@
             <!-- Gentle call reminder of the contact groups -->
             <Border Style="{StaticResource CardBorder}"
                     IsVisible="{Binding HasContactReminder}">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                     <Label Style="{StaticResource IconLabel}"
                            Text="{x:Static res:Icons.Call}" />
                     <Label Grid.Column="1"
@@ -109,14 +109,14 @@
             </Border>
 
             <!-- Diary timeline: one read-only day, browsed with the arrows or by swiping -->
-            <VerticalStackLayout Spacing="{StaticResource SpacingM}"
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
                                  BackgroundColor="Transparent">
                 <VerticalStackLayout.GestureRecognizers>
                     <SwipeGestureRecognizer Direction="Left" Command="{Binding Timeline.NextDayCommand}" />
                     <SwipeGestureRecognizer Direction="Right" Command="{Binding Timeline.PreviousDayCommand}" />
                 </VerticalStackLayout.GestureRecognizers>
 
-                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpacingSM}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
                     <Button Style="{StaticResource IconButton}"
                             Text="{x:Static res:Icons.ChevronLeft}"
                             Command="{Binding Timeline.PreviousDayCommand}"
@@ -159,7 +159,7 @@
                         <DataTemplate x:DataType="vm:DiaryEntryViewModel">
                             <Border Style="{StaticResource DiaryEntryBorder}"
                                     SemanticProperties.Description="{Binding AccessibleText}">
-                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{StaticResource SpacingSM}">
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
                                     <Label Style="{StaticResource CardTitleLabel}"
                                            VerticalOptions="Center"
                                            Text="{Binding TimeText}"
@@ -201,7 +201,7 @@
                                              BindableLayout.ItemsSource="{Binding Timeline.YesterdayPreview}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:DiaryEntryViewModel">
-                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingSM}">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
                                         <Label Style="{StaticResource CardDetailLabel}"
                                                Text="{Binding TimeText}"
                                                IsVisible="{Binding HasTime}" />

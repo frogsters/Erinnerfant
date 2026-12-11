@@ -1,0 +1,45 @@
+using Erinnerfant.Resources.Themes;
+
+namespace Erinnerfant.Services.Theming.Maui;
+
+/// <summary>
+/// Builds the font size and spacing resources of one text size tier from <see cref="Sizes"/> and <see cref="Spacing"/>.
+/// </summary>
+internal static class ScaledResources
+{
+    /// <summary>Creates a dictionary with every font size scaled by <paramref name="fontScale"/> and every spacing value by <paramref name="spacingScale"/>.</summary>
+    public static ResourceDictionary Create(double fontScale, double spacingScale)
+    {
+        var scaled = new ResourceDictionary();
+        AddTo(scaled, fontScale, spacingScale);
+        return scaled;
+    }
+
+    /// <summary>Adds every font size scaled by <paramref name="fontScale"/> and every spacing value by <paramref name="spacingScale"/> to <paramref name="target"/>.</summary>
+    public static void AddTo(ResourceDictionary target, double fontScale, double spacingScale)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+
+        foreach (var (key, value) in new Sizes())
+        {
+            if (value is double size)
+            {
+                target[key] = SizeScaler.ScaleFontSize(size, fontScale);
+            }
+        }
+
+        foreach (var (key, value) in new Spacing())
+        {
+            target[key] = value switch
+            {
+                double spacing => SizeScaler.ScaleSpacing(spacing, spacingScale),
+                Thickness thickness => new Thickness(
+                    SizeScaler.ScaleSpacing(thickness.Left, spacingScale),
+                    SizeScaler.ScaleSpacing(thickness.Top, spacingScale),
+                    SizeScaler.ScaleSpacing(thickness.Right, spacingScale),
+                    SizeScaler.ScaleSpacing(thickness.Bottom, spacingScale)),
+                _ => value
+            };
+        }
+    }
+}

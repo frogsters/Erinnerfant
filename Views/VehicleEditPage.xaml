@@ -20,7 +20,7 @@
             </Border>
 
             <!-- Bluetooth device of the vehicle -->
-            <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"
                        Text="{Binding BluetoothGroup.Title}" />

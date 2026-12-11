@@ -20,7 +20,7 @@
 
             <Border Style="{StaticResource CardBorder}"
                     IsVisible="{Binding IsInactive}">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                     <Label Style="{StaticResource IconLabel}"
                            Text="{x:Static res:Icons.PersonOff}" />
                     <VerticalStackLayout Grid.Column="1"
@@ -35,8 +35,8 @@
 
             <!-- Numbers and e-mail address from the address book -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingSM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{x:Static res:Icons.Call}" />
                         <Label Grid.Column="1"
@@ -64,7 +64,7 @@
                    Text="{Binding ImportanceChoices.Title}" />
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{Binding ImportanceChoices.Hint}" />
-            <HorizontalStackLayout Spacing="{StaticResource SpacingSM}"
+            <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
                                    BindableLayout.ItemsSource="{Binding ImportanceChoices.Options}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:ChoiceOptionViewModel">

@@ -21,7 +21,7 @@
                         <Setter Property="Opacity" Value="0.6" />
                     </DataTrigger>
                 </Border.Triggers>
-                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingM}">
                     <Label Style="{StaticResource IconLabel}"
                            Text="{Binding Glyph}" />
                     <VerticalStackLayout Grid.Column="1"
@@ -56,8 +56,8 @@
 
             <!-- Address book sync and permission -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{x:Static res:Icons.Contacts}" />
                         <Label Grid.Column="1"
@@ -81,11 +81,11 @@
             </Border>
 
             <!-- Family, friends and acquaintances -->
-            <VerticalStackLayout Spacing="{StaticResource SpacingM}"
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
                                  BindableLayout.ItemsSource="{Binding Sections}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:ContactGroupSectionViewModel">
-                        <VerticalStackLayout Spacing="{StaticResource SpacingSM}">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
                             <Label Style="{StaticResource SubheadlineLabel}"
                                    SemanticProperties.HeadingLevel="Level2"
                                    Text="{Binding Title}" />

@@ -25,7 +25,7 @@
             </VerticalStackLayout>
 
             <HorizontalStackLayout HorizontalOptions="Center"
-                                   Spacing="{StaticResource SpacingL}"
+                                   Spacing="{DynamicResource SpacingL}"
                                    SemanticProperties.Description="{Binding ProgressDescription}"
                                    BindableLayout.ItemsSource="{Binding Dots}">
                 <BindableLayout.ItemTemplate>
@@ -50,8 +50,8 @@
 
             <Grid ColumnDefinitions="*,*,*"
                   RowDefinitions="Auto,Auto,Auto,Auto"
-                  ColumnSpacing="{StaticResource SpacingM}"
-                  RowSpacing="{StaticResource SpacingM}">
+                  ColumnSpacing="{DynamicResource SpacingM}"
+                  RowSpacing="{DynamicResource SpacingM}">
                 <Button Grid.Row="0" Grid.Column="0" Style="{StaticResource PinKeyButton}" Text="1" Command="{Binding EnterDigitCommand}" CommandParameter="1" />
                 <Button Grid.Row="0" Grid.Column="1" Style="{StaticResource PinKeyButton}" Text="2" Command="{Binding EnterDigitCommand}" CommandParameter="2" />
                 <Button Grid.Row="0" Grid.Column="2" Style="{StaticResource PinKeyButton}" Text="3" Command="{Binding EnterDigitCommand}" CommandParameter="3" />

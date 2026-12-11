@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="Erinnerfant.Resources.Themes.Spacing">
+
+    <!--
+        Base spacing at "Normal" text size; ThemeService scales every value proportionally with the text size,
+        so smaller text also brings the layout closer together. Always reference these keys with DynamicResource.
+        Touch target sizes are not part of this dictionary and never shrink.
+    -->
+    <x:Double x:Key="SpacingXS">4</x:Double>
+    <x:Double x:Key="SpacingS">8</x:Double>
+    <x:Double x:Key="SpacingSM">12</x:Double>
+    <x:Double x:Key="SpacingM">16</x:Double>
+    <x:Double x:Key="SpacingL">24</x:Double>
+    <x:Double x:Key="SpacingXL">32</x:Double>
+    <Thickness x:Key="PagePadding">16,12,16,24</Thickness>
+    <Thickness x:Key="CardPadding">16</Thickness>
+    <Thickness x:Key="ListItemPadding">12,6</Thickness>
+    <Thickness x:Key="DiaryEntryPadding">12,10</Thickness>
+    <Thickness x:Key="OptionPadding">16,6</Thickness>
+    <Thickness x:Key="InputPadding">16,4</Thickness>
+    <Thickness x:Key="ButtonPadding">20,10</Thickness>
+
+</ResourceDictionary>

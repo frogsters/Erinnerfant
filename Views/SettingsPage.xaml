@@ -21,11 +21,11 @@
                    Text="{Binding SystemFontHint}"
                    IsVisible="{Binding HasSystemFontHint}" />
 
-            <VerticalStackLayout Spacing="{StaticResource SpacingL}"
+            <VerticalStackLayout Spacing="{DynamicResource SpacingL}"
                                  BindableLayout.ItemsSource="{Binding Groups}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:ChoiceGroupViewModel">
-                        <VerticalStackLayout Spacing="{StaticResource SpacingS}">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                             <Label Style="{StaticResource SubheadlineLabel}"
                                    SemanticProperties.HeadingLevel="Level2"
                                    Text="{Binding Title}" />

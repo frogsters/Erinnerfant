@@ -25,7 +25,7 @@
                     </DataTrigger>
                 </Border.Triggers>
 
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}" VerticalOptions="Center">
                         <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}">
                             <Label.Triggers>
@@ -66,7 +66,7 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:FeaturePackageViewModel">
                         <Border Style="{StaticResource CardBorder}">
-                            <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                            <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
                                 <Label Style="{StaticResource SubheadlineLabel}"
                                        SemanticProperties.HeadingLevel="Level2"
                                        Text="{Binding Title}" />

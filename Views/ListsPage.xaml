@@ -38,7 +38,7 @@
                                 <TapGestureRecognizer Command="{Binding OpenCommand}" />
                             </Border.GestureRecognizers>
 
-                            <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                            <Grid ColumnDefinitions="48,*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
                                 <Label Style="{StaticResource IconLabel}"
                                        Text="{Binding Glyph}" />
                                 <VerticalStackLayout Grid.Column="1"

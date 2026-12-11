@@ -15,7 +15,7 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <Grid ColumnDefinitions="48,*" ColumnSpacing="{StaticResource SpacingM}">
+            <Grid ColumnDefinitions="48,*" ColumnSpacing="{DynamicResource SpacingM}">
                 <Label Style="{StaticResource IconLabel}"
                        Text="{Binding TypeGlyph}" />
                 <VerticalStackLayout Grid.Column="1"
@@ -33,7 +33,7 @@
                 <Label Text="{Binding StatusMessage}" />
 
                 <Border Style="{StaticResource InputBorder}">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingS}">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
                         <Entry Text="{Binding NewItemText}"
                                Placeholder="{x:Static strings:AppResources.ListDetailAddPlaceholder}"
                                ReturnType="Done"
@@ -84,7 +84,7 @@
                                 <TapGestureRecognizer Command="{Binding ToggleCommand}" />
                             </Border.GestureRecognizers>
 
-                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                                 <Border Style="{StaticResource CheckMarkBorder}">
                                     <Border.Triggers>
                                         <DataTrigger TargetType="Border" Binding="{Binding IsChecked}" Value="True">

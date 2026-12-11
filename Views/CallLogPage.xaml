@@ -37,7 +37,7 @@
             <Border Style="{StaticResource CardBorder}"
                     IsVisible="{Binding NeedsNotificationPermission}">
                 <VerticalStackLayout Style="{StaticResource ListLayout}">
-                    <Grid ColumnDefinitions="48,*" ColumnSpacing="{StaticResource SpacingM}">
+                    <Grid ColumnDefinitions="48,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{x:Static res:Icons.NotificationsOff}" />
                         <Label Grid.Column="1"
@@ -71,7 +71,7 @@
                             <Border Style="{StaticResource CardBorder}">
                                 <VerticalStackLayout Style="{StaticResource ListLayout}">
                                     <Grid ColumnDefinitions="48,*"
-                                          ColumnSpacing="{StaticResource SpacingM}"
+                                          ColumnSpacing="{DynamicResource SpacingM}"
                                           SemanticProperties.Description="{Binding AccessibleName}">
                                         <Label Style="{StaticResource IconLabel}"
                                                Text="{Binding Glyph}" />
@@ -84,7 +84,7 @@
                                                    Text="{Binding DirectionText}" />
                                             <Label Style="{StaticResource CardDetailLabel}"
                                                    Text="{Binding Detail}" />
-                                            <HorizontalStackLayout Spacing="{StaticResource SpacingS}"
+                                            <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
                                                                    IsVisible="{Binding HasNote}">
                                                 <Label Style="{StaticResource IconLabel}"
                                                        FontSize="{DynamicResource FontSizeSecondary}"

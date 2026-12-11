@@ -10,7 +10,7 @@
             MinimumHeightRequest="{StaticResource ButtonMinHeight}"
             BindingContext="{x:Reference Root}"
             SemanticProperties.Description="{Binding Indicator.AccessibleText}">
-        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
             <Label Style="{StaticResource IconLabel}"
                    Text="{Binding Indicator.StatusGlyph}" />
             <VerticalStackLayout Grid.Column="1"

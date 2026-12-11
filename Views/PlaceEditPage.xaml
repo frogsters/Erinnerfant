@@ -24,7 +24,7 @@
             </Border>
 
             <!-- Position of a manual place -->
-            <VerticalStackLayout Spacing="{StaticResource SpacingM}"
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
                                  IsVisible="{Binding IsManual}">
                 <Border Style="{StaticResource InputBorder}">
                     <Entry Text="{Binding Address}"

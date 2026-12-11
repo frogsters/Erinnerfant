@@ -19,8 +19,8 @@
 
             <!-- Admin contacts notified with the position -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{x:Static res:Icons.Emergency}" />
                         <Label Grid.Column="1"
@@ -38,8 +38,8 @@
 
             <!-- Optional automatic call -->
             <Border Style="{StaticResource CardBorder}">
-                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{x:Static res:Icons.Call}" />
                         <Label Grid.Column="1"

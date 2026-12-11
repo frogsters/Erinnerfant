@@ -8,16 +8,12 @@
     xmlns:vm="clr-namespace:Erinnerfant.ViewModels">
 
     <!--
-        Central styles. Colors (Resources/Themes/*Palette) and font sizes (Resources/Themes/Sizes)
-        are looked up with DynamicResource, so theme, contrast and text size changes apply live.
+        Central styles. Colors (Resources/Themes/*Palette), font sizes (Resources/Themes/Sizes) and spacing
+        (Resources/Themes/Spacing) are looked up with DynamicResource, so theme, contrast and text size changes
+        apply live and settings pages can override the sizes for their own subtree.
     -->
 
-    <!-- Spacing scale and touch targets (not user-scalable) -->
-    <x:Double x:Key="SpacingS">8</x:Double>
-    <x:Double x:Key="SpacingSM">12</x:Double>
-    <x:Double x:Key="SpacingM">16</x:Double>
-    <x:Double x:Key="SpacingL">24</x:Double>
-    <x:Double x:Key="SpacingXL">32</x:Double>
+    <!-- Touch targets and shapes (not user-scalable, so targets never shrink below 48) -->
     <x:Double x:Key="ButtonMinHeight">56</x:Double>
     <x:Double x:Key="EmergencyButtonMinHeight">72</x:Double>
     <x:Double x:Key="InputMinHeight">52</x:Double>
@@ -25,8 +21,6 @@
     <x:Double x:Key="CheckMarkSize">44</x:Double>
     <x:Double x:Key="PinKeySize">80</x:Double>
     <x:Double x:Key="PinDotSize">28</x:Double>
-    <Thickness x:Key="PagePadding">16,12,16,24</Thickness>
-    <Thickness x:Key="CardPadding">16</Thickness>
 
     <!-- Pages and shell -->
     <Style TargetType="Page" ApplyToDerivedTypes="True">
@@ -50,16 +44,16 @@
     </Style>
 
     <Style x:Key="PageLayout" TargetType="VerticalStackLayout">
-        <Setter Property="Padding" Value="{StaticResource PagePadding}" />
-        <Setter Property="Spacing" Value="{StaticResource SpacingM}" />
+        <Setter Property="Padding" Value="{DynamicResource PagePadding}" />
+        <Setter Property="Spacing" Value="{DynamicResource SpacingM}" />
     </Style>
 
     <Style x:Key="ListLayout" TargetType="VerticalStackLayout">
-        <Setter Property="Spacing" Value="{StaticResource SpacingSM}" />
+        <Setter Property="Spacing" Value="{DynamicResource SpacingSM}" />
     </Style>
 
     <Style x:Key="TextGroupLayout" TargetType="VerticalStackLayout">
-        <Setter Property="Spacing" Value="4" />
+        <Setter Property="Spacing" Value="{DynamicResource SpacingXS}" />
     </Style>
 
     <Style x:Key="FlyoutHeaderLayout" TargetType="VerticalStackLayout" BasedOn="{StaticResource TextGroupLayout}">
@@ -127,7 +121,7 @@
         <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
-        <Setter Property="Padding" Value="20,10" />
+        <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
         <Setter Property="CornerRadius" Value="16" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="VisualStateManager.VisualStateGroups">
@@ -290,7 +284,7 @@
         <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
         <Setter Property="StrokeThickness" Value="1" />
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
-        <Setter Property="Padding" Value="{StaticResource CardPadding}" />
+        <Setter Property="Padding" Value="{DynamicResource CardPadding}" />
         <Setter Property="StrokeShape" Value="RoundRectangle 16" />
         <Setter Property="Shadow">
             <Shadow Brush="#000000" Opacity="0.10" Radius="12" Offset="0,3" />
@@ -298,13 +292,13 @@
     </Style>
 
     <Style x:Key="ListItemBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
-        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="Padding" Value="{DynamicResource ListItemPadding}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
     </Style>
 
     <!-- Read-only line of the diary timeline: compact, as a day can have many entries. -->
     <Style x:Key="DiaryEntryBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
-        <Setter Property="Padding" Value="12,10" />
+        <Setter Property="Padding" Value="{DynamicResource DiaryEntryPadding}" />
     </Style>
 
     <Style x:Key="CheckMarkBorder" TargetType="Border">
@@ -341,7 +335,7 @@
         <Setter Property="StrokeThickness" Value="2" />
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
-        <Setter Property="Padding" Value="16,6" />
+        <Setter Property="Padding" Value="{DynamicResource OptionPadding}" />
         <Setter Property="StrokeShape" Value="RoundRectangle 16" />
     </Style>
 
@@ -349,7 +343,7 @@
         <Setter Property="Stroke" Value="{DynamicResource InputStrokeBrush}" />
         <Setter Property="StrokeThickness" Value="2" />
         <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
-        <Setter Property="Padding" Value="16,4" />
+        <Setter Property="Padding" Value="{DynamicResource InputPadding}" />
         <Setter Property="StrokeShape" Value="RoundRectangle 16" />
     </Style>
 

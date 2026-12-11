@@ -14,7 +14,7 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                 <Label Style="{StaticResource IconLabel}"
                        Text="{Binding CallGlyph}"
                        />
@@ -38,7 +38,7 @@
 
             <!-- Compact microphone inside the input, so text and voice share one box. -->
             <Border Style="{StaticResource InputBorder}">
-                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingS}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
                     <Editor Text="{Binding NoteText}"
                             Placeholder="{x:Static strings:AppResources.CallNotePlaceholder}"
                             AutoSize="TextChanges"

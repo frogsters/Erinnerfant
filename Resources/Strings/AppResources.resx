@@ -353,4 +353,7 @@
   <data name="ListProgressEmpty" xml:space="preserve">
     <value>Noch keine Einträge</value>
   </data>
+  <data name="MainListsButton" xml:space="preserve">
+    <value>Meine Listen</value>
+  </data>
 </root>

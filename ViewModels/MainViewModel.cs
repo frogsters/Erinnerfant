@@ -78,4 +78,7 @@ public partial class MainViewModel : ViewModelBase
 
     [RelayCommand]
     private Task GoToAppointmentsAsync() => _navigation.GoToAsync(Routes.Appointments);
+
+    [RelayCommand]
+    private Task GoToListsAsync() => _navigation.GoToAsync(Routes.Lists);
 }

@@ -34,6 +34,9 @@
                 <controls:ActionCard Glyph="{x:Static res:Icons.Appointments}"
                                      Text="{x:Static strings:AppResources.MainAppointmentsButton}"
                                      Command="{Binding GoToAppointmentsCommand}" />
+                <controls:ActionCard Glyph="{x:Static res:Icons.Lists}"
+                                     Text="{x:Static strings:AppResources.MainListsButton}"
+                                     Command="{Binding GoToListsCommand}" />
             </VerticalStackLayout>
 
             <Label Style="{StaticResource SubheadlineLabel}"

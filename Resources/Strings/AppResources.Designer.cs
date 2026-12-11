@@ -990,5 +990,14 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ListProgressEmpty", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Meine Listen.
+        /// </summary>
+        public static string MainListsButton {
+            get {
+                return ResourceManager.GetString("MainListsButton", resourceCulture);
+            }
+        }
     }
 }

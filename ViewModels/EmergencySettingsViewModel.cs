@@ -21,6 +21,7 @@ public partial class EmergencySettingsViewModel : AdminViewModelBase
     private readonly IEmergencyDialer _dialer;
     private readonly IEmergencyPushClient _push;
     private readonly INavigationService _navigation;
+    private readonly IEmergencySmsSender? _sms;
 
     [ObservableProperty]
     private string contactName = string.Empty;
@@ -49,9 +50,11 @@ public partial class EmergencySettingsViewModel : AdminViewModelBase
         IEmergencyPushClient push,
         IAdminSessionService adminSession,
         INavigationService navigation,
-        ILogger<EmergencySettingsViewModel> logger)
+        ILogger<EmergencySettingsViewModel> logger,
+        IEmergencySmsSender? sms = null)
         : base(adminSession, logger)
     {
+        _sms = sms;
         _settings = settings;
         _people = people;
         _dialer = dialer;
@@ -105,6 +108,14 @@ public partial class EmergencySettingsViewModel : AdminViewModelBase
         }
 
         HasDirectCallPermission = await _dialer.RequestCallPermissionAsync();
+
+        // The location text message to the first contact goes out before the call (issue #33).
+        // TODO (#33): Decide whether ACCESS_FINE_LOCATION should be requested during initial Setup or only when enabling the Help button.
+        if (_sms is { IsSupported: true, HasPermission: false })
+        {
+            await _sms.RequestPermissionAsync();
+        }
+
         IsAutoCallEnabled = true;
     });
 

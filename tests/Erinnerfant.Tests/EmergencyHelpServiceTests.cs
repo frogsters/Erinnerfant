@@ -20,7 +20,7 @@ public sealed class EmergencyHelpServiceTests : IAsyncLifetime
             _db.People, _db.EmergencyAlerts, _push, new FakeConnectivityChecker(), _options,
             new FixedTimeProvider(new DateTimeOffset(2026, 12, 11, 14, 0, 0, TimeSpan.Zero)), NullLogger<EmergencyAlertDispatcher>.Instance);
         _service = new EmergencyHelpService(
-            _location, dispatcher, _db.EmergencySettings, _dialer, _db.People, _options, NullLogger<EmergencyHelpService>.Instance);
+            _location, dispatcher, _db.EmergencySettings, _dialer, _db.People, _options, NullLogger<EmergencyHelpService>.Instance, new UnsupportedEmergencySmsSender());
     }
 
     public async Task InitializeAsync()

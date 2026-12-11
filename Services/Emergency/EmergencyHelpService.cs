@@ -17,10 +17,19 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
     private readonly IPersonRepository _people;
     private readonly EmergencyOptions _options;
     private readonly ILogger<EmergencyHelpService> _logger;
+    private readonly IEmergencySmsSender _sms;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="EmergencyHelpService"/> class.
     /// </summary>
+    /// <param name="location">Determines the position.</param>
+    /// <param name="dispatcher">Delivers the help request.</param>
+    /// <param name="settings">The help button settings.</param>
+    /// <param name="dialer">Places the call.</param>
+    /// <param name="people">The people, for the senior's name.</param>
+    /// <param name="options">The timing.</param>
+    /// <param name="logger">The logger.</param>
+    /// <param name="sms">Sends the location text message before the call (issue #33).</param>
     public EmergencyHelpService(
         IEmergencyLocationProvider location,
         IEmergencyAlertDispatcher dispatcher,
@@ -28,8 +37,10 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
         IEmergencyDialer dialer,
         IPersonRepository people,
         EmergencyOptions options,
-        ILogger<EmergencyHelpService> logger)
+        ILogger<EmergencyHelpService> logger,
+        IEmergencySmsSender sms)
     {
+        _sms = sms;
         _location = location;
         _dispatcher = dispatcher;
         _settings = settings;
@@ -48,6 +59,7 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
         var location = await GetLocationAsync().ConfigureAwait(false);
         var message = await CreateMessageAsync().ConfigureAwait(false);
         var dispatch = await _dispatcher.DispatchAsync(location, message).ConfigureAwait(false);
+        await TrySendLocationSmsAsync(location, message).ConfigureAwait(false);
         var isCallPlaced = await TryCallAsync().ConfigureAwait(false);
         if (isCallPlaced)
         {
@@ -89,6 +101,56 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
         }
 
         return AppResources.EmergencyAlertMessage;
+    }
+
+    /// <summary>
+    /// Sends the help message with a Google Maps link to the first emergency contact (issue #33). Every failure only logs a
+    /// warning, and the wait is capped by <see cref="EmergencyOptions.SmsTimeout"/>, so the call is never blocked.
+    /// </summary>
+    private async Task TrySendLocationSmsAsync(EmergencyLocation? location, string message)
+    {
+        if (!_sms.IsSupported)
+        {
+            return;
+        }
+
+        try
+        {
+            var settings = await _settings.GetAsync().ConfigureAwait(false);
+            var number = settings.EmergencyPhoneNumber;
+            if (string.IsNullOrWhiteSpace(number))
+            {
+                return;
+            }
+
+            if (!_sms.HasPermission)
+            {
+                _logger.LogWarning("Location text message skipped: the permission to send text messages is missing");
+                return;
+            }
+
+            if (location is null)
+            {
+                _logger.LogWarning("Location text message sent without a map link: the position is unavailable");
+            }
+
+            using var timeout = new CancellationTokenSource(_options.SmsTimeout);
+            var send = _sms.SendAsync(number, EmergencySmsText.Create(message, location), timeout.Token);
+            var finished = await Task.WhenAny(send, Task.Delay(_options.SmsTimeout)).ConfigureAwait(false);
+            if (finished != send)
+            {
+                _logger.LogWarning("Location text message not confirmed within {Timeout}; calling anyway", _options.SmsTimeout);
+                _ = send.ContinueWith(t => _logger.LogWarning(t.Exception, "Location text message failed late"), TaskContinuationOptions.OnlyOnFaulted);
+                return;
+            }
+
+            var sent = await send.ConfigureAwait(false);
+            _logger.Log(sent ? LogLevel.Information : LogLevel.Warning, "Location text message sent: {Sent}", sent);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Sending the location text message failed; calling anyway");
+        }
     }
 
     /// <summary>Calls the first emergency contact if the admin switched the automatic call on.</summary>

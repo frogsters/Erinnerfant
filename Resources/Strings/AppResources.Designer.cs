@@ -1629,5 +1629,257 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PersonPrimaryCannotDelete", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Funktionen.
+        /// </summary>
+        public static string NavFeatures {
+            get {
+                return ResourceManager.GetString("NavFeatures", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Funktionen.
+        /// </summary>
+        public static string FeaturesTitle {
+            get {
+                return ResourceManager.GetString("FeaturesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hier legen Betreuer fest, welche Funktionen auf diesem Gerät zur Verfügung stehen. Ausgeschaltete Funktionen verschwinden aus Menü und Startseite; bereits gespeicherte Einträge bleiben erhalten..
+        /// </summary>
+        public static string FeaturesIntro {
+            get {
+                return ResourceManager.GetString("FeaturesIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ganzes Paket.
+        /// </summary>
+        public static string FeaturesPackageToggle {
+            get {
+                return ResourceManager.GetString("FeaturesPackageToggle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eingeschaltet.
+        /// </summary>
+        public static string FeaturesStateOn {
+            get {
+                return ResourceManager.GetString("FeaturesStateOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausgeschaltet.
+        /// </summary>
+        public static string FeaturesStateOff {
+            get {
+                return ResourceManager.GetString("FeaturesStateOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für dieses Paket ist auf diesem Gerät keine Freischaltung vorhanden..
+        /// </summary>
+        public static string FeaturesNotEntitled {
+            get {
+                return ResourceManager.GetString("FeaturesNotEntitled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schalte zuerst das Paket ein, um einzelne Funktionen zu wählen..
+        /// </summary>
+        public static string FeaturesPackageOffHint {
+            get {
+                return ResourceManager.GetString("FeaturesPackageOffHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Basis.
+        /// </summary>
+        public static string FeaturePackageBaseTitle {
+            get {
+                return ResourceManager.GetString("FeaturePackageBaseTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die täglichen Funktionen: Protokoll, Termine, Listen und Spracheingabe..
+        /// </summary>
+        public static string FeaturePackageBaseDescription {
+            get {
+                return ResourceManager.GetString("FeaturePackageBaseDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gedächtnis-Plus.
+        /// </summary>
+        public static string FeaturePackageMemoryPlusTitle {
+            get {
+                return ResourceManager.GetString("FeaturePackageMemoryPlusTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gedächtnistraining mit wiederkehrenden Erinnerungsfragen..
+        /// </summary>
+        public static string FeaturePackageMemoryPlusDescription {
+            get {
+                return ResourceManager.GetString("FeaturePackageMemoryPlusDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Familie.
+        /// </summary>
+        public static string FeaturePackageFamilyTitle {
+            get {
+                return ResourceManager.GetString("FeaturePackageFamilyTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender..
+        /// </summary>
+        public static string FeaturePackageFamilyDescription {
+            get {
+                return ResourceManager.GetString("FeaturePackageFamilyDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to KI-Helfer.
+        /// </summary>
+        public static string FeaturePackageAiHelperTitle {
+            get {
+                return ResourceManager.GetString("FeaturePackageAiHelperTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stille Helfer, die im Hintergrund unterstützen: Erinnerungsfragen vorschlagen, Texte vereinfachen, Spracheingaben verbessern und Text auf Fotos erkennen..
+        /// </summary>
+        public static string FeaturePackageAiHelperDescription {
+            get {
+                return ResourceManager.GetString("FeaturePackageAiHelperDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die KI-Helfer sind vorbereitet und später als eigenes Paket mit fester Monatspauschale geplant – ohne Abrechnung pro Nutzung. Sie arbeiten nur über den Erinnerfant-Server und nie direkt mit einem KI-Anbieter..
+        /// </summary>
+        public static string FeaturePackageAiHelperNote {
+            get {
+                return ResourceManager.GetString("FeaturePackageAiHelperNote", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagesprotokoll.
+        /// </summary>
+        public static string FeatureDailyLogTitle {
+            get {
+                return ResourceManager.GetString("FeatureDailyLogTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Termine.
+        /// </summary>
+        public static string FeatureAppointmentsTitle {
+            get {
+                return ResourceManager.GetString("FeatureAppointmentsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Listen.
+        /// </summary>
+        public static string FeatureListsTitle {
+            get {
+                return ResourceManager.GetString("FeatureListsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spracheingabe.
+        /// </summary>
+        public static string FeatureVoiceInputTitle {
+            get {
+                return ResourceManager.GetString("FeatureVoiceInputTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungsfragen.
+        /// </summary>
+        public static string FeatureRecallTitle {
+            get {
+                return ResourceManager.GetString("FeatureRecallTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abgehakte Listeneinträge abfragen.
+        /// </summary>
+        public static string FeatureListRecallEventsTitle {
+            get {
+                return ResourceManager.GetString("FeatureListRecallEventsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Termine aus dem Gerätekalender.
+        /// </summary>
+        public static string FeatureDeviceCalendarTitle {
+            get {
+                return ResourceManager.GetString("FeatureDeviceCalendarTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungsfragen vorschlagen.
+        /// </summary>
+        public static string FeatureAiGenerateQuestionsTitle {
+            get {
+                return ResourceManager.GetString("FeatureAiGenerateQuestionsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Texte vereinfachen.
+        /// </summary>
+        public static string FeatureAiSimplifyTextTitle {
+            get {
+                return ResourceManager.GetString("FeatureAiSimplifyTextTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spracheingabe verbessern.
+        /// </summary>
+        public static string FeatureAiImproveSpeechTitle {
+            get {
+                return ResourceManager.GetString("FeatureAiImproveSpeechTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Text auf Fotos erkennen.
+        /// </summary>
+        public static string FeatureAiOcrTitle {
+            get {
+                return ResourceManager.GetString("FeatureAiOcrTitle", resourceCulture);
+            }
+        }
     }
 }

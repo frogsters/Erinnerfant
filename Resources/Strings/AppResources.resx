@@ -566,4 +566,88 @@
   <data name="PersonPrimaryCannotDelete" xml:space="preserve">
     <value>Der Hauptnutzer kann nicht gelöscht werden.</value>
   </data>
+  <data name="NavFeatures" xml:space="preserve">
+    <value>Funktionen</value>
+  </data>
+  <data name="FeaturesTitle" xml:space="preserve">
+    <value>Funktionen</value>
+  </data>
+  <data name="FeaturesIntro" xml:space="preserve">
+    <value>Hier legen Betreuer fest, welche Funktionen auf diesem Gerät zur Verfügung stehen. Ausgeschaltete Funktionen verschwinden aus Menü und Startseite; bereits gespeicherte Einträge bleiben erhalten.</value>
+  </data>
+  <data name="FeaturesPackageToggle" xml:space="preserve">
+    <value>Ganzes Paket</value>
+  </data>
+  <data name="FeaturesStateOn" xml:space="preserve">
+    <value>Eingeschaltet</value>
+  </data>
+  <data name="FeaturesStateOff" xml:space="preserve">
+    <value>Ausgeschaltet</value>
+  </data>
+  <data name="FeaturesNotEntitled" xml:space="preserve">
+    <value>Für dieses Paket ist auf diesem Gerät keine Freischaltung vorhanden.</value>
+  </data>
+  <data name="FeaturesPackageOffHint" xml:space="preserve">
+    <value>Schalte zuerst das Paket ein, um einzelne Funktionen zu wählen.</value>
+  </data>
+  <data name="FeaturePackageBaseTitle" xml:space="preserve">
+    <value>Basis</value>
+  </data>
+  <data name="FeaturePackageBaseDescription" xml:space="preserve">
+    <value>Die täglichen Funktionen: Protokoll, Termine, Listen und Spracheingabe.</value>
+  </data>
+  <data name="FeaturePackageMemoryPlusTitle" xml:space="preserve">
+    <value>Gedächtnis-Plus</value>
+  </data>
+  <data name="FeaturePackageMemoryPlusDescription" xml:space="preserve">
+    <value>Gedächtnistraining mit wiederkehrenden Erinnerungsfragen.</value>
+  </data>
+  <data name="FeaturePackageFamilyTitle" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="FeaturePackageFamilyDescription" xml:space="preserve">
+    <value>Funktionen rund um Familie und Angehörige, zum Beispiel ein gemeinsamer Kalender.</value>
+  </data>
+  <data name="FeaturePackageAiHelperTitle" xml:space="preserve">
+    <value>KI-Helfer</value>
+  </data>
+  <data name="FeaturePackageAiHelperDescription" xml:space="preserve">
+    <value>Stille Helfer, die im Hintergrund unterstützen: Erinnerungsfragen vorschlagen, Texte vereinfachen, Spracheingaben verbessern und Text auf Fotos erkennen.</value>
+  </data>
+  <data name="FeaturePackageAiHelperNote" xml:space="preserve">
+    <value>Die KI-Helfer sind vorbereitet und später als eigenes Paket mit fester Monatspauschale geplant – ohne Abrechnung pro Nutzung. Sie arbeiten nur über den Erinnerfant-Server und nie direkt mit einem KI-Anbieter.</value>
+  </data>
+  <data name="FeatureDailyLogTitle" xml:space="preserve">
+    <value>Tagesprotokoll</value>
+  </data>
+  <data name="FeatureAppointmentsTitle" xml:space="preserve">
+    <value>Termine</value>
+  </data>
+  <data name="FeatureListsTitle" xml:space="preserve">
+    <value>Listen</value>
+  </data>
+  <data name="FeatureVoiceInputTitle" xml:space="preserve">
+    <value>Spracheingabe</value>
+  </data>
+  <data name="FeatureRecallTitle" xml:space="preserve">
+    <value>Erinnerungsfragen</value>
+  </data>
+  <data name="FeatureListRecallEventsTitle" xml:space="preserve">
+    <value>Abgehakte Listeneinträge abfragen</value>
+  </data>
+  <data name="FeatureDeviceCalendarTitle" xml:space="preserve">
+    <value>Termine aus dem Gerätekalender</value>
+  </data>
+  <data name="FeatureAiGenerateQuestionsTitle" xml:space="preserve">
+    <value>Erinnerungsfragen vorschlagen</value>
+  </data>
+  <data name="FeatureAiSimplifyTextTitle" xml:space="preserve">
+    <value>Texte vereinfachen</value>
+  </data>
+  <data name="FeatureAiImproveSpeechTitle" xml:space="preserve">
+    <value>Spracheingabe verbessern</value>
+  </data>
+  <data name="FeatureAiOcrTitle" xml:space="preserve">
+    <value>Text auf Fotos erkennen</value>
+  </data>
 </root>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.FeatureSettingsPage"
+             x:DataType="vm:FeatureSettingsViewModel"
+             Title="{x:Static strings:AppResources.FeaturesTitle}">
+
+    <ContentPage.Resources>
+        <DataTemplate x:Key="FeatureToggleTemplate" x:DataType="vm:FeatureToggleViewModel">
+            <Border Style="{StaticResource OptionBorder}"
+                    SemanticProperties.Description="{Binding AccessibleName}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                </Border.GestureRecognizers>
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsSwitchedOn}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                        <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                    </DataTrigger>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsEditable}" Value="False">
+                        <Setter Property="Opacity" Value="0.55" />
+                    </DataTrigger>
+                </Border.Triggers>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}" VerticalOptions="Center">
+                        <Label Style="{StaticResource CardTitleLabel}" Text="{Binding Title}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSwitchedOn}" Value="True">
+                                    <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                        <Label Style="{StaticResource CardDetailLabel}" Text="{Binding StateText}">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding IsSwitchedOn}" Value="True">
+                                    <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1"
+                           Style="{StaticResource IconLabel}"
+                           TextColor="{DynamicResource OnPrimary}"
+                           Text="{x:Static res:Icons.Check}"
+                           IsVisible="{Binding IsSwitchedOn}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.FeaturesIntro}" />
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Packages}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FeaturePackageViewModel">
+                        <Border Style="{StaticResource CardBorder}">
+                            <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                                <Label Style="{StaticResource SubheadlineLabel}"
+                                       SemanticProperties.HeadingLevel="Level2"
+                                       Text="{Binding Title}" />
+                                <Label Style="{StaticResource CardDetailLabel}"
+                                       Text="{Binding Description}" />
+                                <Label Style="{StaticResource CardDetailLabel}"
+                                       Text="{Binding Note}"
+                                       IsVisible="{Binding HasNote}" />
+                                <Label Style="{StaticResource ErrorLabel}"
+                                       Text="{x:Static strings:AppResources.FeaturesNotEntitled}"
+                                       IsVisible="{Binding ShowNotEntitledHint}" />
+
+                                <!-- The package switch first, then the single features of the package. -->
+                                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                                     BindableLayout.ItemsSource="{Binding PackageToggles}"
+                                                     BindableLayout.ItemTemplate="{StaticResource FeatureToggleTemplate}" />
+                                <Label Style="{StaticResource CardDetailLabel}"
+                                       Text="{x:Static strings:AppResources.FeaturesPackageOffHint}"
+                                       IsVisible="{Binding ShowPackageOffHint}" />
+                                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                                     BindableLayout.ItemsSource="{Binding FeatureToggles}"
+                                                     BindableLayout.ItemTemplate="{StaticResource FeatureToggleTemplate}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

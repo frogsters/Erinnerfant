@@ -79,4 +79,7 @@ public static class Icons
 
     /// <summary>Fingerprint, used for biometric unlock.</summary>
     public const string Fingerprint = "\ue90d";
+
+    /// <summary>Toggle switch, used for the feature settings.</summary>
+    public const string Features = "\ue9f6";
 }

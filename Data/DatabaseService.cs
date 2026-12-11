@@ -26,6 +26,18 @@ public sealed class DatabaseService : IDatabaseService
     }
 
     /// <inheritdoc />
+    public async Task UpdateEventAsync(Event evt)
+    {
+        ArgumentNullException.ThrowIfNull(evt);
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        var updated = await db.UpdateAsync(evt).ConfigureAwait(false);
+        if (updated == 0)
+        {
+            throw new KeyNotFoundException($"Event {evt.Id} does not exist.");
+        }
+    }
+
+    /// <inheritdoc />
     public async Task<IReadOnlyList<Event>> GetEventsForDateAsync(DateTime date)
     {
         var start = date.Date;

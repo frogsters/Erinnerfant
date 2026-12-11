@@ -10,6 +10,9 @@ public interface IDatabaseService
     /// <summary>Inserts a new event.</summary>
     Task SaveEventAsync(Event evt);
 
+    /// <summary>Updates an existing event; its recall tasks are kept.</summary>
+    Task UpdateEventAsync(Event evt);
+
     /// <summary>Gets all events logged on the given calendar day.</summary>
     Task<IReadOnlyList<Event>> GetEventsForDateAsync(DateTime date);
 

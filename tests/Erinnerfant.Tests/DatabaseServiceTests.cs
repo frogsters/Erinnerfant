@@ -31,6 +31,30 @@ public sealed class DatabaseServiceTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task UpdateEventAsync_ChangesTitleAndPersonAndKeepsRecallTasks()
+    {
+        var evt = NewEvent(EventSource.CallLog, Guid.NewGuid());
+        await _db.Database.SaveEventAsync(evt);
+        await _db.Database.SaveRecallTaskAsync(NewTask(evt.Id));
+        var personId = Guid.NewGuid();
+
+        evt.Title = "Telefonat mit Anna: Geburtstag";
+        evt.PersonId = personId;
+        await _db.Database.UpdateEventAsync(evt);
+
+        var stored = await _db.Database.GetEventAsync(evt.Id);
+        Assert.Equal("Telefonat mit Anna: Geburtstag", stored?.Title);
+        Assert.Equal(personId, stored?.PersonId);
+        Assert.Single(await _db.Database.GetDueRecallTasksAsync(Day.AddYears(1)));
+    }
+
+    [Fact]
+    public async Task UpdateEventAsync_UnknownEvent_Throws()
+    {
+        await Assert.ThrowsAsync<KeyNotFoundException>(() => _db.Database.UpdateEventAsync(NewEvent(EventSource.Manual, referenceId: null)));
+    }
+
+    [Fact]
     public async Task DeleteEventAsync_RemovesEventAndOnlyItsRecallTasks()
     {
         var removed = NewEvent(EventSource.List, Guid.NewGuid());

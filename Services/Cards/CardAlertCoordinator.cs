@@ -63,7 +63,7 @@ public sealed class CardAlertCoordinator : ICardAlertCoordinator
                 case CardAlertKind.Tone:
                     await PlayToneIfDueAsync(cancellationToken).ConfigureAwait(false);
                     break;
-                case CardAlertKind.Notification:
+                case CardAlertKind.Notification when CardAlertPolicy.AllowsBackgroundNotification(card.CardType):
                     await _alerts.ShowNotificationAsync(card).ConfigureAwait(false);
                     break;
             }

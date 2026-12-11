@@ -22,5 +22,11 @@ public enum ProactiveCardType
     QuizInvitation = 4,
 
     /// <summary>A started game that can be continued (issue #27).</summary>
-    OpenGame = 5
+    OpenGame = 5,
+
+    /// <summary>A gentle reminder to note what a finished phone call was about (issue #33).</summary>
+    CallNote = 6,
+
+    /// <summary>A sample hint of the demo mode (issue #33); retired as soon as the demo mode is switched off.</summary>
+    Demo = 7
 }

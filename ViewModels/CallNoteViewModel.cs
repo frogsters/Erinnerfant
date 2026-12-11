@@ -111,8 +111,15 @@ public partial class CallNoteViewModel : ViewModelBase, IQueryAttributable
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         ArgumentNullException.ThrowIfNull(query);
-        _callRecordId = query.TryGetValue(CallRecordIdParameter, out var id) && id is Guid callRecordId ? callRecordId : null;
-        _startVoiceInput = query.TryGetValue(StartVoiceInputParameter, out var start) && start is true;
+        // Values arrive typed from code and as strings from a route, e.g. the call note hint card (issue #33).
+        _callRecordId = query.TryGetValue(CallRecordIdParameter, out var id) ? id switch
+        {
+            Guid callRecordId => callRecordId,
+            string text when Guid.TryParse(text, out var parsed) => parsed,
+            _ => null
+        } : null;
+        _startVoiceInput = query.TryGetValue(StartVoiceInputParameter, out var start)
+            && (start is true || (start is string flag && bool.TryParse(flag, out var startNow) && startNow));
         _isLoaded = false;
     }
 

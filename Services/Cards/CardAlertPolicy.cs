@@ -28,6 +28,13 @@ public static class CardAlertPolicy
         return isFeedScrolling ? CardAlertKind.DeferredTone : CardAlertKind.Tone;
     }
 
+    /// <summary>
+    /// Gets a value indicating whether a card of <paramref name="cardType"/> may be announced by the card notification in
+    /// the background. The call note reminder brings its own notification, demo hints only run in the foreground (issue #33).
+    /// </summary>
+    public static bool AllowsBackgroundNotification(Models.ProactiveCardType cardType) =>
+        cardType is not (Models.ProactiveCardType.CallNote or Models.ProactiveCardType.Demo);
+
     /// <summary>Gets whether a tone may sound at <paramref name="nowUtc"/> after the last one at <paramref name="lastToneUtc"/>.</summary>
     public static bool IsToneDue(DateTimeOffset? lastToneUtc, DateTimeOffset nowUtc) =>
         lastToneUtc is null || nowUtc - lastToneUtc.Value >= MinimumToneInterval;

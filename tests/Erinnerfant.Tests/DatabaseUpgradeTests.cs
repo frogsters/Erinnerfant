@@ -63,6 +63,10 @@ public sealed class DatabaseUpgradeTests
                 Assert.Single(await lists.GetListsAsync(isActive: true));
 
                 Assert.Empty(await new FeatureFlagRepository(provider).GetPackagesAsync());
+
+                var calls = new CallRecordRepository(provider);
+                Assert.True(await calls.TryAddAsync(new CallRecord { Id = Guid.NewGuid(), ExternalCallId = "1", TimestampUtc = day }));
+                Assert.NotNull(await calls.GetByExternalIdAsync("1"));
             }
         }
         finally

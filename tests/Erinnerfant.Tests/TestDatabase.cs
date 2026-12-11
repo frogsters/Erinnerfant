@@ -17,6 +17,7 @@ internal sealed class TestDatabase : IAsyncDisposable
         Lists = new ListRepository(_provider);
         Database = new DatabaseService(_provider);
         People = new PersonRepository(_provider);
+        Features = new FeatureFlagRepository(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -26,6 +27,8 @@ internal sealed class TestDatabase : IAsyncDisposable
     public DatabaseService Database { get; }
 
     public PersonRepository People { get; }
+
+    public FeatureFlagRepository Features { get; }
 
     public async ValueTask DisposeAsync()
     {

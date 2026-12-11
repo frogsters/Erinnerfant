@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services;
 
 /// <summary>
-/// <see cref="INavigationService"/> implementation based on MAUI Shell absolute routes.
+/// <see cref="INavigationService"/> implementation based on MAUI Shell routes.
 /// </summary>
 public sealed class ShellNavigationService : INavigationService
 {
@@ -18,18 +18,46 @@ public sealed class ShellNavigationService : INavigationService
     }
 
     /// <inheritdoc />
-    public async Task GoToAsync(string route)
+    public Task GoToAsync(string route)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(route);
+        Shell.Current.FlyoutIsPresented = false;
+        return NavigateAsync($"//{route}", parameters: null);
+    }
 
+    /// <inheritdoc />
+    public Task PushAsync(string route, IDictionary<string, object>? parameters = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(route);
+        return NavigateAsync(route, parameters);
+    }
+
+    /// <inheritdoc />
+    public Task ReplaceAsync(string route, IDictionary<string, object>? parameters = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(route);
+        return NavigateAsync($"../{route}", parameters);
+    }
+
+    /// <inheritdoc />
+    public Task GoBackAsync() => NavigateAsync("..", parameters: null);
+
+    private async Task NavigateAsync(string location, IDictionary<string, object>? parameters)
+    {
         try
         {
-            Shell.Current.FlyoutIsPresented = false;
-            await Shell.Current.GoToAsync($"//{route}");
+            if (parameters is null)
+            {
+                await Shell.Current.GoToAsync(location);
+            }
+            else
+            {
+                await Shell.Current.GoToAsync(location, parameters);
+            }
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Navigation to {Route} failed", route);
+            _logger.LogError(ex, "Navigation to {Location} failed", location);
             throw;
         }
     }

@@ -46,6 +46,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDeviceCalendarSource, UnsupportedDeviceCalendarSource>();
 #endif
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+        builder.Services.AddSingleton<IDialogService, ShellDialogService>();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();

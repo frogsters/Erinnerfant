@@ -68,6 +68,30 @@ public class DashboardMarkupTests
         Assert.Contains(compact.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Header.WeatherGlyph}");
     }
 
+    [Theory]
+    [InlineData("{Binding Header.ShowWeatherBesideClock}", "{Binding Header.WeatherGlyph}")]
+    [InlineData("{Binding Header.ShowWeatherAtRight}", "{Binding Header.WeatherGlyph}")]
+    public void ExpandedHeader_ShowsTheWeatherThroughOneFlatCondition(string visibility, string glyph)
+    {
+        var expanded = Named(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), "ExpandedHeader");
+
+        var host = Assert.Single(expanded.Descendants(), e => (string?)e.Attribute("IsVisible") == visibility);
+        Assert.Contains(host.Descendants(), e => (string?)e.Attribute("Text") == glyph);
+        Assert.Contains(host.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Header.TemperatureText}");
+        Assert.DoesNotContain(host.Descendants(), e => (string?)e.Attribute("IsVisible") is not null);
+    }
+
+    [Fact]
+    public void Elephant_HasACanvasWithRoomForTheHeartAndTheTrunk()
+    {
+        var mascot = Named(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), "Mascot");
+        var width = double.Parse((string)mascot.Attribute("WidthRequest")!, System.Globalization.CultureInfo.InvariantCulture);
+        var height = double.Parse((string)mascot.Attribute("HeightRequest")!, System.Globalization.CultureInfo.InvariantCulture);
+
+        // The canvas is drawn at the scale that fits, so the elephant keeps its size when the margins are included.
+        Assert.True(width >= 120 && height >= 108);
+    }
+
     [Fact]
     public void AmbientBackground_IsOnlyDrawnInTheNormalView()
     {

@@ -91,8 +91,8 @@
                     <!-- The elephant stands on the horizon; a tap opens its feed overview. -->
                     <controls:ElephantMascotView x:Name="Mascot"
                                                  Grid.Column="1"
-                                                 WidthRequest="112"
-                                                 HeightRequest="96"
+                                                 WidthRequest="120"
+                                                 HeightRequest="108"
                                                  Margin="0,0,0,-14"
                                                  VerticalOptions="End"
                                                  IsVisible="{Binding Tamagotchi.ShowMascot}"

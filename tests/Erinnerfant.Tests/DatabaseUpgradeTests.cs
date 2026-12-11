@@ -55,6 +55,7 @@ public sealed class DatabaseUpgradeTests
                 var evt = Assert.Single(await database.GetEventsForDateAsync(day));
                 Assert.Equal("Arzttermin", evt.Title);
                 Assert.Null(evt.SourceReferenceId);
+                Assert.Null(evt.PersonId);
                 Assert.Single(await database.GetDueRecallTasksAsync(day.AddDays(2)));
 
                 var lists = new ListRepository(provider);

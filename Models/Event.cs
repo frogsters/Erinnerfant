@@ -3,7 +3,7 @@ using SQLite;
 namespace Erinnerfant.Models;
 
 /// <summary>
-/// Source of an event entry.
+/// Source of an event entry; stored as its numeric value, so new sources are only ever appended.
 /// </summary>
 public enum EventSource
 {
@@ -16,7 +16,10 @@ public enum EventSource
     /// <summary>Imported from the device calendar.</summary>
     Calendar,
 
-    /// <summary>Derived from the call log.</summary>
+    /// <summary>
+    /// A note on a phone call ("Anruf"), captured after a call detected in the Android call log or
+    /// entered manually with a contact.
+    /// </summary>
     CallLog,
 
     /// <summary>Created automatically when a list entry was checked off.</summary>
@@ -48,6 +51,13 @@ public class Event
     /// </summary>
     [Indexed]
     public Guid? SourceReferenceId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the person the event is about, e.g. the caller of an <see cref="EventSource.CallLog"/>
+    /// note; <c>null</c> if the event concerns no known person.
+    /// </summary>
+    [Indexed]
+    public Guid? PersonId { get; set; }
 
     /// <summary>Gets or sets the person who logged the event.</summary>
     public Guid CreatedByPersonId { get; set; }

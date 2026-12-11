@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
@@ -32,16 +33,20 @@
                 <Label Text="{Binding StatusMessage}" />
 
                 <Border Style="{StaticResource InputBorder}">
-                    <Entry Text="{Binding NewItemText}"
-                           Placeholder="{x:Static strings:AppResources.ListDetailAddPlaceholder}"
-                           ReturnType="Done"
-                           ReturnCommand="{Binding AddItemCommand}" />
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingS}">
+                        <Entry Text="{Binding NewItemText}"
+                               Placeholder="{x:Static strings:AppResources.ListDetailAddPlaceholder}"
+                               ReturnType="Done"
+                               ReturnCommand="{Binding AddItemCommand}" />
+                        <controls:MicrophoneIconButton Grid.Column="1"
+                                                       VerticalOptions="Center"
+                                                       Text="{Binding Voice.ButtonGlyph}"
+                                                       IsListening="{Binding Voice.IsListening}"
+                                                       SemanticProperties.Description="{Binding Voice.ButtonText}"
+                                                       Command="{Binding ToggleVoiceInputCommand}"
+                                                       IsVisible="{Binding Voice.IsAvailable}" />
+                    </Grid>
                 </Border>
-
-                <Button Style="{StaticResource MicrophoneButton}"
-                        Text="{Binding Voice.ButtonText}"
-                        Command="{Binding ToggleVoiceInputCommand}"
-                        IsVisible="{Binding Voice.IsAvailable}" />
 
                 <Button Text="{x:Static strings:AppResources.ListDetailAddButton}"
                         Command="{Binding AddItemCommand}" />

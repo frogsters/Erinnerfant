@@ -179,12 +179,6 @@
         </Setter>
     </Style>
 
-    <Style x:Key="MicrophoneButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-        <Setter Property="MinimumHeightRequest" Value="96" />
-        <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
-        <Setter Property="CornerRadius" Value="28" />
-    </Style>
-
     <!-- Compact microphone at the trailing edge of a text input, highlighted while listening. -->
     <Style TargetType="controls:MicrophoneIconButton" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="FontFamily" Value="{x:Static res:Icons.FontAlias}" />

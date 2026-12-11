@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.LogEventPage"
@@ -13,18 +14,22 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <Label Style="{StaticResource HeadlineLabel}"
+            <Label Style="{StaticResource SubheadlineLabel}"
                    Text="{Binding StatusMessage}" />
 
+            <!-- Compact microphone inside the input, so the save button stays the leading action. -->
             <Border Style="{StaticResource InputBorder}">
-                <Editor Text="{Binding EventText}"
-                        Placeholder="{x:Static strings:AppResources.LogEventPlaceholder}" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingS}">
+                    <Editor Text="{Binding EventText}"
+                            Placeholder="{x:Static strings:AppResources.LogEventPlaceholder}" />
+                    <controls:MicrophoneIconButton Grid.Column="1"
+                                                   Text="{Binding Voice.ButtonGlyph}"
+                                                   IsListening="{Binding Voice.IsListening}"
+                                                   SemanticProperties.Description="{Binding Voice.ButtonText}"
+                                                   Command="{Binding ToggleVoiceInputCommand}"
+                                                   IsVisible="{Binding Voice.IsAvailable}" />
+                </Grid>
             </Border>
-
-            <Button Style="{StaticResource MicrophoneButton}"
-                    Text="{Binding Voice.ButtonText}"
-                    Command="{Binding ToggleVoiceInputCommand}"
-                    IsVisible="{Binding Voice.IsAvailable}" />
 
             <Button Text="{x:Static strings:AppResources.LogEventSaveButton}"
                     Command="{Binding SaveEventCommand}" />

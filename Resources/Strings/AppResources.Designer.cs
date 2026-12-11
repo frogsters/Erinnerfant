@@ -4140,5 +4140,230 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("NavDiary", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute ist noch nichts eingetragen – genieß den ruhigen Tag..
+        /// </summary>
+        public static string DiarySummaryEmptyToday {
+            get {
+                return ResourceManager.GetString("DiarySummaryEmptyToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An diesem Tag ist nichts eingetragen – es war ein ruhiger Tag..
+        /// </summary>
+        public static string DiarySummaryEmptyDay {
+            get {
+                return ResourceManager.GetString("DiarySummaryEmptyDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, darunter {1}..
+        /// </summary>
+        public static string DiarySummaryFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}..
+        /// </summary>
+        public static string DiarySummaryHighlightsOnlyFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryHighlightsOnlyFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to , .
+        /// </summary>
+        public static string DiarySummaryListSeparator {
+            get {
+                return ResourceManager.GetString("DiarySummaryListSeparator", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to  und .
+        /// </summary>
+        public static string DiarySummaryListLastSeparator {
+            get {
+                return ResourceManager.GetString("DiarySummaryListLastSeparator", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ein Termin.
+        /// </summary>
+        public static string DiarySummaryAppointmentsOne {
+            get {
+                return ResourceManager.GetString("DiarySummaryAppointmentsOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Termine.
+        /// </summary>
+        public static string DiarySummaryAppointmentsFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryAppointmentsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ein Eintrag.
+        /// </summary>
+        public static string DiarySummaryEventsOne {
+            get {
+                return ResourceManager.GetString("DiarySummaryEventsOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Einträge.
+        /// </summary>
+        public static string DiarySummaryEventsFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryEventsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ein Anruf.
+        /// </summary>
+        public static string DiarySummaryCallsOne {
+            get {
+                return ResourceManager.GetString("DiarySummaryCallsOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Anrufe.
+        /// </summary>
+        public static string DiarySummaryCallsFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryCallsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ein Ortsbesuch.
+        /// </summary>
+        public static string DiarySummaryVisitsOne {
+            get {
+                return ResourceManager.GetString("DiarySummaryVisitsOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Ortsbesuche.
+        /// </summary>
+        public static string DiarySummaryVisitsFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryVisitsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to eine Fahrt.
+        /// </summary>
+        public static string DiarySummaryTripsOne {
+            get {
+                return ResourceManager.GetString("DiarySummaryTripsOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fahrten.
+        /// </summary>
+        public static string DiarySummaryTripsFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryTripsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Termin „{0}“ um {1:HH:mm} Uhr.
+        /// </summary>
+        public static string DiarySummaryAppointmentAtFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryAppointmentAtFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Termin „{0}“.
+        /// </summary>
+        public static string DiarySummaryAppointmentFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryAppointmentFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“.
+        /// </summary>
+        public static string DiarySummaryEventFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryEventFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anruf von {0}.
+        /// </summary>
+        public static string DiarySummaryCallIncomingFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryCallIncomingFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anruf bei {0}.
+        /// </summary>
+        public static string DiarySummaryCallOutgoingFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryCallOutgoingFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to verpasster Anruf von {0}.
+        /// </summary>
+        public static string DiarySummaryCallMissedFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryCallMissedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonat mit {0}.
+        /// </summary>
+        public static string DiarySummaryCallOtherFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryCallOtherFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} besucht.
+        /// </summary>
+        public static string DiarySummaryVisitFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryVisitFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fahrt mit {0}.
+        /// </summary>
+        public static string DiarySummaryTripFormat {
+            get {
+                return ResourceManager.GetString("DiarySummaryTripFormat", resourceCulture);
+            }
+        }
     }
 }

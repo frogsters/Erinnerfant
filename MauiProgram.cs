@@ -11,6 +11,7 @@ using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Diagnostics;
 using Erinnerfant.Services.Diagnostics.Maui;
+using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Emergency;
 using Erinnerfant.Services.Emergency.Maui;
 using Erinnerfant.Services.Features;
@@ -156,6 +157,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDataPoolSource, PlaceDataPoolSource>();
         builder.Services.AddSingleton<IDataPoolSource, CallDataPoolSource>();
         builder.Services.AddSingleton<IDataPoolService, DataPoolService>();
+        builder.Services.AddSingleton<IDiarySummaryBuilder, DiarySummaryBuilder>();
 
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();

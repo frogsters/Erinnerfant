@@ -1403,4 +1403,79 @@
   <data name="NavDiary" xml:space="preserve">
     <value>Tagebuch</value>
   </data>
+  <data name="DiarySummaryEmptyToday" xml:space="preserve">
+    <value>Heute ist noch nichts eingetragen – genieß den ruhigen Tag.</value>
+  </data>
+  <data name="DiarySummaryEmptyDay" xml:space="preserve">
+    <value>An diesem Tag ist nichts eingetragen – es war ein ruhiger Tag.</value>
+  </data>
+  <data name="DiarySummaryFormat" xml:space="preserve">
+    <value>{0}, darunter {1}.</value>
+  </data>
+  <data name="DiarySummaryHighlightsOnlyFormat" xml:space="preserve">
+    <value>{0}.</value>
+  </data>
+  <data name="DiarySummaryListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="DiarySummaryListLastSeparator" xml:space="preserve">
+    <value> und </value>
+  </data>
+  <data name="DiarySummaryAppointmentsOne" xml:space="preserve">
+    <value>ein Termin</value>
+  </data>
+  <data name="DiarySummaryAppointmentsFormat" xml:space="preserve">
+    <value>{0} Termine</value>
+  </data>
+  <data name="DiarySummaryEventsOne" xml:space="preserve">
+    <value>ein Eintrag</value>
+  </data>
+  <data name="DiarySummaryEventsFormat" xml:space="preserve">
+    <value>{0} Einträge</value>
+  </data>
+  <data name="DiarySummaryCallsOne" xml:space="preserve">
+    <value>ein Anruf</value>
+  </data>
+  <data name="DiarySummaryCallsFormat" xml:space="preserve">
+    <value>{0} Anrufe</value>
+  </data>
+  <data name="DiarySummaryVisitsOne" xml:space="preserve">
+    <value>ein Ortsbesuch</value>
+  </data>
+  <data name="DiarySummaryVisitsFormat" xml:space="preserve">
+    <value>{0} Ortsbesuche</value>
+  </data>
+  <data name="DiarySummaryTripsOne" xml:space="preserve">
+    <value>eine Fahrt</value>
+  </data>
+  <data name="DiarySummaryTripsFormat" xml:space="preserve">
+    <value>{0} Fahrten</value>
+  </data>
+  <data name="DiarySummaryAppointmentAtFormat" xml:space="preserve">
+    <value>Termin „{0}“ um {1:HH:mm} Uhr</value>
+  </data>
+  <data name="DiarySummaryAppointmentFormat" xml:space="preserve">
+    <value>Termin „{0}“</value>
+  </data>
+  <data name="DiarySummaryEventFormat" xml:space="preserve">
+    <value>„{0}“</value>
+  </data>
+  <data name="DiarySummaryCallIncomingFormat" xml:space="preserve">
+    <value>Anruf von {0}</value>
+  </data>
+  <data name="DiarySummaryCallOutgoingFormat" xml:space="preserve">
+    <value>Anruf bei {0}</value>
+  </data>
+  <data name="DiarySummaryCallMissedFormat" xml:space="preserve">
+    <value>verpasster Anruf von {0}</value>
+  </data>
+  <data name="DiarySummaryCallOtherFormat" xml:space="preserve">
+    <value>Telefonat mit {0}</value>
+  </data>
+  <data name="DiarySummaryVisitFormat" xml:space="preserve">
+    <value>{0} besucht</value>
+  </data>
+  <data name="DiarySummaryTripFormat" xml:space="preserve">
+    <value>Fahrt mit {0}</value>
+  </data>
 </root>

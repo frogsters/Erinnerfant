@@ -10,6 +10,7 @@ using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.DataPool;
+using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Diagnostics;
 using Erinnerfant.Services.Diagnostics.Maui;
 using Erinnerfant.Services.Diary;
@@ -22,6 +23,7 @@ using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
+using Erinnerfant.Services.Notifications;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Places.Maui;
 using Erinnerfant.Services.Proactive;
@@ -91,13 +93,25 @@ public static class MauiProgram
         builder.Services.AddSingleton<ICallRecordRepository, CallRecordRepository>();
 #if ANDROID
         builder.Services.AddSingleton<ICallLogReader, Platforms.Android.Services.AndroidCallLogReader>();
-        builder.Services.AddSingleton<ICallNotificationService, Platforms.Android.Services.AndroidCallNotificationService>();
+        builder.Services.AddSingleton<Platforms.Android.Services.AndroidCallNotificationService>();
+        builder.Services.AddSingleton<ICallNotificationService>(services => new CallNoteReminderService(
+            services.GetRequiredService<Platforms.Android.Services.AndroidCallNotificationService>(),
+            services.GetRequiredService<ICardService>(),
+            services.GetRequiredService<ISettingsService>(),
+            services.GetRequiredService<ILogger<CallNoteReminderService>>()));
+        builder.Services.AddSingleton<IAppTonePlayer, Platforms.Android.Services.AndroidAppTonePlayer>();
         builder.Services.AddSingleton<ICallMonitorScheduler, Platforms.Android.Services.AndroidCallMonitorScheduler>();
         builder.Services.AddSingleton<ICallPermissionService, Platforms.Android.Services.AndroidCallPermissionService>();
 #else
         // iOS keeps the call history locked: calls are entered manually there.
         builder.Services.AddSingleton<ICallLogReader, UnsupportedCallLogReader>();
-        builder.Services.AddSingleton<ICallNotificationService, UnsupportedCallNotificationService>();
+        builder.Services.AddSingleton<UnsupportedCallNotificationService>();
+        builder.Services.AddSingleton<ICallNotificationService>(services => new CallNoteReminderService(
+            services.GetRequiredService<UnsupportedCallNotificationService>(),
+            services.GetRequiredService<ICardService>(),
+            services.GetRequiredService<ISettingsService>(),
+            services.GetRequiredService<ILogger<CallNoteReminderService>>()));
+        builder.Services.AddSingleton<IAppTonePlayer, UnsupportedAppTonePlayer>();
         builder.Services.AddSingleton<ICallMonitorScheduler, UnsupportedCallMonitorScheduler>();
         builder.Services.AddSingleton<ICallPermissionService, UnsupportedCallPermissionService>();
 #endif
@@ -171,7 +185,9 @@ public static class MauiProgram
 #if ANDROID
         builder.Services.AddSingleton<IEmergencyLocationProvider, Platforms.Android.Services.Emergency.AndroidEmergencyLocationProvider>();
         builder.Services.AddSingleton<IEmergencyDialer, Platforms.Android.Services.Emergency.AndroidEmergencyDialer>();
+        builder.Services.AddSingleton<IEmergencySmsSender, Platforms.Android.Services.Emergency.AndroidEmergencySmsSender>();
 #else
+        builder.Services.AddSingleton<IEmergencySmsSender, UnsupportedEmergencySmsSender>();
         builder.Services.AddSingleton(PhoneDialer.Default);
         builder.Services.AddSingleton<IEmergencyLocationProvider, MauiEmergencyLocationProvider>();
         builder.Services.AddSingleton<IEmergencyDialer, MauiEmergencyDialer>();
@@ -199,6 +215,10 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<ICardAlertCoordinator, CardAlertCoordinator>();
         builder.Services.AddSingleton<ICardService, CardService>();
+
+        // Demo mode (#33): one switch accelerating the elephant, its visitors and the start page hints.
+        builder.Services.AddSingleton<IDemoModeService, DemoModeService>();
+        builder.Services.AddSingleton<IDemoHintCycler, DemoHintCycler>();
 
         // Periodic worker for proactive hints (#22): producers in priority order, delivered only through the card system.
         builder.Services.AddSingleton(new ProactiveWorkerOptions());

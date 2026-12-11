@@ -50,6 +50,48 @@
             <Button Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.ScoringRecordsOpen}"
                     Command="{Binding OpenRecordsCommand}" />
+
+            <!-- Call reminder, start tone and demo mode (issue #33). -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 BindingContext="{Binding ReminderGroup}"
+                                 x:DataType="vm:ChoiceGroupViewModel">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding Hint}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.ToneTestTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.ToneTestHint}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.ToneTestButton}"
+                        Command="{Binding TestToneCommand}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding ToneStatusText}"
+                       IsVisible="{Binding HasToneStatus}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 BindingContext="{Binding DemoGroup}"
+                                 x:DataType="vm:ChoiceGroupViewModel">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding Hint}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

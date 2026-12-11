@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Notifications;
 using Erinnerfant.Services.Proactive;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
@@ -12,7 +13,8 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// Admin settings of the proactive hints (issue #22): the minimum call duration that counts as contact and the
-/// thresholds below which a vehicle trip is not evaluated. Changes are saved immediately.
+/// thresholds below which a vehicle trip is not evaluated; the channel of the call reminder, the start tone preview and
+/// the demo mode (issue #33). Changes are saved immediately.
 /// </summary>
 public partial class ProactiveSettingsViewModel : AdminViewModelBase
 {
@@ -22,6 +24,8 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
 
     private readonly ISettingsService _settings;
     private readonly INavigationService _navigation;
+    private readonly IAppTonePlayer? _tones;
+    private string? _toneStatusText;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ProactiveSettingsViewModel"/> class.
@@ -31,12 +35,31 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         INavigationService navigation,
         ProactiveWorkerOptions options,
         IAdminSessionService adminSession,
-        ILogger<ProactiveSettingsViewModel> logger)
+        ILogger<ProactiveSettingsViewModel> logger,
+        IAppTonePlayer? tones = null)
         : base(adminSession, logger)
     {
         _settings = settings;
         _navigation = navigation;
+        _tones = tones;
         var current = settings.Current;
+
+        ReminderGroup = new ChoiceGroupViewModel(
+            AppResources.CallReminderChannelTitle,
+            current.CallNoteReminderChannel,
+            [
+                new Choice(AppResources.CallReminderChannelBoth, CallNoteReminderChannel.Both),
+                new Choice(AppResources.CallReminderChannelNotification, CallNoteReminderChannel.AndroidNotificationOnly),
+                new Choice(AppResources.CallReminderChannelCard, CallNoteReminderChannel.DashboardCardOnly)
+            ],
+            value => Save(s => s with { CallNoteReminderChannel = (CallNoteReminderChannel)value }),
+            AppResources.CallReminderChannelHint);
+        DemoGroup = new ChoiceGroupViewModel(
+            AppResources.DemoModeTitle,
+            current.DemoMode,
+            [new Choice(AppResources.KioskOff, false), new Choice(AppResources.KioskOn, true)],
+            value => Save(s => s with { DemoMode = (bool)value }),
+            AppResources.DemoModeHint);
 
         RulesText = string.Format(
             CultureInfo.CurrentCulture,
@@ -77,12 +100,56 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     /// <summary>Gets the fixed rules of the hints: hourly and daily budget, quiet hours and the dismiss cooldown.</summary>
     public string RulesText { get; }
 
+    /// <summary>Gets how the reminder to note a finished call is delivered (issue #33).</summary>
+    public ChoiceGroupViewModel ReminderGroup { get; }
+
+    /// <summary>Gets the switch of the demo mode (issue #33).</summary>
+    public ChoiceGroupViewModel DemoGroup { get; }
+
+    /// <summary>Gets the outcome of the last start tone preview, or <c>null</c>.</summary>
+    public string? ToneStatusText
+    {
+        get => _toneStatusText;
+        private set
+        {
+            if (SetProperty(ref _toneStatusText, value))
+            {
+                OnPropertyChanged(nameof(HasToneStatus));
+            }
+        }
+    }
+
+    /// <summary>Gets a value indicating whether <see cref="ToneStatusText"/> is shown.</summary>
+    public bool HasToneStatus => !string.IsNullOrEmpty(ToneStatusText);
+
     /// <summary>Gets the settings groups shown on the page.</summary>
     public IReadOnlyList<ChoiceGroupViewModel> Groups { get; }
 
     /// <summary>Opens the list of recorded entries, where single entries can be excluded from the evaluation.</summary>
     [RelayCommand]
     private Task OpenRecordsAsync() => RunAdminAsync(() => _navigation.PushAsync(Routes.ScoringRecords));
+
+    /// <summary>Plays the elephant trumpet once, the start tone of all app messages (issue #33).</summary>
+    [RelayCommand]
+    private async Task TestToneAsync()
+    {
+        try
+        {
+            var result = _tones is null ? AppTonePlayResult.Unsupported : await _tones.PlayStartToneAsync();
+            ToneStatusText = result switch
+            {
+                AppTonePlayResult.Played => AppResources.ToneTestPlayed,
+                AppTonePlayResult.Silenced => AppResources.ToneTestSilenced,
+                AppTonePlayResult.Unsupported => AppResources.ToneTestUnsupported,
+                _ => AppResources.ErrorGeneric
+            };
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Playing the start tone failed");
+            ToneStatusText = AppResources.ErrorGeneric;
+        }
+    }
 
     /// <summary>Builds a choice group; a stored value outside the presets stays selectable.</summary>
     private ChoiceGroupViewModel Group(

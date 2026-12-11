@@ -15,7 +15,7 @@ public partial class CreateListViewModel : ViewModelBase
 {
     private const ListType DefaultType = ListType.Shopping;
 
-    private readonly IListService _lists;
+    private readonly IListService _listService;
     private readonly INavigationService _navigation;
     private ListType _selectedType = DefaultType;
 
@@ -29,12 +29,12 @@ public partial class CreateListViewModel : ViewModelBase
     /// Initializes a new instance of the <see cref="CreateListViewModel"/> class.
     /// </summary>
     public CreateListViewModel(
-        IListService lists,
+        IListService listService,
         INavigationService navigation,
         ILogger<CreateListViewModel> logger)
         : base(logger)
     {
-        _lists = lists;
+        _listService = listService;
         _navigation = navigation;
         TypeGroup = new ChoiceGroupViewModel(
             AppResources.CreateListTypeQuestion,
@@ -56,7 +56,7 @@ public partial class CreateListViewModel : ViewModelBase
             return;
         }
 
-        var list = await _lists.CreateListAsync(ListTitle, _selectedType);
+        var list = await _listService.CreateListAsync(ListTitle, _selectedType);
         await _navigation.ReplaceAsync(Routes.ListDetail, ListDetailViewModel.CreateParameters(list.Id));
     });
 

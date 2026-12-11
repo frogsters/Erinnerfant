@@ -15,7 +15,7 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
 {
     private const string ListIdParameter = "listId";
 
-    private readonly IListService _lists;
+    private readonly IListService _listService;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
     private Guid _listId;
@@ -45,14 +45,14 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
     /// Initializes a new instance of the <see cref="ListDetailViewModel"/> class.
     /// </summary>
     public ListDetailViewModel(
-        IListService lists,
+        IListService listService,
         VoiceInputViewModel voice,
         INavigationService navigation,
         IDialogService dialogs,
         ILogger<ListDetailViewModel> logger)
         : base(logger)
     {
-        _lists = lists;
+        _listService = listService;
         _navigation = navigation;
         _dialogs = dialogs;
         Voice = voice;
@@ -81,7 +81,7 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        var details = await _lists.GetListAsync(_listId);
+        var details = await _listService.GetListAsync(_listId);
         if (details is null)
         {
             Logger.LogWarning("List {ListId} not found", _listId);
@@ -113,7 +113,7 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
             return;
         }
 
-        var item = await _lists.AddItemAsync(_listId, NewItemText);
+        var item = await _listService.AddItemAsync(_listId, NewItemText);
         Items.Add(new ListItemViewModel(item, ToggleItemAsync));
         HasNoItems = false;
         NewItemText = string.Empty;
@@ -146,7 +146,7 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
             return;
         }
 
-        await _lists.ArchiveListAsync(_listId);
+        await _listService.ArchiveListAsync(_listId);
         IsActive = false;
         await _navigation.GoBackAsync();
     });
@@ -171,7 +171,7 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
 
     private Task ToggleItemAsync(ListItemViewModel item) => RunSafeAsync(async () =>
     {
-        var updated = await _lists.SetItemCheckedAsync(item.Id, !item.IsChecked);
+        var updated = await _listService.SetItemCheckedAsync(item.Id, !item.IsChecked);
         item.IsChecked = updated.IsChecked;
     });
 }

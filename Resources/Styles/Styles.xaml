@@ -19,6 +19,7 @@
     <x:Double x:Key="ButtonMinHeight">72</x:Double>
     <x:Double x:Key="InputMinHeight">64</x:Double>
     <x:Double x:Key="CardCornerRadius">20</x:Double>
+    <x:Double x:Key="CheckMarkSize">56</x:Double>
     <Thickness x:Key="PagePadding">24,16,24,32</Thickness>
     <Thickness x:Key="CardPadding">20</Thickness>
 
@@ -191,6 +192,21 @@
         <Setter Property="Shadow">
             <Shadow Brush="#000000" Opacity="0.10" Radius="12" Offset="0,3" />
         </Setter>
+    </Style>
+
+    <Style x:Key="ListItemBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="Padding" Value="16,12" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+    </Style>
+
+    <Style x:Key="CheckMarkBorder" TargetType="Border">
+        <Setter Property="WidthRequest" Value="{StaticResource CheckMarkSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource CheckMarkSize}" />
+        <Setter Property="Stroke" Value="{DynamicResource InputStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="3" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
     <Style x:Key="NavItemBorder" TargetType="Border">

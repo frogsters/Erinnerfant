@@ -40,4 +40,25 @@ public static class Icons
 
     /// <summary>Hamburger menu.</summary>
     public const string Menu = "\ue5d2";
+
+    /// <summary>Checklist, used for lists.</summary>
+    public const string Lists = "\ue6b1";
+
+    /// <summary>Shopping cart, used for <c>ListType.Shopping</c>.</summary>
+    public const string ListShopping = "\ue8cc";
+
+    /// <summary>Luggage, used for <c>ListType.Packing</c>.</summary>
+    public const string ListPacking = "\uf235";
+
+    /// <summary>Circled check mark, used for <c>ListType.Tasks</c>.</summary>
+    public const string ListTasks = "\ue2e6";
+
+    /// <summary>Storefront, used for <c>ListType.Errands</c>.</summary>
+    public const string ListErrands = "\uea12";
+
+    /// <summary>Medication, used for <c>ListType.Medications</c>.</summary>
+    public const string ListMedications = "\uf033";
+
+    /// <summary>Sticky note, used for <c>ListType.Other</c>.</summary>
+    public const string ListOther = "\uf1fc";
 }

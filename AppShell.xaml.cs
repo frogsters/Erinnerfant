@@ -1,5 +1,7 @@
 using Erinnerfant.Controls;
+using Erinnerfant.Services;
 using Erinnerfant.ViewModels;
+using Erinnerfant.Views;
 
 namespace Erinnerfant;
 
@@ -14,6 +16,7 @@ public partial class AppShell : Shell
     public AppShell(FlyoutViewModel flyout)
     {
         InitializeComponent();
+        Routing.RegisterRoute(Routes.ListDetail, typeof(ListDetailPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };
         Navigated += (_, _) => flyout.UpdateSelection(CurrentState?.Location?.OriginalString);

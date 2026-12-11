@@ -684,5 +684,194 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ListEventTitleFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abbrechen.
+        /// </summary>
+        public static string CommonCancel {
+            get {
+                return ResourceManager.GetString("CommonCancel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einkauf.
+        /// </summary>
+        public static string ListTypeShopping {
+            get {
+                return ResourceManager.GetString("ListTypeShopping", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Packen.
+        /// </summary>
+        public static string ListTypePacking {
+            get {
+                return ResourceManager.GetString("ListTypePacking", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erledigen.
+        /// </summary>
+        public static string ListTypeTasks {
+            get {
+                return ResourceManager.GetString("ListTypeTasks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Besorgungen.
+        /// </summary>
+        public static string ListTypeErrands {
+            get {
+                return ResourceManager.GetString("ListTypeErrands", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Medikamente.
+        /// </summary>
+        public static string ListTypeMedications {
+            get {
+                return ResourceManager.GetString("ListTypeMedications", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sonstiges.
+        /// </summary>
+        public static string ListTypeOther {
+            get {
+                return ResourceManager.GetString("ListTypeOther", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Liste.
+        /// </summary>
+        public static string ListDetailTitle {
+            get {
+                return ResourceManager.GetString("ListDetailTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was soll auf die Liste?.
+        /// </summary>
+        public static string ListDetailAddQuestion {
+            get {
+                return ResourceManager.GetString("ListDetailAddQuestion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Eintrag.
+        /// </summary>
+        public static string ListDetailAddPlaceholder {
+            get {
+                return ResourceManager.GetString("ListDetailAddPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hinzufügen.
+        /// </summary>
+        public static string ListDetailAddButton {
+            get {
+                return ResourceManager.GetString("ListDetailAddButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte zuerst etwas eintippen oder sprechen..
+        /// </summary>
+        public static string ListDetailTextRequired {
+            get {
+                return ResourceManager.GetString("ListDetailTextRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stimmt das so? Dann tippe auf „Hinzufügen“..
+        /// </summary>
+        public static string ListDetailVoiceRecognized {
+            get {
+                return ResourceManager.GetString("ListDetailVoiceRecognized", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Einträge. Tippe oder sprich, was auf die Liste soll..
+        /// </summary>
+        public static string ListDetailEmpty {
+            get {
+                return ResourceManager.GetString("ListDetailEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Liste abschließen.
+        /// </summary>
+        public static string ListDetailFinishButton {
+            get {
+                return ResourceManager.GetString("ListDetailFinishButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to offen.
+        /// </summary>
+        public static string ListItemStateOpen {
+            get {
+                return ResourceManager.GetString("ListItemStateOpen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to erledigt.
+        /// </summary>
+        public static string ListItemStateDone {
+            get {
+                return ResourceManager.GetString("ListItemStateDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Liste abschließen?.
+        /// </summary>
+        public static string ListFinishConfirmTitle {
+            get {
+                return ResourceManager.GetString("ListFinishConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Liste „{0}“ wird aus der Übersicht entfernt. Gelöscht wird nichts..
+        /// </summary>
+        public static string ListFinishConfirmMessage {
+            get {
+                return ResourceManager.GetString("ListFinishConfirmMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abschließen.
+        /// </summary>
+        public static string ListFinishConfirmAccept {
+            get {
+                return ResourceManager.GetString("ListFinishConfirmAccept", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Liste gibt es nicht mehr..
+        /// </summary>
+        public static string ListNotFound {
+            get {
+                return ResourceManager.GetString("ListNotFound", resourceCulture);
+            }
+        }
     }
 }

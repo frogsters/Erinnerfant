@@ -1,7 +1,7 @@
 namespace Erinnerfant.Services;
 
 /// <summary>
-/// Shell route names shared by <c>AppShell.xaml</c> and <see cref="INavigationService"/>.
+/// Shell route names shared by <c>AppShell</c> and <see cref="INavigationService"/>.
 /// </summary>
 public static class Routes
 {
@@ -22,4 +22,13 @@ public static class Routes
 
     /// <summary>Appearance settings.</summary>
     public const string Settings = "SettingsPage";
+
+    /// <summary>Overview of the active lists.</summary>
+    public const string Lists = "ListsPage";
+
+    /// <summary>Sub-page creating a new list.</summary>
+    public const string CreateList = "CreateListPage";
+
+    /// <summary>Sub-page showing one list with its entries.</summary>
+    public const string ListDetail = "ListDetailPage";
 }

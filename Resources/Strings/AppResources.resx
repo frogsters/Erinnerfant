@@ -251,4 +251,67 @@
   <data name="ListEventTitleFormat" xml:space="preserve">
     <value>{0}: {1} erledigt</value>
   </data>
+  <data name="CommonCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="ListTypeShopping" xml:space="preserve">
+    <value>Einkauf</value>
+  </data>
+  <data name="ListTypePacking" xml:space="preserve">
+    <value>Packen</value>
+  </data>
+  <data name="ListTypeTasks" xml:space="preserve">
+    <value>Erledigen</value>
+  </data>
+  <data name="ListTypeErrands" xml:space="preserve">
+    <value>Besorgungen</value>
+  </data>
+  <data name="ListTypeMedications" xml:space="preserve">
+    <value>Medikamente</value>
+  </data>
+  <data name="ListTypeOther" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="ListDetailTitle" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="ListDetailAddQuestion" xml:space="preserve">
+    <value>Was soll auf die Liste?</value>
+  </data>
+  <data name="ListDetailAddPlaceholder" xml:space="preserve">
+    <value>Neuer Eintrag</value>
+  </data>
+  <data name="ListDetailAddButton" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="ListDetailTextRequired" xml:space="preserve">
+    <value>Bitte zuerst etwas eintippen oder sprechen.</value>
+  </data>
+  <data name="ListDetailVoiceRecognized" xml:space="preserve">
+    <value>Stimmt das so? Dann tippe auf „Hinzufügen“.</value>
+  </data>
+  <data name="ListDetailEmpty" xml:space="preserve">
+    <value>Noch keine Einträge. Tippe oder sprich, was auf die Liste soll.</value>
+  </data>
+  <data name="ListDetailFinishButton" xml:space="preserve">
+    <value>Liste abschließen</value>
+  </data>
+  <data name="ListItemStateOpen" xml:space="preserve">
+    <value>offen</value>
+  </data>
+  <data name="ListItemStateDone" xml:space="preserve">
+    <value>erledigt</value>
+  </data>
+  <data name="ListFinishConfirmTitle" xml:space="preserve">
+    <value>Liste abschließen?</value>
+  </data>
+  <data name="ListFinishConfirmMessage" xml:space="preserve">
+    <value>Die Liste „{0}“ wird aus der Übersicht entfernt. Gelöscht wird nichts.</value>
+  </data>
+  <data name="ListFinishConfirmAccept" xml:space="preserve">
+    <value>Abschließen</value>
+  </data>
+  <data name="ListNotFound" xml:space="preserve">
+    <value>Diese Liste gibt es nicht mehr.</value>
+  </data>
 </root>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.ListDetailPage"
+             x:DataType="vm:ListDetailViewModel"
+             Title="{x:Static strings:AppResources.ListDetailTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Grid ColumnDefinitions="48,*" ColumnSpacing="{StaticResource SpacingM}">
+                <Label Style="{StaticResource IconLabel}"
+                       Text="{Binding TypeGlyph}" />
+                <VerticalStackLayout Grid.Column="1"
+                                     Style="{StaticResource TextGroupLayout}">
+                    <Label Style="{StaticResource HeadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level1"
+                           Text="{Binding ListTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding TypeName}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 IsVisible="{Binding IsActive}">
+                <Label Text="{Binding StatusMessage}" />
+
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding NewItemText}"
+                           Placeholder="{x:Static strings:AppResources.ListDetailAddPlaceholder}"
+                           ReturnType="Done"
+                           ReturnCommand="{Binding AddItemCommand}" />
+                </Border>
+
+                <Button Style="{StaticResource MicrophoneButton}"
+                        Text="{Binding Voice.ButtonText}"
+                        Command="{Binding ToggleVoiceInputCommand}" />
+
+                <Button Text="{x:Static strings:AppResources.ListDetailAddButton}"
+                        Command="{Binding AddItemCommand}" />
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.ListDetailEmpty}"
+                   IsVisible="{Binding HasNoItems}" />
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Items}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ListItemViewModel">
+                        <Border Style="{StaticResource ListItemBorder}"
+                                SemanticProperties.Description="{Binding AccessibleName}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                                <Border Style="{StaticResource CheckMarkBorder}">
+                                    <Border.Triggers>
+                                        <DataTrigger TargetType="Border" Binding="{Binding IsChecked}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                            <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                                        </DataTrigger>
+                                    </Border.Triggers>
+                                    <Label Style="{StaticResource IconLabel}"
+                                           TextColor="{DynamicResource OnPrimary}"
+                                           Text="{x:Static res:Icons.Check}"
+                                           IsVisible="{Binding IsChecked}" />
+                                </Border>
+
+                                <Label Grid.Column="1"
+                                       Style="{StaticResource CardTitleLabel}"
+                                       VerticalOptions="Center"
+                                       Text="{Binding Text}">
+                                    <Label.Triggers>
+                                        <DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="True">
+                                            <Setter Property="TextDecorations" Value="Strikethrough" />
+                                            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+                                            <Setter Property="FontAttributes" Value="None" />
+                                        </DataTrigger>
+                                    </Label.Triggers>
+                                </Label>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.ListDetailFinishButton}"
+                    Command="{Binding FinishListCommand}"
+                    IsVisible="{Binding IsActive}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

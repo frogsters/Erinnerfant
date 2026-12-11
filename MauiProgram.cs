@@ -113,9 +113,18 @@ public static class MauiProgram
         builder.Services.AddSingleton<IPlaceTrackingService, PlaceTrackingService>();
         builder.Services.AddSingleton<IPlaceService, PlaceService>();
         builder.Services.AddSingleton<IContactRepository, ContactRepository>();
+#if ANDROID
+        builder.Services.AddSingleton<IDeviceContactReader, Platforms.Android.Services.Contacts.AndroidDeviceContactReader>();
+        builder.Services.AddSingleton<IContactPermissionService, Platforms.Android.Services.Contacts.AndroidContactPermissionService>();
+#else
+        // The address book integration is only built for Android so far.
+        builder.Services.AddSingleton<IDeviceContactReader, UnsupportedDeviceContactReader>();
+        builder.Services.AddSingleton<IContactPermissionService, UnsupportedContactPermissionService>();
+#endif
         builder.Services.AddSingleton<IContactCallTracker, ContactCallTracker>();
         builder.Services.AddSingleton<IContactReminderService, ContactReminderService>();
         builder.Services.AddSingleton<IContactService, ContactService>();
+        builder.Services.AddSingleton<IContactSyncService, ContactSyncService>();
         builder.Services.AddSingleton<ICallLogService, CallLogService>();
         builder.Services.AddSingleton<IPendingCallNoteCoordinator, PendingCallNoteCoordinator>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();

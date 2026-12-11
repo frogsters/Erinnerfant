@@ -41,6 +41,7 @@
     <None Include="..\..\App.xaml.cs;..\..\MauiProgram.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Theming\Maui\*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Places\PlaceTrackingService.cs;..\..\Services\Places\PlaceLearningService.cs;..\..\Services\Places\DriveTripRecorder.cs;..\..\Services\Places\RawDataRetentionService.cs;..\..\Services\Places\Maui\*.cs;..\..\Platforms\Android\Services\Places\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Services\Calls\CallLogService.cs;..\..\Services\Contacts\Contact*Service.cs;..\..\Services\Contacts\ContactCallTracker.cs;..\..\Data\ContactRepository.cs;..\..\Platforms\Android\Services\Contacts\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Platforms\Android\Services\AndroidDynamicColorProvider.cs;..\..\Platforms\Android\Services\AndroidSystemAccessibilityService.cs;..\..\Platforms\Android\Services\AndroidSystemBarService.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

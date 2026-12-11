@@ -31,6 +31,22 @@ public partial class StartupSafetyTests
         "AndroidBluetoothVehicleMonitor"
     };
 
+    /// <summary>
+    /// The call log service, resolved by the access coordinator, with the contact tracking it now depends on,
+    /// and the other contact services with their platform implementations.
+    /// </summary>
+    public static TheoryData<string> ContactStartupServices => new()
+    {
+        "CallLogService",
+        "ContactCallTracker",
+        "ContactRepository",
+        "ContactSyncService",
+        "ContactService",
+        "ContactReminderService",
+        "AndroidDeviceContactReader",
+        "AndroidContactPermissionService"
+    };
+
     [Fact]
     public void App_OnlyDependsOnTheAccessCoordinatorAndTheThemeService()
     {
@@ -55,6 +71,29 @@ public partial class StartupSafetyTests
         var parameters = ConstructorParameterTypes($"{type}.cs", type);
 
         Assert.All(parameters, parameter => Assert.Matches(NonUiDependency(), parameter));
+    }
+
+    [Theory]
+    [MemberData(nameof(ContactStartupServices))]
+    public void ContactStartupServices_OnlyDependOnInterfacesOptionsAndTheClock(string type)
+    {
+        var parameters = ConstructorParameterTypes($"{type}.cs", type);
+
+        Assert.All(parameters, parameter => Assert.Matches(NonUiDependency(), parameter));
+    }
+
+    [Fact]
+    public void ContactServices_AreRegisteredOnceAndPlatformServicesForAndroidAndOtherPlatforms()
+    {
+        var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IDeviceContactReader,").Count);
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IContactPermissionService,").Count);
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IContactRepository, ContactRepository>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IContactCallTracker, ContactCallTracker>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IContactSyncService, ContactSyncService>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IContactService, ContactService>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IContactReminderService, ContactReminderService>"));
     }
 
     [Fact]

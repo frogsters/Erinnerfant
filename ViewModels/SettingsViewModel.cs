@@ -48,6 +48,7 @@ public class SettingsViewModel : ViewModelBase
                 current.TextScale,
                 new Choice[]
                 {
+                    new(AppResources.TextScaleSmall, TextScale.Small),
                     new(AppResources.TextScaleNormal, TextScale.Normal),
                     new(AppResources.TextScaleLarge, TextScale.Large),
                     new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge)

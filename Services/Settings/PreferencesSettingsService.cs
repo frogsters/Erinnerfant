@@ -41,9 +41,9 @@ public sealed class PreferencesSettingsService : ISettingsService
             return;
         }
 
-        _preferences.Set(ThemeKey, settings.Theme.ToString());
-        _preferences.Set(ContrastKey, settings.Contrast.ToString());
-        _preferences.Set(TextScaleKey, settings.TextScale.ToString());
+        _preferences.Set(ThemeKey, SettingsValueParser.ToStoredValue(settings.Theme));
+        _preferences.Set(ContrastKey, SettingsValueParser.ToStoredValue(settings.Contrast));
+        _preferences.Set(TextScaleKey, SettingsValueParser.ToStoredValue(settings.TextScale));
         _current = settings;
 
         _logger.LogInformation("Settings saved: {Settings}", settings);
@@ -58,8 +58,8 @@ public sealed class PreferencesSettingsService : ISettingsService
     private T Read<T>(string key, T fallback)
         where T : struct, Enum
     {
-        var stored = _preferences.Get(key, fallback.ToString());
-        if (Enum.TryParse<T>(stored, out var value) && Enum.IsDefined(value))
+        var stored = _preferences.Get(key, SettingsValueParser.ToStoredValue(fallback));
+        if (SettingsValueParser.TryParse<T>(stored, out var value))
         {
             return value;
         }

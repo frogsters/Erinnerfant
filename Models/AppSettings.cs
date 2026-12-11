@@ -24,16 +24,22 @@ public enum ContrastMode
 }
 
 /// <summary>Text size choice.</summary>
+/// <remarks>
+/// Values are fixed explicitly: new options are appended, so stored settings never change meaning.
+/// </remarks>
 public enum TextScale
 {
     /// <summary>Default sizes.</summary>
-    Normal,
+    Normal = 0,
 
     /// <summary>Larger text.</summary>
-    Large,
+    Large = 1,
 
     /// <summary>Largest text.</summary>
-    ExtraLarge
+    ExtraLarge = 2,
+
+    /// <summary>Smaller text that fits more content on the screen.</summary>
+    Small = 3
 }
 
 /// <summary>

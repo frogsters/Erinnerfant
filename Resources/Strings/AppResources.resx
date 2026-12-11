@@ -233,6 +233,9 @@
   <data name="SettingsTextScaleTitle" xml:space="preserve">
     <value>Schriftgröße</value>
   </data>
+  <data name="TextScaleSmall" xml:space="preserve">
+    <value>Klein</value>
+  </data>
   <data name="TextScaleNormal" xml:space="preserve">
     <value>Normal</value>
   </data>

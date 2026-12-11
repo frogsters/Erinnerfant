@@ -632,6 +632,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Klein.
+        /// </summary>
+        public static string TextScaleSmall {
+            get {
+                return ResourceManager.GetString("TextScaleSmall", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Normal.
         /// </summary>
         public static string TextScaleNormal {

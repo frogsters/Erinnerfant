@@ -15,6 +15,7 @@
                    IsVisible="{Binding HasError}" />
 
             <Label Style="{StaticResource HeadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level1"
                    Text="{Binding Question}" />
 
             <Label Style="{StaticResource SecondaryLabel}"
@@ -32,6 +33,7 @@
                 </Border>
 
                 <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
                        Text="{x:Static strings:AppResources.RecallRateQuestion}" />
 
                 <Button Text="{x:Static strings:AppResources.RecallRateCorrect}"

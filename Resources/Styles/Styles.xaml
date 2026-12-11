@@ -226,7 +226,7 @@
         <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
         <Setter Property="BorderColor" Value="{DynamicResource InputStroke}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />
-        <Setter Property="HeightRequest" Value="{StaticResource PinKeySize}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource PinKeySize}" />
         <Setter Property="Padding" Value="0" />
         <Setter Property="CornerRadius" Value="20" />
     </Style>

@@ -15,6 +15,7 @@
                    IsVisible="{Binding HasError}" />
 
             <Label Style="{StaticResource HeadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level1"
                    Text="{Binding Question}" />
 
             <Label Style="{StaticResource SecondaryLabel}"

@@ -93,6 +93,7 @@
                                         </DataTrigger>
                                     </Border.Triggers>
                                     <Label Style="{StaticResource IconLabel}"
+                                           FontAutoScalingEnabled="False"
                                            TextColor="{DynamicResource OnPrimary}"
                                            Text="{x:Static res:Icons.Check}"
                                            IsVisible="{Binding IsChecked}" />

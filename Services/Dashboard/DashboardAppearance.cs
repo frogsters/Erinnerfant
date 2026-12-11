@@ -14,7 +14,17 @@ namespace Erinnerfant.Services.Dashboard;
 /// </param>
 /// <param name="HelpButtonStyle">How the help button is shown.</param>
 /// <param name="AnimationsEnabled">Whether the header, hints and menus move; off when the device removes animations.</param>
-public sealed record DashboardAppearance(bool ShowDecorations, HelpButtonStyle HelpButtonStyle, bool AnimationsEnabled)
+/// <param name="ShowTamagotchi">
+/// Whether the header shows the sky, the landscape and the elephant (issue #31): only when enabled in the settings and
+/// in the normal view, never in the simple view or with high contrast.
+/// </param>
+/// <param name="TamagotchiScene">The landscape the elephant stands in.</param>
+public sealed record DashboardAppearance(
+    bool ShowDecorations,
+    HelpButtonStyle HelpButtonStyle,
+    bool AnimationsEnabled,
+    bool ShowTamagotchi = false,
+    TamagotchiScene TamagotchiScene = TamagotchiScene.Meadow)
 {
     /// <summary>Gets the appearance of the given settings and system accessibility state.</summary>
     public static DashboardAppearance Resolve(AppSettings settings, SystemAccessibilityState system)
@@ -23,9 +33,12 @@ public sealed record DashboardAppearance(bool ShowDecorations, HelpButtonStyle H
         ArgumentNullException.ThrowIfNull(system);
 
         var highContrast = ThemeResolver.UsesHighContrast(settings.Contrast, system.IsHighContrastEnabled);
+        var showDecorations = !settings.SimpleView && !highContrast;
         return new DashboardAppearance(
-            ShowDecorations: !settings.SimpleView && !highContrast,
+            showDecorations,
             settings.HelpButtonStyle,
-            AnimationsEnabled: !system.AreAnimationsReduced);
+            AnimationsEnabled: !system.AreAnimationsReduced,
+            ShowTamagotchi: showDecorations && settings.ShowTamagotchi,
+            settings.TamagotchiScene);
     }
 }

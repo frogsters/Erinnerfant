@@ -94,4 +94,30 @@ public class DashboardColorsTests
 
         Assert.Equal(keys.Order(), DashboardColors.For(PaletteKind.LightNormal).ToResources().Keys.Order());
     }
+
+    [Theory]
+    [InlineData(PaletteKind.LightNormal)]
+    [InlineData(PaletteKind.DarkNormal)]
+    public void HeaderTexts_StayReadableOnTheSkyOfTheElephant(PaletteKind palette)
+    {
+        var colors = DashboardColors.For(palette);
+        var minimum = PaletteContrastRules.TextMinimum(highContrast: false);
+
+        foreach (var sky in new[] { colors.SkyTop, colors.SkyBottom })
+        {
+            Assert.True(ColorContrastHelper.MeetsContrast(colors.OnHeader, sky, minimum));
+            Assert.True(ColorContrastHelper.MeetsContrast(colors.OnHeaderSecondary, sky, minimum));
+        }
+    }
+
+    [Fact]
+    public void Landscapes_FollowTheTheme()
+    {
+        var light = DashboardColors.For(PaletteKind.LightNormal);
+        var dark = DashboardColors.For(PaletteKind.DarkNormal);
+
+        Assert.True(ColorContrastHelper.RelativeLuminance(dark.Meadow) < ColorContrastHelper.RelativeLuminance(light.Meadow));
+        Assert.True(ColorContrastHelper.RelativeLuminance(dark.Desert) < ColorContrastHelper.RelativeLuminance(light.Desert));
+        Assert.True(ColorContrastHelper.RelativeLuminance(dark.SkyTop) < ColorContrastHelper.RelativeLuminance(light.SkyTop));
+    }
 }

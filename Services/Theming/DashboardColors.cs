@@ -18,6 +18,12 @@ namespace Erinnerfant.Services.Theming;
 /// <param name="WaveWarm">Warm light wave.</param>
 /// <param name="WaveOpacity">Opacity of the light waves; barely visible by design.</param>
 /// <param name="PlaceArt">Line color of the pictures behind the place tiles.</param>
+/// <param name="SkyTop">Top of the sky behind the elephant (issue #31); the header texts stay readable on it.</param>
+/// <param name="SkyBottom">Horizon of the sky behind the elephant.</param>
+/// <param name="Meadow">Front hill of the meadow.</param>
+/// <param name="MeadowShade">Back hill of the meadow.</param>
+/// <param name="Desert">Front dune of the desert.</param>
+/// <param name="DesertShade">Back dune of the desert.</param>
 public sealed record DashboardColors(
     RgbColor Header,
     RgbColor OnHeader,
@@ -31,7 +37,13 @@ public sealed record DashboardColors(
     RgbColor WaveFresh,
     RgbColor WaveWarm,
     double WaveOpacity,
-    RgbColor PlaceArt)
+    RgbColor PlaceArt,
+    RgbColor SkyTop,
+    RgbColor SkyBottom,
+    RgbColor Meadow,
+    RgbColor MeadowShade,
+    RgbColor Desert,
+    RgbColor DesertShade)
 {
     private static readonly DashboardColors LightNormal = new(
         Header: RgbColor.Parse("#1D5BBF"),
@@ -46,7 +58,13 @@ public sealed record DashboardColors(
         WaveFresh: RgbColor.Parse("#7CCBB0"),
         WaveWarm: RgbColor.Parse("#F2C28C"),
         WaveOpacity: 0.16,
-        PlaceArt: RgbColor.Parse("#1D5BBF"));
+        PlaceArt: RgbColor.Parse("#1D5BBF"),
+        SkyTop: RgbColor.Parse("#1D5BBF"),
+        SkyBottom: RgbColor.Parse("#2563C1"),
+        Meadow: RgbColor.Parse("#5DAA55"),
+        MeadowShade: RgbColor.Parse("#7FC06A"),
+        Desert: RgbColor.Parse("#E2B66A"),
+        DesertShade: RgbColor.Parse("#EDCB8A"));
 
     private static readonly DashboardColors DarkNormal = new(
         Header: RgbColor.Parse("#164A9E"),
@@ -61,7 +79,13 @@ public sealed record DashboardColors(
         WaveFresh: RgbColor.Parse("#23977A"),
         WaveWarm: RgbColor.Parse("#C98A4B"),
         WaveOpacity: 0.12,
-        PlaceArt: RgbColor.Parse("#8DB6F5"));
+        PlaceArt: RgbColor.Parse("#8DB6F5"),
+        SkyTop: RgbColor.Parse("#0F2C63"),
+        SkyBottom: RgbColor.Parse("#1E4C8E"),
+        Meadow: RgbColor.Parse("#2E6B3A"),
+        MeadowShade: RgbColor.Parse("#3D7F48"),
+        Desert: RgbColor.Parse("#9C7640"),
+        DesertShade: RgbColor.Parse("#B48E52"));
 
     private static readonly DashboardColors LightHigh = new(
         Header: RgbColor.Parse("#0A2A66"),
@@ -76,7 +100,13 @@ public sealed record DashboardColors(
         WaveFresh: RgbColor.White,
         WaveWarm: RgbColor.White,
         WaveOpacity: 0,
-        PlaceArt: RgbColor.Black);
+        PlaceArt: RgbColor.Black,
+        SkyTop: RgbColor.Parse("#0A2A66"),
+        SkyBottom: RgbColor.Parse("#0A2A66"),
+        Meadow: RgbColor.Parse("#0A2A66"),
+        MeadowShade: RgbColor.Parse("#0A2A66"),
+        Desert: RgbColor.Parse("#0A2A66"),
+        DesertShade: RgbColor.Parse("#0A2A66"));
 
     private static readonly DashboardColors DarkHigh = new(
         Header: RgbColor.Parse("#0A2A66"),
@@ -91,7 +121,13 @@ public sealed record DashboardColors(
         WaveFresh: RgbColor.Black,
         WaveWarm: RgbColor.Black,
         WaveOpacity: 0,
-        PlaceArt: RgbColor.White);
+        PlaceArt: RgbColor.White,
+        SkyTop: RgbColor.Parse("#0A2A66"),
+        SkyBottom: RgbColor.Parse("#0A2A66"),
+        Meadow: RgbColor.Parse("#0A2A66"),
+        MeadowShade: RgbColor.Parse("#0A2A66"),
+        Desert: RgbColor.Parse("#0A2A66"),
+        DesertShade: RgbColor.Parse("#0A2A66"));
 
     /// <summary>Gets the start page colors of <paramref name="palette"/>.</summary>
     public static DashboardColors For(PaletteKind palette) => palette switch
@@ -116,7 +152,13 @@ public sealed record DashboardColors(
         [DashboardColorKeys.WaveCool] = WaveCool,
         [DashboardColorKeys.WaveFresh] = WaveFresh,
         [DashboardColorKeys.WaveWarm] = WaveWarm,
-        [DashboardColorKeys.PlaceArt] = PlaceArt
+        [DashboardColorKeys.PlaceArt] = PlaceArt,
+        [DashboardColorKeys.SkyTop] = SkyTop,
+        [DashboardColorKeys.SkyBottom] = SkyBottom,
+        [DashboardColorKeys.Meadow] = Meadow,
+        [DashboardColorKeys.MeadowShade] = MeadowShade,
+        [DashboardColorKeys.Desert] = Desert,
+        [DashboardColorKeys.DesertShade] = DesertShade
     };
 
     /// <summary>Gets every color a text may lie on: the gradient stops and each stop under each wave.</summary>

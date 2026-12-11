@@ -44,4 +44,22 @@ public static class DashboardColorKeys
 
     /// <summary>Brush of <see cref="Header"/> for brush-typed properties.</summary>
     public const string HeaderBrush = "DashboardHeaderBrush";
+
+    /// <summary>Top of the sky behind the elephant (issue #31).</summary>
+    public const string SkyTop = "DashboardSkyTop";
+
+    /// <summary>Horizon of the sky behind the elephant.</summary>
+    public const string SkyBottom = "DashboardSkyBottom";
+
+    /// <summary>Front hill of the meadow.</summary>
+    public const string Meadow = "DashboardMeadow";
+
+    /// <summary>Back hill of the meadow.</summary>
+    public const string MeadowShade = "DashboardMeadowShade";
+
+    /// <summary>Front dune of the desert.</summary>
+    public const string Desert = "DashboardDesert";
+
+    /// <summary>Back dune of the desert.</summary>
+    public const string DesertShade = "DashboardDesertShade";
 }

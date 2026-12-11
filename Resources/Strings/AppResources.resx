@@ -53,9 +53,6 @@
   <data name="NavLogEvent" xml:space="preserve">
     <value>Protokoll</value>
   </data>
-  <data name="NavRecall" xml:space="preserve">
-    <value>Erinnern</value>
-  </data>
   <data name="NavAppointments" xml:space="preserve">
     <value>Termine</value>
   </data>
@@ -101,18 +98,6 @@
   <data name="VoiceListening" xml:space="preserve">
     <value>Bitte sprechen...</value>
   </data>
-  <data name="RecallTitle" xml:space="preserve">
-    <value>Erinnern</value>
-  </data>
-  <data name="RecallQuestion" xml:space="preserve">
-    <value>Was ist gestern passiert?</value>
-  </data>
-  <data name="RecallHint" xml:space="preserve">
-    <value>Tipp: Denke an Personen oder Orte.</value>
-  </data>
-  <data name="RecallRevealButton" xml:space="preserve">
-    <value>Antwort zeigen</value>
-  </data>
   <data name="AppointmentsTitle" xml:space="preserve">
     <value>Termine</value>
   </data>
@@ -142,36 +127,6 @@
   </data>
   <data name="LogEventSetupRequired" xml:space="preserve">
     <value>Bitte richte die App zuerst unter „Einrichten“ ein.</value>
-  </data>
-  <data name="RecallQuestionForDate" xml:space="preserve">
-    <value>Was ist am {0:dddd, d. MMMM} passiert?</value>
-  </data>
-  <data name="RecallNothingDue" xml:space="preserve">
-    <value>Heute gibt es nichts zu wiederholen.</value>
-  </data>
-  <data name="RecallNothingDueHint" xml:space="preserve">
-    <value>Trage heute etwas ein – morgen fragen wir dich danach.</value>
-  </data>
-  <data name="RecallAllDone" xml:space="preserve">
-    <value>Geschafft! Alle Fragen für heute sind erledigt.</value>
-  </data>
-  <data name="RecallRateQuestion" xml:space="preserve">
-    <value>Wusstest du es?</value>
-  </data>
-  <data name="RecallRateCorrect" xml:space="preserve">
-    <value>Ja, gewusst</value>
-  </data>
-  <data name="RecallRatePartial" xml:space="preserve">
-    <value>Teilweise</value>
-  </data>
-  <data name="RecallRateIncorrect" xml:space="preserve">
-    <value>Nein, nicht gewusst</value>
-  </data>
-  <data name="RecallSkipButton" xml:space="preserve">
-    <value>Später fragen</value>
-  </data>
-  <data name="RecallRemaining" xml:space="preserve">
-    <value>Noch {0} offen</value>
   </data>
   <data name="AppointmentsEmpty" xml:space="preserve">
     <value>Keine Termine in den nächsten Tagen.</value>

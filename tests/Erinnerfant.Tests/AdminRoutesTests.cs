@@ -27,7 +27,6 @@ public sealed class AdminRoutesTests
     [InlineData("")]
     [InlineData("//MainPage")]
     [InlineData("//LogEventPage")]
-    [InlineData("//RecallPage")]
     [InlineData("//AppointmentPage")]
     [InlineData("//ListsPage/ListDetailPage?listId=1")]
     [InlineData("//MainPage/PinEntryPage")]
@@ -40,7 +39,7 @@ public sealed class AdminRoutesTests
     [Fact]
     public void CoreRoutes_AreNeverAdminRoutes()
     {
-        var core = new[] { Routes.Main, Routes.LogEvent, Routes.Recall, Routes.Appointments, Routes.Lists, Routes.ListDetail, Routes.CreateList, Routes.PinEntry };
+        var core = new[] { Routes.Main, Routes.LogEvent, Routes.Appointments, Routes.Lists, Routes.ListDetail, Routes.CreateList, Routes.PinEntry };
 
         Assert.DoesNotContain(core, AdminRoutes.Contains);
     }

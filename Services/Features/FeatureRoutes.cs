@@ -9,7 +9,6 @@ public static class FeatureRoutes
     private static readonly Dictionary<string, string> RequiredFeatures = new(StringComparer.Ordinal)
     {
         [Routes.LogEvent] = FeatureNames.DailyLog,
-        [Routes.Recall] = FeatureNames.Recall,
         [Routes.Appointments] = FeatureNames.Appointments,
         [Routes.Lists] = FeatureNames.Lists,
         [Routes.CreateList] = FeatureNames.Lists,

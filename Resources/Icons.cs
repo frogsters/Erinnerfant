@@ -14,9 +14,6 @@ public static class Icons
     /// <summary>Note with pencil.</summary>
     public const string LogEvent = "\ue745";
 
-    /// <summary>Head with gears, used for recall.</summary>
-    public const string Recall = "\uea4a";
-
     /// <summary>Calendar.</summary>
     public const string Appointments = "\uebcc";
 

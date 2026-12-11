@@ -23,7 +23,6 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
 
     [Theory]
     [InlineData(Routes.LogEvent, FeatureNames.DailyLog)]
-    [InlineData(Routes.Recall, FeatureNames.Recall)]
     [InlineData(Routes.Appointments, FeatureNames.Appointments)]
     [InlineData(Routes.Lists, FeatureNames.Lists)]
     [InlineData(Routes.ListDetail, FeatureNames.Lists)]
@@ -58,7 +57,7 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
 
         Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Lists}", _features));
         Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Lists}/{Routes.ListDetail}?listId=1", _features));
-        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Recall}", _features));
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Appointments}", _features));
         Assert.True(FeatureRoutes.IsAvailable(null, _features));
     }
 

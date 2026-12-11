@@ -5,14 +5,11 @@ namespace Erinnerfant.Services;
 /// </summary>
 public static class Routes
 {
-    /// <summary>Start page with date, appointments and actions.</summary>
+    /// <summary>Start page with the diary timeline and the main actions.</summary>
     public const string Main = "MainPage";
 
     /// <summary>Daily event log.</summary>
     public const string LogEvent = "LogEventPage";
-
-    /// <summary>Recall of yesterday's events.</summary>
-    public const string Recall = "RecallPage";
 
     /// <summary>Upcoming appointments.</summary>
     public const string Appointments = "AppointmentPage";

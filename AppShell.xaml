@@ -20,11 +20,6 @@
         Route="{x:Static services:Routes.LogEvent}" />
 
     <ShellContent
-        Title="{x:Static strings:AppResources.NavRecall}"
-        ContentTemplate="{DataTemplate views:RecallPage}"
-        Route="{x:Static services:Routes.Recall}" />
-
-    <ShellContent
         Title="{x:Static strings:AppResources.NavAppointments}"
         ContentTemplate="{DataTemplate views:AppointmentPage}"
         Route="{x:Static services:Routes.Appointments}" />

@@ -66,6 +66,13 @@ public class DiaryMarkupTests
         Assert.DoesNotContain("MainUpcomingAppointments", markup, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void RecallScreen_IsRemovedWithItsRoute()
+    {
+        Assert.DoesNotContain(typeof(Services.Routes).GetFields(), f => f.Name.Contains("Recall", StringComparison.Ordinal));
+        Assert.DoesNotContain("RecallPage", File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs")), StringComparison.Ordinal);
+    }
+
     private static IEnumerable<XElement> Descendants(string file) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(file)).Descendants();
 }

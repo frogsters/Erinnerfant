@@ -356,4 +356,13 @@
   <data name="MainListsButton" xml:space="preserve">
     <value>Meine Listen</value>
   </data>
+  <data name="BiometricPromptTitle" xml:space="preserve">
+    <value>Erinnerfant entsperren</value>
+  </data>
+  <data name="BiometricPromptSubtitle" xml:space="preserve">
+    <value>Mit Fingerabdruck oder Gesicht entsperren</value>
+  </data>
+  <data name="BiometricPromptUsePin" xml:space="preserve">
+    <value>PIN eingeben</value>
+  </data>
 </root>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 6–11: SecureStorage keys live in the device keystore and cannot be restored, so the
+     encrypted PIN hashes are excluded from backups. -->
+<full-backup-content>
+    <include domain="sharedpref" path="." />
+    <exclude domain="sharedpref" path="at.erinnerfant.app.microsoft.maui.essentials.preferences.xml" />
+</full-backup-content>

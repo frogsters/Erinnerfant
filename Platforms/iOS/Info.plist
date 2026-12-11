@@ -38,5 +38,7 @@
 	<string>Erinnerfant braucht das Mikrofon, damit du Erlebnisse einsprechen kannst.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Erinnerfant wandelt deine Sprache in Text um, damit du nicht tippen musst.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Erinnerfant kann mit Face ID entsperrt werden, damit du keinen PIN eintippen musst.</string>
 </dict>
 </plist>

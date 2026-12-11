@@ -6,6 +6,8 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Recall;
+using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Security.Maui;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
 using Erinnerfant.Services.Theming;
@@ -57,6 +59,19 @@ public static class MauiProgram
         builder.Services.AddSingleton<IRecallScheduler, RecallScheduler>();
         builder.Services.AddSingleton<IRecallService, RecallService>();
         builder.Services.AddSingleton<IListService, ListService>();
+        builder.Services.AddSingleton(SecureStorage.Default);
+        builder.Services.AddSingleton<ISecureKeyValueStore, SecureStorageKeyValueStore>();
+        builder.Services.AddSingleton<IPinHasher, Pbkdf2PinHasher>();
+#if ANDROID
+        builder.Services.AddSingleton<IBiometricAuthService, Platforms.Android.Services.AndroidBiometricAuthService>();
+#elif IOS
+        builder.Services.AddSingleton<IBiometricAuthService, Platforms.iOS.Services.AppleBiometricAuthService>();
+#else
+        builder.Services.AddSingleton<IBiometricAuthService, UnsupportedBiometricAuthService>();
+#endif
+        builder.Services.AddSingleton<ISecurityService, SecurityService>();
+        builder.Services.AddSingleton<IAdminSessionService, AdminSessionService>();
+        builder.Services.AddSingleton<IUserLockService, UserLockService>();
 
         // ViewModels
         builder.Services.AddTransient<VoiceInputViewModel>();

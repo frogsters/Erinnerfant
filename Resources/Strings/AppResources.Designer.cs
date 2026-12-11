@@ -999,5 +999,32 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("MainListsButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant entsperren.
+        /// </summary>
+        public static string BiometricPromptTitle {
+            get {
+                return ResourceManager.GetString("BiometricPromptTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mit Fingerabdruck oder Gesicht entsperren.
+        /// </summary>
+        public static string BiometricPromptSubtitle {
+            get {
+                return ResourceManager.GetString("BiometricPromptSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to PIN eingeben.
+        /// </summary>
+        public static string BiometricPromptUsePin {
+            get {
+                return ResourceManager.GetString("BiometricPromptUsePin", resourceCulture);
+            }
+        }
     }
 }

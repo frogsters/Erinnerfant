@@ -1,98 +1,67 @@
-using System.Globalization;
-using System.Xml.Linq;
+using Erinnerfant.Services.Theming;
 
 namespace Erinnerfant.Tests;
 
 /// <summary>Verifies the WCAG contrast of every palette by reading the XAML files.</summary>
 public class PaletteContrastTests
 {
-    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
-
-    private static readonly string[] RequiredKeys =
+    public static TheoryData<string, bool> Palettes => new()
     {
-        "PageBackground", "Surface", "SurfaceStroke", "InputBackground", "InputStroke", "FocusBackground",
-        "TextPrimary", "TextSecondary", "TextPlaceholder", "Primary", "OnPrimary", "PrimaryPressed",
-        "SecondaryPressed", "Danger", "DisabledBackground", "DisabledText"
-    };
-
-    private static readonly (string Foreground, string Background)[] TextPairs =
-    {
-        ("TextPrimary", "PageBackground"), ("TextPrimary", "Surface"), ("TextPrimary", "FocusBackground"),
-        ("TextSecondary", "PageBackground"), ("TextSecondary", "Surface"),
-        ("OnPrimary", "Primary"), ("OnPrimary", "PrimaryPressed"),
-        ("Primary", "PageBackground"), ("Primary", "Surface"), ("Primary", "SecondaryPressed"),
-        ("TextPlaceholder", "InputBackground"),
-        ("Danger", "PageBackground"), ("Danger", "Surface")
-    };
-
-    public static TheoryData<string, double> Palettes => new()
-    {
-        { "LightNormal", 4.5 },
-        { "DarkNormal", 4.5 },
-        { "LightHigh", 7.0 },
-        { "DarkHigh", 7.0 }
+        { "LightNormal", false },
+        { "DarkNormal", false },
+        { "LightHigh", true },
+        { "DarkHigh", true }
     };
 
     [Theory]
     [MemberData(nameof(Palettes))]
-    public void TextPairs_MeetRequiredContrast(string palette, double minimum)
+    public void Palette_MeetsAllContrastRules(string palette, bool highContrast)
     {
-        var colors = Load(palette);
+        var violations = PaletteContrastRules.FindViolations(PaletteXaml.LoadPalette(palette), highContrast);
 
-        foreach (var (foreground, background) in TextPairs)
-        {
-            var ratio = Contrast(colors[foreground], colors[background]);
-            Assert.True(ratio >= minimum, $"{palette}: {foreground} on {background} is {ratio:F2}:1, need {minimum}:1");
-        }
+        Assert.True(violations.Count == 0, $"{palette}: {string.Join(", ", violations)}");
     }
 
     [Theory]
     [MemberData(nameof(Palettes))]
-    public void InputStroke_IsVisible(string palette, double minimum)
+    public void Palette_DefinesExactlyTheSharedKeys(string palette, bool _)
     {
-        var colors = Load(palette);
+        var colors = PaletteXaml.LoadColors(palette);
 
-        // Non-text UI components need 3:1 (WCAG 1.4.11); high contrast palettes use the text level.
-        var required = minimum >= 7.0 ? 7.0 : 3.0;
-        Assert.True(Contrast(colors["InputStroke"], colors["InputBackground"]) >= required);
-        Assert.True(Contrast(colors["InputStroke"], colors["PageBackground"]) >= required);
+        Assert.Equal(ThemePalette.Keys.Order(), colors.Keys.Order());
     }
 
     [Theory]
     [MemberData(nameof(Palettes))]
-    public void Palette_DefinesAllRequiredKeys(string palette, double _)
+    public void Brushes_MirrorTheirColors(string palette, bool _)
     {
-        var colors = Load(palette);
+        var colors = PaletteXaml.LoadColors(palette);
+        var brushes = PaletteXaml.LoadBrushes(palette);
 
-        foreach (var key in RequiredKeys)
+        Assert.Equal(ThemeColorKeys.Brushes.Keys.Order(), brushes.Keys.Order());
+        foreach (var (brush, color) in ThemeColorKeys.Brushes)
         {
-            Assert.True(colors.ContainsKey(key), $"{palette} is missing {key}");
+            Assert.Equal(colors[color], brushes[brush]);
         }
     }
 
-    private static Dictionary<string, string> Load(string palette)
+    [Fact]
+    public void Rules_RequireAaForNormalAndAaaForHighContrast()
     {
-        var path = Path.Combine(AppContext.BaseDirectory, "Themes", $"{palette}.xaml");
-        return XDocument.Load(path).Descendants()
-            .Where(e => e.Name.LocalName == "Color")
-            .ToDictionary(e => (string)e.Attribute(X + "Key")!, e => e.Value.Trim());
+        Assert.Equal(4.5, PaletteContrastRules.TextMinimum(highContrast: false));
+        Assert.Equal(7.0, PaletteContrastRules.TextMinimum(highContrast: true));
+        Assert.Equal(3.0, PaletteContrastRules.ComponentMinimum(highContrast: false));
+        Assert.Equal(7.0, PaletteContrastRules.ComponentMinimum(highContrast: true));
     }
 
-    private static double Contrast(string first, string second)
+    [Fact]
+    public void FindViolations_ReportsUnreadablePairs()
     {
-        var a = Luminance(first);
-        var b = Luminance(second);
-        return (Math.Max(a, b) + 0.05) / (Math.Min(a, b) + 0.05);
-    }
+        var palette = PaletteXaml.LoadPalette("LightNormal").With(ThemeColorKeys.TextSecondary, RgbColor.Parse("#C0C0C0"));
 
-    private static double Luminance(string hex)
-    {
-        double Channel(int offset)
-        {
-            var c = int.Parse(hex.AsSpan(1 + offset, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture) / 255.0;
-            return c <= 0.03928 ? c / 12.92 : Math.Pow((c + 0.055) / 1.055, 2.4);
-        }
+        var violations = PaletteContrastRules.FindViolations(palette, highContrast: false);
 
-        return (0.2126 * Channel(0)) + (0.7152 * Channel(2)) + (0.0722 * Channel(4));
+        Assert.Contains(new ContrastPair(ThemeColorKeys.TextSecondary, ThemeColorKeys.PageBackground), violations);
+        Assert.Contains(new ContrastPair(ThemeColorKeys.TextSecondary, ThemeColorKeys.Surface), violations);
     }
 }

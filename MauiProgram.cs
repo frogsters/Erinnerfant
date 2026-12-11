@@ -4,6 +4,7 @@ using Erinnerfant.Data;
 using Erinnerfant.Resources;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calendar;
+using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Recall;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
@@ -53,6 +54,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<ISpeechToTextService, ToolkitSpeechToTextService>();
         builder.Services.AddSingleton<IRecallScheduler, RecallScheduler>();
         builder.Services.AddSingleton<IRecallService, RecallService>();
+        builder.Services.AddSingleton<IListService, ListService>();
 
         // ViewModels
         builder.Services.AddTransient<MainViewModel>();

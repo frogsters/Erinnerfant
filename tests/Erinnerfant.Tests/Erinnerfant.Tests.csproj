@@ -12,6 +12,7 @@
   <ItemGroup>
     <Compile Include="..\..\Models\*.cs" Link="Linked\Models\%(Filename)%(Extension)" />
     <Compile Include="..\..\Data\*.cs" Link="Linked\Data\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Lists\*.cs" Link="Linked\Services\Lists\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Theming\ThemeResolver.cs" Link="Linked\Services\Theming\ThemeResolver.cs" />
     <Compile Include="..\..\Services\Recall\IRecallScheduler.cs" Link="Linked\Services\Recall\IRecallScheduler.cs" />
     <Compile Include="..\..\Services\Recall\RecallScheduler.cs" Link="Linked\Services\Recall\RecallScheduler.cs" />

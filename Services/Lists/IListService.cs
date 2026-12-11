@@ -1,0 +1,40 @@
+using Erinnerfant.Models;
+
+namespace Erinnerfant.Services.Lists;
+
+/// <summary>
+/// Use cases of simple lists: create, add entries, check them off and finish the list.
+/// </summary>
+public interface IListService
+{
+    /// <summary>Creates a new active list owned by the primary user.</summary>
+    /// <param name="title">Title; surrounding whitespace is removed.</param>
+    /// <param name="type">Kind of list.</param>
+    /// <exception cref="ArgumentException"><paramref name="title"/> is empty or whitespace.</exception>
+    Task<List> CreateListAsync(string title, ListType type);
+
+    /// <summary>Gets all active lists with their progress, newest first.</summary>
+    Task<IReadOnlyList<ListSummary>> GetActiveListsAsync();
+
+    /// <summary>Gets a list with its entries, or <c>null</c> if it does not exist.</summary>
+    Task<ListDetails?> GetListAsync(Guid listId);
+
+    /// <summary>Adds an entry at the end of an active list.</summary>
+    /// <param name="listId">The list to add to.</param>
+    /// <param name="text">Entry text; surrounding whitespace is removed.</param>
+    /// <exception cref="ArgumentException"><paramref name="text"/> is empty or whitespace.</exception>
+    /// <exception cref="KeyNotFoundException">The list does not exist.</exception>
+    /// <exception cref="InvalidOperationException">The list has already been finished.</exception>
+    Task<ListItem> AddItemAsync(Guid listId, string text);
+
+    /// <summary>Checks an entry off or unchecks it; setting the current state again has no effect.</summary>
+    /// <param name="itemId">The entry.</param>
+    /// <param name="isChecked">The new state.</param>
+    /// <returns>The updated entry.</returns>
+    /// <exception cref="KeyNotFoundException">The entry does not exist.</exception>
+    Task<ListItem> SetItemCheckedAsync(Guid itemId, bool isChecked);
+
+    /// <summary>Finishes a list: it becomes inactive and is hidden, but is never deleted.</summary>
+    /// <exception cref="KeyNotFoundException">The list does not exist.</exception>
+    Task ArchiveListAsync(Guid listId);
+}

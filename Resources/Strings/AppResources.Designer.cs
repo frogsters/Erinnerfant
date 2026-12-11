@@ -6896,5 +6896,266 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos.
+        /// </summary>
+        public static string SettingsTilePhotos {
+            get {
+                return ResourceManager.GetString("SettingsTilePhotos", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eigene Fotos für Spiele.
+        /// </summary>
+        public static string SettingsTilePhotosHint {
+            get {
+                return ResourceManager.GetString("SettingsTilePhotosHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos.
+        /// </summary>
+        public static string PhotoSettingsTitle {
+            get {
+                return ResourceManager.GetString("PhotoSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Spiele und Widgets holen ihre Bilder aus einem gemeinsamen Fotopool: zuerst die neuesten eigenen Fotos, Bildschirmfotos ausgenommen. Fehlen Fotos, springen mitgelieferte Bilder ein..
+        /// </summary>
+        public static string PhotoSettingsIntro {
+            get {
+                return ResourceManager.GetString("PhotoSettingsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eigene Fotos.
+        /// </summary>
+        public static string PhotoSettingsOwnPhotosTitle {
+            get {
+                return ResourceManager.GetString("PhotoSettingsOwnPhotosTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos über die Fotoauswahl von Android hinzufügen. Dafür braucht Erinnerfant keine Berechtigung, die Fotos werden als Kopie in der App gespeichert..
+        /// </summary>
+        public static string PhotoSettingsOwnPhotosHint {
+            get {
+                return ResourceManager.GetString("PhotoSettingsOwnPhotosHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausgewählte Fotos in der App: {0}.
+        /// </summary>
+        public static string PhotoSettingsPickedCountFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsPickedCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eigene Fotos hinzufügen.
+        /// </summary>
+        public static string PhotoSettingsAddButton {
+            get {
+                return ResourceManager.GetString("PhotoSettingsAddButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausgewählte Fotos entfernen.
+        /// </summary>
+        public static string PhotoSettingsClearButton {
+            get {
+                return ResourceManager.GetString("PhotoSettingsClearButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos für Erinnerfant auswählen.
+        /// </summary>
+        public static string PhotoSettingsPickerTitle {
+            get {
+                return ResourceManager.GetString("PhotoSettingsPickerTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos hinzugefügt..
+        /// </summary>
+        public static string PhotoSettingsImportResultFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsImportResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Bildschirmfotos wurden ausgelassen..
+        /// </summary>
+        public static string PhotoSettingsImportScreenshotsFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsImportScreenshotsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos konnten nicht übernommen werden..
+        /// </summary>
+        public static string PhotoSettingsImportFailedFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsImportFailedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos entfernen?.
+        /// </summary>
+        public static string PhotoSettingsClearTitle {
+            get {
+                return ResourceManager.GetString("PhotoSettingsClearTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die in Erinnerfant gespeicherten Kopien werden gelöscht. Die Originale auf dem Gerät bleiben erhalten..
+        /// </summary>
+        public static string PhotoSettingsClearMessage {
+            get {
+                return ResourceManager.GetString("PhotoSettingsClearMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Entfernen.
+        /// </summary>
+        public static string PhotoSettingsClearAccept {
+            get {
+                return ResourceManager.GetString("PhotoSettingsClearAccept", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Größe des Fotopools.
+        /// </summary>
+        public static string PhotoSettingsPoolSizeTitle {
+            get {
+                return ResourceManager.GetString("PhotoSettingsPoolSizeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to So viele der neuesten eigenen Fotos werden in Spielen verwendet..
+        /// </summary>
+        public static string PhotoSettingsPoolSizeHint {
+            get {
+                return ResourceManager.GetString("PhotoSettingsPoolSizeHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos.
+        /// </summary>
+        public static string PhotoSettingsPoolSizeFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsPoolSizeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle.
+        /// </summary>
+        public static string PhotoSettingsPoolSizeAll {
+            get {
+                return ResourceManager.GetString("PhotoSettingsPoolSizeAll", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neueste Fotos der Galerie.
+        /// </summary>
+        public static string PhotoSettingsGalleryTitle {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleryTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant liest zusätzlich die neuesten Fotos der Gerätegalerie, Bildschirmfotos ausgenommen. Android fragt dafür einmal nach dem Zugriff auf Fotos..
+        /// </summary>
+        public static string PhotoSettingsGalleryHint {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleryHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus.
+        /// </summary>
+        public static string PhotoSettingsOff {
+            get {
+                return ResourceManager.GetString("PhotoSettingsOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An.
+        /// </summary>
+        public static string PhotoSettingsOn {
+            get {
+                return ResourceManager.GetString("PhotoSettingsOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Galerie wird nicht gelesen..
+        /// </summary>
+        public static string PhotoSettingsGalleryStatusOff {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleryStatusOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die neuesten Fotos der Galerie sind im Fotopool..
+        /// </summary>
+        public static string PhotoSettingsGalleryStatusOn {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleryStatusOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Zugriff auf Fotos fehlt. Er lässt sich in den Android-Einstellungen der App erlauben..
+        /// </summary>
+        public static string PhotoSettingsGalleryStatusDenied {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleryStatusDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Zugriff auf Fotos bleibt die Galerie aus. Eigene Fotos lassen sich trotzdem über die Fotoauswahl hinzufügen..
+        /// </summary>
+        public static string PhotoSettingsGalleryDeniedMessage {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleryDeniedMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gibt es zu wenige eigene Fotos, zeigen die Spiele zehn mitgelieferte Landschaftsbilder. Für Spiele mit Kontakten springen gezeichnete Figuren ein, wenn zu wenige Kontakte ein Foto haben..
+        /// </summary>
+        public static string PhotoSettingsFallbackHint {
+            get {
+                return ResourceManager.GetString("PhotoSettingsFallbackHint", resourceCulture);
+            }
+        }
+
     }
 }

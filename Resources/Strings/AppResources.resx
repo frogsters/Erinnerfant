@@ -2321,4 +2321,91 @@
   <data name="EmergencySmsWithoutLocationFormat" xml:space="preserve">
     <value>{0} Mein Standort konnte leider nicht ermittelt werden.</value>
   </data>
+  <data name="SettingsTilePhotos" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="SettingsTilePhotosHint" xml:space="preserve">
+    <value>Eigene Fotos für Spiele</value>
+  </data>
+  <data name="PhotoSettingsTitle" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="PhotoSettingsIntro" xml:space="preserve">
+    <value>Alle Spiele und Widgets holen ihre Bilder aus einem gemeinsamen Fotopool: zuerst die neuesten eigenen Fotos, Bildschirmfotos ausgenommen. Fehlen Fotos, springen mitgelieferte Bilder ein.</value>
+  </data>
+  <data name="PhotoSettingsOwnPhotosTitle" xml:space="preserve">
+    <value>Eigene Fotos</value>
+  </data>
+  <data name="PhotoSettingsOwnPhotosHint" xml:space="preserve">
+    <value>Fotos über die Fotoauswahl von Android hinzufügen. Dafür braucht Erinnerfant keine Berechtigung, die Fotos werden als Kopie in der App gespeichert.</value>
+  </data>
+  <data name="PhotoSettingsPickedCountFormat" xml:space="preserve">
+    <value>Ausgewählte Fotos in der App: {0}</value>
+  </data>
+  <data name="PhotoSettingsAddButton" xml:space="preserve">
+    <value>Eigene Fotos hinzufügen</value>
+  </data>
+  <data name="PhotoSettingsClearButton" xml:space="preserve">
+    <value>Ausgewählte Fotos entfernen</value>
+  </data>
+  <data name="PhotoSettingsPickerTitle" xml:space="preserve">
+    <value>Fotos für Erinnerfant auswählen</value>
+  </data>
+  <data name="PhotoSettingsImportResultFormat" xml:space="preserve">
+    <value>{0} Fotos hinzugefügt.</value>
+  </data>
+  <data name="PhotoSettingsImportScreenshotsFormat" xml:space="preserve">
+    <value>{0} Bildschirmfotos wurden ausgelassen.</value>
+  </data>
+  <data name="PhotoSettingsImportFailedFormat" xml:space="preserve">
+    <value>{0} Fotos konnten nicht übernommen werden.</value>
+  </data>
+  <data name="PhotoSettingsClearTitle" xml:space="preserve">
+    <value>Fotos entfernen?</value>
+  </data>
+  <data name="PhotoSettingsClearMessage" xml:space="preserve">
+    <value>Die in Erinnerfant gespeicherten Kopien werden gelöscht. Die Originale auf dem Gerät bleiben erhalten.</value>
+  </data>
+  <data name="PhotoSettingsClearAccept" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="PhotoSettingsPoolSizeTitle" xml:space="preserve">
+    <value>Größe des Fotopools</value>
+  </data>
+  <data name="PhotoSettingsPoolSizeHint" xml:space="preserve">
+    <value>So viele der neuesten eigenen Fotos werden in Spielen verwendet.</value>
+  </data>
+  <data name="PhotoSettingsPoolSizeFormat" xml:space="preserve">
+    <value>{0} Fotos</value>
+  </data>
+  <data name="PhotoSettingsPoolSizeAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="PhotoSettingsGalleryTitle" xml:space="preserve">
+    <value>Neueste Fotos der Galerie</value>
+  </data>
+  <data name="PhotoSettingsGalleryHint" xml:space="preserve">
+    <value>Erinnerfant liest zusätzlich die neuesten Fotos der Gerätegalerie, Bildschirmfotos ausgenommen. Android fragt dafür einmal nach dem Zugriff auf Fotos.</value>
+  </data>
+  <data name="PhotoSettingsOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="PhotoSettingsOn" xml:space="preserve">
+    <value>An</value>
+  </data>
+  <data name="PhotoSettingsGalleryStatusOff" xml:space="preserve">
+    <value>Die Galerie wird nicht gelesen.</value>
+  </data>
+  <data name="PhotoSettingsGalleryStatusOn" xml:space="preserve">
+    <value>Die neuesten Fotos der Galerie sind im Fotopool.</value>
+  </data>
+  <data name="PhotoSettingsGalleryStatusDenied" xml:space="preserve">
+    <value>Der Zugriff auf Fotos fehlt. Er lässt sich in den Android-Einstellungen der App erlauben.</value>
+  </data>
+  <data name="PhotoSettingsGalleryDeniedMessage" xml:space="preserve">
+    <value>Ohne Zugriff auf Fotos bleibt die Galerie aus. Eigene Fotos lassen sich trotzdem über die Fotoauswahl hinzufügen.</value>
+  </data>
+  <data name="PhotoSettingsFallbackHint" xml:space="preserve">
+    <value>Gibt es zu wenige eigene Fotos, zeigen die Spiele zehn mitgelieferte Landschaftsbilder. Für Spiele mit Kontakten springen gezeichnete Figuren ein, wenn zu wenige Kontakte ein Foto haben.</value>
+  </data>
 </root>

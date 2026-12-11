@@ -10,7 +10,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model for the appearance settings (theme, contrast, simple view, colors, text size, the alert tone of the proactive
-/// cards and the help button style of the start page).
+/// cards, the help button style and the elephant of the start page).
 /// Changes are saved immediately and applied live by the theme service.
 /// </summary>
 public class AppearanceSettingsViewModel : ViewModelBase
@@ -119,6 +119,39 @@ public class AppearanceSettingsViewModel : ViewModelBase
             },
             value => Save(s => s with { HelpButtonStyle = (HelpButtonStyle)value }),
             AppResources.SettingsHelpButtonHint));
+
+        groups.Add(new(
+            AppResources.SettingsTamagotchiTitle,
+            current.ShowTamagotchi,
+            new Choice[]
+            {
+                new(AppResources.TamagotchiShow, true),
+                new(AppResources.TamagotchiHide, false)
+            },
+            value => Save(s => s with { ShowTamagotchi = (bool)value }),
+            AppResources.SettingsTamagotchiHint));
+
+        groups.Add(new(
+            AppResources.SettingsTamagotchiSceneTitle,
+            current.TamagotchiScene,
+            new Choice[]
+            {
+                new(AppResources.TamagotchiSceneMeadow, TamagotchiScene.Meadow),
+                new(AppResources.TamagotchiSceneDesert, TamagotchiScene.Desert)
+            },
+            value => Save(s => s with { TamagotchiScene = (TamagotchiScene)value }),
+            AppResources.SettingsTamagotchiSceneHint));
+
+        groups.Add(new(
+            AppResources.SettingsTamagotchiGrumpyTitle,
+            current.TamagotchiAllowGrumpyMood,
+            new Choice[]
+            {
+                new(AppResources.TamagotchiGrumpyAllowed, true),
+                new(AppResources.TamagotchiGrumpyCapped, false)
+            },
+            value => Save(s => s with { TamagotchiAllowGrumpyMood = (bool)value }),
+            AppResources.SettingsTamagotchiGrumpyHint));
 
         Groups = groups;
     }

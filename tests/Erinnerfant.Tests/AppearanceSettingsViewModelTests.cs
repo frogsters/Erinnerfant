@@ -7,6 +7,37 @@ namespace Erinnerfant.Tests;
 
 public class AppearanceSettingsViewModelTests
 {
+    [Fact]
+    public void TamagotchiChoices_ShowTheElephantOnTheMeadowAndAllowTheGrumpyMoodByDefault()
+    {
+        var viewModel = CreateViewModel();
+
+        Assert.True((bool)Selected(viewModel, AppResources.SettingsTamagotchiTitle));
+        Assert.Equal(TamagotchiScene.Meadow, (TamagotchiScene)Selected(viewModel, AppResources.SettingsTamagotchiSceneTitle));
+        Assert.True((bool)Selected(viewModel, AppResources.SettingsTamagotchiGrumpyTitle));
+        Assert.Equal(["Wiese", "Wüste"], viewModel.Groups.Single(g => g.Title == AppResources.SettingsTamagotchiSceneTitle).Options.Select(o => o.Title));
+    }
+
+    [Fact]
+    public void TamagotchiChoices_AreSavedWhenChosen()
+    {
+        var viewModel = CreateViewModel();
+
+        Choose(viewModel, AppResources.SettingsTamagotchiSceneTitle, TamagotchiScene.Desert);
+        Choose(viewModel, AppResources.SettingsTamagotchiGrumpyTitle, false);
+        Choose(viewModel, AppResources.SettingsTamagotchiTitle, false);
+
+        Assert.Equal(TamagotchiScene.Desert, _settings.Current.TamagotchiScene);
+        Assert.False(_settings.Current.TamagotchiAllowGrumpyMood);
+        Assert.False(_settings.Current.ShowTamagotchi);
+    }
+
+    private static object Selected(AppearanceSettingsViewModel viewModel, string title) =>
+        viewModel.Groups.Single(g => g.Title == title).Options.Single(o => o.IsSelected).Value;
+
+    private static void Choose(AppearanceSettingsViewModel viewModel, string title, object value) =>
+        viewModel.Groups.Single(g => g.Title == title).Options.Single(o => o.Value.Equals(value)).SelectCommand.Execute(null);
+
     private readonly FakeSettingsService _settings = new();
 
     [Fact]

@@ -97,6 +97,20 @@ public partial class StartupSafetyTests
     }
 
     [Fact]
+    public void DataPool_IsRegisteredOnceWithAllItsSourcesAndOnlyCreatedForTheStartPage()
+    {
+        var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IDataPoolService, DataPoolService>"));
+        foreach (var source in new[] { "EventDataPoolSource", "AppointmentDataPoolSource", "PlaceDataPoolSource", "CallDataPoolSource" })
+        {
+            Assert.Single(Regex.Matches(program, $@"AddSingleton<IDataPoolSource, {source}>"));
+        }
+
+        Assert.Single(Regex.Matches(program, @"AddTransient<DiaryTimelineViewModel>"));
+    }
+
+    [Fact]
     public void PlaceTrackingPlatformServices_AreRegisteredForAndroidAndOtherPlatforms()
     {
         var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));

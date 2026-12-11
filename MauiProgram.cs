@@ -8,6 +8,7 @@ using Erinnerfant.Services.Ai;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
+using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Diagnostics;
 using Erinnerfant.Services.Diagnostics.Maui;
 using Erinnerfant.Services.Features;
@@ -127,6 +128,14 @@ public static class MauiProgram
         builder.Services.AddSingleton<IContactSyncService, ContactSyncService>();
         builder.Services.AddSingleton<ICallLogService, CallLogService>();
         builder.Services.AddSingleton<IPendingCallNoteCoordinator, PendingCallNoteCoordinator>();
+
+        // The shared read-only data pool of the diary and future quizzes; new sources are added here only.
+        builder.Services.AddSingleton<IDataPoolSource, EventDataPoolSource>();
+        builder.Services.AddSingleton<IDataPoolSource, AppointmentDataPoolSource>();
+        builder.Services.AddSingleton<IDataPoolSource, PlaceDataPoolSource>();
+        builder.Services.AddSingleton<IDataPoolSource, CallDataPoolSource>();
+        builder.Services.AddSingleton<IDataPoolService, DataPoolService>();
+
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();
         builder.Services.AddSingleton(TimeProvider.System);
@@ -176,6 +185,7 @@ public static class MauiProgram
         // ViewModels
         builder.Services.AddTransient<VoiceInputViewModel>();
         builder.Services.AddTransient<MainViewModel>();
+        builder.Services.AddTransient<DiaryTimelineViewModel>();
         builder.Services.AddTransient<LogEventViewModel>();
         builder.Services.AddTransient<RecallViewModel>();
         builder.Services.AddTransient<AppointmentViewModel>();

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.CallNotePage"
+             x:DataType="vm:CallNoteViewModel"
+             Title="{x:Static strings:AppResources.CallNoteTitle}">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                <Label Style="{StaticResource IconLabel}"
+                       Text="{Binding CallGlyph}"
+                       />
+                <VerticalStackLayout Grid.Column="1"
+                                     Style="{StaticResource TextGroupLayout}"
+                                     VerticalOptions="Center">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level1"
+                           Text="{Binding Headline}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding CallDetail}"
+                           IsVisible="{Binding HasCallDetail}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding ExistingNote}"
+                           IsVisible="{Binding HasExistingNote}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Style="{StaticResource CardTitleLabel}"
+                   Text="{Binding StatusMessage}" />
+
+            <!-- Compact microphone inside the input, so text and voice share one box. -->
+            <Border Style="{StaticResource InputBorder}">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpacingS}">
+                    <Editor Text="{Binding NoteText}"
+                            Placeholder="{x:Static strings:AppResources.CallNotePlaceholder}"
+                            AutoSize="TextChanges"
+                            MinimumHeightRequest="96" />
+                    <Button Grid.Column="1"
+                            Style="{StaticResource MicrophoneIconButton}"
+                            Text="{Binding Voice.ButtonGlyph}"
+                            SemanticProperties.Description="{Binding Voice.ButtonText}"
+                            Command="{Binding ToggleVoiceInputCommand}"
+                            IsVisible="{Binding Voice.IsAvailable}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding Voice.IsListening}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <Label Style="{StaticResource CardTitleLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding PersonGroup.Title}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding PersonGroup.Options}"
+                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+
+            <Border Style="{StaticResource InputBorder}"
+                    IsVisible="{Binding ShowContactName}">
+                <Entry Text="{Binding ContactName}"
+                       Placeholder="{x:Static strings:AppResources.CallNoteContactPlaceholder}"
+                       ReturnType="Done" />
+            </Border>
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 IsVisible="{Binding IsManual}">
+                <Label Style="{StaticResource CardTitleLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding DirectionGroup.Title}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding DirectionGroup.Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <Button Text="{x:Static strings:AppResources.CallNoteSaveButton}"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding CanSave}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

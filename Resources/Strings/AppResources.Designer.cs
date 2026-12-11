@@ -3285,5 +3285,293 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ContactReminderSinceLongTime", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte.
+        /// </summary>
+        public static string NavContacts {
+            get {
+                return ResourceManager.GetString("NavContacts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontaktgruppen.
+        /// </summary>
+        public static string ContactsTitle {
+            get {
+                return ResourceManager.GetString("ContactsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ordne die wichtigen Menschen aus dem Adressbuch einer Gruppe zu. Erinnerfant schlägt dann ab und zu sanft einen Anruf vor..
+        /// </summary>
+        public static string ContactsIntro {
+            get {
+                return ResourceManager.GetString("ContactsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Adressbuch.
+        /// </summary>
+        public static string ContactsSyncTitle {
+            get {
+                return ResourceManager.GetString("ContactsSyncTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Kontakte kommen aus dem Adressbuch des Geräts. Fehlt ein Kontakt dort, bleibt er mit Gruppe und Markierung hier erhalten, bis du ihn endgültig entfernst..
+        /// </summary>
+        public static string ContactsSyncDescription {
+            get {
+                return ResourceManager.GetString("ContactsSyncDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jetzt abgleichen.
+        /// </summary>
+        public static string ContactsSyncButton {
+            get {
+                return ResourceManager.GetString("ContactsSyncButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zugriff auf das Adressbuch erlauben.
+        /// </summary>
+        public static string ContactsPermissionButton {
+            get {
+                return ResourceManager.GetString("ContactsPermissionButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Zugriff auf das Adressbuch können keine Kontakte übernommen werden..
+        /// </summary>
+        public static string ContactsPermissionDenied {
+            get {
+                return ResourceManager.GetString("ContactsPermissionDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf diesem Gerät können Kontakte noch nicht aus dem Adressbuch übernommen werden..
+        /// </summary>
+        public static string ContactsSyncUnsupported {
+            get {
+                return ResourceManager.GetString("ContactsSyncUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abgleich abgeschlossen: {0} neu, {1} geändert, {2} nicht mehr vorhanden, {3} wieder da..
+        /// </summary>
+        public static string ContactsSyncResultFormat {
+            get {
+                return ResourceManager.GetString("ContactsSyncResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Kontakte sind auf dem neuesten Stand..
+        /// </summary>
+        public static string ContactsSyncUpToDate {
+            get {
+                return ResourceManager.GetString("ContactsSyncUpToDate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch niemand in dieser Gruppe..
+        /// </summary>
+        public static string ContactsGroupEmpty {
+            get {
+                return ResourceManager.GetString("ContactsGroupEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Kontakte.
+        /// </summary>
+        public static string ContactsUngroupedTitle {
+            get {
+                return ResourceManager.GetString("ContactsUngroupedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Namen suchen.
+        /// </summary>
+        public static string ContactsSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("ContactsSearchPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine passenden Kontakte gefunden..
+        /// </summary>
+        public static string ContactsUngroupedEmpty {
+            get {
+                return ResourceManager.GetString("ContactsUngroupedEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Kontakte findest du über die Suche..
+        /// </summary>
+        public static string ContactsUngroupedMore {
+            get {
+                return ResourceManager.GetString("ContactsUngroupedMore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Familie.
+        /// </summary>
+        public static string ContactGroupFamily {
+            get {
+                return ResourceManager.GetString("ContactGroupFamily", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Freunde.
+        /// </summary>
+        public static string ContactGroupFriends {
+            get {
+                return ResourceManager.GetString("ContactGroupFriends", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bekannte.
+        /// </summary>
+        public static string ContactGroupAcquaintances {
+            get {
+                return ResourceManager.GetString("ContactGroupAcquaintances", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Gruppe.
+        /// </summary>
+        public static string ContactGroupNone {
+            get {
+                return ResourceManager.GetString("ContactGroupNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt nicht mehr vorhanden.
+        /// </summary>
+        public static string ContactInactiveHint {
+            get {
+                return ResourceManager.GetString("ContactInactiveHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Markierung.
+        /// </summary>
+        public static string ContactImportanceUnmarked {
+            get {
+                return ResourceManager.GetString("ContactImportanceUnmarked", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stern.
+        /// </summary>
+        public static string ContactImportanceStar {
+            get {
+                return ResourceManager.GetString("ContactImportanceStar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Herz.
+        /// </summary>
+        public static string ContactImportanceHeart {
+            get {
+                return ResourceManager.GetString("ContactImportanceHeart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gruppe.
+        /// </summary>
+        public static string ContactEditGroupTitle {
+            get {
+                return ResourceManager.GetString("ContactEditGroupTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Markierung.
+        /// </summary>
+        public static string ContactEditImportanceTitle {
+            get {
+                return ResourceManager.GetString("ContactEditImportanceTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mit Herz oder Stern schlägt Erinnerfant öfter einen Anruf vor..
+        /// </summary>
+        public static string ContactEditImportanceHint {
+            get {
+                return ResourceManager.GetString("ContactEditImportanceHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Telefonnummer gespeichert.
+        /// </summary>
+        public static string ContactEditNoPhoneNumbers {
+            get {
+                return ResourceManager.GetString("ContactEditNoPhoneNumbers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dieser Kontakt ist nicht mehr im Adressbuch. Gruppe und Markierung bleiben erhalten, falls er wieder auftaucht..
+        /// </summary>
+        public static string ContactEditInactiveHint {
+            get {
+                return ResourceManager.GetString("ContactEditInactiveHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Endgültig entfernen.
+        /// </summary>
+        public static string ContactDeleteButton {
+            get {
+                return ResourceManager.GetString("ContactDeleteButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt entfernen?.
+        /// </summary>
+        public static string ContactDeleteTitle {
+            get {
+                return ResourceManager.GetString("ContactDeleteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} wird mit Gruppe und Markierung endgültig aus Erinnerfant entfernt..
+        /// </summary>
+        public static string ContactDeleteMessageFormat {
+            get {
+                return ResourceManager.GetString("ContactDeleteMessageFormat", resourceCulture);
+            }
+        }
     }
 }

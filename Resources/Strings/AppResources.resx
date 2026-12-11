@@ -1118,4 +1118,100 @@
   <data name="ContactReminderSinceLongTime" xml:space="preserve">
     <value>längerer Zeit</value>
   </data>
+  <data name="NavContacts" xml:space="preserve">
+    <value>Kontakte</value>
+  </data>
+  <data name="ContactsTitle" xml:space="preserve">
+    <value>Kontaktgruppen</value>
+  </data>
+  <data name="ContactsIntro" xml:space="preserve">
+    <value>Ordne die wichtigen Menschen aus dem Adressbuch einer Gruppe zu. Erinnerfant schlägt dann ab und zu sanft einen Anruf vor.</value>
+  </data>
+  <data name="ContactsSyncTitle" xml:space="preserve">
+    <value>Adressbuch</value>
+  </data>
+  <data name="ContactsSyncDescription" xml:space="preserve">
+    <value>Die Kontakte kommen aus dem Adressbuch des Geräts. Fehlt ein Kontakt dort, bleibt er mit Gruppe und Markierung hier erhalten, bis du ihn endgültig entfernst.</value>
+  </data>
+  <data name="ContactsSyncButton" xml:space="preserve">
+    <value>Jetzt abgleichen</value>
+  </data>
+  <data name="ContactsPermissionButton" xml:space="preserve">
+    <value>Zugriff auf das Adressbuch erlauben</value>
+  </data>
+  <data name="ContactsPermissionDenied" xml:space="preserve">
+    <value>Ohne Zugriff auf das Adressbuch können keine Kontakte übernommen werden.</value>
+  </data>
+  <data name="ContactsSyncUnsupported" xml:space="preserve">
+    <value>Auf diesem Gerät können Kontakte noch nicht aus dem Adressbuch übernommen werden.</value>
+  </data>
+  <data name="ContactsSyncResultFormat" xml:space="preserve">
+    <value>Abgleich abgeschlossen: {0} neu, {1} geändert, {2} nicht mehr vorhanden, {3} wieder da.</value>
+  </data>
+  <data name="ContactsSyncUpToDate" xml:space="preserve">
+    <value>Alle Kontakte sind auf dem neuesten Stand.</value>
+  </data>
+  <data name="ContactsGroupEmpty" xml:space="preserve">
+    <value>Noch niemand in dieser Gruppe.</value>
+  </data>
+  <data name="ContactsUngroupedTitle" xml:space="preserve">
+    <value>Weitere Kontakte</value>
+  </data>
+  <data name="ContactsSearchPlaceholder" xml:space="preserve">
+    <value>Namen suchen</value>
+  </data>
+  <data name="ContactsUngroupedEmpty" xml:space="preserve">
+    <value>Keine passenden Kontakte gefunden.</value>
+  </data>
+  <data name="ContactsUngroupedMore" xml:space="preserve">
+    <value>Weitere Kontakte findest du über die Suche.</value>
+  </data>
+  <data name="ContactGroupFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="ContactGroupFriends" xml:space="preserve">
+    <value>Freunde</value>
+  </data>
+  <data name="ContactGroupAcquaintances" xml:space="preserve">
+    <value>Bekannte</value>
+  </data>
+  <data name="ContactGroupNone" xml:space="preserve">
+    <value>Keine Gruppe</value>
+  </data>
+  <data name="ContactInactiveHint" xml:space="preserve">
+    <value>Kontakt nicht mehr vorhanden</value>
+  </data>
+  <data name="ContactImportanceUnmarked" xml:space="preserve">
+    <value>Ohne Markierung</value>
+  </data>
+  <data name="ContactImportanceStar" xml:space="preserve">
+    <value>Stern</value>
+  </data>
+  <data name="ContactImportanceHeart" xml:space="preserve">
+    <value>Herz</value>
+  </data>
+  <data name="ContactEditGroupTitle" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="ContactEditImportanceTitle" xml:space="preserve">
+    <value>Markierung</value>
+  </data>
+  <data name="ContactEditImportanceHint" xml:space="preserve">
+    <value>Mit Herz oder Stern schlägt Erinnerfant öfter einen Anruf vor.</value>
+  </data>
+  <data name="ContactEditNoPhoneNumbers" xml:space="preserve">
+    <value>Keine Telefonnummer gespeichert</value>
+  </data>
+  <data name="ContactEditInactiveHint" xml:space="preserve">
+    <value>Dieser Kontakt ist nicht mehr im Adressbuch. Gruppe und Markierung bleiben erhalten, falls er wieder auftaucht.</value>
+  </data>
+  <data name="ContactDeleteButton" xml:space="preserve">
+    <value>Endgültig entfernen</value>
+  </data>
+  <data name="ContactDeleteTitle" xml:space="preserve">
+    <value>Kontakt entfernen?</value>
+  </data>
+  <data name="ContactDeleteMessageFormat" xml:space="preserve">
+    <value>{0} wird mit Gruppe und Markierung endgültig aus Erinnerfant entfernt.</value>
+  </data>
 </root>

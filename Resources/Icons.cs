@@ -133,4 +133,22 @@ public static class Icons
 
     /// <summary>Material "park".</summary>
     public const string Park = "\uea63";
+
+    /// <summary>Material "contacts": an address book card.</summary>
+    public const string Contacts = "\ue0ba";
+
+    /// <summary>Material "person".</summary>
+    public const string Person = "\ue7fd";
+
+    /// <summary>Material "person_off": a contact no longer in the address book.</summary>
+    public const string PersonOff = "\ue510";
+
+    /// <summary>Material "star": the middle importance of a contact.</summary>
+    public const string Star = "\ue838";
+
+    /// <summary>Material "favorite": a heart, the highest importance of a contact.</summary>
+    public const string Heart = "\ue87d";
+
+    /// <summary>Material "remove": a dash, a contact without importance mark.</summary>
+    public const string Unmarked = "\ue15b";
 }

@@ -58,6 +58,12 @@
         Title="{x:Static strings:AppResources.NavPlaces}"
         ContentTemplate="{DataTemplate views:PlacesPage}"
         Route="{x:Static services:Routes.Places}" />
+
+    <ShellContent
+        Title="{x:Static strings:AppResources.NavContacts}"
+        ContentTemplate="{DataTemplate views:ContactsPage}"
+        Route="{x:Static services:Routes.Contacts}" />
+
     <ShellContent
         Title="{x:Static strings:AppResources.NavFeatures}"
         ContentTemplate="{DataTemplate views:FeatureSettingsPage}"

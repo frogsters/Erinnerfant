@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.ContactEditPage"
+             x:DataType="vm:ContactEditViewModel"
+             Title="{x:Static strings:AppResources.ContactsTitle}">
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource HeadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level1"
+                   Text="{Binding Name}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding IsInactive}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.PersonOff}" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Style="{StaticResource TextGroupLayout}">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{x:Static strings:AppResources.ContactInactiveHint}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.ContactEditInactiveHint}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- Numbers and e-mail address from the address book -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingSM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Call}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource CardDetailLabel}"
+                               VerticalOptions="Center"
+                               Text="{Binding PhoneNumbersText}" />
+                    </Grid>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding Email}"
+                           IsVisible="{Binding HasEmail}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Social group -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding GroupChoices.Title}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding GroupChoices.Options}"
+                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+
+            <!-- Importance: icons only, never numbers -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding ImportanceChoices.Title}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding ImportanceChoices.Hint}" />
+            <HorizontalStackLayout Spacing="{StaticResource SpacingSM}"
+                                   BindableLayout.ItemsSource="{Binding ImportanceChoices.Options}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ChoiceOptionViewModel">
+                        <Border Style="{StaticResource OptionBorder}"
+                                MinimumWidthRequest="{StaticResource ButtonMinHeight}"
+                                SemanticProperties.Description="{Binding AccessibleName}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                            </Border.GestureRecognizers>
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Label Style="{StaticResource IconLabel}"
+                                   HorizontalOptions="Center"
+                                   Text="{Binding Glyph}">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </HorizontalStackLayout>
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    TextColor="{DynamicResource Danger}"
+                    Text="{x:Static strings:AppResources.ContactDeleteButton}"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding IsInactive}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

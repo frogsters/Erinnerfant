@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.ContactsPage"
+             x:DataType="vm:ContactsViewModel"
+             Title="{x:Static strings:AppResources.ContactsTitle}">
+
+    <ContentPage.Resources>
+        <!-- Contacts no longer in the address book are grayed out and say so. -->
+        <DataTemplate x:Key="ContactCardTemplate" x:DataType="vm:ContactCardViewModel">
+            <Border Style="{StaticResource ListItemBorder}"
+                    SemanticProperties.Description="{Binding AccessibleName}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                </Border.GestureRecognizers>
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsActive}" Value="False">
+                        <Setter Property="Opacity" Value="0.6" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{Binding Glyph}" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Style="{StaticResource TextGroupLayout}"
+                                         VerticalOptions="Center">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding Name}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.ContactInactiveHint}"
+                               IsVisible="{Binding IsInactive}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="2"
+                           Style="{StaticResource IconLabel}"
+                           Text="{Binding ImportanceGlyph}"
+                           IsVisible="{Binding HasImportance}" />
+                    <Label Grid.Column="3"
+                           Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.ChevronRight}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.ContactsIntro}" />
+
+            <!-- Address book sync and permission -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Contacts}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{x:Static strings:AppResources.ContactsSyncTitle}" />
+                    </Grid>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.ContactsSyncDescription}" />
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           Text="{Binding SyncStatus}"
+                           IsVisible="{Binding HasSyncStatus}" />
+                    <Button Text="{x:Static strings:AppResources.ContactsSyncButton}"
+                            Command="{Binding SyncCommand}"
+                            IsVisible="{Binding IsSyncSupported}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.ContactsPermissionButton}"
+                            Command="{Binding GrantPermissionCommand}"
+                            IsVisible="{Binding ShowPermissionButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Family, friends and acquaintances -->
+            <VerticalStackLayout Spacing="{StaticResource SpacingM}"
+                                 BindableLayout.ItemsSource="{Binding Sections}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ContactGroupSectionViewModel">
+                        <VerticalStackLayout Spacing="{StaticResource SpacingSM}">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   SemanticProperties.HeadingLevel="Level2"
+                                   Text="{Binding Title}" />
+                            <Label Style="{StaticResource SecondaryLabel}"
+                                   Text="{x:Static strings:AppResources.ContactsGroupEmpty}"
+                                   IsVisible="{Binding IsEmpty}" />
+                            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                                 BindableLayout.ItemsSource="{Binding Contacts}"
+                                                 BindableLayout.ItemTemplate="{StaticResource ContactCardTemplate}" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Contacts without a group -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{x:Static strings:AppResources.ContactsUngroupedTitle}" />
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Text="{Binding SearchText}"
+                       Placeholder="{x:Static strings:AppResources.ContactsSearchPlaceholder}"
+                       ReturnType="Search" />
+            </Border>
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.ContactsUngroupedEmpty}"
+                   IsVisible="{Binding HasNoUngroupedContacts}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding UngroupedContacts}"
+                                 BindableLayout.ItemTemplate="{StaticResource ContactCardTemplate}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.ContactsUngroupedMore}"
+                   IsVisible="{Binding HasMoreUngroupedContacts}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

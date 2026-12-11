@@ -192,6 +192,8 @@ public static class MauiProgram
         builder.Services.AddTransient<CallNoteViewModel>();
         builder.Services.AddTransient<PlacesViewModel>();
         builder.Services.AddTransient<PlaceEditViewModel>();
+        builder.Services.AddTransient<ContactsViewModel>();
+        builder.Services.AddTransient<ContactEditViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -215,6 +217,8 @@ public static class MauiProgram
         builder.Services.AddTransient<CallNotePage>();
         builder.Services.AddTransient<PlacesPage>();
         builder.Services.AddTransient<PlaceEditPage>();
+        builder.Services.AddTransient<ContactsPage>();
+        builder.Services.AddTransient<ContactEditPage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

@@ -47,7 +47,8 @@ public class Event
 
     /// <summary>
     /// Gets or sets the id of the entity the event was derived from, e.g. the <see cref="ListItem"/>
-    /// for <see cref="EventSource.List"/>; <c>null</c> for events entered by the user.
+    /// for <see cref="EventSource.List"/> or the <see cref="CallRecord"/> for <see cref="EventSource.CallLog"/>;
+    /// <c>null</c> for events entered by the user.
     /// </summary>
     [Indexed]
     public Guid? SourceReferenceId { get; set; }

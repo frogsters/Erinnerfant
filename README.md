@@ -68,6 +68,7 @@ On Linux only the Android target is built; iOS and Mac Catalyst are added automa
 | `Resources/Styles/` | `Styles.xaml` – central styles; colors and font sizes are `DynamicResource` |
 | `Resources/Themes/` | Four palettes (light/dark × normal/high contrast) and base font sizes, swapped at runtime by `ThemeService` |
 | `Resources/Fonts/` | Material Icons (Outlined, Apache-2.0, see `licenses/`) |
+| `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic (source files are linked from the app) |
 | `Platforms/` | Platform entry points (Android; iOS/Mac Catalyst planned) |

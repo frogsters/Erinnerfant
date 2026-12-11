@@ -3,6 +3,7 @@
 <ResourceDictionary
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:Erinnerfant.Controls"
     xmlns:res="clr-namespace:Erinnerfant.Resources"
     xmlns:vm="clr-namespace:Erinnerfant.ViewModels">
 
@@ -184,8 +185,8 @@
         <Setter Property="CornerRadius" Value="28" />
     </Style>
 
-    <!-- Compact microphone at the trailing edge of a text input; the page highlights it while listening. -->
-    <Style x:Key="MicrophoneIconButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+    <!-- Compact microphone at the trailing edge of a text input, highlighted while listening. -->
+    <Style TargetType="controls:MicrophoneIconButton" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="FontFamily" Value="{x:Static res:Icons.FontAlias}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeIcon}" />
         <Setter Property="FontAttributes" Value="None" />
@@ -195,6 +196,12 @@
         <Setter Property="CornerRadius" Value="24" />
         <Setter Property="VerticalOptions" Value="Start" />
         <Setter Property="Margin" Value="0,4" />
+        <Style.Triggers>
+            <Trigger TargetType="controls:MicrophoneIconButton" Property="IsListening" Value="True">
+                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="PinKeyButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">

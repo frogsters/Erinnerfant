@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.CallNotePage"
@@ -42,19 +43,12 @@
                             Placeholder="{x:Static strings:AppResources.CallNotePlaceholder}"
                             AutoSize="TextChanges"
                             MinimumHeightRequest="96" />
-                    <Button Grid.Column="1"
-                            Style="{StaticResource MicrophoneIconButton}"
-                            Text="{Binding Voice.ButtonGlyph}"
-                            SemanticProperties.Description="{Binding Voice.ButtonText}"
-                            Command="{Binding ToggleVoiceInputCommand}"
-                            IsVisible="{Binding Voice.IsAvailable}">
-                        <Button.Triggers>
-                            <DataTrigger TargetType="Button" Binding="{Binding Voice.IsListening}" Value="True">
-                                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                                <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
-                            </DataTrigger>
-                        </Button.Triggers>
-                    </Button>
+                    <controls:MicrophoneIconButton Grid.Column="1"
+                                                   Text="{Binding Voice.ButtonGlyph}"
+                                                   IsListening="{Binding Voice.IsListening}"
+                                                   SemanticProperties.Description="{Binding Voice.ButtonText}"
+                                                   Command="{Binding ToggleVoiceInputCommand}"
+                                                   IsVisible="{Binding Voice.IsAvailable}" />
                 </Grid>
             </Border>
 

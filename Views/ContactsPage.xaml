@@ -3,46 +3,54 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.ContactsPage"
              x:DataType="vm:ContactsViewModel"
              Title="{x:Static strings:AppResources.ContactsTitle}">
 
     <ContentPage.Resources>
-        <!-- Contacts no longer in the address book are grayed out and say so. -->
-        <DataTemplate x:Key="ContactCardTemplate" x:DataType="vm:ContactCardViewModel">
-            <Border Style="{StaticResource ListItemBorder}"
-                    SemanticProperties.Description="{Binding AccessibleName}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding OpenCommand}" />
-                </Border.GestureRecognizers>
-                <Border.Triggers>
-                    <DataTrigger TargetType="Border" Binding="{Binding IsActive}" Value="False">
-                        <Setter Property="Opacity" Value="0.6" />
-                    </DataTrigger>
-                </Border.Triggers>
-                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingM}">
-                    <Label Style="{StaticResource IconLabel}"
-                           Text="{Binding Glyph}" />
-                    <VerticalStackLayout Grid.Column="1"
-                                         Style="{StaticResource TextGroupLayout}"
-                                         VerticalOptions="Center">
-                        <Label Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding Name}" />
-                        <Label Style="{StaticResource CardDetailLabel}"
-                               Text="{x:Static strings:AppResources.ContactInactiveHint}"
-                               IsVisible="{Binding IsInactive}" />
-                    </VerticalStackLayout>
-                    <Label Grid.Column="2"
-                           Style="{StaticResource IconLabel}"
-                           Text="{Binding ImportanceGlyph}"
-                           IsVisible="{Binding HasImportance}" />
-                    <Label Grid.Column="3"
-                           Style="{StaticResource IconLabel}"
-                           Text="{x:Static res:Icons.ChevronRight}" />
-                </Grid>
-            </Border>
-        </DataTemplate>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Contacts no longer in the address book are grayed out and say so. -->
+            <DataTemplate x:Key="ContactCardTemplate" x:DataType="vm:ContactCardViewModel">
+                <Border Style="{StaticResource ListItemBorder}"
+                        SemanticProperties.Description="{Binding AccessibleName}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                    </Border.GestureRecognizers>
+                    <Border.Triggers>
+                        <DataTrigger TargetType="Border" Binding="{Binding IsActive}" Value="False">
+                            <Setter Property="Opacity" Value="0.6" />
+                        </DataTrigger>
+                    </Border.Triggers>
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{Binding Glyph}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             Style="{StaticResource TextGroupLayout}"
+                                             VerticalOptions="Center">
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{Binding Name}" />
+                            <Label Style="{StaticResource CardDetailLabel}"
+                                   Text="{x:Static strings:AppResources.ContactInactiveHint}"
+                                   IsVisible="{Binding IsInactive}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Style="{StaticResource IconLabel}"
+                               Text="{Binding ImportanceGlyph}"
+                               IsVisible="{Binding HasImportance}" />
+                        <Label Grid.Column="3"
+                               Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.ChevronRight}" />
+                    </Grid>
+                </Border>
+            </DataTemplate>
+        </ResourceDictionary>
     </ContentPage.Resources>
 
     <ScrollView Style="{StaticResource PageScrollView}">

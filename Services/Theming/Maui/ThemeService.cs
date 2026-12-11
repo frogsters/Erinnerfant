@@ -124,7 +124,7 @@ public sealed class ThemeService : IThemeService
 
             var dictionaries = app.Resources.MergedDictionaries;
             Replace(dictionaries, ref _palette, palette);
-            Replace(dictionaries, ref _sizes, ScaledResources.Create(fontScale, spacingScale));
+            Replace(dictionaries, ref _sizes, ScaledResources.CreateAppWide(fontScale, spacingScale));
             _applied = inputs;
 
             _systemBars.Apply(new SystemBarAppearance(colors.PageBackground, ThemeResolver.IsDark(inputs.Palette)));

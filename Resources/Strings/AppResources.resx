@@ -215,8 +215,14 @@
   <data name="TextScaleExtraLarge" xml:space="preserve">
     <value>Sehr groß</value>
   </data>
+  <data name="SettingsPreviewTitle" xml:space="preserve">
+    <value>Vorschau</value>
+  </data>
   <data name="SettingsPreview" xml:space="preserve">
     <value>So sieht dein Text aus. Alle Änderungen gelten sofort.</value>
+  </data>
+  <data name="SettingsFixedTextScaleHint" xml:space="preserve">
+    <value>Die Einstellungsseiten selbst bleiben immer in der Schriftgröße „Sehr klein“, damit mehr auf einen Blick passt.</value>
   </data>
   <data name="CommonSelectedHint" xml:space="preserve">
     <value>Ausgewählt</value>

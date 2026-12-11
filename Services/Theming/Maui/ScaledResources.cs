@@ -7,11 +7,23 @@ namespace Erinnerfant.Services.Theming.Maui;
 /// </summary>
 internal static class ScaledResources
 {
-    /// <summary>Creates a dictionary with every font size scaled by <paramref name="fontScale"/> and every spacing value by <paramref name="spacingScale"/>.</summary>
-    public static ResourceDictionary Create(double fontScale, double spacingScale)
+    /// <summary>
+    /// Creates the app-wide dictionary with every font size scaled by <paramref name="fontScale"/> and every spacing
+    /// value by <paramref name="spacingScale"/>. Each font size is also stored under its app tier key
+    /// (<see cref="SettingsTypography.GetAppTierKey"/>), which settings pages do not override.
+    /// </summary>
+    public static ResourceDictionary CreateAppWide(double fontScale, double spacingScale)
     {
         var scaled = new ResourceDictionary();
         AddTo(scaled, fontScale, spacingScale);
+        foreach (var (key, value) in new Sizes())
+        {
+            if (value is double size)
+            {
+                scaled[SettingsTypography.GetAppTierKey(key)] = SizeScaler.ScaleFontSize(size, fontScale);
+            }
+        }
+
         return scaled;
     }
 

@@ -578,11 +578,29 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Vorschau.
+        /// </summary>
+        public static string SettingsPreviewTitle {
+            get {
+                return ResourceManager.GetString("SettingsPreviewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to So sieht dein Text aus. Alle Änderungen gelten sofort..
         /// </summary>
         public static string SettingsPreview {
             get {
                 return ResourceManager.GetString("SettingsPreview", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Einstellungsseiten selbst bleiben immer in der Schriftgröße „Sehr klein“, damit mehr auf einen Blick passt..
+        /// </summary>
+        public static string SettingsFixedTextScaleHint {
+            get {
+                return ResourceManager.GetString("SettingsFixedTextScaleHint", resourceCulture);
             }
         }
 

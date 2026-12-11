@@ -20,6 +20,9 @@ public static class AdminRoutes
         Routes.ContactEdit
     };
 
+    /// <summary>Gets every route of the admin tier; all of them are settings pages.</summary>
+    public static IReadOnlyCollection<string> All => Protected;
+
     /// <summary>Gets a value indicating whether <paramref name="route"/> belongs to the admin tier.</summary>
     /// <param name="route">A single route name, see <see cref="Routes"/>.</param>
     public static bool Contains(string route) => Protected.Contains(route);

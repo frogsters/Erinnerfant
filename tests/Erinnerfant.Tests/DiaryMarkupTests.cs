@@ -19,13 +19,29 @@ public class DiaryMarkupTests
     }
 
     [Fact]
-    public void DiaryPage_ShowsTheCallReminderAboveTheTimeline()
+    public void DiaryPage_ShowsTheCardFeedAboveTheTimeline()
     {
         var elements = Descendants(DiaryPage).ToList();
-        var reminder = elements.FindIndex(e => (string?)e.Attribute("Text") == "{Binding ContactReminder}");
+        var feed = elements.FindIndex(e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Cards.Cards}");
+        var card = elements.FindIndex(e => e.Name.LocalName == "ProactiveCardView");
         var timeline = elements.FindIndex(e => e.Name.LocalName == "SwipeGestureRecognizer");
 
-        Assert.InRange(reminder, 0, timeline);
+        Assert.InRange(feed, 0, timeline);
+        Assert.InRange(card, feed, timeline);
+    }
+
+    [Fact]
+    public void DiaryPage_NoLongerHasTheSingleReminderCard()
+    {
+        Assert.DoesNotContain(Descendants(DiaryPage), e => e.Attributes().Any(a => a.Value.Contains("ContactReminder", StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void DiaryPage_ReportsScrollingToTheCardFeed()
+    {
+        var scrollView = Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "ScrollView");
+
+        Assert.Equal("OnScrolled", (string?)scrollView.Attribute("Scrolled"));
     }
 
     [Fact]

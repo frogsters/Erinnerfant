@@ -223,6 +223,7 @@ public static class MauiProgram
         builder.Services.AddTransient<VoiceInputViewModel>();
         builder.Services.AddTransient<MainViewModel>();
         builder.Services.AddTransient<DiaryTimelineViewModel>();
+        builder.Services.AddTransient<CardFeedViewModel>();
         builder.Services.AddTransient<DiaryViewModel>();
         builder.Services.AddTransient<DiaryWidgetViewModel>();
         builder.Services.AddTransient<EmergencyHelpViewModel>();

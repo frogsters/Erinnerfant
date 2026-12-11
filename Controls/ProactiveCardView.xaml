@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:theming="clr-namespace:Erinnerfant.Services.Theming"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.ProactiveCardView"
+             x:DataType="vm:ProactiveCardViewModel">
+
+    <ContentView.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+    </ContentView.Resources>
+
+    <!--
+        Proactive card of issue #24 on the shared widget card: the same height at every text size tier, a photo,
+        initials or type icon on the left, a bold title and exactly two lines of text on the right.
+    -->
+    <controls:InteractiveWidgetCard HeightRequest="{x:Static theming:CardTypography.CardHeight}"
+                                    PrimaryCommand="{Binding RunPrimaryCommand}"
+                                    SecondaryCommand="{Binding SecondaryCommand}"
+                                    Description="{Binding AccessibleText}"
+                                    Hint="{Binding AccessibleHint}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+            <Border Style="{StaticResource ProactiveCardAvatarBorder}">
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding ShowsInitials}" Value="True">
+                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Grid>
+                    <Label Style="{StaticResource ProactiveCardInitialsLabel}"
+                           Text="{Binding Initials}"
+                           IsVisible="{Binding ShowsInitials}" />
+                    <Label Style="{StaticResource ProactiveCardIconLabel}"
+                           Text="{Binding IconGlyph}"
+                           IsVisible="{Binding ShowsIcon}">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsCalmAccent}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label" Binding="{Binding IsAlertAccent}" Value="True">
+                                <Setter Property="TextColor" Value="{DynamicResource Danger}" />
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                    <Image Source="{Binding AvatarPath, Converter={StaticResource AvatarImageSource}}"
+                           Aspect="AspectFill"
+                           IsVisible="{Binding HasPhoto}"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Grid.Column="1"
+                                 Spacing="{DynamicResource SpacingXS}"
+                                 VerticalOptions="Center">
+                <Label Style="{StaticResource ProactiveCardTitleLabel}"
+                       Text="{Binding Title}"
+                       MaxLines="1"
+                       LineBreakMode="TailTruncation" />
+                <Label Style="{StaticResource ProactiveCardTextLabel}"
+                       Text="{Binding ShortText}"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+        </Grid>
+    </controls:InteractiveWidgetCard>
+</ContentView>

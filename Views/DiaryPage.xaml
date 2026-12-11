@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
@@ -8,24 +9,23 @@
              x:DataType="vm:DiaryViewModel"
              Title="{x:Static strings:AppResources.NavDiary}">
 
-    <ScrollView Style="{StaticResource PageScrollView}">
+    <ScrollView Style="{StaticResource PageScrollView}"
+                Scrolled="OnScrolled">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
-            <Label Style="{StaticResource ErrorLabel}"
-                   Text="{Binding ErrorMessage}"
-                   IsVisible="{Binding HasError}" />
+            <!-- Proactive cards (#24), oldest first; new cards are held back while the page is scrolled -->
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 IsVisible="{Binding Cards.HasCards}"
+                                 BindableLayout.ItemsSource="{Binding Cards.Cards}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ProactiveCardViewModel">
+                        <controls:ProactiveCardView />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
 
-            <!-- Gentle call reminder of the contact groups -->
-            <Border Style="{StaticResource CardBorder}"
-                    IsVisible="{Binding HasContactReminder}">
-                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
-                    <Label Style="{StaticResource IconLabel}"
-                           Text="{x:Static res:Icons.Call}" />
-                    <Label Grid.Column="1"
-                           Style="{StaticResource CardTitleLabel}"
-                           VerticalOptions="Center"
-                           Text="{Binding ContactReminder}" />
-                </Grid>
-            </Border>
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding Cards.ErrorMessage}"
+                   IsVisible="{Binding Cards.HasError}" />
 
             <!-- Diary timeline: one read-only day, browsed with the arrows or by swiping -->
             <VerticalStackLayout Spacing="{DynamicResource SpacingM}"

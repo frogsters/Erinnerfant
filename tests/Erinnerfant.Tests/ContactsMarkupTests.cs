@@ -55,12 +55,11 @@ public class ContactsMarkupTests
     }
 
     [Fact]
-    public void DiaryPage_ShowsTheReminderTextOnlyWhenOneIsDue()
+    public void DiaryPage_ShowsTheCardFeedOnlyWhenCardsAreDue()
     {
-        var reminder = Assert.Single(Elements("Views/DiaryPage.xaml", "Label"), l => (string?)l.Attribute("Text") == "{Binding ContactReminder}");
-        var card = reminder.Ancestors().First(e => e.Name.LocalName == "Border");
+        var feed = Assert.Single(Elements("Views/DiaryPage.xaml", "VerticalStackLayout"), l => (string?)l.Attribute("BindableLayout.ItemsSource") == "{Binding Cards.Cards}");
 
-        Assert.Equal("{Binding HasContactReminder}", (string?)card.Attribute("IsVisible"));
+        Assert.Equal("{Binding Cards.HasCards}", (string?)feed.Attribute("IsVisible"));
     }
 
     [Theory]

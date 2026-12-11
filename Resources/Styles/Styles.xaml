@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:controls="clr-namespace:Erinnerfant.Controls"
     xmlns:res="clr-namespace:Erinnerfant.Resources"
+    xmlns:theming="clr-namespace:Erinnerfant.Services.Theming"
     xmlns:vm="clr-namespace:Erinnerfant.ViewModels">
 
     <!--
@@ -349,6 +350,48 @@
     <Style x:Key="WidgetOverlayIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
         <Setter Property="FontSize" Value="20" />
         <Setter Property="TextColor" Value="{DynamicResource Surface}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <!--
+        Proactive cards (#24): the card font sizes are capped at the "Groß" tier including the system font scale,
+        so platform auto-scaling is off and every card keeps the same height.
+    -->
+    <Style x:Key="ProactiveCardTitleLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource CardFontSizeBody}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
+    </Style>
+
+    <Style x:Key="ProactiveCardTextLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource CardFontSizeSecondary}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
+    </Style>
+
+    <Style x:Key="ProactiveCardAvatarBorder" TargetType="Border">
+        <Setter Property="WidthRequest" Value="{x:Static theming:CardTypography.AvatarSize}" />
+        <Setter Property="HeightRequest" Value="{x:Static theming:CardTypography.AvatarSize}" />
+        <Setter Property="StrokeShape" Value="Ellipse" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource PageBackground}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="InputTransparent" Value="True" />
+    </Style>
+
+    <Style x:Key="ProactiveCardInitialsLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource CardFontSizeSubheadline}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <Style x:Key="ProactiveCardIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{DynamicResource CardFontSizeIcon}" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
         <Setter Property="HorizontalOptions" Value="Center" />
     </Style>
 

@@ -1,28 +1,41 @@
-using Erinnerfant.Resources.Strings;
+using Erinnerfant.Models;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
 
-public sealed class DiaryViewModelTests
+public sealed class DiaryViewModelTests : IAsyncLifetime
 {
     private static readonly DateOnly Today = new(2026, 12, 11);
 
+    private readonly TestDatabase _db = new();
     private readonly FakeDataPoolService _pool = new();
     private readonly FakeContactReminders _reminders = new();
+    private readonly FakeCardAlertCoordinator _alerts = new();
+    private readonly ManualTimeProvider _time = new(new DateTimeOffset(2026, 12, 11, 15, 0, 0, TimeSpan.Zero));
+    private readonly CardService _cards;
     private readonly DiaryViewModel _diary;
 
     public DiaryViewModelTests()
     {
-        var time = new FixedTimeProvider(new DateTimeOffset(2026, 12, 11, 15, 0, 0, TimeSpan.Zero));
+        var time = _time;
         var timeline = new DiaryTimelineViewModel(_pool, time, NullLogger<DiaryTimelineViewModel>.Instance);
-        _diary = new DiaryViewModel(timeline, _reminders, NullLogger<DiaryViewModel>.Instance);
+        _cards = new CardService(new InMemoryCardRepository(), _alerts, time, NullLogger<CardService>.Instance);
+        var feed = new CardFeedViewModel(
+            _cards, _alerts, new FakePhoneCallLauncher(), new FakeNavigation(), new FakeDialogService(), new InlineUiDispatcher(), time, NullLogger<CardFeedViewModel>.Instance);
+        var publisher = new ContactReminderCardPublisher(_reminders, _db.Contacts, _cards, time, NullLogger<ContactReminderCardPublisher>.Instance);
+        _diary = new DiaryViewModel(timeline, feed, publisher, NullLogger<DiaryViewModel>.Instance);
     }
 
+    public Task InitializeAsync() => Task.CompletedTask;
+
+    public Task DisposeAsync() => _db.DisposeAsync().AsTask();
+
     [Fact]
-    public async Task Load_ShowsTheMostDueReminderAboveToday()
+    public async Task Load_ShowsTheMostDueReminderAsACardAboveToday()
     {
         _reminders.Reminders.Add(new ContactReminder(Guid.NewGuid(), "Anna", "Ruf doch Anna an."));
         _reminders.Reminders.Add(new ContactReminder(Guid.NewGuid(), "Ben", "Ruf doch Ben an."));
@@ -30,20 +43,32 @@ public sealed class DiaryViewModelTests
 
         await _diary.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(1, _reminders.LastMaxCount);
-        Assert.Equal("Ruf doch Anna an.", _diary.ContactReminder);
-        Assert.True(_diary.HasContactReminder);
+        var card = Assert.Single(_diary.Cards.Cards);
+        Assert.Equal("Anna", card.Title);
+        Assert.Equal("Ruf doch Anna an.", card.ShortText);
+        Assert.Equal(ProactiveCardType.ContactReminder, card.Card.CardType);
         Assert.Equal(Today, _diary.Timeline.SelectedDay);
         Assert.Equal("Spaziergang", Assert.Single(_diary.Timeline.Entries).Text);
     }
 
     [Fact]
-    public async Task Load_WithoutDueReminder_HidesTheReminder()
+    public async Task Load_ShowsCardsOfOtherProducersInTheSameFeed()
+    {
+        await _cards.PublishAsync(new ProactiveCard { CardType = ProactiveCardType.QuizInvitation, Title = "Rätselzeit", ShortText = "2 von 5 erledigt" });
+        _time.Advance(TimeSpan.FromMinutes(1));
+        _reminders.Reminders.Add(new ContactReminder(Guid.NewGuid(), "Anna", "Ruf doch Anna an."));
+
+        await _diary.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(new[] { "Rätselzeit", "Anna" }, _diary.Cards.Cards.Select(c => c.Title));
+    }
+
+    [Fact]
+    public async Task Load_WithoutDueReminder_ShowsNoCard()
     {
         await _diary.LoadCommand.ExecuteAsync(null);
 
-        Assert.Null(_diary.ContactReminder);
-        Assert.False(_diary.HasContactReminder);
+        Assert.False(_diary.Cards.HasCards);
     }
 
     [Fact]
@@ -54,9 +79,20 @@ public sealed class DiaryViewModelTests
 
         await _diary.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(AppResources.ErrorGeneric, _diary.ErrorMessage);
-        Assert.False(_diary.HasContactReminder);
+        Assert.False(_diary.Cards.HasCards);
         Assert.Equal("Arzt", Assert.Single(_diary.Timeline.Entries).Text);
+    }
+
+    [Fact]
+    public async Task WhileShown_ReminderCardsPublishedLaterAppear()
+    {
+        _diary.Activate();
+        await _diary.LoadCommand.ExecuteAsync(null);
+
+        await _cards.PublishAsync(new ProactiveCard { CardType = ProactiveCardType.Appointment, Title = "Arzt", ShortText = "Um 10 Uhr" });
+
+        Assert.Equal("Arzt", Assert.Single(_diary.Cards.Cards).Title);
+        _diary.Deactivate();
     }
 
     [Fact]
@@ -111,22 +147,5 @@ public sealed class DiaryViewModelTests
 
         Assert.Equal(Today, _diary.Timeline.SelectedDay);
         Assert.True(_diary.Timeline.IsToday);
-    }
-
-    private sealed class FakeContactReminders : IContactReminderService
-    {
-        public List<ContactReminder> Reminders { get; } = new();
-
-        public Exception? Failure { get; set; }
-
-        public int LastMaxCount { get; private set; }
-
-        public Task<IReadOnlyList<ContactReminder>> GetDueRemindersAsync(int maxCount, CancellationToken cancellationToken = default)
-        {
-            LastMaxCount = maxCount;
-            return Failure is null
-                ? Task.FromResult<IReadOnlyList<ContactReminder>>(Reminders.Take(maxCount).ToList())
-                : Task.FromException<IReadOnlyList<ContactReminder>>(Failure);
-        }
     }
 }

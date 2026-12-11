@@ -1,15 +1,14 @@
 using System.Globalization;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Contacts;
+using Erinnerfant.Services.Cards;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model of the standalone diary page of the bottom navigation: a gentle call reminder on top of the flat
-/// timeline of one day at a time.
+/// View model of the standalone diary page of the bottom navigation: the proactive card feed (issue #24) on top of
+/// the flat timeline of one day at a time.
 /// </summary>
 public partial class DiaryViewModel : ViewModelBase
 {
@@ -18,27 +17,28 @@ public partial class DiaryViewModel : ViewModelBase
 
     private const string DayQueryFormat = "yyyy-MM-dd";
 
-    private readonly IContactReminderService _contactReminders;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasContactReminder))]
-    private string? contactReminder;
+    private readonly IContactReminderCardPublisher _contactReminderCards;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DiaryViewModel"/> class.
     /// </summary>
-    public DiaryViewModel(DiaryTimelineViewModel timeline, IContactReminderService contactReminders, ILogger<DiaryViewModel> logger)
+    public DiaryViewModel(
+        DiaryTimelineViewModel timeline,
+        CardFeedViewModel cards,
+        IContactReminderCardPublisher contactReminderCards,
+        ILogger<DiaryViewModel> logger)
         : base(logger)
     {
         Timeline = timeline;
-        _contactReminders = contactReminders;
+        Cards = cards;
+        _contactReminderCards = contactReminderCards;
     }
 
     /// <summary>Gets the diary timeline showing one day at a time.</summary>
     public DiaryTimelineViewModel Timeline { get; }
 
-    /// <summary>Gets a value indicating whether a gentle call reminder is shown.</summary>
-    public bool HasContactReminder => !string.IsNullOrEmpty(ContactReminder);
+    /// <summary>Gets the proactive card feed above the timeline.</summary>
+    public CardFeedViewModel Cards { get; }
 
     /// <summary>Gets the shell location opening the diary page on <paramref name="day"/>.</summary>
     public static string CreateLocation(DateOnly day) =>
@@ -65,15 +65,19 @@ public partial class DiaryViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Loads the most due call reminder and the shown day of the timeline.</summary>
+    /// <summary>Starts following card changes while the page is shown.</summary>
+    public void Activate() => Cards.Activate();
+
+    /// <summary>Stops following card changes when the page is left.</summary>
+    public void Deactivate() => Cards.Deactivate();
+
+    /// <summary>Publishes the due call reminders as cards, then loads the card feed and the shown day of the timeline.</summary>
     [RelayCommand]
     private async Task LoadAsync()
     {
-        // One suggestion at a time keeps the diary calm; a failing reminder never hides the timeline.
-        await RunSafeAsync(async () =>
-            ContactReminder = (await _contactReminders.GetDueRemindersAsync(maxCount: 1)).FirstOrDefault()?.Text);
-
-        // The timeline handles its own errors.
+        // The publisher never throws, and feed and timeline handle their own errors, so a failing part never hides the others.
+        await _contactReminderCards.PublishDueAsync();
+        await Cards.LoadCommand.ExecuteAsync(null);
         await Timeline.LoadCommand.ExecuteAsync(null);
     }
 }

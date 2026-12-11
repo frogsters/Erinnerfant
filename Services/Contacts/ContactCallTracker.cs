@@ -6,8 +6,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Contacts;
 
 /// <summary>
-/// Default <see cref="IContactCallTracker"/>: matches numbers with <see cref="PhoneNumberMatcher"/> through
-/// the indexed <see cref="ContactPhoneNumber.MatchKey"/>.
+/// Default <see cref="IContactCallTracker"/>: matches calls with the <see cref="ContactMatcher"/>, looking up
+/// candidate numbers through the indexed <see cref="ContactPhoneNumber.MatchKey"/>.
 /// </summary>
 public sealed class ContactCallTracker : IContactCallTracker
 {
@@ -103,26 +103,14 @@ public sealed class ContactCallTracker : IContactCallTracker
 
         var keys = calls.Select(c => PhoneNumberMatcher.GetMatchKey(c.PhoneNumber)).OfType<string>().ToList();
         var numbers = await _contacts.FindPhoneNumbersAsync(keys);
-        IReadOnlyList<SocialContact>? contacts = null;
+        var contacts = calls.Any(c => ContactMatcher.NeedsNameMatch(c.PhoneNumber, c.ContactName))
+            ? await _contacts.GetContactsAsync()
+            : [];
+        var matcher = new ContactMatcher(numbers, contacts);
 
         foreach (var call in calls)
         {
-            IEnumerable<Guid> matches;
-            if (PhoneNumberMatcher.GetMatchKey(call.PhoneNumber) is not null)
-            {
-                matches = numbers.Where(n => PhoneNumberMatcher.AreSame(n.Number, call.PhoneNumber)).Select(n => n.ContactId).Distinct();
-            }
-            else if (!string.IsNullOrWhiteSpace(call.ContactName))
-            {
-                contacts ??= await _contacts.GetContactsAsync();
-                matches = MatchByName(contacts, call.ContactName);
-            }
-            else
-            {
-                continue;
-            }
-
-            foreach (var contactId in matches)
+            foreach (var contactId in matcher.Match(call.PhoneNumber, call.ContactName))
             {
                 if (!latest.TryGetValue(contactId, out var known) || call.TimestampUtc > known)
                 {
@@ -132,13 +120,5 @@ public sealed class ContactCallTracker : IContactCallTracker
         }
 
         return latest;
-    }
-
-    /// <summary>Matches a name only if exactly one contact has it, so namesakes never get each other's calls.</summary>
-    private static IEnumerable<Guid> MatchByName(IReadOnlyList<SocialContact> contacts, string name)
-    {
-        var trimmed = name.Trim();
-        var matches = contacts.Where(c => string.Equals(c.DisplayName, trimmed, StringComparison.CurrentCultureIgnoreCase)).Take(2).ToList();
-        return matches.Count == 1 ? [matches[0].Id] : [];
     }
 }

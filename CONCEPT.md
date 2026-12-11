@@ -65,6 +65,13 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Demo-Modus (ein Schalter im Betreuer-Bereich, standardmäßig aus): Fütterung und Stimmung in 1–3 Minuten, Besucher-Tiere alle 90 Sekunden, Hinweise kommen und gehen in 20–45 Sekunden; echte Daten bleiben unverändert
    - Hilferuf: die erste Kontaktperson erhält vor dem Anruf automatisch eine SMS mit Google-Maps-Link zur Position; scheitert die SMS, wird trotzdem sofort angerufen (offen: Feinortung im Setup oder erst beim Einrichten des Hilfe-Knopfs)
 
+10. **Zentraler Fotopool** (#34)
+   - Ein gemeinsamer Dienst liefert die Bilder für alle Spiele und Widgets: eigene Fotos (über die Android-Fotoauswahl ohne Berechtigung hinzugefügt oder optional die neuesten Fotos der Gerätegalerie), neueste zuerst, Anzahl einstellbar (10, 20, 50 oder alle)
+   - Bildschirmfotos (Dateiname mit „Screenshot“, Screenshots-Ordner) werden vor der Auswahl der neuesten Fotos aussortiert
+   - Kontaktbilder für kontaktbasierte Spiele, ohne 800-Pixel-Mindestgröße
+   - Fehlen Fotos, springen zehn mitgelieferte Landschaftsbilder (1024 px) bzw. zehn gezeichnete Comic-Figuren mit erfundenen Namen (Hugo, Frieda, Otto …) ein; echte Fotos haben immer Vorrang, Comic-Figuren nie im Bilder-Puzzle
+   - Von der Familie geschickte Fotos folgen in einer späteren Version
+
 ### Nicht im MVP
 - Spiele und Quizzes
 - Einkaufslisten

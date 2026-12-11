@@ -34,6 +34,8 @@ public static class MauiProgram
 #endif
 
         // Services
+        builder.Services.AddSingleton(new DatabaseOptions(Path.Combine(FileSystem.AppDataDirectory, DatabaseOptions.DefaultFileName)));
+        builder.Services.AddSingleton<ISqliteConnectionProvider, SqliteConnectionProvider>();
         builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
         builder.Services.AddSingleton<ICalendarService, CalendarService>();
 #if ANDROID

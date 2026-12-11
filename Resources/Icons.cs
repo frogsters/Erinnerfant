@@ -82,4 +82,19 @@ public static class Icons
 
     /// <summary>Toggle switch, used for the feature settings.</summary>
     public const string Features = "\ue9f6";
+
+    /// <summary>Phone handset, used for calls.</summary>
+    public const string Call = "\ue0b0";
+
+    /// <summary>Arrow into a handset, used for incoming calls.</summary>
+    public const string CallIncoming = "\ue0b5";
+
+    /// <summary>Arrow out of a handset, used for outgoing calls.</summary>
+    public const string CallOutgoing = "\ue0b2";
+
+    /// <summary>Circled check mark, used for calls that have a note.</summary>
+    public const string CheckCircle = "\ue86c";
+
+    /// <summary>Crossed-out bell, used when notifications are off.</summary>
+    public const string NotificationsOff = "\ue7f6";
 }

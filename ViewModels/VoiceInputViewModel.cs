@@ -1,5 +1,6 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Speech;
@@ -21,7 +22,7 @@ public sealed partial class VoiceInputViewModel : ObservableObject
     private bool isAvailable;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ButtonText))]
+    [NotifyPropertyChangedFor(nameof(ButtonText), nameof(ButtonGlyph))]
     private bool isListening;
 
     /// <summary>
@@ -36,6 +37,9 @@ public sealed partial class VoiceInputViewModel : ObservableObject
 
     /// <summary>Gets the caption of the microphone button for the current listening state.</summary>
     public string ButtonText => IsListening ? AppResources.VoiceStopButton : AppResources.VoiceSpeakButton;
+
+    /// <summary>Gets the glyph of a compact microphone icon button for the current listening state.</summary>
+    public string ButtonGlyph => IsListening ? Icons.Stop : Icons.Microphone;
 
     /// <summary>Updates <see cref="IsAvailable"/> from the feature settings; call when the page appears.</summary>
     public void RefreshAvailability() => IsAvailable = _features.IsEnabled(FeatureNames.VoiceInput);

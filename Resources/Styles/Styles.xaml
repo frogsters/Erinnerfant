@@ -184,6 +184,19 @@
         <Setter Property="CornerRadius" Value="28" />
     </Style>
 
+    <!-- Compact microphone at the trailing edge of a text input; the page highlights it while listening. -->
+    <Style x:Key="MicrophoneIconButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="FontFamily" Value="{x:Static res:Icons.FontAlias}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeIcon}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="MinimumWidthRequest" Value="48" />
+        <Setter Property="Padding" Value="8" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="VerticalOptions" Value="Start" />
+        <Setter Property="Margin" Value="0,4" />
+    </Style>
+
     <Style x:Key="PinKeyButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
         <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />

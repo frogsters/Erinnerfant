@@ -22,7 +22,7 @@
             </Border>
 
             <Button Style="{StaticResource MicrophoneButton}"
-                    Text="{Binding VoiceButtonText}"
+                    Text="{Binding Voice.ButtonText}"
                     Command="{Binding ToggleVoiceInputCommand}" />
 
             <Button Text="{x:Static strings:AppResources.LogEventSaveButton}"

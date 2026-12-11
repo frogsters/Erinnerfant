@@ -57,6 +57,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IListService, ListService>();
 
         // ViewModels
+        builder.Services.AddTransient<VoiceInputViewModel>();
         builder.Services.AddTransient<MainViewModel>();
         builder.Services.AddTransient<LogEventViewModel>();
         builder.Services.AddTransient<RecallViewModel>();

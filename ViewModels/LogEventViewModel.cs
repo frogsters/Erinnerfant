@@ -1,4 +1,3 @@
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
@@ -6,7 +5,6 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Recall;
-using Erinnerfant.Services.Speech;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -20,9 +18,7 @@ public partial class LogEventViewModel : ViewModelBase
 
     private readonly IDatabaseService _database;
     private readonly IRecallService _recallService;
-    private readonly ISpeechToTextService _speechToText;
     private readonly INavigationService _navigation;
-    private CancellationTokenSource? _listeningCts;
     private bool _capturedByVoice;
 
     [ObservableProperty]
@@ -31,29 +27,25 @@ public partial class LogEventViewModel : ViewModelBase
     [ObservableProperty]
     private string statusMessage = AppResources.LogEventQuestion;
 
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(VoiceButtonText))]
-    private bool isListening;
-
     /// <summary>
     /// Initializes a new instance of the <see cref="LogEventViewModel"/> class.
     /// </summary>
     public LogEventViewModel(
         IDatabaseService database,
         IRecallService recallService,
-        ISpeechToTextService speechToText,
+        VoiceInputViewModel voice,
         INavigationService navigation,
         ILogger<LogEventViewModel> logger)
         : base(logger)
     {
         _database = database;
         _recallService = recallService;
-        _speechToText = speechToText;
         _navigation = navigation;
+        Voice = voice;
     }
 
-    /// <summary>Gets the caption of the voice button for the current listening state.</summary>
-    public string VoiceButtonText => IsListening ? AppResources.LogEventStopButton : AppResources.LogEventSpeakButton;
+    /// <summary>Gets the speech input behind the microphone button.</summary>
+    public VoiceInputViewModel Voice { get; }
 
     [RelayCommand]
     private Task SaveEventAsync() => RunSafeAsync(async () =>
@@ -97,9 +89,9 @@ public partial class LogEventViewModel : ViewModelBase
     [RelayCommand(AllowConcurrentExecutions = true)]
     private async Task ToggleVoiceInputAsync()
     {
-        if (IsListening)
+        if (Voice.IsListening)
         {
-            _listeningCts?.Cancel();
+            Voice.Stop();
             return;
         }
 
@@ -108,47 +100,24 @@ public partial class LogEventViewModel : ViewModelBase
 
     private async Task ListenAsync()
     {
-        if (!await _speechToText.RequestPermissionsAsync())
+        if (!await Voice.RequestPermissionsAsync())
         {
-            StatusMessage = AppResources.LogEventMicrophoneDenied;
+            StatusMessage = AppResources.VoiceMicrophoneDenied;
             return;
         }
 
-        using var cts = new CancellationTokenSource();
-        _listeningCts = cts;
-        IsListening = true;
-        StatusMessage = AppResources.LogEventListening;
-
-        var textBefore = EventText;
-        var progress = new Progress<string>(partial => EventText = Combine(textBefore, partial));
-        try
+        StatusMessage = AppResources.VoiceListening;
+        var status = await Voice.ListenAsync(EventText, text => EventText = text);
+        if (status == VoiceInputStatus.Recognized)
         {
-            var culture = new CultureInfo(AppResources.SpeechCulture);
-            var result = await _speechToText.ListenAsync(culture, progress, cts.Token);
+            _capturedByVoice = true;
+        }
 
-            if (result.IsSuccessful && result.Text.Length > 0)
-            {
-                EventText = Combine(textBefore, result.Text);
-                _capturedByVoice = true;
-                StatusMessage = AppResources.LogEventVoiceRecognized;
-            }
-            else if (!cts.IsCancellationRequested)
-            {
-                EventText = textBefore;
-                StatusMessage = AppResources.LogEventVoiceFailed;
-            }
-            else
-            {
-                StatusMessage = AppResources.LogEventQuestion;
-            }
-        }
-        finally
+        StatusMessage = status switch
         {
-            IsListening = false;
-            _listeningCts = null;
-        }
+            VoiceInputStatus.Recognized => AppResources.LogEventVoiceRecognized,
+            VoiceInputStatus.NotRecognized => AppResources.VoiceNotRecognized,
+            _ => AppResources.LogEventQuestion
+        };
     }
-
-    private static string Combine(string existing, string addition) =>
-        string.IsNullOrWhiteSpace(existing) ? addition : $"{existing.TrimEnd()} {addition}";
 }

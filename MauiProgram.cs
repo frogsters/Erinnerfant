@@ -7,6 +7,7 @@ using Erinnerfant.Services.Accessibility;
 using Erinnerfant.Services.Ai;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Diagnostics;
@@ -158,6 +159,12 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDataPoolSource, CallDataPoolSource>();
         builder.Services.AddSingleton<IDataPoolService, DataPoolService>();
         builder.Services.AddSingleton<IDiarySummaryBuilder, DiarySummaryBuilder>();
+
+        // Central card system (#24): producers such as the periodic worker (#22) only publish card data.
+        builder.Services.AddSingleton<ICardRepository, CardRepository>();
+        builder.Services.AddSingleton<ICardAlertService, UnsupportedCardAlertService>();
+        builder.Services.AddSingleton<ICardAlertCoordinator, CardAlertCoordinator>();
+        builder.Services.AddSingleton<ICardService, CardService>();
 
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();

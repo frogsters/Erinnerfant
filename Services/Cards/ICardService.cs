@@ -1,0 +1,42 @@
+using Erinnerfant.Models;
+
+namespace Erinnerfant.Services.Cards;
+
+/// <summary>
+/// The central card system (issue #24): producers only publish <see cref="ProactiveCard"/> data here, the diary shows
+/// the visible cards in chronological order and the user dismisses, parks or completes them.
+/// </summary>
+public interface ICardService
+{
+    /// <summary>Raised after cards were published or changed; may be raised on any thread.</summary>
+    event EventHandler? CardsChanged;
+
+    /// <summary>
+    /// Publishes a card. A card with the <see cref="ProactiveCard.SourceKey"/> of an existing card updates that card's
+    /// content but keeps its id, position and state, so a dismissed card stays dismissed. Only new cards are announced
+    /// by tone or notification. The short text is pre-truncated with <see cref="CardText.PreTruncate"/>.
+    /// </summary>
+    /// <param name="card">The card data; its title is required.</param>
+    /// <param name="cancellationToken">Cancels the announcement.</param>
+    /// <returns>The stored card.</returns>
+    Task<ProactiveCard> PublishAsync(ProactiveCard card, CancellationToken cancellationToken = default);
+
+    /// <summary>Gets the visible cards, oldest first, see <see cref="ProactiveCard.IsVisibleAt"/>.</summary>
+    Task<IReadOnlyList<ProactiveCard>> GetVisibleCardsAsync();
+
+    /// <summary>Removes a card for good; unknown ids are ignored.</summary>
+    Task DismissAsync(Guid cardId);
+
+    /// <summary>Hides a card for <paramref name="duration"/>, by default a few hours; unknown ids are ignored.</summary>
+    Task ParkAsync(Guid cardId, TimeSpan? duration = null);
+
+    /// <summary>Marks a card as done, e.g. after its contact was called; unknown ids are ignored.</summary>
+    Task CompleteAsync(Guid cardId);
+
+    /// <summary>
+    /// Completes the open cards of <paramref name="cardType"/> whose source key is not in <paramref name="currentSourceKeys"/>,
+    /// e.g. reminders that are no longer due.
+    /// </summary>
+    /// <returns>The number of retired cards.</returns>
+    Task<int> RetireAsync(ProactiveCardType cardType, IReadOnlyCollection<string> currentSourceKeys);
+}

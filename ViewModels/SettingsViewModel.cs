@@ -15,6 +15,8 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class SettingsViewModel : AdminViewModelBase
 {
+    private const int TilesPerRow = 2;
+
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
     private readonly IReadOnlyList<SettingsTileViewModel> _allTiles;
@@ -47,6 +49,9 @@ public partial class SettingsViewModel : AdminViewModelBase
     /// <summary>Gets the tiles of the available settings areas.</summary>
     public ObservableCollection<SettingsTileViewModel> Tiles { get; } = new();
 
+    /// <summary>Gets the <see cref="Tiles"/> arranged in rows of two, which is what the page shows.</summary>
+    public ObservableCollection<SettingsTileRowViewModel> TileRows { get; } = new();
+
     /// <summary>Shows the tiles of all areas whose feature is enabled; called whenever the page appears.</summary>
     [RelayCommand]
     private void Load()
@@ -54,10 +59,17 @@ public partial class SettingsViewModel : AdminViewModelBase
         ErrorMessage = null;
         try
         {
+            var available = _allTiles.Where(t => FeatureRoutes.IsAvailable(t.Route, _features)).ToList();
             Tiles.Clear();
-            foreach (var tile in _allTiles.Where(t => FeatureRoutes.IsAvailable(t.Route, _features)))
+            TileRows.Clear();
+            foreach (var tile in available)
             {
                 Tiles.Add(tile);
+            }
+
+            foreach (var pair in available.Chunk(TilesPerRow))
+            {
+                TileRows.Add(new SettingsTileRowViewModel(pair[0], pair.Length > 1 ? pair[1] : null));
             }
         }
         catch (Exception ex)

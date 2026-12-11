@@ -75,6 +75,51 @@ public partial class SettingsViewModelTests
         Assert.All(_viewModel.Tiles, tile => Assert.True(tile.Title.Length <= 16, $"'{tile.Title}' is too long for a tile."));
     }
 
+    [Fact]
+    public void Load_ArrangesTheTilesInRowsOfTwoInTheSameOrder()
+    {
+        _viewModel.LoadCommand.Execute(null);
+
+        Assert.Equal(_viewModel.Tiles.Count / 2, _viewModel.TileRows.Count);
+        Assert.Equal(_viewModel.Tiles, _viewModel.TileRows.SelectMany(r => new[] { r.Left, r.Right! }));
+        Assert.All(_viewModel.TileRows, row => Assert.True(row.HasRight));
+    }
+
+    [Fact]
+    public void Load_LeavesTheRightColumnOfTheLastRowEmptyForAnOddNumberOfTiles()
+    {
+        _features.Disabled.Add(FeatureNames.Places);
+
+        _viewModel.LoadCommand.Execute(null);
+
+        var last = _viewModel.TileRows[^1];
+        Assert.Equal(_viewModel.Tiles[^1], last.Left);
+        Assert.Null(last.Right);
+        Assert.False(last.HasRight);
+        Assert.Equal(_viewModel.Tiles.Count, _viewModel.TileRows.Sum(r => r.HasRight ? 2 : 1));
+    }
+
+    [Fact]
+    public void Load_RebuildsTheRowsWithoutDuplicates()
+    {
+        _viewModel.LoadCommand.Execute(null);
+        var rows = _viewModel.TileRows.Count;
+
+        _viewModel.LoadCommand.Execute(null);
+
+        Assert.Equal(rows, _viewModel.TileRows.Count);
+    }
+
+    [Fact]
+    public async Task OpeningATileOfARow_PushesItsArea()
+    {
+        _viewModel.LoadCommand.Execute(null);
+
+        await _viewModel.TileRows[1].Right!.OpenCommand.ExecuteAsync(null);
+
+        Assert.Equal(_viewModel.Tiles[3].Route, Assert.Single(_navigation.Pushed).Route);
+    }
+
     [Theory]
     [InlineData(FeatureNames.EmergencyHelp, Routes.EmergencySettings)]
     [InlineData(FeatureNames.Places, Routes.Places)]

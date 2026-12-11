@@ -61,15 +61,6 @@
         <Setter Property="Spacing" Value="{DynamicResource SpacingSM}" />
     </Style>
 
-    <!-- Grid of equally wide tiles, e.g. the settings start page; each tile sets FlexLayout.Basis. -->
-    <Style x:Key="TileGridLayout" TargetType="FlexLayout">
-        <Setter Property="Direction" Value="Row" />
-        <Setter Property="Wrap" Value="Wrap" />
-        <Setter Property="AlignItems" Value="Stretch" />
-        <Setter Property="AlignContent" Value="Start" />
-        <Setter Property="JustifyContent" Value="Start" />
-    </Style>
-
     <Style x:Key="TextGroupLayout" TargetType="VerticalStackLayout">
         <Setter Property="Spacing" Value="{DynamicResource SpacingXS}" />
     </Style>

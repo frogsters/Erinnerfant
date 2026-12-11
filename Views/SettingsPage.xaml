@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
@@ -30,36 +31,24 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <!-- Two tiles per row; tiles of one row share the height of the tallest. -->
-            <FlexLayout Style="{StaticResource TileGridLayout}"
-                        BindableLayout.ItemsSource="{Binding Tiles}">
+            <!--
+                Two tiles per row in a plain Grid: a FlexLayout in a scrolling stack can measure shorter than its
+                tiles on Android, and taps outside the measured bounds never reach the tiles.
+            -->
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding TileRows}">
                 <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="vm:SettingsTileViewModel">
-                        <ContentView FlexLayout.Basis="50%"
-                                     Padding="{DynamicResource TileGutter}">
-                            <Border Style="{StaticResource SettingsTileBorder}"
-                                    SemanticProperties.Description="{Binding AccessibleName}">
-                                <Border.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding OpenCommand}" />
-                                </Border.GestureRecognizers>
-
-                                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
-                                    <Label Style="{StaticResource IconLabel}"
-                                           HorizontalOptions="Start"
-                                           Text="{Binding Glyph}" />
-                                    <Label Style="{StaticResource CardTitleLabel}"
-                                           LineBreakMode="TailTruncation"
-                                           Text="{Binding Title}" />
-                                    <Label Style="{StaticResource CardDetailLabel}"
-                                           MaxLines="2"
-                                           LineBreakMode="TailTruncation"
-                                           Text="{Binding Description}" />
-                                </VerticalStackLayout>
-                            </Border>
-                        </ContentView>
+                    <DataTemplate x:DataType="vm:SettingsTileRowViewModel">
+                        <Grid ColumnDefinitions="*,*">
+                            <controls:SettingsTileView Margin="{DynamicResource TileGutter}"
+                                                       BindingContext="{Binding Left}" />
+                            <controls:SettingsTileView Grid.Column="1"
+                                                       Margin="{DynamicResource TileGutter}"
+                                                       BindingContext="{Binding Right}"
+                                                       IsVisible="{Binding HasRight}" />
+                        </Grid>
                     </DataTemplate>
                 </BindableLayout.ItemTemplate>
-            </FlexLayout>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

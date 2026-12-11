@@ -1,0 +1,214 @@
+using Erinnerfant.Data;
+using Erinnerfant.Models;
+using Erinnerfant.Services.Features;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+public sealed class FeatureFlagServiceTests : IAsyncLifetime
+{
+    private static readonly string[] AiFeatures =
+    {
+        FeatureNames.AiGenerateQuestions, FeatureNames.AiSimplifyText, FeatureNames.AiImproveSpeech, FeatureNames.AiOcr
+    };
+
+    private readonly TestDatabase _db = new();
+    private readonly FakePackageEntitlementProvider _entitlements = new();
+    private FeatureFlagService _service = null!;
+
+    public async Task InitializeAsync()
+    {
+        _service = CreateService();
+        await _service.InitializeAsync();
+    }
+
+    public async Task DisposeAsync()
+    {
+        _service.Dispose();
+        await _db.DisposeAsync();
+    }
+
+    [Fact]
+    public async Task Initialize_SeedsAllCatalogPackagesAndFeatures()
+    {
+        var packages = await _db.Features.GetPackagesAsync();
+
+        Assert.Equal(
+            new[] { FeaturePackageNames.Base, FeaturePackageNames.MemoryPlus, FeaturePackageNames.Family, FeaturePackageNames.AiHelper }.Order(),
+            packages.Select(p => p.Name).Order());
+        foreach (var definition in FeatureCatalog.Packages)
+        {
+            var package = packages.Single(p => p.Name == definition.Name);
+            Assert.Equal(definition.Features.Order(), package.Features.Select(f => f.Name).Order());
+            Assert.All(package.Features, f => Assert.Equal(package.Id, f.PackageId));
+        }
+    }
+
+    [Theory]
+    [InlineData(FeatureNames.DailyLog)]
+    [InlineData(FeatureNames.Appointments)]
+    [InlineData(FeatureNames.Lists)]
+    [InlineData(FeatureNames.VoiceInput)]
+    [InlineData(FeatureNames.Recall)]
+    [InlineData(FeatureNames.ListRecallEvents)]
+    [InlineData(FeatureNames.DeviceCalendar)]
+    public void BaseMemoryPlusAndFamilyFeatures_AreEnabledByDefault(string feature)
+    {
+        Assert.True(_service.IsEnabled(feature));
+    }
+
+    [Fact]
+    public void AiPackageAndAllAiFeatures_AreDisabledByDefault()
+    {
+        Assert.False(_service.IsPackageEnabled(FeaturePackageNames.AiHelper));
+        Assert.All(AiFeatures, f => Assert.False(_service.IsEnabled(f)));
+        Assert.True(_service.IsPackageEnabled(FeaturePackageNames.Base));
+        Assert.True(_service.IsPackageEnabled(FeaturePackageNames.MemoryPlus));
+        Assert.True(_service.IsPackageEnabled(FeaturePackageNames.Family));
+    }
+
+    [Fact]
+    public void BeforeInitialization_CatalogDefaultsApply()
+    {
+        using var service = CreateService();
+
+        Assert.True(service.IsEnabled(FeatureNames.Lists));
+        Assert.False(service.IsEnabled(FeatureNames.AiOcr));
+    }
+
+    [Fact]
+    public void UnknownFeature_IsDisabled()
+    {
+        Assert.False(_service.IsEnabled("DoesNotExist"));
+        Assert.False(_service.IsPackageEnabled("DoesNotExist"));
+    }
+
+    [Fact]
+    public async Task SetFeatureEnabled_SwitchesOnlyThatFeatureAndPersists()
+    {
+        await _service.SetFeatureEnabledAsync(FeatureNames.Lists, false);
+
+        Assert.False(_service.IsEnabled(FeatureNames.Lists));
+        Assert.True(_service.IsEnabled(FeatureNames.DailyLog));
+        Assert.True(_service.IsPackageEnabled(FeaturePackageNames.Base));
+
+        using var reloaded = CreateService();
+        await reloaded.InitializeAsync();
+        Assert.False(reloaded.IsEnabled(FeatureNames.Lists));
+    }
+
+    [Fact]
+    public async Task SetPackageEnabled_SwitchesAllItsFeatures()
+    {
+        await _service.SetPackageEnabledAsync(FeaturePackageNames.AiHelper, true);
+
+        Assert.True(_service.IsPackageEnabled(FeaturePackageNames.AiHelper));
+        Assert.All(AiFeatures, f => Assert.True(_service.IsEnabled(f)));
+
+        await _service.SetPackageEnabledAsync(FeaturePackageNames.MemoryPlus, false);
+
+        Assert.False(_service.IsEnabled(FeatureNames.Recall));
+        Assert.False(_service.IsEnabled(FeatureNames.ListRecallEvents));
+        Assert.True(_service.IsEnabled(FeatureNames.Lists));
+    }
+
+    [Fact]
+    public async Task FeatureOfADisabledPackage_IsDisabledEvenIfItsFlagIsOn()
+    {
+        await _service.SetPackageEnabledAsync(FeaturePackageNames.AiHelper, true);
+        await _service.SetFeatureEnabledAsync(FeatureNames.AiOcr, false);
+
+        Assert.True(_service.IsEnabled(FeatureNames.AiSimplifyText));
+        Assert.False(_service.IsEnabled(FeatureNames.AiOcr));
+
+        var package = _service.GetPackages().Single(p => p.Name == FeaturePackageNames.AiHelper);
+        Assert.True(package.IsEnabled);
+        Assert.False(package.Features.Single(f => f.Name == FeatureNames.AiOcr).IsSwitchedOn);
+    }
+
+    [Fact]
+    public async Task ChangesAreRaisedThroughFlagsChanged()
+    {
+        var raised = 0;
+        _service.FlagsChanged += (_, _) => raised++;
+
+        await _service.SetFeatureEnabledAsync(FeatureNames.Recall, false);
+        await _service.SetFeatureEnabledAsync(FeatureNames.Recall, false);
+        await _service.SetPackageEnabledAsync(FeaturePackageNames.AiHelper, true);
+
+        Assert.Equal(2, raised);
+    }
+
+    [Fact]
+    public async Task UnknownNames_AreRejectedWhenSwitching()
+    {
+        await Assert.ThrowsAsync<ArgumentException>(() => _service.SetFeatureEnabledAsync("DoesNotExist", true));
+        await Assert.ThrowsAsync<ArgumentException>(() => _service.SetPackageEnabledAsync("DoesNotExist", true));
+    }
+
+    [Fact]
+    public void MissingEntitlement_DisablesThePackageAndRaisesFlagsChanged()
+    {
+        var raised = 0;
+        _service.FlagsChanged += (_, _) => raised++;
+
+        _entitlements.SetEntitled(FeaturePackageNames.Family, false);
+
+        Assert.Equal(1, raised);
+        Assert.False(_service.IsPackageEnabled(FeaturePackageNames.Family));
+        Assert.False(_service.IsEnabled(FeatureNames.DeviceCalendar));
+        var family = _service.GetPackages().Single(p => p.Name == FeaturePackageNames.Family);
+        Assert.True(family.IsSwitchedOn);
+        Assert.False(family.IsEntitled);
+    }
+
+    [Fact]
+    public async Task Initialize_KeepsTheAdminsChoicesAndAddsNewCatalogFeatures()
+    {
+        await _service.SetFeatureEnabledAsync(FeatureNames.DailyLog, false);
+        var db = await _db.Provider.GetConnectionAsync();
+        await db.ExecuteAsync($"DELETE FROM {nameof(FeatureFlag)} WHERE Name = ?", FeatureNames.DeviceCalendar);
+
+        using var reloaded = CreateService();
+        await reloaded.InitializeAsync();
+
+        Assert.False(reloaded.IsEnabled(FeatureNames.DailyLog));
+        Assert.True(reloaded.IsEnabled(FeatureNames.DeviceCalendar));
+        Assert.Contains(
+            (await _db.Features.GetPackagesAsync()).SelectMany(p => p.Features),
+            f => f.Name == FeatureNames.DeviceCalendar);
+    }
+
+    [Fact]
+    public async Task Initialize_WithBrokenStorageOrLicenseCheck_KeepsDefaultsAndDoesNotThrow()
+    {
+        _entitlements.ThrowOnRefresh = true;
+        using var service = new FeatureFlagService(new ThrowingRepository(), _entitlements, NullLogger<FeatureFlagService>.Instance);
+
+        await service.InitializeAsync();
+
+        Assert.True(service.IsEnabled(FeatureNames.Lists));
+        Assert.False(service.IsEnabled(FeatureNames.AiOcr));
+    }
+
+    [Fact]
+    public void Catalog_AssignsEveryFeatureToExactlyOnePackage()
+    {
+        var features = FeatureCatalog.Packages.SelectMany(p => p.Features).ToArray();
+
+        Assert.Equal(features.Length, features.Distinct().Count());
+        Assert.Equal(
+            typeof(FeatureNames).GetFields().Select(f => (string)f.GetRawConstantValue()!).Order(),
+            features.Order());
+    }
+
+    private FeatureFlagService CreateService() =>
+        new(_db.Features, _entitlements, NullLogger<FeatureFlagService>.Instance);
+
+    private sealed class ThrowingRepository : IFeatureFlagRepository
+    {
+        public Task<IReadOnlyList<FeaturePackage>> GetPackagesAsync() => throw new IOException("Disk full");
+
+        public Task SaveAsync(IEnumerable<FeaturePackage> packages, IEnumerable<FeatureFlag> flags) => throw new IOException("Disk full");
+    }
+}

@@ -1,0 +1,41 @@
+namespace Erinnerfant.Services.Features;
+
+/// <summary>
+/// Stable keys of the switchable features, queried with <see cref="IFeatureFlagService.IsEnabled"/>;
+/// stored in the database, so existing values must never change.
+/// </summary>
+public static class FeatureNames
+{
+    /// <summary>Daily event log.</summary>
+    public const string DailyLog = "DailyLog";
+
+    /// <summary>Upcoming appointments.</summary>
+    public const string Appointments = "Appointments";
+
+    /// <summary>Simple lists.</summary>
+    public const string Lists = "Lists";
+
+    /// <summary>Speech input with the microphone button.</summary>
+    public const string VoiceInput = "VoiceInput";
+
+    /// <summary>Spaced recall of logged events.</summary>
+    public const string Recall = "Recall";
+
+    /// <summary>Checked list entries become events for spaced recall.</summary>
+    public const string ListRecallEvents = "ListRecallEvents";
+
+    /// <summary>Appointments read from the device calendar, e.g. a shared family calendar.</summary>
+    public const string DeviceCalendar = "DeviceCalendar";
+
+    /// <summary>AI helper: generate recall questions.</summary>
+    public const string AiGenerateQuestions = "AiGenerateQuestions";
+
+    /// <summary>AI helper: simplify texts.</summary>
+    public const string AiSimplifyText = "AiSimplifyText";
+
+    /// <summary>AI helper: clean up speech transcripts.</summary>
+    public const string AiImproveSpeech = "AiImproveSpeech";
+
+    /// <summary>AI helper: recognize text in photos of letters, documents or notes (OCR).</summary>
+    public const string AiOcr = "AiOcr";
+}

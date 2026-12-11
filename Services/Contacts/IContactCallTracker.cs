@@ -7,7 +7,8 @@ public interface IContactCallTracker
 {
     /// <summary>
     /// Assigns conversations to contacts by phone number, or by name for calls without a usable number,
-    /// and moves their last call forward; older calls never move it back. Never throws.
+    /// and moves their last call forward; older calls never move it back. Calls shorter than the minimum call duration
+    /// of the settings do not count as contacted. Never throws.
     /// </summary>
     /// <param name="calls">The conversations; missed or unconnected calls must not be passed.</param>
     /// <returns>The number of contacts whose last call moved forward.</returns>

@@ -23,7 +23,7 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
         _service = new CallLogService(
             _reader, _notifications, _scheduler, _db.Calls, _db.Database, _db.People, _features,
-            new ContactCallTracker(_db.Contacts, _db.Calls, _reader, _time, NullLogger<ContactCallTracker>.Instance),
+            new ContactCallTracker(_db.Contacts, _db.Calls, _reader, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance),
             _time, NullLogger<CallLogService>.Instance);
     }
 

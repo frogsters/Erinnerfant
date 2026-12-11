@@ -19,7 +19,7 @@ public sealed class ContactSyncServiceTests : IAsyncLifetime
     public ContactSyncServiceTests()
     {
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
-        var tracker = new ContactCallTracker(_db.Contacts, _db.Calls, _callLog, _time, NullLogger<ContactCallTracker>.Instance);
+        var tracker = new ContactCallTracker(_db.Contacts, _db.Calls, _callLog, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance);
         _service = new ContactSyncService(_reader, _db.Contacts, tracker, _features, _time, NullLogger<ContactSyncService>.Instance);
     }
 

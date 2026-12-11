@@ -1,13 +1,15 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Contacts;
 
 /// <summary>
 /// Default <see cref="IContactCallTracker"/>: matches calls with the <see cref="ContactMatcher"/>, looking up
-/// candidate numbers through the indexed <see cref="ContactPhoneNumber.MatchKey"/>.
+/// candidate numbers through the indexed <see cref="ContactPhoneNumber.MatchKey"/>. Only calls of at least
+/// <see cref="AppSettings.MinimumCallSeconds"/> count as contacted, and calls the admin excluded from scoring are ignored.
 /// </summary>
 public sealed class ContactCallTracker : IContactCallTracker
 {
@@ -20,6 +22,7 @@ public sealed class ContactCallTracker : IContactCallTracker
     private readonly IContactRepository _contacts;
     private readonly ICallRecordRepository _calls;
     private readonly ICallLogReader _callLog;
+    private readonly ISettingsService _settings;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ContactCallTracker> _logger;
 
@@ -30,12 +33,14 @@ public sealed class ContactCallTracker : IContactCallTracker
         IContactRepository contacts,
         ICallRecordRepository calls,
         ICallLogReader callLog,
+        ISettingsService settings,
         TimeProvider timeProvider,
         ILogger<ContactCallTracker> logger)
     {
         _contacts = contacts;
         _calls = calls;
         _callLog = callLog;
+        _settings = settings;
         _timeProvider = timeProvider;
         _logger = logger;
     }
@@ -46,7 +51,8 @@ public sealed class ContactCallTracker : IContactCallTracker
         ArgumentNullException.ThrowIfNull(calls);
         try
         {
-            var latestByContact = await MatchAsync(calls.ToList());
+            var minimumSeconds = _settings.Current.MinimumCallSeconds;
+            var latestByContact = await MatchAsync(calls.Where(c => c.CountsAsContacted(minimumSeconds)).ToList());
             var updated = 0;
             foreach (var (contactId, calledAtUtc) in latestByContact)
             {
@@ -78,7 +84,7 @@ public sealed class ContactCallTracker : IContactCallTracker
         try
         {
             var since = _timeProvider.GetUtcNow().UtcDateTime - RefreshPeriod;
-            calls.AddRange((await _calls.GetSinceAsync(since)).Select(ContactCall.FromRecord));
+            calls.AddRange((await _calls.GetSinceAsync(since)).Where(r => !r.IsExcludedFromScoring).Select(ContactCall.FromRecord));
             if (_callLog.IsSupported && _callLog.HasAccess)
             {
                 var entries = await _callLog.GetRecentCallsAsync(RefreshEntryCount, cancellationToken);

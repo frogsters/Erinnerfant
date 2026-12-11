@@ -17,7 +17,9 @@ public static class FeatureRoutes
         [Routes.CallLog] = FeatureNames.CallLog,
         [Routes.CallNote] = FeatureNames.CallLog,
         [Routes.Places] = FeatureNames.Places,
-        [Routes.PlaceEdit] = FeatureNames.Places
+        [Routes.PlaceEdit] = FeatureNames.Places,
+        [Routes.Contacts] = FeatureNames.Contacts,
+        [Routes.ContactEdit] = FeatureNames.Contacts
     };
 
     /// <summary>Gets the feature <paramref name="route"/> belongs to, or <c>null</c> for pages that are always available.</summary>

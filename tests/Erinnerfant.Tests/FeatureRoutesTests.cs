@@ -32,6 +32,8 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
     [InlineData(Routes.CallNote, FeatureNames.CallLog)]
     [InlineData(Routes.Places, FeatureNames.Places)]
     [InlineData(Routes.PlaceEdit, FeatureNames.Places)]
+    [InlineData(Routes.Contacts, FeatureNames.Contacts)]
+    [InlineData(Routes.ContactEdit, FeatureNames.Contacts)]
     public void FeaturePages_RequireTheirFeature(string route, string feature)
     {
         Assert.Equal(feature, FeatureRoutes.GetRequiredFeature(route));
@@ -58,5 +60,17 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
         Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Lists}/{Routes.ListDetail}?listId=1", _features));
         Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Recall}", _features));
         Assert.True(FeatureRoutes.IsAvailable(null, _features));
+    }
+
+    [Fact]
+    public async Task DisabledContacts_BlocksTheContactPages()
+    {
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Contacts}/{Routes.ContactEdit}?contactId=1", _features));
+
+        await _features.SetFeatureEnabledAsync(FeatureNames.Contacts, false);
+
+        Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Contacts}", _features));
+        Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Contacts}/{Routes.ContactEdit}?contactId=1", _features));
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.CallLog}", _features));
     }
 }

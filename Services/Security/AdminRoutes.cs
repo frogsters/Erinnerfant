@@ -13,7 +13,9 @@ public static class AdminRoutes
         Routes.PersonEdit,
         Routes.FeatureSettings,
         Routes.Places,
-        Routes.PlaceEdit
+        Routes.PlaceEdit,
+        Routes.Contacts,
+        Routes.ContactEdit
     };
 
     /// <summary>Gets a value indicating whether <paramref name="route"/> belongs to the admin tier.</summary>

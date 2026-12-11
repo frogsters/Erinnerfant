@@ -55,4 +55,10 @@ public static class Routes
 
     /// <summary>Sub-page adding or editing one place or the vehicle (admin tier).</summary>
     public const string PlaceEdit = "PlaceEditPage";
+
+    /// <summary>Contact groups with importance ratings and the address book sync (admin tier).</summary>
+    public const string Contacts = "ContactsPage";
+
+    /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
+    public const string ContactEdit = "ContactEditPage";
 }

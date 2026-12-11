@@ -1,4 +1,5 @@
 using Erinnerfant.Models;
+using Erinnerfant.Models.Photos;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Settings;
@@ -60,6 +61,12 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.DemoMode"/> (added with the demo mode of issue #33).</summary>
     public const string DemoModeKey = "settings.demoMode";
 
+    /// <summary>Key of <see cref="AppSettings.PhotoPoolSize"/> (added with the photo pool of issue #34).</summary>
+    public const string PhotoPoolSizeKey = "settings.photoPoolSize";
+
+    /// <summary>Key of <see cref="AppSettings.UseDeviceGallery"/> (added with the photo pool of issue #34).</summary>
+    public const string UseDeviceGalleryKey = "settings.useDeviceGallery";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -84,7 +91,9 @@ public static class AppSettingsStorage
             [TamagotchiSceneKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiScene),
             [TamagotchiAllowGrumpyMoodKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiAllowGrumpyMood),
             [CallNoteReminderChannelKey] = SettingsValueParser.ToStoredValue(settings.CallNoteReminderChannel),
-            [DemoModeKey] = SettingsValueParser.ToStoredValue(settings.DemoMode)
+            [DemoModeKey] = SettingsValueParser.ToStoredValue(settings.DemoMode),
+            [PhotoPoolSizeKey] = SettingsValueParser.ToStoredValue(settings.PhotoPoolSize),
+            [UseDeviceGalleryKey] = SettingsValueParser.ToStoredValue(settings.UseDeviceGallery)
         };
     }
 
@@ -113,7 +122,9 @@ public static class AppSettingsStorage
             Read(read, TamagotchiSceneKey, Defaults.TamagotchiScene, SettingsValueParser.TryParse, logger),
             Read(read, TamagotchiAllowGrumpyMoodKey, Defaults.TamagotchiAllowGrumpyMood, SettingsValueParser.TryParseFlag, logger),
             Read(read, CallNoteReminderChannelKey, Defaults.CallNoteReminderChannel, SettingsValueParser.TryParse, logger),
-            Read(read, DemoModeKey, Defaults.DemoMode, SettingsValueParser.TryParseFlag, logger));
+            Read(read, DemoModeKey, Defaults.DemoMode, SettingsValueParser.TryParseFlag, logger),
+            Read(read, PhotoPoolSizeKey, Defaults.PhotoPoolSize, InRange(PhotoPoolSize.IsValid), logger),
+            Read(read, UseDeviceGalleryKey, Defaults.UseDeviceGallery, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

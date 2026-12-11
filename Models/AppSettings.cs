@@ -131,6 +131,12 @@ public enum CallNoteReminderChannel
 /// Whether the demo mode accelerates the elephant, its visitors and the start page hints to minutes and seconds, only
 /// for testing and presentations (issue #33).
 /// </param>
+/// <param name="PhotoPoolSize">
+/// How many of the newest own photos the central photo pool includes, see <see cref="Photos.PhotoPoolSize"/> (issue #34).
+/// </param>
+/// <param name="UseDeviceGallery">
+/// Whether the photo pool also reads the newest photos of the device gallery, which needs the photo permission (issue #34).
+/// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
@@ -148,4 +154,6 @@ public sealed record AppSettings(
     TamagotchiScene TamagotchiScene = TamagotchiScene.Meadow,
     bool TamagotchiAllowGrumpyMood = true,
     CallNoteReminderChannel CallNoteReminderChannel = CallNoteReminderChannel.Both,
-    bool DemoMode = false);
+    bool DemoMode = false,
+    int PhotoPoolSize = Photos.PhotoPoolSize.Default,
+    bool UseDeviceGallery = false);

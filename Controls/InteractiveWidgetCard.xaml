@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             x:Class="Erinnerfant.Controls.InteractiveWidgetCard"
+             x:DataType="controls:InteractiveWidgetCard">
+
+    <!--
+        The card, the edge arrows and the three-dot button are siblings: swipes only change the card content,
+        the button keeps its fixed place bottom right.
+    -->
+    <Grid>
+        <Border x:Name="Card"
+                Style="{StaticResource CardBorder}"
+                MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                SemanticProperties.Description="{x:Static strings:AppResources.WidgetDefaultDescription}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnCardTapped" />
+                <PointerGestureRecognizer PointerPressed="OnPointerPressed"
+                                          PointerMoved="OnPointerMoved"
+                                          PointerReleased="OnPointerReleased"
+                                          PointerExited="OnPointerReleased" />
+                <SwipeGestureRecognizer Direction="Left" Swiped="OnSwipedLeft" />
+                <SwipeGestureRecognizer Direction="Right" Swiped="OnSwipedRight" />
+            </Border.GestureRecognizers>
+
+            <!-- The second column keeps the text clear of the three-dot button. -->
+            <Grid ColumnDefinitions="*,Auto">
+                <ContentView x:Name="Body" />
+                <BoxView x:Name="OverlaySpacer"
+                         Grid.Column="1"
+                         WidthRequest="{StaticResource WidgetOverlayButtonSize}"
+                         Color="Transparent"
+                         IsVisible="False" />
+            </Grid>
+        </Border>
+
+        <Button x:Name="PreviousArrow"
+                Style="{StaticResource WidgetArrowButton}"
+                HorizontalOptions="Start"
+                Text="{x:Static res:Icons.ChevronLeft}"
+                Clicked="OnPreviousClicked"
+                SemanticProperties.Description="{x:Static strings:AppResources.WidgetPreviousDescription}" />
+
+        <Button x:Name="NextArrow"
+                Style="{StaticResource WidgetArrowButton}"
+                HorizontalOptions="End"
+                Text="{x:Static res:Icons.ChevronRight}"
+                Clicked="OnNextClicked"
+                SemanticProperties.Description="{x:Static strings:AppResources.WidgetNextDescription}" />
+
+        <Grid x:Name="OverlayButton"
+              WidthRequest="{StaticResource WidgetOverlayTouchSize}"
+              HeightRequest="{StaticResource WidgetOverlayTouchSize}"
+              HorizontalOptions="End"
+              VerticalOptions="End"
+              Margin="0,0,4,4"
+              IsVisible="False"
+              SemanticProperties.Description="{x:Static strings:AppResources.WidgetMoreActionsDescription}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnOverlayTapped" />
+            </Grid.GestureRecognizers>
+            <Border Style="{StaticResource WidgetOverlayButtonBorder}">
+                <Label Style="{StaticResource WidgetOverlayIconLabel}"
+                       Text="{x:Static res:Icons.MoreVert}" />
+            </Border>
+        </Grid>
+    </Grid>
+</ContentView>

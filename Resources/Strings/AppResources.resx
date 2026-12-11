@@ -1478,4 +1478,16 @@
   <data name="DiarySummaryTripFormat" xml:space="preserve">
     <value>Fahrt mit {0}</value>
   </data>
+  <data name="WidgetMoreActionsDescription" xml:space="preserve">
+    <value>Weitere Aktionen</value>
+  </data>
+  <data name="WidgetPreviousDescription" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="WidgetNextDescription" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="WidgetDefaultDescription" xml:space="preserve">
+    <value>Kachel</value>
+  </data>
 </root>

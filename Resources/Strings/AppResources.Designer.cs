@@ -4365,5 +4365,41 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DiarySummaryTripFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Aktionen.
+        /// </summary>
+        public static string WidgetMoreActionsDescription {
+            get {
+                return ResourceManager.GetString("WidgetMoreActionsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück.
+        /// </summary>
+        public static string WidgetPreviousDescription {
+            get {
+                return ResourceManager.GetString("WidgetPreviousDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiter.
+        /// </summary>
+        public static string WidgetNextDescription {
+            get {
+                return ResourceManager.GetString("WidgetNextDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kachel.
+        /// </summary>
+        public static string WidgetDefaultDescription {
+            get {
+                return ResourceManager.GetString("WidgetDefaultDescription", resourceCulture);
+            }
+        }
     }
 }

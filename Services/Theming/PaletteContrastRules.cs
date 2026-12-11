@@ -17,6 +17,9 @@ public static class PaletteContrastRules
         new(ThemeColorKeys.TextPrimary, ThemeColorKeys.PageBackground),
         new(ThemeColorKeys.TextPrimary, ThemeColorKeys.Surface),
         new(ThemeColorKeys.TextPrimary, ThemeColorKeys.FocusBackground),
+
+        // The inverted three-dot button of widgets.
+        new(ThemeColorKeys.Surface, ThemeColorKeys.TextPrimary),
         new(ThemeColorKeys.TextSecondary, ThemeColorKeys.PageBackground),
         new(ThemeColorKeys.TextSecondary, ThemeColorKeys.Surface),
         new(ThemeColorKeys.OnPrimary, ThemeColorKeys.Primary),

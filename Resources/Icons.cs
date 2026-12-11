@@ -79,10 +79,4 @@ public static class Icons
 
     /// <summary>Fingerprint, used for biometric unlock.</summary>
     public const string Fingerprint = "\ue90d";
-
-    /// <summary>Two people, used for the people of the household.</summary>
-    public const string People = "\ue7fb";
-
-    /// <summary>Person with plus sign.</summary>
-    public const string PersonAdd = "\ue7fe";
 }

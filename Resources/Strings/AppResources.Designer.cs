@@ -1260,5 +1260,374 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("NavCaregiverModeActive", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sicherheit &amp; PIN.
+        /// </summary>
+        public static string NavSecurity {
+            get {
+                return ResourceManager.GetString("NavSecurity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sicherheit &amp; PIN.
+        /// </summary>
+        public static string SecurityTitle {
+            get {
+                return ResourceManager.GetString("SecurityTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hier legen Betreuer die PINs fest und verwalten Personen und Rollen. In der Nutzer-Ebene ist dieser Bereich nicht sichtbar..
+        /// </summary>
+        public static string SecurityIntro {
+            get {
+                return ResourceManager.GetString("SecurityIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-PIN.
+        /// </summary>
+        public static string SecurityAdminPinTitle {
+            get {
+                return ResourceManager.GetString("SecurityAdminPinTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Öffnet den Betreuer-Modus mit Einstellungen und Verwaltung. Fingerabdruck oder Gesicht öffnen ihn nie..
+        /// </summary>
+        public static string SecurityAdminPinDescription {
+            get {
+                return ResourceManager.GetString("SecurityAdminPinDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-PIN ändern.
+        /// </summary>
+        public static string SecurityChangeAdminPinButton {
+            get {
+                return ResourceManager.GetString("SecurityChangeAdminPinButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzer-PIN (App-Sperre).
+        /// </summary>
+        public static string SecurityUserPinTitle {
+            get {
+                return ResourceManager.GetString("SecurityUserPinTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An – die App wird beim Öffnen mit dem Nutzer-PIN entsperrt..
+        /// </summary>
+        public static string SecurityUserPinOn {
+            get {
+                return ResourceManager.GetString("SecurityUserPinOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus – die App öffnet sich ohne Sperre..
+        /// </summary>
+        public static string SecurityUserPinOff {
+            get {
+                return ResourceManager.GetString("SecurityUserPinOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzer-PIN festlegen.
+        /// </summary>
+        public static string SecuritySetUserPinButton {
+            get {
+                return ResourceManager.GetString("SecuritySetUserPinButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzer-PIN ändern.
+        /// </summary>
+        public static string SecurityChangeUserPinButton {
+            get {
+                return ResourceManager.GetString("SecurityChangeUserPinButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzer-PIN entfernen.
+        /// </summary>
+        public static string SecurityRemoveUserPinButton {
+            get {
+                return ResourceManager.GetString("SecurityRemoveUserPinButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzer-PIN entfernen?.
+        /// </summary>
+        public static string SecurityRemoveUserPinConfirmTitle {
+            get {
+                return ResourceManager.GetString("SecurityRemoveUserPinConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die App öffnet sich danach ohne Sperre. Das Entsperren mit Fingerabdruck oder Gesicht wird ebenfalls ausgeschaltet..
+        /// </summary>
+        public static string SecurityRemoveUserPinConfirmMessage {
+            get {
+                return ResourceManager.GetString("SecurityRemoveUserPinConfirmMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Entfernen.
+        /// </summary>
+        public static string SecurityRemoveButton {
+            get {
+                return ResourceManager.GetString("SecurityRemoveButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fingerabdruck oder Gesicht.
+        /// </summary>
+        public static string SecurityBiometricTitle {
+            get {
+                return ResourceManager.GetString("SecurityBiometricTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An – die App lässt sich mit Fingerabdruck oder Gesicht entsperren. Der Nutzer-PIN bleibt als Ersatz..
+        /// </summary>
+        public static string SecurityBiometricOn {
+            get {
+                return ResourceManager.GetString("SecurityBiometricOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus – die App wird nur mit dem Nutzer-PIN entsperrt..
+        /// </summary>
+        public static string SecurityBiometricOff {
+            get {
+                return ResourceManager.GetString("SecurityBiometricOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zuerst einen Nutzer-PIN festlegen. Er wird gebraucht, falls Fingerabdruck oder Gesicht nicht erkannt werden..
+        /// </summary>
+        public static string SecurityBiometricNeedsUserPin {
+            get {
+                return ResourceManager.GetString("SecurityBiometricNeedsUserPin", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf diesem Gerät ist kein Fingerabdruck und kein Gesicht eingerichtet..
+        /// </summary>
+        public static string SecurityBiometricUnavailable {
+            get {
+                return ResourceManager.GetString("SecurityBiometricUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fingerabdruck oder Gesicht wurde nicht bestätigt. Bitte noch einmal versuchen..
+        /// </summary>
+        public static string SecurityBiometricNotConfirmed {
+            get {
+                return ResourceManager.GetString("SecurityBiometricNotConfirmed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einschalten.
+        /// </summary>
+        public static string SecurityBiometricEnableButton {
+            get {
+                return ResourceManager.GetString("SecurityBiometricEnableButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausschalten.
+        /// </summary>
+        public static string SecurityBiometricDisableButton {
+            get {
+                return ResourceManager.GetString("SecurityBiometricDisableButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Personen und Rollen.
+        /// </summary>
+        public static string SecurityPeopleTitle {
+            get {
+                return ResourceManager.GetString("SecurityPeopleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Person hinzufügen.
+        /// </summary>
+        public static string SecurityAddPersonButton {
+            get {
+                return ResourceManager.GetString("SecurityAddPersonButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer (Admin).
+        /// </summary>
+        public static string RoleAdmin {
+            get {
+                return ResourceManager.GetString("RoleAdmin", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzer.
+        /// </summary>
+        public static string RoleUser {
+            get {
+                return ResourceManager.GetString("RoleUser", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hauptnutzer.
+        /// </summary>
+        public static string PersonPrimaryLabel {
+            get {
+                return ResourceManager.GetString("PersonPrimaryLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1}.
+        /// </summary>
+        public static string PersonDetailFormat {
+            get {
+                return ResourceManager.GetString("PersonDetailFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Person hinzufügen.
+        /// </summary>
+        public static string PersonEditNewTitle {
+            get {
+                return ResourceManager.GetString("PersonEditNewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Person bearbeiten.
+        /// </summary>
+        public static string PersonEditTitle {
+            get {
+                return ResourceManager.GetString("PersonEditTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string PersonNamePlaceholder {
+            get {
+                return ResourceManager.GetString("PersonNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beziehung, z. B. Tochter.
+        /// </summary>
+        public static string PersonRelationshipPlaceholder {
+            get {
+                return ResourceManager.GetString("PersonRelationshipPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rolle.
+        /// </summary>
+        public static string PersonRoleTitle {
+            get {
+                return ResourceManager.GetString("PersonRoleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte einen Namen eingeben..
+        /// </summary>
+        public static string PersonNameRequired {
+            get {
+                return ResourceManager.GetString("PersonNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string PersonSaveButton {
+            get {
+                return ResourceManager.GetString("PersonSaveButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Person löschen.
+        /// </summary>
+        public static string PersonDeleteButton {
+            get {
+                return ResourceManager.GetString("PersonDeleteButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Person löschen?.
+        /// </summary>
+        public static string PersonDeleteConfirmTitle {
+            get {
+                return ResourceManager.GetString("PersonDeleteConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} wird aus Erinnerfant entfernt..
+        /// </summary>
+        public static string PersonDeleteConfirmMessage {
+            get {
+                return ResourceManager.GetString("PersonDeleteConfirmMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string PersonDeleteConfirmButton {
+            get {
+                return ResourceManager.GetString("PersonDeleteConfirmButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Hauptnutzer kann nicht gelöscht werden..
+        /// </summary>
+        public static string PersonPrimaryCannotDelete {
+            get {
+                return ResourceManager.GetString("PersonPrimaryCannotDelete", resourceCulture);
+            }
+        }
     }
 }

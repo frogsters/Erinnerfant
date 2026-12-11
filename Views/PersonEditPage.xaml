@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PersonEditPage"
+             x:DataType="vm:PersonEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Text="{Binding Name}"
+                       Placeholder="{x:Static strings:AppResources.PersonNamePlaceholder}"
+                       ReturnType="Next" />
+            </Border>
+
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Text="{Binding Relationship}"
+                       Placeholder="{x:Static strings:AppResources.PersonRelationshipPlaceholder}"
+                       ReturnType="Done" />
+            </Border>
+
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding RoleGroup.Title}" />
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding RoleGroup.Options}"
+                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+
+            <Button Text="{x:Static strings:AppResources.PersonSaveButton}"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonCancel}"
+                    Command="{Binding CancelCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    TextColor="{DynamicResource Danger}"
+                    Text="{x:Static strings:AppResources.PersonDeleteButton}"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding CanDelete}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PersonPrimaryCannotDelete}"
+                   IsVisible="{Binding IsPrimaryUser}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

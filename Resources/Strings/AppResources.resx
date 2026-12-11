@@ -443,4 +443,127 @@
   <data name="NavCaregiverModeActive" xml:space="preserve">
     <value>Betreuer-Modus aktiv</value>
   </data>
+  <data name="NavSecurity" xml:space="preserve">
+    <value>Sicherheit &amp; PIN</value>
+  </data>
+  <data name="SecurityTitle" xml:space="preserve">
+    <value>Sicherheit &amp; PIN</value>
+  </data>
+  <data name="SecurityIntro" xml:space="preserve">
+    <value>Hier legen Betreuer die PINs fest und verwalten Personen und Rollen. In der Nutzer-Ebene ist dieser Bereich nicht sichtbar.</value>
+  </data>
+  <data name="SecurityAdminPinTitle" xml:space="preserve">
+    <value>Betreuer-PIN</value>
+  </data>
+  <data name="SecurityAdminPinDescription" xml:space="preserve">
+    <value>Öffnet den Betreuer-Modus mit Einstellungen und Verwaltung. Fingerabdruck oder Gesicht öffnen ihn nie.</value>
+  </data>
+  <data name="SecurityChangeAdminPinButton" xml:space="preserve">
+    <value>Betreuer-PIN ändern</value>
+  </data>
+  <data name="SecurityUserPinTitle" xml:space="preserve">
+    <value>Nutzer-PIN (App-Sperre)</value>
+  </data>
+  <data name="SecurityUserPinOn" xml:space="preserve">
+    <value>An – die App wird beim Öffnen mit dem Nutzer-PIN entsperrt.</value>
+  </data>
+  <data name="SecurityUserPinOff" xml:space="preserve">
+    <value>Aus – die App öffnet sich ohne Sperre.</value>
+  </data>
+  <data name="SecuritySetUserPinButton" xml:space="preserve">
+    <value>Nutzer-PIN festlegen</value>
+  </data>
+  <data name="SecurityChangeUserPinButton" xml:space="preserve">
+    <value>Nutzer-PIN ändern</value>
+  </data>
+  <data name="SecurityRemoveUserPinButton" xml:space="preserve">
+    <value>Nutzer-PIN entfernen</value>
+  </data>
+  <data name="SecurityRemoveUserPinConfirmTitle" xml:space="preserve">
+    <value>Nutzer-PIN entfernen?</value>
+  </data>
+  <data name="SecurityRemoveUserPinConfirmMessage" xml:space="preserve">
+    <value>Die App öffnet sich danach ohne Sperre. Das Entsperren mit Fingerabdruck oder Gesicht wird ebenfalls ausgeschaltet.</value>
+  </data>
+  <data name="SecurityRemoveButton" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="SecurityBiometricTitle" xml:space="preserve">
+    <value>Fingerabdruck oder Gesicht</value>
+  </data>
+  <data name="SecurityBiometricOn" xml:space="preserve">
+    <value>An – die App lässt sich mit Fingerabdruck oder Gesicht entsperren. Der Nutzer-PIN bleibt als Ersatz.</value>
+  </data>
+  <data name="SecurityBiometricOff" xml:space="preserve">
+    <value>Aus – die App wird nur mit dem Nutzer-PIN entsperrt.</value>
+  </data>
+  <data name="SecurityBiometricNeedsUserPin" xml:space="preserve">
+    <value>Zuerst einen Nutzer-PIN festlegen. Er wird gebraucht, falls Fingerabdruck oder Gesicht nicht erkannt werden.</value>
+  </data>
+  <data name="SecurityBiometricUnavailable" xml:space="preserve">
+    <value>Auf diesem Gerät ist kein Fingerabdruck und kein Gesicht eingerichtet.</value>
+  </data>
+  <data name="SecurityBiometricNotConfirmed" xml:space="preserve">
+    <value>Fingerabdruck oder Gesicht wurde nicht bestätigt. Bitte noch einmal versuchen.</value>
+  </data>
+  <data name="SecurityBiometricEnableButton" xml:space="preserve">
+    <value>Einschalten</value>
+  </data>
+  <data name="SecurityBiometricDisableButton" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="SecurityPeopleTitle" xml:space="preserve">
+    <value>Personen und Rollen</value>
+  </data>
+  <data name="SecurityAddPersonButton" xml:space="preserve">
+    <value>Person hinzufügen</value>
+  </data>
+  <data name="RoleAdmin" xml:space="preserve">
+    <value>Betreuer (Admin)</value>
+  </data>
+  <data name="RoleUser" xml:space="preserve">
+    <value>Nutzer</value>
+  </data>
+  <data name="PersonPrimaryLabel" xml:space="preserve">
+    <value>Hauptnutzer</value>
+  </data>
+  <data name="PersonDetailFormat" xml:space="preserve">
+    <value>{0} · {1}</value>
+  </data>
+  <data name="PersonEditNewTitle" xml:space="preserve">
+    <value>Person hinzufügen</value>
+  </data>
+  <data name="PersonEditTitle" xml:space="preserve">
+    <value>Person bearbeiten</value>
+  </data>
+  <data name="PersonNamePlaceholder" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="PersonRelationshipPlaceholder" xml:space="preserve">
+    <value>Beziehung, z. B. Tochter</value>
+  </data>
+  <data name="PersonRoleTitle" xml:space="preserve">
+    <value>Rolle</value>
+  </data>
+  <data name="PersonNameRequired" xml:space="preserve">
+    <value>Bitte einen Namen eingeben.</value>
+  </data>
+  <data name="PersonSaveButton" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="PersonDeleteButton" xml:space="preserve">
+    <value>Person löschen</value>
+  </data>
+  <data name="PersonDeleteConfirmTitle" xml:space="preserve">
+    <value>Person löschen?</value>
+  </data>
+  <data name="PersonDeleteConfirmMessage" xml:space="preserve">
+    <value>{0} wird aus Erinnerfant entfernt.</value>
+  </data>
+  <data name="PersonDeleteConfirmButton" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="PersonPrimaryCannotDelete" xml:space="preserve">
+    <value>Der Hauptnutzer kann nicht gelöscht werden.</value>
+  </data>
 </root>

@@ -44,4 +44,9 @@
         ContentTemplate="{DataTemplate views:SettingsPage}"
         Route="{x:Static services:Routes.Settings}" />
 
+    <ShellContent
+        Title="{x:Static strings:AppResources.NavSecurity}"
+        ContentTemplate="{DataTemplate views:SecuritySettingsPage}"
+        Route="{x:Static services:Routes.SecuritySettings}" />
+
 </Shell>

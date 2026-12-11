@@ -21,6 +21,15 @@ public interface ICardService
     /// <returns>The stored card.</returns>
     Task<ProactiveCard> PublishAsync(ProactiveCard card, CancellationToken cancellationToken = default);
 
+    /// <summary>Gets the card published under <paramref name="sourceKey"/> in any state, or <c>null</c>.</summary>
+    Task<ProactiveCard?> FindBySourceKeyAsync(string sourceKey);
+
+    /// <summary>
+    /// Gets the cards the user dismissed since <paramref name="fromUtc"/>; producers use it to leave a category alone for
+    /// the rest of the day after a dismiss.
+    /// </summary>
+    Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc);
+
     /// <summary>Gets the visible cards, oldest first, see <see cref="ProactiveCard.IsVisibleAt"/>.</summary>
     Task<IReadOnlyList<ProactiveCard>> GetVisibleCardsAsync();
 

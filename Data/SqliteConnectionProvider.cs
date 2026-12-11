@@ -67,6 +67,7 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<EmergencyAlertRecord>().ConfigureAwait(false);
             await connection.CreateTableAsync<EmergencySettings>().ConfigureAwait(false);
             await connection.CreateTableAsync<ProactiveCard>().ConfigureAwait(false);
+            await connection.CreateTableAsync<ProactiveDelivery>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
             await BackfillScoringExclusionAsync(connection).ConfigureAwait(false);
 

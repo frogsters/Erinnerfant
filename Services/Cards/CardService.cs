@@ -70,6 +70,12 @@ public sealed class CardService : ICardService
     }
 
     /// <inheritdoc />
+    public Task<ProactiveCard?> FindBySourceKeyAsync(string sourceKey) => _repository.GetBySourceKeyAsync(sourceKey);
+
+    /// <inheritdoc />
+    public Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc) => _repository.GetDismissedSinceAsync(fromUtc);
+
+    /// <inheritdoc />
     public Task<IReadOnlyList<ProactiveCard>> GetVisibleCardsAsync() => _repository.GetVisibleAsync(UtcNow);
 
     /// <inheritdoc />

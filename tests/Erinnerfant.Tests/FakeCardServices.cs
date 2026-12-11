@@ -132,4 +132,9 @@ internal sealed class InMemoryCardRepository : ICardRepository
         Task.FromResult<IReadOnlyList<ProactiveCard>>(_cards.Values
             .Where(c => c.CardType == cardType && c.Status is ProactiveCardStatus.Active or ProactiveCardStatus.Parked)
             .ToList());
+
+    public Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc) =>
+        Task.FromResult<IReadOnlyList<ProactiveCard>>(_cards.Values
+            .Where(c => c.Status == ProactiveCardStatus.Dismissed && c.UpdatedAtUtc >= fromUtc)
+            .ToList());
 }

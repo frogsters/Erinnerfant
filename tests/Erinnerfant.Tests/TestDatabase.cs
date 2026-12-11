@@ -27,6 +27,7 @@ internal sealed class TestDatabase : IAsyncDisposable
         EmergencySettings = new EmergencySettingsStore(_provider);
         Cards = new CardRepository(_provider);
         ScoringExclusions = new ScoringExclusionRepository(_provider);
+        ProactiveDeliveries = new ProactiveDeliveryRepository(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -56,6 +57,8 @@ internal sealed class TestDatabase : IAsyncDisposable
     public CardRepository Cards { get; }
 
     public ScoringExclusionRepository ScoringExclusions { get; }
+
+    public ProactiveDeliveryRepository ProactiveDeliveries { get; }
 
     public async ValueTask DisposeAsync()
     {

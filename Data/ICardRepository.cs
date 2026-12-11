@@ -24,4 +24,7 @@ public interface ICardRepository
 
     /// <summary>Gets the active or parked cards of one type, e.g. to retire those no longer due.</summary>
     Task<IReadOnlyList<ProactiveCard>> GetOpenByTypeAsync(ProactiveCardType cardType);
+
+    /// <summary>Gets the cards the user dismissed since <paramref name="fromUtc"/>, e.g. for the same-day category cooldown.</summary>
+    Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc);
 }

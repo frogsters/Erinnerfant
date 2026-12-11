@@ -24,6 +24,8 @@ using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Notifications;
+using Erinnerfant.Services.Photos;
+using Erinnerfant.Services.Photos.Maui;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Places.Maui;
 using Erinnerfant.Services.Proactive;
@@ -244,6 +246,18 @@ public static class MauiProgram
         builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
         builder.Services.AddSingleton<IAdaptiveEngine, AdaptiveEngine>();
         builder.Services.AddSingleton<IImageSizeReader, MauiImageSizeReader>();
+        builder.Services.AddSingleton(new PhotoStorageOptions(Path.Combine(FileSystem.AppDataDirectory, PhotoStorageOptions.DefaultFolderName)));
+        builder.Services.AddSingleton<IPickedPhotoStore, FilePickedPhotoStore>();
+        builder.Services.AddSingleton<IPhotoPicker, MauiPhotoPicker>();
+#if ANDROID
+        builder.Services.AddSingleton<IDeviceGalleryPhotoReader, Platforms.Android.Services.Photos.AndroidDeviceGalleryPhotoReader>();
+        builder.Services.AddSingleton<IGalleryPermissionService, Platforms.Android.Services.Photos.AndroidGalleryPermissionService>();
+#else
+        builder.Services.AddSingleton<IDeviceGalleryPhotoReader, UnsupportedDeviceGalleryPhotoReader>();
+        builder.Services.AddSingleton<IGalleryPermissionService, UnsupportedGalleryPermissionService>();
+#endif
+        builder.Services.AddSingleton<IUserPhotoPoolService, UserPhotoPoolService>();
+        builder.Services.AddSingleton<IPuzzlePhotoCandidateProvider, UserPhotoPoolPuzzleProvider>();
         builder.Services.AddSingleton<IPuzzlePhotoSource, PuzzlePhotoSource>();
         builder.Services.AddSingleton<IImagePuzzleEngine, ImagePuzzleEngine>();
         builder.Services.AddSingleton<IGameImageStore, MauiGameImageStore>();
@@ -317,6 +331,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<AppearanceSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
+        builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
         builder.Services.AddTransient<ListsViewModel>();
         builder.Services.AddTransient<CreateListViewModel>();
@@ -352,6 +367,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<AppearanceSettingsPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
+        builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<AdminDashboardPage>();
         builder.Services.AddTransient<ListsPage>();
         builder.Services.AddTransient<CreateListPage>();

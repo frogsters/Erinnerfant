@@ -29,6 +29,9 @@ public static class Routes
     /// <summary>Sub-page for the optional kiosk mode: screen pinning on start and the home launcher (admin tier, issue #30).</summary>
     public const string KioskSettings = "KioskSettingsPage";
 
+    /// <summary>Sub-page for the central photo pool: pool size, device gallery and picked own photos (admin tier, issue #34).</summary>
+    public const string PhotoSettings = "PhotoSettingsPage";
+
     /// <summary>Sub-page with the curves of the key figures (admin tier, issue #32).</summary>
     public const string AdminDashboard = "AdminDashboardPage";
 

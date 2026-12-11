@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PhotoSettingsPage"
+             x:DataType="vm:PhotoSettingsViewModel"
+             Title="{x:Static strings:AppResources.PhotoSettingsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PhotoSettingsIntro}" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.PhotoSettingsOwnPhotosTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.PhotoSettingsOwnPhotosHint}" />
+                    <Label Text="{Binding PickedCountText}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.PhotoSettingsAddButton}"
+                            Command="{Binding AddPhotosCommand}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.PhotoSettingsClearButton}"
+                            Command="{Binding ClearPhotosCommand}"
+                            IsVisible="{Binding HasPickedPhotos}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding StatusMessage}"
+                           IsVisible="{Binding HasStatusMessage}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 BindingContext="{Binding PoolSizeGroup}"
+                                 x:DataType="vm:ChoiceGroupViewModel">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding Hint}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 BindingContext="{Binding GalleryGroup}"
+                                 x:DataType="vm:ChoiceGroupViewModel">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding Hint}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding GalleryStatusText}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PhotoSettingsFallbackHint}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -29,6 +29,9 @@ public static class Icons
     /// <summary>Kiosk mode settings (push_pin).</summary>
     public const string Kiosk = "\uf10d";
 
+    /// <summary>Photo pool settings (photo_library).</summary>
+    public const string PhotoLibrary = "\ue413";
+
     /// <summary>Key figure dashboard (show_chart).</summary>
     public const string Metrics = "\ue6e1";
 

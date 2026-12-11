@@ -24,6 +24,9 @@
                        Text="{Binding TodayDate}" />
             </VerticalStackLayout>
 
+            <controls:TrackingStatusBanner Indicator="{Binding TrackingIndicator}"
+                                           IsVisible="{Binding TrackingIndicator.IsActive}" />
+
             <VerticalStackLayout Style="{StaticResource ListLayout}">
                 <controls:ActionCard Glyph="{x:Static res:Icons.LogEvent}"
                                      Text="{x:Static strings:AppResources.MainLogEventButton}"

@@ -854,4 +854,241 @@
   <data name="PlaceTrackingNotificationText" xml:space="preserve">
     <value>Erinnerfant merkt sich, an welchen Orten Sie waren.</value>
   </data>
+  <data name="NavPlaces" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="PlacesTitle" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="PlacesIntro" xml:space="preserve">
+    <value>Erinnerfant erkennt Orte, an denen Ihr Angehöriger häufig ist. Alle Daten bleiben auf diesem Gerät.</value>
+  </data>
+  <data name="PlacesTrackingTitle" xml:space="preserve">
+    <value>Ortung</value>
+  </data>
+  <data name="PlacesTrackingDescription" xml:space="preserve">
+    <value>Die Ortung speichert im Hintergrund Positionen, um häufige Orte und Autofahrten zu erkennen. Solange sie läuft, zeigen die Startseite und eine Benachrichtigung das an.</value>
+  </data>
+  <data name="PlacesTrackingSwitchOn" xml:space="preserve">
+    <value>Ortung einschalten</value>
+  </data>
+  <data name="PlacesTrackingSwitchOff" xml:space="preserve">
+    <value>Ortung ausschalten</value>
+  </data>
+  <data name="PlacesPermissionButton" xml:space="preserve">
+    <value>Standortzugriff erlauben</value>
+  </data>
+  <data name="PlacesBackgroundRationaleTitle" xml:space="preserve">
+    <value>Standort immer erlauben</value>
+  </data>
+  <data name="PlacesBackgroundRationaleMessage" xml:space="preserve">
+    <value>Damit Erinnerfant Orte auch erkennt, wenn die App geschlossen ist, braucht sie den Standort „Immer“. Android öffnet dazu gleich die Einstellungen: Bitte dort „Immer zulassen“ wählen.</value>
+  </data>
+  <data name="PlacesBackgroundRationaleAccept" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="PlacesForegroundDenied" xml:space="preserve">
+    <value>Ohne Standortzugriff kann Erinnerfant keine Orte erkennen.</value>
+  </data>
+  <data name="PlacesBackgroundDenied" xml:space="preserve">
+    <value>Die Ortung bleibt pausiert, bis in den Einstellungen „Immer zulassen“ gewählt ist.</value>
+  </data>
+  <data name="TrackingStatusOff" xml:space="preserve">
+    <value>Ortung ist ausgeschaltet</value>
+  </data>
+  <data name="TrackingStatusUnsupported" xml:space="preserve">
+    <value>Ortung ist auf diesem Gerät nicht verfügbar</value>
+  </data>
+  <data name="TrackingStatusPermissionMissing" xml:space="preserve">
+    <value>Ortung pausiert: Standortzugriff fehlt</value>
+  </data>
+  <data name="TrackingStatusActive" xml:space="preserve">
+    <value>Ortung ist eingeschaltet</value>
+  </data>
+  <data name="TrackingModeStandby" xml:space="preserve">
+    <value>Stromsparend: an einem Ort, seltene Abfragen</value>
+  </data>
+  <data name="TrackingModeMoving" xml:space="preserve">
+    <value>Unterwegs: regelmäßige Abfragen</value>
+  </data>
+  <data name="TrackingModeDriving" xml:space="preserve">
+    <value>Autofahrt: häufige Abfragen</value>
+  </data>
+  <data name="PlacesRetentionTitle" xml:space="preserve">
+    <value>Fahrten aufbewahren</value>
+  </data>
+  <data name="PlacesRetentionHint" xml:space="preserve">
+    <value>Rohdaten von Fahrten werden danach automatisch gelöscht. Erkannte Orte bleiben erhalten.</value>
+  </data>
+  <data name="RetentionMonthsFormat" xml:space="preserve">
+    <value>{0} Monate</value>
+  </data>
+  <data name="PlacesSuggestionsTitle" xml:space="preserve">
+    <value>Vorschläge</value>
+  </data>
+  <data name="PlacesSuggestionsEmpty" xml:space="preserve">
+    <value>Keine neuen Vorschläge.</value>
+  </data>
+  <data name="PlaceVisitCountFormat" xml:space="preserve">
+    <value>{0}× besucht</value>
+  </data>
+  <data name="PlaceKeepButton" xml:space="preserve">
+    <value>Behalten</value>
+  </data>
+  <data name="PlaceRenameButton" xml:space="preserve">
+    <value>Umbenennen</value>
+  </data>
+  <data name="PlaceDeleteButton" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="PlaceRenameTitle" xml:space="preserve">
+    <value>Ort umbenennen</value>
+  </data>
+  <data name="PlaceRenameMessage" xml:space="preserve">
+    <value>Wie soll dieser Ort heißen?</value>
+  </data>
+  <data name="PlaceDeleteSuggestionTitle" xml:space="preserve">
+    <value>Vorschlag löschen?</value>
+  </data>
+  <data name="PlaceDeleteSuggestionMessageFormat" xml:space="preserve">
+    <value>„{0}“ wird gelöscht und nicht mehr vorgeschlagen.</value>
+  </data>
+  <data name="PlacesListTitle" xml:space="preserve">
+    <value>Gespeicherte Orte</value>
+  </data>
+  <data name="PlacesListEmpty" xml:space="preserve">
+    <value>Noch keine Orte gespeichert.</value>
+  </data>
+  <data name="PlacesAddButton" xml:space="preserve">
+    <value>Ort hinzufügen</value>
+  </data>
+  <data name="PlaceSourceManual" xml:space="preserve">
+    <value>Selbst eingetragen</value>
+  </data>
+  <data name="PlaceSourceAutoDetected" xml:space="preserve">
+    <value>Automatisch erkannt</value>
+  </data>
+  <data name="PlacesVehicleTitle" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="PlacesVehicleNone" xml:space="preserve">
+    <value>Kein Auto eingerichtet. Fahrten werden an der Geschwindigkeit erkannt.</value>
+  </data>
+  <data name="PlacesVehicleBluetoothFormat" xml:space="preserve">
+    <value>Fahrten beginnen mit der Bluetooth-Verbindung zu „{0}“.</value>
+  </data>
+  <data name="PlacesVehicleMotion" xml:space="preserve">
+    <value>Fahrten werden an der Geschwindigkeit erkannt.</value>
+  </data>
+  <data name="PlacesVehicleSetUpButton" xml:space="preserve">
+    <value>Auto einrichten</value>
+  </data>
+  <data name="PlacesVehicleEditButton" xml:space="preserve">
+    <value>Auto bearbeiten</value>
+  </data>
+  <data name="PlaceEditNewTitle" xml:space="preserve">
+    <value>Neuer Ort</value>
+  </data>
+  <data name="PlaceEditTitle" xml:space="preserve">
+    <value>Ort bearbeiten</value>
+  </data>
+  <data name="PlaceEditVehicleTitle" xml:space="preserve">
+    <value>Auto einrichten</value>
+  </data>
+  <data name="PlaceNamePlaceholder" xml:space="preserve">
+    <value>Name, z. B. Zuhause</value>
+  </data>
+  <data name="PlaceAddressPlaceholder" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="PlaceSearchAddressButton" xml:space="preserve">
+    <value>Adresse suchen</value>
+  </data>
+  <data name="PlaceUseCurrentLocationButton" xml:space="preserve">
+    <value>Aktuellen Standort verwenden</value>
+  </data>
+  <data name="PlacePositionFormat" xml:space="preserve">
+    <value>Position: {0:F5}, {1:F5}</value>
+  </data>
+  <data name="PlacePositionMissing" xml:space="preserve">
+    <value>Noch keine Position. Bitte die Adresse suchen oder den aktuellen Standort verwenden.</value>
+  </data>
+  <data name="PlaceAddressNotFound" xml:space="preserve">
+    <value>Adresse nicht gefunden. Die Suche braucht eine Internetverbindung.</value>
+  </data>
+  <data name="PlaceLocationUnavailable" xml:space="preserve">
+    <value>Der aktuelle Standort ist nicht verfügbar.</value>
+  </data>
+  <data name="PlaceNameRequired" xml:space="preserve">
+    <value>Bitte einen Namen eingeben.</value>
+  </data>
+  <data name="PlaceRadiusTitle" xml:space="preserve">
+    <value>Umkreis</value>
+  </data>
+  <data name="PlaceRadiusFormat" xml:space="preserve">
+    <value>{0} m</value>
+  </data>
+  <data name="PlaceIconTitle" xml:space="preserve">
+    <value>Symbol</value>
+  </data>
+  <data name="PlaceIconNone" xml:space="preserve">
+    <value>Kein Symbol</value>
+  </data>
+  <data name="PlaceIconHome" xml:space="preserve">
+    <value>Zuhause</value>
+  </data>
+  <data name="PlaceIconFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="PlaceIconDoctor" xml:space="preserve">
+    <value>Arzt</value>
+  </data>
+  <data name="PlaceIconPharmacy" xml:space="preserve">
+    <value>Apotheke</value>
+  </data>
+  <data name="PlaceIconShop" xml:space="preserve">
+    <value>Geschäft</value>
+  </data>
+  <data name="PlaceIconChurch" xml:space="preserve">
+    <value>Kirche</value>
+  </data>
+  <data name="PlaceIconPark" xml:space="preserve">
+    <value>Park</value>
+  </data>
+  <data name="PlaceIconCar" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="PlaceSaveButton" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="PlaceDeleteConfirmTitle" xml:space="preserve">
+    <value>Ort löschen?</value>
+  </data>
+  <data name="PlaceDeleteConfirmMessageFormat" xml:space="preserve">
+    <value>„{0}“ wird gelöscht. Bisherige Besuche bleiben gespeichert.</value>
+  </data>
+  <data name="PlaceDetectedHint" xml:space="preserve">
+    <value>Dieser Ort wurde automatisch erkannt. Nur der Name lässt sich ändern.</value>
+  </data>
+  <data name="VehicleNamePlaceholder" xml:space="preserve">
+    <value>Name, z. B. Auto</value>
+  </data>
+  <data name="VehicleDefaultName" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="VehicleBluetoothTitle" xml:space="preserve">
+    <value>Bluetooth-Gerät im Auto</value>
+  </data>
+  <data name="VehicleBluetoothHint" xml:space="preserve">
+    <value>Verbindet sich das Handy mit diesem Gerät, beginnt eine Fahrt.</value>
+  </data>
+  <data name="VehicleBluetoothNone" xml:space="preserve">
+    <value>Kein Gerät: Erkennung über die Geschwindigkeit</value>
+  </data>
+  <data name="VehicleBluetoothAccessButton" xml:space="preserve">
+    <value>Gekoppelte Geräte anzeigen</value>
+  </data>
+  <data name="VehicleBluetoothEmpty" xml:space="preserve">
+    <value>Keine gekoppelten Bluetooth-Geräte gefunden.</value>
+  </data>
 </root>

@@ -2493,5 +2493,716 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PlaceTrackingNotificationText", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte.
+        /// </summary>
+        public static string NavPlaces {
+            get {
+                return ResourceManager.GetString("NavPlaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte.
+        /// </summary>
+        public static string PlacesTitle {
+            get {
+                return ResourceManager.GetString("PlacesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant erkennt Orte, an denen Ihr Angehöriger häufig ist. Alle Daten bleiben auf diesem Gerät..
+        /// </summary>
+        public static string PlacesIntro {
+            get {
+                return ResourceManager.GetString("PlacesIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung.
+        /// </summary>
+        public static string PlacesTrackingTitle {
+            get {
+                return ResourceManager.GetString("PlacesTrackingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Ortung speichert im Hintergrund Positionen, um häufige Orte und Autofahrten zu erkennen. Solange sie läuft, zeigen die Startseite und eine Benachrichtigung das an..
+        /// </summary>
+        public static string PlacesTrackingDescription {
+            get {
+                return ResourceManager.GetString("PlacesTrackingDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung einschalten.
+        /// </summary>
+        public static string PlacesTrackingSwitchOn {
+            get {
+                return ResourceManager.GetString("PlacesTrackingSwitchOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung ausschalten.
+        /// </summary>
+        public static string PlacesTrackingSwitchOff {
+            get {
+                return ResourceManager.GetString("PlacesTrackingSwitchOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standortzugriff erlauben.
+        /// </summary>
+        public static string PlacesPermissionButton {
+            get {
+                return ResourceManager.GetString("PlacesPermissionButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standort immer erlauben.
+        /// </summary>
+        public static string PlacesBackgroundRationaleTitle {
+            get {
+                return ResourceManager.GetString("PlacesBackgroundRationaleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant Orte auch erkennt, wenn die App geschlossen ist, braucht sie den Standort „Immer“. Android öffnet dazu gleich die Einstellungen: Bitte dort „Immer zulassen“ wählen..
+        /// </summary>
+        public static string PlacesBackgroundRationaleMessage {
+            get {
+                return ResourceManager.GetString("PlacesBackgroundRationaleMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiter.
+        /// </summary>
+        public static string PlacesBackgroundRationaleAccept {
+            get {
+                return ResourceManager.GetString("PlacesBackgroundRationaleAccept", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Standortzugriff kann Erinnerfant keine Orte erkennen..
+        /// </summary>
+        public static string PlacesForegroundDenied {
+            get {
+                return ResourceManager.GetString("PlacesForegroundDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Ortung bleibt pausiert, bis in den Einstellungen „Immer zulassen“ gewählt ist..
+        /// </summary>
+        public static string PlacesBackgroundDenied {
+            get {
+                return ResourceManager.GetString("PlacesBackgroundDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung ist ausgeschaltet.
+        /// </summary>
+        public static string TrackingStatusOff {
+            get {
+                return ResourceManager.GetString("TrackingStatusOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung ist auf diesem Gerät nicht verfügbar.
+        /// </summary>
+        public static string TrackingStatusUnsupported {
+            get {
+                return ResourceManager.GetString("TrackingStatusUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung pausiert: Standortzugriff fehlt.
+        /// </summary>
+        public static string TrackingStatusPermissionMissing {
+            get {
+                return ResourceManager.GetString("TrackingStatusPermissionMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ortung ist eingeschaltet.
+        /// </summary>
+        public static string TrackingStatusActive {
+            get {
+                return ResourceManager.GetString("TrackingStatusActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stromsparend: an einem Ort, seltene Abfragen.
+        /// </summary>
+        public static string TrackingModeStandby {
+            get {
+                return ResourceManager.GetString("TrackingModeStandby", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unterwegs: regelmäßige Abfragen.
+        /// </summary>
+        public static string TrackingModeMoving {
+            get {
+                return ResourceManager.GetString("TrackingModeMoving", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Autofahrt: häufige Abfragen.
+        /// </summary>
+        public static string TrackingModeDriving {
+            get {
+                return ResourceManager.GetString("TrackingModeDriving", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fahrten aufbewahren.
+        /// </summary>
+        public static string PlacesRetentionTitle {
+            get {
+                return ResourceManager.GetString("PlacesRetentionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rohdaten von Fahrten werden danach automatisch gelöscht. Erkannte Orte bleiben erhalten..
+        /// </summary>
+        public static string PlacesRetentionHint {
+            get {
+                return ResourceManager.GetString("PlacesRetentionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Monate.
+        /// </summary>
+        public static string RetentionMonthsFormat {
+            get {
+                return ResourceManager.GetString("RetentionMonthsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorschläge.
+        /// </summary>
+        public static string PlacesSuggestionsTitle {
+            get {
+                return ResourceManager.GetString("PlacesSuggestionsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine neuen Vorschläge..
+        /// </summary>
+        public static string PlacesSuggestionsEmpty {
+            get {
+                return ResourceManager.GetString("PlacesSuggestionsEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}× besucht.
+        /// </summary>
+        public static string PlaceVisitCountFormat {
+            get {
+                return ResourceManager.GetString("PlaceVisitCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Behalten.
+        /// </summary>
+        public static string PlaceKeepButton {
+            get {
+                return ResourceManager.GetString("PlaceKeepButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Umbenennen.
+        /// </summary>
+        public static string PlaceRenameButton {
+            get {
+                return ResourceManager.GetString("PlaceRenameButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string PlaceDeleteButton {
+            get {
+                return ResourceManager.GetString("PlaceDeleteButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ort umbenennen.
+        /// </summary>
+        public static string PlaceRenameTitle {
+            get {
+                return ResourceManager.GetString("PlaceRenameTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie soll dieser Ort heißen?.
+        /// </summary>
+        public static string PlaceRenameMessage {
+            get {
+                return ResourceManager.GetString("PlaceRenameMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorschlag löschen?.
+        /// </summary>
+        public static string PlaceDeleteSuggestionTitle {
+            get {
+                return ResourceManager.GetString("PlaceDeleteSuggestionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“ wird gelöscht und nicht mehr vorgeschlagen..
+        /// </summary>
+        public static string PlaceDeleteSuggestionMessageFormat {
+            get {
+                return ResourceManager.GetString("PlaceDeleteSuggestionMessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gespeicherte Orte.
+        /// </summary>
+        public static string PlacesListTitle {
+            get {
+                return ResourceManager.GetString("PlacesListTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Orte gespeichert..
+        /// </summary>
+        public static string PlacesListEmpty {
+            get {
+                return ResourceManager.GetString("PlacesListEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ort hinzufügen.
+        /// </summary>
+        public static string PlacesAddButton {
+            get {
+                return ResourceManager.GetString("PlacesAddButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Selbst eingetragen.
+        /// </summary>
+        public static string PlaceSourceManual {
+            get {
+                return ResourceManager.GetString("PlaceSourceManual", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatisch erkannt.
+        /// </summary>
+        public static string PlaceSourceAutoDetected {
+            get {
+                return ResourceManager.GetString("PlaceSourceAutoDetected", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        public static string PlacesVehicleTitle {
+            get {
+                return ResourceManager.GetString("PlacesVehicleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Auto eingerichtet. Fahrten werden an der Geschwindigkeit erkannt..
+        /// </summary>
+        public static string PlacesVehicleNone {
+            get {
+                return ResourceManager.GetString("PlacesVehicleNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fahrten beginnen mit der Bluetooth-Verbindung zu „{0}“..
+        /// </summary>
+        public static string PlacesVehicleBluetoothFormat {
+            get {
+                return ResourceManager.GetString("PlacesVehicleBluetoothFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fahrten werden an der Geschwindigkeit erkannt..
+        /// </summary>
+        public static string PlacesVehicleMotion {
+            get {
+                return ResourceManager.GetString("PlacesVehicleMotion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto einrichten.
+        /// </summary>
+        public static string PlacesVehicleSetUpButton {
+            get {
+                return ResourceManager.GetString("PlacesVehicleSetUpButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto bearbeiten.
+        /// </summary>
+        public static string PlacesVehicleEditButton {
+            get {
+                return ResourceManager.GetString("PlacesVehicleEditButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Ort.
+        /// </summary>
+        public static string PlaceEditNewTitle {
+            get {
+                return ResourceManager.GetString("PlaceEditNewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ort bearbeiten.
+        /// </summary>
+        public static string PlaceEditTitle {
+            get {
+                return ResourceManager.GetString("PlaceEditTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto einrichten.
+        /// </summary>
+        public static string PlaceEditVehicleTitle {
+            get {
+                return ResourceManager.GetString("PlaceEditVehicleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name, z. B. Zuhause.
+        /// </summary>
+        public static string PlaceNamePlaceholder {
+            get {
+                return ResourceManager.GetString("PlaceNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Adresse.
+        /// </summary>
+        public static string PlaceAddressPlaceholder {
+            get {
+                return ResourceManager.GetString("PlaceAddressPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Adresse suchen.
+        /// </summary>
+        public static string PlaceSearchAddressButton {
+            get {
+                return ResourceManager.GetString("PlaceSearchAddressButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktuellen Standort verwenden.
+        /// </summary>
+        public static string PlaceUseCurrentLocationButton {
+            get {
+                return ResourceManager.GetString("PlaceUseCurrentLocationButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Position: {0:F5}, {1:F5}.
+        /// </summary>
+        public static string PlacePositionFormat {
+            get {
+                return ResourceManager.GetString("PlacePositionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Position. Bitte die Adresse suchen oder den aktuellen Standort verwenden..
+        /// </summary>
+        public static string PlacePositionMissing {
+            get {
+                return ResourceManager.GetString("PlacePositionMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Adresse nicht gefunden. Die Suche braucht eine Internetverbindung..
+        /// </summary>
+        public static string PlaceAddressNotFound {
+            get {
+                return ResourceManager.GetString("PlaceAddressNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der aktuelle Standort ist nicht verfügbar..
+        /// </summary>
+        public static string PlaceLocationUnavailable {
+            get {
+                return ResourceManager.GetString("PlaceLocationUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte einen Namen eingeben..
+        /// </summary>
+        public static string PlaceNameRequired {
+            get {
+                return ResourceManager.GetString("PlaceNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Umkreis.
+        /// </summary>
+        public static string PlaceRadiusTitle {
+            get {
+                return ResourceManager.GetString("PlaceRadiusTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} m.
+        /// </summary>
+        public static string PlaceRadiusFormat {
+            get {
+                return ResourceManager.GetString("PlaceRadiusFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Symbol.
+        /// </summary>
+        public static string PlaceIconTitle {
+            get {
+                return ResourceManager.GetString("PlaceIconTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Symbol.
+        /// </summary>
+        public static string PlaceIconNone {
+            get {
+                return ResourceManager.GetString("PlaceIconNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zuhause.
+        /// </summary>
+        public static string PlaceIconHome {
+            get {
+                return ResourceManager.GetString("PlaceIconHome", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Familie.
+        /// </summary>
+        public static string PlaceIconFamily {
+            get {
+                return ResourceManager.GetString("PlaceIconFamily", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Arzt.
+        /// </summary>
+        public static string PlaceIconDoctor {
+            get {
+                return ResourceManager.GetString("PlaceIconDoctor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Apotheke.
+        /// </summary>
+        public static string PlaceIconPharmacy {
+            get {
+                return ResourceManager.GetString("PlaceIconPharmacy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschäft.
+        /// </summary>
+        public static string PlaceIconShop {
+            get {
+                return ResourceManager.GetString("PlaceIconShop", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kirche.
+        /// </summary>
+        public static string PlaceIconChurch {
+            get {
+                return ResourceManager.GetString("PlaceIconChurch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Park.
+        /// </summary>
+        public static string PlaceIconPark {
+            get {
+                return ResourceManager.GetString("PlaceIconPark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        public static string PlaceIconCar {
+            get {
+                return ResourceManager.GetString("PlaceIconCar", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string PlaceSaveButton {
+            get {
+                return ResourceManager.GetString("PlaceSaveButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ort löschen?.
+        /// </summary>
+        public static string PlaceDeleteConfirmTitle {
+            get {
+                return ResourceManager.GetString("PlaceDeleteConfirmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“ wird gelöscht. Bisherige Besuche bleiben gespeichert..
+        /// </summary>
+        public static string PlaceDeleteConfirmMessageFormat {
+            get {
+                return ResourceManager.GetString("PlaceDeleteConfirmMessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dieser Ort wurde automatisch erkannt. Nur der Name lässt sich ändern..
+        /// </summary>
+        public static string PlaceDetectedHint {
+            get {
+                return ResourceManager.GetString("PlaceDetectedHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name, z. B. Auto.
+        /// </summary>
+        public static string VehicleNamePlaceholder {
+            get {
+                return ResourceManager.GetString("VehicleNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        public static string VehicleDefaultName {
+            get {
+                return ResourceManager.GetString("VehicleDefaultName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bluetooth-Gerät im Auto.
+        /// </summary>
+        public static string VehicleBluetoothTitle {
+            get {
+                return ResourceManager.GetString("VehicleBluetoothTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Verbindet sich das Handy mit diesem Gerät, beginnt eine Fahrt..
+        /// </summary>
+        public static string VehicleBluetoothHint {
+            get {
+                return ResourceManager.GetString("VehicleBluetoothHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Gerät: Erkennung über die Geschwindigkeit.
+        /// </summary>
+        public static string VehicleBluetoothNone {
+            get {
+                return ResourceManager.GetString("VehicleBluetoothNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gekoppelte Geräte anzeigen.
+        /// </summary>
+        public static string VehicleBluetoothAccessButton {
+            get {
+                return ResourceManager.GetString("VehicleBluetoothAccessButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine gekoppelten Bluetooth-Geräte gefunden..
+        /// </summary>
+        public static string VehicleBluetoothEmpty {
+            get {
+                return ResourceManager.GetString("VehicleBluetoothEmpty", resourceCulture);
+            }
+        }
     }
 }

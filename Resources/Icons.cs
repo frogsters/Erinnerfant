@@ -97,4 +97,40 @@ public static class Icons
 
     /// <summary>Crossed-out bell, used when notifications are off.</summary>
     public const string NotificationsOff = "\ue7f6";
+
+    /// <summary>Material "location_on": a place, the tracking indicator.</summary>
+    public const string Place = "\ue0c8";
+
+    /// <summary>Material "location_off": tracking off or paused.</summary>
+    public const string PlaceOff = "\ue0c7";
+
+    /// <summary>Material "directions_car": the vehicle, driving mode.</summary>
+    public const string Car = "\ue531";
+
+    /// <summary>Material "directions_walk": moving mode.</summary>
+    public const string Walk = "\ue536";
+
+    /// <summary>Material "battery_saver": power-saving standby mode.</summary>
+    public const string BatterySaver = "\uefde";
+
+    /// <summary>Material "bluetooth": the vehicle's Bluetooth device.</summary>
+    public const string Bluetooth = "\ue1a7";
+
+    /// <summary>Material "family_restroom": a family member's home.</summary>
+    public const string Family = "\uf1a2";
+
+    /// <summary>Material "medical_services": a doctor.</summary>
+    public const string Doctor = "\uf109";
+
+    /// <summary>Material "local_pharmacy".</summary>
+    public const string Pharmacy = "\ue550";
+
+    /// <summary>Material "store": a shop.</summary>
+    public const string Shop = "\ue8d1";
+
+    /// <summary>Material "church".</summary>
+    public const string Church = "\ueaae";
+
+    /// <summary>Material "park".</summary>
+    public const string Park = "\uea63";
 }

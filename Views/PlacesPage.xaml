@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PlacesPage"
+             x:DataType="vm:PlacesViewModel"
+             Title="{x:Static strings:AppResources.PlacesTitle}">
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PlacesIntro}" />
+
+            <controls:TrackingStatusBanner Indicator="{Binding Indicator}" />
+
+            <!-- Tracking switch and permissions -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.PlacesTrackingTitle}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.PlacesTrackingDescription}" />
+                    <Button Text="{Binding TrackingButtonText}"
+                            Command="{Binding ToggleTrackingCommand}"
+                            IsVisible="{Binding IsTrackingSupported}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.PlacesPermissionButton}"
+                            Command="{Binding GrantPermissionCommand}"
+                            IsVisible="{Binding ShowPermissionButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Raw data retention -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding RetentionGroup.Title}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding RetentionGroup.Hint}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding RetentionGroup.Options}"
+                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+
+            <!-- Suggested places -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{x:Static strings:AppResources.PlacesSuggestionsTitle}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PlacesSuggestionsEmpty}"
+                   IsVisible="{Binding HasNoSuggestions}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Suggestions}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PlaceCardViewModel">
+                        <Border Style="{StaticResource CardBorder}">
+                            <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                                    <Label Style="{StaticResource IconLabel}"
+                                           Text="{Binding Glyph}" />
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         Style="{StaticResource TextGroupLayout}"
+                                                         VerticalOptions="Center">
+                                        <Label Style="{StaticResource CardTitleLabel}"
+                                               Text="{Binding Name}" />
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{Binding Detail}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <FlexLayout Wrap="Wrap"
+                                            AlignItems="Start">
+                                    <Button Margin="0,0,8,8"
+                                            Text="{x:Static strings:AppResources.PlaceKeepButton}"
+                                            Command="{Binding KeepCommand}" />
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            Margin="0,0,8,8"
+                                            Text="{x:Static strings:AppResources.PlaceRenameButton}"
+                                            Command="{Binding RenameCommand}" />
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            Margin="0,0,8,8"
+                                            TextColor="{DynamicResource Danger}"
+                                            Text="{x:Static strings:AppResources.PlaceDeleteButton}"
+                                            Command="{Binding DeleteCommand}" />
+                                </FlexLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Stored places -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{x:Static strings:AppResources.PlacesListTitle}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PlacesListEmpty}"
+                   IsVisible="{Binding HasNoPlaces}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding SavedPlaces}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PlaceCardViewModel">
+                        <Border Style="{StaticResource ListItemBorder}"
+                                SemanticProperties.Description="{Binding Name}"
+                                SemanticProperties.Hint="{Binding Detail}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+                                <Label Style="{StaticResource IconLabel}"
+                                       Text="{Binding Glyph}" />
+                                <VerticalStackLayout Grid.Column="1"
+                                                     Style="{StaticResource TextGroupLayout}"
+                                                     VerticalOptions="Center">
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{Binding Name}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding Detail}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2"
+                                       Style="{StaticResource IconLabel}"
+                                       Text="{x:Static res:Icons.ChevronRight}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="{x:Static strings:AppResources.PlacesAddButton}"
+                    Command="{Binding AddPlaceCommand}" />
+
+            <!-- Vehicle -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Car}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{x:Static strings:AppResources.PlacesVehicleTitle}" />
+                    </Grid>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding VehicleText}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{Binding VehicleButtonText}"
+                            Command="{Binding EditVehicleCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

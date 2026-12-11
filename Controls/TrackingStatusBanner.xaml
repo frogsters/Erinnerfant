@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             x:Class="Erinnerfant.Controls.TrackingStatusBanner"
+             x:Name="Root"
+             x:DataType="controls:TrackingStatusBanner">
+
+    <Border Style="{StaticResource CardBorder}"
+            MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+            BindingContext="{x:Reference Root}"
+            SemanticProperties.Description="{Binding Indicator.AccessibleText}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{StaticResource SpacingM}">
+            <Label Style="{StaticResource IconLabel}"
+                   Text="{Binding Indicator.StatusGlyph}" />
+            <VerticalStackLayout Grid.Column="1"
+                                 Style="{StaticResource TextGroupLayout}"
+                                 VerticalOptions="Center">
+                <Label Style="{StaticResource CardTitleLabel}"
+                       Text="{Binding Indicator.StatusText}" />
+                <Label Style="{StaticResource CardDetailLabel}"
+                       Text="{Binding Indicator.ModeText}"
+                       IsVisible="{Binding Indicator.HasModeText}" />
+            </VerticalStackLayout>
+            <Label Grid.Column="2"
+                   Style="{StaticResource IconLabel}"
+                   Text="{Binding Indicator.ModeGlyph}"
+                   IsVisible="{Binding Indicator.HasModeText}" />
+        </Grid>
+    </Border>
+</ContentView>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PlaceEditPage"
+             x:DataType="vm:PlaceEditViewModel"
+             Title="{Binding Title}">
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PlaceDetectedHint}"
+                   IsVisible="{Binding IsDetected}" />
+
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Text="{Binding Name}"
+                       Placeholder="{Binding NamePlaceholder}"
+                       ReturnType="Next" />
+            </Border>
+
+            <!-- Position of a manual place -->
+            <VerticalStackLayout Spacing="{StaticResource SpacingM}"
+                                 IsVisible="{Binding IsManual}">
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding Address}"
+                           Placeholder="{x:Static strings:AppResources.PlaceAddressPlaceholder}"
+                           ReturnType="Search"
+                           ReturnCommand="{Binding SearchAddressCommand}" />
+                </Border>
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.PlaceSearchAddressButton}"
+                        Command="{Binding SearchAddressCommand}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.PlaceUseCurrentLocationButton}"
+                        Command="{Binding UseCurrentLocationCommand}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding PositionText}" />
+
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding RadiusGroup.Title}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding RadiusGroup.Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding IconGroup.Title}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding IconGroup.Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <!-- Bluetooth device of the vehicle -->
+            <VerticalStackLayout Spacing="{StaticResource SpacingM}"
+                                 IsVisible="{Binding IsVehicle}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding BluetoothGroup.Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding BluetoothGroup.Hint}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.VehicleBluetoothAccessButton}"
+                        Command="{Binding ShowBluetoothDevicesCommand}"
+                        IsVisible="{Binding ShowBluetoothAccessButton}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.VehicleBluetoothEmpty}"
+                       IsVisible="{Binding HasNoBluetoothDevices}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding BluetoothGroup.Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <Button Text="{x:Static strings:AppResources.PlaceSaveButton}"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonCancel}"
+                    Command="{Binding CancelCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    TextColor="{DynamicResource Danger}"
+                    Text="{x:Static strings:AppResources.PlaceDeleteButton}"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding CanDelete}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

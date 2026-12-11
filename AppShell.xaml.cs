@@ -21,6 +21,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.PinEntry, typeof(PinEntryPage));
         Routing.RegisterRoute(Routes.PersonEdit, typeof(PersonEditPage));
         Routing.RegisterRoute(Routes.CallNote, typeof(CallNotePage));
+        Routing.RegisterRoute(Routes.PlaceEdit, typeof(PlaceEditPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };
         Navigated += (_, _) => flyout.UpdateSelection(CurrentState?.Location?.OriginalString);

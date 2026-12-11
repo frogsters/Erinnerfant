@@ -12,8 +12,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Start page view model showing today's date, upcoming appointments and the quick actions of the
-/// enabled features.
+/// Start page view model showing today's date, upcoming appointments, the quick actions of the
+/// enabled features and the location tracking indicator.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
@@ -58,9 +58,11 @@ public partial class MainViewModel : ViewModelBase
         INavigationService navigation,
         IAdminSessionService adminSession,
         IFeatureFlagService features,
+        TrackingIndicatorViewModel trackingIndicator,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
+        TrackingIndicator = trackingIndicator;
         _people = people;
         _calendarService = calendarService;
         _navigation = navigation;
@@ -71,6 +73,9 @@ public partial class MainViewModel : ViewModelBase
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshFeatures);
         RefreshFeatures();
     }
+
+    /// <summary>Gets the location tracking indicator, shown while positions are recorded.</summary>
+    public TrackingIndicatorViewModel TrackingIndicator { get; }
 
     /// <summary>Gets a value indicating whether the hint about missing upcoming appointments is shown.</summary>
     public bool ShowNoAppointmentsHint => IsAppointmentsAvailable && Appointments.Count == 0;

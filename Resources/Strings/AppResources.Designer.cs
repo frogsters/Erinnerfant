@@ -3573,5 +3573,194 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ContactDeleteMessageFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute.
+        /// </summary>
+        public static string DiaryToday {
+            get {
+                return ResourceManager.GetString("DiaryToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gestern.
+        /// </summary>
+        public static string DiaryYesterday {
+            get {
+                return ResourceManager.GetString("DiaryYesterday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorgestern.
+        /// </summary>
+        public static string DiaryDayBeforeYesterday {
+            get {
+                return ResourceManager.GetString("DiaryDayBeforeYesterday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vor {0} Tagen.
+        /// </summary>
+        public static string DiaryDaysAgoFormat {
+            get {
+                return ResourceManager.GetString("DiaryDaysAgoFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute.
+        /// </summary>
+        public static string DiaryTodayButton {
+            get {
+                return ResourceManager.GetString("DiaryTodayButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zu heute.
+        /// </summary>
+        public static string DiaryTodayButtonDescription {
+            get {
+                return ResourceManager.GetString("DiaryTodayButtonDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorheriger Tag.
+        /// </summary>
+        public static string DiaryPreviousDayDescription {
+            get {
+                return ResourceManager.GetString("DiaryPreviousDayDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächster Tag.
+        /// </summary>
+        public static string DiaryNextDayDescription {
+            get {
+                return ResourceManager.GetString("DiaryNextDayDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute ist noch nichts eingetragen..
+        /// </summary>
+        public static string DiaryEmptyToday {
+            get {
+                return ResourceManager.GetString("DiaryEmptyToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to An diesem Tag ist nichts eingetragen..
+        /// </summary>
+        public static string DiaryEmptyDay {
+            get {
+                return ResourceManager.GetString("DiaryEmptyDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einige Einträge konnten gerade nicht geladen werden..
+        /// </summary>
+        public static string DiaryIncompleteHint {
+            get {
+                return ResourceManager.GetString("DiaryIncompleteHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gestern.
+        /// </summary>
+        public static string DiaryYesterdayPreviewTitle {
+            get {
+                return ResourceManager.GetString("DiaryYesterdayPreviewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gestern: alle Einträge ansehen.
+        /// </summary>
+        public static string DiaryYesterdayPreviewDescription {
+            get {
+                return ResourceManager.GetString("DiaryYesterdayPreviewDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:HH:mm}.
+        /// </summary>
+        public static string DiaryTimeFormat {
+            get {
+                return ResourceManager.GetString("DiaryTimeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:HH:mm} Uhr.
+        /// </summary>
+        public static string DiaryTimeSpokenFormat {
+            get {
+                return ResourceManager.GetString("DiaryTimeSpokenFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to bis {0:HH:mm} Uhr.
+        /// </summary>
+        public static string DiaryUntilFormat {
+            get {
+                return ResourceManager.GetString("DiaryUntilFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fahrt: {0}.
+        /// </summary>
+        public static string DiaryVehicleTripFormat {
+            get {
+                return ResourceManager.GetString("DiaryVehicleTripFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anruf von {0}.
+        /// </summary>
+        public static string DiaryCallIncomingFormat {
+            get {
+                return ResourceManager.GetString("DiaryCallIncomingFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anruf bei {0}.
+        /// </summary>
+        public static string DiaryCallOutgoingFormat {
+            get {
+                return ResourceManager.GetString("DiaryCallOutgoingFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Verpasster Anruf von {0}.
+        /// </summary>
+        public static string DiaryCallMissedFormat {
+            get {
+                return ResourceManager.GetString("DiaryCallMissedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anruf: {0}.
+        /// </summary>
+        public static string DiaryCallOtherFormat {
+            get {
+                return ResourceManager.GetString("DiaryCallOtherFormat", resourceCulture);
+            }
+        }
     }
 }

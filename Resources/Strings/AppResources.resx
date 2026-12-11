@@ -1214,4 +1214,67 @@
   <data name="ContactDeleteMessageFormat" xml:space="preserve">
     <value>{0} wird mit Gruppe und Markierung endgültig aus Erinnerfant entfernt.</value>
   </data>
+  <data name="DiaryToday" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="DiaryYesterday" xml:space="preserve">
+    <value>Gestern</value>
+  </data>
+  <data name="DiaryDayBeforeYesterday" xml:space="preserve">
+    <value>Vorgestern</value>
+  </data>
+  <data name="DiaryDaysAgoFormat" xml:space="preserve">
+    <value>Vor {0} Tagen</value>
+  </data>
+  <data name="DiaryTodayButton" xml:space="preserve">
+    <value>Heute</value>
+  </data>
+  <data name="DiaryTodayButtonDescription" xml:space="preserve">
+    <value>Zurück zu heute</value>
+  </data>
+  <data name="DiaryPreviousDayDescription" xml:space="preserve">
+    <value>Vorheriger Tag</value>
+  </data>
+  <data name="DiaryNextDayDescription" xml:space="preserve">
+    <value>Nächster Tag</value>
+  </data>
+  <data name="DiaryEmptyToday" xml:space="preserve">
+    <value>Heute ist noch nichts eingetragen.</value>
+  </data>
+  <data name="DiaryEmptyDay" xml:space="preserve">
+    <value>An diesem Tag ist nichts eingetragen.</value>
+  </data>
+  <data name="DiaryIncompleteHint" xml:space="preserve">
+    <value>Einige Einträge konnten gerade nicht geladen werden.</value>
+  </data>
+  <data name="DiaryYesterdayPreviewTitle" xml:space="preserve">
+    <value>Gestern</value>
+  </data>
+  <data name="DiaryYesterdayPreviewDescription" xml:space="preserve">
+    <value>Gestern: alle Einträge ansehen</value>
+  </data>
+  <data name="DiaryTimeFormat" xml:space="preserve">
+    <value>{0:HH:mm}</value>
+  </data>
+  <data name="DiaryTimeSpokenFormat" xml:space="preserve">
+    <value>{0:HH:mm} Uhr</value>
+  </data>
+  <data name="DiaryUntilFormat" xml:space="preserve">
+    <value>bis {0:HH:mm} Uhr</value>
+  </data>
+  <data name="DiaryVehicleTripFormat" xml:space="preserve">
+    <value>Fahrt: {0}</value>
+  </data>
+  <data name="DiaryCallIncomingFormat" xml:space="preserve">
+    <value>Anruf von {0}</value>
+  </data>
+  <data name="DiaryCallOutgoingFormat" xml:space="preserve">
+    <value>Anruf bei {0}</value>
+  </data>
+  <data name="DiaryCallMissedFormat" xml:space="preserve">
+    <value>Verpasster Anruf von {0}</value>
+  </data>
+  <data name="DiaryCallOtherFormat" xml:space="preserve">
+    <value>Anruf: {0}</value>
+  </data>
 </root>

@@ -30,6 +30,12 @@
     <Compile Include="..\..\Services\Accessibility\*.cs" Link="Linked\Services\Accessibility\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Theming\*.cs" Link="Linked\Services\Theming\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Settings\*.cs" Link="Linked\Services\Settings\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Resources\Icons.cs" Link="Linked\Resources\Icons.cs" />
+  </ItemGroup>
+
+  <!-- MAUI-free view models of the diary timeline with the presentation helpers they use. -->
+  <ItemGroup>
+    <Compile Include="..\..\ViewModels\ViewModelBase.cs;..\..\ViewModels\Diary*.cs;..\..\ViewModels\CallPresentation.cs;..\..\ViewModels\PlacePresentation.cs" Link="Linked\ViewModels\%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
@@ -51,6 +57,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <PackageReference Include="sqlite-net-pcl" Version="1.11.285" />

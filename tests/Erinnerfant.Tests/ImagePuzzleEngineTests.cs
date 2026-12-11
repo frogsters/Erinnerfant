@@ -203,7 +203,7 @@ public class ImagePuzzleEngineTests
     [Fact]
     public void QuizCatalog_KnowsThePicturePuzzleAsSpatialOrientation()
     {
-        var definition = Assert.Single(QuizCatalog.All);
+        var definition = QuizCatalog.All[0];
 
         Assert.Equal(QuizType.ImagePuzzle, definition.QuizType);
         Assert.Equal(CognitiveDimension.SpatialOrientation, definition.Dimension);

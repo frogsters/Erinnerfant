@@ -10,5 +10,8 @@ public enum QuizType
     None = 0,
 
     /// <summary>The picture puzzle: a photo cut into pieces that are put back together (issue #27).</summary>
-    ImagePuzzle = 1
+    ImagePuzzle = 1,
+
+    /// <summary>"Finde Hugo": contact cards are memorized face up and a named person is found again face down (issue #28).</summary>
+    FindHugo = 2
 }

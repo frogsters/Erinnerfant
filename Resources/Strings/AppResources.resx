@@ -2408,4 +2408,88 @@
   <data name="PhotoSettingsFallbackHint" xml:space="preserve">
     <value>Gibt es zu wenige eigene Fotos, zeigen die Spiele zehn mitgelieferte Landschaftsbilder. Für Spiele mit Kontakten springen gezeichnete Figuren ein, wenn zu wenige Kontakte ein Foto haben.</value>
   </data>
+  <data name="FindHugoBriefingGoalFormat" xml:space="preserve">
+    <value>Präge dir die {0} Karten gut ein. Danach drehen sie sich um und du suchst {1}.</value>
+  </data>
+  <data name="FindHugoBriefingCopiesFormat" xml:space="preserve">
+    <value>Präge dir die {0} Karten gut ein. {1} ist {2}-mal dabei – finde danach alle {2} Karten.</value>
+  </data>
+  <data name="FindHugoBriefingManual" xml:space="preserve">
+    <value>Lass dir ruhig Zeit: Wenn du bereit bist, tippst du auf „Karten umdrehen“.</value>
+  </data>
+  <data name="FindHugoBriefingTimedFormat" xml:space="preserve">
+    <value>Nach {0} drehen sich die Karten von selbst um.</value>
+  </data>
+  <data name="FindHugoTitle" xml:space="preserve">
+    <value>Finde Hugo</value>
+  </data>
+  <data name="GamesFindHugoTitle" xml:space="preserve">
+    <value>Finde Hugo</value>
+  </data>
+  <data name="GamesFindHugoSubtitle" xml:space="preserve">
+    <value>Merke dir die Gesichter und finde die Person wieder.</value>
+  </data>
+  <data name="FindHugoBriefingHeadlineFormat" xml:space="preserve">
+    <value>Stufe {0}: Finde {1}</value>
+  </data>
+  <data name="FindHugoMemorizeManual" xml:space="preserve">
+    <value>Schau dir die Karten in Ruhe an.</value>
+  </data>
+  <data name="FindHugoMemorizeTimedFormat" xml:space="preserve">
+    <value>Merk dir die Karten – noch {0} Sekunden.</value>
+  </data>
+  <data name="FindHugoFlipButton" xml:space="preserve">
+    <value>Karten umdrehen</value>
+  </data>
+  <data name="FindHugoFlipDescription" xml:space="preserve">
+    <value>Dreht alle Karten um. Danach suchst du die Person.</value>
+  </data>
+  <data name="FindHugoSearchFormat" xml:space="preserve">
+    <value>Wo ist {0}? Tippe auf die Karte.</value>
+  </data>
+  <data name="FindHugoSearchCopiesFormat" xml:space="preserve">
+    <value>Finde alle Karten von {0}: {1} von {2} gefunden.</value>
+  </data>
+  <data name="FindHugoBoardDescription" xml:space="preserve">
+    <value>Spieltisch mit Kontaktkarten</value>
+  </data>
+  <data name="FindHugoCardHiddenFormat" xml:space="preserve">
+    <value>Karte {0}, verdeckt</value>
+  </data>
+  <data name="FindHugoCardFaceUpFormat" xml:space="preserve">
+    <value>Karte {0}: {1}</value>
+  </data>
+  <data name="FindHugoCardFoundSuffix" xml:space="preserve">
+    <value>, gefunden</value>
+  </data>
+  <data name="FindHugoCardMissedSuffix" xml:space="preserve">
+    <value>, nicht gesucht</value>
+  </data>
+  <data name="FindHugoResultFormat" xml:space="preserve">
+    <value>{0} Punkte – {1} von {2} Karten richtig aufgedeckt in {3}.</value>
+  </data>
+  <data name="FindHugoPraiseGreat" xml:space="preserve">
+    <value>Wunderbar, alle gefunden!</value>
+  </data>
+  <data name="FindHugoPraiseGood" xml:space="preserve">
+    <value>Gut gemacht!</value>
+  </data>
+  <data name="FindHugoPraiseDone" xml:space="preserve">
+    <value>Geschafft – schön, dass du gespielt hast!</value>
+  </data>
+  <data name="FindHugoNextLevelButton" xml:space="preserve">
+    <value>Nächste Stufe</value>
+  </data>
+  <data name="FindHugoPlayAgainButton" xml:space="preserve">
+    <value>Nochmal</value>
+  </data>
+  <data name="FindHugoBackButton" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="FindHugoRestoreFailed" xml:space="preserve">
+    <value>Das gemerkte Spiel ließ sich nicht öffnen. Wir beginnen eine neue Runde.</value>
+  </data>
+  <data name="OpenGameFindHugoFormat" xml:space="preserve">
+    <value>Finde Hugo, Stufe {0}: {1} von {2} Karten gefunden.</value>
+  </data>
 </root>

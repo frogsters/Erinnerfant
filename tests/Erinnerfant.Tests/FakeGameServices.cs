@@ -1,4 +1,6 @@
+using Erinnerfant.Models.Photos;
 using Erinnerfant.Models.Quiz;
+using Erinnerfant.Services.Photos;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Speech;
 
@@ -8,6 +10,11 @@ internal sealed class FakeGameImageStore : IGameImageStore
 {
     public Task<string> GetPhotoFileAsync(PuzzlePhoto photo, CancellationToken cancellationToken = default) =>
         Task.FromResult("/cache/" + photo.Source);
+
+    public HashSet<string> Unreadable { get; } = new(StringComparer.Ordinal);
+
+    public Task<string?> GetPoolPhotoFileAsync(PoolPhoto photo, CancellationToken cancellationToken = default) =>
+        Task.FromResult(Unreadable.Contains(photo.Source) ? null : "/cache/" + photo.Source);
 
     public Task<string?> GetArtFileAsync(string assetName, CancellationToken cancellationToken = default) =>
         Task.FromResult<string?>("/cache/" + assetName);
@@ -43,4 +50,27 @@ internal sealed class FakePuzzlePhotoProvider(params PuzzlePhoto[] photos) : IPu
 
     public Task<IReadOnlyList<PuzzlePhoto>> GetCandidatesAsync(CancellationToken cancellationToken = default) =>
         Failure is null ? Task.FromResult<IReadOnlyList<PuzzlePhoto>>(photos) : Task.FromException<IReadOnlyList<PuzzlePhoto>>(Failure);
+}
+
+internal sealed class FakeUserPhotoPoolService : IUserPhotoPoolService
+{
+    public List<PoolPhoto> Contacts { get; } = [];
+
+    public List<ContactPhotoRequest> ContactRequests { get; } = [];
+
+    public Task<IReadOnlyList<PoolPhoto>> GetOwnPhotosAsync(OwnPhotoRequest request, CancellationToken cancellationToken = default) =>
+        Task.FromResult<IReadOnlyList<PoolPhoto>>([]);
+
+    public Task<IReadOnlyList<PoolPhoto>> GetContactPhotosAsync(ContactPhotoRequest request, CancellationToken cancellationToken = default)
+    {
+        ContactRequests.Add(request);
+        var photos = Contacts.Take(request.Count).ToList();
+        if (request.FillWithComicPortraits)
+        {
+            photos.AddRange(BundledPhotos.ComicPortraits.Take(request.Count - photos.Count)
+                .Select(p => new PoolPhoto(p.Source, PoolPhotoKind.ComicPortrait, p.DisplayName)));
+        }
+
+        return Task.FromResult<IReadOnlyList<PoolPhoto>>(photos);
+    }
 }

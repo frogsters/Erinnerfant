@@ -1,3 +1,5 @@
+using Erinnerfant.Models.Photos;
+
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
@@ -10,6 +12,14 @@ public interface IGameImageStore
     /// <param name="photo">The photo of the round.</param>
     /// <param name="cancellationToken">Token to cancel the operation.</param>
     Task<string> GetPhotoFileAsync(PuzzlePhoto photo, CancellationToken cancellationToken = default);
+
+    /// <summary>
+    /// Gets the local file of a photo of the central photo pool at any size, e.g. a contact photo or comic portrait of
+    /// "Finde Hugo", or <c>null</c> if it cannot be read.
+    /// </summary>
+    /// <param name="photo">The photo of the pool.</param>
+    /// <param name="cancellationToken">Token to cancel the operation.</param>
+    Task<string?> GetPoolPhotoFileAsync(PoolPhoto photo, CancellationToken cancellationToken = default);
 
     /// <summary>Gets the local file of a bundled illustration, see <see cref="GameArt"/>, or <c>null</c> if it is missing.</summary>
     /// <param name="assetName">The asset name, e.g. <see cref="GameArt.ImagePuzzleTile"/>.</param>

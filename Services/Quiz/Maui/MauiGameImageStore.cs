@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using Erinnerfant.Models.Photos;
 using Erinnerfant.Models.Quiz;
 using Microsoft.Extensions.Logging;
 
@@ -40,6 +41,15 @@ public sealed class MauiGameImageStore : IGameImageStore
         // A photo that is gone, unreadable or too small must not end the game or make it blurry.
         return await GetArtFileAsync(GameArt.BuiltInPuzzlePhotos[0], cancellationToken)
             ?? throw new FileNotFoundException("The built-in puzzle photo is missing.", GameArt.BuiltInPuzzlePhotos[0]);
+    }
+
+    /// <inheritdoc />
+    public async Task<string?> GetPoolPhotoFileAsync(PoolPhoto photo, CancellationToken cancellationToken = default)
+    {
+        ArgumentNullException.ThrowIfNull(photo);
+        return photo.IsBundled
+            ? await GetArtFileAsync(photo.Source, cancellationToken)
+            : await CopyPhotoAsync(photo.Source, cancellationToken);
     }
 
     /// <inheritdoc />

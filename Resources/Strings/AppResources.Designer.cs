@@ -7157,5 +7157,257 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Präge dir die {0} Karten gut ein. Danach drehen sie sich um und du suchst {1}..
+        /// </summary>
+        public static string FindHugoBriefingGoalFormat {
+            get {
+                return ResourceManager.GetString("FindHugoBriefingGoalFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Präge dir die {0} Karten gut ein. {1} ist {2}-mal dabei – finde danach alle {2} Karten..
+        /// </summary>
+        public static string FindHugoBriefingCopiesFormat {
+            get {
+                return ResourceManager.GetString("FindHugoBriefingCopiesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lass dir ruhig Zeit: Wenn du bereit bist, tippst du auf „Karten umdrehen“..
+        /// </summary>
+        public static string FindHugoBriefingManual {
+            get {
+                return ResourceManager.GetString("FindHugoBriefingManual", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nach {0} drehen sich die Karten von selbst um..
+        /// </summary>
+        public static string FindHugoBriefingTimedFormat {
+            get {
+                return ResourceManager.GetString("FindHugoBriefingTimedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Finde Hugo.
+        /// </summary>
+        public static string FindHugoTitle {
+            get {
+                return ResourceManager.GetString("FindHugoTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Finde Hugo.
+        /// </summary>
+        public static string GamesFindHugoTitle {
+            get {
+                return ResourceManager.GetString("GamesFindHugoTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Merke dir die Gesichter und finde die Person wieder..
+        /// </summary>
+        public static string GamesFindHugoSubtitle {
+            get {
+                return ResourceManager.GetString("GamesFindHugoSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}: Finde {1}.
+        /// </summary>
+        public static string FindHugoBriefingHeadlineFormat {
+            get {
+                return ResourceManager.GetString("FindHugoBriefingHeadlineFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schau dir die Karten in Ruhe an..
+        /// </summary>
+        public static string FindHugoMemorizeManual {
+            get {
+                return ResourceManager.GetString("FindHugoMemorizeManual", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Merk dir die Karten – noch {0} Sekunden..
+        /// </summary>
+        public static string FindHugoMemorizeTimedFormat {
+            get {
+                return ResourceManager.GetString("FindHugoMemorizeTimedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Karten umdrehen.
+        /// </summary>
+        public static string FindHugoFlipButton {
+            get {
+                return ResourceManager.GetString("FindHugoFlipButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dreht alle Karten um. Danach suchst du die Person..
+        /// </summary>
+        public static string FindHugoFlipDescription {
+            get {
+                return ResourceManager.GetString("FindHugoFlipDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wo ist {0}? Tippe auf die Karte..
+        /// </summary>
+        public static string FindHugoSearchFormat {
+            get {
+                return ResourceManager.GetString("FindHugoSearchFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Finde alle Karten von {0}: {1} von {2} gefunden..
+        /// </summary>
+        public static string FindHugoSearchCopiesFormat {
+            get {
+                return ResourceManager.GetString("FindHugoSearchCopiesFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spieltisch mit Kontaktkarten.
+        /// </summary>
+        public static string FindHugoBoardDescription {
+            get {
+                return ResourceManager.GetString("FindHugoBoardDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Karte {0}, verdeckt.
+        /// </summary>
+        public static string FindHugoCardHiddenFormat {
+            get {
+                return ResourceManager.GetString("FindHugoCardHiddenFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Karte {0}: {1}.
+        /// </summary>
+        public static string FindHugoCardFaceUpFormat {
+            get {
+                return ResourceManager.GetString("FindHugoCardFaceUpFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to , gefunden.
+        /// </summary>
+        public static string FindHugoCardFoundSuffix {
+            get {
+                return ResourceManager.GetString("FindHugoCardFoundSuffix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to , nicht gesucht.
+        /// </summary>
+        public static string FindHugoCardMissedSuffix {
+            get {
+                return ResourceManager.GetString("FindHugoCardMissedSuffix", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte – {1} von {2} Karten richtig aufgedeckt in {3}..
+        /// </summary>
+        public static string FindHugoResultFormat {
+            get {
+                return ResourceManager.GetString("FindHugoResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wunderbar, alle gefunden!.
+        /// </summary>
+        public static string FindHugoPraiseGreat {
+            get {
+                return ResourceManager.GetString("FindHugoPraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gemacht!.
+        /// </summary>
+        public static string FindHugoPraiseGood {
+            get {
+                return ResourceManager.GetString("FindHugoPraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschafft – schön, dass du gespielt hast!.
+        /// </summary>
+        public static string FindHugoPraiseDone {
+            get {
+                return ResourceManager.GetString("FindHugoPraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Stufe.
+        /// </summary>
+        public static string FindHugoNextLevelButton {
+            get {
+                return ResourceManager.GetString("FindHugoNextLevelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal.
+        /// </summary>
+        public static string FindHugoPlayAgainButton {
+            get {
+                return ResourceManager.GetString("FindHugoPlayAgainButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück.
+        /// </summary>
+        public static string FindHugoBackButton {
+            get {
+                return ResourceManager.GetString("FindHugoBackButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das gemerkte Spiel ließ sich nicht öffnen. Wir beginnen eine neue Runde..
+        /// </summary>
+        public static string FindHugoRestoreFailed {
+            get {
+                return ResourceManager.GetString("FindHugoRestoreFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Finde Hugo, Stufe {0}: {1} von {2} Karten gefunden..
+        /// </summary>
+        public static string OpenGameFindHugoFormat {
+            get {
+                return ResourceManager.GetString("OpenGameFindHugoFormat", resourceCulture);
+            }
+        }
+
     }
 }

@@ -40,7 +40,8 @@
 
                 <Button Style="{StaticResource MicrophoneButton}"
                         Text="{Binding Voice.ButtonText}"
-                        Command="{Binding ToggleVoiceInputCommand}" />
+                        Command="{Binding ToggleVoiceInputCommand}"
+                        IsVisible="{Binding Voice.IsAvailable}" />
 
                 <Button Text="{x:Static strings:AppResources.ListDetailAddButton}"
                         Command="{Binding AddItemCommand}" />

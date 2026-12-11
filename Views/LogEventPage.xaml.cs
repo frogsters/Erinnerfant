@@ -15,4 +15,14 @@ public partial class LogEventPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    /// <inheritdoc />
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (BindingContext is LogEventViewModel vm)
+        {
+            vm.Voice.RefreshAvailability();
+        }
+    }
 }

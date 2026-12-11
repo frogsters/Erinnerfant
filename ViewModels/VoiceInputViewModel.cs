@@ -1,18 +1,24 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Speech;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// Reusable speech input for pages with a microphone button: listening state, button caption and
-/// appending recognized text to what has been typed already.
+/// appending recognized text to what has been typed already. Only offered while the
+/// <see cref="FeatureNames.VoiceInput"/> feature is enabled.
 /// </summary>
 public sealed partial class VoiceInputViewModel : ObservableObject
 {
     private readonly ISpeechToTextService _speechToText;
+    private readonly IFeatureFlagService _features;
     private CancellationTokenSource? _listeningCts;
+
+    [ObservableProperty]
+    private bool isAvailable;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ButtonText))]
@@ -21,13 +27,18 @@ public sealed partial class VoiceInputViewModel : ObservableObject
     /// <summary>
     /// Initializes a new instance of the <see cref="VoiceInputViewModel"/> class.
     /// </summary>
-    public VoiceInputViewModel(ISpeechToTextService speechToText)
+    public VoiceInputViewModel(ISpeechToTextService speechToText, IFeatureFlagService features)
     {
         _speechToText = speechToText;
+        _features = features;
+        RefreshAvailability();
     }
 
     /// <summary>Gets the caption of the microphone button for the current listening state.</summary>
     public string ButtonText => IsListening ? AppResources.VoiceStopButton : AppResources.VoiceSpeakButton;
+
+    /// <summary>Updates <see cref="IsAvailable"/> from the feature settings; call when the page appears.</summary>
+    public void RefreshAvailability() => IsAvailable = _features.IsEnabled(FeatureNames.VoiceInput);
 
     /// <summary>Requests the permissions needed for speech recognition.</summary>
     /// <returns><c>true</c> if speech input can be used.</returns>
@@ -43,6 +54,12 @@ public sealed partial class VoiceInputViewModel : ObservableObject
     public async Task<VoiceInputStatus> ListenAsync(string existingText, Action<string> onTextChanged)
     {
         ArgumentNullException.ThrowIfNull(onTextChanged);
+
+        RefreshAvailability();
+        if (!IsAvailable)
+        {
+            return VoiceInputStatus.Unavailable;
+        }
 
         using var cts = new CancellationTokenSource();
         _listeningCts = cts;

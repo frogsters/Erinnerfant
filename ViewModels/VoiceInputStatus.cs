@@ -15,5 +15,8 @@ public enum VoiceInputStatus
     NotRecognized,
 
     /// <summary>The user stopped listening before anything was recognized.</summary>
-    Cancelled
+    Cancelled,
+
+    /// <summary>Speech input is switched off in the feature settings.</summary>
+    Unavailable
 }

@@ -4,8 +4,7 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Start page: greeting, the action to log what happened, the red help button and the diary timeline of one
-/// day at a time.
+/// Start page (dashboard): greeting, the action to log what happened and the red help button.
 /// </summary>
 public partial class MainPage : ContentPage
 {

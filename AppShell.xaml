@@ -3,36 +3,69 @@
     x:Class="Erinnerfant.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:res="clr-namespace:Erinnerfant.Resources"
     xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
     xmlns:views="clr-namespace:Erinnerfant.Views"
     xmlns:services="clr-namespace:Erinnerfant.Services"
     Title="{x:Static strings:AppResources.AppTitle}"
     FlyoutBehavior="Flyout">
 
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavStart}"
-        ContentTemplate="{DataTemplate views:MainPage}"
-        Route="{x:Static services:Routes.Main}" />
+    <!--
+        The daily main destinations form the bottom navigation bar; tabs of disabled features are hidden by
+        AppShell. Logging and the admin settings stay reachable from the start page and the flyout menu.
+    -->
+    <FlyoutItem x:Name="MainTabs"
+                FlyoutDisplayOptions="AsMultipleItems">
+        <ShellContent
+            Title="{x:Static strings:AppResources.NavStart}"
+            ContentTemplate="{DataTemplate views:MainPage}"
+            Route="{x:Static services:Routes.Main}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}" Glyph="{x:Static res:Icons.Home}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="{x:Static strings:AppResources.NavDiary}"
+            ContentTemplate="{DataTemplate views:DiaryPage}"
+            Route="{x:Static services:Routes.Diary}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}" Glyph="{x:Static res:Icons.Diary}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="{x:Static strings:AppResources.NavAppointments}"
+            ContentTemplate="{DataTemplate views:AppointmentPage}"
+            Route="{x:Static services:Routes.Appointments}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}" Glyph="{x:Static res:Icons.Appointments}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="{x:Static strings:AppResources.NavLists}"
+            ContentTemplate="{DataTemplate views:ListsPage}"
+            Route="{x:Static services:Routes.Lists}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}" Glyph="{x:Static res:Icons.Lists}" />
+            </ShellContent.Icon>
+        </ShellContent>
+
+        <ShellContent
+            Title="{x:Static strings:AppResources.NavCalls}"
+            ContentTemplate="{DataTemplate views:CallLogPage}"
+            Route="{x:Static services:Routes.CallLog}">
+            <ShellContent.Icon>
+                <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}" Glyph="{x:Static res:Icons.Call}" />
+            </ShellContent.Icon>
+        </ShellContent>
+    </FlyoutItem>
 
     <ShellContent
         Title="{x:Static strings:AppResources.NavLogEvent}"
         ContentTemplate="{DataTemplate views:LogEventPage}"
         Route="{x:Static services:Routes.LogEvent}" />
-
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavAppointments}"
-        ContentTemplate="{DataTemplate views:AppointmentPage}"
-        Route="{x:Static services:Routes.Appointments}" />
-
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavLists}"
-        ContentTemplate="{DataTemplate views:ListsPage}"
-        Route="{x:Static services:Routes.Lists}" />
-
-    <ShellContent
-        Title="{x:Static strings:AppResources.NavCalls}"
-        ContentTemplate="{DataTemplate views:CallLogPage}"
-        Route="{x:Static services:Routes.CallLog}" />
 
     <ShellContent
         Title="{x:Static strings:AppResources.NavSettings}"

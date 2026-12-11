@@ -137,15 +137,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Welche Termine stehen an?.
-        /// </summary>
-        public static string MainAppointmentsButton {
-            get {
-                return ResourceManager.GetString("MainAppointmentsButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Heute protokollieren.
         /// </summary>
         public static string LogEventTitle {
@@ -1096,15 +1087,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string ListProgressEmpty {
             get {
                 return ResourceManager.GetString("ListProgressEmpty", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Meine Listen.
-        /// </summary>
-        public static string MainListsButton {
-            get {
-                return ResourceManager.GetString("MainListsButton", resourceCulture);
             }
         }
 
@@ -4147,6 +4129,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string FeatureDiaryTitle {
             get {
                 return ResourceManager.GetString("FeatureDiaryTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch.
+        /// </summary>
+        public static string NavDiary {
+            get {
+                return ResourceManager.GetString("NavDiary", resourceCulture);
             }
         }
     }

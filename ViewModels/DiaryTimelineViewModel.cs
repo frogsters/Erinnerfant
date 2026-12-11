@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The flat diary timeline of the start page: one read-only day at a time from the data pool, browsed with
+/// The flat diary timeline of the diary page: one read-only day at a time from the data pool, browsed with
 /// arrows or swipes and brought back to today with one tap. On today it also previews the latest entries of
 /// yesterday.
 /// </summary>
@@ -17,9 +17,8 @@ public partial class DiaryTimelineViewModel : ViewModelBase
     public const int YesterdayPreviewCount = 4;
 
     private readonly IDataPoolService _dataPool;
-    private readonly TimeProvider _timeProvider;
+    private readonly DiaryDayCursor _cursor;
     private int _loadVersion;
-    private bool _followsToday = true;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsToday), nameof(DayHeadline), nameof(DateText), nameof(EmptyText))]
@@ -48,12 +47,12 @@ public partial class DiaryTimelineViewModel : ViewModelBase
         : base(logger)
     {
         _dataPool = dataPool;
-        _timeProvider = timeProvider;
-        selectedDay = Today;
+        _cursor = new DiaryDayCursor(timeProvider);
+        selectedDay = _cursor.Day;
     }
 
     /// <summary>Gets the current local day.</summary>
-    public DateOnly Today => DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime);
+    public DateOnly Today => _cursor.Today;
 
     /// <summary>Gets a value indicating whether today is shown; there is no browsing into the future.</summary>
     public bool IsToday => SelectedDay >= Today;
@@ -79,13 +78,16 @@ public partial class DiaryTimelineViewModel : ViewModelBase
     [RelayCommand]
     private Task LoadAsync()
     {
-        if (_followsToday)
-        {
-            SelectedDay = Today;
-        }
-
+        SelectedDay = _cursor.Refresh();
         return LoadDayAsync();
     }
+
+    /// <summary>
+    /// Selects the day to show without loading it, e.g. the day passed by the start page before the diary page
+    /// appears and loads; never beyond today.
+    /// </summary>
+    /// <param name="day">The local day to show.</param>
+    public void SelectDay(DateOnly day) => SelectedDay = _cursor.Select(day);
 
     /// <summary>Shows the day before.</summary>
     [RelayCommand]
@@ -107,9 +109,7 @@ public partial class DiaryTimelineViewModel : ViewModelBase
 
     private Task ShowDayAsync(DateOnly day)
     {
-        var today = Today;
-        SelectedDay = day > today ? today : day;
-        _followsToday = SelectedDay == today;
+        SelectDay(day);
         return LoadDayAsync();
     }
 

@@ -68,9 +68,6 @@
   <data name="MainLogEventButton" xml:space="preserve">
     <value>Was war heute wichtig?</value>
   </data>
-  <data name="MainAppointmentsButton" xml:space="preserve">
-    <value>Welche Termine stehen an?</value>
-  </data>
   <data name="LogEventTitle" xml:space="preserve">
     <value>Heute protokollieren</value>
   </data>
@@ -388,9 +385,6 @@
   </data>
   <data name="ListProgressEmpty" xml:space="preserve">
     <value>Noch keine Einträge</value>
-  </data>
-  <data name="MainListsButton" xml:space="preserve">
-    <value>Meine Listen</value>
   </data>
   <data name="BiometricPromptTitle" xml:space="preserve">
     <value>Erinnerfant entsperren</value>
@@ -1405,5 +1399,8 @@
   </data>
   <data name="FeatureDiaryTitle" xml:space="preserve">
     <value>Tagebuch und Tages-Zusammenfassung</value>
+  </data>
+  <data name="NavDiary" xml:space="preserve">
+    <value>Tagebuch</value>
   </data>
 </root>

@@ -1,21 +1,25 @@
 using Erinnerfant.Controls;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 
 namespace Erinnerfant;
 
 /// <summary>
-/// Shell with a flyout menu for the top-level pages.
+/// Shell with the bottom navigation bar of the daily main destinations and a flyout menu for all top-level pages.
 /// </summary>
 public partial class AppShell : Shell
 {
+    private readonly IFeatureFlagService _features;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="AppShell"/> class.
     /// </summary>
-    public AppShell(FlyoutViewModel flyout)
+    public AppShell(FlyoutViewModel flyout, IFeatureFlagService features)
     {
         InitializeComponent();
+        _features = features;
 
         // Every settings area is a sub-page of the settings start page, so the back button leads to its tiles.
         Routing.RegisterRoute(Routes.AppearanceSettings, typeof(AppearanceSettingsPage));
@@ -37,5 +41,18 @@ public partial class AppShell : Shell
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };
         Navigated += (_, _) => flyout.UpdateSelection(CurrentState?.Location?.OriginalString);
+
+        // The shell lives as long as the app, so the subscription does not outlive it.
+        _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(UpdateTabVisibility);
+        UpdateTabVisibility();
+    }
+
+    /// <summary>Hides the tabs of disabled features; leaving such a page is up to the access coordinator.</summary>
+    private void UpdateTabVisibility()
+    {
+        foreach (var tab in MainTabs.Items)
+        {
+            tab.IsVisible = tab.Items.All(content => FeatureRoutes.IsAvailable(content.Route, _features));
+        }
     }
 }

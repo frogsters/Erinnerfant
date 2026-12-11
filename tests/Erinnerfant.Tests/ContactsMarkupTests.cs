@@ -55,9 +55,9 @@ public class ContactsMarkupTests
     }
 
     [Fact]
-    public void StartPage_ShowsTheReminderTextOnlyWhenOneIsDue()
+    public void DiaryPage_ShowsTheReminderTextOnlyWhenOneIsDue()
     {
-        var reminder = Assert.Single(Elements("Views/MainPage.xaml", "Label"), l => (string?)l.Attribute("Text") == "{Binding ContactReminder}");
+        var reminder = Assert.Single(Elements("Views/DiaryPage.xaml", "Label"), l => (string?)l.Attribute("Text") == "{Binding ContactReminder}");
         var card = reminder.Ancestors().First(e => e.Name.LocalName == "Border");
 
         Assert.Equal("{Binding HasContactReminder}", (string?)card.Attribute("IsVisible"));

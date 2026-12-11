@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.DiaryPage"
+             x:DataType="vm:DiaryViewModel"
+             Title="{x:Static strings:AppResources.NavDiary}">
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <!-- Gentle call reminder of the contact groups -->
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding HasContactReminder}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.Call}" />
+                    <Label Grid.Column="1"
+                           Style="{StaticResource CardTitleLabel}"
+                           VerticalOptions="Center"
+                           Text="{Binding ContactReminder}" />
+                </Grid>
+            </Border>
+
+            <!-- Diary timeline: one read-only day, browsed with the arrows or by swiping -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                 BackgroundColor="Transparent">
+                <VerticalStackLayout.GestureRecognizers>
+                    <SwipeGestureRecognizer Direction="Left" Command="{Binding Timeline.NextDayCommand}" />
+                    <SwipeGestureRecognizer Direction="Right" Command="{Binding Timeline.PreviousDayCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
+
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
+                    <Button Style="{StaticResource IconButton}"
+                            Text="{x:Static res:Icons.ChevronLeft}"
+                            Command="{Binding Timeline.PreviousDayCommand}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DiaryPreviousDayDescription}" />
+                    <Button Grid.Column="1"
+                            Style="{StaticResource PrimaryButton}"
+                            Text="{x:Static strings:AppResources.DiaryTodayButton}"
+                            Command="{Binding Timeline.GoToTodayCommand}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DiaryTodayButtonDescription}" />
+                    <Button Grid.Column="2"
+                            Style="{StaticResource IconButton}"
+                            Text="{x:Static res:Icons.ChevronRight}"
+                            Command="{Binding Timeline.NextDayCommand}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DiaryNextDayDescription}" />
+                </Grid>
+
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Label Style="{StaticResource HeadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level1"
+                           Text="{Binding Timeline.DayHeadline}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Timeline.DateText}" />
+                </VerticalStackLayout>
+
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding Timeline.ErrorMessage}"
+                       IsVisible="{Binding Timeline.HasError}" />
+
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding Timeline.EmptyText}"
+                       IsVisible="{Binding Timeline.IsEmpty}" />
+
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DiaryIncompleteHint}"
+                       IsVisible="{Binding Timeline.IsIncomplete}" />
+
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Timeline.Entries}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DiaryEntryViewModel">
+                            <Border Style="{StaticResource DiaryEntryBorder}"
+                                    SemanticProperties.Description="{Binding AccessibleText}">
+                                <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           VerticalOptions="Center"
+                                           Text="{Binding TimeText}"
+                                           IsVisible="{Binding HasTime}" />
+                                    <Label Grid.Column="1"
+                                           Style="{StaticResource IconLabel}"
+                                           Text="{Binding Glyph}" />
+                                    <VerticalStackLayout Grid.Column="2"
+                                                         Style="{StaticResource TextGroupLayout}"
+                                                         VerticalOptions="Center">
+                                        <Label Text="{Binding Text}" />
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{Binding Detail}"
+                                               IsVisible="{Binding HasDetail}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- On today: the latest entries of yesterday at a glance; a tap opens yesterday -->
+                <Border Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding Timeline.HasYesterdayPreview}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.DiaryYesterdayPreviewDescription}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding Timeline.ShowYesterdayCommand}" />
+                    </Border.GestureRecognizers>
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   SemanticProperties.HeadingLevel="Level2"
+                                   Text="{x:Static strings:AppResources.DiaryYesterdayPreviewTitle}" />
+                            <Label Grid.Column="1"
+                                   Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.ChevronRight}" />
+                        </Grid>
+                        <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                             BindableLayout.ItemsSource="{Binding Timeline.YesterdayPreview}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DiaryEntryViewModel">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{Binding TimeText}"
+                                               IsVisible="{Binding HasTime}" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Text}"
+                                               MaxLines="1"
+                                               LineBreakMode="TailTruncation" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

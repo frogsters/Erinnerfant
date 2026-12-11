@@ -11,6 +11,12 @@ public static class Icons
     /// <summary>Home.</summary>
     public const string Home = "\ue88a";
 
+    /// <summary>Diary of the bottom navigation and the start page widget (menu_book).</summary>
+    public const string Diary = "\uea19";
+
+    /// <summary>Secondary actions of a widget (more_vert).</summary>
+    public const string MoreVert = "\ue5d4";
+
     /// <summary>Note with pencil.</summary>
     public const string LogEvent = "\ue745";
 

@@ -8,14 +8,13 @@ public class EmergencyMarkupTests
     private const string MainPage = "Views/MainPage.xaml";
 
     [Fact]
-    public void StartPage_ShowsTheRedHelpButtonBelowTheLogActionAndAboveTheTimeline()
+    public void StartPage_ShowsTheRedHelpButtonBelowTheLogAction()
     {
         var elements = Descendants(MainPage).ToList();
         var logAction = elements.FindIndex(e => e.Name.LocalName == "ActionCard" && (string?)e.Attribute("Command") == "{Binding GoToLogEventCommand}");
         var helpButton = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding EmergencyHelp.RequestHelpCommand}");
-        var timeline = elements.FindIndex(e => e.Name.LocalName == "SwipeGestureRecognizer");
 
-        Assert.InRange(helpButton, logAction + 1, timeline);
+        Assert.InRange(logAction, 0, helpButton - 1);
         Assert.Equal("{StaticResource EmergencyButton}", (string?)elements[helpButton].Attribute("Style"));
         Assert.Equal("{x:Static strings:AppResources.MainHelpButton}", (string?)elements[helpButton].Attribute("Text"));
         Assert.Equal("{x:Static strings:AppResources.MainHelpButtonDescription}", (string?)elements[helpButton].Attribute("SemanticProperties.Description"));

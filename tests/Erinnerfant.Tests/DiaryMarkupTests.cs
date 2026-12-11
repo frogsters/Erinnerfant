@@ -2,33 +2,44 @@ using System.Xml.Linq;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Guards the start page as the flat diary timeline of issue #19.</summary>
+/// <summary>Guards the standalone diary page with the flat timeline of issue #19.</summary>
 public class DiaryMarkupTests
 {
     private const string MainPage = "Views/MainPage.xaml";
+    private const string DiaryPage = "Views/DiaryPage.xaml";
 
     [Fact]
-    public void StartPage_KeepsTheLogActionAboveTheTimeline()
+    public void StartPage_KeepsTheLogActionButNoLongerEmbedsTheTimeline()
     {
         var elements = Descendants(MainPage).ToList();
-        var logAction = elements.FindIndex(e => e.Name.LocalName == "ActionCard" && (string?)e.Attribute("Command") == "{Binding GoToLogEventCommand}");
-        var timeline = elements.FindIndex(e => e.Name.LocalName == "SwipeGestureRecognizer");
 
-        Assert.InRange(logAction, 0, timeline);
+        Assert.Contains(elements, e => e.Name.LocalName == "ActionCard" && (string?)e.Attribute("Command") == "{Binding GoToLogEventCommand}");
+        Assert.DoesNotContain(elements, e => ((string?)e.Attribute("Command"))?.Contains("Timeline.", StringComparison.Ordinal) == true);
+        Assert.DoesNotContain(elements, e => ((string?)e.Attribute("BindableLayout.ItemsSource"))?.Contains("Timeline.", StringComparison.Ordinal) == true);
     }
 
     [Fact]
-    public void StartPage_HeadlineIsTheShownDay()
+    public void DiaryPage_ShowsTheCallReminderAboveTheTimeline()
     {
-        var headline = Assert.Single(Descendants(MainPage), e => (string?)e.Attribute("SemanticProperties.HeadingLevel") == "Level1");
+        var elements = Descendants(DiaryPage).ToList();
+        var reminder = elements.FindIndex(e => (string?)e.Attribute("Text") == "{Binding ContactReminder}");
+        var timeline = elements.FindIndex(e => e.Name.LocalName == "SwipeGestureRecognizer");
+
+        Assert.InRange(reminder, 0, timeline);
+    }
+
+    [Fact]
+    public void DiaryPage_HeadlineIsTheShownDay()
+    {
+        var headline = Assert.Single(Descendants(DiaryPage), e => (string?)e.Attribute("SemanticProperties.HeadingLevel") == "Level1");
 
         Assert.Equal("{Binding Timeline.DayHeadline}", (string?)headline.Attribute("Text"));
     }
 
     [Fact]
-    public void StartPage_HasDayArrowsAroundAProminentTodayButton()
+    public void DiaryPage_HasDayArrowsAroundAProminentTodayButton()
     {
-        var buttons = Descendants(MainPage)
+        var buttons = Descendants(DiaryPage)
             .Where(e => e.Name.LocalName == "Button" && ((string?)e.Attribute("Command"))?.StartsWith("{Binding Timeline.", StringComparison.Ordinal) == true)
             .ToList();
         var commands = buttons.Select(b => (string?)b.Attribute("Command")).ToList();
@@ -43,26 +54,28 @@ public class DiaryMarkupTests
     [Theory]
     [InlineData("Left", "{Binding Timeline.NextDayCommand}")]
     [InlineData("Right", "{Binding Timeline.PreviousDayCommand}")]
-    public void StartPage_SwipesBrowseLikeTheArrows(string direction, string command)
+    public void DiaryPage_SwipesBrowseLikeTheArrows(string direction, string command)
     {
-        var swipe = Assert.Single(Descendants(MainPage), e => e.Name.LocalName == "SwipeGestureRecognizer" && (string?)e.Attribute("Direction") == direction);
+        var swipe = Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "SwipeGestureRecognizer" && (string?)e.Attribute("Direction") == direction);
 
         Assert.Equal(command, (string?)swipe.Attribute("Command"));
     }
 
     [Fact]
-    public void StartPage_PreviewsYesterdayAndOpensItOnTap()
+    public void DiaryPage_PreviewsYesterdayAndOpensItOnTap()
     {
-        var tap = Assert.Single(Descendants(MainPage), e => e.Name.LocalName == "TapGestureRecognizer");
+        var tap = Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "TapGestureRecognizer");
 
         Assert.Equal("{Binding Timeline.ShowYesterdayCommand}", (string?)tap.Attribute("Command"));
-        Assert.Contains(Descendants(MainPage), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Timeline.YesterdayPreview}");
+        Assert.Contains(Descendants(DiaryPage), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Timeline.YesterdayPreview}");
     }
 
-    [Fact]
-    public void StartPage_NoLongerOffersTheOldRecallOrUpcomingAppointments()
+    [Theory]
+    [InlineData(MainPage)]
+    [InlineData(DiaryPage)]
+    public void Pages_NoLongerOfferTheOldRecallOrUpcomingAppointments(string page)
     {
-        var markup = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath(MainPage));
+        var markup = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath(page));
 
         Assert.DoesNotContain("Recall", markup, StringComparison.Ordinal);
         Assert.DoesNotContain("MainUpcomingAppointments", markup, StringComparison.Ordinal);

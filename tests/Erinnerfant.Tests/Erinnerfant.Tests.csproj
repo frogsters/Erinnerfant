@@ -22,6 +22,7 @@
     <Compile Include="..\..\Services\Lists\*.cs" Link="Linked\Services\Lists\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Places\*.cs" Link="Linked\Services\Places\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Proactive\*.cs" Link="Linked\Services\Proactive\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Quiz\*.cs" Link="Linked\Services\Quiz\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Security\*.cs" Link="Linked\Services\Security\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Features\*.cs" Link="Linked\Services\Features\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Calendar\*.cs" Link="Linked\Services\Calendar\%(Filename)%(Extension)" />

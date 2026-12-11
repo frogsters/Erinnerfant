@@ -108,3 +108,45 @@ internal sealed class FakeBluetoothVehicleMonitor : IBluetoothVehicleMonitor
 
     public void Stop() => WatchedAddress = null;
 }
+
+internal sealed class FakePlaceTrackingService : IPlaceTrackingService
+{
+    private readonly Erinnerfant.Models.PlaceTrackingSettings _settings = new();
+
+    public TrackingStatus Status { get; set; } = TrackingStatus.Off;
+
+    public bool IsSupported { get; set; } = true;
+
+    public int SyncCount { get; private set; }
+
+    public event EventHandler<TrackingStatus>? StatusChanged;
+
+    public void RaiseStatus(TrackingStatus status)
+    {
+        Status = status;
+        StatusChanged?.Invoke(this, status);
+    }
+
+    public Task<Erinnerfant.Models.PlaceTrackingSettings> GetSettingsAsync() => Task.FromResult(_settings);
+
+    public Task SetTrackingEnabledAsync(bool enabled)
+    {
+        _settings.IsTrackingEnabled = enabled;
+        RaiseStatus(enabled ? new TrackingStatus(TrackingState.Active, TrackingMode.Moving) : TrackingStatus.Off);
+        return Task.CompletedTask;
+    }
+
+    public Task SetRetentionAsync(Erinnerfant.Models.RawDataRetention retention)
+    {
+        _settings.Retention = retention;
+        return Task.CompletedTask;
+    }
+
+    public Task SyncTrackingAsync()
+    {
+        SyncCount++;
+        return Task.CompletedTask;
+    }
+
+    public Task RecordSampleAsync(Erinnerfant.Models.LocationSample sample) => Task.CompletedTask;
+}

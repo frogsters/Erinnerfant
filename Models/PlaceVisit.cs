@@ -30,4 +30,10 @@ public class PlaceVisit
 
     /// <summary>Gets or sets the departure in UTC.</summary>
     public DateTime DepartedAtUtc { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the admin excluded this record from scoring and proactive evaluation
+    /// (soft exclude, issues #22 and #26); the raw record is kept for audit and can be included again.
+    /// </summary>
+    public bool IsExcludedFromScoring { get; set; }
 }

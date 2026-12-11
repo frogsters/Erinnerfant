@@ -61,7 +61,8 @@ public sealed class PlaceDataPoolSource : IDataPoolSource
                 Duration = duration > TimeSpan.Zero ? duration : null,
                 RelatedPlaceId = place.Id,
                 PlaceIcon = place.Icon,
-                IsVehicleTrip = place.Source == PlaceSource.Vehicle
+                IsVehicleTrip = place.Source == PlaceSource.Vehicle,
+                IsExcludedFromScoring = visit.IsExcludedFromScoring
             });
         }
 

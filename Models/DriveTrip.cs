@@ -28,4 +28,10 @@ public class DriveTrip
 
     /// <summary>Gets or sets the vehicle place, or <c>null</c> if the trip was not in the senior's vehicle.</summary>
     public Guid? VehiclePlaceId { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the admin excluded this record from scoring and proactive evaluation
+    /// (soft exclude, issues #22 and #26); the raw record is kept for audit and can be included again.
+    /// </summary>
+    public bool IsExcludedFromScoring { get; set; }
 }

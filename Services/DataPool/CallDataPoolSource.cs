@@ -73,7 +73,8 @@ public sealed class CallDataPoolSource : IDataPoolSource
                     Duration = call.DurationSeconds > 0 ? TimeSpan.FromSeconds(call.DurationSeconds) : null,
                     RelatedContactId = contact?.Id,
                     RelatedCallId = call.Id,
-                    CallDirection = call.Direction
+                    CallDirection = call.Direction,
+                    IsExcludedFromScoring = call.IsExcludedFromScoring
                 };
             })
             .ToList();

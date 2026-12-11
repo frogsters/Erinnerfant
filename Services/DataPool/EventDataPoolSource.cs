@@ -52,6 +52,7 @@ public sealed class EventDataPoolSource : IDataPoolSource
             HasTimeOfDay = hasTime && local.Date == day,
             Title = evt.Title,
             EventSource = evt.Source,
+            IsExcludedFromScoring = evt.IsExcludedFromScoring,
             RelatedCallId = evt.Source == Models.EventSource.CallLog ? evt.SourceReferenceId : null
         };
     }

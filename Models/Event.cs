@@ -71,4 +71,10 @@ public class Event
 
     /// <summary>Gets or sets the household for later sharing; <c>null</c> while sharing is not used.</summary>
     public Guid? HouseholdId { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the admin excluded this record from scoring and proactive evaluation
+    /// (soft exclude, issues #22 and #26); the raw record is kept for audit and can be included again.
+    /// </summary>
+    public bool IsExcludedFromScoring { get; set; }
 }

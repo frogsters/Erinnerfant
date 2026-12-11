@@ -46,6 +46,12 @@ public class CallRecord
     /// </summary>
     public DateTime? NotifiedAtUtc { get; set; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the admin excluded this call from scoring and proactive evaluation
+    /// (soft exclude, issues #22 and #26); the raw record is kept for audit and can be included again.
+    /// </summary>
+    public bool IsExcludedFromScoring { get; set; }
+
     /// <summary>Gets a value indicating whether the call was entered manually instead of read from the call log.</summary>
     [Ignore]
     public bool IsManual => ExternalCallId is null;

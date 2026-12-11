@@ -68,6 +68,7 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<EmergencySettings>().ConfigureAwait(false);
             await connection.CreateTableAsync<ProactiveCard>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
+            await BackfillScoringExclusionAsync(connection).ConfigureAwait(false);
 
             _logger.LogInformation("Database initialized at {Path}", _options.DatabasePath);
             _connection = connection;
@@ -96,6 +97,24 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
         if (migrated > 0)
         {
             _logger.LogInformation("Assigned the default role to {Count} existing people", migrated);
+        }
+    }
+
+    /// <summary>
+    /// Includes the records stored before the soft-exclude flag existed in scoring; the column added by the table
+    /// migration is <c>NULL</c> for them, which plain SQL comparisons would treat as neither included nor excluded.
+    /// </summary>
+    private async Task BackfillScoringExclusionAsync(SQLiteAsyncConnection connection)
+    {
+        foreach (var table in new[] { nameof(Event), nameof(CallRecord), nameof(PlaceVisit), nameof(DriveTrip) })
+        {
+            var migrated = await connection
+                .ExecuteAsync($"UPDATE {table} SET {nameof(Event.IsExcludedFromScoring)} = 0 WHERE {nameof(Event.IsExcludedFromScoring)} IS NULL")
+                .ConfigureAwait(false);
+            if (migrated > 0)
+            {
+                _logger.LogInformation("Included {Count} existing {Table} records in scoring", migrated, table);
+            }
         }
     }
 

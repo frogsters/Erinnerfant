@@ -53,6 +53,24 @@ public sealed record DataPoolEntry
     /// <summary>Gets a value indicating whether a place entry is a trip with the vehicle instead of a stay.</summary>
     public bool IsVehicleTrip { get; init; }
 
+    /// <summary>
+    /// Gets a value indicating whether the admin excluded the underlying record from scoring and proactive evaluation
+    /// (soft exclude); the entry stays in the pool, e.g. for the diary and audit.
+    /// </summary>
+    public bool IsExcludedFromScoring { get; init; }
+
+    /// <summary>
+    /// Gets the kind of stored record behind the entry, which the admin can exclude from scoring, or <c>null</c> for
+    /// entries without such a record, e.g. appointments of the device calendar.
+    /// </summary>
+    public ScoredRecordKind? RecordKind => Kind switch
+    {
+        DataPoolSourceKind.Event => ScoredRecordKind.Event,
+        DataPoolSourceKind.Call => ScoredRecordKind.Call,
+        DataPoolSourceKind.Place => ScoredRecordKind.PlaceVisit,
+        _ => null
+    };
+
     /// <summary>Gets the local calendar day of the entry.</summary>
     public DateOnly Day => DateOnly.FromDateTime(LocalTime);
 }

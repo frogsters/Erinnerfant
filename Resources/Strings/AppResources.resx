@@ -2165,4 +2165,76 @@
   <data name="TamagotchiGrumpyCapped" xml:space="preserve">
     <value>Höchstens traurig</value>
   </data>
+  <data name="AdminDashboardTitle" xml:space="preserve">
+    <value>Kennzahlen</value>
+  </data>
+  <data name="SettingsTileMetrics" xml:space="preserve">
+    <value>Kennzahlen</value>
+  </data>
+  <data name="SettingsTileMetricsHint" xml:space="preserve">
+    <value>Anrufe, Wege, Tagebuch und Spielzeit als Verlaufskurve</value>
+  </data>
+  <data name="AdminDashboardRangeTitle" xml:space="preserve">
+    <value>Zeitraum</value>
+  </data>
+  <data name="MetricRangeSevenDays" xml:space="preserve">
+    <value>7 Tage</value>
+  </data>
+  <data name="MetricRangeOneMonth" xml:space="preserve">
+    <value>1 Monat</value>
+  </data>
+  <data name="MetricRangeThreeMonths" xml:space="preserve">
+    <value>3 Monate</value>
+  </data>
+  <data name="MetricRangeOneYear" xml:space="preserve">
+    <value>1 Jahr</value>
+  </data>
+  <data name="MetricRangeThreeYears" xml:space="preserve">
+    <value>3 Jahre</value>
+  </data>
+  <data name="AdminDashboardMetricTitle" xml:space="preserve">
+    <value>Kennzahl</value>
+  </data>
+  <data name="MetricCalls" xml:space="preserve">
+    <value>Anrufe mit Kontakten</value>
+  </data>
+  <data name="MetricPlaces" xml:space="preserve">
+    <value>Wege &amp; Orte</value>
+  </data>
+  <data name="MetricDiary" xml:space="preserve">
+    <value>Tagebuch-Einträge</value>
+  </data>
+  <data name="MetricGameMinutes" xml:space="preserve">
+    <value>Spielzeit in Minuten</value>
+  </data>
+  <data name="MetricActivity" xml:space="preserve">
+    <value>Gesamtaktivität in Prozent</value>
+  </data>
+  <data name="AdminDashboardTotalFormat" xml:space="preserve">
+    <value>Summe im Zeitraum: {0}</value>
+  </data>
+  <data name="AdminDashboardAverageFormat" xml:space="preserve">
+    <value>Durchschnitt: {0} pro {1}</value>
+  </data>
+  <data name="AdminDashboardActivityFormat" xml:space="preserve">
+    <value>Durchschnittlich {0} % erfüllt</value>
+  </data>
+  <data name="MetricBucketDay" xml:space="preserve">
+    <value>Tag</value>
+  </data>
+  <data name="MetricBucketWeek" xml:space="preserve">
+    <value>Woche</value>
+  </data>
+  <data name="MetricBucketMonth" xml:space="preserve">
+    <value>Monat</value>
+  </data>
+  <data name="AdminDashboardEmpty" xml:space="preserve">
+    <value>Für diesen Zeitraum gibt es noch keinen Verlauf. Die Kurven füllen sich, sobald Anrufe, Wege, Tagebuch-Einträge oder Spiele erfasst werden.</value>
+  </data>
+  <data name="AdminDashboardHint" xml:space="preserve">
+    <value>Spielergebnisse zählen nie, nur die gespielte Zeit. Vom Admin ausgeschlossene Einträge sind nicht enthalten.</value>
+  </data>
+  <data name="AdminDashboardChartDescriptionFormat" xml:space="preserve">
+    <value>Kurve {0}, {1}: Höchstwert {2}, Durchschnitt {3}</value>
+  </data>
 </root>

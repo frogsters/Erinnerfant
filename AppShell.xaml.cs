@@ -29,6 +29,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.Contacts, typeof(ContactsPage));
         Routing.RegisterRoute(Routes.FeatureSettings, typeof(FeatureSettingsPage));
         Routing.RegisterRoute(Routes.KioskSettings, typeof(KioskSettingsPage));
+        Routing.RegisterRoute(Routes.AdminDashboard, typeof(AdminDashboardPage));
 
         Routing.RegisterRoute(Routes.CreateList, typeof(CreateListPage));
         Routing.RegisterRoute(Routes.ListDetail, typeof(ListDetailPage));

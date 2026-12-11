@@ -10,6 +10,7 @@ public static class AdminRoutes
         Routes.Settings,
         Routes.AppearanceSettings,
         Routes.KioskSettings,
+        Routes.AdminDashboard,
         Routes.Setup,
         Routes.SecuritySettings,
         Routes.PersonEdit,

@@ -29,6 +29,9 @@ public static class Routes
     /// <summary>Sub-page for the optional kiosk mode: screen pinning on start and the home launcher (admin tier, issue #30).</summary>
     public const string KioskSettings = "KioskSettingsPage";
 
+    /// <summary>Sub-page with the curves of the key figures (admin tier, issue #32).</summary>
+    public const string AdminDashboard = "AdminDashboardPage";
+
     /// <summary>Location of the initial setup below the settings start page, for <see cref="INavigationService.GoToAsync"/>.</summary>
     public const string SettingsSetup = Settings + "/" + Setup;
 

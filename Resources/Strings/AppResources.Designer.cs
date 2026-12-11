@@ -6427,5 +6427,222 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("TamagotchiGrumpyCapped", resourceCulture);
             }
         }
+    
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kennzahlen.
+        /// </summary>
+        public static string AdminDashboardTitle {
+            get {
+                return ResourceManager.GetString("AdminDashboardTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kennzahlen.
+        /// </summary>
+        public static string SettingsTileMetrics {
+            get {
+                return ResourceManager.GetString("SettingsTileMetrics", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe, Wege, Tagebuch und Spielzeit als Verlaufskurve.
+        /// </summary>
+        public static string SettingsTileMetricsHint {
+            get {
+                return ResourceManager.GetString("SettingsTileMetricsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeitraum.
+        /// </summary>
+        public static string AdminDashboardRangeTitle {
+            get {
+                return ResourceManager.GetString("AdminDashboardRangeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 7 Tage.
+        /// </summary>
+        public static string MetricRangeSevenDays {
+            get {
+                return ResourceManager.GetString("MetricRangeSevenDays", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Monat.
+        /// </summary>
+        public static string MetricRangeOneMonth {
+            get {
+                return ResourceManager.GetString("MetricRangeOneMonth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 3 Monate.
+        /// </summary>
+        public static string MetricRangeThreeMonths {
+            get {
+                return ResourceManager.GetString("MetricRangeThreeMonths", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Jahr.
+        /// </summary>
+        public static string MetricRangeOneYear {
+            get {
+                return ResourceManager.GetString("MetricRangeOneYear", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 3 Jahre.
+        /// </summary>
+        public static string MetricRangeThreeYears {
+            get {
+                return ResourceManager.GetString("MetricRangeThreeYears", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kennzahl.
+        /// </summary>
+        public static string AdminDashboardMetricTitle {
+            get {
+                return ResourceManager.GetString("AdminDashboardMetricTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe mit Kontakten.
+        /// </summary>
+        public static string MetricCalls {
+            get {
+                return ResourceManager.GetString("MetricCalls", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wege &amp; Orte.
+        /// </summary>
+        public static string MetricPlaces {
+            get {
+                return ResourceManager.GetString("MetricPlaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch-Einträge.
+        /// </summary>
+        public static string MetricDiary {
+            get {
+                return ResourceManager.GetString("MetricDiary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spielzeit in Minuten.
+        /// </summary>
+        public static string MetricGameMinutes {
+            get {
+                return ResourceManager.GetString("MetricGameMinutes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gesamtaktivität in Prozent.
+        /// </summary>
+        public static string MetricActivity {
+            get {
+                return ResourceManager.GetString("MetricActivity", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Summe im Zeitraum: {0}.
+        /// </summary>
+        public static string AdminDashboardTotalFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardTotalFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Durchschnitt: {0} pro {1}.
+        /// </summary>
+        public static string AdminDashboardAverageFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardAverageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Durchschnittlich {0} % erfüllt.
+        /// </summary>
+        public static string AdminDashboardActivityFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardActivityFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tag.
+        /// </summary>
+        public static string MetricBucketDay {
+            get {
+                return ResourceManager.GetString("MetricBucketDay", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Woche.
+        /// </summary>
+        public static string MetricBucketWeek {
+            get {
+                return ResourceManager.GetString("MetricBucketWeek", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Monat.
+        /// </summary>
+        public static string MetricBucketMonth {
+            get {
+                return ResourceManager.GetString("MetricBucketMonth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für diesen Zeitraum gibt es noch keinen Verlauf. Die Kurven füllen sich, sobald Anrufe, Wege, Tagebuch-Einträge oder Spiele erfasst werden..
+        /// </summary>
+        public static string AdminDashboardEmpty {
+            get {
+                return ResourceManager.GetString("AdminDashboardEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spielergebnisse zählen nie, nur die gespielte Zeit. Vom Admin ausgeschlossene Einträge sind nicht enthalten..
+        /// </summary>
+        public static string AdminDashboardHint {
+            get {
+                return ResourceManager.GetString("AdminDashboardHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kurve {0}, {1}: Höchstwert {2}, Durchschnitt {3}.
+        /// </summary>
+        public static string AdminDashboardChartDescriptionFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardChartDescriptionFormat", resourceCulture);
+            }
+        }
     }
 }

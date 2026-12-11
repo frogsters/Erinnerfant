@@ -19,6 +19,7 @@ using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Gamification;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Lists;
+using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Places;
@@ -215,6 +216,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IScoreRepository, ScoreRepository>();
         builder.Services.AddSingleton(new TamagotchiOptions());
         builder.Services.AddSingleton<ITamagotchiService, TamagotchiService>();
+        builder.Services.AddSingleton<IAdminMetricsService, AdminMetricsService>();
         builder.Services.AddSingleton<IQuizHighScoreRepository, QuizHighScoreRepository>();
         builder.Services.AddSingleton<IGameSessionRepository, GameSessionRepository>();
         builder.Services.AddSingleton<IQuizControlRepository, QuizControlRepository>();
@@ -294,6 +296,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<AppearanceSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
+        builder.Services.AddTransient<AdminDashboardViewModel>();
         builder.Services.AddTransient<ListsViewModel>();
         builder.Services.AddTransient<CreateListViewModel>();
         builder.Services.AddTransient<ListDetailViewModel>();
@@ -328,6 +331,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<AppearanceSettingsPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
+        builder.Services.AddTransient<AdminDashboardPage>();
         builder.Services.AddTransient<ListsPage>();
         builder.Services.AddTransient<CreateListPage>();
         builder.Services.AddTransient<ListDetailPage>();

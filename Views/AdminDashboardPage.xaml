@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.AdminDashboardPage"
+             x:DataType="vm:AdminDashboardViewModel"
+             Title="{x:Static strings:AppResources.AdminDashboardTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <!-- The chosen curve with its sum and average (issue #32). -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                     Spacing="{DynamicResource SpacingS}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{Binding TotalText}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding AverageText}" />
+                    <controls:MetricLineChartView HeightRequest="220"
+                                                  Points="{Binding Points}"
+                                                  LineColor="{DynamicResource Primary}"
+                                                  AxisColor="{DynamicResource SurfaceStroke}"
+                                                  TextColor="{DynamicResource TextSecondary}"
+                                                  IsVisible="{Binding HasData}"
+                                                  SemanticProperties.Description="{Binding ChartDescription}" />
+                    <Label Text="{x:Static strings:AppResources.AdminDashboardEmpty}"
+                           IsVisible="{Binding IsEmpty}" />
+                    <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                       IsVisible="{Binding IsBusy}"
+                                       Color="{DynamicResource Primary}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.AdminDashboardHint}" />
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding RangeGroup.Title}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding RangeGroup.Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding MetricGroup.Title}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding MetricGroup.Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

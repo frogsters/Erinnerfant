@@ -18,21 +18,6 @@ public sealed class DatabaseService : IDatabaseService
     }
 
     /// <inheritdoc />
-    public async Task<Person?> GetPrimaryPersonAsync()
-    {
-        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
-        return await db.Table<Person>().Where(p => p.IsPrimaryUser).FirstOrDefaultAsync().ConfigureAwait(false);
-    }
-
-    /// <inheritdoc />
-    public async Task SavePersonAsync(Person person)
-    {
-        ArgumentNullException.ThrowIfNull(person);
-        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
-        await db.InsertOrReplaceAsync(person).ConfigureAwait(false);
-    }
-
-    /// <inheritdoc />
     public async Task SaveEventAsync(Event evt)
     {
         ArgumentNullException.ThrowIfNull(evt);

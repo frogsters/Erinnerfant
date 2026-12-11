@@ -17,6 +17,7 @@ public partial class LogEventViewModel : ViewModelBase
     private static readonly TimeSpan SavedConfirmationDelay = TimeSpan.FromSeconds(1.5);
 
     private readonly IDatabaseService _database;
+    private readonly IPersonRepository _people;
     private readonly IRecallService _recallService;
     private readonly INavigationService _navigation;
     private bool _capturedByVoice;
@@ -32,6 +33,7 @@ public partial class LogEventViewModel : ViewModelBase
     /// </summary>
     public LogEventViewModel(
         IDatabaseService database,
+        IPersonRepository people,
         IRecallService recallService,
         VoiceInputViewModel voice,
         INavigationService navigation,
@@ -39,6 +41,7 @@ public partial class LogEventViewModel : ViewModelBase
         : base(logger)
     {
         _database = database;
+        _people = people;
         _recallService = recallService;
         _navigation = navigation;
         Voice = voice;
@@ -56,7 +59,7 @@ public partial class LogEventViewModel : ViewModelBase
             return;
         }
 
-        var person = await _database.GetPrimaryPersonAsync();
+        var person = await _people.GetPrimaryPersonAsync();
         if (person is null)
         {
             ErrorMessage = AppResources.LogEventSetupRequired;

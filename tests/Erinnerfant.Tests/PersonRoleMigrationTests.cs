@@ -26,7 +26,7 @@ public sealed class PersonRoleMigrationTests
             var provider = new SqliteConnectionProvider(new DatabaseOptions(path), NullLogger<SqliteConnectionProvider>.Instance);
             await using (provider)
             {
-                var person = await new DatabaseService(provider).GetPrimaryPersonAsync();
+                var person = await new PersonRepository(provider).GetPrimaryPersonAsync();
 
                 Assert.NotNull(person);
                 Assert.Equal(personId, person.Id);
@@ -50,9 +50,9 @@ public sealed class PersonRoleMigrationTests
         await using var db = new TestDatabase();
         var person = new Person { Id = Guid.NewGuid(), Name = "Anna", IsPrimaryUser = true, Role = PersonRole.Admin };
 
-        await db.Database.SavePersonAsync(person);
+        await db.People.SavePersonAsync(person);
 
-        Assert.Equal(PersonRole.Admin, (await db.Database.GetPrimaryPersonAsync())?.Role);
+        Assert.Equal(PersonRole.Admin, (await db.People.GetPrimaryPersonAsync())?.Role);
     }
 
     [Fact]

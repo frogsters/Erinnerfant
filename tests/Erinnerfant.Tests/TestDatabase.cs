@@ -16,6 +16,7 @@ internal sealed class TestDatabase : IAsyncDisposable
         _provider = new SqliteConnectionProvider(new DatabaseOptions(_path), NullLogger<SqliteConnectionProvider>.Instance);
         Lists = new ListRepository(_provider);
         Database = new DatabaseService(_provider);
+        People = new PersonRepository(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -23,6 +24,8 @@ internal sealed class TestDatabase : IAsyncDisposable
     public ListRepository Lists { get; }
 
     public DatabaseService Database { get; }
+
+    public PersonRepository People { get; }
 
     public async ValueTask DisposeAsync()
     {

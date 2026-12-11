@@ -16,7 +16,7 @@ public partial class MainViewModel : ViewModelBase
 {
     private const int UpcomingDays = 3;
 
-    private readonly IDatabaseService _database;
+    private readonly IPersonRepository _people;
     private readonly ICalendarService _calendarService;
     private readonly INavigationService _navigation;
     private bool _setupOffered;
@@ -35,13 +35,13 @@ public partial class MainViewModel : ViewModelBase
     /// Initializes a new instance of the <see cref="MainViewModel"/> class.
     /// </summary>
     public MainViewModel(
-        IDatabaseService database,
+        IPersonRepository people,
         ICalendarService calendarService,
         INavigationService navigation,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
-        _database = database;
+        _people = people;
         _calendarService = calendarService;
         _navigation = navigation;
     }
@@ -55,7 +55,7 @@ public partial class MainViewModel : ViewModelBase
     {
         TodayDate = DateTime.Now.ToString(AppResources.MainDateFormat);
 
-        var person = await _database.GetPrimaryPersonAsync();
+        var person = await _people.GetPrimaryPersonAsync();
         Greeting = person is null
             ? AppResources.MainGreeting
             : string.Format(AppResources.MainGreetingWithName, person.Name);

@@ -17,6 +17,7 @@ public sealed class ListService : IListService
 {
     private readonly IListRepository _repository;
     private readonly IDatabaseService _database;
+    private readonly IPersonRepository _people;
     private readonly IRecallService _recallService;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ListService> _logger;
@@ -27,12 +28,14 @@ public sealed class ListService : IListService
     public ListService(
         IListRepository repository,
         IDatabaseService database,
+        IPersonRepository people,
         IRecallService recallService,
         TimeProvider timeProvider,
         ILogger<ListService> logger)
     {
         _repository = repository;
         _database = database;
+        _people = people;
         _recallService = recallService;
         _timeProvider = timeProvider;
         _logger = logger;
@@ -202,7 +205,7 @@ public sealed class ListService : IListService
 
     private async Task<Guid> GetCurrentPersonIdAsync()
     {
-        var person = await _database.GetPrimaryPersonAsync();
+        var person = await _people.GetPrimaryPersonAsync();
         return person?.Id ?? Guid.Empty;
     }
 }

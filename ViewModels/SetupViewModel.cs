@@ -13,7 +13,7 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class SetupViewModel : ViewModelBase
 {
-    private readonly IDatabaseService _database;
+    private readonly IPersonRepository _people;
     private readonly INavigationService _navigation;
 
     [ObservableProperty]
@@ -26,12 +26,12 @@ public partial class SetupViewModel : ViewModelBase
     /// Initializes a new instance of the <see cref="SetupViewModel"/> class.
     /// </summary>
     public SetupViewModel(
-        IDatabaseService database,
+        IPersonRepository people,
         INavigationService navigation,
         ILogger<SetupViewModel> logger)
         : base(logger)
     {
-        _database = database;
+        _people = people;
         _navigation = navigation;
     }
 
@@ -39,7 +39,7 @@ public partial class SetupViewModel : ViewModelBase
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        var person = await _database.GetPrimaryPersonAsync();
+        var person = await _people.GetPrimaryPersonAsync();
         if (person is not null)
         {
             UserName = person.Name;
@@ -55,14 +55,14 @@ public partial class SetupViewModel : ViewModelBase
             return;
         }
 
-        var person = await _database.GetPrimaryPersonAsync() ?? new Person
+        var person = await _people.GetPrimaryPersonAsync() ?? new Person
         {
             Id = Guid.NewGuid(),
             IsPrimaryUser = true
         };
         person.Name = UserName.Trim();
 
-        await _database.SavePersonAsync(person);
+        await _people.SavePersonAsync(person);
         await _navigation.GoToAsync(Routes.Main);
     });
 }

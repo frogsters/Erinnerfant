@@ -16,7 +16,7 @@ public sealed class ListServiceTests : IAsyncLifetime
     public ListServiceTests()
     {
         var recall = new RecallService(_db.Database, new RecallScheduler(), _time, NullLogger<RecallService>.Instance);
-        _service = new ListService(_db.Lists, _db.Database, recall, _time, NullLogger<ListService>.Instance);
+        _service = new ListService(_db.Lists, _db.Database, _db.People, recall, _time, NullLogger<ListService>.Instance);
     }
 
     public Task InitializeAsync() => Task.CompletedTask;
@@ -266,7 +266,7 @@ public sealed class ListServiceTests : IAsyncLifetime
     private async Task<Person> AddPrimaryPersonAsync()
     {
         var person = new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true };
-        await _db.Database.SavePersonAsync(person);
+        await _db.People.SavePersonAsync(person);
         return person;
     }
 }

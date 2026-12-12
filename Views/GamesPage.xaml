@@ -15,6 +15,35 @@
 
         <ScrollView Style="{StaticResource PageScrollView}">
             <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <!-- "Überrasch mich" leads the page across the full width of both tile columns. -->
+                <Border x:Name="SurpriseTile"
+                        Style="{StaticResource CardBorder}"
+                        Padding="0"
+                        StrokeShape="RoundRectangle 28"
+                        StrokeThickness="4"
+                        Stroke="#EC407A"
+                        SemanticProperties.Description="{Binding SurpriseAccessibleText}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding SurpriseCommand}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="96,*">
+                        <Image Source="{Binding SurpriseImageFile}"
+                               Aspect="AspectFill"
+                               HeightRequest="96"
+                               AutomationProperties.IsInAccessibleTree="False" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             Padding="{DynamicResource CardPadding}"
+                                             VerticalOptions="Center"
+                                             InputTransparent="True"
+                                             AutomationProperties.IsInAccessibleTree="False">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   Text="{x:Static strings:AppResources.GamesSurpriseTitle}" />
+                            <Label Style="{StaticResource CardDetailLabel}"
+                                   Text="{x:Static strings:AppResources.GamesSurpriseSubtitle}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
                 <Border Style="{StaticResource CardBorder}" Opacity="0.94">
                     <Label Style="{StaticResource SubheadlineLabel}"
                            Text="{x:Static strings:AppResources.GamesIntro}" />
@@ -82,33 +111,6 @@
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </Grid>
-
-                <Border Style="{StaticResource CardBorder}"
-                        Padding="0"
-                        StrokeShape="RoundRectangle 28"
-                        StrokeThickness="4"
-                        Stroke="#EC407A"
-                        SemanticProperties.Description="{Binding SurpriseAccessibleText}">
-                    <Border.GestureRecognizers>
-                        <TapGestureRecognizer Command="{Binding SurpriseCommand}" />
-                    </Border.GestureRecognizers>
-                    <Grid ColumnDefinitions="120,*">
-                        <Image Source="{Binding SurpriseImageFile}"
-                               Aspect="AspectFill"
-                               HeightRequest="120"
-                               AutomationProperties.IsInAccessibleTree="False" />
-                        <VerticalStackLayout Grid.Column="1"
-                                             Padding="{DynamicResource CardPadding}"
-                                             VerticalOptions="Center"
-                                             InputTransparent="True"
-                                             AutomationProperties.IsInAccessibleTree="False">
-                            <Label Style="{StaticResource SubheadlineLabel}"
-                                   Text="{x:Static strings:AppResources.GamesSurpriseTitle}" />
-                            <Label Style="{StaticResource CardDetailLabel}"
-                                   Text="{x:Static strings:AppResources.GamesSurpriseSubtitle}" />
-                        </VerticalStackLayout>
-                    </Grid>
-                </Border>
             </VerticalStackLayout>
         </ScrollView>
     </Grid>

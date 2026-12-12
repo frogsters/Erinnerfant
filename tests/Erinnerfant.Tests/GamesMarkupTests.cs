@@ -186,6 +186,20 @@ public class GamesMarkupTests
         Assert.All(tiles, t => Assert.Equal("{StaticResource SettingsTileMinHeight}", (string?)t.Attribute("MinimumHeightRequest")));
     }
 
+    [Fact]
+    public void GamesPage_PutsSurpriseMeAcrossBothColumnsAboveTheGameTiles()
+    {
+        var page = Assert.Single(Content("GamesPage.xaml").Descendants(), e => e.Name.LocalName == "VerticalStackLayout" && (string?)e.Attribute("Style") == "{StaticResource PageLayout}");
+        var children = page.Elements().ToList();
+        var surprise = children[0];
+        var tiles = children.FindIndex(e => (string?)e.Attribute(X + "Name") == "GameTiles");
+
+        Assert.Equal("SurpriseTile", (string?)surprise.Attribute(X + "Name"));
+        Assert.Equal("{Binding SurpriseCommand}", (string?)surprise.Descendants().Single(e => e.Name.LocalName == "TapGestureRecognizer").Attribute("Command"));
+        Assert.Null(surprise.Attribute("HorizontalOptions"));
+        Assert.True(tiles > 0);
+    }
+
     private static XElement Content(string page) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements()
             .First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));

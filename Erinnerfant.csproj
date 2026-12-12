@@ -15,8 +15,8 @@
 
     <ApplicationTitle>Erinnerfant</ApplicationTitle>
     <ApplicationId>at.erinnerfant.app</ApplicationId>
-    <ApplicationDisplayVersion>1.19.5</ApplicationDisplayVersion>
-    <ApplicationVersion>30</ApplicationVersion>
+    <ApplicationDisplayVersion>1.20.0</ApplicationDisplayVersion>
+    <ApplicationVersion>31</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>

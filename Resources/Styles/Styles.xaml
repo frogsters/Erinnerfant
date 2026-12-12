@@ -604,6 +604,41 @@
     </DataTemplate>
 
     <!--
+        One segment of a single-row choice (3 to 5 options, admin settings only): equal width, a tap target of at least 48,
+        the compact caption on screen and the full name for screen readers.
+    -->
+    <DataTemplate x:Key="ChoiceSegmentTemplate" x:DataType="vm:ChoiceOptionViewModel">
+        <Border Style="{StaticResource OptionBorder}"
+                FlexLayout.Grow="1"
+                FlexLayout.Basis="0"
+                Margin="2,0"
+                Padding="2"
+                StrokeShape="RoundRectangle 12"
+                SemanticProperties.Description="{Binding AccessibleName}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SelectCommand}" />
+            </Border.GestureRecognizers>
+            <Border.Triggers>
+                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                </DataTrigger>
+            </Border.Triggers>
+            <Label Style="{StaticResource CardTitleLabel}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   LineBreakMode="NoWrap"
+                   Text="{Binding ShortTitle}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </Border>
+    </DataTemplate>
+
+    <!--
         Start page of issue #29: the full-bleed header in the app color, the help strip flush beneath it, frameless
         contact avatars, place tiles with subtle pictures and the context menu anchored beneath the tapped item.
     -->

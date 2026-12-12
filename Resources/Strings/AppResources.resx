@@ -2852,4 +2852,52 @@
   <data name="DashboardListQuickAddButton" xml:space="preserve">
     <value>Hinzufügen</value>
   </data>
+  <data name="ThemeSystemShort" xml:space="preserve">
+    <value>Gerät</value>
+  </data>
+  <data name="ContrastSystemShort" xml:space="preserve">
+    <value>Gerät</value>
+  </data>
+  <data name="TextScaleExtraSmallShort" xml:space="preserve">
+    <value>XS</value>
+  </data>
+  <data name="TextScaleSmallShort" xml:space="preserve">
+    <value>S</value>
+  </data>
+  <data name="TextScaleNormalShort" xml:space="preserve">
+    <value>M</value>
+  </data>
+  <data name="TextScaleLargeShort" xml:space="preserve">
+    <value>L</value>
+  </data>
+  <data name="TextScaleExtraLargeShort" xml:space="preserve">
+    <value>XL</value>
+  </data>
+  <data name="HelpButtonProminentShort" xml:space="preserve">
+    <value>Auffällig</value>
+  </data>
+  <data name="HelpButtonCompactShort" xml:space="preserve">
+    <value>Dezent</value>
+  </data>
+  <data name="HelpButtonHiddenShort" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="CallReminderChannelBothShort" xml:space="preserve">
+    <value>Beides</value>
+  </data>
+  <data name="CallReminderChannelNotificationShort" xml:space="preserve">
+    <value>Meldung</value>
+  </data>
+  <data name="CallReminderChannelCardShort" xml:space="preserve">
+    <value>Karte</value>
+  </data>
+  <data name="SettingsSecondsShortFormat" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="SettingsMinutesShortFormat" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="PhotoSettingsPoolSizeShortFormat" xml:space="preserve">
+    <value>{0}</value>
+  </data>
 </root>

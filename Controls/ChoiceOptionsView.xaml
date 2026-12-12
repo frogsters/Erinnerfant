@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.ChoiceOptionsView"
+             x:DataType="vm:ChoiceGroupViewModel">
+
+    <ContentView.Content>
+        <Grid>
+            <!-- The default: one full-width option per line. -->
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 IsVisible="{Binding UsesVerticalList}"
+                                 BindableLayout.ItemsSource="{Binding Options}"
+                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+
+            <!-- Admin settings with 3 to 5 options: all options side by side in a single row. -->
+            <FlexLayout Direction="Row"
+                        Wrap="NoWrap"
+                        IsVisible="{Binding UsesSegmentedRow}"
+                        BindableLayout.ItemsSource="{Binding Options}"
+                        BindableLayout.ItemTemplate="{StaticResource ChoiceSegmentTemplate}" />
+        </Grid>
+    </ContentView.Content>
+</ContentView>

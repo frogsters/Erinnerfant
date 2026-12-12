@@ -54,12 +54,13 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
             AppResources.CallReminderChannelTitle,
             current.CallNoteReminderChannel,
             [
-                new Choice(AppResources.CallReminderChannelBoth, CallNoteReminderChannel.Both),
-                new Choice(AppResources.CallReminderChannelNotification, CallNoteReminderChannel.AndroidNotificationOnly),
-                new Choice(AppResources.CallReminderChannelCard, CallNoteReminderChannel.DashboardCardOnly)
+                new Choice(AppResources.CallReminderChannelBoth, CallNoteReminderChannel.Both, ShortTitle: AppResources.CallReminderChannelBothShort),
+                new Choice(AppResources.CallReminderChannelNotification, CallNoteReminderChannel.AndroidNotificationOnly, ShortTitle: AppResources.CallReminderChannelNotificationShort),
+                new Choice(AppResources.CallReminderChannelCard, CallNoteReminderChannel.DashboardCardOnly, ShortTitle: AppResources.CallReminderChannelCardShort)
             ],
             value => Save(s => s with { CallNoteReminderChannel = (CallNoteReminderChannel)value }),
-            AppResources.CallReminderChannelHint);
+            AppResources.CallReminderChannelHint,
+            preferSegmentedRow: true);
         DemoGroup = new ChoiceGroupViewModel(
             AppResources.DemoModeTitle,
             current.DemoMode,
@@ -82,6 +83,7 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
                 current.MinimumCallSeconds,
                 CallSeconds,
                 AppResources.SettingsSecondsFormat,
+                AppResources.SettingsSecondsShortFormat,
                 seconds => seconds,
                 (s, value) => s with { MinimumCallSeconds = value },
                 AppResources.SettingsMinimumCallHint),
@@ -90,6 +92,7 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
                 current.MinimumTripMinutes,
                 TripMinutes,
                 AppResources.SettingsMinutesFormat,
+                AppResources.SettingsMinutesShortFormat,
                 minutes => minutes,
                 (s, value) => s with { MinimumTripMinutes = value },
                 AppResources.SettingsMinimumTripHint),
@@ -97,6 +100,7 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
                 AppResources.SettingsMinimumTripDistanceTitle,
                 current.MinimumTripMeters,
                 TripMeters,
+                AppResources.SettingsKilometersFormat,
                 AppResources.SettingsKilometersFormat,
                 meters => meters / 1000.0,
                 (s, value) => s with { MinimumTripMeters = value })
@@ -211,19 +215,26 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         RefreshBatteryStatus();
     });
 
-    /// <summary>Builds a choice group; a stored value outside the presets stays selectable.</summary>
+    /// <summary>
+    /// Builds a choice group of numbers; a stored value outside the presets stays selectable. The group is a segmented
+    /// row while it has 3 to 5 options, so that extra value can turn it back into a list.
+    /// </summary>
     private ChoiceGroupViewModel Group(
         string title,
         int current,
         int[] presets,
         string format,
+        string shortFormat,
         Func<int, double> toDisplay,
         Func<AppSettings, int, AppSettings> change,
         string? hint = null)
     {
         var values = presets.Contains(current) ? presets : presets.Append(current).Order().ToArray();
-        var choices = values.Select(v => new Choice(string.Format(CultureInfo.CurrentCulture, format, toDisplay(v)), v));
-        return new ChoiceGroupViewModel(title, current, choices, value => Save(s => change(s, (int)value)), hint);
+        var choices = values.Select(v => new Choice(
+            string.Format(CultureInfo.CurrentCulture, format, toDisplay(v)),
+            v,
+            ShortTitle: string.Format(CultureInfo.CurrentCulture, shortFormat, toDisplay(v))));
+        return new ChoiceGroupViewModel(title, current, choices, value => Save(s => change(s, (int)value)), hint, preferSegmentedRow: true);
     }
 
     private void Save(Func<AppSettings, AppSettings> change)

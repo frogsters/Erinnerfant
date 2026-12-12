@@ -17,6 +17,7 @@ public class AdminDashboardMarkupTests
         Assert.Equal("Row", (string?)selector.Attribute("Direction"));
         Assert.Equal("NoWrap", (string?)selector.Attribute("Wrap"));
         Assert.Equal("{Binding RangeGroup.Options}", (string?)selector.Attribute("BindableLayout.ItemsSource"));
+        Assert.Equal("{StaticResource ChoiceSegmentTemplate}", (string?)selector.Attribute("BindableLayout.ItemTemplate"));
         Assert.Same(chart.Parent, selector.Parent);
         Assert.Same(chart, selector.ElementsAfterSelf().First());
     }
@@ -32,7 +33,7 @@ public class AdminDashboardMarkupTests
     [Fact]
     public void PeriodSegments_ShareTheRowEquallyAndKeepATapTargetAndTheFullNameForScreenReaders()
     {
-        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Page)).Root!;
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Root!;
         var segment = Assert.Single(root.Descendants(), e => e.Name.LocalName == "Border" && (string?)e.Attribute("FlexLayout.Grow") is not null);
 
         Assert.Equal("1", (string?)segment.Attribute("FlexLayout.Grow"));

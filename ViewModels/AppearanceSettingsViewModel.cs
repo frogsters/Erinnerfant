@@ -42,21 +42,23 @@ public class AppearanceSettingsViewModel : ViewModelBase
                 current.Theme,
                 new Choice[]
                 {
-                    new(AppResources.ThemeSystem, ThemeMode.System),
+                    new(AppResources.ThemeSystem, ThemeMode.System, ShortTitle: AppResources.ThemeSystemShort),
                     new(AppResources.ThemeLight, ThemeMode.Light),
                     new(AppResources.ThemeDark, ThemeMode.Dark)
                 },
-                value => Save(s => s with { Theme = (ThemeMode)value })),
+                value => Save(s => s with { Theme = (ThemeMode)value }),
+                preferSegmentedRow: true),
             new(
                 AppResources.SettingsContrastTitle,
                 current.Contrast,
                 new Choice[]
                 {
-                    new(AppResources.ContrastSystem, ContrastMode.System),
+                    new(AppResources.ContrastSystem, ContrastMode.System, ShortTitle: AppResources.ContrastSystemShort),
                     new(AppResources.ContrastNormal, ContrastMode.Normal),
                     new(AppResources.ContrastHigh, ContrastMode.High)
                 },
-                value => Save(s => s with { Contrast = (ContrastMode)value })),
+                value => Save(s => s with { Contrast = (ContrastMode)value }),
+                preferSegmentedRow: true),
             new(
                 AppResources.SettingsSimpleViewTitle,
                 current.SimpleView,
@@ -89,13 +91,14 @@ public class AppearanceSettingsViewModel : ViewModelBase
             current.TextScale,
             new Choice[]
             {
-                new(AppResources.TextScaleExtraSmall, TextScale.ExtraSmall),
-                new(AppResources.TextScaleSmall, TextScale.Small),
-                new(AppResources.TextScaleNormal, TextScale.Normal),
-                new(AppResources.TextScaleLarge, TextScale.Large),
-                new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge)
+                new(AppResources.TextScaleExtraSmall, TextScale.ExtraSmall, ShortTitle: AppResources.TextScaleExtraSmallShort),
+                new(AppResources.TextScaleSmall, TextScale.Small, ShortTitle: AppResources.TextScaleSmallShort),
+                new(AppResources.TextScaleNormal, TextScale.Normal, ShortTitle: AppResources.TextScaleNormalShort),
+                new(AppResources.TextScaleLarge, TextScale.Large, ShortTitle: AppResources.TextScaleLargeShort),
+                new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge, ShortTitle: AppResources.TextScaleExtraLargeShort)
             },
-            value => Save(s => s with { TextScale = (TextScale)value })));
+            value => Save(s => s with { TextScale = (TextScale)value }),
+            preferSegmentedRow: true));
 
         groups.Add(new(
             AppResources.SettingsCardToneTitle,
@@ -113,12 +116,13 @@ public class AppearanceSettingsViewModel : ViewModelBase
             current.HelpButtonStyle,
             new Choice[]
             {
-                new(AppResources.HelpButtonProminent, HelpButtonStyle.Prominent),
-                new(AppResources.HelpButtonCompact, HelpButtonStyle.Compact),
-                new(AppResources.HelpButtonHidden, HelpButtonStyle.Hidden)
+                new(AppResources.HelpButtonProminent, HelpButtonStyle.Prominent, ShortTitle: AppResources.HelpButtonProminentShort),
+                new(AppResources.HelpButtonCompact, HelpButtonStyle.Compact, ShortTitle: AppResources.HelpButtonCompactShort),
+                new(AppResources.HelpButtonHidden, HelpButtonStyle.Hidden, ShortTitle: AppResources.HelpButtonHiddenShort)
             },
             value => Save(s => s with { HelpButtonStyle = (HelpButtonStyle)value }),
-            AppResources.SettingsHelpButtonHint));
+            AppResources.SettingsHelpButtonHint,
+            preferSegmentedRow: true));
 
         groups.Add(new(
             AppResources.SettingsTamagotchiTitle,

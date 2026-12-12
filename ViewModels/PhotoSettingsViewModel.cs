@@ -56,9 +56,10 @@ public partial class PhotoSettingsViewModel : AdminViewModelBase
         PoolSizeGroup = new(
             AppResources.PhotoSettingsPoolSizeTitle,
             settings.Current.PhotoPoolSize,
-            PhotoPoolSize.Presets.Select(size => new Choice(PoolSizeTitle(size), size)),
+            PhotoPoolSize.Presets.Select(size => new Choice(PoolSizeTitle(size), size, ShortTitle: PoolSizeShortTitle(size))),
             value => Save(s => s with { PhotoPoolSize = (int)value }),
-            AppResources.PhotoSettingsPoolSizeHint);
+            AppResources.PhotoSettingsPoolSizeHint,
+            preferSegmentedRow: true);
         galleryGroup = CreateGalleryGroup();
     }
 
@@ -127,6 +128,10 @@ public partial class PhotoSettingsViewModel : AdminViewModelBase
     private static string PoolSizeTitle(int size) => size == PhotoPoolSize.All
         ? AppResources.PhotoSettingsPoolSizeAll
         : string.Format(CultureInfo.CurrentCulture, AppResources.PhotoSettingsPoolSizeFormat, size);
+
+    private static string PoolSizeShortTitle(int size) => size == PhotoPoolSize.All
+        ? AppResources.PhotoSettingsPoolSizeAll
+        : string.Format(CultureInfo.CurrentCulture, AppResources.PhotoSettingsPoolSizeShortFormat, size);
 
     private ChoiceGroupViewModel CreateGalleryGroup() => new(
         AppResources.PhotoSettingsGalleryTitle,

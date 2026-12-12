@@ -8488,5 +8488,149 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DashboardListQuickAddButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gerät.
+        /// </summary>
+        public static string ThemeSystemShort {
+            get {
+                return ResourceManager.GetString("ThemeSystemShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gerät.
+        /// </summary>
+        public static string ContrastSystemShort {
+            get {
+                return ResourceManager.GetString("ContrastSystemShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to XS.
+        /// </summary>
+        public static string TextScaleExtraSmallShort {
+            get {
+                return ResourceManager.GetString("TextScaleExtraSmallShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to S.
+        /// </summary>
+        public static string TextScaleSmallShort {
+            get {
+                return ResourceManager.GetString("TextScaleSmallShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to M.
+        /// </summary>
+        public static string TextScaleNormalShort {
+            get {
+                return ResourceManager.GetString("TextScaleNormalShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to L.
+        /// </summary>
+        public static string TextScaleLargeShort {
+            get {
+                return ResourceManager.GetString("TextScaleLargeShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to XL.
+        /// </summary>
+        public static string TextScaleExtraLargeShort {
+            get {
+                return ResourceManager.GetString("TextScaleExtraLargeShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auffällig.
+        /// </summary>
+        public static string HelpButtonProminentShort {
+            get {
+                return ResourceManager.GetString("HelpButtonProminentShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dezent.
+        /// </summary>
+        public static string HelpButtonCompactShort {
+            get {
+                return ResourceManager.GetString("HelpButtonCompactShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus.
+        /// </summary>
+        public static string HelpButtonHiddenShort {
+            get {
+                return ResourceManager.GetString("HelpButtonHiddenShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beides.
+        /// </summary>
+        public static string CallReminderChannelBothShort {
+            get {
+                return ResourceManager.GetString("CallReminderChannelBothShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Meldung.
+        /// </summary>
+        public static string CallReminderChannelNotificationShort {
+            get {
+                return ResourceManager.GetString("CallReminderChannelNotificationShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Karte.
+        /// </summary>
+        public static string CallReminderChannelCardShort {
+            get {
+                return ResourceManager.GetString("CallReminderChannelCardShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} s.
+        /// </summary>
+        public static string SettingsSecondsShortFormat {
+            get {
+                return ResourceManager.GetString("SettingsSecondsShortFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} min.
+        /// </summary>
+        public static string SettingsMinutesShortFormat {
+            get {
+                return ResourceManager.GetString("SettingsMinutesShortFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string PhotoSettingsPoolSizeShortFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsPoolSizeShortFormat", resourceCulture);
+            }
+        }
     }
 }

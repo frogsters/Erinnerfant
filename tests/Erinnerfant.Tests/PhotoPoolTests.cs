@@ -460,6 +460,17 @@ public class PhotoPoolTests
     private PuzzlePhotoSource PuzzleSource(double random) =>
         new([new UserPhotoPoolPuzzleProvider(Pool())], new FixedRandomProvider(random), NullLogger<PuzzlePhotoSource>.Instance);
 
+    [Fact]
+    public void PoolSizeChoice_IsASegmentedRowWithShortLabelsAndTheGalleryChoiceStaysAList()
+    {
+        var viewModel = SettingsViewModel(new FakePhotoPicker(), new FakeGalleryPermission());
+
+        Assert.True(viewModel.PoolSizeGroup.UsesSegmentedRow);
+        Assert.Equal(["10", "20", "50", "Alle"], viewModel.PoolSizeGroup.Options.Select(o => o.ShortTitle));
+        Assert.Equal(["10 Fotos", "20 Fotos", "50 Fotos", "Alle"], viewModel.PoolSizeGroup.Options.Select(o => o.Title));
+        Assert.True(viewModel.GalleryGroup.UsesVerticalList);
+    }
+
     private PhotoSettingsViewModel SettingsViewModel(FakePhotoPicker picker, FakeGalleryPermission permission)
     {
         var folder = Path.Combine(Path.GetTempPath(), "erinnerfant-photos-" + Guid.NewGuid().ToString("N"));

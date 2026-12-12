@@ -29,3 +29,7 @@ public sealed class PlaceWidgetRow(PlaceTileViewModel left, PlaceTileViewModel? 
 /// <summary>A grid row of open list widgets.</summary>
 public sealed class ListWidgetRow(DashboardListWidgetViewModel left, DashboardListWidgetViewModel? right)
     : DashboardWidgetRow<DashboardListWidgetViewModel>(left, right);
+
+/// <summary>A grid row of quick-launch app tiles (issue #38).</summary>
+public sealed class AppWidgetRow(DashboardAppTileViewModel left, DashboardAppTileViewModel? right)
+    : DashboardWidgetRow<DashboardAppTileViewModel>(left, right);

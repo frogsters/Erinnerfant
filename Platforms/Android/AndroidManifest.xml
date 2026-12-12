@@ -41,6 +41,11 @@
 			<action android:name="android.intent.action.MAIN" />
 			<category android:name="android.intent.category.HOME" />
 		</intent>
+		<!-- Launcher apps for the quick-launch tiles (issue #38): visible on Android 11+ without QUERY_ALL_PACKAGES. -->
+		<intent>
+			<action android:name="android.intent.action.MAIN" />
+			<category android:name="android.intent.category.LAUNCHER" />
+		</intent>
 		<intent>
 			<action android:name="android.speech.RecognitionService" />
 		</intent>

@@ -1,0 +1,538 @@
+using System.Xml.Linq;
+using Erinnerfant.Models;
+using Erinnerfant.Services;
+using Erinnerfant.Services.Apps;
+using Erinnerfant.Services.Kiosk;
+using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
+using Erinnerfant.ViewModels;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>
+/// Quick-launch apps of the start page (issue #38): stored order, kiosk-aware launching (issue #30), the tiles and the
+/// app drawer of the start page, and the admin settings in the fixed "Sehr klein" size (issue #23).
+/// </summary>
+public sealed class QuickLaunchTests
+{
+    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
+    private static readonly InstalledAppInfo WhatsApp = new("com.whatsapp", "WhatsApp", "/cache/app-icons/com.whatsapp.png");
+    private static readonly InstalledAppInfo Camera = new("com.sec.android.app.camera", "Kamera");
+    private static readonly InstalledAppInfo Gallery = new("com.sec.android.gallery3d", "Galerie");
+    private static readonly InstalledAppInfo Phone = new("com.samsung.android.dialer", "Telefon");
+    private static readonly InstalledAppInfo Radio = new("de.radio.android", "radio.de");
+
+    private readonly FakeQuickLaunchAppSettingsService _quickLaunch = new();
+    private readonly FakeSettingsService _settings = new();
+    private readonly FakeInstalledAppCatalog _catalog = new(WhatsApp, Camera, Gallery, Phone, Radio);
+    private readonly FakeExternalAppLauncher _launcher = new();
+    private readonly FakeKioskService _kiosk = new();
+    private readonly FakeAdminSession _session = new();
+
+    // Settings storage
+
+    [Fact]
+    public void Storage_WithoutStoredValue_ChoosesNoApps()
+    {
+        Assert.Empty(QuickLaunchAppSettingsStorage.FromStoredValue(null, NullLogger.Instance));
+        Assert.Empty(QuickLaunchAppSettingsStorage.FromStoredValue("  ", NullLogger.Instance));
+    }
+
+    [Fact]
+    public void Storage_RoundTripsThePackagesInTheirExactOrder()
+    {
+        string[] chosen = ["de.radio.android", "com.whatsapp", "com.sec.android.app.camera"];
+
+        var stored = QuickLaunchAppSettingsStorage.ToStoredValue(chosen);
+        var read = QuickLaunchAppSettingsStorage.FromStoredValue(stored, NullLogger.Instance);
+
+        Assert.Equal(chosen, read);
+    }
+
+    [Fact]
+    public void Storage_DropsInvalidAndDuplicatePackageNames()
+    {
+        var read = QuickLaunchAppSettingsStorage.FromStoredValue("com.whatsapp, nonsense,,com.whatsapp,1bad.name,de.radio.android", NullLogger.Instance);
+
+        Assert.Equal(["com.whatsapp", "de.radio.android"], read);
+    }
+
+    [Theory]
+    [InlineData("com.whatsapp", true)]
+    [InlineData("de.radio_de.app2", true)]
+    [InlineData("whatsapp", false)]
+    [InlineData("com..whatsapp", false)]
+    [InlineData("com.what sapp", false)]
+    [InlineData("", false)]
+    [InlineData(null, false)]
+    public void Storage_ValidatesAndroidPackageNames(string? name, bool valid)
+    {
+        Assert.Equal(valid, QuickLaunchAppSettingsStorage.IsValidPackageName(name));
+    }
+
+    [Fact]
+    public void Resolve_KeepsTheConfiguredOrderAndMarksUninstalledApps()
+    {
+        var entries = QuickLaunchEntry.Resolve(["com.gone.app", "com.whatsapp", "com.whatsapp", "com.sec.android.app.camera"], [Camera, WhatsApp]);
+
+        Assert.Equal(["com.gone.app", "com.whatsapp", "com.sec.android.app.camera"], entries.Select(e => e.PackageName));
+        Assert.False(entries[0].IsInstalled);
+        Assert.Same(WhatsApp, entries[1].App);
+    }
+
+    // Launching
+
+    [Fact]
+    public void Launch_StartsAnInstalledAppDirectly()
+    {
+        var platform = new FakeExternalAppPlatform("com.whatsapp");
+        var launcher = CreateLauncher(platform, new FakeKioskService());
+
+        Assert.Equal(ExternalAppLaunchResult.Launched, launcher.Launch("com.whatsapp"));
+        Assert.Equal(["com.whatsapp"], platform.Launched);
+    }
+
+    [Fact]
+    public void Launch_ReportsAnUninstalledApp()
+    {
+        var platform = new FakeExternalAppPlatform();
+
+        Assert.Equal(ExternalAppLaunchResult.NotInstalled, CreateLauncher(platform, new FakeKioskService()).Launch("com.whatsapp"));
+        Assert.Empty(platform.Launched);
+    }
+
+    [Fact]
+    public void Launch_EndsScreenPinningFirst()
+    {
+        var platform = new FakeKioskPlatform { LockState = KioskLockState.Pinned };
+        var kiosk = new KioskService(new FakeSettingsService(), platform, NullLogger<KioskService>.Instance);
+        var apps = new FakeExternalAppPlatform("com.whatsapp");
+
+        var result = CreateLauncher(apps, kiosk).Launch("com.whatsapp");
+
+        Assert.Equal(ExternalAppLaunchResult.Launched, result);
+        Assert.Equal(1, platform.StopCalls);
+        Assert.Equal(["com.whatsapp"], apps.Launched);
+    }
+
+    [Fact]
+    public void Launch_IsBlockedWhileThePinningCannotBeEnded()
+    {
+        // The fake kiosk service keeps the pinning, like a pinning started from the system overview.
+        var pinned = new FakeKioskService { LockState = KioskLockState.Pinned };
+        var apps = new FakeExternalAppPlatform("com.whatsapp");
+
+        Assert.Equal(ExternalAppLaunchResult.BlockedByScreenPinning, CreateLauncher(apps, pinned).Launch("com.whatsapp"));
+        Assert.Empty(apps.Launched);
+    }
+
+    [Fact]
+    public void Launch_InLockTaskMode_StartsOnlyPermittedApps()
+    {
+        var locked = new FakeKioskService { LockState = KioskLockState.Locked };
+        var apps = new FakeExternalAppPlatform("com.whatsapp", "de.radio.android") { PermittedInLockTask = { "com.whatsapp" } };
+        var launcher = CreateLauncher(apps, locked);
+
+        Assert.Equal(ExternalAppLaunchResult.Launched, launcher.Launch("com.whatsapp"));
+        Assert.Equal(ExternalAppLaunchResult.BlockedByScreenPinning, launcher.Launch("de.radio.android"));
+        Assert.Equal(KioskLockState.Locked, locked.LockState);
+    }
+
+    [Fact]
+    public void Launch_ReportsAFailureInsteadOfThrowing()
+    {
+        var apps = new FakeExternalAppPlatform("com.whatsapp") { Failure = new InvalidOperationException("boom") };
+
+        Assert.Equal(ExternalAppLaunchResult.Failed, CreateLauncher(apps, new FakeKioskService()).Launch("com.whatsapp"));
+    }
+
+    // Start page tiles and app drawer
+
+    [Fact]
+    public async Task Dashboard_WithoutChosenApps_HidesTheSection()
+    {
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.False(vm.IsAvailable);
+        Assert.False(vm.ShowTiles);
+        Assert.False(vm.ShowDrawerButton);
+        Assert.Empty(vm.Rows);
+    }
+
+    [Fact]
+    public async Task Dashboard_ShowsInstalledAppsInTheChosenOrderAndLeavesOutUninstalledOnes()
+    {
+        _quickLaunch.Save(["com.sec.android.app.camera", "com.gone.app", "com.whatsapp"]);
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsAvailable);
+        Assert.True(vm.ShowTiles);
+        Assert.False(vm.ShowDrawerButton);
+        Assert.Equal(["Kamera", "WhatsApp"], vm.Apps.Select(a => a.Name));
+        var row = Assert.Single(vm.Rows);
+        Assert.Equal("Kamera", row.Left.Name);
+        Assert.Equal("WhatsApp", row.Right!.Name);
+        Assert.True(vm.Apps[1].HasIcon);
+        Assert.Equal("K", vm.Apps[0].Initial);
+        Assert.Equal("WhatsApp öffnen", vm.Apps[1].AccessibleName);
+    }
+
+    [Fact]
+    public async Task Dashboard_ShowsAtMostFourTilesAndOffersTheDrawerForTheRest()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Gallery.PackageName, Phone.PackageName, Radio.PackageName]);
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(DashboardAppsViewModel.MaxInlineApps, vm.Rows.Sum(r => r.HasRight ? 2 : 1));
+        Assert.Equal(5, vm.DrawerRows.Sum(r => r.HasRight ? 2 : 1));
+        Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Fact]
+    public async Task Dashboard_InTheSimpleView_ShowsOnlyTheDrawerButton()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        _settings.Save(_settings.Current with { SimpleView = true });
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsSimpleView);
+        Assert.False(vm.ShowTiles);
+        Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Theory]
+    [InlineData(true, false)]
+    [InlineData(false, true)]
+    public async Task Dashboard_InTheKioskMode_AlwaysOffersTheDrawer(bool pinned, bool defaultHome)
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        _kiosk.LockState = pinned ? KioskLockState.Pinned : KioskLockState.Inactive;
+        _kiosk.IsDefaultHomeApp = defaultHome;
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsKioskMode);
+        Assert.True(vm.ShowTiles);
+        Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Fact]
+    public async Task Drawer_OpensAndClosesAndClosesAfterALaunch()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName]);
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.OpenDrawerCommand.Execute(null);
+        Assert.True(vm.IsDrawerOpen);
+        vm.CloseDrawerCommand.Execute(null);
+        Assert.False(vm.IsDrawerOpen);
+
+        vm.OpenDrawerCommand.Execute(null);
+        await vm.Apps[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.Equal(["com.whatsapp"], _launcher.Launched);
+        Assert.False(vm.IsDrawerOpen);
+        Assert.False(vm.HasNotice);
+    }
+
+    [Fact]
+    public async Task Drawer_StaysClosedWithoutApps()
+    {
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.OpenDrawerCommand.Execute(null);
+
+        Assert.False(vm.IsDrawerOpen);
+    }
+
+    [Fact]
+    public async Task Launch_BlockedByPinning_ShowsACalmNoticeAndKeepsTheDrawerOpen()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        _launcher.Result = ExternalAppLaunchResult.BlockedByScreenPinning;
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+        vm.OpenDrawerCommand.Execute(null);
+
+        await vm.Apps[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsDrawerOpen);
+        Assert.Contains("angeheftet", vm.Notice);
+    }
+
+    [Fact]
+    public async Task Launch_OfAnAppUninstalledMeanwhile_ReloadsAndExplains()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName]);
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+        _catalog.Remove(WhatsApp.PackageName);
+        _launcher.Result = ExternalAppLaunchResult.NotInstalled;
+
+        await vm.Apps[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.Equal(["Kamera"], vm.Apps.Select(a => a.Name));
+        Assert.Contains("nicht mehr", vm.Notice);
+    }
+
+    [Fact]
+    public async Task Launch_Failure_ShowsANotice()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        _launcher.Result = ExternalAppLaunchResult.Failed;
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        await vm.Apps[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.True(vm.HasNotice);
+        Assert.False(vm.HasError);
+    }
+
+    [Fact]
+    public async Task Dashboard_CatalogFailure_ShowsTheGenericError()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        _catalog.Failure = new InvalidOperationException("package manager gone");
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.HasError);
+    }
+
+    // Admin settings
+
+    [Fact]
+    public async Task Settings_ListAllInstalledAppsAndTheChoiceInItsOrder()
+    {
+        _quickLaunch.Save([Radio.PackageName, "com.gone.app", WhatsApp.PackageName]);
+        var vm = CreateSettings();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(5, vm.Options.Count);
+        Assert.Equal(["radio.de", "com.gone.app", "WhatsApp"], vm.SelectedApps.Select(a => a.Name));
+        Assert.True(vm.SelectedApps[1].IsMissing);
+        Assert.False(vm.SelectedApps[0].CanMoveUp);
+        Assert.True(vm.SelectedApps[0].CanMoveDown);
+        Assert.False(vm.SelectedApps[2].CanMoveDown);
+        Assert.True(vm.Options.Single(o => o.PackageName == WhatsApp.PackageName).IsSelected);
+    }
+
+    [Fact]
+    public async Task Settings_ToggleAddsAtTheEndAndRemoves()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        var vm = CreateSettings();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.Options.Single(o => o.PackageName == Camera.PackageName).IsSelected = true;
+        Assert.Equal([WhatsApp.PackageName, Camera.PackageName], _quickLaunch.PackageNames);
+
+        vm.Options.Single(o => o.PackageName == WhatsApp.PackageName).IsSelected = false;
+        Assert.Equal([Camera.PackageName], _quickLaunch.PackageNames);
+        Assert.Equal(["Kamera"], vm.SelectedApps.Select(a => a.Name));
+        Assert.False(vm.HasNoSelection);
+    }
+
+    [Fact]
+    public async Task Settings_MoveUpAndDownPersistTheExactOrder()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Radio.PackageName]);
+        var vm = CreateSettings();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.SelectedApps[2].MoveUpCommand.Execute(null);
+        Assert.Equal([WhatsApp.PackageName, Radio.PackageName, Camera.PackageName], _quickLaunch.PackageNames);
+
+        vm.SelectedApps[0].MoveDownCommand.Execute(null);
+        Assert.Equal([Radio.PackageName, WhatsApp.PackageName, Camera.PackageName], _quickLaunch.PackageNames);
+
+        var saves = _quickLaunch.SaveCount;
+        vm.SelectedApps[0].MoveUpCommand.Execute(null);
+        Assert.Equal(saves, _quickLaunch.SaveCount);
+        Assert.False(vm.SelectedApps[0].CanMoveUp);
+        Assert.True(vm.SelectedApps[1].CanMoveUp);
+    }
+
+    [Fact]
+    public async Task Settings_RemoveDropsAnUninstalledApp()
+    {
+        _quickLaunch.Save(["com.gone.app", WhatsApp.PackageName]);
+        var vm = CreateSettings();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.SelectedApps[0].RemoveCommand.Execute(null);
+
+        Assert.Equal([WhatsApp.PackageName], _quickLaunch.PackageNames);
+    }
+
+    [Fact]
+    public async Task Settings_SearchFiltersByNameOrPackage()
+    {
+        var vm = CreateSettings();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.SearchText = "kam";
+        Assert.Equal(["Kamera"], vm.Options.Select(o => o.Name));
+
+        vm.SearchText = "whatsapp";
+        Assert.Equal(["WhatsApp"], vm.Options.Select(o => o.Name));
+
+        vm.SearchText = "xyz";
+        Assert.Empty(vm.Options);
+        Assert.True(vm.HasNoMatches);
+
+        vm.SearchText = string.Empty;
+        Assert.Equal(5, vm.Options.Count);
+    }
+
+    [Fact]
+    public async Task Settings_ShowTheSearchOnlyForManyApps()
+    {
+        var few = CreateSettings();
+        await few.LoadCommand.ExecuteAsync(null);
+        Assert.False(few.IsSearchVisible);
+
+        var many = new FakeInstalledAppCatalog(Enumerable.Range(1, QuickLaunchSettingsViewModel.SearchThreshold + 1)
+            .Select(i => new InstalledAppInfo($"com.example.app{i}", $"App {i}")).ToArray());
+        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, many, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.True(vm.IsSearchVisible);
+    }
+
+    [Fact]
+    public async Task Settings_WhileLocked_NeitherLoadNorSave()
+    {
+        _session.IsAdminUnlocked = false;
+        var vm = CreateSettings();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.Empty(vm.Options);
+        Assert.Equal(0, _quickLaunch.SaveCount);
+    }
+
+    [Fact]
+    public async Task Settings_LockedAfterLoading_RefuseToSave()
+    {
+        var vm = CreateSettings();
+        await vm.LoadCommand.ExecuteAsync(null);
+        _session.IsAdminUnlocked = false;
+
+        vm.Options[0].IsSelected = true;
+
+        Assert.Equal(0, _quickLaunch.SaveCount);
+    }
+
+    [Fact]
+    public async Task Settings_OnAnUnsupportedPlatform_ExplainWhy()
+    {
+        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, new UnsupportedInstalledAppCatalog(), _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsUnsupported);
+        Assert.False(vm.HasNoApps);
+    }
+
+    [Fact]
+    public void Settings_AreAProtectedAdminRoute()
+    {
+        Assert.True(AdminRoutes.Contains(Routes.QuickLaunchSettings));
+        Assert.True(AdminRoutes.RequiresAdmin("//SettingsPage/QuickLaunchSettingsPage"));
+    }
+
+    // Markup
+
+    [Fact]
+    public void MainPage_ShowsTheAppTilesInRowsOfTwoAndADrawerButton()
+    {
+        var page = Load("Views", "MainPage.xaml");
+
+        var section = Named(page, "AppsSection");
+        Assert.Equal("{Binding Apps.IsAvailable}", (string?)section.Attribute("IsVisible"));
+        var grid = Named(page, "AppsGrid");
+        Assert.Equal("{Binding Apps.Rows}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
+        Assert.Equal("{Binding Apps.ShowTiles}", (string?)grid.Attribute("IsVisible"));
+        Assert.Equal(2, grid.Descendants().Count(e => e.Name.LocalName == "AppWidgetTile"));
+        var button = Named(page, "AppsDrawerButton");
+        Assert.Equal("{Binding Apps.OpenDrawerCommand}", (string?)button.Attribute("Command"));
+        Assert.Equal("{Binding Apps.ShowDrawerButton}", (string?)button.Attribute("IsVisible"));
+    }
+
+    [Fact]
+    public void MainPage_HasAnAppDrawerOverlayWithACloseButton()
+    {
+        var page = Load("Views", "MainPage.xaml");
+
+        var drawer = Named(page, "AppDrawer");
+        Assert.Equal("{Binding Apps.IsDrawerOpen}", (string?)drawer.Attribute("IsVisible"));
+        Assert.Equal("{StaticResource OverlayScrim}", (string?)drawer.Attribute("BackgroundColor"));
+        Assert.Equal("{Binding Apps.DrawerRows}", (string?)Named(page, "AppDrawerGrid").Attribute("BindableLayout.ItemsSource"));
+        Assert.Contains(drawer.Descendants(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding Apps.CloseDrawerCommand}");
+    }
+
+    [Fact]
+    public void AppTile_HasATouchTargetOfAtLeast56Dp()
+    {
+        var tile = Load("Controls", "AppWidgetTile.xaml");
+
+        var border = tile.Descendants().Single(e => e.Name.LocalName == "Border");
+        Assert.Equal("{StaticResource ButtonMinHeight}", (string?)border.Attribute("MinimumHeightRequest"));
+        Assert.Contains(border.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding OpenCommand}");
+        Assert.Contains(tile.Descendants(), e => e.Name.LocalName == "Image");
+    }
+
+    [Fact]
+    public void SettingsPage_UsesTheFixedSettingsSizesAndLargeMoveButtons()
+    {
+        var page = Load("Views", "QuickLaunchSettingsPage.xaml");
+
+        Assert.Contains(page.Descendants(), e => e.Name.LocalName == "SettingsSizes");
+        var moves = page.Descendants().Where(e => e.Name.LocalName == "Button"
+            && ((string?)e.Attribute("Command") is "{Binding MoveUpCommand}" or "{Binding MoveDownCommand}")).ToList();
+        Assert.Equal(2, moves.Count);
+        Assert.All(moves, b => Assert.Equal("{StaticResource WidgetOverlayTouchSize}", (string?)b.Attribute("MinimumHeightRequest")));
+    }
+
+    [Fact]
+    public void Manifest_QueriesLauncherAppsWithoutQueryAllPackages()
+    {
+        var manifest = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Android", "AndroidManifest.xml")).Root!;
+        XNamespace android = "http://schemas.android.com/apk/res/android";
+
+        var intents = manifest.Elements("queries").Elements("intent");
+        Assert.Contains(intents, i =>
+            i.Elements("action").Any(a => (string?)a.Attribute(android + "name") == "android.intent.action.MAIN")
+            && i.Elements("category").Any(c => (string?)c.Attribute(android + "name") == "android.intent.category.LAUNCHER"));
+        Assert.DoesNotContain(manifest.Elements("uses-permission"), p => (string?)p.Attribute(android + "name") == "android.permission.QUERY_ALL_PACKAGES");
+    }
+
+    private static XElement Load(string folder, string file) => XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(folder, file)).Root!;
+
+    private static XElement Named(XElement root, string name) =>
+        root.Descendants().Single(e => (string?)e.Attribute(X + "Name") == name);
+
+    private static ExternalAppLauncher CreateLauncher(IExternalAppPlatform platform, IKioskService kiosk) =>
+        new(platform, kiosk, NullLogger<ExternalAppLauncher>.Instance);
+
+    private DashboardAppsViewModel CreateDashboard() =>
+        new(_quickLaunch, _settings, _catalog, _launcher, _kiosk, NullLogger<DashboardAppsViewModel>.Instance);
+
+    private QuickLaunchSettingsViewModel CreateSettings() =>
+        new(_quickLaunch, _catalog, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+}

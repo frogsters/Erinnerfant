@@ -247,4 +247,13 @@ public static class Icons
 
     /// <summary>Material "subject": read the full text.</summary>
     public const string ReadMore = "\ue8d2";
+
+    /// <summary>Material "apps": the quick-launch apps and their drawer (issue #38).</summary>
+    public const string Apps = "\ue5c3";
+
+    /// <summary>Material "arrow_upward": move up.</summary>
+    public const string ArrowUp = "\ue5d8";
+
+    /// <summary>Material "arrow_downward": move down.</summary>
+    public const string ArrowDown = "\ue5db";
 }

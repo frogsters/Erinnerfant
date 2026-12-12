@@ -1,0 +1,96 @@
+using Erinnerfant.Models;
+using Erinnerfant.Services.Apps;
+using Erinnerfant.Services.Settings;
+
+namespace Erinnerfant.Tests;
+
+internal sealed class FakeQuickLaunchAppSettingsService : IQuickLaunchAppSettingsService
+{
+    public event EventHandler<IReadOnlyList<string>>? Changed;
+
+    public IReadOnlyList<string> PackageNames { get; private set; } = [];
+
+    public int SaveCount { get; private set; }
+
+    public void Save(IReadOnlyList<string> packageNames)
+    {
+        PackageNames = QuickLaunchAppSettingsStorage.Normalize(packageNames);
+        SaveCount++;
+        Changed?.Invoke(this, PackageNames);
+    }
+}
+
+internal sealed class FakeInstalledAppCatalog(params InstalledAppInfo[] apps) : IInstalledAppCatalog
+{
+    private readonly List<InstalledAppInfo> _apps = [.. apps];
+
+    public bool IsSupported => true;
+
+    public Exception? Failure { get; set; }
+
+    public void Remove(string packageName) => _apps.RemoveAll(a => a.PackageName == packageName);
+
+    public Task<IReadOnlyList<InstalledAppInfo>> GetLaunchableAppsAsync(
+        IReadOnlyCollection<string>? packageNames = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (Failure is not null)
+        {
+            throw Failure;
+        }
+
+        IReadOnlyList<InstalledAppInfo> result = _apps
+            .Where(a => packageNames is null || packageNames.Contains(a.PackageName))
+            .OrderBy(a => a.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+        return Task.FromResult(result);
+    }
+}
+
+internal sealed class FakeExternalAppLauncher : IExternalAppLauncher
+{
+    public ExternalAppLaunchResult Result { get; set; } = ExternalAppLaunchResult.Launched;
+
+    public List<string> Launched { get; } = new();
+
+    public ExternalAppLaunchResult Launch(string packageName)
+    {
+        if (Result == ExternalAppLaunchResult.Launched)
+        {
+            Launched.Add(packageName);
+        }
+
+        return Result;
+    }
+}
+
+internal sealed class FakeExternalAppPlatform(params string[] installed) : IExternalAppPlatform
+{
+    private readonly HashSet<string> _installed = new(installed, StringComparer.Ordinal);
+
+    public HashSet<string> PermittedInLockTask { get; } = new(StringComparer.Ordinal);
+
+    public Exception? Failure { get; set; }
+
+    public List<string> Launched { get; } = new();
+
+    public bool IsInstalled(string packageName) => _installed.Contains(packageName);
+
+    public bool IsPermittedInLockTask(string packageName) => PermittedInLockTask.Contains(packageName);
+
+    public bool TryLaunch(string packageName)
+    {
+        if (Failure is not null)
+        {
+            throw Failure;
+        }
+
+        if (!_installed.Contains(packageName))
+        {
+            return false;
+        }
+
+        Launched.Add(packageName);
+        return true;
+    }
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.AppWidgetTile"
+             x:DataType="vm:DashboardAppTileViewModel">
+
+    <ContentView.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AppIconSource" />
+    </ContentView.Resources>
+
+    <!--
+        Quick-launch app tile of the start page and the app drawer (issue #38): the app icon, or its first letter, above
+        the app name; a tap starts the app.
+    -->
+    <ContentView.Content>
+        <Border Style="{StaticResource DashboardTileBorder}"
+                MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                SemanticProperties.Description="{Binding AccessibleName}"
+                SemanticProperties.Hint="{x:Static strings:AppResources.DashboardAppsDrawerHint}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding OpenCommand}" />
+            </Border.GestureRecognizers>
+            <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+                <Grid WidthRequest="56"
+                      HeightRequest="56"
+                      HorizontalOptions="Center">
+                    <Image Source="{Binding IconPath, Converter={StaticResource AppIconSource}}"
+                           Aspect="AspectFit"
+                           IsVisible="{Binding HasIcon}" />
+                    <Label Style="{StaticResource DashboardInitialsLabel}"
+                           Text="{Binding Initial}"
+                           IsVisible="{Binding ShowsInitial}" />
+                </Grid>
+                <Label Style="{StaticResource CardTitleLabel}"
+                       Text="{Binding Name}"
+                       HorizontalTextAlignment="Center"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+        </Border>
+    </ContentView.Content>
+</ContentView>

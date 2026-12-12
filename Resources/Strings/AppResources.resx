@@ -2900,4 +2900,76 @@
   <data name="PhotoSettingsPoolSizeShortFormat" xml:space="preserve">
     <value>{0}</value>
   </data>
+  <data name="SettingsTileQuickLaunch" xml:space="preserve">
+    <value>Schnellstart</value>
+  </data>
+  <data name="SettingsTileQuickLaunchHint" xml:space="preserve">
+    <value>Apps auf der Startseite</value>
+  </data>
+  <data name="QuickLaunchSettingsTitle" xml:space="preserve">
+    <value>Schnellstart-Apps</value>
+  </data>
+  <data name="QuickLaunchSettingsIntro" xml:space="preserve">
+    <value>Wähle die Apps, die auf der Startseite als Kacheln und unter „Apps öffnen“ erscheinen. Mit den Pfeilen legst du die Reihenfolge fest.</value>
+  </data>
+  <data name="QuickLaunchSettingsKioskHint" xml:space="preserve">
+    <value>Im Kioskmodus bleiben die Apps über die Startseite erreichbar. Ist Erinnerfant angeheftet, wird die Anheftung vor dem Start einer App kurz gelöst und bei der Rückkehr wieder angeboten.</value>
+  </data>
+  <data name="QuickLaunchSettingsSelectedTitle" xml:space="preserve">
+    <value>Angezeigte Apps und Reihenfolge</value>
+  </data>
+  <data name="QuickLaunchSettingsNoSelection" xml:space="preserve">
+    <value>Noch keine App gewählt – die Startseite zeigt dann keinen App-Bereich.</value>
+  </data>
+  <data name="QuickLaunchSettingsNotInstalled" xml:space="preserve">
+    <value>Nicht mehr installiert – bitte entfernen</value>
+  </data>
+  <data name="QuickLaunchSettingsAvailableTitle" xml:space="preserve">
+    <value>Installierte Apps</value>
+  </data>
+  <data name="QuickLaunchSettingsSearchPlaceholder" xml:space="preserve">
+    <value>App suchen</value>
+  </data>
+  <data name="QuickLaunchSettingsNoMatches" xml:space="preserve">
+    <value>Keine App passt zur Suche.</value>
+  </data>
+  <data name="QuickLaunchSettingsNoApps" xml:space="preserve">
+    <value>Auf diesem Gerät wurden keine startbaren Apps gefunden.</value>
+  </data>
+  <data name="QuickLaunchSettingsUnsupported" xml:space="preserve">
+    <value>Schnellstart-Apps gibt es nur auf Android-Geräten.</value>
+  </data>
+  <data name="QuickLaunchMoveUpFormat" xml:space="preserve">
+    <value>{0} nach oben</value>
+  </data>
+  <data name="QuickLaunchMoveDownFormat" xml:space="preserve">
+    <value>{0} nach unten</value>
+  </data>
+  <data name="QuickLaunchRemoveFormat" xml:space="preserve">
+    <value>{0} entfernen</value>
+  </data>
+  <data name="DashboardAppsTitle" xml:space="preserve">
+    <value>Meine Apps</value>
+  </data>
+  <data name="DashboardAppsOpenDrawer" xml:space="preserve">
+    <value>Apps öffnen</value>
+  </data>
+  <data name="DashboardAppsDrawerHint" xml:space="preserve">
+    <value>Tippe auf eine App, um sie zu öffnen.</value>
+  </data>
+  <data name="DashboardAppsDrawerClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="DashboardAppOpenFormat" xml:space="preserve">
+    <value>{0} öffnen</value>
+  </data>
+  <data name="DashboardAppPinnedNotice" xml:space="preserve">
+    <value>Solange Erinnerfant angeheftet ist, öffnet Android keine anderen Apps. Halte „Zurück“ und „Übersicht“ gleichzeitig gedrückt, um die Anheftung zu lösen, und tippe dann noch einmal auf die App.</value>
+  </data>
+  <data name="DashboardAppNotInstalledNotice" xml:space="preserve">
+    <value>Diese App ist nicht mehr auf dem Handy. Frag bitte jemanden aus der Familie, ob sie wieder installiert werden soll.</value>
+  </data>
+  <data name="DashboardAppFailedNotice" xml:space="preserve">
+    <value>Die App ließ sich gerade nicht öffnen. Bitte versuche es gleich noch einmal.</value>
+  </data>
 </root>

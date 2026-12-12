@@ -5,6 +5,7 @@ using Erinnerfant.Resources;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Accessibility;
 using Erinnerfant.Services.Ai;
+using Erinnerfant.Services.Apps;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
@@ -141,6 +142,16 @@ public static class MauiProgram
         builder.Services.AddSingleton<IKioskPlatform, UnsupportedKioskPlatform>();
 #endif
         builder.Services.AddSingleton<IKioskService, KioskService>();
+
+        // Quick-launch apps of the start page (#38): installed launcher apps, started kiosk-aware.
+#if ANDROID
+        builder.Services.AddSingleton<IInstalledAppCatalog, Platforms.Android.Services.Apps.AndroidInstalledAppCatalog>();
+        builder.Services.AddSingleton<IExternalAppPlatform, Platforms.Android.Services.Apps.AndroidExternalAppPlatform>();
+#else
+        builder.Services.AddSingleton<IInstalledAppCatalog, UnsupportedInstalledAppCatalog>();
+        builder.Services.AddSingleton<IExternalAppPlatform, UnsupportedExternalAppPlatform>();
+#endif
+        builder.Services.AddSingleton<IExternalAppLauncher, ExternalAppLauncher>();
         builder.Services.AddSingleton(Map.Default);
         builder.Services.AddSingleton<IMapLauncher, MauiMapLauncher>();
 
@@ -289,6 +300,7 @@ public static class MauiProgram
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
         builder.Services.AddSingleton<IDashboardWidgetSettingsService, PreferencesDashboardWidgetSettingsService>();
+        builder.Services.AddSingleton<IQuickLaunchAppSettingsService, PreferencesQuickLaunchAppSettingsService>();
 #if ANDROID
         builder.Services.AddSingleton<IDynamicColorProvider, Platforms.Android.Services.AndroidDynamicColorProvider>();
         builder.Services.AddSingleton<ISystemAccessibilityService, Platforms.Android.Services.AndroidSystemAccessibilityService>();
@@ -338,6 +350,7 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardContactsViewModel>();
         builder.Services.AddTransient<DashboardPlacesViewModel>();
         builder.Services.AddTransient<DashboardListsViewModel>();
+        builder.Services.AddTransient<DashboardAppsViewModel>();
         builder.Services.AddTransient<DashboardTamagotchiViewModel>();
         builder.Services.AddTransient<DiaryTimelineViewModel>();
         builder.Services.AddTransient<CardFeedViewModel>();
@@ -351,6 +364,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppearanceSettingsViewModel>();
         builder.Services.AddTransient<DashboardWidgetSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
+        builder.Services.AddTransient<QuickLaunchSettingsViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
         builder.Services.AddTransient<ListsViewModel>();
@@ -390,6 +404,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppearanceSettingsPage>();
         builder.Services.AddTransient<DashboardWidgetSettingsPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
+        builder.Services.AddTransient<QuickLaunchSettingsPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<AdminDashboardPage>();
         builder.Services.AddTransient<ListsPage>();

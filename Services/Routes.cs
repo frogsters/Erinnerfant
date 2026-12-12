@@ -35,6 +35,9 @@ public static class Routes
     /// <summary>Sub-page choosing the contacts and places of the start page and the layout of its widget sections (admin tier).</summary>
     public const string DashboardWidgetSettings = "DashboardWidgetSettingsPage";
 
+    /// <summary>Sub-page choosing and ordering the quick-launch apps of the start page (admin tier, issue #38).</summary>
+    public const string QuickLaunchSettings = "QuickLaunchSettingsPage";
+
     /// <summary>Sub-page with the curves of the key figures (admin tier, issue #32).</summary>
     public const string AdminDashboard = "AdminDashboardPage";
 

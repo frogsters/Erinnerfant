@@ -45,6 +45,7 @@ public partial class SettingsViewModel : AdminViewModelBase
             Tile(Routes.FeatureSettings, AppResources.SettingsTileFeatures, AppResources.SettingsTileFeaturesHint, Icons.Features),
             Tile(Routes.PhotoSettings, AppResources.SettingsTilePhotos, AppResources.SettingsTilePhotosHint, Icons.PhotoLibrary),
             Tile(Routes.KioskSettings, AppResources.SettingsTileKiosk, AppResources.SettingsTileKioskHint, Icons.Kiosk),
+            Tile(Routes.QuickLaunchSettings, AppResources.SettingsTileQuickLaunch, AppResources.SettingsTileQuickLaunchHint, Icons.Apps),
             Tile(Routes.AdminDashboard, AppResources.SettingsTileMetrics, AppResources.SettingsTileMetricsHint, Icons.Metrics),
             Tile(Routes.Setup, AppResources.SettingsTileSetup, AppResources.SettingsTileSetupHint, Icons.Setup)
         };

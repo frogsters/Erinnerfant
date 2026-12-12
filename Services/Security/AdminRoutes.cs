@@ -11,6 +11,7 @@ public static class AdminRoutes
         Routes.AppearanceSettings,
         Routes.DashboardWidgetSettings,
         Routes.KioskSettings,
+        Routes.QuickLaunchSettings,
         Routes.PhotoSettings,
         Routes.AdminDashboard,
         Routes.Setup,

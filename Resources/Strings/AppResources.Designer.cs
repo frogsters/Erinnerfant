@@ -8632,5 +8632,221 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PhotoSettingsPoolSizeShortFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schnellstart.
+        /// </summary>
+        public static string SettingsTileQuickLaunch {
+            get {
+                return ResourceManager.GetString("SettingsTileQuickLaunch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Apps auf der Startseite.
+        /// </summary>
+        public static string SettingsTileQuickLaunchHint {
+            get {
+                return ResourceManager.GetString("SettingsTileQuickLaunchHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schnellstart-Apps.
+        /// </summary>
+        public static string QuickLaunchSettingsTitle {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wähle die Apps, die auf der Startseite als Kacheln und unter „Apps öffnen“ erscheinen. Mit den Pfeilen legst du die Reihenfolge fest..
+        /// </summary>
+        public static string QuickLaunchSettingsIntro {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Im Kioskmodus bleiben die Apps über die Startseite erreichbar. Ist Erinnerfant angeheftet, wird die Anheftung vor dem Start einer App kurz gelöst und bei der Rückkehr wieder angeboten..
+        /// </summary>
+        public static string QuickLaunchSettingsKioskHint {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsKioskHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Angezeigte Apps und Reihenfolge.
+        /// </summary>
+        public static string QuickLaunchSettingsSelectedTitle {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsSelectedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine App gewählt – die Startseite zeigt dann keinen App-Bereich..
+        /// </summary>
+        public static string QuickLaunchSettingsNoSelection {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsNoSelection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nicht mehr installiert – bitte entfernen.
+        /// </summary>
+        public static string QuickLaunchSettingsNotInstalled {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsNotInstalled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Installierte Apps.
+        /// </summary>
+        public static string QuickLaunchSettingsAvailableTitle {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsAvailableTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App suchen.
+        /// </summary>
+        public static string QuickLaunchSettingsSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsSearchPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine App passt zur Suche..
+        /// </summary>
+        public static string QuickLaunchSettingsNoMatches {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsNoMatches", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf diesem Gerät wurden keine startbaren Apps gefunden..
+        /// </summary>
+        public static string QuickLaunchSettingsNoApps {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsNoApps", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schnellstart-Apps gibt es nur auf Android-Geräten..
+        /// </summary>
+        public static string QuickLaunchSettingsUnsupported {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} nach oben.
+        /// </summary>
+        public static string QuickLaunchMoveUpFormat {
+            get {
+                return ResourceManager.GetString("QuickLaunchMoveUpFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} nach unten.
+        /// </summary>
+        public static string QuickLaunchMoveDownFormat {
+            get {
+                return ResourceManager.GetString("QuickLaunchMoveDownFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entfernen.
+        /// </summary>
+        public static string QuickLaunchRemoveFormat {
+            get {
+                return ResourceManager.GetString("QuickLaunchRemoveFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Meine Apps.
+        /// </summary>
+        public static string DashboardAppsTitle {
+            get {
+                return ResourceManager.GetString("DashboardAppsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Apps öffnen.
+        /// </summary>
+        public static string DashboardAppsOpenDrawer {
+            get {
+                return ResourceManager.GetString("DashboardAppsOpenDrawer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf eine App, um sie zu öffnen..
+        /// </summary>
+        public static string DashboardAppsDrawerHint {
+            get {
+                return ResourceManager.GetString("DashboardAppsDrawerHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string DashboardAppsDrawerClose {
+            get {
+                return ResourceManager.GetString("DashboardAppsDrawerClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} öffnen.
+        /// </summary>
+        public static string DashboardAppOpenFormat {
+            get {
+                return ResourceManager.GetString("DashboardAppOpenFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Solange Erinnerfant angeheftet ist, öffnet Android keine anderen Apps. Halte „Zurück“ und „Übersicht“ gleichzeitig gedrückt, um die Anheftung zu lösen, und tippe dann noch einmal auf die App..
+        /// </summary>
+        public static string DashboardAppPinnedNotice {
+            get {
+                return ResourceManager.GetString("DashboardAppPinnedNotice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese App ist nicht mehr auf dem Handy. Frag bitte jemanden aus der Familie, ob sie wieder installiert werden soll..
+        /// </summary>
+        public static string DashboardAppNotInstalledNotice {
+            get {
+                return ResourceManager.GetString("DashboardAppNotInstalledNotice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die App ließ sich gerade nicht öffnen. Bitte versuche es gleich noch einmal..
+        /// </summary>
+        public static string DashboardAppFailedNotice {
+            get {
+                return ResourceManager.GetString("DashboardAppFailedNotice", resourceCulture);
+            }
+        }
     }
 }

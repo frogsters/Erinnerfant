@@ -597,6 +597,48 @@
                     </VerticalStackLayout>
                 </VerticalStackLayout>
 
+                <!--
+                    Quick-launch apps (issue #38): the apps chosen by the admin as tiles of two. The simple view shows one
+                    large "Apps öffnen" button instead; in the kiosk mode the button is always offered, so every chosen
+                    app stays reachable without the system app drawer.
+                -->
+                <VerticalStackLayout x:Name="AppsSection"
+                                     Spacing="{DynamicResource SpacingSM}"
+                                     IsVisible="{Binding Apps.IsAvailable}">
+                    <Label Style="{StaticResource DashboardSectionTitleLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.DashboardAppsTitle}" />
+                    <Label Style="{StaticResource ErrorLabel}"
+                           Text="{Binding Apps.ErrorMessage}"
+                           IsVisible="{Binding Apps.HasError}" />
+                    <Label x:Name="AppsNotice"
+                           Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Apps.Notice}"
+                           IsVisible="{Binding Apps.HasNotice}" />
+                    <VerticalStackLayout x:Name="AppsGrid"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         IsVisible="{Binding Apps.ShowTiles}"
+                                         BindableLayout.ItemsSource="{Binding Apps.Rows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AppWidgetRow">
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="{DynamicResource SpacingSM}">
+                                    <controls:AppWidgetTile BindingContext="{Binding Left}" />
+                                    <ContentView Grid.Column="1"
+                                                 IsVisible="{Binding HasRight}">
+                                        <controls:AppWidgetTile BindingContext="{Binding Right}" />
+                                    </ContentView>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button x:Name="AppsDrawerButton"
+                            Text="{x:Static strings:AppResources.DashboardAppsOpenDrawer}"
+                            MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                            Command="{Binding Apps.OpenDrawerCommand}"
+                            IsVisible="{Binding Apps.ShowDrawerButton}" />
+                </VerticalStackLayout>
+
                 <!-- Optional diary widget: a rule-based summary of one day, browsed by swiping; a tap opens the diary -->
                 <controls:InteractiveWidgetCard IsVisible="{Binding DiaryWidget.IsAvailable}"
                                                 PrimaryCommand="{Binding DiaryWidget.OpenDiaryCommand}"
@@ -725,6 +767,64 @@
                                 Text="{x:Static strings:AppResources.DashboardListOverlayClose}"
                                 Command="{Binding Lists.CloseOverlayCommand}" />
                     </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!--
+            App drawer of the start page (issue #38): every chosen app as large tiles of two over a dimmed backdrop, so
+            the apps stay reachable in the simple view and in the kiosk mode without the system app drawer.
+        -->
+        <Grid x:Name="AppDrawer"
+              Grid.RowSpan="2"
+              IsVisible="{Binding Apps.IsDrawerOpen}"
+              BackgroundColor="{StaticResource OverlayScrim}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding Apps.CloseDrawerCommand}" />
+            </Grid.GestureRecognizers>
+            <Border Style="{StaticResource CardBorder}"
+                    VerticalOptions="End"
+                    Margin="{DynamicResource SpacingM}"
+                    SemanticProperties.Description="{x:Static strings:AppResources.DashboardAppsTitle}"
+                    MaximumHeightRequest="640">
+                <Border.GestureRecognizers>
+                    <!-- Taps on the card itself never close the drawer. -->
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <Grid RowDefinitions="Auto,Auto,Auto,*,Auto"
+                      RowSpacing="{DynamicResource SpacingSM}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.DashboardAppsTitle}" />
+                    <Label Grid.Row="1"
+                           Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardAppsDrawerHint}" />
+                    <Label Grid.Row="2"
+                           Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Apps.Notice}"
+                           IsVisible="{Binding Apps.HasNotice}" />
+                    <ScrollView Grid.Row="3">
+                        <VerticalStackLayout x:Name="AppDrawerGrid"
+                                             Spacing="{DynamicResource SpacingSM}"
+                                             BindableLayout.ItemsSource="{Binding Apps.DrawerRows}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:AppWidgetRow">
+                                    <Grid ColumnDefinitions="*,*"
+                                          ColumnSpacing="{DynamicResource SpacingSM}">
+                                        <controls:AppWidgetTile BindingContext="{Binding Left}" />
+                                        <ContentView Grid.Column="1"
+                                                     IsVisible="{Binding HasRight}">
+                                            <controls:AppWidgetTile BindingContext="{Binding Right}" />
+                                        </ContentView>
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                    <Button Grid.Row="4"
+                            Text="{x:Static strings:AppResources.DashboardAppsDrawerClose}"
+                            MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                            Command="{Binding Apps.CloseDrawerCommand}" />
                 </Grid>
             </Border>
         </Grid>

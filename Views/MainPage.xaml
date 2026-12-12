@@ -413,7 +413,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- Contact widgets as a list or a grid of three (settings "Startseite"); a tap calls, a long press opens the menu. -->
+                <!-- Contact widgets as a list or a grid of two, or one for large text (settings "Startseite"); a tap calls, a long press opens the menu. -->
                 <VerticalStackLayout x:Name="ContactsSection"
                                      Spacing="{DynamicResource SpacingXS}"
                                      IsVisible="{Binding Contacts.IsAvailable}">
@@ -481,14 +481,14 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
-                    <!-- Grid layout: three round avatars side by side in plain rows. -->
+                    <!-- Grid layout: two round avatars side by side in plain rows, one per row for large text (issue #41). -->
                     <VerticalStackLayout x:Name="ContactsGrid"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Contacts.IsGrid}"
                                          BindableLayout.ItemsSource="{Binding Contacts.Rows}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:ContactWidgetRow">
-                                <Grid ColumnDefinitions="*,*,*"
+                                <Grid ColumnDefinitions="{Binding ColumnDefinitions}"
                                       ColumnSpacing="{DynamicResource SpacingS}">
                                     <controls:ContactWidgetTile BindingContext="{Binding Left}" />
                                     <ContentView Grid.Column="1"
@@ -496,7 +496,7 @@
                                         <controls:ContactWidgetTile BindingContext="{Binding Middle}" />
                                     </ContentView>
                                     <ContentView Grid.Column="2"
-                                                 IsVisible="{Binding HasRight}">
+                                                 IsVisible="{Binding ShowsRight}">
                                         <controls:ContactWidgetTile BindingContext="{Binding Right}" />
                                     </ContentView>
                                 </Grid>

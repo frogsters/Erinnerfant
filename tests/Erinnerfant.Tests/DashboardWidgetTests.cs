@@ -164,7 +164,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Contacts_InTheGrid_AreArrangedInRowsOfThree()
+    public async Task Contacts_InTheGrid_AreArrangedInRowsOfTwo()
     {
         var section = CreateContacts(
             [Contact("A"), Contact("B"), Contact("C"), Contact("D"), Contact("E")],
@@ -173,27 +173,29 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         await section.LoadCommand.ExecuteAsync(null);
 
         Assert.True(section.IsGrid);
-        Assert.Equal(2, section.Rows.Count);
-        Assert.True(section.Rows[0].HasMiddle);
-        Assert.True(section.Rows[0].HasRight);
+        Assert.Equal(2, section.ContactGridColumns);
+        Assert.Equal(3, section.Rows.Count);
+        Assert.Equal("A", section.Rows[0].Left.Name);
         Assert.Equal("B", section.Rows[0].Middle!.Name);
-        Assert.Equal("D", section.Rows[1].Left.Name);
-        Assert.True(section.Rows[1].HasMiddle);
-        Assert.False(section.Rows[1].HasRight);
-        Assert.Equal("E", section.Rows[1].Middle!.Name);
+        Assert.Equal("C", section.Rows[1].Left.Name);
+        Assert.Equal("D", section.Rows[1].Middle!.Name);
+        Assert.Equal("E", section.Rows[2].Left.Name);
+        Assert.False(section.Rows[2].HasMiddle);
+        Assert.All(section.Rows, row => Assert.False(row.ShowsRight));
+        Assert.All(section.Rows, row => Assert.Equal("*,*", row.ColumnDefinitions));
     }
 
     [Fact]
     public async Task Contacts_InTheGrid_LeaveTheMiddleEmptyInALastRowWithOneContact()
     {
         var section = CreateContacts(
-            [Contact("A"), Contact("B"), Contact("C"), Contact("D")],
+            [Contact("A"), Contact("B"), Contact("C")],
             new FakeDashboardWidgetSettingsService());
 
         await section.LoadCommand.ExecuteAsync(null);
 
         Assert.Equal(2, section.Rows.Count);
-        Assert.Equal("D", section.Rows[1].Left.Name);
+        Assert.Equal("C", section.Rows[1].Left.Name);
         Assert.False(section.Rows[1].HasMiddle);
         Assert.False(section.Rows[1].HasRight);
     }
@@ -581,7 +583,18 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         Assert.Equal($"{{Binding {section}.IsList}}", (string?)list.Attribute("IsVisible"));
         Assert.Equal($"{{Binding {section}.IsGrid}}", (string?)grid.Attribute("IsVisible"));
         Assert.Equal($"{{Binding {section}.Rows}}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
-        Assert.Contains(grid.Descendants(), e => (string?)e.Attribute("ColumnDefinitions") == (section == "Contacts" ? "*,*,*" : "*,*"));
+        Assert.Contains(grid.Descendants(), e => (string?)e.Attribute("ColumnDefinitions") == (section == "Contacts" ? "{Binding ColumnDefinitions}" : "*,*"));
+    }
+
+    [Fact]
+    public void ContactGridRows_TakeTheirColumnsFromTheTextSizeAndHideTheUnusedThirdColumn()
+    {
+        var grid = Assert.Single(Load("Views/MainPage.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "ContactsGrid");
+        var row = Assert.Single(grid.Descendants(), e => e.Name.LocalName == "Grid");
+        var right = Assert.Single(row.Elements(), e => (string?)e.Attribute("Grid.Column") == "2");
+
+        Assert.Equal("{Binding ColumnDefinitions}", (string?)row.Attribute("ColumnDefinitions"));
+        Assert.Equal("{Binding ShowsRight}", (string?)right.Attribute("IsVisible"));
     }
 
     [Fact]
@@ -690,7 +703,66 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeDashboardWidgetSettingsService widgets) =>
-        new(new DashboardViewModelTests.StubContactService(contacts, "1"), _features, _phone, _navigation, _menus, widgets, _time, NullLogger<DashboardContactsViewModel>.Instance);
+        new(new DashboardViewModelTests.StubContactService(contacts, "1"), _features, _phone, _navigation, _menus, widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+
+    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeSettingsService settings) =>
+        new(new DashboardViewModelTests.StubContactService(contacts, "1"), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+
+    [Theory]
+    [InlineData(TextScale.ExtraSmall, 2)]
+    [InlineData(TextScale.Small, 2)]
+    [InlineData(TextScale.Normal, 2)]
+    [InlineData(TextScale.Large, 1)]
+    [InlineData(TextScale.ExtraLarge, 1)]
+    public async Task Contacts_InTheGrid_FollowTheColumnCountOfTheTextSize(TextScale scale, int columns)
+    {
+        var settings = new FakeSettingsService();
+        settings.Save(new AppSettings { TextScale = scale });
+        var section = CreateContacts([Contact("A"), Contact("B"), Contact("C")], settings);
+
+        await section.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(columns, section.ContactGridColumns);
+        Assert.Equal(columns == 2 ? 2 : 3, section.Rows.Count);
+        Assert.All(section.Rows, row => Assert.Equal(columns, row.Columns));
+        Assert.All(section.Rows, row => Assert.Equal(columns == 2 ? "*,*" : "*", row.ColumnDefinitions));
+        Assert.All(section.Rows, row => Assert.False(row.ShowsRight));
+        if (columns == 1)
+        {
+            Assert.Equal(["A", "B", "C"], section.Rows.Select(r => r.Left.Name));
+            Assert.All(section.Rows, row => Assert.False(row.HasMiddle));
+        }
+    }
+
+    [Fact]
+    public async Task Contacts_InTheGrid_RearrangeLiveWhenTheTextSizeChanges()
+    {
+        var settings = new FakeSettingsService();
+        var section = CreateContacts([Contact("A"), Contact("B"), Contact("C"), Contact("D")], settings);
+        await section.LoadCommand.ExecuteAsync(null);
+        section.Activate();
+        Assert.Equal(2, section.Rows.Count);
+
+        settings.Save(new AppSettings { TextScale = TextScale.Large });
+
+        Assert.Equal(1, section.ContactGridColumns);
+        Assert.Equal(["A", "B", "C", "D"], section.Rows.Select(r => r.Left.Name));
+        Assert.All(section.Rows, row => Assert.Equal("*", row.ColumnDefinitions));
+
+        settings.Save(new AppSettings { TextScale = TextScale.Normal });
+
+        Assert.Equal(2, section.ContactGridColumns);
+        Assert.Equal(2, section.Rows.Count);
+        Assert.Equal("*,*", section.Rows[0].ColumnDefinitions);
+
+        section.Deactivate();
+        settings.Save(new AppSettings { TextScale = TextScale.ExtraLarge });
+        Assert.Equal(2, section.ContactGridColumns);
+
+        section.Activate();
+        Assert.Equal(1, section.ContactGridColumns);
+        Assert.Equal(4, section.Rows.Count);
+    }
 
     private DashboardListsViewModel CreateLists(FakeDashboardWidgetSettingsService widgets) =>
         new(_listService, _features, _navigation, widgets, NullLogger<DashboardListsViewModel>.Instance);

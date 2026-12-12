@@ -19,7 +19,7 @@ public class DashboardWidgetRow<T>(T left, T? right)
 }
 
 /// <summary>A grid row of up to three contact avatars; missing columns in the last row are <c>null</c>.</summary>
-public sealed class ContactWidgetRow(ContactAvatarViewModel left, ContactAvatarViewModel? middle, ContactAvatarViewModel? right)
+public sealed class ContactWidgetRow(ContactAvatarViewModel left, ContactAvatarViewModel? middle, ContactAvatarViewModel? right, int columns = DashboardContactsViewModel.DefaultContactGridColumns)
 {
     /// <summary>Gets the contact in the left column.</summary>
     public ContactAvatarViewModel Left { get; } = left;
@@ -35,6 +35,17 @@ public sealed class ContactWidgetRow(ContactAvatarViewModel left, ContactAvatarV
 
     /// <summary>Gets a value indicating whether the right column holds a contact.</summary>
     public bool HasRight => Right is not null;
+
+    /// <summary>Gets the columns of the row: two, or one for large text (issue #41).</summary>
+    public int Columns { get; } = columns;
+
+    /// <summary>
+    /// Gets a value indicating whether the third column is shown: only in a three-column grid, and only if it holds a contact.
+    /// </summary>
+    public bool ShowsRight => Columns > 2 && Right is not null;
+
+    /// <summary>Gets the star-sized column definitions of the row, e.g. "*,*,*".</summary>
+    public string ColumnDefinitions => string.Join(',', Enumerable.Repeat("*", Math.Max(1, Columns)));
 }
 
 /// <summary>A grid row of place widgets.</summary>

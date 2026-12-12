@@ -181,6 +181,7 @@ public partial class MainViewModel : ViewModelBase
     public void Activate()
     {
         Appearance.Activate();
+        Contacts.Activate();
         UpdateTamagotchiLayout();
         HeadsUp.Activate();
         Header.Start();
@@ -198,6 +199,7 @@ public partial class MainViewModel : ViewModelBase
         Lists.DismissOverlay();
         Apps.DismissDrawer();
         Engagement.Deactivate();
+        Contacts.Deactivate();
         Appearance.Deactivate();
     }
 

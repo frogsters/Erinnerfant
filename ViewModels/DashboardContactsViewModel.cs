@@ -8,21 +8,23 @@ using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
+using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The contact widgets on the start page (issue #29): photo or initials, name and the last call, as a list or as a
-/// grid of three round avatars. Without a choice in the settings the most important people are shown automatically.
+/// grid of round avatars, two per row or one per row for large text. Without a choice in the settings the most important people are shown automatically.
 /// </summary>
 public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionViewModel
 {
     /// <summary>Most contacts shown by the automatic choice.</summary>
     public const int MaxContacts = 6;
 
-    /// <summary>Columns of the grid layout; six contacts fill two rows.</summary>
-    public const int ContactGridColumns = 3;
+    /// <summary>Columns of the grid layout for the default text size; six contacts fill two rows.</summary>
+    public const int DefaultContactGridColumns = 2;
 
     private readonly IContactService _contacts;
     private readonly IFeatureFlagService _features;
@@ -31,6 +33,10 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     private readonly AnchoredMenuCoordinator _menus;
     private readonly IDashboardWidgetSettingsService _widgets;
     private readonly TimeProvider _time;
+    private readonly ISettingsService _settings;
+    private readonly IUiDispatcher _dispatcher;
+    private bool _isActive;
+    private int _gridColumns = DefaultContactGridColumns;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardContactsViewModel"/> class.
@@ -43,6 +49,8 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         AnchoredMenuCoordinator menus,
         IDashboardWidgetSettingsService widgets,
         TimeProvider time,
+        ISettingsService settings,
+        IUiDispatcher dispatcher,
         ILogger<DashboardContactsViewModel> logger)
         : base(logger)
     {
@@ -53,12 +61,15 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         _menus = menus;
         _widgets = widgets;
         _time = time;
+        _settings = settings;
+        _dispatcher = dispatcher;
+        _gridColumns = ResponsiveGridColumns.Contacts.GetColumns(settings.Current.TextScale);
     }
 
     /// <summary>Gets the contacts shown.</summary>
     public ObservableCollection<ContactAvatarViewModel> Contacts { get; } = new();
 
-    /// <summary>Gets the <see cref="Contacts"/> in rows of two for the grid layout.</summary>
+    /// <summary>Gets the <see cref="Contacts"/> in rows of two, or of one for large text, for the grid layout.</summary>
     public ObservableCollection<ContactWidgetRow> Rows { get; } = new();
 
     /// <summary>Automatic choice for the start page: hearts, then stars, then the most recently called, then by name.</summary>
@@ -86,6 +97,48 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             .ThenByDescending(c => c.Importance == ContactImportance.Star)
             .ThenByDescending(c => c.LastCalledAtUtc ?? DateTime.MinValue)
             .ThenBy(c => c.DisplayName, StringComparer.CurrentCultureIgnoreCase);
+
+    /// <summary>Gets the columns of the grid layout for the current text size.</summary>
+    public int ContactGridColumns => _gridColumns;
+
+    /// <summary>Reads the text size again and follows later changes until <see cref="Deactivate"/>.</summary>
+    public void Activate()
+    {
+        RefreshColumns();
+        if (_isActive)
+        {
+            return;
+        }
+
+        _isActive = true;
+        _settings.Changed += OnSettingsChanged;
+    }
+
+    /// <summary>Stops following changes of the text size.</summary>
+    public void Deactivate()
+    {
+        if (!_isActive)
+        {
+            return;
+        }
+
+        _isActive = false;
+        _settings.Changed -= OnSettingsChanged;
+    }
+
+    private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(RefreshColumns);
+
+    private void RefreshColumns()
+    {
+        var columns = ResponsiveGridColumns.Contacts.GetColumns(_settings.Current.TextScale);
+        if (columns == _gridColumns)
+        {
+            return;
+        }
+
+        _gridColumns = columns;
+        FillGridRows();
+    }
 
     /// <summary>Loads the contacts; the section stays hidden while the contacts feature is off or no contact exists.</summary>
     [RelayCommand]
@@ -126,12 +179,13 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     private void FillGridRows()
     {
         Rows.Clear();
-        foreach (var chunk in Contacts.Chunk(ContactGridColumns))
+        foreach (var chunk in Contacts.Chunk(_gridColumns))
         {
             Rows.Add(new ContactWidgetRow(
                 chunk[0],
                 chunk.Length > 1 ? chunk[1] : null,
-                chunk.Length > 2 ? chunk[2] : null));
+                chunk.Length > 2 ? chunk[2] : null,
+                _gridColumns));
         }
     }
 

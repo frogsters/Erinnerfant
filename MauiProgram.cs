@@ -286,6 +286,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IImagePuzzleEngine, ImagePuzzleEngine>();
         builder.Services.AddSingleton<IFindHugoEngine, FindHugoEngine>();
         builder.Services.AddSingleton<IDiceQuizEngine, DiceQuizEngine>();
+        builder.Services.AddSingleton<IQuestionCatalogAssetReader, MauiQuestionCatalogAssetReader>();
+        builder.Services.AddSingleton<IQuestionCatalogService, QuestionCatalogService>();
 #if ANDROID
         builder.Services.AddSingleton<Erinnerfant.Services.Power.IBatteryOptimizationService, Platforms.Android.Services.Power.AndroidBatteryOptimizationService>();
 #else

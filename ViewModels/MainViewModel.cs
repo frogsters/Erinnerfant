@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Quiz;
@@ -26,6 +27,8 @@ public partial class MainViewModel : ViewModelBase
     private readonly IQuizInvitationService _quizInvitations;
     private readonly AnchoredMenuCoordinator _menus;
     private readonly IDemoHintCycler _demoHints;
+    private readonly TimeProvider _timeProvider;
+    private string? _greetingName;
     private bool _setupOffered;
 
     [ObservableProperty]
@@ -35,7 +38,7 @@ public partial class MainViewModel : ViewModelBase
     private bool isEmergencyHelpAvailable;
 
     [ObservableProperty]
-    private string greeting = AppResources.MainGreeting;
+    private string greeting = DashboardGreeting.For(DateTime.Now, null);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MainViewModel"/> class.
@@ -58,6 +61,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardTamagotchiViewModel tamagotchi,
         AnchoredMenuCoordinator menus,
         IDemoHintCycler demoHints,
+        TimeProvider timeProvider,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
@@ -81,6 +85,7 @@ public partial class MainViewModel : ViewModelBase
         _navigation = navigation;
         _adminSession = adminSession;
         _features = features;
+        _timeProvider = timeProvider;
 
         // The start page lives as long as the shell, so the subscription does not outlive it.
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshFeatures);
@@ -88,6 +93,15 @@ public partial class MainViewModel : ViewModelBase
 
         HeadsUp.HasNoticesChanged += (_, hasNotices) => Header.UpdateNotices(hasNotices);
         Header.ModeChanged += (_, _) => UpdateTamagotchiLayout();
+
+        // The header clock ticks every minute, so the greeting follows the time of day while the page stays open.
+        Header.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(DashboardHeaderViewModel.TimeText))
+            {
+                UpdateGreeting();
+            }
+        };
         Appearance.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(DashboardAppearanceViewModel.Appearance))
@@ -154,9 +168,8 @@ public partial class MainViewModel : ViewModelBase
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
         var person = await _people.GetPrimaryPersonAsync();
-        Greeting = person is null
-            ? AppResources.MainGreeting
-            : string.Format(AppResources.MainGreetingWithName, person.Name);
+        _greetingName = person?.Name;
+        UpdateGreeting();
 
         if (person is null && !_setupOffered)
         {
@@ -196,6 +209,8 @@ public partial class MainViewModel : ViewModelBase
             weather);
         await RefreshQuizInvitationAsync();
     });
+
+    private void UpdateGreeting() => Greeting = DashboardGreeting.For(_timeProvider.GetLocalNow().DateTime, _greetingName);
 
     private async Task RefreshQuizInvitationAsync()
     {

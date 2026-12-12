@@ -101,20 +101,65 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Guten Tag.
+        ///   Looks up a localized string similar to Guten Morgen.
         /// </summary>
-        public static string MainGreeting {
+        public static string MainGreetingMorning {
             get {
-                return ResourceManager.GetString("MainGreeting", resourceCulture);
+                return ResourceManager.GetString("MainGreetingMorning", resourceCulture);
             }
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Guten Tag, {0}.
+        ///   Looks up a localized string similar to Guten Morgen, {0}.
         /// </summary>
-        public static string MainGreetingWithName {
+        public static string MainGreetingMorningWithName {
             get {
-                return ResourceManager.GetString("MainGreetingWithName", resourceCulture);
+                return ResourceManager.GetString("MainGreetingMorningWithName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hallo, schönen Nachmittag.
+        /// </summary>
+        public static string MainGreetingAfternoon {
+            get {
+                return ResourceManager.GetString("MainGreetingAfternoon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Guten Abend.
+        /// </summary>
+        public static string MainGreetingEvening {
+            get {
+                return ResourceManager.GetString("MainGreetingEvening", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Guten Abend, {0}.
+        /// </summary>
+        public static string MainGreetingEveningWithName {
+            get {
+                return ResourceManager.GetString("MainGreetingEveningWithName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch wach?.
+        /// </summary>
+        public static string MainGreetingNight {
+            get {
+                return ResourceManager.GetString("MainGreetingNight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch wach, {0}?.
+        /// </summary>
+        public static string MainGreetingNightWithName {
+            get {
+                return ResourceManager.GetString("MainGreetingNightWithName", resourceCulture);
             }
         }
 

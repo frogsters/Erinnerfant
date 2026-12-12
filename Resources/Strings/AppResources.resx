@@ -56,11 +56,26 @@
   <data name="NavAppointments" xml:space="preserve">
     <value>Termine</value>
   </data>
-  <data name="MainGreeting" xml:space="preserve">
-    <value>Guten Tag</value>
+  <data name="MainGreetingMorning" xml:space="preserve">
+    <value>Guten Morgen</value>
   </data>
-  <data name="MainGreetingWithName" xml:space="preserve">
-    <value>Guten Tag, {0}</value>
+  <data name="MainGreetingMorningWithName" xml:space="preserve">
+    <value>Guten Morgen, {0}</value>
+  </data>
+  <data name="MainGreetingAfternoon" xml:space="preserve">
+    <value>Hallo, schönen Nachmittag</value>
+  </data>
+  <data name="MainGreetingEvening" xml:space="preserve">
+    <value>Guten Abend</value>
+  </data>
+  <data name="MainGreetingEveningWithName" xml:space="preserve">
+    <value>Guten Abend, {0}</value>
+  </data>
+  <data name="MainGreetingNight" xml:space="preserve">
+    <value>Noch wach?</value>
+  </data>
+  <data name="MainGreetingNightWithName" xml:space="preserve">
+    <value>Noch wach, {0}?</value>
   </data>
   <data name="MainDateFormat" xml:space="preserve">
     <value>dddd, dd. MMMM yyyy</value>

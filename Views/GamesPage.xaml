@@ -44,11 +44,6 @@
                     </Grid>
                 </Border>
 
-                <Border Style="{StaticResource CardBorder}" Opacity="0.94">
-                    <Label Style="{StaticResource SubheadlineLabel}"
-                           Text="{x:Static strings:AppResources.GamesIntro}" />
-                </Border>
-
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding ErrorMessage}"
                        IsVisible="{Binding HasError}" />

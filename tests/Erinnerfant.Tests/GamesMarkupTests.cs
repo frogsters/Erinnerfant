@@ -200,6 +200,15 @@ public class GamesMarkupTests
         Assert.True(tiles > 0);
     }
 
+    [Fact]
+    public void GamesPage_ShowsNoIntroTextAboveSurpriseMe()
+    {
+        var elements = Content("GamesPage.xaml").Descendants().ToList();
+
+        Assert.DoesNotContain(elements, e => ((string?)e.Attribute("Text"))?.Contains("GamesIntro", StringComparison.Ordinal) == true);
+        Assert.Equal("SurpriseTile", (string?)elements.First(e => e.Name.LocalName == "Border").Attribute(X + "Name"));
+    }
+
     private static XElement Content(string page) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements()
             .First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));

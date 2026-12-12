@@ -5042,15 +5042,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Such dir ein Spiel aus – oder lass dich überraschen..
-        /// </summary>
-        public static string GamesIntro {
-            get {
-                return ResourceManager.GetString("GamesIntro", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Bilder-Puzzle.
         /// </summary>
         public static string GamesImagePuzzleTitle {

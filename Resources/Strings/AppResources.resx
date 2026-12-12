@@ -1703,9 +1703,6 @@
   <data name="GamesTitle" xml:space="preserve">
     <value>Spiele</value>
   </data>
-  <data name="GamesIntro" xml:space="preserve">
-    <value>Such dir ein Spiel aus – oder lass dich überraschen.</value>
-  </data>
   <data name="GamesImagePuzzleTitle" xml:space="preserve">
     <value>Bilder-Puzzle</value>
   </data>

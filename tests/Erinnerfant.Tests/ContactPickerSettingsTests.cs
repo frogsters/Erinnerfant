@@ -166,7 +166,7 @@ public sealed class ContactPickerSettingsTests
         Assert.Equal("Kontakt 599", picker.SearchText);
         Assert.True(picker.IsOpen);
         Assert.Equal(["Kontakt 599", "Kontakt 600"], viewModel.SelectedContacts.Select(c => c.Title));
-        Assert.Equal([contacts[598].Id, contacts[599].Id], _widgets.Current.SelectedContactIds.Order());
+        Assert.Equal(new[] { contacts[598].Id, contacts[599].Id }.Order(), _widgets.Current.SelectedContactIds.Order());
         Assert.True(picker.Results[0].IsSelected);
         Assert.StartsWith("Kontakt 599, ausgewählt", picker.Results[0].AccessibleName, StringComparison.Ordinal);
 

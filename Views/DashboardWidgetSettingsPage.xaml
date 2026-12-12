@@ -131,8 +131,10 @@
                 <TapGestureRecognizer Command="{Binding CloseCommand}" />
             </Grid.GestureRecognizers>
             <Border Style="{StaticResource CardBorder}"
+                    VerticalOptions="End"
                     Margin="{DynamicResource SpacingM}"
-                    SemanticProperties.Description="{x:Static strings:AppResources.ContactPickerTitle}">
+                    SemanticProperties.Description="{x:Static strings:AppResources.ContactPickerTitle}"
+                    MaximumHeightRequest="480">
                 <Border.GestureRecognizers>
                     <!-- Taps on the card itself never close the search. -->
                     <TapGestureRecognizer />

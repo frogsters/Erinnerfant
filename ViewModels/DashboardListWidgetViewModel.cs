@@ -97,6 +97,23 @@ public sealed partial class DashboardListWidgetViewModel
         return moreFollow ? trimmed + Ellipsis : trimmed;
     }
 
+    /// <summary>
+    /// Gets a value indicating whether <paramref name="other"/> shows the same widget: the same list, title, type, counts
+    /// and preview (issue #54), so a reload can keep this instance.
+    /// </summary>
+    public bool ShowsSameAs(DashboardListWidgetViewModel other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        return Id == other.Id
+            && Title == other.Title
+            && TypeName == other.TypeName
+            && Glyph == other.Glyph
+            && OpenCount == other.OpenCount
+            && OpenCountText == other.OpenCountText
+            && RemainingText == other.RemainingText
+            && PreviewItems.SequenceEqual(other.PreviewItems);
+    }
+
     [RelayCommand]
     private Task OpenAsync() => _open(Id);
 }

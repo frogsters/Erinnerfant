@@ -11,6 +11,7 @@ namespace Erinnerfant.ViewModels;
 public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
 {
     private readonly Func<Task> _open;
+    private readonly (double? Latitude, double? Longitude) _position;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PlaceTileViewModel"/> class.
@@ -32,6 +33,7 @@ public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
         Detail = place.Address ?? string.Empty;
         Glyph = PlacePresentation.GetGlyph(place.Icon);
         Art = PlaceTileArtResolver.For(place.Icon);
+        _position = (place.Latitude, place.Longitude);
         _open = open;
         SetMenuActions(actions);
     }
@@ -56,6 +58,23 @@ public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
 
     /// <inheritdoc />
     public override string AccessibleName => Name;
+
+    /// <summary>
+    /// Gets a value indicating whether <paramref name="other"/> shows the same on the start page: the same place, name,
+    /// address, symbol, position and menu (issue #54), so a reload can keep this instance. The menu actions open the
+    /// position, so a moved place is no longer the same tile.
+    /// </summary>
+    public bool ShowsSameAs(PlaceTileViewModel other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        return Id == other.Id
+            && Name == other.Name
+            && Detail == other.Detail
+            && Glyph == other.Glyph
+            && Art == other.Art
+            && _position == other._position
+            && HasSameMenuAs(other);
+    }
 
     /// <summary>Shows the place on the map.</summary>
     [RelayCommand]

@@ -47,6 +47,16 @@ public sealed partial class DashboardAppTileViewModel
     /// <summary>Gets the name read by the screen reader, e.g. "WhatsApp öffnen".</summary>
     public string AccessibleName => string.Format(CultureInfo.CurrentCulture, AppResources.DashboardAppOpenFormat, Name);
 
+    /// <summary>
+    /// Gets a value indicating whether <paramref name="other"/> shows the same tile: the same app, name and icon (issue #54),
+    /// so a reload can keep this instance.
+    /// </summary>
+    public bool ShowsSameAs(DashboardAppTileViewModel other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        return PackageName == other.PackageName && Name == other.Name && IconPath == other.IconPath;
+    }
+
     [RelayCommand]
     private Task OpenAsync() => _open(this);
 }

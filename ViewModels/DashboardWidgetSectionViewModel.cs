@@ -35,14 +35,40 @@ public abstract partial class DashboardWidgetSectionViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the widgets are shown one per row.</summary>
     public bool IsList => !IsGrid;
 
-    /// <summary>Arranges <paramref name="items"/> in rows of <see cref="GridColumns"/> for the grid layout.</summary>
+    /// <summary>
+    /// Arranges <paramref name="items"/> in rows of <see cref="GridColumns"/> for the grid layout. Rows that still hold the
+    /// same widgets are kept, so their tiles are not rebuilt (issue #54).
+    /// </summary>
     protected static void FillRows<TItem, TRow>(ObservableCollection<TRow> rows, IEnumerable<TItem> items, Func<TItem, TItem?, TRow> createRow)
         where TItem : class
+        where TRow : DashboardWidgetRow<TItem>
     {
-        rows.Clear();
+        var desired = new List<TRow>();
         foreach (var pair in items.Chunk(GridColumns))
         {
-            rows.Add(createRow(pair[0], pair.Length > 1 ? pair[1] : null));
+            var left = pair[0];
+            var right = pair.Length > 1 ? pair[1] : null;
+            desired.Add(rows.FirstOrDefault(r => r.Holds(left, right)) ?? createRow(left, right));
         }
+
+        DashboardCollectionReconciler.Reconcile(rows, desired);
     }
+
+    /// <summary>
+    /// Arranges <paramref name="items"/> in rows of <paramref name="columns"/> equal-width tiles. Rows that still hold the
+    /// same tiles in the same columns are kept, so their tiles are not rebuilt (issue #54).
+    /// </summary>
+    protected static void FillColumnRows<TItem, TRow>(ObservableCollection<TRow> rows, IEnumerable<TItem> items, int columns, Func<TItem[], int, TRow> createRow)
+        where TItem : class
+        where TRow : DashboardColumnRow<TItem>
+    {
+        var desired = new List<TRow>();
+        foreach (var chunk in items.Chunk(Math.Max(1, columns)))
+        {
+            desired.Add(rows.FirstOrDefault(r => r.Holds(chunk, columns)) ?? createRow(chunk, columns));
+        }
+
+        DashboardCollectionReconciler.Reconcile(rows, desired);
+    }
+
 }

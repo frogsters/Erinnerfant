@@ -71,6 +71,21 @@ public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
     /// <inheritdoc />
     public override string AccessibleName => string.Join(", ", new[] { Name, RoleText, LastCallText }.Where(t => t.Length > 0));
 
+    /// <summary>
+    /// Gets a value indicating whether <paramref name="other"/> shows the same on the start page: the same contact, name,
+    /// photo, group, last call and menu (issue #54), so a reload can keep this instance.
+    /// </summary>
+    public bool ShowsSameAs(ContactAvatarViewModel other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        return Id == other.Id
+            && Name == other.Name
+            && PhotoUri == other.PhotoUri
+            && RoleText == other.RoleText
+            && LastCallText == other.LastCallText
+            && HasSameMenuAs(other);
+    }
+
     /// <summary>Calls the contact.</summary>
     [RelayCommand]
     private Task CallAsync() => _call();

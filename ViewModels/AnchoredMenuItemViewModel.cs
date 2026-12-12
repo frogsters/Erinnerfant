@@ -74,6 +74,13 @@ public abstract partial class AnchoredMenuItemViewModel : ObservableObject
         }
     }
 
+    /// <summary>Gets a value indicating whether <paramref name="other"/> offers the same menu entries in the same order (issue #54).</summary>
+    protected bool HasSameMenuAs(AnchoredMenuItemViewModel other)
+    {
+        ArgumentNullException.ThrowIfNull(other);
+        return MenuActions.Select(a => (a.Title, a.Glyph)).SequenceEqual(other.MenuActions.Select(a => (a.Title, a.Glyph)));
+    }
+
     /// <summary>Sets the menu actions; each closes the menu before it runs.</summary>
     protected void SetMenuActions(IEnumerable<(string Title, string Glyph, Func<Task> Run)> actions)
     {

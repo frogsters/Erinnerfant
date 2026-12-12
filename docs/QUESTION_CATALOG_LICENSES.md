@@ -10,7 +10,7 @@ The question catalog `Resources/Raw/questions/question-catalog.json` ([#44](http
 
 ## Open Trivia Database (CC BY-SA 4.0)
 
-- The API offers English questions only; there is no German language option. Questions were fetched once from `https://opentdb.com/api.php` (`type=multiple`, URL-encoded, with a session token and at most one request every 5 seconds as the API asks). Only questions from General Knowledge, Science & Nature and Geography that suit older people in Austria and Germany were kept.
+- The API offers English questions only; there is no German language option. Questions were fetched once from `https://opentdb.com/api.php` (`type=multiple`, URL-encoded, with a session token and at most one request every 5 seconds as the API asks). Only questions from the categories General Knowledge (36) and Science & Nature (55) that suit older people in Austria and Germany were kept.
 - Each kept question was translated into natural German, reworded, fact-checked and partly given new wrong answers. These are **adaptations** in the sense of CC BY-SA 4.0.
 - **Attribution:** "Fragen nach Vorlagen der Open Trivia Database (opentdb.com), ins Deutsche übertragen, überarbeitet und faktengeprüft für Erinnerfant; lizenziert unter CC BY-SA 4.0." It is stored in the catalog's `sources` and should be shown wherever these questions are passed on or listed in an about page.
 - **Changes indicated:** the attribution says they were translated and reworked; `sourceReference` keeps the OpenTDB category and original English text, and `tools/question-catalog/opentdb-selection.json` lists original and German text side by side.

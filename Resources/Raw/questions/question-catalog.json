@@ -42,7 +42,7 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
       "attribution": "Fragen nach Vorlagen der Open Trivia Database (opentdb.com), ins Deutsche übertragen, überarbeitet und faktengeprüft für Erinnerfant; lizenziert unter CC BY-SA 4.0.",
       "fetchedOn": "2026-12-12",
-      "notes": "Englische Fragen der API (type=multiple, Kategorien 9, 17, 22, 23), höchstens eine Anfrage je 5 Sekunden; Originaltext in sourceReference."
+      "notes": "Englische Fragen der API (type=multiple, Kategorien 9 General Knowledge und 17 Science & Nature), höchstens eine Anfrage je 5 Sekunden; Originaltext in sourceReference."
     },
     {
       "key": "wikidata",

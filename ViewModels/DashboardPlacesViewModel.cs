@@ -64,6 +64,9 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
     public static IEnumerable<Place> Select(IEnumerable<Place> places, IReadOnlySet<Guid> selectedIds)
     {
         ArgumentNullException.ThrowIfNull(selectedIds);
+
+        // Decision: a manual choice is deliberately not capped by MaxPlaces, so a place the caregiver switched on
+        // is never silently hidden; only the automatic fallback needs the cap to stay compact.
         return selectedIds.Count == 0
             ? Select(places)
             : Order(places.Where(p => IsCandidate(p) && selectedIds.Contains(p.Id)));

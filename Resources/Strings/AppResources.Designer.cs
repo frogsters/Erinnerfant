@@ -8470,5 +8470,23 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DashboardListOverlayHint", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neuen Eintrag hinzufügen.
+        /// </summary>
+        public static string DashboardListQuickAddPlaceholder {
+            get {
+                return ResourceManager.GetString("DashboardListQuickAddPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hinzufügen.
+        /// </summary>
+        public static string DashboardListQuickAddButton {
+            get {
+                return ResourceManager.GetString("DashboardListQuickAddButton", resourceCulture);
+            }
+        }
     }
 }

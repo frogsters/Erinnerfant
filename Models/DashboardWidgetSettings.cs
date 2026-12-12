@@ -8,6 +8,8 @@ public sealed record DashboardWidgetSettings
 {
     private static readonly IReadOnlySet<Guid> NoSelection = new HashSet<Guid>();
 
+    // Grid is the default of all three sections: compact widgets side by side keep the start page short, and the
+    // list layout stays one tap away in the settings.
     /// <summary>Gets the layout of the contacts section.</summary>
     public DashboardWidgetLayout ContactsLayout { get; init; } = DashboardWidgetLayout.Grid;
 

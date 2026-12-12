@@ -34,6 +34,9 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
     [ObservableProperty]
     private string overlaySubtitle = string.Empty;
 
+    [ObservableProperty]
+    private string newItemText = string.Empty;
+
     private Guid? _overlayListId;
 
     /// <summary>
@@ -66,6 +69,9 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
     public static bool IsOpen(ListSummary summary)
     {
         ArgumentNullException.ThrowIfNull(summary);
+
+        // Decision: the section is for lists with something left to do, so a list with every entry checked off leaves
+        // it; it stays on the full lists page until it is finished there.
         return summary.Counts.Total == 0 || summary.Counts.Checked < summary.Counts.Total;
     }
 
@@ -102,6 +108,7 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
     {
         IsOverlayOpen = false;
         OverlayItems.Clear();
+        NewItemText = string.Empty;
         _overlayListId = null;
     }
 
@@ -126,6 +133,24 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         await _navigation.PushAsync(Routes.ListDetail, ListNavigation.CreateDetailParameters(listId));
     });
 
+    /// <summary>
+    /// Adds <see cref="NewItemText"/> to the list shown in the overlay. Decision: entries can be jotted down right in
+    /// the overlay, so a missing item never needs a trip to the full list page; blank input is ignored.
+    /// </summary>
+    [RelayCommand]
+    private Task AddItemAsync() => RunSafeAsync(async () =>
+    {
+        if (_overlayListId is not { } listId || string.IsNullOrWhiteSpace(NewItemText))
+        {
+            return;
+        }
+
+        var item = await _lists.AddItemAsync(listId, NewItemText);
+        OverlayItems.Add(new DashboardListItemViewModel(item.Id, item.Text, item.IsChecked, ToggleItemAsync));
+        NewItemText = string.Empty;
+        await RefreshWidgetAsync(listId);
+    });
+
     private Task OpenOverlayAsync(Guid listId) => RunSafeAsync(async () =>
     {
         var details = await _lists.GetListAsync(listId);
@@ -139,6 +164,9 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         OverlayTitle = details.List.Title;
         OverlaySubtitle = ListTypePresentation.GetName(details.List.Type);
         OverlayItems.Clear();
+
+        // Open design question (no setting yet): checked entries stay visible in the overlay, grayed out and struck
+        // through, instead of being hidden at once, so a tap by mistake is easy to see and to undo.
         foreach (var item in details.Items.OrderBy(i => i.SortOrder))
         {
             OverlayItems.Add(new DashboardListItemViewModel(item.Id, item.Text, item.IsChecked, ToggleItemAsync));

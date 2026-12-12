@@ -28,6 +28,9 @@
     <x:Double x:Key="WidgetOverlayButtonSize">32</x:Double>
     <x:Double x:Key="WidgetOverlayTouchSize">48</x:Double>
 
+    <!-- Dimmed backdrop behind overlays such as the open list on the start page; black dims every palette alike. -->
+    <Color x:Key="OverlayScrim">#99000000</Color>
+
     <!-- Pages and shell -->
     <Style TargetType="Page" ApplyToDerivedTypes="True">
         <Setter Property="BackgroundColor" Value="{DynamicResource PageBackground}" />

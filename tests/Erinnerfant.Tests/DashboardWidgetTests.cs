@@ -382,6 +382,63 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         Assert.Equal(list.Id, parameters![ListNavigation.ListIdParameter]);
     }
 
+    [Fact]
+    public async Task Overlay_QuickAddPersistsTheEntryClearsTheInputAndRefreshesTheTile()
+    {
+        var list = await _listService.CreateListAsync("Packen", ListType.Packing);
+        await _listService.AddItemAsync(list.Id, "Pass");
+        await _listService.AddItemAsync(list.Id, "Ladekabel");
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+        await section.LoadCommand.ExecuteAsync(null);
+        await section.Lists[0].OpenCommand.ExecuteAsync(null);
+
+        section.NewItemText = "  Sonnenbrille ";
+        await section.AddItemCommand.ExecuteAsync(null);
+
+        Assert.Equal(string.Empty, section.NewItemText);
+        Assert.Equal(["Pass", "Ladekabel", "Sonnenbrille"], section.OverlayItems.Select(i => i.Text));
+        Assert.Contains((await _listService.GetListAsync(list.Id))!.Items, i => i.Text == "Sonnenbrille");
+        Assert.Equal(3, section.Lists[0].OpenCount);
+        Assert.Equal("+ 1 weitere offen", section.Lists[0].RemainingText);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task Overlay_QuickAddIgnoresBlankInput(string text)
+    {
+        var list = await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        await _listService.AddItemAsync(list.Id, "Milch");
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+        await section.LoadCommand.ExecuteAsync(null);
+        await section.Lists[0].OpenCommand.ExecuteAsync(null);
+
+        section.NewItemText = text;
+        await section.AddItemCommand.ExecuteAsync(null);
+
+        Assert.Single(section.OverlayItems);
+        Assert.Single((await _listService.GetListAsync(list.Id))!.Items);
+        Assert.False(section.HasError);
+    }
+
+    [Fact]
+    public async Task Overlay_KeepsCheckedEntriesVisible()
+    {
+        var list = await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        var milk = await _listService.AddItemAsync(list.Id, "Milch");
+        await _listService.AddItemAsync(list.Id, "Brot");
+        await _listService.SetItemCheckedAsync(milk.Id, true);
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+        await section.LoadCommand.ExecuteAsync(null);
+
+        await section.Lists[0].OpenCommand.ExecuteAsync(null);
+        section.OverlayItems[1].IsChecked = true;
+        await WaitUntilAsync(() => section.Lists[0].OpenCount == 0);
+
+        Assert.Equal(["Milch", "Brot"], section.OverlayItems.Select(i => i.Text));
+        Assert.All(section.OverlayItems, i => Assert.True(i.IsChecked));
+    }
+
     // Settings page
 
     [Fact]
@@ -526,6 +583,22 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         Assert.Contains(items, e => e.Name.LocalName == "CheckBox" && (string?)e.Attribute("IsChecked") == "{Binding IsChecked, Mode=TwoWay}");
         Assert.Contains(items, e => (string?)e.Attribute("Command") == "{Binding Lists.CloseOverlayCommand}");
         Assert.Contains(items, e => (string?)e.Attribute("Command") == "{Binding Lists.OpenFullListCommand}");
+    }
+
+    [Fact]
+    public void MainPage_OverlayHasAQuickAddRowAndAThemedBackdropAndGraysOutCheckedEntries()
+    {
+        var overlay = Assert.Single(Load("Views/MainPage.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "ListOverlay");
+        var items = overlay.Descendants().ToList();
+
+        Assert.Equal("{StaticResource OverlayScrim}", (string?)overlay.Attribute("BackgroundColor"));
+        var entry = Assert.Single(items, e => e.Name.LocalName == "Entry");
+        Assert.Equal("{Binding Lists.NewItemText}", (string?)entry.Attribute("Text"));
+        Assert.Equal("{Binding Lists.AddItemCommand}", (string?)entry.Attribute("ReturnCommand"));
+        var add = Assert.Single(items, e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding Lists.AddItemCommand}");
+        Assert.Equal("{StaticResource ButtonMinHeight}", (string?)add.Attribute("MinimumHeightRequest"));
+        var trigger = Assert.Single(items, e => e.Name.LocalName == "DataTrigger" && (string?)e.Attribute("Binding") == "{Binding IsChecked}");
+        Assert.Contains(trigger.Elements(), e => (string?)e.Attribute("Value") == "Strikethrough");
     }
 
     [Fact]

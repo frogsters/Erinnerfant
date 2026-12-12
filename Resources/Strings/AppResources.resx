@@ -2846,4 +2846,10 @@
   <data name="DashboardListOverlayHint" xml:space="preserve">
     <value>Tippe einen Eintrag an, um ihn abzuhaken.</value>
   </data>
+  <data name="DashboardListQuickAddPlaceholder" xml:space="preserve">
+    <value>Neuen Eintrag hinzufügen</value>
+  </data>
+  <data name="DashboardListQuickAddButton" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
 </root>

@@ -69,6 +69,9 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     public static IEnumerable<SocialContact> Select(IEnumerable<SocialContact> contacts, IReadOnlySet<Guid> selectedIds)
     {
         ArgumentNullException.ThrowIfNull(selectedIds);
+
+        // Decision: a manual choice is deliberately not capped by MaxContacts, so a contact the caregiver switched on
+        // is never silently hidden; only the automatic fallback needs the cap to stay compact.
         return selectedIds.Count == 0
             ? Select(contacts)
             : Order(contacts.Where(c => c.IsActive && selectedIds.Contains(c.Id)));

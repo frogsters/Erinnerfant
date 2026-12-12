@@ -639,7 +639,7 @@
         <Grid x:Name="ListOverlay"
               Grid.RowSpan="2"
               IsVisible="{Binding Lists.IsOverlayOpen}"
-              BackgroundColor="#99000000">
+              BackgroundColor="{StaticResource OverlayScrim}">
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding Lists.CloseOverlayCommand}" />
             </Grid.GestureRecognizers>
@@ -652,7 +652,7 @@
                     <!-- Taps on the card itself never close the overlay. -->
                     <TapGestureRecognizer />
                 </Border.GestureRecognizers>
-                <Grid RowDefinitions="Auto,Auto,*,Auto"
+                <Grid RowDefinitions="Auto,Auto,*,Auto,Auto"
                       RowSpacing="{DynamicResource SpacingSM}">
                     <VerticalStackLayout>
                         <Label Style="{StaticResource SubheadlineLabel}"
@@ -681,15 +681,41 @@
                                         <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}"
                                                   VerticalOptions="Center"
                                                   SemanticProperties.Description="{Binding Text}" />
+                                        <!-- Open design question: checked entries stay visible, grayed out, instead of vanishing. -->
                                         <Label Grid.Column="1"
                                                VerticalOptions="Center"
-                                               Text="{Binding Text}" />
+                                               Text="{Binding Text}">
+                                            <Label.Triggers>
+                                                <DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                    <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+                                                    <Setter Property="Opacity" Value="0.7" />
+                                                </DataTrigger>
+                                            </Label.Triggers>
+                                        </Label>
                                     </Grid>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
                     </ScrollView>
+                    <!-- Quick add: Return on the keyboard or the button adds the entry without leaving the start page. -->
                     <Grid Grid.Row="3"
+                          ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry Text="{Binding Lists.NewItemText}"
+                                   Placeholder="{x:Static strings:AppResources.DashboardListQuickAddPlaceholder}"
+                                   ReturnType="Done"
+                                   ReturnCommand="{Binding Lists.AddItemCommand}"
+                                   SemanticProperties.Description="{x:Static strings:AppResources.DashboardListQuickAddPlaceholder}" />
+                        </Border>
+                        <Button Grid.Column="1"
+                                MinimumWidthRequest="{StaticResource WidgetOverlayTouchSize}"
+                                MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                Text="{x:Static strings:AppResources.DashboardListQuickAddButton}"
+                                Command="{Binding Lists.AddItemCommand}" />
+                    </Grid>
+                    <Grid Grid.Row="4"
                           ColumnDefinitions="*,*"
                           ColumnSpacing="{DynamicResource SpacingSM}">
                         <Button Style="{StaticResource SecondaryButton}"

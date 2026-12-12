@@ -15,7 +15,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace Erinnerfant.Tests;
 
 /// <summary>Covers answering by tapping suggestions in the "Durchgerüttelt" (issue #35).</summary>
-public sealed class DiceQuizViewModelTests : IAsyncDisposable
+public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
 {
     private readonly TestDatabase _db = new();
     private readonly FakeNavigation _navigation = new();
@@ -30,15 +30,15 @@ public sealed class DiceQuizViewModelTests : IAsyncDisposable
 
     public ValueTask DisposeAsync() => _db.DisposeAsync();
 
-    private DiceQuizViewModel CreateViewModel() => new(
+    private DiceQuizViewModel CreateViewModel(IAudioClipPlayer? audio = null, IGameImageStore? images = null) => new(
         _engine,
         new AdaptiveStub(),
         new ScoringStub(),
         _db.GameSessions,
         new PlayerStub(),
-        new ImageStub(),
+        images ?? new ImageStub(),
         new SpeechStub(),
-        new UnsupportedAudioClipPlayer(),
+        audio ?? new UnsupportedAudioClipPlayer(),
         new InvitationStub(),
         _navigation,
         _dialogs,
@@ -48,9 +48,9 @@ public sealed class DiceQuizViewModelTests : IAsyncDisposable
         NullLogger<DiceQuizViewModel>.Instance);
 
     /// <summary>Starts a round of <paramref name="level"/> as guest and plays until the given stage is reached.</summary>
-    private async Task<DiceQuizViewModel> StartAsync(int level, bool mainUser = false)
+    private async Task<DiceQuizViewModel> StartAsync(int level, bool mainUser = false, IAudioClipPlayer? audio = null, IGameImageStore? images = null)
     {
-        var vm = CreateViewModel();
+        var vm = CreateViewModel(audio, images);
         vm.Initialize(level);
         await vm.LoadCommand.ExecuteAsync(null);
         await (mainUser ? vm.PlayerPicker.ChooseMainUserCommand : vm.PlayerPicker.ChooseGuestCommand).ExecuteAsync(null);

@@ -9244,5 +9244,77 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ContactPickerNotSelectedFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Töne noch einmal anhören.
+        /// </summary>
+        public static string DiceQuizSamplesTitle {
+            get {
+                return ResourceManager.GetString("DiceQuizSamplesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf einen Ton, um ihn abzuspielen..
+        /// </summary>
+        public static string DiceQuizSamplesHint {
+            get {
+                return ResourceManager.GetString("DiceQuizSamplesHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gesucht waren.
+        /// </summary>
+        public static string DiceQuizSamplesSearchedHeadline {
+            get {
+                return ResourceManager.GetString("DiceQuizSamplesSearchedHeadline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deine Auswahl.
+        /// </summary>
+        public static string DiceQuizSamplesChosenHeadline {
+            get {
+                return ResourceManager.GetString("DiceQuizSamplesChosenHeadline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} anhören.
+        /// </summary>
+        public static string DiceQuizSampleDescriptionFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizSampleDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} wird abgespielt.
+        /// </summary>
+        public static string DiceQuizSamplePlayingDescriptionFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizSamplePlayingDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to spielt ….
+        /// </summary>
+        public static string DiceQuizSamplePlayingLabel {
+            get {
+                return ResourceManager.GetString("DiceQuizSamplePlayingLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Ton kann gerade nicht abgespielt werden..
+        /// </summary>
+        public static string DiceQuizSampleUnavailable {
+            get {
+                return ResourceManager.GetString("DiceQuizSampleUnavailable", resourceCulture);
+            }
+        }
     }
 }

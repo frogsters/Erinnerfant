@@ -49,17 +49,27 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     private ITimer? _clock;
     private CancellationTokenSource? _reading;
     private CancellationTokenSource? _playing;
+    private Task _samplePlayback = Task.CompletedTask;
+    private int _sampleTicket;
     private int? _requestedLevel;
     private bool _isLoaded;
     private bool _isFinishing;
     private bool _isConfirmingLeave;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsMemorizing), nameof(IsAsking), nameof(IsRecalling), nameof(IsPlaying), nameof(IsFinished), nameof(IsAnswering), nameof(ShowsVisualItems), nameof(ShowsSoundControls), nameof(ShowSubmitButton), nameof(ShowAnswerActions))]
+    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsMemorizing), nameof(IsAsking), nameof(IsRecalling), nameof(IsPlaying), nameof(IsFinished), nameof(IsAnswering), nameof(ShowsVisualItems), nameof(ShowsSoundControls), nameof(ShowSubmitButton), nameof(ShowAnswerActions), nameof(ShowsSampleReview), nameof(ShowsChosenSamples))]
     private DiceQuizStage stage = DiceQuizStage.Loading;
 
     [ObservableProperty]
     private string? backgroundFile;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsSampleReview))]
+    private IReadOnlyList<DiceQuizSampleViewModel> targetSamples = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsChosenSamples))]
+    private IReadOnlyList<DiceQuizSampleViewModel> chosenSamples = [];
 
     [ObservableProperty]
     private IReadOnlyList<DiceQuizItemViewModel> items = [];
@@ -215,6 +225,12 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets a value indicating whether the sound buttons are shown.</summary>
     public bool ShowsSoundControls => IsMemorizing && IsSoundMode;
+
+    /// <summary>Gets a value indicating whether the result lists the searched animal sounds to hear again.</summary>
+    public bool ShowsSampleReview => IsFinished && TargetSamples.Count > 0;
+
+    /// <summary>Gets a value indicating whether the result also lists the sounds the player named, because they differ from the searched ones.</summary>
+    public bool ShowsChosenSamples => ShowsSampleReview && ChosenSamples.Count > 0;
 
     /// <summary>Gets a value indicating whether answer buttons are shown.</summary>
     public bool HasOptions => Options.Count > 0;
@@ -653,6 +669,9 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     {
         _round = round;
         _isFinishing = false;
+        StopSound();
+        TargetSamples = [];
+        ChosenSamples = [];
         _memorizedBefore = TimeSpan.Zero;
         var culture = CultureInfo.CurrentCulture;
         var level = round.Level;
@@ -797,6 +816,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         IsGuestResult = !_roundPlayer.IsMainUser;
         FeedbackText = null;
         Options = [];
+        BuildSampleReview(input);
         Stage = DiceQuizStage.Finished;
         if (outcome.IsRecorded)
         {
@@ -838,6 +858,83 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         finally
         {
             IsPlayingSound = false;
+            if (ReferenceEquals(_playing, playing))
+            {
+                _playing = null;
+            }
+
+            playing.Dispose();
+        }
+    }
+
+    /// <summary>Lists the searched animal sounds and, if the answer differs, the sounds the player named.</summary>
+    private void BuildSampleReview(string input)
+    {
+        if (_round is null || !IsSoundMode)
+        {
+            return;
+        }
+
+        var searched = _round.Items;
+        var named = _engine.ResolveNamedItems(_round, input);
+        var sameAsSearched = named.Select(i => i.Key).Order(StringComparer.Ordinal)
+            .SequenceEqual(searched.Select(i => i.Key).Order(StringComparer.Ordinal));
+        TargetSamples = searched.Select(CreateSample).ToList();
+        ChosenSamples = sameAsSearched ? [] : named.Select(CreateSample).ToList();
+    }
+
+    private DiceQuizSampleViewModel CreateSample(DiceQuizItem item) => new(item, PlaySampleAsync);
+
+    /// <summary>
+    /// Plays one sample of the result. A sample that still plays is stopped and awaited first, so sounds never overlap;
+    /// a later tap during that wait wins.
+    /// </summary>
+    private async Task PlaySampleAsync(DiceQuizSampleViewModel sample)
+    {
+        if (!IsFinished)
+        {
+            return;
+        }
+
+        var ticket = ++_sampleTicket;
+        StopSound();
+        await _samplePlayback;
+        if (ticket != _sampleTicket || !IsFinished)
+        {
+            return;
+        }
+
+        NoticeText = null;
+        var playing = new CancellationTokenSource();
+        _playing = playing;
+        _samplePlayback = RunSampleAsync(sample, playing);
+        await _samplePlayback;
+    }
+
+    private async Task RunSampleAsync(DiceQuizSampleViewModel sample, CancellationTokenSource playing)
+    {
+        sample.IsPlaying = true;
+        try
+        {
+            var file = sample.SoundAsset is null ? null : await _images.GetArtFileAsync(sample.SoundAsset, playing.Token);
+            var played = file is not null && await _audio.PlayAsync(file, playing.Token);
+            if (!played && !playing.IsCancellationRequested)
+            {
+                NoticeText = AppResources.DiceQuizSampleUnavailable;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // Stopped by another sample, the next round or leaving the page.
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Replaying a Durchgerüttelt sound failed");
+            NoticeText = AppResources.DiceQuizSampleUnavailable;
+        }
+        finally
+        {
+            sample.IsPlaying = false;
             if (ReferenceEquals(_playing, playing))
             {
                 _playing = null;

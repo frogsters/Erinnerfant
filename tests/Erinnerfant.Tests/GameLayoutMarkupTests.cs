@@ -111,6 +111,46 @@ public class GameLayoutMarkupTests
     }
 
     [Fact]
+    public void Durchgeruettelt_ResultListsTheSoundsAsTappableRowsWithASpeakerAndAPlayingState()
+    {
+        var root = Load("DiceQuizPage");
+        var template = Assert.Single(root.Descendants(), e => (string?)e.Attribute(X + "Key") == "SoundSampleTemplate");
+        var row = Assert.Single(template.Elements(), e => e.Name.LocalName == "Border");
+        var tap = Assert.Single(row.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer");
+        var playing = Assert.Single(row.Descendants(), e => e.Name.LocalName == "DataTrigger");
+
+        Assert.Equal("{StaticResource ListItemBorder}", (string?)row.Attribute("Style"));
+        Assert.Equal("{Binding AccessibleName}", (string?)row.Attribute("SemanticProperties.Description"));
+        Assert.Equal("{Binding PlayCommand}", (string?)tap.Attribute("Command"));
+        Assert.Contains(row.Descendants(), e => (string?)e.Attribute("Text") == "{x:Static res:Icons.VolumeUp}");
+        Assert.Equal("{Binding IsPlaying}", (string?)playing.Attribute("Binding"));
+        Assert.Equal(
+            ["BackgroundColor", "Stroke", "StrokeThickness"],
+            playing.Elements().Select(e => (string?)e.Attribute("Property")).Order(StringComparer.Ordinal));
+        Assert.All(
+            playing.Elements().Select(e => (string?)e.Attribute("Value")).Where(v => v!.StartsWith('{')),
+            v => Assert.StartsWith("{DynamicResource ", v, StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void Durchgeruettelt_ResultShowsTheSearchedAndTheChosenSoundsInsideTheResultCard()
+    {
+        var root = Load("DiceQuizPage");
+        var review = Named(root, "SampleReview");
+        var searched = Named(root, "SearchedSamples");
+        var chosen = Named(root, "ChosenSamples");
+
+        Assert.Contains(Named(root, "ResultCard"), review.Ancestors());
+        Assert.Equal("{Binding ShowsSampleReview}", (string?)review.Attribute("IsVisible"));
+        Assert.Contains(searched, review.Descendants());
+        Assert.Equal("{Binding TargetSamples}", (string?)searched.Attribute("BindableLayout.ItemsSource"));
+        Assert.Equal("{Binding ChosenSamples}", (string?)chosen.Attribute("BindableLayout.ItemsSource"));
+        Assert.Equal("{Binding ShowsChosenSamples}", (string?)chosen.Attribute("IsVisible"));
+        Assert.All([searched, chosen], l => Assert.Equal("{StaticResource SoundSampleTemplate}", (string?)l.Attribute("BindableLayout.ItemTemplate")));
+        Assert.DoesNotContain(review.Descendants(), e => e.Name.LocalName == "Button");
+    }
+
+    [Fact]
     public void GameChrome_IsTighterThanThePageChromeButKeepsTappableButtons()
     {
         var styles = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Root!;

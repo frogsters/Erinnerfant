@@ -16,6 +16,49 @@
         compact game buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
     -->
 
+    <ContentPage.Resources>
+        <!--
+            One searched or chosen animal sound on the result (issue #40): the whole row is the touch target, the speaker
+            marks it as playable and the primary-colored frame shows the sample that plays right now in every theme.
+        -->
+        <DataTemplate x:Key="SoundSampleTemplate" x:DataType="vm:DiceQuizSampleViewModel">
+            <Border Style="{StaticResource ListItemBorder}"
+                    SemanticProperties.Description="{Binding AccessibleName}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding PlayCommand}" />
+                </Border.GestureRecognizers>
+                <Border.Triggers>
+                    <DataTrigger TargetType="Border" Binding="{Binding IsPlaying}" Value="True">
+                        <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                        <Setter Property="StrokeThickness" Value="3" />
+                        <Setter Property="BackgroundColor" Value="{DynamicResource FocusBackground}" />
+                    </DataTrigger>
+                </Border.Triggers>
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+                    <Label Text="{Binding Glyph}"
+                           FontSize="32"
+                           VerticalOptions="Center"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                    <Label Grid.Column="1"
+                           Style="{StaticResource CardTitleLabel}"
+                           Text="{Binding Name}"
+                           VerticalOptions="Center" />
+                    <Label Grid.Column="2"
+                           Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.DiceQuizSamplePlayingLabel}"
+                           VerticalOptions="Center"
+                           IsVisible="{Binding IsPlaying}" />
+                    <Label Grid.Column="3"
+                           Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.VolumeUp}"
+                           TextColor="{DynamicResource Primary}"
+                           VerticalOptions="Center"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
     <Shell.BackButtonBehavior>
         <BackButtonBehavior Command="{Binding LeaveCommand}" />
     </Shell.BackButtonBehavior>
@@ -258,6 +301,32 @@
                         <Label Style="{StaticResource CardDetailLabel}"
                                Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
                                IsVisible="{Binding IsGuestResult}" />
+
+                        <!-- Animal sounds: the searched ones and, if different, the named ones, each tappable to hear it again. -->
+                        <VerticalStackLayout x:Name="SampleReview"
+                                             Spacing="{DynamicResource SpacingS}"
+                                             IsVisible="{Binding ShowsSampleReview}">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   Text="{x:Static strings:AppResources.DiceQuizSamplesTitle}"
+                                   SemanticProperties.HeadingLevel="Level2" />
+                            <Label Style="{StaticResource CardDetailLabel}"
+                                   Text="{x:Static strings:AppResources.DiceQuizSamplesHint}" />
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{x:Static strings:AppResources.DiceQuizSamplesSearchedHeadline}" />
+                            <VerticalStackLayout x:Name="SearchedSamples"
+                                                 Spacing="{DynamicResource SpacingS}"
+                                                 BindableLayout.ItemsSource="{Binding TargetSamples}"
+                                                 BindableLayout.ItemTemplate="{StaticResource SoundSampleTemplate}" />
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{x:Static strings:AppResources.DiceQuizSamplesChosenHeadline}"
+                                   IsVisible="{Binding ShowsChosenSamples}" />
+                            <VerticalStackLayout x:Name="ChosenSamples"
+                                                 Spacing="{DynamicResource SpacingS}"
+                                                 IsVisible="{Binding ShowsChosenSamples}"
+                                                 BindableLayout.ItemsSource="{Binding ChosenSamples}"
+                                                 BindableLayout.ItemTemplate="{StaticResource SoundSampleTemplate}" />
+                        </VerticalStackLayout>
+
                         <Button Style="{StaticResource GameFooterButton}"
                                 Text="{x:Static strings:AppResources.DiceQuizNextLevelButton}"
                                 Command="{Binding NextLevelCommand}"

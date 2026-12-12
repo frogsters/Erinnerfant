@@ -20,6 +20,7 @@ using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Gamification;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Lists;
+using Erinnerfant.Services.Matching;
 using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
@@ -244,6 +245,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IQuizControlRepository, QuizControlRepository>();
         builder.Services.AddSingleton<IPlayerService, PlayerService>();
         builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
+        builder.Services.AddSingleton<IUnknownMatchAiFallback, NoOpUnknownMatchAiFallback>();
+        builder.Services.AddSingleton<IMatchingService, MatchingService>();
         builder.Services.AddSingleton<IAdaptiveEngine, AdaptiveEngine>();
         builder.Services.AddSingleton<IImageSizeReader, MauiImageSizeReader>();
         builder.Services.AddSingleton(new PhotoStorageOptions(Path.Combine(FileSystem.AppDataDirectory, PhotoStorageOptions.DefaultFolderName)));

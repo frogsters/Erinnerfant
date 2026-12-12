@@ -61,6 +61,24 @@ public static class FindHugoLevelCatalog
         return AllLevels[level - 1];
     }
 
+    /// <summary>
+    /// Gets whether <paramref name="level"/> is clearly harder than the level before it: the board grows to a new,
+    /// larger square step (2 to 3, 3 to 4, 4 to 5 columns) or the cards start turning by themselves. Level 1 is never a
+    /// jump.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The level does not exist.</exception>
+    public static bool IsDifficultyJump(int level)
+    {
+        var current = Get(level);
+        if (level == 1)
+        {
+            return false;
+        }
+
+        var previous = Get(level - 1);
+        return current.Columns > previous.Columns || (previous.IsManualFlip && !current.IsManualFlip);
+    }
+
     private static FindHugoLevel Manual(int level, int columns, int rows, int copies) =>
         new(level, columns, rows, copies, PreviewTime: null, ReferenceTime(columns * rows, copies));
 

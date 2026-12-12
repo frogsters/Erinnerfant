@@ -25,6 +25,7 @@ public static class FindHugoBriefing
                 ? string.Format(culture, AppResources.FindHugoBriefingTimedFormat, ImagePuzzleBriefing.FormatDuration(preview))
                 : AppResources.FindHugoBriefingManual
         };
-        return string.Join(' ', sentences);
+        // A clear difficulty jump gets a short notice in front, ending with a colon so it adds no sentence.
+        return LevelBriefing.WithDifficultyNotice(string.Join(' ', sentences), FindHugoLevelCatalog.IsDifficultyJump(level.Level));
     }
 }

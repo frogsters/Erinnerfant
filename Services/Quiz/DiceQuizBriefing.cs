@@ -24,7 +24,10 @@ public static class DiceQuizBriefing
             DiceQuizMode.Words => string.Format(culture, AppResources.DiceQuizWhatWordsFormat, count),
             _ => string.Format(culture, AppResources.DiceQuizWhatSoundsFormat, count)
         };
-        return string.Join(' ', what, string.Format(culture, AppResources.DiceQuizBriefingQuestionsFormat, level.DistractorCount), AppResources.DiceQuizBriefingRecall);
+        var briefing = string.Join(' ', what, string.Format(culture, AppResources.DiceQuizBriefingQuestionsFormat, level.DistractorCount), AppResources.DiceQuizBriefingRecall);
+
+        // A clear difficulty jump gets a short notice in front, ending with a colon so it adds no sentence.
+        return LevelBriefing.WithDifficultyNotice(briefing, DiceQuizLevelCatalog.IsDifficultyJump(level.Level));
     }
 
     /// <summary>Gets the core question of a mode.</summary>

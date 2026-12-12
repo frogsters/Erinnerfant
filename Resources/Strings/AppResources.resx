@@ -2612,6 +2612,9 @@
   <data name="DiceQuizBriefingRecall" xml:space="preserve">
     <value>Zum Schluss fragen wir, was du dir gemerkt hast.</value>
   </data>
+  <data name="LevelBriefingHarderNotice" xml:space="preserve">
+    <value>Jetzt wird es schwieriger:</value>
+  </data>
   <data name="DiceQuizMemorizePrompt" xml:space="preserve">
     <value>Schau genau hin und merk es dir. Tippe auf „Weiter“, wenn du bereit bist.</value>
   </data>

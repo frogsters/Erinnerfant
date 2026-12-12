@@ -55,6 +55,26 @@ public static class ImagePuzzleLevelCatalog
     /// <summary>Gets the highest level that can be chosen, with or without the unlocked extension.</summary>
     public static int GetMaxSelectableLevel(bool isExtensionUnlocked) => isExtensionUnlocked ? MaxLevel : StandardLevelCount;
 
+    /// <summary>
+    /// Gets whether <paramref name="level"/> is clearly harder than the level before it: the photo is cut into more
+    /// pieces, the helper grid disappears, turned pieces start or a time limit begins. Level 1 is never a jump.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The level does not exist.</exception>
+    public static bool IsDifficultyJump(int level)
+    {
+        var current = Get(level);
+        if (level == 1)
+        {
+            return false;
+        }
+
+        var previous = Get(level - 1);
+        return current.GridSize > previous.GridSize
+            || (previous.ShowsHelperGrid && !current.ShowsHelperGrid)
+            || (!previous.RotatesPieces && current.RotatesPieces)
+            || (!previous.HasTimeLimit && current.HasTimeLimit);
+    }
+
     /// <summary>Limits <paramref name="level"/> to the levels that can be chosen.</summary>
     public static int Clamp(int level, bool isExtensionUnlocked) => Math.Clamp(level, 1, GetMaxSelectableLevel(isExtensionUnlocked));
 }

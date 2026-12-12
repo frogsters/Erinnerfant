@@ -7768,6 +7768,15 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DiceQuizBriefingRecall", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Jetzt wird es schwieriger:.
+        /// </summary>
+        public static string LevelBriefingHarderNotice {
+            get {
+                return ResourceManager.GetString("LevelBriefingHarderNotice", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to Schau genau hin und merk es dir. Tippe auf „Weiter“, wenn du bereit bist..

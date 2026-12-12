@@ -34,7 +34,8 @@ public static class ImagePuzzleBriefing
             : AppResources.PuzzleBriefingNoTimeLimit);
 
         // The helper grid (levels 1–2) and the rotation (from level 5) never meet, so there are at most three sentences.
-        return string.Join(' ', sentences);
+        // A clear difficulty jump gets a short notice in front, ending with a colon so it adds no sentence.
+        return LevelBriefing.WithDifficultyNotice(string.Join(' ', sentences), ImagePuzzleLevelCatalog.IsDifficultyJump(level.Level));
     }
 
     /// <summary>Formats a time limit in words, e.g. "3 Minuten" or "3 Minuten 20 Sekunden".</summary>

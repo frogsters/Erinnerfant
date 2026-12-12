@@ -48,6 +48,24 @@ public static class DiceQuizLevelCatalog
         return AllLevels[level - 1];
     }
 
+    /// <summary>
+    /// Gets whether <paramref name="level"/> is clearly harder than the level before it: more items have to be
+    /// remembered, or there are more intermediate questions than in any earlier level. Level 1 is never a jump.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The level does not exist.</exception>
+    public static bool IsDifficultyJump(int level)
+    {
+        var current = Get(level);
+        if (level == 1)
+        {
+            return false;
+        }
+
+        var previous = Get(level - 1);
+        var mostDistractorsBefore = AllLevels.Where(l => l.Level < level).Max(l => l.DistractorCount);
+        return current.ItemCount > previous.ItemCount || current.DistractorCount > mostDistractorsBefore;
+    }
+
     private static DiceQuizLevel L(int level, int items, int distractors, int seconds) =>
         new(level, items, distractors, TimeSpan.FromSeconds(seconds));
 }

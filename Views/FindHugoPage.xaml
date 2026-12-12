@@ -114,19 +114,16 @@
                 </Border>
 
                 <!-- The card table, also kept in view with every card face up above the result. -->
-                <Border Grid.Row="1"
-                        Padding="8"
-                        BackgroundColor="#4E342E"
-                        StrokeShape="RoundRectangle 12"
-                        StrokeThickness="0"
-                        HorizontalOptions="Center"
-                        VerticalOptions="Center"
-                        IsVisible="{Binding ShowsBoard}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.FindHugoBoardDescription}">
+                <!-- The coasters lie directly on the wooden table, without a board or frame behind them. -->
+                <Grid Grid.Row="1"
+                      HorizontalOptions="Center"
+                      VerticalOptions="Center"
+                      IsVisible="{Binding ShowsBoard}"
+                      SemanticProperties.Description="{x:Static strings:AppResources.FindHugoBoardDescription}">
                     <controls:FindHugoBoardView Cards="{Binding Cards}"
                                                 Columns="{Binding Columns}"
                                                 RevealCommand="{Binding RevealCardCommand}" />
-                </Border>
+                </Grid>
 
                 <!-- Result: praise, points, personal best, next level, again, back. -->
                 <Border x:Name="ResultCard"

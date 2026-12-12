@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://query.wikidata.org/sparql",
+  "fetchedOn": "2026-12-12",
+  "license": "CC0-1.0",
+  "queries": {
+    "capitals": "SELECT ?c ?cL ?cap ?capL ?contL (MAX(?sl) AS ?s) WHERE { ?c wdt:P31 wd:Q3624078; wdt:P36 ?cap; wdt:P30 ?cont; wikibase:sitelinks ?sl. FILTER NOT EXISTS {?c wdt:P31 wd:Q3024240} ?c rdfs:label ?cL FILTER(lang(?cL)=\"de\") ?cap rdfs:label ?capL FILTER(lang(?capL)=\"de\") ?cont rdfs:label ?contL FILTER(lang(?contL)=\"de\") } GROUP BY ?c ?cL ?cap ?capL ?contL",
+    "elements": "SELECT ?e ?eL ?sym ?n WHERE { ?e wdt:P31 wd:Q11344; wdt:P246 ?sym; wdt:P1086 ?n. FILTER(?n<=56) ?e rdfs:label ?eL FILTER(lang(?eL)=\"de\") }",
+    "books": "SELECT ?w ?wL ?a ?aL ?sl WHERE { ?w wdt:P31 wd:Q7725634; wdt:P50 ?a; wikibase:sitelinks ?sl. FILTER(?sl>70) ?w rdfs:label ?wL FILTER(lang(?wL)=\"de\") ?a rdfs:label ?aL FILTER(lang(?aL)=\"de\") }"
+  }
+}

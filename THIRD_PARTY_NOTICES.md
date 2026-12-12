@@ -14,4 +14,8 @@ loudness-normalized to about −16 LUFS and encoded as mono Ogg Vorbis (22.05 kH
 | `Resources/Raw/games/sounds/sheep.ogg` | Schaf | Internet Archive, [Red Library: Animals Farm](https://archive.org/details/Red_Library_Animals_Farm), "R01-05-Sheep Bleating" (USC Cinema / Sunset Editorial Collection) | CC0 1.0 |
 | `Resources/Raw/games/sounds/horse.ogg` | Pferd | Internet Archive, [SSE Library: ANIMALS](https://archive.org/details/SSE_Library_ANIMALS), "HORSE/ANMLHors_Classic horse whinny_CS_USC.wav" | CC0 1.0 |
 
+## Question catalog (issue #44)
+
+`Resources/Raw/questions/question-catalog.json` contains questions adapted from the [Open Trivia Database](https://opentdb.com/) (translated into German, reworked and fact-checked), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and facts from [Wikidata](https://www.wikidata.org/) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each question names its source and license; details in [docs/QUESTION_CATALOG_LICENSES.md](docs/QUESTION_CATALOG_LICENSES.md).
+
 See also `licenses/MaterialIcons-LICENSE.txt`.

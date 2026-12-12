@@ -1,0 +1,553 @@
+{
+  "source": "https://opentdb.com/api.php",
+  "license": "CC-BY-SA-4.0",
+  "fetchedOn": "2026-12-12",
+  "questions": [
+    {
+      "id": "AW-0001",
+      "category": "General Knowledge",
+      "original": "\"A3\", \"B1\", and \"Legal\" are typical names of sizes for what object?",
+      "german": "Was wird mit Angaben wie „A4“ oder „A5“ in der Größe bezeichnet?"
+    },
+    {
+      "id": "AW-0002",
+      "category": "General Knowledge",
+      "original": "What fruit is a traditional ingredient of a Black Forest Gateau?",
+      "german": "Welches Obst gehört traditionell in die Schwarzwälder Kirschtorte?"
+    },
+    {
+      "id": "AW-0003",
+      "category": "General Knowledge",
+      "original": "What is the Zodiac symbol for Gemini?",
+      "german": "Welches Bild steht für das Sternzeichen Zwillinge?"
+    },
+    {
+      "id": "AW-0004",
+      "category": "General Knowledge",
+      "original": "What zodiac sign is represented by a pair of scales?",
+      "german": "Welches Sternzeichen wird durch eine Waage dargestellt?"
+    },
+    {
+      "id": "AW-0005",
+      "category": "General Knowledge",
+      "original": "What is the largest organ of the human body?",
+      "german": "Welches ist das größte Organ des menschlichen Körpers?"
+    },
+    {
+      "id": "AW-0006",
+      "category": "General Knowledge",
+      "original": "What is the closest planet to our solar system's sun?",
+      "german": "Welcher Planet ist der Sonne am nächsten?"
+    },
+    {
+      "id": "AW-0007",
+      "category": "General Knowledge",
+      "original": "Antibiotics are generally taken to combat what?",
+      "german": "Wogegen nimmt man Antibiotika?"
+    },
+    {
+      "id": "AW-0008",
+      "category": "Science & Nature",
+      "original": "What is the primary addictive substance found in tobacco?",
+      "german": "Welcher Stoff im Tabak macht abhängig?"
+    },
+    {
+      "id": "AW-0009",
+      "category": "Science & Nature",
+      "original": "Alzheimer's disease primarily affects which part of the human body?",
+      "german": "Welches Organ betrifft die Alzheimer-Krankheit vor allem?"
+    },
+    {
+      "id": "AW-0010",
+      "category": "Science & Nature",
+      "original": "What is the standard SI unit for mass?",
+      "german": "Welches ist die Grundeinheit für die Masse?"
+    },
+    {
+      "id": "AW-0011",
+      "category": "Science & Nature",
+      "original": "What is the largest planet in the Solar System?",
+      "german": "Welches ist der größte Planet unseres Sonnensystems?"
+    },
+    {
+      "id": "AW-0012",
+      "category": "Science & Nature",
+      "original": "How many planets are in our Solar System?",
+      "german": "Wie viele Planeten hat unser Sonnensystem?"
+    },
+    {
+      "id": "AW-0013",
+      "category": "Science & Nature",
+      "original": "How many moons does the Earth have?",
+      "german": "Wie viele Monde hat die Erde?"
+    },
+    {
+      "id": "AW-0014",
+      "category": "Science & Nature",
+      "original": "What is the standard SI unit for time?",
+      "german": "Welches ist die Grundeinheit für die Zeit?"
+    },
+    {
+      "id": "AW-0015",
+      "category": "Science & Nature",
+      "original": "About what percentage of the Earth's surface is water? ",
+      "german": "Etwa wie viel Prozent der Erdoberfläche sind mit Wasser bedeckt?"
+    },
+    {
+      "id": "AW-0154",
+      "category": "General Knowledge",
+      "original": "What is the largest living species of penguin?",
+      "german": "Welches ist die größte lebende Pinguinart?"
+    },
+    {
+      "id": "AW-0155",
+      "category": "General Knowledge",
+      "original": "According to the Book of Genesis in the Old Testament, how many days did it take God to create the world?",
+      "german": "Wie viele Tage dauerte die Erschaffung der Welt laut dem 1. Buch Mose?"
+    },
+    {
+      "id": "AW-0156",
+      "category": "General Knowledge",
+      "original": "What is the perimeter of a circle more commonly known as?",
+      "german": "Wie nennt man den Umfang eines Kreises auch?"
+    },
+    {
+      "id": "AW-0157",
+      "category": "General Knowledge",
+      "original": "What alcoholic drink is made from molasses?",
+      "german": "Welches alkoholische Getränk wird aus Zuckerrohr-Melasse hergestellt?"
+    },
+    {
+      "id": "AW-0158",
+      "category": "General Knowledge",
+      "original": "How many syllables make up a haiku?",
+      "german": "Aus wie vielen Silben besteht ein japanisches Haiku?"
+    },
+    {
+      "id": "AW-0159",
+      "category": "General Knowledge",
+      "original": "What country has had prime ministers named Eden, Major, Peel, Law, Brown and Heath?",
+      "german": "In welchem Land regierten Premierminister wie Churchill, Eden und Heath?"
+    },
+    {
+      "id": "AW-0160",
+      "category": "General Knowledge",
+      "original": "Which mountain has the highest peak in Europe?",
+      "german": "Welcher Berg gilt meist als höchster Berg Europas?"
+    },
+    {
+      "id": "AW-0161",
+      "category": "General Knowledge",
+      "original": "What name represents the letter \"M\" in the NATO phonetic alphabet?",
+      "german": "Für welchen Buchstaben steht „Mike“ im internationalen Buchstabieralphabet?"
+    },
+    {
+      "id": "AW-0162",
+      "category": "General Knowledge",
+      "original": "Earl Grey tea is black tea flavoured with what?",
+      "german": "Womit ist schwarzer Tee der Sorte „Earl Grey“ aromatisiert?"
+    },
+    {
+      "id": "AW-0163",
+      "category": "General Knowledge",
+      "original": "Out of these four buildings, which one is the tallest, with a height of 2,717 ft (828 m)?",
+      "german": "Welches ist mit 828 Metern das höchste Gebäude der Welt?"
+    },
+    {
+      "id": "AW-0164",
+      "category": "General Knowledge",
+      "original": "If you planted the seeds of Quercus robur, what would grow?",
+      "german": "Was wächst, wenn man die Samen von Quercus robur pflanzt?"
+    },
+    {
+      "id": "AW-0165",
+      "category": "General Knowledge",
+      "original": "What does the Latin phrase \"Veni, vidi, vici\" translate into English?",
+      "german": "Was bedeutet der lateinische Ausspruch „Veni, vidi, vici“?"
+    },
+    {
+      "id": "AW-0166",
+      "category": "General Knowledge",
+      "original": "What year was Queen Elizabeth II born?",
+      "german": "In welchem Jahr wurde Königin Elisabeth II. geboren?"
+    },
+    {
+      "id": "AW-0167",
+      "category": "Science & Nature",
+      "original": "Which is the most abundant element in the universe?",
+      "german": "Welches Element kommt im Universum am häufigsten vor?"
+    },
+    {
+      "id": "AW-0168",
+      "category": "Science & Nature",
+      "original": "What did Gregory Mendel use to test genetic crossovers?",
+      "german": "Mit welchen Pflanzen erforschte Gregor Mendel die Vererbung?"
+    },
+    {
+      "id": "AW-0169",
+      "category": "Science & Nature",
+      "original": "The asteroid belt is located between which two planets?",
+      "german": "Zwischen welchen beiden Planeten liegt der Asteroidengürtel?"
+    },
+    {
+      "id": "AW-0170",
+      "category": "Science & Nature",
+      "original": "What is the hottest planet in the Solar System?",
+      "german": "Welcher Planet ist der heißeste unseres Sonnensystems?"
+    },
+    {
+      "id": "AW-0171",
+      "category": "Science & Nature",
+      "original": "Which is the longest bone in the human body? ",
+      "german": "Welches ist der längste Knochen im menschlichen Körper?"
+    },
+    {
+      "id": "AW-0172",
+      "category": "Science & Nature",
+      "original": "Rhinoplasty is a surgical procedure on what part of the human body?",
+      "german": "An welchem Körperteil wird eine Rhinoplastik durchgeführt?"
+    },
+    {
+      "id": "AW-0173",
+      "category": "Science & Nature",
+      "original": "Dry ice is the solid form of what substance?",
+      "german": "Woraus besteht Trockeneis?"
+    },
+    {
+      "id": "AW-0174",
+      "category": "Science & Nature",
+      "original": "What is the thin, outermost layer of the Earth?",
+      "german": "Wie heißt die dünne äußerste Schicht der Erde?"
+    },
+    {
+      "id": "AW-0175",
+      "category": "Science & Nature",
+      "original": "Stars consist mainly of hydrogen and which other gas?",
+      "german": "Aus Wasserstoff und welchem anderen Gas bestehen Sterne hauptsächlich?"
+    },
+    {
+      "id": "AW-0176",
+      "category": "Science & Nature",
+      "original": "Which gas forms about 78% of the Earth’s atmosphere?",
+      "german": "Welches Gas macht etwa 78 Prozent der Erdatmosphäre aus?"
+    },
+    {
+      "id": "AW-0177",
+      "category": "Science & Nature",
+      "original": "This element, when overcome with extreme heat and pressure, creates diamonds.",
+      "german": "Aus welchem Element entstehen unter großer Hitze und hohem Druck Diamanten?"
+    },
+    {
+      "id": "AW-0178",
+      "category": "Science & Nature",
+      "original": "What was the name of the first artificial Earth satellite, launched by the Soviet Union in 1957?",
+      "german": "Wie hieß der erste künstliche Erdsatellit, 1957 von der Sowjetunion gestartet?"
+    },
+    {
+      "id": "AW-0179",
+      "category": "Science & Nature",
+      "original": "What term is best associated with Sigmund Freud?",
+      "german": "Welcher Begriff ist eng mit Sigmund Freud verbunden?"
+    },
+    {
+      "id": "AW-0180",
+      "category": "Science & Nature",
+      "original": "Which part of the body does glaucoma affect?",
+      "german": "Welchen Körperteil betrifft der Grüne Star (Glaukom)?"
+    },
+    {
+      "id": "AW-0181",
+      "category": "Science & Nature",
+      "original": "In human biology, a circadium rhythm relates to a period of roughly how many hours?",
+      "german": "Etwa wie viele Stunden umfasst der Tag-Nacht-Rhythmus des Körpers?"
+    },
+    {
+      "id": "AW-0182",
+      "category": "Science & Nature",
+      "original": "What is the standard SI unit for electric current?",
+      "german": "Welches ist die Grundeinheit der elektrischen Stromstärke?"
+    },
+    {
+      "id": "AW-0183",
+      "category": "Science & Nature",
+      "original": "Au on the Periodic Table refers to which element?",
+      "german": "Für welches Element steht das Zeichen „Au“?"
+    },
+    {
+      "id": "AW-0243",
+      "category": "General Knowledge",
+      "original": "Who is considered the \"Father of Modern Philosophy\"?",
+      "german": "Wer gilt als „Vater der neuzeitlichen Philosophie“?"
+    },
+    {
+      "id": "AW-0244",
+      "category": "General Knowledge",
+      "original": "Which mountain has the highest peak in South America?",
+      "german": "Welcher ist der höchste Berg Südamerikas?"
+    },
+    {
+      "id": "AW-0245",
+      "category": "General Knowledge",
+      "original": "Which mountain has the highest peak in Australia?",
+      "german": "Welcher ist der höchste Berg des australischen Festlands?"
+    },
+    {
+      "id": "AW-0246",
+      "category": "General Knowledge",
+      "original": "After how many years would you celebrate your crystal anniversary?",
+      "german": "Nach wie vielen Ehejahren feiert man die Kristallhochzeit?"
+    },
+    {
+      "id": "AW-0247",
+      "category": "General Knowledge",
+      "original": "Where did the pineapple plant originate?",
+      "german": "Wo hat die Ananas ihren Ursprung?"
+    },
+    {
+      "id": "AW-0248",
+      "category": "General Knowledge",
+      "original": "Which river flows through the Scottish city of Glasgow?",
+      "german": "Welcher Fluss fließt durch die schottische Stadt Glasgow?"
+    },
+    {
+      "id": "AW-0249",
+      "category": "General Knowledge",
+      "original": "In a standard set of playing cards, which is the only king without a moustache?",
+      "german": "Welcher König trägt im französischen Kartenblatt keinen Schnurrbart?"
+    },
+    {
+      "id": "AW-0250",
+      "category": "General Knowledge",
+      "original": "Which famed architect, who died in 2019 aged 102, designed the glass pyramid at the Louvre museum in Paris?",
+      "german": "Welcher Architekt entwarf die Glaspyramide vor dem Louvre in Paris?"
+    },
+    {
+      "id": "AW-0251",
+      "category": "General Knowledge",
+      "original": "This field is sometimes known as “The Dismal Science.”",
+      "german": "Welche Wissenschaft wird scherzhaft „die trübsinnige Wissenschaft“ genannt?"
+    },
+    {
+      "id": "AW-0252",
+      "category": "General Knowledge",
+      "original": "A statue of Charles Darwin sits in what London museum?",
+      "german": "In welchem Londoner Museum steht eine große Statue von Charles Darwin?"
+    },
+    {
+      "id": "AW-0253",
+      "category": "General Knowledge",
+      "original": "What are the tallest twin buildings in the world, with a height of 1,483 ft (451.9 m)?",
+      "german": "Welche Zwillingstürme in Kuala Lumpur sind die höchsten der Welt?"
+    },
+    {
+      "id": "AW-0254",
+      "category": "General Knowledge",
+      "original": "The words \"bungalow\" and \"shampoo\" originate from the languages of which country?",
+      "german": "Aus den Sprachen welchen Landes stammen die Wörter „Bungalow“ und „Shampoo“?"
+    },
+    {
+      "id": "AW-0255",
+      "category": "General Knowledge",
+      "original": "Chartreuse is a color between yellow and what?",
+      "german": "Die Farbe „Chartreuse“ liegt zwischen Gelb und welcher anderen Farbe?"
+    },
+    {
+      "id": "AW-0256",
+      "category": "General Knowledge",
+      "original": "Sciophobia is the fear of what?",
+      "german": "Wovor fürchtet sich jemand mit Skiophobie?"
+    },
+    {
+      "id": "AW-0257",
+      "category": "General Knowledge",
+      "original": "Which one of these Swedish companies was founded in 1943?",
+      "german": "Welches schwedische Unternehmen wurde 1943 gegründet?"
+    },
+    {
+      "id": "AW-0258",
+      "category": "General Knowledge",
+      "original": "Which product did Nokia, the telecommunications company, originally sell?",
+      "german": "Womit handelte das Unternehmen Nokia ursprünglich?"
+    },
+    {
+      "id": "AW-0259",
+      "category": "Science & Nature",
+      "original": "The human heart has how many chambers?",
+      "german": "Wie viele Kammern hat das menschliche Herz?"
+    },
+    {
+      "id": "AW-0260",
+      "category": "Science & Nature",
+      "original": "What animal takes part in Schrödinger's most famous thought experiment?",
+      "german": "Welches Tier kommt im berühmtesten Gedankenexperiment von Erwin Schrödinger vor?"
+    },
+    {
+      "id": "AW-0261",
+      "category": "Science & Nature",
+      "original": "How many baby/milk teeth does a human child have in total?",
+      "german": "Wie viele Milchzähne hat ein Kind insgesamt?"
+    },
+    {
+      "id": "AW-0262",
+      "category": "Science & Nature",
+      "original": "The moons, Miranda, Ariel, Umbriel, Titania and Oberon orbit which planet?",
+      "german": "Um welchen Planeten kreisen die Monde Miranda, Ariel, Titania und Oberon?"
+    },
+    {
+      "id": "AW-0263",
+      "category": "Science & Nature",
+      "original": "A positron is an antiparticle of a what?",
+      "german": "Ein Positron ist das Antiteilchen von welchem Teilchen?"
+    },
+    {
+      "id": "AW-0264",
+      "category": "Science & Nature",
+      "original": "What is the name of the Supermassive Black Hole in the centre of the Milky Way?",
+      "german": "Wie heißt das Schwarze Loch im Zentrum der Milchstraße?"
+    },
+    {
+      "id": "AW-0265",
+      "category": "Science & Nature",
+      "original": "The medial meniscus forms which part of what joint in the human body?",
+      "german": "Zu welchem Gelenk gehört der Innenmeniskus?"
+    },
+    {
+      "id": "AW-0266",
+      "category": "Science & Nature",
+      "original": "How many degrees Fahrenheit is 100 degrees Celsius? ",
+      "german": "Wie viel Grad Fahrenheit sind 100 Grad Celsius?"
+    },
+    {
+      "id": "AW-0267",
+      "category": "Science & Nature",
+      "original": "Which chemical element has the lowest boiling point?",
+      "german": "Welches Element hat den niedrigsten Siedepunkt?"
+    },
+    {
+      "id": "AW-0268",
+      "category": "Science & Nature",
+      "original": "What mineral has the lowest number on the Mohs scale?",
+      "german": "Welches Mineral hat die niedrigste Härte auf der Mohs-Skala?"
+    },
+    {
+      "id": "AW-0269",
+      "category": "Science & Nature",
+      "original": "What part of the brain takes its name from the Greek for seahorse?",
+      "german": "Welcher Teil des Gehirns ist nach dem griechischen Wort für Seepferdchen benannt?"
+    },
+    {
+      "id": "AW-0270",
+      "category": "Science & Nature",
+      "original": "Which planet did the \"Viking 1\" spacecraft send surface images of, starting in 1976?",
+      "german": "Von welchem Planeten sandte die Sonde „Viking 1“ ab 1976 Bilder der Oberfläche?"
+    },
+    {
+      "id": "AW-0271",
+      "category": "Science & Nature",
+      "original": "What is the lowest layer of the Earth's atmosphere named?",
+      "german": "Wie heißt die unterste Schicht der Erdatmosphäre?"
+    },
+    {
+      "id": "AW-0272",
+      "category": "Science & Nature",
+      "original": "How many teeth does the average adult mouth have (except for wisdom teeth)?",
+      "german": "Wie viele Zähne hat ein Erwachsener mit Weisheitszähnen normalerweise?"
+    },
+    {
+      "id": "AW-0273",
+      "category": "Science & Nature",
+      "original": "What part of the body produces insulin?",
+      "german": "Welches Organ bildet Insulin?"
+    },
+    {
+      "id": "AW-0274",
+      "category": "Science & Nature",
+      "original": "Approximately how long is a year on Uranus?",
+      "german": "Wie lange dauert ein Jahr auf dem Uranus ungefähr?"
+    },
+    {
+      "id": "AW-0275",
+      "category": "Science & Nature",
+      "original": "What is the unit of electrical capacitance?",
+      "german": "Wie heißt die Einheit der elektrischen Kapazität?"
+    },
+    {
+      "id": "AW-0276",
+      "category": "Science & Nature",
+      "original": "How many hearts does an octopus have?",
+      "german": "Wie viele Herzen hat ein Krake?"
+    },
+    {
+      "id": "AW-0277",
+      "category": "Science & Nature",
+      "original": "When was the first mammal successfully cloned?",
+      "german": "In welchem Jahr wurde das erste Säugetier, das Schaf Dolly, erfolgreich geklont?"
+    },
+    {
+      "id": "AW-0278",
+      "category": "Science & Nature",
+      "original": "What do you study if you are studying entomology?",
+      "german": "Womit beschäftigt sich die Entomologie?"
+    },
+    {
+      "id": "AW-0279",
+      "category": "Science & Nature",
+      "original": "Which Swiss psychologist is synonymous with the concepts of introvert and extrovert personalities?",
+      "german": "Welcher Schweizer Psychologe prägte die Begriffe „introvertiert“ und „extravertiert“?"
+    },
+    {
+      "id": "AW-0280",
+      "category": "Science & Nature",
+      "original": "What nucleotide pairs with guanine?",
+      "german": "Mit welcher Base paart sich Guanin in der Erbsubstanz?"
+    },
+    {
+      "id": "AW-0281",
+      "category": "Science & Nature",
+      "original": "Where in the human body is the Pineal Gland located?",
+      "german": "Wo im Körper liegt die Zirbeldrüse?"
+    },
+    {
+      "id": "AW-0282",
+      "category": "Science & Nature",
+      "original": "A comet's gaseous envelope (which creates the tail) is called what?",
+      "german": "Wie heißt die Gashülle eines Kometen?"
+    },
+    {
+      "id": "AW-0283",
+      "category": "Science & Nature",
+      "original": "What is the molecular formula of Ozone?",
+      "german": "Wie lautet die chemische Formel von Ozon?"
+    },
+    {
+      "id": "AW-0284",
+      "category": "Science & Nature",
+      "original": "Which moon is the only satellite in our solar system to possess a dense atmosphere?",
+      "german": "Welcher Mond unseres Sonnensystems hat als einziger eine dichte Atmosphäre?"
+    },
+    {
+      "id": "AW-0285",
+      "category": "Science & Nature",
+      "original": "What is the same in Celsius and Fahrenheit?",
+      "german": "Bei welcher Temperatur zeigen Celsius und Fahrenheit denselben Wert?"
+    },
+    {
+      "id": "AW-0286",
+      "category": "Science & Nature",
+      "original": "What is the scientific name of the knee cap?",
+      "german": "Wie heißt die Kniescheibe in der Fachsprache?"
+    },
+    {
+      "id": "AW-0287",
+      "category": "Science & Nature",
+      "original": "What was the first organic compound to be synthesized from inorganic compounds?",
+      "german": "Welche organische Verbindung wurde als erste aus anorganischen Stoffen hergestellt?"
+    },
+    {
+      "id": "AW-0288",
+      "category": "Science & Nature",
+      "original": "On the Beaufort Scale of wind force, what wind name is given to number 8?",
+      "german": "Wie nennt man Windstärke 8 auf der Beaufort-Skala?"
+    }
+  ]
+}

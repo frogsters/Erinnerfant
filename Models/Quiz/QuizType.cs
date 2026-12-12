@@ -22,5 +22,8 @@ public enum QuizType
     Stroop = 4,
 
     /// <summary>"Klangfolge": Simon-Says, repeating a tone sequence on four colored pads (issue #46).</summary>
-    SimonSays = 5
+    SimonSays = 5,
+
+    /// <summary>"Blitzschnell": the reaction test, tapping a red field as fast as possible after a varying wait (issue #47).</summary>
+    ReactionTest = 6
 }

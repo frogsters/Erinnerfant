@@ -9856,5 +9856,275 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("SimonSaysLeaveMessage", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blitzschnell.
+        /// </summary>
+        public static string GamesReactionTestTitle {
+            get {
+                return ResourceManager.GetString("GamesReactionTestTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe flink auf das rote Feld..
+        /// </summary>
+        public static string GamesReactionTestSubtitle {
+            get {
+                return ResourceManager.GetString("GamesReactionTestSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blitzschnell.
+        /// </summary>
+        public static string ReactionTestTitle {
+            get {
+                return ResourceManager.GetString("ReactionTestTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}: Tippe flink auf das rote Feld!.
+        /// </summary>
+        public static string ReactionTestBriefingHeadlineFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestBriefingHeadlineFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Warte, bis das rote Feld erscheint, und tippe dann so schnell du kannst darauf. Das rote Feld kommt {0}-mal..
+        /// </summary>
+        public static string ReactionTestBriefingGoalFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestBriefingGoalFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für jedes Feld hast du {0} Sekunden Zeit..
+        /// </summary>
+        public static string ReactionTestBriefingTimeFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestBriefingTimeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Feld taucht an wechselnden Stellen auf..
+        /// </summary>
+        public static string ReactionTestBriefingMoving {
+            get {
+                return ResourceManager.GetString("ReactionTestBriefingMoving", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Manchmal blitzt vorher ein gelbes Viereck auf – das bitte nicht antippen..
+        /// </summary>
+        public static string ReactionTestBriefingDistractors {
+            get {
+                return ResourceManager.GetString("ReactionTestBriefingDistractors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Warte auf das rote Feld ….
+        /// </summary>
+        public static string ReactionTestPromptWaiting {
+            get {
+                return ResourceManager.GetString("ReactionTestPromptWaiting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jetzt tippen!.
+        /// </summary>
+        public static string ReactionTestPromptGo {
+            get {
+                return ResourceManager.GetString("ReactionTestPromptGo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Feld {0} von {1}.
+        /// </summary>
+        public static string ReactionTestProgressFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Millisekunden – prima!.
+        /// </summary>
+        public static string ReactionTestFeedbackHitFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestFeedbackHitFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zu spät – weiter geht's..
+        /// </summary>
+        public static string ReactionTestFeedbackTimeout {
+            get {
+                return ResourceManager.GetString("ReactionTestFeedbackTimeout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zu früh getippt – warte auf das Signal..
+        /// </summary>
+        public static string ReactionTestFeedbackEarly {
+            get {
+                return ResourceManager.GetString("ReactionTestFeedbackEarly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das war nur ein Blitz – warte auf das rote Feld..
+        /// </summary>
+        public static string ReactionTestFeedbackFlash {
+            get {
+                return ResourceManager.GetString("ReactionTestFeedbackFlash", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Knapp daneben – tippe auf das rote Feld..
+        /// </summary>
+        public static string ReactionTestFeedbackMissed {
+            get {
+                return ResourceManager.GetString("ReactionTestFeedbackMissed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spielfeld: noch kein rotes Feld, bitte warten.
+        /// </summary>
+        public static string ReactionTestBoardWaitingDescription {
+            get {
+                return ResourceManager.GetString("ReactionTestBoardWaitingDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spielfeld: ein gelbes Viereck blitzt auf, nicht tippen.
+        /// </summary>
+        public static string ReactionTestBoardFlashDescription {
+            get {
+                return ResourceManager.GetString("ReactionTestBoardFlashDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spielfeld: das rote Feld ist da, jetzt tippen.
+        /// </summary>
+        public static string ReactionTestBoardTargetDescription {
+            get {
+                return ResourceManager.GetString("ReactionTestBoardTargetDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte · {1} von {2} getroffen · im Schnitt {3} ms · am schnellsten {4} ms.
+        /// </summary>
+        public static string ReactionTestResultFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte · {1} von {2} getroffen.
+        /// </summary>
+        public static string ReactionTestResultNoHitsFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestResultNoHitsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}-mal zu früh getippt..
+        /// </summary>
+        public static string ReactionTestResultEarlyFormat {
+            get {
+                return ResourceManager.GetString("ReactionTestResultEarlyFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blitzschnell – toll reagiert!.
+        /// </summary>
+        public static string ReactionTestPraiseGreat {
+            get {
+                return ResourceManager.GetString("ReactionTestPraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gemacht!.
+        /// </summary>
+        public static string ReactionTestPraiseGood {
+            get {
+                return ResourceManager.GetString("ReactionTestPraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschafft – schön, dass du mitgemacht hast!.
+        /// </summary>
+        public static string ReactionTestPraiseDone {
+            get {
+                return ResourceManager.GetString("ReactionTestPraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Stufe.
+        /// </summary>
+        public static string ReactionTestNextLevelButton {
+            get {
+                return ResourceManager.GetString("ReactionTestNextLevelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal spielen.
+        /// </summary>
+        public static string ReactionTestPlayAgainButton {
+            get {
+                return ResourceManager.GetString("ReactionTestPlayAgainButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zu den Spielen.
+        /// </summary>
+        public static string ReactionTestBackButton {
+            get {
+                return ResourceManager.GetString("ReactionTestBackButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Runde wirklich verlassen?.
+        /// </summary>
+        public static string ReactionTestLeaveTitle {
+            get {
+                return ResourceManager.GetString("ReactionTestLeaveTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten..
+        /// </summary>
+        public static string ReactionTestLeaveMessage {
+            get {
+                return ResourceManager.GetString("ReactionTestLeaveMessage", resourceCulture);
+            }
+        }
     }
 }

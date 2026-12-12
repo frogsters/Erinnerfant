@@ -3308,4 +3308,94 @@
   <data name="SimonSaysLeaveMessage" xml:space="preserve">
     <value>Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten.</value>
   </data>
+  <data name="GamesReactionTestTitle" xml:space="preserve">
+    <value>Blitzschnell</value>
+  </data>
+  <data name="GamesReactionTestSubtitle" xml:space="preserve">
+    <value>Tippe flink auf das rote Feld.</value>
+  </data>
+  <data name="ReactionTestTitle" xml:space="preserve">
+    <value>Blitzschnell</value>
+  </data>
+  <data name="ReactionTestBriefingHeadlineFormat" xml:space="preserve">
+    <value>Stufe {0}: Tippe flink auf das rote Feld!</value>
+  </data>
+  <data name="ReactionTestBriefingGoalFormat" xml:space="preserve">
+    <value>Warte, bis das rote Feld erscheint, und tippe dann so schnell du kannst darauf. Das rote Feld kommt {0}-mal.</value>
+  </data>
+  <data name="ReactionTestBriefingTimeFormat" xml:space="preserve">
+    <value>Für jedes Feld hast du {0} Sekunden Zeit.</value>
+  </data>
+  <data name="ReactionTestBriefingMoving" xml:space="preserve">
+    <value>Das Feld taucht an wechselnden Stellen auf.</value>
+  </data>
+  <data name="ReactionTestBriefingDistractors" xml:space="preserve">
+    <value>Manchmal blitzt vorher ein gelbes Viereck auf – das bitte nicht antippen.</value>
+  </data>
+  <data name="ReactionTestPromptWaiting" xml:space="preserve">
+    <value>Warte auf das rote Feld …</value>
+  </data>
+  <data name="ReactionTestPromptGo" xml:space="preserve">
+    <value>Jetzt tippen!</value>
+  </data>
+  <data name="ReactionTestProgressFormat" xml:space="preserve">
+    <value>Feld {0} von {1}</value>
+  </data>
+  <data name="ReactionTestFeedbackHitFormat" xml:space="preserve">
+    <value>{0} Millisekunden – prima!</value>
+  </data>
+  <data name="ReactionTestFeedbackTimeout" xml:space="preserve">
+    <value>Zu spät – weiter geht's.</value>
+  </data>
+  <data name="ReactionTestFeedbackEarly" xml:space="preserve">
+    <value>Zu früh getippt – warte auf das Signal.</value>
+  </data>
+  <data name="ReactionTestFeedbackFlash" xml:space="preserve">
+    <value>Das war nur ein Blitz – warte auf das rote Feld.</value>
+  </data>
+  <data name="ReactionTestFeedbackMissed" xml:space="preserve">
+    <value>Knapp daneben – tippe auf das rote Feld.</value>
+  </data>
+  <data name="ReactionTestBoardWaitingDescription" xml:space="preserve">
+    <value>Spielfeld: noch kein rotes Feld, bitte warten</value>
+  </data>
+  <data name="ReactionTestBoardFlashDescription" xml:space="preserve">
+    <value>Spielfeld: ein gelbes Viereck blitzt auf, nicht tippen</value>
+  </data>
+  <data name="ReactionTestBoardTargetDescription" xml:space="preserve">
+    <value>Spielfeld: das rote Feld ist da, jetzt tippen</value>
+  </data>
+  <data name="ReactionTestResultFormat" xml:space="preserve">
+    <value>{0} Punkte · {1} von {2} getroffen · im Schnitt {3} ms · am schnellsten {4} ms</value>
+  </data>
+  <data name="ReactionTestResultNoHitsFormat" xml:space="preserve">
+    <value>{0} Punkte · {1} von {2} getroffen</value>
+  </data>
+  <data name="ReactionTestResultEarlyFormat" xml:space="preserve">
+    <value>{0}-mal zu früh getippt.</value>
+  </data>
+  <data name="ReactionTestPraiseGreat" xml:space="preserve">
+    <value>Blitzschnell – toll reagiert!</value>
+  </data>
+  <data name="ReactionTestPraiseGood" xml:space="preserve">
+    <value>Gut gemacht!</value>
+  </data>
+  <data name="ReactionTestPraiseDone" xml:space="preserve">
+    <value>Geschafft – schön, dass du mitgemacht hast!</value>
+  </data>
+  <data name="ReactionTestNextLevelButton" xml:space="preserve">
+    <value>Nächste Stufe</value>
+  </data>
+  <data name="ReactionTestPlayAgainButton" xml:space="preserve">
+    <value>Nochmal spielen</value>
+  </data>
+  <data name="ReactionTestBackButton" xml:space="preserve">
+    <value>Zurück zu den Spielen</value>
+  </data>
+  <data name="ReactionTestLeaveTitle" xml:space="preserve">
+    <value>Runde wirklich verlassen?</value>
+  </data>
+  <data name="ReactionTestLeaveMessage" xml:space="preserve">
+    <value>Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten.</value>
+  </data>
 </root>

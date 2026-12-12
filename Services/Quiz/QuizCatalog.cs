@@ -13,7 +13,8 @@ public static class QuizCatalog
         new(QuizType.FindHugo, CognitiveDimension.ShortTermMemory, FindHugoLevelCatalog.StandardLevelCount, FindHugoLevelCatalog.MaxLevel),
         new(QuizType.DiceQuiz, CognitiveDimension.ShortTermMemory, DiceQuizLevelCatalog.StandardLevelCount, DiceQuizLevelCatalog.MaxLevel),
         new(QuizType.Stroop, CognitiveDimension.ExecutiveControl, StroopLevelCatalog.StandardLevelCount, StroopLevelCatalog.MaxLevel),
-        new(QuizType.SimonSays, CognitiveDimension.AuditoryWorkingMemory, SimonSaysLevelCatalog.StandardLevelCount, SimonSaysLevelCatalog.MaxLevel, CognitiveDimension.Reaction)
+        new(QuizType.SimonSays, CognitiveDimension.AuditoryWorkingMemory, SimonSaysLevelCatalog.StandardLevelCount, SimonSaysLevelCatalog.MaxLevel, CognitiveDimension.Reaction),
+        new(QuizType.ReactionTest, CognitiveDimension.Reaction, ReactionTestLevelCatalog.StandardLevelCount, ReactionTestLevelCatalog.MaxLevel)
     ];
 
     /// <summary>Gets the playable games in menu order.</summary>

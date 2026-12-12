@@ -115,7 +115,7 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
         var folder = Path.Combine(AppContext.BaseDirectory, "Sounds");
         Assert.Equal(
             sounds.Select(s => $"{s.Key}.ogg").Order(),
-            Directory.GetFiles(folder, "*.ogg").Select(Path.GetFileName).Where(f => !f!.StartsWith("simon_", StringComparison.Ordinal)).Order());
+            Directory.GetFiles(folder, "*.ogg").Select(Path.GetFileName).Where(f => !f!.StartsWith("simon_", StringComparison.Ordinal) && !f.StartsWith("reaction_", StringComparison.Ordinal)).Order());
         foreach (var sound in sounds)
         {
             Assert.Equal($"games/sounds/{sound.Key}.ogg", sound.SoundAsset);

@@ -609,7 +609,7 @@ public sealed class QuickLaunchTests
     {
         var code = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind/Controls/AppWidgetTile.xaml.cs"));
 
-        Assert.Contains("ContactTileMetrics.ForColumnWidth(Width)", code, StringComparison.Ordinal);
+        Assert.Contains("_size.TryUpdate(Width, out var size)", code, StringComparison.Ordinal);
         Assert.Contains("IconArea.WidthRequest", code, StringComparison.Ordinal);
         Assert.Contains(Load("Controls", "AppWidgetTile.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "IconArea");
     }

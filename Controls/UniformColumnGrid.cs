@@ -5,6 +5,10 @@ namespace Erinnerfant.Controls;
 /// the n-th column. Used for item templates, where a bound <c>ColumnDefinitions</c> string is not converted on Android
 /// and every child would land in the one default column on top of each other.
 /// </summary>
+/// <remarks>
+/// Columns and column indexes are only written when they really change, because every write invalidates the layout of
+/// the row (issue #54).
+/// </remarks>
 public sealed class UniformColumnGrid : Grid
 {
     /// <summary>Identifies the <see cref="ColumnCount"/> property.</summary>
@@ -34,22 +38,30 @@ public sealed class UniformColumnGrid : Grid
 
     private void Rebuild()
     {
-        var columns = new ColumnDefinitionCollection();
-        for (var i = 0; i < Math.Max(1, ColumnCount); i++)
+        var count = Math.Max(1, ColumnCount);
+        if (!HasUniformColumns(count))
         {
-            columns.Add(new ColumnDefinition(GridLength.Star));
+            var columns = new ColumnDefinitionCollection();
+            for (var i = 0; i < count; i++)
+            {
+                columns.Add(new ColumnDefinition(GridLength.Star));
+            }
+
+            ColumnDefinitions = columns;
         }
 
-        ColumnDefinitions = columns;
         AssignColumns();
     }
+
+    private bool HasUniformColumns(int count) =>
+        ColumnDefinitions.Count == count && ColumnDefinitions.All(c => c.Width == GridLength.Star);
 
     private void AssignColumns()
     {
         var index = 0;
         foreach (var child in Children)
         {
-            if (child is BindableObject view)
+            if (child is BindableObject view && GetColumn(view) != index)
             {
                 SetColumn(view, index);
             }

@@ -57,7 +57,7 @@ public sealed class ContactGridLayoutTests
         Assert.Contains(xaml, e => (string?)e.Attribute(X + "Name") == "AvatarArea");
         Assert.Contains(xaml, e => (string?)e.Attribute(X + "Name") == "AvatarBorder");
         Assert.Contains(xaml, e => (string?)e.Attribute(X + "Name") == "MoreButton");
-        Assert.Contains("ContactTileMetrics.ForColumnWidth(Width)", code, StringComparison.Ordinal);
+        Assert.Contains("_size.TryUpdate(Width, out var size)", code, StringComparison.Ordinal);
         Assert.Contains("MoreButton.Scale", code, StringComparison.Ordinal);
     }
 

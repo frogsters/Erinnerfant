@@ -76,6 +76,7 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<QuizControl>().ConfigureAwait(false);
             await connection.CreateTableAsync<ProfileAnswerRecord>().ConfigureAwait(false);
             await connection.CreateTableAsync<DiceQuizRoundRecord>().ConfigureAwait(false);
+            await connection.CreateTableAsync<DrawingRoundRecord>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
             await BackfillScoringExclusionAsync(connection).ConfigureAwait(false);
 

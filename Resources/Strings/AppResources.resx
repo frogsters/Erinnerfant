@@ -3398,4 +3398,160 @@
   <data name="ReactionTestLeaveMessage" xml:space="preserve">
     <value>Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten.</value>
   </data>
+  <data name="GamesDrawingTitle" xml:space="preserve">
+    <value>Malstunde</value>
+  </data>
+  <data name="GamesDrawingSubtitle" xml:space="preserve">
+    <value>Zeichne die Vorlage mit dem Finger nach.</value>
+  </data>
+  <data name="DrawingTitle" xml:space="preserve">
+    <value>Malstunde</value>
+  </data>
+  <data name="DrawingBriefingHeadlineFormat" xml:space="preserve">
+    <value>Stufe {0}: {1}</value>
+  </data>
+  <data name="DrawingBriefingGuideFull" xml:space="preserve">
+    <value>Fahre mit dem Finger langsam über die helle Vorlage. Kleine Wackler sind kein Problem.</value>
+  </data>
+  <data name="DrawingBriefingGuideFaint" xml:space="preserve">
+    <value>Die Vorlage ist jetzt nur noch zart zu sehen – schau genau hin und zeichne sie nach.</value>
+  </data>
+  <data name="DrawingBriefingMemoryFormat" xml:space="preserve">
+    <value>Schau dir das Bild {0} Sekunden lang gut an. Danach verschwindet es und du zeichnest es aus dem Gedächtnis.</value>
+  </data>
+  <data name="DrawingBriefingPartsFormat" xml:space="preserve">
+    <value>Zeichne alle Teile: {0}.</value>
+  </data>
+  <data name="DrawingBriefingFinish" xml:space="preserve">
+    <value>Tippe auf „Fertig“, wenn dein Bild fertig ist.</value>
+  </data>
+  <data name="DrawingPromptDrawFormat" xml:space="preserve">
+    <value>Zeichne nach: {0}</value>
+  </data>
+  <data name="DrawingPromptMemoryFormat" xml:space="preserve">
+    <value>Zeichne aus dem Gedächtnis: {0}</value>
+  </data>
+  <data name="DrawingPromptMemorizeFormat" xml:space="preserve">
+    <value>Schau dir das Bild gut an – noch {0} Sekunden.</value>
+  </data>
+  <data name="DrawingProgressFormat" xml:space="preserve">
+    <value>{0} von {1} Teilen</value>
+  </data>
+  <data name="DrawingClearButton" xml:space="preserve">
+    <value>Nochmal zeichnen</value>
+  </data>
+  <data name="DrawingClearDescription" xml:space="preserve">
+    <value>Alle Striche löschen und neu zeichnen</value>
+  </data>
+  <data name="DrawingFinishButton" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="DrawingFinishDescription" xml:space="preserve">
+    <value>Bild abgeben und auswerten</value>
+  </data>
+  <data name="DrawingCanvasDescriptionFormat" xml:space="preserve">
+    <value>Zeichenfläche: {0}</value>
+  </data>
+  <data name="DrawingResultFormat" xml:space="preserve">
+    <value>{0} Punkte · {1} von {2} Teilen gezeichnet</value>
+  </data>
+  <data name="DrawingPartsDoneFormat" xml:space="preserve">
+    <value>Gut getroffen: {0}</value>
+  </data>
+  <data name="DrawingPartsMissingFormat" xml:space="preserve">
+    <value>Beim nächsten Mal: {0}</value>
+  </data>
+  <data name="DrawingPraiseGreat" xml:space="preserve">
+    <value>Wunderschön gezeichnet!</value>
+  </data>
+  <data name="DrawingPraiseGood" xml:space="preserve">
+    <value>Gut gemacht – ruhige Hand!</value>
+  </data>
+  <data name="DrawingPraiseDone" xml:space="preserve">
+    <value>Geschafft – jeder Strich trainiert!</value>
+  </data>
+  <data name="DrawingNextLevelButton" xml:space="preserve">
+    <value>Nächste Stufe</value>
+  </data>
+  <data name="DrawingPlayAgainButton" xml:space="preserve">
+    <value>Nochmal malen</value>
+  </data>
+  <data name="DrawingBackButton" xml:space="preserve">
+    <value>Zurück zu den Spielen</value>
+  </data>
+  <data name="DrawingLeaveTitle" xml:space="preserve">
+    <value>Bild wirklich verlassen?</value>
+  </data>
+  <data name="DrawingLeaveMessage" xml:space="preserve">
+    <value>Dein angefangenes Bild wird nicht gespeichert. Du kannst jederzeit neu anfangen.</value>
+  </data>
+  <data name="DrawingFigureCircle" xml:space="preserve">
+    <value>Kreis</value>
+  </data>
+  <data name="DrawingFigureSquare" xml:space="preserve">
+    <value>Quadrat</value>
+  </data>
+  <data name="DrawingFigureTriangle" xml:space="preserve">
+    <value>Dreieck</value>
+  </data>
+  <data name="DrawingFigureHeart" xml:space="preserve">
+    <value>Herz</value>
+  </data>
+  <data name="DrawingFigureHouse" xml:space="preserve">
+    <value>Haus</value>
+  </data>
+  <data name="DrawingFigureSun" xml:space="preserve">
+    <value>Sonne</value>
+  </data>
+  <data name="DrawingFigureDetailedHouse" xml:space="preserve">
+    <value>Haus mit Fenstern und Tür</value>
+  </data>
+  <data name="DrawingFigureFlower" xml:space="preserve">
+    <value>Blume</value>
+  </data>
+  <data name="DrawingFigureTree" xml:space="preserve">
+    <value>Baum</value>
+  </data>
+  <data name="DrawingPartWall" xml:space="preserve">
+    <value>Hauswand</value>
+  </data>
+  <data name="DrawingPartRoof" xml:space="preserve">
+    <value>Dach</value>
+  </data>
+  <data name="DrawingPartSunDisc" xml:space="preserve">
+    <value>Sonnenkreis</value>
+  </data>
+  <data name="DrawingPartRays" xml:space="preserve">
+    <value>Strahlen</value>
+  </data>
+  <data name="DrawingPartLeftWindow" xml:space="preserve">
+    <value>linkes Fenster</value>
+  </data>
+  <data name="DrawingPartRightWindow" xml:space="preserve">
+    <value>rechtes Fenster</value>
+  </data>
+  <data name="DrawingPartDoor" xml:space="preserve">
+    <value>Tür</value>
+  </data>
+  <data name="DrawingPartPetals" xml:space="preserve">
+    <value>Blütenblätter</value>
+  </data>
+  <data name="DrawingPartFlowerCenter" xml:space="preserve">
+    <value>Blütenmitte</value>
+  </data>
+  <data name="DrawingPartStem" xml:space="preserve">
+    <value>Stiel</value>
+  </data>
+  <data name="DrawingPartLeaf" xml:space="preserve">
+    <value>Blatt</value>
+  </data>
+  <data name="DrawingPartCrown" xml:space="preserve">
+    <value>Baumkrone</value>
+  </data>
+  <data name="DrawingPartTrunk" xml:space="preserve">
+    <value>Stamm</value>
+  </data>
+  <data name="DrawingPartBranches" xml:space="preserve">
+    <value>Äste</value>
+  </data>
 </root>

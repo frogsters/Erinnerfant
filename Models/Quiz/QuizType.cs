@@ -25,5 +25,8 @@ public enum QuizType
     SimonSays = 5,
 
     /// <summary>"Blitzschnell": the reaction test, tapping a red field as fast as possible after a varying wait (issue #47).</summary>
-    ReactionTest = 6
+    ReactionTest = 6,
+
+    /// <summary>"Malstunde": tracing a template with the finger, checked for rough position and completeness (issue #48).</summary>
+    Drawing = 7
 }

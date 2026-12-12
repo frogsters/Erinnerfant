@@ -10126,5 +10126,473 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ReactionTestLeaveMessage", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Malstunde.
+        /// </summary>
+        public static string GamesDrawingTitle {
+            get {
+                return ResourceManager.GetString("GamesDrawingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeichne die Vorlage mit dem Finger nach..
+        /// </summary>
+        public static string GamesDrawingSubtitle {
+            get {
+                return ResourceManager.GetString("GamesDrawingSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Malstunde.
+        /// </summary>
+        public static string DrawingTitle {
+            get {
+                return ResourceManager.GetString("DrawingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}: {1}.
+        /// </summary>
+        public static string DrawingBriefingHeadlineFormat {
+            get {
+                return ResourceManager.GetString("DrawingBriefingHeadlineFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fahre mit dem Finger langsam über die helle Vorlage. Kleine Wackler sind kein Problem..
+        /// </summary>
+        public static string DrawingBriefingGuideFull {
+            get {
+                return ResourceManager.GetString("DrawingBriefingGuideFull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Vorlage ist jetzt nur noch zart zu sehen – schau genau hin und zeichne sie nach..
+        /// </summary>
+        public static string DrawingBriefingGuideFaint {
+            get {
+                return ResourceManager.GetString("DrawingBriefingGuideFaint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schau dir das Bild {0} Sekunden lang gut an. Danach verschwindet es und du zeichnest es aus dem Gedächtnis..
+        /// </summary>
+        public static string DrawingBriefingMemoryFormat {
+            get {
+                return ResourceManager.GetString("DrawingBriefingMemoryFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeichne alle Teile: {0}..
+        /// </summary>
+        public static string DrawingBriefingPartsFormat {
+            get {
+                return ResourceManager.GetString("DrawingBriefingPartsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf „Fertig“, wenn dein Bild fertig ist..
+        /// </summary>
+        public static string DrawingBriefingFinish {
+            get {
+                return ResourceManager.GetString("DrawingBriefingFinish", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeichne nach: {0}.
+        /// </summary>
+        public static string DrawingPromptDrawFormat {
+            get {
+                return ResourceManager.GetString("DrawingPromptDrawFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeichne aus dem Gedächtnis: {0}.
+        /// </summary>
+        public static string DrawingPromptMemoryFormat {
+            get {
+                return ResourceManager.GetString("DrawingPromptMemoryFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schau dir das Bild gut an – noch {0} Sekunden..
+        /// </summary>
+        public static string DrawingPromptMemorizeFormat {
+            get {
+                return ResourceManager.GetString("DrawingPromptMemorizeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} Teilen.
+        /// </summary>
+        public static string DrawingProgressFormat {
+            get {
+                return ResourceManager.GetString("DrawingProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal zeichnen.
+        /// </summary>
+        public static string DrawingClearButton {
+            get {
+                return ResourceManager.GetString("DrawingClearButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Striche löschen und neu zeichnen.
+        /// </summary>
+        public static string DrawingClearDescription {
+            get {
+                return ResourceManager.GetString("DrawingClearDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fertig.
+        /// </summary>
+        public static string DrawingFinishButton {
+            get {
+                return ResourceManager.GetString("DrawingFinishButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bild abgeben und auswerten.
+        /// </summary>
+        public static string DrawingFinishDescription {
+            get {
+                return ResourceManager.GetString("DrawingFinishDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeichenfläche: {0}.
+        /// </summary>
+        public static string DrawingCanvasDescriptionFormat {
+            get {
+                return ResourceManager.GetString("DrawingCanvasDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte · {1} von {2} Teilen gezeichnet.
+        /// </summary>
+        public static string DrawingResultFormat {
+            get {
+                return ResourceManager.GetString("DrawingResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut getroffen: {0}.
+        /// </summary>
+        public static string DrawingPartsDoneFormat {
+            get {
+                return ResourceManager.GetString("DrawingPartsDoneFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beim nächsten Mal: {0}.
+        /// </summary>
+        public static string DrawingPartsMissingFormat {
+            get {
+                return ResourceManager.GetString("DrawingPartsMissingFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wunderschön gezeichnet!.
+        /// </summary>
+        public static string DrawingPraiseGreat {
+            get {
+                return ResourceManager.GetString("DrawingPraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gemacht – ruhige Hand!.
+        /// </summary>
+        public static string DrawingPraiseGood {
+            get {
+                return ResourceManager.GetString("DrawingPraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschafft – jeder Strich trainiert!.
+        /// </summary>
+        public static string DrawingPraiseDone {
+            get {
+                return ResourceManager.GetString("DrawingPraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Stufe.
+        /// </summary>
+        public static string DrawingNextLevelButton {
+            get {
+                return ResourceManager.GetString("DrawingNextLevelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal malen.
+        /// </summary>
+        public static string DrawingPlayAgainButton {
+            get {
+                return ResourceManager.GetString("DrawingPlayAgainButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zu den Spielen.
+        /// </summary>
+        public static string DrawingBackButton {
+            get {
+                return ResourceManager.GetString("DrawingBackButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bild wirklich verlassen?.
+        /// </summary>
+        public static string DrawingLeaveTitle {
+            get {
+                return ResourceManager.GetString("DrawingLeaveTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dein angefangenes Bild wird nicht gespeichert. Du kannst jederzeit neu anfangen..
+        /// </summary>
+        public static string DrawingLeaveMessage {
+            get {
+                return ResourceManager.GetString("DrawingLeaveMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kreis.
+        /// </summary>
+        public static string DrawingFigureCircle {
+            get {
+                return ResourceManager.GetString("DrawingFigureCircle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Quadrat.
+        /// </summary>
+        public static string DrawingFigureSquare {
+            get {
+                return ResourceManager.GetString("DrawingFigureSquare", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dreieck.
+        /// </summary>
+        public static string DrawingFigureTriangle {
+            get {
+                return ResourceManager.GetString("DrawingFigureTriangle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Herz.
+        /// </summary>
+        public static string DrawingFigureHeart {
+            get {
+                return ResourceManager.GetString("DrawingFigureHeart", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Haus.
+        /// </summary>
+        public static string DrawingFigureHouse {
+            get {
+                return ResourceManager.GetString("DrawingFigureHouse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sonne.
+        /// </summary>
+        public static string DrawingFigureSun {
+            get {
+                return ResourceManager.GetString("DrawingFigureSun", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Haus mit Fenstern und Tür.
+        /// </summary>
+        public static string DrawingFigureDetailedHouse {
+            get {
+                return ResourceManager.GetString("DrawingFigureDetailedHouse", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blume.
+        /// </summary>
+        public static string DrawingFigureFlower {
+            get {
+                return ResourceManager.GetString("DrawingFigureFlower", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Baum.
+        /// </summary>
+        public static string DrawingFigureTree {
+            get {
+                return ResourceManager.GetString("DrawingFigureTree", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hauswand.
+        /// </summary>
+        public static string DrawingPartWall {
+            get {
+                return ResourceManager.GetString("DrawingPartWall", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dach.
+        /// </summary>
+        public static string DrawingPartRoof {
+            get {
+                return ResourceManager.GetString("DrawingPartRoof", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sonnenkreis.
+        /// </summary>
+        public static string DrawingPartSunDisc {
+            get {
+                return ResourceManager.GetString("DrawingPartSunDisc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Strahlen.
+        /// </summary>
+        public static string DrawingPartRays {
+            get {
+                return ResourceManager.GetString("DrawingPartRays", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to linkes Fenster.
+        /// </summary>
+        public static string DrawingPartLeftWindow {
+            get {
+                return ResourceManager.GetString("DrawingPartLeftWindow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to rechtes Fenster.
+        /// </summary>
+        public static string DrawingPartRightWindow {
+            get {
+                return ResourceManager.GetString("DrawingPartRightWindow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tür.
+        /// </summary>
+        public static string DrawingPartDoor {
+            get {
+                return ResourceManager.GetString("DrawingPartDoor", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blütenblätter.
+        /// </summary>
+        public static string DrawingPartPetals {
+            get {
+                return ResourceManager.GetString("DrawingPartPetals", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blütenmitte.
+        /// </summary>
+        public static string DrawingPartFlowerCenter {
+            get {
+                return ResourceManager.GetString("DrawingPartFlowerCenter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stiel.
+        /// </summary>
+        public static string DrawingPartStem {
+            get {
+                return ResourceManager.GetString("DrawingPartStem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blatt.
+        /// </summary>
+        public static string DrawingPartLeaf {
+            get {
+                return ResourceManager.GetString("DrawingPartLeaf", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Baumkrone.
+        /// </summary>
+        public static string DrawingPartCrown {
+            get {
+                return ResourceManager.GetString("DrawingPartCrown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stamm.
+        /// </summary>
+        public static string DrawingPartTrunk {
+            get {
+                return ResourceManager.GetString("DrawingPartTrunk", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Äste.
+        /// </summary>
+        public static string DrawingPartBranches {
+            get {
+                return ResourceManager.GetString("DrawingPartBranches", resourceCulture);
+            }
+        }
     }
 }

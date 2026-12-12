@@ -21,5 +21,8 @@ public enum CognitiveDimension
     ExecutiveControl = 4,
 
     /// <summary>Auditory working memory: keeping a heard sequence in mind, e.g. in "Klangfolge" (issue #46).</summary>
-    AuditoryWorkingMemory = 5
+    AuditoryWorkingMemory = 5,
+
+    /// <summary>Fine motor skills, planning and visual-spatial drawing, e.g. tracing a template in "Malstunde" (issue #48).</summary>
+    FineMotor = 6
 }

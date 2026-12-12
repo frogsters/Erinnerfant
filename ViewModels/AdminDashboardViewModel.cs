@@ -1,8 +1,10 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Data;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Metrics;
+using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
@@ -10,13 +12,19 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The key figure dashboard of the admin tier (issue #32): one curve per key figure over 7 days, 1 month, 3 months,
-/// 1 year or 3 years, with the sum and average of the chosen period.
+/// 1 year or 3 years, with the sum and average of the chosen period, and the collected profile answers of the
+/// "Durchgerüttelt" (issue #35).
 /// </summary>
 public partial class AdminDashboardViewModel : AdminViewModelBase
 {
     private readonly IAdminMetricsService _metrics;
+    private readonly IProfileAnswerRepository _profileAnswers;
     private MetricRange _range = MetricRange.SevenDays;
     private MetricKind _metric = MetricKind.Activity;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasProfileAnswers), nameof(IsProfileEmpty), nameof(ProfileCountText))]
+    private IReadOnlyList<AdminProfileAnswerItemViewModel> profileAnswers = [];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(
@@ -31,10 +39,15 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="AdminDashboardViewModel"/> class.
     /// </summary>
-    public AdminDashboardViewModel(IAdminMetricsService metrics, IAdminSessionService adminSession, ILogger<AdminDashboardViewModel> logger)
+    public AdminDashboardViewModel(
+        IAdminMetricsService metrics,
+        IProfileAnswerRepository profileAnswers,
+        IAdminSessionService adminSession,
+        ILogger<AdminDashboardViewModel> logger)
         : base(adminSession, logger)
     {
         _metrics = metrics;
+        _profileAnswers = profileAnswers;
         RangeGroup = new(
             AppResources.AdminDashboardRangeTitle,
             _range,
@@ -97,6 +110,17 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
             Format(Report.For(_metric).Points.Select(p => p.Value).DefaultIfEmpty(0).Max()),
             Format(Report.For(_metric).Average));
 
+    /// <summary>Gets a value indicating whether at least one profile answer is shown.</summary>
+    public bool HasProfileAnswers => ProfileAnswers.Count > 0;
+
+    /// <summary>Gets a value indicating whether the empty profile state is shown.</summary>
+    public bool IsProfileEmpty => ProfileAnswers.Count == 0;
+
+    /// <summary>Gets how many questions have a real answer.</summary>
+    public string ProfileCountText => ProfileAnswers.Count == 1
+        ? AppResources.AdminDashboardProfileCountOne
+        : string.Format(CultureInfo.CurrentCulture, AppResources.AdminDashboardProfileCountFormat, ProfileAnswers.Count);
+
     /// <summary>Gets the German name of a period.</summary>
     public static string GetRangeTitle(MetricRange range) => range switch
     {
@@ -144,7 +168,12 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
 
     /// <summary>Reads the curves of the chosen period.</summary>
     [RelayCommand]
-    private Task LoadAsync() => RunAdminAsync(async () => Report = await _metrics.GetReportAsync(_range));
+    private Task LoadAsync() => RunAdminAsync(async () =>
+    {
+        Report = await _metrics.GetReportAsync(_range);
+        var records = await _profileAnswers.GetAllAsync();
+        ProfileAnswers = ProfileAnswerOverview.Build(records).Select(s => new AdminProfileAnswerItemViewModel(s)).ToList();
+    });
 
     private void NotifySelectionChanged()
     {

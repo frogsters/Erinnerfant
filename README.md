@@ -333,6 +333,7 @@ Admin dashboard of [#32](https://github.com/frogsters/Erinnerfant/issues/32) (`S
 - `IAdminMetricsService`/`AdminMetricsService` reads the data pool and the game history with the same rules as the elephant; `MetricAggregator` splits the period into points: 7 days and 1 month daily, 3 months weekly (Monday to Sunday), 1 year and 3 years monthly.
 - Key figures: calls with known contacts, places & trips, diary entries, play time in minutes and overall activity in percent (the elephant's targets scaled to each point).
 - `MetricLineChartView` draws a smooth curve with a soft area, value guides and labels in the theme colors (high contrast included); sum and average of the period are shown beneath the title, and an empty state explains when no history exists yet.
+- Below the curves, **Gesammelte Profil-Angaben aus „Durchgerüttelt“** lists the collected profile answers (`ProfileAnswerRecord`, `ProfileAnswerOverview`): one card per question with a real answer, showing category, profile field, question, the latest real answer and when it was given. Questions without an answer and answers that are empty or only say „unbekannt“ are left out; if the latest answer is empty or „unbekannt“, the latest earlier real answer is shown.
 
 ## Kiosk Mode
 

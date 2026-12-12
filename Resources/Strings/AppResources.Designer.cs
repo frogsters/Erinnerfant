@@ -6691,6 +6691,141 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Gesammelte Profil-Angaben aus „Durchgerüttelt“.
+        /// </summary>
+        public static string AdminDashboardProfileTitle {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Je Frage die letzte echte Antwort des Hauptnutzers. Unbeantwortete, leere und als „unbekannt“ gegebene Antworten werden nicht gezeigt..
+        /// </summary>
+        public static string AdminDashboardProfileHint {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Profil-Angaben gesammelt..
+        /// </summary>
+        public static string AdminDashboardProfileEmpty {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} beantwortete Fragen.
+        /// </summary>
+        public static string AdminDashboardProfileCountFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 beantwortete Frage.
+        /// </summary>
+        public static string AdminDashboardProfileCountOne {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCountOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Antwort: {0}.
+        /// </summary>
+        public static string AdminDashboardProfileAnswerFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileAnswerFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beantwortet am {0}.
+        /// </summary>
+        public static string AdminDashboardProfileAnsweredFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileAnsweredFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Basisdaten.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryBasicData {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryBasicData", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wohnen.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryLiving {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryLiving", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Familie.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryFamily {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryFamily", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alltag.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryDailyLife {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryDailyLife", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gesundheit.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryHealth {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryHealth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Biografie.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryBiography {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryBiography", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorlieben.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryPreferences {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryPreferences", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gewohnheiten.
+        /// </summary>
+        public static string AdminDashboardProfileCategoryHabits {
+            get {
+                return ResourceManager.GetString("AdminDashboardProfileCategoryHabits", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Kurve {0}, {1}: Höchstwert {2}, Durchschnitt {3}.
         /// </summary>
         public static string AdminDashboardChartDescriptionFormat {

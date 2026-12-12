@@ -2252,6 +2252,51 @@
   <data name="AdminDashboardHint" xml:space="preserve">
     <value>Spielergebnisse zählen nie, nur die gespielte Zeit. Vom Admin ausgeschlossene Einträge sind nicht enthalten.</value>
   </data>
+  <data name="AdminDashboardProfileTitle" xml:space="preserve">
+    <value>Gesammelte Profil-Angaben aus „Durchgerüttelt“</value>
+  </data>
+  <data name="AdminDashboardProfileHint" xml:space="preserve">
+    <value>Je Frage die letzte echte Antwort des Hauptnutzers. Unbeantwortete, leere und als „unbekannt“ gegebene Antworten werden nicht gezeigt.</value>
+  </data>
+  <data name="AdminDashboardProfileEmpty" xml:space="preserve">
+    <value>Noch keine Profil-Angaben gesammelt.</value>
+  </data>
+  <data name="AdminDashboardProfileCountFormat" xml:space="preserve">
+    <value>{0} beantwortete Fragen</value>
+  </data>
+  <data name="AdminDashboardProfileCountOne" xml:space="preserve">
+    <value>1 beantwortete Frage</value>
+  </data>
+  <data name="AdminDashboardProfileAnswerFormat" xml:space="preserve">
+    <value>Antwort: {0}</value>
+  </data>
+  <data name="AdminDashboardProfileAnsweredFormat" xml:space="preserve">
+    <value>Beantwortet am {0}</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryBasicData" xml:space="preserve">
+    <value>Basisdaten</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryLiving" xml:space="preserve">
+    <value>Wohnen</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryFamily" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryDailyLife" xml:space="preserve">
+    <value>Alltag</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryHealth" xml:space="preserve">
+    <value>Gesundheit</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryBiography" xml:space="preserve">
+    <value>Biografie</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryPreferences" xml:space="preserve">
+    <value>Vorlieben</value>
+  </data>
+  <data name="AdminDashboardProfileCategoryHabits" xml:space="preserve">
+    <value>Gewohnheiten</value>
+  </data>
   <data name="AdminDashboardChartDescriptionFormat" xml:space="preserve">
     <value>Kurve {0}, {1}: Höchstwert {2}, Durchschnitt {3}</value>
   </data>

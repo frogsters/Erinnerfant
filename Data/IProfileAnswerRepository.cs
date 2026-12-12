@@ -8,6 +8,9 @@ public interface IProfileAnswerRepository
     /// <summary>Adds an answer.</summary>
     Task AddAsync(ProfileAnswerRecord record);
 
+    /// <summary>Gets every stored answer, newest first.</summary>
+    Task<IReadOnlyList<ProfileAnswerRecord>> GetAllAsync();
+
     /// <summary>Gets the latest answer to a question, or <c>null</c>.</summary>
     Task<ProfileAnswerRecord?> GetLatestAsync(string questionId);
 

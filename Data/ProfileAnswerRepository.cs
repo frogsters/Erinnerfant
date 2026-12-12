@@ -24,6 +24,14 @@ public sealed class ProfileAnswerRepository : IProfileAnswerRepository
     }
 
     /// <inheritdoc />
+    public async Task<IReadOnlyList<ProfileAnswerRecord>> GetAllAsync()
+    {
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        var all = await db.Table<ProfileAnswerRecord>().ToListAsync().ConfigureAwait(false);
+        return all.OrderByDescending(r => r.AnsweredAtUtc).ToList();
+    }
+
+    /// <inheritdoc />
     public async Task<ProfileAnswerRecord?> GetLatestAsync(string questionId)
     {
         var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);

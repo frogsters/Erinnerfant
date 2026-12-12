@@ -89,6 +89,46 @@
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.AdminDashboardHint}" />
 
+            <!-- Collected profile answers of the "Durchgerüttelt": only questions with a real answer (issues #32, #35). -->
+            <VerticalStackLayout x:Name="ProfileAnswersSection"
+                                 Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.AdminDashboardProfileTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.AdminDashboardProfileHint}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding ProfileCountText}"
+                       IsVisible="{Binding HasProfileAnswers}" />
+                <Label Text="{x:Static strings:AppResources.AdminDashboardProfileEmpty}"
+                       IsVisible="{Binding IsProfileEmpty}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding ProfileAnswers}"
+                                     IsVisible="{Binding HasProfileAnswers}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AdminProfileAnswerItemViewModel">
+                            <Border Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                                    <HorizontalStackLayout Spacing="{DynamicResource SpacingS}">
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               FontAttributes="Bold"
+                                               Text="{Binding Category}" />
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               Text="{Binding ProfileField}" />
+                                    </HorizontalStackLayout>
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{Binding Question}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding Answer}" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding AnsweredAt}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"

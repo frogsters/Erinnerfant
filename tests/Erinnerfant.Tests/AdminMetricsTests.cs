@@ -115,7 +115,7 @@ public class AdminMetricsTests
     {
         var metrics = new MetricsStub();
         var admin = new FakeAdminSession();
-        var viewModel = new AdminDashboardViewModel(metrics, admin, NullLogger<AdminDashboardViewModel>.Instance);
+        var viewModel = new AdminDashboardViewModel(metrics, new ProfileAnswerRepositoryStub(), admin, NullLogger<AdminDashboardViewModel>.Instance);
 
         Assert.Equal(["7 Tage", "1 Monat", "3 Monate", "1 Jahr", "3 Jahre"], viewModel.RangeGroup.Options.Select(o => o.Title));
         Assert.Equal(["7 T", "1 M", "3 M", "1 J", "3 J"], viewModel.RangeGroup.Options.Select(o => o.ShortTitle));
@@ -133,7 +133,7 @@ public class AdminMetricsTests
     public async Task ViewModel_ShowsTheSumAndAverageOfTheChosenKeyFigure()
     {
         var admin = new FakeAdminSession();
-        var viewModel = new AdminDashboardViewModel(new MetricsStub([new(Today, MetricKind.Calls, 3)]), admin, NullLogger<AdminDashboardViewModel>.Instance);
+        var viewModel = new AdminDashboardViewModel(new MetricsStub([new(Today, MetricKind.Calls, 3)]), new ProfileAnswerRepositoryStub(), admin, NullLogger<AdminDashboardViewModel>.Instance);
         await viewModel.LoadCommand.ExecuteAsync(null);
 
         viewModel.MetricGroup.Options.Single(o => (MetricKind)o.Value == MetricKind.Calls).SelectCommand.Execute(null);
@@ -145,7 +145,7 @@ public class AdminMetricsTests
         Assert.Equal("11.12.", viewModel.Points[^1].Label);
     }
 
-    private sealed class MetricsStub(params MetricSample[] samples) : IAdminMetricsService
+    internal sealed class MetricsStub(params MetricSample[] samples) : IAdminMetricsService
     {
         public List<MetricRange> Requested { get; } = new();
 

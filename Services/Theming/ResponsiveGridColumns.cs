@@ -33,6 +33,9 @@ public static class ResponsiveGridColumns
     /// <summary>Game tiles of the games menu: two per row, one per row for large and very large text.</summary>
     public static GridColumnProfile Games { get; } = new(ExtraSmall: 2, Small: 2, Normal: 2, Large: 1, ExtraLarge: 1);
 
-    /// <summary>Round contact avatars on the start page: two per row, one per row for large and very large text.</summary>
-    public static GridColumnProfile Contacts { get; } = new(ExtraSmall: 2, Small: 2, Normal: 2, Large: 1, ExtraLarge: 1);
+    /// <summary>
+    /// Round contact avatars on the start page: five per row for very small and small text, four for normal, three for
+    /// large and two for very large text. Smaller text never gets fewer columns than larger text.
+    /// </summary>
+    public static GridColumnProfile Contacts { get; } = new(ExtraSmall: 5, Small: 5, Normal: 4, Large: 3, ExtraLarge: 2);
 }

@@ -23,8 +23,8 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     /// <summary>Most contacts shown by the automatic choice.</summary>
     public const int MaxContacts = 6;
 
-    /// <summary>Columns of the grid layout for the default text size; six contacts fill two rows.</summary>
-    public const int DefaultContactGridColumns = 2;
+    /// <summary>Columns of the grid layout for the default text size.</summary>
+    public const int DefaultContactGridColumns = 4;
 
     private readonly IContactService _contacts;
     private readonly IFeatureFlagService _features;
@@ -181,11 +181,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         Rows.Clear();
         foreach (var chunk in Contacts.Chunk(_gridColumns))
         {
-            Rows.Add(new ContactWidgetRow(
-                chunk[0],
-                chunk.Length > 1 ? chunk[1] : null,
-                chunk.Length > 2 ? chunk[2] : null,
-                _gridColumns));
+            Rows.Add(new ContactWidgetRow(chunk, _gridColumns));
         }
     }
 

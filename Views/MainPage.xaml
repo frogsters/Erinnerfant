@@ -413,7 +413,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- Contact widgets as a list or a grid of two, or one for large text (settings "Startseite"); a tap calls, a long press opens the menu. -->
+                <!-- Contact widgets as a list or a grid whose columns follow the text size (settings "Startseite"); a tap calls, a long press opens the menu. -->
                 <VerticalStackLayout x:Name="ContactsSection"
                                      Spacing="{DynamicResource SpacingXS}"
                                      IsVisible="{Binding Contacts.IsAvailable}">
@@ -480,25 +480,22 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
-                    <!-- Grid layout: two round avatars side by side in plain rows, one per row for large text (issue #41). -->
+                    <!-- Grid layout: round avatars side by side in plain rows of equal-width columns, 5 / 5 / 4 / 3 / 2 by text size (issue #41). -->
                     <VerticalStackLayout x:Name="ContactsGrid"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Contacts.IsGrid}"
                                          BindableLayout.ItemsSource="{Binding Contacts.Rows}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:ContactWidgetRow">
-                                <Grid ColumnDefinitions="{Binding ColumnDefinitions}"
-                                      ColumnSpacing="{DynamicResource SpacingS}">
-                                    <controls:ContactWidgetTile BindingContext="{Binding Left}" />
-                                    <ContentView Grid.Column="1"
-                                                 IsVisible="{Binding HasMiddle}">
-                                        <controls:ContactWidgetTile BindingContext="{Binding Middle}" />
-                                    </ContentView>
-                                    <ContentView Grid.Column="2"
-                                                 IsVisible="{Binding ShowsRight}">
-                                        <controls:ContactWidgetTile BindingContext="{Binding Right}" />
-                                    </ContentView>
-                                </Grid>
+                                <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                            ColumnSpacing="{DynamicResource SpacingS}"
+                                                            BindableLayout.ItemsSource="{Binding Contacts}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:ContactAvatarViewModel">
+                                            <controls:ContactWidgetTile />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </controls:UniformColumnGrid>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>

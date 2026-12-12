@@ -18,34 +18,17 @@ public class DashboardWidgetRow<T>(T left, T? right)
     public bool HasRight => Right is not null;
 }
 
-/// <summary>A grid row of up to three contact avatars; missing columns in the last row are <c>null</c>.</summary>
-public sealed class ContactWidgetRow(ContactAvatarViewModel left, ContactAvatarViewModel? middle, ContactAvatarViewModel? right, int columns = DashboardContactsViewModel.DefaultContactGridColumns)
+/// <summary>
+/// A grid row of contact avatars: up to <see cref="Columns"/> contacts side by side. The last row may hold fewer
+/// contacts; it keeps the column count so that its avatars have the same width as the rows above.
+/// </summary>
+public sealed class ContactWidgetRow(IReadOnlyList<ContactAvatarViewModel> contacts, int columns = DashboardContactsViewModel.DefaultContactGridColumns)
 {
-    /// <summary>Gets the contact in the left column.</summary>
-    public ContactAvatarViewModel Left { get; } = left;
+    /// <summary>Gets the contacts of the row from left to right.</summary>
+    public IReadOnlyList<ContactAvatarViewModel> Contacts { get; } = contacts;
 
-    /// <summary>Gets the contact in the middle column, or <c>null</c> in a last row with a single contact.</summary>
-    public ContactAvatarViewModel? Middle { get; } = middle;
-
-    /// <summary>Gets the contact in the right column, or <c>null</c> in a last row with fewer than three contacts.</summary>
-    public ContactAvatarViewModel? Right { get; } = right;
-
-    /// <summary>Gets a value indicating whether the middle column holds a contact.</summary>
-    public bool HasMiddle => Middle is not null;
-
-    /// <summary>Gets a value indicating whether the right column holds a contact.</summary>
-    public bool HasRight => Right is not null;
-
-    /// <summary>Gets the columns of the row: two, or one for large text (issue #41).</summary>
-    public int Columns { get; } = columns;
-
-    /// <summary>
-    /// Gets a value indicating whether the third column is shown: only in a three-column grid, and only if it holds a contact.
-    /// </summary>
-    public bool ShowsRight => Columns > 2 && Right is not null;
-
-    /// <summary>Gets the star-sized column definitions of the row, e.g. "*,*,*".</summary>
-    public string ColumnDefinitions => string.Join(',', Enumerable.Repeat("*", Math.Max(1, Columns)));
+    /// <summary>Gets the number of equal-width columns of the row, which follows the text size (issue #41).</summary>
+    public int Columns { get; } = Math.Max(1, columns);
 }
 
 /// <summary>A grid row of place widgets.</summary>

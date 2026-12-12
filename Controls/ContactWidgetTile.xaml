@@ -14,8 +14,9 @@
 
     <!--
         Compact contact of the grid layout: a round photo or initials avatar directly on the page background with the
-        centered name beneath (left out at the text sizes "Groß" and "Sehr groß", screen readers still read it); a tap calls,
-        a long press or the three-dot button opens the menu.
+        centered name beneath, cut with an ellipsis at the column width (left out at the text sizes "Groß" and "Sehr groß",
+        screen readers still read it); a tap calls, a long press or the three-dot button opens the menu. Avatar and badge
+        shrink in the narrow columns of four or five contacts per row (see ContactTileMetrics).
     -->
     <ContentView.Content>
         <VerticalStackLayout Spacing="0">
@@ -27,10 +28,12 @@
                     <controls:PressBehavior Command="{Binding CallCommand}"
                                             LongPressCommand="{Binding OpenMenuCommand}" />
                 </VerticalStackLayout.Behaviors>
-                <Grid WidthRequest="{StaticResource DashboardContactAvatarArea}"
+                <Grid x:Name="AvatarArea"
+                      WidthRequest="{StaticResource DashboardContactAvatarArea}"
                       HeightRequest="{StaticResource DashboardContactGridAvatarSize}"
                       HorizontalOptions="Center">
-                    <Border Style="{StaticResource DashboardContactGridAvatarBorder}"
+                    <Border x:Name="AvatarBorder"
+                            Style="{StaticResource DashboardContactGridAvatarBorder}"
                             HorizontalOptions="Start"
                             VerticalOptions="Start">
                         <Grid>
@@ -43,13 +46,17 @@
                                    AutomationProperties.IsInAccessibleTree="False" />
                         </Grid>
                     </Border>
-                    <controls:MoreActionsButton HorizontalOptions="End"
+                    <controls:MoreActionsButton x:Name="MoreButton"
+                                                AnchorX="1"
+                                                AnchorY="1"
+                                                HorizontalOptions="End"
                                                 VerticalOptions="End"
                                                 Command="{Binding ToggleMenuCommand}"
                                                 IsVisible="{Binding HasMenu}"
                                                 Description="{Binding MoreActionsDescription}" />
                 </Grid>
                 <Label Style="{StaticResource CardTitleLabel}"
+                       HorizontalOptions="Fill"
                        HorizontalTextAlignment="Center"
                        VerticalOptions="Start"
                        Text="{Binding Name}"

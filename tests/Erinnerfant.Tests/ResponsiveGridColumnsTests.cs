@@ -19,14 +19,24 @@ public sealed class ResponsiveGridColumnsTests
     }
 
     [Theory]
-    [InlineData(TextScale.ExtraSmall, 2)]
-    [InlineData(TextScale.Small, 2)]
-    [InlineData(TextScale.Normal, 2)]
-    [InlineData(TextScale.Large, 1)]
-    [InlineData(TextScale.ExtraLarge, 1)]
-    public void ContactsProfile_UsesTwoColumnsUpToNormalTextAndOneForLargeText(TextScale scale, int columns)
+    [InlineData(TextScale.ExtraSmall, 5)]
+    [InlineData(TextScale.Small, 5)]
+    [InlineData(TextScale.Normal, 4)]
+    [InlineData(TextScale.Large, 3)]
+    [InlineData(TextScale.ExtraLarge, 2)]
+    public void ContactsProfile_FitsFiveAvatarsForSmallTextAndTwoForVeryLargeText(TextScale scale, int columns)
     {
         Assert.Equal(columns, ResponsiveGridColumns.Contacts.GetColumns(scale));
+    }
+
+    [Fact]
+    public void ContactsProfile_NeverGivesLargerTextMoreColumnsThanSmallerText()
+    {
+        var scales = new[] { TextScale.ExtraSmall, TextScale.Small, TextScale.Normal, TextScale.Large, TextScale.ExtraLarge };
+        var columns = scales.Select(ResponsiveGridColumns.Contacts.GetColumns).ToList();
+
+        Assert.Equal(columns.OrderByDescending(c => c), columns);
+        Assert.All(columns, c => Assert.InRange(c, 2, 5));
     }
 
     [Fact]

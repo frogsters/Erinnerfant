@@ -118,6 +118,7 @@ public class GamesMarkupTests
     [InlineData("DiceQuizPage.xaml")]
     [InlineData("StroopPage.xaml")]
     [InlineData("SimonSaysPage.xaml")]
+    [InlineData("ReactionTestPage.xaml")]
     public void GamePages_AskBeforeTheBackButtonLeavesARunningRound(string page)
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!;
@@ -299,6 +300,37 @@ public class GamesMarkupTests
         Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
         Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
         Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(Named("SimonPads")));
+    }
+
+    [Fact]
+    public void ReactionTestPage_FollowsTheGameFrameWithTheDarkBoardAndProgressFooter()
+    {
+        var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "ReactionTestPage.xaml")).Root!;
+        var root = Content("ReactionTestPage.xaml");
+        var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
+        var elements = root.Descendants().ToList();
+        XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var board = Named("Board");
+        var footer = Named("GameFooter");
+
+        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
+        Assert.Equal("{x:Static strings:AppResources.ReactionTestTitle}", (string?)header.Attribute("GameName"));
+        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
+        Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
+        Assert.Equal("ReactionBoardView", board.Name.LocalName);
+        Assert.Same(Named("ReactionBoard"), board.Parent);
+        Assert.Equal("1", (string?)Named("ReactionBoard").Attribute("Grid.Row"));
+        Assert.Equal("{Binding TapTargetCommand}", (string?)board.Attribute("TargetTappedCommand"));
+        Assert.Equal("{Binding TapBoardCommand}", (string?)board.Attribute("BoardTappedCommand"));
+        Assert.Equal("{Binding IsTargetVisible}", (string?)board.Attribute("IsTargetVisible"));
+        Assert.Equal("{Binding IsFlashVisible}", (string?)board.Attribute("IsFlashVisible"));
+        Assert.Equal("{Binding BoardDescription}", (string?)board.Attribute("SemanticProperties.Description"));
+        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
+        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
+        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(Named("ReactionBoard")));
     }
 
     private static XElement Content(string page) =>

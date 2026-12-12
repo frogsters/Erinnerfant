@@ -125,6 +125,12 @@ public static class Routes
     /// <summary>Location of "Klangfolge" below the games menu.</summary>
     public const string GamesSimonSays = Games + "/" + SimonSays;
 
+    /// <summary>Sub-page of the games menu playing "Blitzschnell", starting with "Wer spielt?" (issue #47).</summary>
+    public const string ReactionTest = "ReactionTestPage";
+
+    /// <summary>Location of "Blitzschnell" below the games menu.</summary>
+    public const string GamesReactionTest = Games + "/" + ReactionTest;
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

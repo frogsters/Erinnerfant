@@ -152,6 +152,7 @@ public sealed partial class GamesViewModel : ViewModelBase
         QuizType.DiceQuiz => new GameTileViewModel(quizType, AppResources.GamesDiceQuizTitle, AppResources.GamesDiceQuizSubtitle, PlayAsync, ChooseLevelAsync),
         QuizType.Stroop => new GameTileViewModel(quizType, AppResources.GamesStroopTitle, AppResources.GamesStroopSubtitle, PlayAsync, ChooseLevelAsync),
         QuizType.SimonSays => new GameTileViewModel(quizType, AppResources.GamesSimonSaysTitle, AppResources.GamesSimonSaysSubtitle, PlayAsync, ChooseLevelAsync),
+        QuizType.ReactionTest => new GameTileViewModel(quizType, AppResources.GamesReactionTestTitle, AppResources.GamesReactionTestSubtitle, PlayAsync, ChooseLevelAsync),
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no tile.")
     };
 
@@ -162,6 +163,7 @@ public sealed partial class GamesViewModel : ViewModelBase
         QuizType.DiceQuiz => GameArt.DiceQuizTile,
         QuizType.Stroop => GameArt.StroopTile,
         QuizType.SimonSays => GameArt.SimonSaysTile,
+        QuizType.ReactionTest => GameArt.ReactionTestTile,
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no illustration.")
     };
 
@@ -172,6 +174,7 @@ public sealed partial class GamesViewModel : ViewModelBase
         QuizType.DiceQuiz => Routes.DiceQuiz,
         QuizType.Stroop => Routes.Stroop,
         QuizType.SimonSays => Routes.SimonSays,
+        QuizType.ReactionTest => Routes.ReactionTest,
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no page.")
     };
 

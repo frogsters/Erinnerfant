@@ -28,5 +28,8 @@ public enum QuizType
     ReactionTest = 6,
 
     /// <summary>"Malstunde": tracing a template with the finger, checked for rough position and completeness (issue #48).</summary>
-    Drawing = 7
+    Drawing = 7,
+
+    /// <summary>"Erinnerungs-Quiz": recalling yesterday and the last week from the diary in the morning routine (issue #49).</summary>
+    DiaryRecall = 8
 }

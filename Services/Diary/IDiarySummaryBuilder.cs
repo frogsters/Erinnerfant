@@ -13,4 +13,13 @@ public interface IDiarySummaryBuilder
     /// <param name="today">The current local day; a day without entries gets a message of its own on today.</param>
     /// <param name="entries">The data pool entries of the day; contact summaries and entries of other days are ignored.</param>
     DiarySummary Build(DateOnly day, DateOnly today, IReadOnlyList<DataPoolEntry> entries);
+
+    /// <summary>
+    /// Picks the most important entries with the ranking of the summary: the most important one of every type first,
+    /// then further entries of the most important types; contact summaries are ignored.
+    /// </summary>
+    /// <param name="entries">The candidate entries, e.g. of one day or of the last week.</param>
+    /// <param name="maxCount">The maximum number of picked entries.</param>
+    /// <returns>The picked entries in chronological order.</returns>
+    IReadOnlyList<DataPoolEntry> SelectHighlights(IReadOnlyList<DataPoolEntry> entries, int maxCount);
 }

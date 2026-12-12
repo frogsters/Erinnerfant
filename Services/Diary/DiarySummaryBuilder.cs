@@ -33,7 +33,7 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
             return new DiarySummary(day, day >= today ? AppResources.DiarySummaryEmptyToday : AppResources.DiarySummaryEmptyDay, 0);
         }
 
-        var highlights = PickHighlights(relevant).Select(FormatHighlight).ToList();
+        var highlights = SelectHighlights(relevant, MaxHighlights).Select(FormatHighlight).ToList();
         var highlightText = JoinList(highlights);
         var text = relevant.Count <= highlights.Count
             ? string.Format(CultureInfo.InvariantCulture, AppResources.DiarySummaryHighlightsOnlyFormat, highlightText)
@@ -51,25 +51,24 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
         _ => SummaryCategory.Event
     };
 
-    /// <summary>
-    /// Picks up to <see cref="MaxHighlights"/> entries: the most important one of every type first, then further
-    /// entries of the most important types, finally in chronological order.
-    /// </summary>
-    private static IEnumerable<DataPoolEntry> PickHighlights(IReadOnlyList<DataPoolEntry> entries)
+    /// <inheritdoc />
+    public IReadOnlyList<DataPoolEntry> SelectHighlights(IReadOnlyList<DataPoolEntry> entries, int maxCount)
     {
+        ArgumentNullException.ThrowIfNull(entries);
         var ranked = entries
+            .Where(e => e.Kind != DataPoolSourceKind.Contact)
             .GroupBy(GetCategory)
             .OrderBy(group => group.Key)
             .Select(group => RankWithinCategory(group.Key, group).ToList())
             .ToList();
 
         var picked = new List<DataPoolEntry>();
-        for (var round = 0; picked.Count < MaxHighlights && ranked.Any(list => list.Count > round); round++)
+        for (var round = 0; picked.Count < maxCount && ranked.Any(list => list.Count > round); round++)
         {
-            picked.AddRange(ranked.Where(list => list.Count > round).Select(list => list[round]).Take(MaxHighlights - picked.Count));
+            picked.AddRange(ranked.Where(list => list.Count > round).Select(list => list[round]).Take(maxCount - picked.Count));
         }
 
-        return picked.OrderBy(e => e.LocalTime);
+        return picked.OrderBy(e => e.LocalTime).ToList();
     }
 
     private static IEnumerable<DataPoolEntry> RankWithinCategory(SummaryCategory category, IEnumerable<DataPoolEntry> entries) => category switch

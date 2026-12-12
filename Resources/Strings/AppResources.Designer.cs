@@ -10594,5 +10594,537 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DrawingPartBranches", resourceCulture);
             }
         }
-    }
+    
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ja.
+        /// </summary>
+        public static string QuizOptionYes {
+            get {
+                return ResourceManager.GetString("QuizOptionYes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nein.
+        /// </summary>
+        public static string QuizOptionNo {
+            get {
+                return ResourceManager.GetString("QuizOptionNo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gestern.
+        /// </summary>
+        public static string QuizOptionYesterday {
+            get {
+                return ResourceManager.GetString("QuizOptionYesterday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Woche.
+        /// </summary>
+        public static string QuizOptionLastWeek {
+            get {
+                return ResourceManager.GetString("QuizOptionLastWeek", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was ist richtig?.
+        /// </summary>
+        public static string RecallQuizChoiceInstruction {
+            get {
+                return ResourceManager.GetString("RecallQuizChoiceInstruction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was passt in die Lücke?.
+        /// </summary>
+        public static string DiaryQuizClozeInstruction {
+            get {
+                return ResourceManager.GetString("DiaryQuizClozeInstruction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stimmt das?.
+        /// </summary>
+        public static string DiaryQuizYesNoInstruction {
+            get {
+                return ResourceManager.GetString("DiaryQuizYesNoInstruction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wann war das – gestern oder letzte Woche?.
+        /// </summary>
+        public static string DiaryQuizTemporalInstruction {
+            get {
+                return ResourceManager.GetString("DiaryQuizTemporalInstruction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ___.
+        /// </summary>
+        public static string DiaryQuizBlank {
+            get {
+                return ResourceManager.GetString("DiaryQuizBlank", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: „{1}“.
+        /// </summary>
+        public static string DiaryQuizTemporalTextFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizTemporalTextFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hattest du den Termin „{1}“..
+        /// </summary>
+        public static string DiaryQuizStatementAppointmentFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizStatementAppointmentFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hast du notiert: „{1}“..
+        /// </summary>
+        public static string DiaryQuizStatementEventFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizStatementEventFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hast du mit {1} telefoniert..
+        /// </summary>
+        public static string DiaryQuizStatementCallFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizStatementCallFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hat {1} versucht, dich anzurufen..
+        /// </summary>
+        public static string DiaryQuizStatementCallMissedFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizStatementCallMissedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} warst du hier: {1}..
+        /// </summary>
+        public static string DiaryQuizStatementVisitFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizStatementVisitFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} warst du mit dem Auto unterwegs: {1}..
+        /// </summary>
+        public static string DiaryQuizStatementTripFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizStatementTripFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vor {0} Tagen.
+        /// </summary>
+        public static string DiaryQuizDaysAgoFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizDaysAgoFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} um {1:HH:mm} Uhr.
+        /// </summary>
+        public static string DiaryQuizDayAtFormat {
+            get {
+                return ResourceManager.GetString("DiaryQuizDayAtFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Termin.
+        /// </summary>
+        public static string DiaryQuizKindAppointment {
+            get {
+                return ResourceManager.GetString("DiaryQuizKindAppointment", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eintrag.
+        /// </summary>
+        public static string DiaryQuizKindEvent {
+            get {
+                return ResourceManager.GetString("DiaryQuizKindEvent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonat mit.
+        /// </summary>
+        public static string DiaryQuizKindCall {
+            get {
+                return ResourceManager.GetString("DiaryQuizKindCall", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Besuch.
+        /// </summary>
+        public static string DiaryQuizKindVisit {
+            get {
+                return ResourceManager.GetString("DiaryQuizKindVisit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fahrt.
+        /// </summary>
+        public static string DiaryQuizKindTrip {
+            get {
+                return ResourceManager.GetString("DiaryQuizKindTrip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anna;Peter;Maria;Josef;Elisabeth;Franz.
+        /// </summary>
+        public static string DiaryQuizFallbackNames {
+            get {
+                return ResourceManager.GetString("DiaryQuizFallbackNames", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Arztbesuch;Einkauf im Supermarkt;Spaziergang im Park;Friseur;Apotheke;Kaffee mit Freunden;Gartenarbeit;Bäckerei.
+        /// </summary>
+        public static string DiaryQuizFallbackActivities {
+            get {
+                return ResourceManager.GetString("DiaryQuizFallbackActivities", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungs-Quiz.
+        /// </summary>
+        public static string RecallQuizTitle {
+            get {
+                return ResourceManager.GetString("RecallQuizTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fünf kleine Fragen zu gestern und zur letzten Woche. Lass dir Zeit – tippe einfach auf die passende Antwort..
+        /// </summary>
+        public static string RecallQuizDiaryBriefing {
+            get {
+                return ResourceManager.GetString("RecallQuizDiaryBriefing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fünf kleine Fragen zum Mitraten. Lass dir Zeit – tippe einfach auf die passende Antwort..
+        /// </summary>
+        public static string RecallQuizCatalogBriefing {
+            get {
+                return ResourceManager.GetString("RecallQuizCatalogBriefing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Richtig – sehr schön!.
+        /// </summary>
+        public static string RecallQuizFeedbackCorrect {
+            get {
+                return ResourceManager.GetString("RecallQuizFeedbackCorrect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fast! Richtig ist: {0}.
+        /// </summary>
+        public static string RecallQuizFeedbackWrongFormat {
+            get {
+                return ResourceManager.GetString("RecallQuizFeedbackWrongFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiter.
+        /// </summary>
+        public static string RecallQuizNextButton {
+            get {
+                return ResourceManager.GetString("RecallQuizNextButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fertig.
+        /// </summary>
+        public static string RecallQuizDoneButton {
+            get {
+                return ResourceManager.GetString("RecallQuizDoneButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Frage {0} von {1}.
+        /// </summary>
+        public static string RecallQuizProgressFormat {
+            get {
+                return ResourceManager.GetString("RecallQuizProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} richtig. Schön, wie viel du noch weißt!.
+        /// </summary>
+        public static string RecallQuizResultFormat {
+            get {
+                return ResourceManager.GetString("RecallQuizResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wunderbar!.
+        /// </summary>
+        public static string RecallQuizPraiseGreat {
+            get {
+                return ResourceManager.GetString("RecallQuizPraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gemacht!.
+        /// </summary>
+        public static string RecallQuizPraiseGood {
+            get {
+                return ResourceManager.GetString("RecallQuizPraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schön, dass du mitgemacht hast!.
+        /// </summary>
+        public static string RecallQuizPraiseDone {
+            get {
+                return ResourceManager.GetString("RecallQuizPraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute gibt es keine Fragen.
+        /// </summary>
+        public static string RecallQuizEmptyTitle {
+            get {
+                return ResourceManager.GetString("RecallQuizEmptyTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gerade gibt es nichts zum Raten. Schau später einfach wieder vorbei..
+        /// </summary>
+        public static string RecallQuizEmptyText {
+            get {
+                return ResourceManager.GetString("RecallQuizEmptyText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Quiz verlassen?.
+        /// </summary>
+        public static string RecallQuizLeaveTitle {
+            get {
+                return ResourceManager.GetString("RecallQuizLeaveTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Quiz wird nicht gespeichert. Du kannst es jederzeit neu beginnen..
+        /// </summary>
+        public static string RecallQuizLeaveMessage {
+            get {
+                return ResourceManager.GetString("RecallQuizLeaveMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Frage und Antworten vorlesen.
+        /// </summary>
+        public static string RecallQuizReadAloudDescription {
+            get {
+                return ResourceManager.GetString("RecallQuizReadAloudDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Morgenrückblick.
+        /// </summary>
+        public static string MorningRoutineTitle {
+            get {
+                return ResourceManager.GetString("MorningRoutineTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Guten Morgen! Schauen wir gemeinsam zurück..
+        /// </summary>
+        public static string MorningRoutineGreeting {
+            get {
+                return ResourceManager.GetString("MorningRoutineGreeting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gestern.
+        /// </summary>
+        public static string MorningRoutineYesterdayTitle {
+            get {
+                return ResourceManager.GetString("MorningRoutineYesterdayTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Woche.
+        /// </summary>
+        public static string MorningRoutineWeekTitle {
+            get {
+                return ResourceManager.GetString("MorningRoutineWeekTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Im Tagebuch steht für die letzten Tage noch nichts. Das macht gar nichts – das kleine Quiz hält trotzdem ein paar schöne Fragen bereit..
+        /// </summary>
+        public static string MorningRoutineEmpty {
+            get {
+                return ResourceManager.GetString("MorningRoutineEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute schon erledigt – du kannst trotzdem gerne nochmal üben..
+        /// </summary>
+        public static string MorningRoutineCompletedHint {
+            get {
+                return ResourceManager.GetString("MorningRoutineCompletedHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungs-Quiz starten.
+        /// </summary>
+        public static string MorningRoutineStartQuiz {
+            get {
+                return ResourceManager.GetString("MorningRoutineStartQuiz", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Später.
+        /// </summary>
+        public static string MorningRoutineLater {
+            get {
+                return ResourceManager.GetString("MorningRoutineLater", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rückblick vorlesen.
+        /// </summary>
+        public static string MorningRoutineReadAloudDescription {
+            get {
+                return ResourceManager.GetString("MorningRoutineReadAloudDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Guten Morgen!.
+        /// </summary>
+        public static string MorningRoutineCardTitle {
+            get {
+                return ResourceManager.GetString("MorningRoutineCardTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Magst du kurz zurückschauen? Gestern und die letzte Woche – danach ein kleines Quiz..
+        /// </summary>
+        public static string MorningRoutineCardText {
+            get {
+                return ResourceManager.GetString("MorningRoutineCardText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Morgenrückblick mit Quiz.
+        /// </summary>
+        public static string MorningRoutineOpenButton {
+            get {
+                return ResourceManager.GetString("MorningRoutineOpenButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Morgenroutine.
+        /// </summary>
+        public static string MorningRoutineSettingTitle {
+            get {
+                return ResourceManager.GetString("MorningRoutineSettingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nach dem Aufstehen lädt eine ruhige Karte zum Rückblick auf gestern und die letzte Woche ein, danach folgt ein kleines Erinnerungs-Quiz..
+        /// </summary>
+        public static string MorningRoutineSettingHint {
+            get {
+                return ResourceManager.GetString("MorningRoutineSettingHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Uhrzeit der Morgenroutine.
+        /// </summary>
+        public static string MorningRoutineTimeTitle {
+            get {
+                return ResourceManager.GetString("MorningRoutineTimeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:HH:mm} Uhr.
+        /// </summary>
+        public static string MorningRoutineTimeFormat {
+            get {
+                return ResourceManager.GetString("MorningRoutineTimeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Morgenroutine jetzt ausprobieren.
+        /// </summary>
+        public static string MorningRoutineTryButton {
+            get {
+                return ResourceManager.GetString("MorningRoutineTryButton", resourceCulture);
+            }
+        }
+}
 }

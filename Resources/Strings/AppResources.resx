@@ -3554,4 +3554,181 @@
   <data name="DrawingPartBranches" xml:space="preserve">
     <value>Äste</value>
   </data>
+  <data name="QuizOptionYes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="QuizOptionNo" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="QuizOptionYesterday" xml:space="preserve">
+    <value>Gestern</value>
+  </data>
+  <data name="QuizOptionLastWeek" xml:space="preserve">
+    <value>Letzte Woche</value>
+  </data>
+  <data name="RecallQuizChoiceInstruction" xml:space="preserve">
+    <value>Was ist richtig?</value>
+  </data>
+  <data name="DiaryQuizClozeInstruction" xml:space="preserve">
+    <value>Was passt in die Lücke?</value>
+  </data>
+  <data name="DiaryQuizYesNoInstruction" xml:space="preserve">
+    <value>Stimmt das?</value>
+  </data>
+  <data name="DiaryQuizTemporalInstruction" xml:space="preserve">
+    <value>Wann war das – gestern oder letzte Woche?</value>
+  </data>
+  <data name="DiaryQuizBlank" xml:space="preserve">
+    <value>___</value>
+  </data>
+  <data name="DiaryQuizTemporalTextFormat" xml:space="preserve">
+    <value>{0}: „{1}“</value>
+  </data>
+  <data name="DiaryQuizStatementAppointmentFormat" xml:space="preserve">
+    <value>{0} hattest du den Termin „{1}“.</value>
+  </data>
+  <data name="DiaryQuizStatementEventFormat" xml:space="preserve">
+    <value>{0} hast du notiert: „{1}“.</value>
+  </data>
+  <data name="DiaryQuizStatementCallFormat" xml:space="preserve">
+    <value>{0} hast du mit {1} telefoniert.</value>
+  </data>
+  <data name="DiaryQuizStatementCallMissedFormat" xml:space="preserve">
+    <value>{0} hat {1} versucht, dich anzurufen.</value>
+  </data>
+  <data name="DiaryQuizStatementVisitFormat" xml:space="preserve">
+    <value>{0} warst du hier: {1}.</value>
+  </data>
+  <data name="DiaryQuizStatementTripFormat" xml:space="preserve">
+    <value>{0} warst du mit dem Auto unterwegs: {1}.</value>
+  </data>
+  <data name="DiaryQuizDaysAgoFormat" xml:space="preserve">
+    <value>Vor {0} Tagen</value>
+  </data>
+  <data name="DiaryQuizDayAtFormat" xml:space="preserve">
+    <value>{0} um {1:HH:mm} Uhr</value>
+  </data>
+  <data name="DiaryQuizKindAppointment" xml:space="preserve">
+    <value>Termin</value>
+  </data>
+  <data name="DiaryQuizKindEvent" xml:space="preserve">
+    <value>Eintrag</value>
+  </data>
+  <data name="DiaryQuizKindCall" xml:space="preserve">
+    <value>Telefonat mit</value>
+  </data>
+  <data name="DiaryQuizKindVisit" xml:space="preserve">
+    <value>Besuch</value>
+  </data>
+  <data name="DiaryQuizKindTrip" xml:space="preserve">
+    <value>Fahrt</value>
+  </data>
+  <data name="DiaryQuizFallbackNames" xml:space="preserve">
+    <value>Anna;Peter;Maria;Josef;Elisabeth;Franz</value>
+  </data>
+  <data name="DiaryQuizFallbackActivities" xml:space="preserve">
+    <value>Arztbesuch;Einkauf im Supermarkt;Spaziergang im Park;Friseur;Apotheke;Kaffee mit Freunden;Gartenarbeit;Bäckerei</value>
+  </data>
+  <data name="RecallQuizTitle" xml:space="preserve">
+    <value>Erinnerungs-Quiz</value>
+  </data>
+  <data name="RecallQuizDiaryBriefing" xml:space="preserve">
+    <value>Fünf kleine Fragen zu gestern und zur letzten Woche. Lass dir Zeit – tippe einfach auf die passende Antwort.</value>
+  </data>
+  <data name="RecallQuizCatalogBriefing" xml:space="preserve">
+    <value>Fünf kleine Fragen zum Mitraten. Lass dir Zeit – tippe einfach auf die passende Antwort.</value>
+  </data>
+  <data name="RecallQuizFeedbackCorrect" xml:space="preserve">
+    <value>Richtig – sehr schön!</value>
+  </data>
+  <data name="RecallQuizFeedbackWrongFormat" xml:space="preserve">
+    <value>Fast! Richtig ist: {0}</value>
+  </data>
+  <data name="RecallQuizNextButton" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="RecallQuizDoneButton" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="RecallQuizProgressFormat" xml:space="preserve">
+    <value>Frage {0} von {1}</value>
+  </data>
+  <data name="RecallQuizResultFormat" xml:space="preserve">
+    <value>{0} von {1} richtig. Schön, wie viel du noch weißt!</value>
+  </data>
+  <data name="RecallQuizPraiseGreat" xml:space="preserve">
+    <value>Wunderbar!</value>
+  </data>
+  <data name="RecallQuizPraiseGood" xml:space="preserve">
+    <value>Gut gemacht!</value>
+  </data>
+  <data name="RecallQuizPraiseDone" xml:space="preserve">
+    <value>Schön, dass du mitgemacht hast!</value>
+  </data>
+  <data name="RecallQuizEmptyTitle" xml:space="preserve">
+    <value>Heute gibt es keine Fragen</value>
+  </data>
+  <data name="RecallQuizEmptyText" xml:space="preserve">
+    <value>Gerade gibt es nichts zum Raten. Schau später einfach wieder vorbei.</value>
+  </data>
+  <data name="RecallQuizLeaveTitle" xml:space="preserve">
+    <value>Quiz verlassen?</value>
+  </data>
+  <data name="RecallQuizLeaveMessage" xml:space="preserve">
+    <value>Das Quiz wird nicht gespeichert. Du kannst es jederzeit neu beginnen.</value>
+  </data>
+  <data name="RecallQuizReadAloudDescription" xml:space="preserve">
+    <value>Frage und Antworten vorlesen</value>
+  </data>
+  <data name="MorningRoutineTitle" xml:space="preserve">
+    <value>Morgenrückblick</value>
+  </data>
+  <data name="MorningRoutineGreeting" xml:space="preserve">
+    <value>Guten Morgen! Schauen wir gemeinsam zurück.</value>
+  </data>
+  <data name="MorningRoutineYesterdayTitle" xml:space="preserve">
+    <value>Gestern</value>
+  </data>
+  <data name="MorningRoutineWeekTitle" xml:space="preserve">
+    <value>Letzte Woche</value>
+  </data>
+  <data name="MorningRoutineEmpty" xml:space="preserve">
+    <value>Im Tagebuch steht für die letzten Tage noch nichts. Das macht gar nichts – das kleine Quiz hält trotzdem ein paar schöne Fragen bereit.</value>
+  </data>
+  <data name="MorningRoutineCompletedHint" xml:space="preserve">
+    <value>Heute schon erledigt – du kannst trotzdem gerne nochmal üben.</value>
+  </data>
+  <data name="MorningRoutineStartQuiz" xml:space="preserve">
+    <value>Erinnerungs-Quiz starten</value>
+  </data>
+  <data name="MorningRoutineLater" xml:space="preserve">
+    <value>Später</value>
+  </data>
+  <data name="MorningRoutineReadAloudDescription" xml:space="preserve">
+    <value>Rückblick vorlesen</value>
+  </data>
+  <data name="MorningRoutineCardTitle" xml:space="preserve">
+    <value>Guten Morgen!</value>
+  </data>
+  <data name="MorningRoutineCardText" xml:space="preserve">
+    <value>Magst du kurz zurückschauen? Gestern und die letzte Woche – danach ein kleines Quiz.</value>
+  </data>
+  <data name="MorningRoutineOpenButton" xml:space="preserve">
+    <value>Morgenrückblick mit Quiz</value>
+  </data>
+  <data name="MorningRoutineSettingTitle" xml:space="preserve">
+    <value>Morgenroutine</value>
+  </data>
+  <data name="MorningRoutineSettingHint" xml:space="preserve">
+    <value>Nach dem Aufstehen lädt eine ruhige Karte zum Rückblick auf gestern und die letzte Woche ein, danach folgt ein kleines Erinnerungs-Quiz.</value>
+  </data>
+  <data name="MorningRoutineTimeTitle" xml:space="preserve">
+    <value>Uhrzeit der Morgenroutine</value>
+  </data>
+  <data name="MorningRoutineTimeFormat" xml:space="preserve">
+    <value>{0:HH:mm} Uhr</value>
+  </data>
+  <data name="MorningRoutineTryButton" xml:space="preserve">
+    <value>Morgenroutine jetzt ausprobieren</value>
+  </data>
 </root>

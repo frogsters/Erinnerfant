@@ -5,6 +5,7 @@ using Erinnerfant.Services.Apps;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -29,6 +30,7 @@ public sealed class QuickLaunchTests
     private readonly FakeExternalAppLauncher _launcher = new();
     private readonly FakeKioskService _kiosk = new();
     private readonly FakeAdminSession _session = new();
+    private readonly FakeNavigation _navigation = new();
 
     // Settings storage
 
@@ -175,24 +177,111 @@ public sealed class QuickLaunchTests
         Assert.False(vm.ShowDrawerButton);
         Assert.Equal(["Kamera", "WhatsApp"], vm.Apps.Select(a => a.Name));
         var row = Assert.Single(vm.Rows);
-        Assert.Equal("Kamera", row.Left.Name);
-        Assert.Equal("WhatsApp", row.Right!.Name);
+        Assert.Equal(["Kamera", "WhatsApp"], row.Apps.Select(a => a.Name));
+        Assert.Equal(4, row.Columns);
         Assert.True(vm.Apps[1].HasIcon);
         Assert.Equal("K", vm.Apps[0].Initial);
         Assert.Equal("WhatsApp öffnen", vm.Apps[1].AccessibleName);
     }
 
     [Fact]
-    public async Task Dashboard_ShowsAtMostFourTilesAndOffersTheDrawerForTheRest()
+    public async Task Dashboard_ShowsAtMostTwoRowsOfTilesAndOffersTheDrawerForTheRest()
     {
+        _settings.Save(_settings.Current with { TextScale = TextScale.ExtraLarge });
         _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Gallery.PackageName, Phone.PackageName, Radio.PackageName]);
         var vm = CreateDashboard();
 
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(DashboardAppsViewModel.MaxInlineApps, vm.Rows.Sum(r => r.HasRight ? 2 : 1));
-        Assert.Equal(5, vm.DrawerRows.Sum(r => r.HasRight ? 2 : 1));
+        Assert.Equal(4, vm.MaxInlineApps);
+        Assert.Equal(4, vm.Rows.Sum(r => r.Apps.Count));
+        Assert.Equal(2, vm.Rows.Count);
+        Assert.Equal(5, vm.DrawerRows.Sum(r => r.Apps.Count));
+        Assert.Equal(3, vm.DrawerRows.Count);
         Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Theory]
+    [InlineData(TextScale.ExtraSmall, 5)]
+    [InlineData(TextScale.Small, 5)]
+    [InlineData(TextScale.Normal, 4)]
+    [InlineData(TextScale.Large, 3)]
+    [InlineData(TextScale.ExtraLarge, 2)]
+    public async Task Dashboard_UsesTheSameColumnsAsTheContactsForEveryTextSize(TextScale scale, int columns)
+    {
+        _settings.Save(_settings.Current with { TextScale = scale });
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Gallery.PackageName]);
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(ResponsiveGridColumns.Contacts.GetColumns(scale), columns);
+        Assert.Equal(columns, ResponsiveGridColumns.Apps.GetColumns(scale));
+        Assert.All(vm.Rows.Concat(vm.DrawerRows), row => Assert.Equal(columns, row.Columns));
+        Assert.Equal(Math.Ceiling(3d / columns), vm.Rows.Count);
+    }
+
+    [Fact]
+    public async Task Dashboard_FollowsALaterTextSizeChange()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Gallery.PackageName]);
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+        vm.Activate();
+        Assert.Single(vm.Rows);
+
+        _settings.Save(_settings.Current with { TextScale = TextScale.ExtraLarge });
+
+        Assert.Equal(2, vm.Rows.Count);
+        Assert.All(vm.Rows, row => Assert.Equal(2, row.Columns));
+        vm.Deactivate();
+    }
+
+    [Fact]
+    public async Task Dashboard_WithoutChosenApps_HidesTheSectionForEveryoneButAnUnlockedAdmin()
+    {
+        _session.IsAdminUnlocked = false;
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.False(vm.IsSectionVisible);
+        Assert.False(vm.ShowSetupHint);
+
+        _session.IsAdminUnlocked = true;
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.True(vm.ShowSetupHint);
+        Assert.True(vm.IsSectionVisible);
+        Assert.False(vm.IsAvailable);
+        Assert.False(vm.ShowTiles);
+    }
+
+    [Fact]
+    public async Task Dashboard_SetupHint_OpensTheQuickLaunchSettingsAndGoesAwayOnceAppsAreChosen()
+    {
+        _session.IsAdminUnlocked = true;
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        await vm.OpenSettingsCommand.ExecuteAsync(null);
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal([Routes.QuickLaunchSettings], _navigation.Visited);
+        Assert.False(vm.ShowSetupHint);
+        Assert.True(vm.IsSectionVisible);
+        Assert.True(vm.ShowTiles);
+    }
+
+    [Fact]
+    public async Task Dashboard_TappingATile_OpensTheChosenApp()
+    {
+        _quickLaunch.Save([Camera.PackageName]);
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        await vm.Rows[0].Apps[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.Equal([Camera.PackageName], _launcher.Launched);
     }
 
     [Fact]
@@ -459,16 +548,23 @@ public sealed class QuickLaunchTests
     // Markup
 
     [Fact]
-    public void MainPage_ShowsTheAppTilesInRowsOfTwoAndADrawerButton()
+    public void MainPage_ShowsTheAppTilesInUniformColumnGridsLikeTheContactsAndADrawerButton()
     {
         var page = Load("Views", "MainPage.xaml");
 
         var section = Named(page, "AppsSection");
-        Assert.Equal("{Binding Apps.IsAvailable}", (string?)section.Attribute("IsVisible"));
+        Assert.Equal("{Binding Apps.IsSectionVisible}", (string?)section.Attribute("IsVisible"));
         var grid = Named(page, "AppsGrid");
         Assert.Equal("{Binding Apps.Rows}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
         Assert.Equal("{Binding Apps.ShowTiles}", (string?)grid.Attribute("IsVisible"));
-        Assert.Equal(2, grid.Descendants().Count(e => e.Name.LocalName == "AppWidgetTile"));
+        var row = Assert.Single(grid.Descendants(), e => e.Name.LocalName == "UniformColumnGrid");
+        Assert.Equal("{Binding Columns}", (string?)row.Attribute("ColumnCount"));
+        Assert.Equal("{Binding Apps}", (string?)row.Attribute("BindableLayout.ItemsSource"));
+        Assert.Single(row.Descendants(), e => e.Name.LocalName == "AppWidgetTile");
+        Assert.DoesNotContain(row.Descendants(), e => (string?)e.Attribute("Grid.Column") is not null);
+        var hint = Named(page, "AppsSetupHint");
+        Assert.Equal("{Binding Apps.ShowSetupHint}", (string?)hint.Attribute("IsVisible"));
+        Assert.Contains(hint.Descendants(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding Apps.OpenSettingsCommand}");
         var button = Named(page, "AppsDrawerButton");
         Assert.Equal("{Binding Apps.OpenDrawerCommand}", (string?)button.Attribute("Command"));
         Assert.Equal("{Binding Apps.ShowDrawerButton}", (string?)button.Attribute("IsVisible"));
@@ -482,19 +578,36 @@ public sealed class QuickLaunchTests
         var drawer = Named(page, "AppDrawer");
         Assert.Equal("{Binding Apps.IsDrawerOpen}", (string?)drawer.Attribute("IsVisible"));
         Assert.Equal("{StaticResource OverlayScrim}", (string?)drawer.Attribute("BackgroundColor"));
-        Assert.Equal("{Binding Apps.DrawerRows}", (string?)Named(page, "AppDrawerGrid").Attribute("BindableLayout.ItemsSource"));
+        var drawerGrid = Named(page, "AppDrawerGrid");
+        Assert.Equal("{Binding Apps.DrawerRows}", (string?)drawerGrid.Attribute("BindableLayout.ItemsSource"));
+        Assert.Equal("{Binding Columns}", (string?)Assert.Single(drawerGrid.Descendants(), e => e.Name.LocalName == "UniformColumnGrid").Attribute("ColumnCount"));
         Assert.Contains(drawer.Descendants(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding Apps.CloseDrawerCommand}");
     }
 
     [Fact]
-    public void AppTile_HasATouchTargetOfAtLeast56Dp()
+    public void AppTile_HasATouchTargetOfAtLeast56DpAndANameCutWithAnEllipsisAtTheColumnWidth()
     {
         var tile = Load("Controls", "AppWidgetTile.xaml");
 
-        var border = tile.Descendants().Single(e => e.Name.LocalName == "Border");
-        Assert.Equal("{StaticResource ButtonMinHeight}", (string?)border.Attribute("MinimumHeightRequest"));
-        Assert.Contains(border.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding OpenCommand}");
+        var stack = tile.Descendants().Single(e => e.Name.LocalName == "VerticalStackLayout" && (string?)e.Attribute("MinimumHeightRequest") is not null);
+        Assert.Equal("{StaticResource ButtonMinHeight}", (string?)stack.Attribute("MinimumHeightRequest"));
+        Assert.Equal("{Binding AccessibleName}", (string?)stack.Attribute("SemanticProperties.Description"));
+        Assert.Contains(stack.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding OpenCommand}");
         Assert.Contains(tile.Descendants(), e => e.Name.LocalName == "Image");
+        var name = Assert.Single(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Name}");
+        Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
+        Assert.Equal("2", (string?)name.Attribute("MaxLines"));
+        Assert.Equal("Fill", (string?)name.Attribute("HorizontalOptions"));
+    }
+
+    [Fact]
+    public void AppTile_SizesItsIconFromTheColumnWidthLikeTheContactAvatars()
+    {
+        var code = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind/Controls/AppWidgetTile.xaml.cs"));
+
+        Assert.Contains("ContactTileMetrics.ForColumnWidth(Width)", code, StringComparison.Ordinal);
+        Assert.Contains("IconArea.WidthRequest", code, StringComparison.Ordinal);
+        Assert.Contains(Load("Controls", "AppWidgetTile.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "IconArea");
     }
 
     [Fact]
@@ -531,7 +644,7 @@ public sealed class QuickLaunchTests
         new(platform, kiosk, NullLogger<ExternalAppLauncher>.Instance);
 
     private DashboardAppsViewModel CreateDashboard() =>
-        new(_quickLaunch, _settings, _catalog, _launcher, _kiosk, NullLogger<DashboardAppsViewModel>.Instance);
+        new(_quickLaunch, _settings, _catalog, _launcher, _kiosk, _navigation, _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
 
     private QuickLaunchSettingsViewModel CreateSettings() =>
         new(_quickLaunch, _catalog, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);

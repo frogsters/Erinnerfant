@@ -9,6 +9,7 @@ public readonly record struct ContactTileSize(double AvatarSize, double AreaWidt
 /// <summary>
 /// Sizes the contact tiles of the start page grid so that avatar and badge always fit into their column: full size in
 /// wide columns (two to three per row), a smaller avatar and badge in the narrow columns of four or five per row.
+/// The quick-launch app tiles (issue #38) size their icons with the same measures.
 /// </summary>
 public static class ContactTileMetrics
 {

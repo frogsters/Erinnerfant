@@ -12,36 +12,39 @@
     </ContentView.Resources>
 
     <!--
-        Quick-launch app tile of the start page and the app drawer (issue #38): the app icon, or its first letter, above
-        the app name; a tap starts the app.
+        Quick-launch app tile of the start page and the app drawer (issue #38), laid out like the contact tiles (issue #41):
+        the app icon, or its first letter, directly on the page background with the name beneath, cut with an ellipsis
+        at the column width; a tap starts the app. The icon shrinks in the narrow columns of four or five tiles per row
+        (see ContactTileMetrics).
     -->
     <ContentView.Content>
-        <Border Style="{StaticResource DashboardTileBorder}"
-                MinimumHeightRequest="{StaticResource ButtonMinHeight}"
-                SemanticProperties.Description="{Binding AccessibleName}"
-                SemanticProperties.Hint="{x:Static strings:AppResources.DashboardAppsDrawerHint}">
-            <Border.GestureRecognizers>
+        <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
+                             Padding="0,4"
+                             HorizontalOptions="Fill"
+                             MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                             SemanticProperties.Description="{Binding AccessibleName}"
+                             SemanticProperties.Hint="{x:Static strings:AppResources.DashboardAppsDrawerHint}">
+            <VerticalStackLayout.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding OpenCommand}" />
-            </Border.GestureRecognizers>
-            <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
-                                 HorizontalOptions="Center"
-                                 VerticalOptions="Center">
-                <Grid WidthRequest="56"
-                      HeightRequest="56"
-                      HorizontalOptions="Center">
-                    <Image Source="{Binding IconPath, Converter={StaticResource AppIconSource}}"
-                           Aspect="AspectFit"
-                           IsVisible="{Binding HasIcon}" />
-                    <Label Style="{StaticResource DashboardInitialsLabel}"
-                           Text="{Binding Initial}"
-                           IsVisible="{Binding ShowsInitial}" />
-                </Grid>
-                <Label Style="{StaticResource CardTitleLabel}"
-                       Text="{Binding Name}"
-                       HorizontalTextAlignment="Center"
-                       MaxLines="2"
-                       LineBreakMode="TailTruncation" />
-            </VerticalStackLayout>
-        </Border>
+            </VerticalStackLayout.GestureRecognizers>
+            <Grid x:Name="IconArea"
+                  WidthRequest="{StaticResource DashboardContactGridAvatarSize}"
+                  HeightRequest="{StaticResource DashboardContactGridAvatarSize}"
+                  HorizontalOptions="Center">
+                <Image Source="{Binding IconPath, Converter={StaticResource AppIconSource}}"
+                       Aspect="AspectFit"
+                       IsVisible="{Binding HasIcon}" />
+                <Label Style="{StaticResource DashboardInitialsLabel}"
+                       Text="{Binding Initial}"
+                       IsVisible="{Binding ShowsInitial}" />
+            </Grid>
+            <Label Style="{StaticResource CardTitleLabel}"
+                   HorizontalOptions="Fill"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Start"
+                   Text="{Binding Name}"
+                   MaxLines="2"
+                   LineBreakMode="TailTruncation" />
+        </VerticalStackLayout>
     </ContentView.Content>
 </ContentView>

@@ -8769,6 +8769,24 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Noch keine Apps gewählt. Wähle die Apps aus, die hier zum Öffnen erscheinen sollen..
+        /// </summary>
+        public static string DashboardAppsSetupHint {
+            get {
+                return ResourceManager.GetString("DashboardAppsSetupHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Apps auswählen.
+        /// </summary>
+        public static string DashboardAppsSetupButton {
+            get {
+                return ResourceManager.GetString("DashboardAppsSetupButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to {0} öffnen.
         /// </summary>
         public static string DashboardAppOpenFormat {

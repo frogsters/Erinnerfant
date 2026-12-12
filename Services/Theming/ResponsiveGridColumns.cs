@@ -38,4 +38,10 @@ public static class ResponsiveGridColumns
     /// large and two for very large text. Smaller text never gets fewer columns than larger text.
     /// </summary>
     public static GridColumnProfile Contacts { get; } = new(ExtraSmall: 5, Small: 5, Normal: 4, Large: 3, ExtraLarge: 2);
+
+    /// <summary>
+    /// Quick-launch app tiles on the start page (issue #38): exactly the grid rhythm of the contacts, so both sections
+    /// line up row by row at every text size.
+    /// </summary>
+    public static GridColumnProfile Apps => Contacts;
 }

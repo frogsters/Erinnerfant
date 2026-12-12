@@ -625,13 +625,15 @@
                 </VerticalStackLayout>
 
                 <!--
-                    Quick-launch apps (issue #38): the apps chosen by the admin as tiles of two. The simple view shows one
-                    large "Apps öffnen" button instead; in the kiosk mode the button is always offered, so every chosen
-                    app stays reachable without the system app drawer.
+                    Quick-launch apps (issue #38): the apps chosen by the admin as tiles in the columns of the text size, exactly
+                    like the contacts (issue #41). The simple view shows one large "Apps öffnen" button instead; in the
+                    kiosk mode the button is always offered, so every chosen app stays reachable without the system app
+                    drawer. While no app is chosen the section stays hidden, except for an unlocked admin, who gets a
+                    hint with a button to the choice.
                 -->
                 <VerticalStackLayout x:Name="AppsSection"
                                      Spacing="{DynamicResource SpacingSM}"
-                                     IsVisible="{Binding Apps.IsAvailable}">
+                                     IsVisible="{Binding Apps.IsSectionVisible}">
                     <Label Style="{StaticResource DashboardSectionTitleLabel}"
                            SemanticProperties.HeadingLevel="Level2"
                            Text="{x:Static strings:AppResources.DashboardAppsTitle}" />
@@ -642,20 +644,30 @@
                            Style="{StaticResource SecondaryLabel}"
                            Text="{Binding Apps.Notice}"
                            IsVisible="{Binding Apps.HasNotice}" />
+                    <VerticalStackLayout x:Name="AppsSetupHint"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         IsVisible="{Binding Apps.ShowSetupHint}">
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.DashboardAppsSetupHint}" />
+                        <Button Text="{x:Static strings:AppResources.DashboardAppsSetupButton}"
+                                MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                Command="{Binding Apps.OpenSettingsCommand}" />
+                    </VerticalStackLayout>
                     <VerticalStackLayout x:Name="AppsGrid"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Apps.ShowTiles}"
                                          BindableLayout.ItemsSource="{Binding Apps.Rows}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:AppWidgetRow">
-                                <Grid ColumnDefinitions="*,*"
-                                      ColumnSpacing="{DynamicResource SpacingSM}">
-                                    <controls:AppWidgetTile BindingContext="{Binding Left}" />
-                                    <ContentView Grid.Column="1"
-                                                 IsVisible="{Binding HasRight}">
-                                        <controls:AppWidgetTile BindingContext="{Binding Right}" />
-                                    </ContentView>
-                                </Grid>
+                                <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                            ColumnSpacing="{DynamicResource SpacingS}"
+                                                            BindableLayout.ItemsSource="{Binding Apps}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:DashboardAppTileViewModel">
+                                            <controls:AppWidgetTile />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </controls:UniformColumnGrid>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
@@ -799,7 +811,7 @@
         </Grid>
 
         <!--
-            App drawer of the start page (issue #38): every chosen app as large tiles of two over a dimmed backdrop, so
+            App drawer of the start page (issue #38): every chosen app as tiles in the same columns as the start page over a dimmed backdrop, so
             the apps stay reachable in the simple view and in the kiosk mode without the system app drawer.
         -->
         <Grid x:Name="AppDrawer"
@@ -836,14 +848,15 @@
                                              BindableLayout.ItemsSource="{Binding Apps.DrawerRows}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:AppWidgetRow">
-                                    <Grid ColumnDefinitions="*,*"
-                                          ColumnSpacing="{DynamicResource SpacingSM}">
-                                        <controls:AppWidgetTile BindingContext="{Binding Left}" />
-                                        <ContentView Grid.Column="1"
-                                                     IsVisible="{Binding HasRight}">
-                                            <controls:AppWidgetTile BindingContext="{Binding Right}" />
-                                        </ContentView>
-                                    </Grid>
+                                    <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                                ColumnSpacing="{DynamicResource SpacingS}"
+                                                                BindableLayout.ItemsSource="{Binding Apps}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:DashboardAppTileViewModel">
+                                                <controls:AppWidgetTile />
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </controls:UniformColumnGrid>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>

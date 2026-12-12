@@ -39,6 +39,15 @@ public sealed class PlaceWidgetRow(PlaceTileViewModel left, PlaceTileViewModel? 
 public sealed class ListWidgetRow(DashboardListWidgetViewModel left, DashboardListWidgetViewModel? right)
     : DashboardWidgetRow<DashboardListWidgetViewModel>(left, right);
 
-/// <summary>A grid row of quick-launch app tiles (issue #38).</summary>
-public sealed class AppWidgetRow(DashboardAppTileViewModel left, DashboardAppTileViewModel? right)
-    : DashboardWidgetRow<DashboardAppTileViewModel>(left, right);
+/// <summary>
+/// A grid row of quick-launch app tiles (issue #38): up to <see cref="Columns"/> tiles side by side. The last row may
+/// hold fewer tiles; it keeps the column count so that its tiles have the same width as the rows above.
+/// </summary>
+public sealed class AppWidgetRow(IReadOnlyList<DashboardAppTileViewModel> apps, int columns)
+{
+    /// <summary>Gets the app tiles of the row from left to right.</summary>
+    public IReadOnlyList<DashboardAppTileViewModel> Apps { get; } = apps;
+
+    /// <summary>Gets the number of equal-width columns of the row, which follows the text size.</summary>
+    public int Columns { get; } = Math.Max(1, columns);
+}

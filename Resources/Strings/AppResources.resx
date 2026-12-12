@@ -2945,6 +2945,12 @@
   <data name="DashboardAppsDrawerClose" xml:space="preserve">
     <value>Schließen</value>
   </data>
+  <data name="DashboardAppsSetupHint" xml:space="preserve">
+    <value>Noch keine Apps gewählt. Wähle die Apps aus, die hier zum Öffnen erscheinen sollen.</value>
+  </data>
+  <data name="DashboardAppsSetupButton" xml:space="preserve">
+    <value>Apps auswählen</value>
+  </data>
   <data name="DashboardAppOpenFormat" xml:space="preserve">
     <value>{0} öffnen</value>
   </data>

@@ -46,6 +46,7 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - „Im Kioskmodus starten“: Bildschirmfixierung („App anheften“) beim App-Start, damit die App nicht versehentlich verlassen wird; höchstens eine Nachfrage pro Sitzung, „Kioskmodus jetzt starten/beenden“ in den Einstellungen
    - Anrufe, Hilfe-Anrufe und Wegbeschreibungen lösen die Fixierung kurz und bieten sie bei der Rückkehr wieder an
    - „Als Startbildschirm (Launcher) erlauben“: Erinnerfant als Home-App eines fest eingerichteten Senioren-Handys; erst nach dem Einschalten bietet Android die App als Startbildschirm an („Standard-Startbildschirm wählen“)
+   - Schnellstart-Apps (#38): vom Betreuer gewählte Apps (z. B. WhatsApp) in fester Reihenfolge als Kacheln auf der Startseite und im App-Fach „Apps öffnen“ – auch in der einfachen Darstellung und im Kioskmodus erreichbar
 
 7. **Elefant-Tamagotchi** (Gamification, standardmäßig an, nur in der normalen Ansicht)
    - Der Erinnerfant lebt im Kopfbereich der Startseite: Himmel mit Wiese oder Wüste, das Wetter rückt neben die Uhrzeit, der Elefant steht rechts

@@ -284,7 +284,7 @@ Two tiers keep the daily use by the senior apart from the administration by fami
 
 | | User tier (senior) | Admin tier (caregiver) |
 |---|---|---|
-| Sees | Start (Hilfe-Knopf, Tagebuch-Widget), Tagebuch, Protokoll, Termine, Listen, Anrufe | additionally Einstellungen with the tiles Darstellung, Startseite, PIN & Personen, Notfall (Hilfe-Knopf), Kontakte, Orte, Hinweise, Funktionen, Kioskmodus, Einrichtung |
+| Sees | Start (Hilfe-Knopf, Tagebuch-Widget), Tagebuch, Protokoll, Termine, Listen, Anrufe | additionally Einstellungen with the tiles Darstellung, Startseite, PIN & Personen, Notfall (Hilfe-Knopf), Kontakte, Orte, Hinweise, Funktionen, Kioskmodus, Schnellstart, Einrichtung |
 | Unlock | none, or optional app lock: fingerprint/face first, user PIN as fallback | admin PIN only – **never** biometrics |
 | Entry | – | "Betreuer-Zugang" at the bottom of the menu; on first use it guides through creating the admin PIN |
 | Locked again | – | "Betreuer-Modus beenden", or automatically when the app goes to the background |
@@ -356,6 +356,16 @@ Optional kiosk mode for a dedicated senior phone ([#30](https://github.com/frogs
 - **Als Startbildschirm (Launcher) erlauben** (`settings.enableHomeLauncher`): `AndroidManifest.xml` declares `.KioskLauncherAlias`, an `activity-alias` of `MainActivity` with `MAIN` + `HOME` + `DEFAULT`, `android:enabled="false"` and `android:exported="true"`. Normal installs therefore never see the "choose home app" picker. The setting enables or disables the alias with `PackageManager.SetComponentEnabledSetting` (and re-aligns it on start); **Standard-Startbildschirm wählen** opens `Settings.ActionHomeSettings`. When the setting is turned off, Android returns to the previous launcher.
 - `MainActivity` has the fixed Java name `at.erinnerfant.app.MainActivity` (the alias target) and `LaunchMode.SingleTask`, so the home button returns to the running instance instead of creating a second one. Changing the Java name in 1.10.0 may remove an existing home screen icon once; add it again from the app drawer.
 - Layering: `IKioskService`/`KioskService` (session rules, unit-tested) on `IKioskPlatform` (`AndroidKioskPlatform`, `UnsupportedKioskPlatform` elsewhere).
+
+### Quick-Launch Apps
+
+Tiles for other apps such as WhatsApp, Telefon or Kamera on the start page ([#38](https://github.com/frogsters/Erinnerfant/issues/38)), usable in the kiosk mode.
+
+- **Admin configuration** (settings tile **Schnellstart**, `QuickLaunchSettingsPage`, admin route, fixed "Sehr klein" size of #23): every launchable app of the device with icon and a switch (search field from nine apps on); the chosen apps are listed in their start page order with ↑/↓ buttons (48 dp) and a remove button. Newly chosen apps join at the end. An app uninstalled meanwhile stays listed as "Nicht mehr installiert – bitte entfernen". The ordered package names are stored in the preference `quickLaunch.packages` (`IQuickLaunchAppSettingsService`); no database change.
+- **Start page** (`DashboardAppsViewModel`, section **Meine Apps** after the open lists): the first four chosen apps as tiles of two (icon or first letter plus name, ≥ 56 dp); uninstalled apps are left out silently; without a choice the section is hidden. **Apps öffnen** opens the **app drawer**, an overlay with every chosen app as large tiles of two and **Schließen** (back closes it too). The button appears in the simple view (which shows only the button instead of tiles), in the kiosk mode (pinned or default home app, where the system app drawer is out of reach) and with more than four apps.
+- **Launching** (`IExternalAppLauncher`/`ExternalAppLauncher` on `IExternalAppPlatform`): `PackageManager.GetLaunchIntentForPackage` with `NewTask`. Results: `Launched`, `NotInstalled` (the section reloads and explains calmly), `BlockedByScreenPinning`, `Failed` – never a crash.
+- **Kiosk behavior (Android):** as home launcher, apps start directly and the home button returns to Erinnerfant. While the screen is pinned, Android refuses to start other apps (lock task violation, without feedback to the app), so the pinning is ended first (`IKioskService.PrepareForExternalApp`) and offered again when Erinnerfant resumes. If it cannot be ended (e.g. pinned from the system overview), the start page explains how to unpin (hold Back and Recents) instead of failing silently. In a device-owner lock task mode only apps the policy allows (`DevicePolicyManager.IsLockTaskPermitted`) start.
+- **Package visibility:** `AndroidManifest.xml` declares a `<queries>` intent for `MAIN` + `LAUNCHER`, so `QueryIntentActivities` sees launcher apps on Android 11+ without `QUERY_ALL_PACKAGES` (Play-Store friendly). `AndroidInstalledAppCatalog` draws the app icons into PNGs under the cache folder (`app-icons/`), refreshed once per process.
 
 ## Feature Flags
 

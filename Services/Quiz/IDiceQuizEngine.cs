@@ -1,0 +1,35 @@
+using Erinnerfant.Models.Quiz;
+using Erinnerfant.Services.Matching;
+
+namespace Erinnerfant.Services.Quiz;
+
+/// <summary>
+/// The engine of the "Würfel-Quiz" (issue #35): deals rounds with due profile questions and everyday questions, evaluates
+/// every answer with the central <see cref="IMatchingService"/>, keeps profile answers of the main user only and
+/// records the silent profile stability and distraction resistance.
+/// </summary>
+public interface IDiceQuizEngine
+{
+    /// <summary>Deals a new round.</summary>
+    /// <param name="level">The level, from 1 to <see cref="DiceQuizLevelCatalog.MaxLevel"/>.</param>
+    /// <param name="mode">The stimulus mode.</param>
+    /// <param name="player">Who plays; guests only get everyday questions.</param>
+    /// <param name="cancellationToken">Token to cancel the operation.</param>
+    Task<DiceQuizRound> CreateRoundAsync(int level, DiceQuizMode mode, PlayerKind player, CancellationToken cancellationToken = default);
+
+    /// <summary>Restores a kept round.</summary>
+    /// <exception cref="FormatException">The kept game is damaged.</exception>
+    DiceQuizRound Restore(GameSession session);
+
+    /// <summary>Answers the current intermediate question and moves on; <c>null</c> skips it.</summary>
+    Task<DiceQuizAnswerFeedback> AnswerQuestionAsync(DiceQuizRound round, string? input, PlayerKind player, CancellationToken cancellationToken = default);
+
+    /// <summary>Evaluates the answer to the core question.</summary>
+    Task<ListMatchResult> EvaluateRecallAsync(DiceQuizRound round, string? input, CancellationToken cancellationToken = default);
+
+    /// <summary>Records the silent round measures; guests are never recorded.</summary>
+    Task CompleteRoundAsync(DiceQuizRound round, PlayerKind player, ListMatchResult recall, CancellationToken cancellationToken = default);
+
+    /// <summary>Gets the silent measures of the main user.</summary>
+    Task<DiceQuizInsights> GetInsightsAsync(CancellationToken cancellationToken = default);
+}

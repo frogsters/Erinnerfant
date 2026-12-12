@@ -7409,5 +7409,536 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Würfel-Quiz.
+        /// </summary>
+        public static string DiceQuizTitle {
+            get {
+                return ResourceManager.GetString("DiceQuizTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Würfel-Quiz.
+        /// </summary>
+        public static string GamesDiceQuizTitle {
+            get {
+                return ResourceManager.GetString("GamesDiceQuizTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Merk dir den Wurf – auch nach ein paar Zwischenfragen..
+        /// </summary>
+        public static string GamesDiceQuizSubtitle {
+            get {
+                return ResourceManager.GetString("GamesDiceQuizSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Würfel-Quiz, Stufe {0}: Frage {1} von {2}..
+        /// </summary>
+        public static string OpenGameDiceQuizFormat {
+            get {
+                return ResourceManager.GetString("OpenGameDiceQuizFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das gemerkte Würfel-Quiz ließ sich nicht öffnen. Wir starten eine neue Runde..
+        /// </summary>
+        public static string DiceQuizRestoreFailed {
+            get {
+                return ResourceManager.GetString("DiceQuizRestoreFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}: {1}.
+        /// </summary>
+        public static string DiceQuizBriefingHeadlineFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizBriefingHeadlineFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was möchtest du dir merken?.
+        /// </summary>
+        public static string DiceQuizModeTitle {
+            get {
+                return ResourceManager.GetString("DiceQuizModeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Würfel.
+        /// </summary>
+        public static string DiceQuizModeDice {
+            get {
+                return ResourceManager.GetString("DiceQuizModeDice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bilder.
+        /// </summary>
+        public static string DiceQuizModeSymbols {
+            get {
+                return ResourceManager.GetString("DiceQuizModeSymbols", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Farben.
+        /// </summary>
+        public static string DiceQuizModeColors {
+            get {
+                return ResourceManager.GetString("DiceQuizModeColors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zahlen.
+        /// </summary>
+        public static string DiceQuizModeNumbers {
+            get {
+                return ResourceManager.GetString("DiceQuizModeNumbers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wörter.
+        /// </summary>
+        public static string DiceQuizModeWords {
+            get {
+                return ResourceManager.GetString("DiceQuizModeWords", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tierstimmen.
+        /// </summary>
+        public static string DiceQuizModeSounds {
+            get {
+                return ResourceManager.GetString("DiceQuizModeSounds", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein Würfel wird gewürfelt. Merk dir die Augenzahl..
+        /// </summary>
+        public static string DiceQuizWhatDiceOne {
+            get {
+                return ResourceManager.GetString("DiceQuizWhatDiceOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Würfel werden gewürfelt. Merk dir alle Augenzahlen..
+        /// </summary>
+        public static string DiceQuizWhatDiceFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizWhatDiceFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du siehst {0} Bilder. Merk sie dir gut..
+        /// </summary>
+        public static string DiceQuizWhatSymbolsFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizWhatSymbolsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du siehst {0} Farben. Merk sie dir gut..
+        /// </summary>
+        public static string DiceQuizWhatColorsFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizWhatColorsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du siehst eine Zahl mit {0} Ziffern. Merk sie dir der Reihe nach..
+        /// </summary>
+        public static string DiceQuizWhatNumbersFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizWhatNumbersFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du siehst {0} Wörter. Merk sie dir gut..
+        /// </summary>
+        public static string DiceQuizWhatWordsFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizWhatWordsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du hörst {0} Tierstimmen. Merk dir, welche Tiere es waren..
+        /// </summary>
+        public static string DiceQuizWhatSoundsFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizWhatSoundsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Danach kommen {0} kleine Zwischenfragen..
+        /// </summary>
+        public static string DiceQuizBriefingQuestionsFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizBriefingQuestionsFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zum Schluss fragen wir, was du dir gemerkt hast..
+        /// </summary>
+        public static string DiceQuizBriefingRecall {
+            get {
+                return ResourceManager.GetString("DiceQuizBriefingRecall", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schau genau hin und merk es dir. Tippe auf „Weiter“, wenn du bereit bist..
+        /// </summary>
+        public static string DiceQuizMemorizePrompt {
+            get {
+                return ResourceManager.GetString("DiceQuizMemorizePrompt", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to noch {0} s.
+        /// </summary>
+        public static string DiceQuizSecondsLeftFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizSecondsLeftFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiter.
+        /// </summary>
+        public static string DiceQuizContinueButton {
+            get {
+                return ResourceManager.GetString("DiceQuizContinueButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal anhören.
+        /// </summary>
+        public static string DiceQuizReplayButton {
+            get {
+                return ResourceManager.GetString("DiceQuizReplayButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Text anzeigen.
+        /// </summary>
+        public static string DiceQuizShowCaptionButton {
+            get {
+                return ResourceManager.GetString("DiceQuizShowCaptionButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Dinge zum Merken.
+        /// </summary>
+        public static string DiceQuizItemsDescription {
+            get {
+                return ResourceManager.GetString("DiceQuizItemsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zwischenfrage {0} von {1}.
+        /// </summary>
+        public static string DiceQuizQuestionProgressFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizQuestionProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf eine Antwort, sprich oder schreib sie..
+        /// </summary>
+        public static string DiceQuizQuestionHint {
+            get {
+                return ResourceManager.GetString("DiceQuizQuestionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erzähl ruhig in eigenen Worten. Du kannst die Frage auch überspringen..
+        /// </summary>
+        public static string DiceQuizProfileHint {
+            get {
+                return ResourceManager.GetString("DiceQuizProfileHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Kernfrage.
+        /// </summary>
+        public static string DiceQuizRecallHeadline {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallHeadline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe die Antworten an, sprich oder schreib sie, und tippe dann auf „Antworten“..
+        /// </summary>
+        public static string DiceQuizRecallHint {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Augenzahl hast du gewürfelt?.
+        /// </summary>
+        public static string DiceQuizRecallDiceOne {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallDiceOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Augenzahlen hast du gewürfelt?.
+        /// </summary>
+        public static string DiceQuizRecallDiceMany {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallDiceMany", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Bilder hast du gesehen?.
+        /// </summary>
+        public static string DiceQuizRecallSymbols {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallSymbols", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Farben hast du gesehen?.
+        /// </summary>
+        public static string DiceQuizRecallColors {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallColors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie lautete die Zahl?.
+        /// </summary>
+        public static string DiceQuizRecallNumbers {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallNumbers", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Wörter hast du gesehen?.
+        /// </summary>
+        public static string DiceQuizRecallWords {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallWords", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Tiere hast du gehört?.
+        /// </summary>
+        public static string DiceQuizRecallSounds {
+            get {
+                return ResourceManager.GetString("DiceQuizRecallSounds", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deine Antwort.
+        /// </summary>
+        public static string DiceQuizAnswerPlaceholder {
+            get {
+                return ResourceManager.GetString("DiceQuizAnswerPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Antworten.
+        /// </summary>
+        public static string DiceQuizSubmitButton {
+            get {
+                return ResourceManager.GetString("DiceQuizSubmitButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Überspringen.
+        /// </summary>
+        public static string DiceQuizSkipButton {
+            get {
+                return ResourceManager.GetString("DiceQuizSkipButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string DiceQuizClearButton {
+            get {
+                return ResourceManager.GetString("DiceQuizClearButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte tippe, sprich oder schreib zuerst eine Antwort..
+        /// </summary>
+        public static string DiceQuizEnterAnswer {
+            get {
+                return ResourceManager.GetString("DiceQuizEnterAnswer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Antwort habe ich leider nicht erkannt. Sie zählt diesmal nicht – das ist nicht schlimm..
+        /// </summary>
+        public static string DiceQuizNotRecognized {
+            get {
+                return ResourceManager.GetString("DiceQuizNotRecognized", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das habe ich leider nicht erkannt.
+        /// </summary>
+        public static string DiceQuizNotRecognizedTitle {
+            get {
+                return ResourceManager.GetString("DiceQuizNotRecognizedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deine Antwort zählt diesmal nicht. Gemerkt werden sollte: {0}. Beim nächsten Mal klappt es bestimmt!.
+        /// </summary>
+        public static string DiceQuizNotRecognizedResultFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizNotRecognizedResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Richtig!.
+        /// </summary>
+        public static string DiceQuizFeedbackRight {
+            get {
+                return ResourceManager.GetString("DiceQuizFeedbackRight", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fast – richtig wäre „{0}“..
+        /// </summary>
+        public static string DiceQuizFeedbackWrongFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizFeedbackWrongFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Danke!.
+        /// </summary>
+        public static string DiceQuizFeedbackThanks {
+            get {
+                return ResourceManager.GetString("DiceQuizFeedbackThanks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Problem, weiter geht’s..
+        /// </summary>
+        public static string DiceQuizFeedbackSkipped {
+            get {
+                return ResourceManager.GetString("DiceQuizFeedbackSkipped", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wunderbar, alles richtig gemerkt!.
+        /// </summary>
+        public static string DiceQuizPraiseGreat {
+            get {
+                return ResourceManager.GetString("DiceQuizPraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gemacht!.
+        /// </summary>
+        public static string DiceQuizPraiseGood {
+            get {
+                return ResourceManager.GetString("DiceQuizPraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schön, dass du mitgemacht hast!.
+        /// </summary>
+        public static string DiceQuizPraiseDone {
+            get {
+                return ResourceManager.GetString("DiceQuizPraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte – {1} von {2} richtig erinnert. Gemerkt werden sollte: {3}..
+        /// </summary>
+        public static string DiceQuizResultFormat {
+            get {
+                return ResourceManager.GetString("DiceQuizResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Stufe.
+        /// </summary>
+        public static string DiceQuizNextLevelButton {
+            get {
+                return ResourceManager.GetString("DiceQuizNextLevelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal spielen.
+        /// </summary>
+        public static string DiceQuizPlayAgainButton {
+            get {
+                return ResourceManager.GetString("DiceQuizPlayAgainButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zu den Spielen.
+        /// </summary>
+        public static string DiceQuizBackButton {
+            get {
+                return ResourceManager.GetString("DiceQuizBackButton", resourceCulture);
+            }
+        }
+
     }
 }

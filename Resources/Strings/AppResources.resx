@@ -2492,4 +2492,181 @@
   <data name="OpenGameFindHugoFormat" xml:space="preserve">
     <value>Finde Hugo, Stufe {0}: {1} von {2} Karten gefunden.</value>
   </data>
+  <data name="DiceQuizTitle" xml:space="preserve">
+    <value>Würfel-Quiz</value>
+  </data>
+  <data name="GamesDiceQuizTitle" xml:space="preserve">
+    <value>Würfel-Quiz</value>
+  </data>
+  <data name="GamesDiceQuizSubtitle" xml:space="preserve">
+    <value>Merk dir den Wurf – auch nach ein paar Zwischenfragen.</value>
+  </data>
+  <data name="OpenGameDiceQuizFormat" xml:space="preserve">
+    <value>Würfel-Quiz, Stufe {0}: Frage {1} von {2}.</value>
+  </data>
+  <data name="DiceQuizRestoreFailed" xml:space="preserve">
+    <value>Das gemerkte Würfel-Quiz ließ sich nicht öffnen. Wir starten eine neue Runde.</value>
+  </data>
+  <data name="DiceQuizBriefingHeadlineFormat" xml:space="preserve">
+    <value>Stufe {0}: {1}</value>
+  </data>
+  <data name="DiceQuizModeTitle" xml:space="preserve">
+    <value>Was möchtest du dir merken?</value>
+  </data>
+  <data name="DiceQuizModeDice" xml:space="preserve">
+    <value>Würfel</value>
+  </data>
+  <data name="DiceQuizModeSymbols" xml:space="preserve">
+    <value>Bilder</value>
+  </data>
+  <data name="DiceQuizModeColors" xml:space="preserve">
+    <value>Farben</value>
+  </data>
+  <data name="DiceQuizModeNumbers" xml:space="preserve">
+    <value>Zahlen</value>
+  </data>
+  <data name="DiceQuizModeWords" xml:space="preserve">
+    <value>Wörter</value>
+  </data>
+  <data name="DiceQuizModeSounds" xml:space="preserve">
+    <value>Tierstimmen</value>
+  </data>
+  <data name="DiceQuizWhatDiceOne" xml:space="preserve">
+    <value>Ein Würfel wird gewürfelt. Merk dir die Augenzahl.</value>
+  </data>
+  <data name="DiceQuizWhatDiceFormat" xml:space="preserve">
+    <value>{0} Würfel werden gewürfelt. Merk dir alle Augenzahlen.</value>
+  </data>
+  <data name="DiceQuizWhatSymbolsFormat" xml:space="preserve">
+    <value>Du siehst {0} Bilder. Merk sie dir gut.</value>
+  </data>
+  <data name="DiceQuizWhatColorsFormat" xml:space="preserve">
+    <value>Du siehst {0} Farben. Merk sie dir gut.</value>
+  </data>
+  <data name="DiceQuizWhatNumbersFormat" xml:space="preserve">
+    <value>Du siehst eine Zahl mit {0} Ziffern. Merk sie dir der Reihe nach.</value>
+  </data>
+  <data name="DiceQuizWhatWordsFormat" xml:space="preserve">
+    <value>Du siehst {0} Wörter. Merk sie dir gut.</value>
+  </data>
+  <data name="DiceQuizWhatSoundsFormat" xml:space="preserve">
+    <value>Du hörst {0} Tierstimmen. Merk dir, welche Tiere es waren.</value>
+  </data>
+  <data name="DiceQuizBriefingQuestionsFormat" xml:space="preserve">
+    <value>Danach kommen {0} kleine Zwischenfragen.</value>
+  </data>
+  <data name="DiceQuizBriefingRecall" xml:space="preserve">
+    <value>Zum Schluss fragen wir, was du dir gemerkt hast.</value>
+  </data>
+  <data name="DiceQuizMemorizePrompt" xml:space="preserve">
+    <value>Schau genau hin und merk es dir. Tippe auf „Weiter“, wenn du bereit bist.</value>
+  </data>
+  <data name="DiceQuizSecondsLeftFormat" xml:space="preserve">
+    <value>noch {0} s</value>
+  </data>
+  <data name="DiceQuizContinueButton" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="DiceQuizReplayButton" xml:space="preserve">
+    <value>Nochmal anhören</value>
+  </data>
+  <data name="DiceQuizShowCaptionButton" xml:space="preserve">
+    <value>Text anzeigen</value>
+  </data>
+  <data name="DiceQuizItemsDescription" xml:space="preserve">
+    <value>Die Dinge zum Merken</value>
+  </data>
+  <data name="DiceQuizQuestionProgressFormat" xml:space="preserve">
+    <value>Zwischenfrage {0} von {1}</value>
+  </data>
+  <data name="DiceQuizQuestionHint" xml:space="preserve">
+    <value>Tippe auf eine Antwort, sprich oder schreib sie.</value>
+  </data>
+  <data name="DiceQuizProfileHint" xml:space="preserve">
+    <value>Erzähl ruhig in eigenen Worten. Du kannst die Frage auch überspringen.</value>
+  </data>
+  <data name="DiceQuizRecallHeadline" xml:space="preserve">
+    <value>Die Kernfrage</value>
+  </data>
+  <data name="DiceQuizRecallHint" xml:space="preserve">
+    <value>Tippe die Antworten an, sprich oder schreib sie, und tippe dann auf „Antworten“.</value>
+  </data>
+  <data name="DiceQuizRecallDiceOne" xml:space="preserve">
+    <value>Welche Augenzahl hast du gewürfelt?</value>
+  </data>
+  <data name="DiceQuizRecallDiceMany" xml:space="preserve">
+    <value>Welche Augenzahlen hast du gewürfelt?</value>
+  </data>
+  <data name="DiceQuizRecallSymbols" xml:space="preserve">
+    <value>Welche Bilder hast du gesehen?</value>
+  </data>
+  <data name="DiceQuizRecallColors" xml:space="preserve">
+    <value>Welche Farben hast du gesehen?</value>
+  </data>
+  <data name="DiceQuizRecallNumbers" xml:space="preserve">
+    <value>Wie lautete die Zahl?</value>
+  </data>
+  <data name="DiceQuizRecallWords" xml:space="preserve">
+    <value>Welche Wörter hast du gesehen?</value>
+  </data>
+  <data name="DiceQuizRecallSounds" xml:space="preserve">
+    <value>Welche Tiere hast du gehört?</value>
+  </data>
+  <data name="DiceQuizAnswerPlaceholder" xml:space="preserve">
+    <value>Deine Antwort</value>
+  </data>
+  <data name="DiceQuizSubmitButton" xml:space="preserve">
+    <value>Antworten</value>
+  </data>
+  <data name="DiceQuizSkipButton" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="DiceQuizClearButton" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="DiceQuizEnterAnswer" xml:space="preserve">
+    <value>Bitte tippe, sprich oder schreib zuerst eine Antwort.</value>
+  </data>
+  <data name="DiceQuizNotRecognized" xml:space="preserve">
+    <value>Diese Antwort habe ich leider nicht erkannt. Sie zählt diesmal nicht – das ist nicht schlimm.</value>
+  </data>
+  <data name="DiceQuizNotRecognizedTitle" xml:space="preserve">
+    <value>Das habe ich leider nicht erkannt</value>
+  </data>
+  <data name="DiceQuizNotRecognizedResultFormat" xml:space="preserve">
+    <value>Deine Antwort zählt diesmal nicht. Gemerkt werden sollte: {0}. Beim nächsten Mal klappt es bestimmt!</value>
+  </data>
+  <data name="DiceQuizFeedbackRight" xml:space="preserve">
+    <value>Richtig!</value>
+  </data>
+  <data name="DiceQuizFeedbackWrongFormat" xml:space="preserve">
+    <value>Fast – richtig wäre „{0}“.</value>
+  </data>
+  <data name="DiceQuizFeedbackThanks" xml:space="preserve">
+    <value>Danke!</value>
+  </data>
+  <data name="DiceQuizFeedbackSkipped" xml:space="preserve">
+    <value>Kein Problem, weiter geht’s.</value>
+  </data>
+  <data name="DiceQuizPraiseGreat" xml:space="preserve">
+    <value>Wunderbar, alles richtig gemerkt!</value>
+  </data>
+  <data name="DiceQuizPraiseGood" xml:space="preserve">
+    <value>Gut gemacht!</value>
+  </data>
+  <data name="DiceQuizPraiseDone" xml:space="preserve">
+    <value>Schön, dass du mitgemacht hast!</value>
+  </data>
+  <data name="DiceQuizResultFormat" xml:space="preserve">
+    <value>{0} Punkte – {1} von {2} richtig erinnert. Gemerkt werden sollte: {3}.</value>
+  </data>
+  <data name="DiceQuizNextLevelButton" xml:space="preserve">
+    <value>Nächste Stufe</value>
+  </data>
+  <data name="DiceQuizPlayAgainButton" xml:space="preserve">
+    <value>Nochmal spielen</value>
+  </data>
+  <data name="DiceQuizBackButton" xml:space="preserve">
+    <value>Zurück zu den Spielen</value>
+  </data>
 </root>

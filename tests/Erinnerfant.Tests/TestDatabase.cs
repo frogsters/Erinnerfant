@@ -32,6 +32,8 @@ internal sealed class TestDatabase : IAsyncDisposable
         HighScores = new QuizHighScoreRepository(_provider);
         GameSessions = new GameSessionRepository(_provider);
         QuizControls = new QuizControlRepository(_provider);
+        ProfileAnswers = new ProfileAnswerRepository(_provider);
+        DiceQuizRounds = new DiceQuizRoundRepository(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -71,6 +73,10 @@ internal sealed class TestDatabase : IAsyncDisposable
     public GameSessionRepository GameSessions { get; }
 
     public QuizControlRepository QuizControls { get; }
+
+    public ProfileAnswerRepository ProfileAnswers { get; }
+
+    public DiceQuizRoundRepository DiceQuizRounds { get; }
 
     public async ValueTask DisposeAsync()
     {

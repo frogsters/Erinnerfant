@@ -13,5 +13,8 @@ public enum QuizType
     ImagePuzzle = 1,
 
     /// <summary>"Finde Hugo": contact cards are memorized face up and a named person is found again face down (issue #28).</summary>
-    FindHugo = 2
+    FindHugo = 2,
+
+    /// <summary>"Würfel-Quiz": items are remembered across intermediate questions and recalled at the end (issue #35).</summary>
+    DiceQuiz = 3
 }

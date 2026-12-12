@@ -10,7 +10,8 @@ public static class QuizCatalog
     private static readonly QuizDefinition[] Definitions =
     [
         new(QuizType.ImagePuzzle, CognitiveDimension.SpatialOrientation, ImagePuzzleLevelCatalog.StandardLevelCount, ImagePuzzleLevelCatalog.MaxLevel),
-        new(QuizType.FindHugo, CognitiveDimension.ShortTermMemory, FindHugoLevelCatalog.StandardLevelCount, FindHugoLevelCatalog.MaxLevel)
+        new(QuizType.FindHugo, CognitiveDimension.ShortTermMemory, FindHugoLevelCatalog.StandardLevelCount, FindHugoLevelCatalog.MaxLevel),
+        new(QuizType.DiceQuiz, CognitiveDimension.ShortTermMemory, DiceQuizLevelCatalog.StandardLevelCount, DiceQuizLevelCatalog.MaxLevel)
     ];
 
     /// <summary>Gets the playable games in menu order.</summary>

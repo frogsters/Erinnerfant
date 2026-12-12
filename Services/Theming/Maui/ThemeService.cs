@@ -131,7 +131,7 @@ public sealed class ThemeService : IThemeService
             Replace(dictionaries, ref _dashboard, DashboardResources.Create(DashboardColors.For(inputs.Palette)));
             _applied = inputs;
 
-            _systemBars.Apply(new SystemBarAppearance(colors.PageBackground, ThemeResolver.IsDark(inputs.Palette)));
+            _systemBars.Apply(new SystemBarAppearance(colors.PageBackground, ThemeResolver.IsDark(inputs.Palette), colors.TextPrimary, colors.Danger));
             _logger.LogInformation(
                 "Applied palette {Palette} (dynamic colors: {Dynamic}) with text scale {Scale} ({Factor:F2} at system font scale {SystemScale:F2}, spacing {SpacingFactor:F2}, cards {CardFactor:F2})",
                 inputs.Palette,

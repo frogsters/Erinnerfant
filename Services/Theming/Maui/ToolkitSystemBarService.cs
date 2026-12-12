@@ -21,11 +21,18 @@ public sealed class ToolkitSystemBarService : ISystemBarService
     }
 
     /// <inheritdoc />
+    public event EventHandler? AppearanceChanged;
+
+    /// <inheritdoc />
+    public SystemBarAppearance? Appearance => _appearance;
+
+    /// <inheritdoc />
     public void Apply(SystemBarAppearance appearance)
     {
         ArgumentNullException.ThrowIfNull(appearance);
         _appearance = appearance;
         Reapply();
+        AppearanceChanged?.Invoke(this, EventArgs.Empty);
     }
 
     /// <inheritdoc />

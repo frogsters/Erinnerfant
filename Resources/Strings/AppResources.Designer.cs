@@ -9316,5 +9316,275 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DiceQuizSampleUnavailable", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startampel.
+        /// </summary>
+        public static string GamesStroopTitle {
+            get {
+                return ResourceManager.GetString("GamesStroopTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe die Schriftfarbe – nicht das Wort..
+        /// </summary>
+        public static string GamesStroopSubtitle {
+            get {
+                return ResourceManager.GetString("GamesStroopSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startampel.
+        /// </summary>
+        public static string StroopTitle {
+            get {
+                return ResourceManager.GetString("StroopTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}: Welche Farbe hat die Schrift?.
+        /// </summary>
+        public static string StroopBriefingHeadlineFormat {
+            get {
+                return ResourceManager.GetString("StroopBriefingHeadlineFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erst gehen die Lampen der Startampel an, dann erscheint ein Farbwort. Tippe die Farbe, in der das Wort geschrieben ist – nicht die Farbe, die es nennt. Es kommen {0} Wörter..
+        /// </summary>
+        public static string StroopBriefingGoalFormat {
+            get {
+                return ResourceManager.GetString("StroopBriefingGoalFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für jedes Wort hast du {0} Sekunden Zeit..
+        /// </summary>
+        public static string StroopBriefingTimeFormat {
+            get {
+                return ResourceManager.GetString("StroopBriefingTimeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Startampel zündet mal mehr, mal weniger Lampen..
+        /// </summary>
+        public static string StroopBriefingVaryingLights {
+            get {
+                return ResourceManager.GetString("StroopBriefingVaryingLights", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Farbknöpfe wechseln ihren Platz..
+        /// </summary>
+        public static string StroopBriefingShuffled {
+            get {
+                return ResourceManager.GetString("StroopBriefingShuffled", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Warte, bis die Lampen ausgehen ….
+        /// </summary>
+        public static string StroopPromptWaiting {
+            get {
+                return ResourceManager.GetString("StroopPromptWaiting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to In welcher Farbe ist das Wort geschrieben?.
+        /// </summary>
+        public static string StroopPromptAnswer {
+            get {
+                return ResourceManager.GetString("StroopPromptAnswer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wort {0} von {1}.
+        /// </summary>
+        public static string StroopProgressFormat {
+            get {
+                return ResourceManager.GetString("StroopProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Richtig!.
+        /// </summary>
+        public static string StroopFeedbackCorrect {
+            get {
+                return ResourceManager.GetString("StroopFeedbackCorrect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Schrift war {0}..
+        /// </summary>
+        public static string StroopFeedbackWrongFormat {
+            get {
+                return ResourceManager.GetString("StroopFeedbackWrongFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zu spät – weiter geht's..
+        /// </summary>
+        public static string StroopFeedbackTimeout {
+            get {
+                return ResourceManager.GetString("StroopFeedbackTimeout", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rot.
+        /// </summary>
+        public static string StroopColorRed {
+            get {
+                return ResourceManager.GetString("StroopColorRed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Blau.
+        /// </summary>
+        public static string StroopColorBlue {
+            get {
+                return ResourceManager.GetString("StroopColorBlue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Grün.
+        /// </summary>
+        public static string StroopColorGreen {
+            get {
+                return ResourceManager.GetString("StroopColorGreen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gelb.
+        /// </summary>
+        public static string StroopColorYellow {
+            get {
+                return ResourceManager.GetString("StroopColorYellow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} wählen.
+        /// </summary>
+        public static string StroopColorButtonDescriptionFormat {
+            get {
+                return ResourceManager.GetString("StroopColorButtonDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Wort {0}, geschrieben in {1}.
+        /// </summary>
+        public static string StroopWordDescriptionFormat {
+            get {
+                return ResourceManager.GetString("StroopWordDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startampel: {0} von {1} Lampen leuchten.
+        /// </summary>
+        public static string StroopLightsDescriptionFormat {
+            get {
+                return ResourceManager.GetString("StroopLightsDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte · {1} von {2} richtig · im Schnitt {3} Sekunden.
+        /// </summary>
+        public static string StroopResultFormat {
+            get {
+                return ResourceManager.GetString("StroopResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bärenstark – volle Kontrolle!.
+        /// </summary>
+        public static string StroopPraiseGreat {
+            get {
+                return ResourceManager.GetString("StroopPraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gemacht!.
+        /// </summary>
+        public static string StroopPraiseGood {
+            get {
+                return ResourceManager.GetString("StroopPraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschafft – schön, dass du mitgemacht hast!.
+        /// </summary>
+        public static string StroopPraiseDone {
+            get {
+                return ResourceManager.GetString("StroopPraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Stufe.
+        /// </summary>
+        public static string StroopNextLevelButton {
+            get {
+                return ResourceManager.GetString("StroopNextLevelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal spielen.
+        /// </summary>
+        public static string StroopPlayAgainButton {
+            get {
+                return ResourceManager.GetString("StroopPlayAgainButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zu den Spielen.
+        /// </summary>
+        public static string StroopBackButton {
+            get {
+                return ResourceManager.GetString("StroopBackButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Runde wirklich verlassen?.
+        /// </summary>
+        public static string StroopLeaveTitle {
+            get {
+                return ResourceManager.GetString("StroopLeaveTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten..
+        /// </summary>
+        public static string StroopLeaveMessage {
+            get {
+                return ResourceManager.GetString("StroopLeaveMessage", resourceCulture);
+            }
+        }
     }
 }

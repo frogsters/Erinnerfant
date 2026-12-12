@@ -3128,4 +3128,94 @@
   <data name="DiceQuizSampleUnavailable" xml:space="preserve">
     <value>Der Ton kann gerade nicht abgespielt werden.</value>
   </data>
+  <data name="GamesStroopTitle" xml:space="preserve">
+    <value>Startampel</value>
+  </data>
+  <data name="GamesStroopSubtitle" xml:space="preserve">
+    <value>Tippe die Schriftfarbe – nicht das Wort.</value>
+  </data>
+  <data name="StroopTitle" xml:space="preserve">
+    <value>Startampel</value>
+  </data>
+  <data name="StroopBriefingHeadlineFormat" xml:space="preserve">
+    <value>Stufe {0}: Welche Farbe hat die Schrift?</value>
+  </data>
+  <data name="StroopBriefingGoalFormat" xml:space="preserve">
+    <value>Erst gehen die Lampen der Startampel an, dann erscheint ein Farbwort. Tippe die Farbe, in der das Wort geschrieben ist – nicht die Farbe, die es nennt. Es kommen {0} Wörter.</value>
+  </data>
+  <data name="StroopBriefingTimeFormat" xml:space="preserve">
+    <value>Für jedes Wort hast du {0} Sekunden Zeit.</value>
+  </data>
+  <data name="StroopBriefingVaryingLights" xml:space="preserve">
+    <value>Die Startampel zündet mal mehr, mal weniger Lampen.</value>
+  </data>
+  <data name="StroopBriefingShuffled" xml:space="preserve">
+    <value>Die Farbknöpfe wechseln ihren Platz.</value>
+  </data>
+  <data name="StroopPromptWaiting" xml:space="preserve">
+    <value>Warte, bis die Lampen ausgehen …</value>
+  </data>
+  <data name="StroopPromptAnswer" xml:space="preserve">
+    <value>In welcher Farbe ist das Wort geschrieben?</value>
+  </data>
+  <data name="StroopProgressFormat" xml:space="preserve">
+    <value>Wort {0} von {1}</value>
+  </data>
+  <data name="StroopFeedbackCorrect" xml:space="preserve">
+    <value>Richtig!</value>
+  </data>
+  <data name="StroopFeedbackWrongFormat" xml:space="preserve">
+    <value>Die Schrift war {0}.</value>
+  </data>
+  <data name="StroopFeedbackTimeout" xml:space="preserve">
+    <value>Zu spät – weiter geht's.</value>
+  </data>
+  <data name="StroopColorRed" xml:space="preserve">
+    <value>Rot</value>
+  </data>
+  <data name="StroopColorBlue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="StroopColorGreen" xml:space="preserve">
+    <value>Grün</value>
+  </data>
+  <data name="StroopColorYellow" xml:space="preserve">
+    <value>Gelb</value>
+  </data>
+  <data name="StroopColorButtonDescriptionFormat" xml:space="preserve">
+    <value>{0} wählen</value>
+  </data>
+  <data name="StroopWordDescriptionFormat" xml:space="preserve">
+    <value>Das Wort {0}, geschrieben in {1}</value>
+  </data>
+  <data name="StroopLightsDescriptionFormat" xml:space="preserve">
+    <value>Startampel: {0} von {1} Lampen leuchten</value>
+  </data>
+  <data name="StroopResultFormat" xml:space="preserve">
+    <value>{0} Punkte · {1} von {2} richtig · im Schnitt {3} Sekunden</value>
+  </data>
+  <data name="StroopPraiseGreat" xml:space="preserve">
+    <value>Bärenstark – volle Kontrolle!</value>
+  </data>
+  <data name="StroopPraiseGood" xml:space="preserve">
+    <value>Gut gemacht!</value>
+  </data>
+  <data name="StroopPraiseDone" xml:space="preserve">
+    <value>Geschafft – schön, dass du mitgemacht hast!</value>
+  </data>
+  <data name="StroopNextLevelButton" xml:space="preserve">
+    <value>Nächste Stufe</value>
+  </data>
+  <data name="StroopPlayAgainButton" xml:space="preserve">
+    <value>Nochmal spielen</value>
+  </data>
+  <data name="StroopBackButton" xml:space="preserve">
+    <value>Zurück zu den Spielen</value>
+  </data>
+  <data name="StroopLeaveTitle" xml:space="preserve">
+    <value>Runde wirklich verlassen?</value>
+  </data>
+  <data name="StroopLeaveMessage" xml:space="preserve">
+    <value>Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten.</value>
+  </data>
 </root>

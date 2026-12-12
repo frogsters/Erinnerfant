@@ -16,5 +16,8 @@ public enum QuizType
     FindHugo = 2,
 
     /// <summary>"Durchgerüttelt": items are remembered across intermediate questions and recalled at the end (issue #35).</summary>
-    DiceQuiz = 3
+    DiceQuiz = 3,
+
+    /// <summary>"Startampel": the Stroop test in Formula 1 design, tapping the ink color of a color word (issue #45).</summary>
+    Stroop = 4
 }

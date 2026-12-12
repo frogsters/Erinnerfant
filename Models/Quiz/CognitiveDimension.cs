@@ -15,5 +15,8 @@ public enum CognitiveDimension
     LongTermMemory = 2,
 
     /// <summary>Spatial orientation, e.g. placing puzzle pieces.</summary>
-    SpatialOrientation = 3
+    SpatialOrientation = 3,
+
+    /// <summary>Executive control: inhibiting the automatic reading, e.g. in the Stroop test (issue #45).</summary>
+    ExecutiveControl = 4
 }

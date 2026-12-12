@@ -148,22 +148,6 @@ public class SegmentedChoiceRowTests
     }
 
     [Fact]
-    public void DashboardWidgetSettings_KeepTheTwoOptionLayoutsVertical()
-    {
-        var viewModel = new DashboardWidgetSettingsViewModel(
-            new FakeDashboardWidgetSettingsService(),
-            new DashboardViewModelTests.StubContactService([], null),
-            new DashboardViewModelTests.StubPlaceService([]),
-            new FakeFeatureFlagService(),
-            new FakeAdminSession(),
-            NullLogger<DashboardWidgetSettingsViewModel>.Instance);
-
-        Assert.All(
-            new[] { viewModel.ContactsLayoutGroup, viewModel.PlacesLayoutGroup, viewModel.ListsLayoutGroup },
-            g => Assert.True(g.UsesVerticalList));
-    }
-
-    [Fact]
     public void SeniorFacingPages_NeverUseTheSegmentedRow()
     {
         var adminPages = new[]
@@ -187,7 +171,6 @@ public class SegmentedChoiceRowTests
     [InlineData("Views/ProactiveSettingsPage.xaml")]
     [InlineData("Views/PhotoSettingsPage.xaml")]
     [InlineData("Views/KioskSettingsPage.xaml")]
-    [InlineData("Views/DashboardWidgetSettingsPage.xaml")]
     public void AdminSettingsPages_RenderTheirChoiceGroupsThroughTheSharedOptionsView(string page)
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(page)).Root!;

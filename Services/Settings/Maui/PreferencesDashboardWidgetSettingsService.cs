@@ -39,12 +39,9 @@ public sealed class PreferencesDashboardWidgetSettingsService : IDashboardWidget
 
         _current = settings;
         _logger.LogInformation(
-            "Start page widgets saved: contacts {ContactsLayout} ({ContactCount} chosen), places {PlacesLayout} ({PlaceCount} chosen), lists {ListsLayout}",
-            settings.ContactsLayout,
+            "Start page widgets saved: {ContactCount} contacts and {PlaceCount} places chosen",
             settings.SelectedContactIds.Count,
-            settings.PlacesLayout,
-            settings.SelectedPlaceIds.Count,
-            settings.ListsLayout);
+            settings.SelectedPlaceIds.Count);
         Changed?.Invoke(this, settings);
     }
 }

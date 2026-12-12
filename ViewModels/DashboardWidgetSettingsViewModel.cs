@@ -13,8 +13,9 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model of the start page settings (issues #29, #11, #23): which contacts and places the start page shows and
-/// whether contacts, places and open lists appear as a list or as a grid. The page belongs to the admin tier.
+/// View model of the start page settings (issues #29, #11, #23, #42): which contacts and places the start page shows.
+/// Contacts are chosen in a search overlay because an address book can hold hundreds of them; how many widgets stand
+/// side by side follows the text size. The page belongs to the admin tier.
 /// </summary>
 public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
 {
@@ -30,13 +31,15 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     private bool isPlacesAvailable;
 
     [ObservableProperty]
-    private bool isListsAvailable;
-
-    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanAddContacts))]
     private bool hasNoContacts;
 
     [ObservableProperty]
     private bool hasNoPlaces;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasSelectedContacts))]
+    private bool hasNoSelectedContacts = true;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardWidgetSettingsViewModel"/> class.
@@ -54,23 +57,19 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
         _contacts = contacts;
         _places = places;
         _features = features;
-        var current = widgets.Current;
-        ContactsLayoutGroup = LayoutGroup(AppResources.DashboardWidgetContactsLayoutTitle, current.ContactsLayout, l => s => s with { ContactsLayout = l });
-        PlacesLayoutGroup = LayoutGroup(AppResources.DashboardWidgetPlacesLayoutTitle, current.PlacesLayout, l => s => s with { PlacesLayout = l });
-        ListsLayoutGroup = LayoutGroup(AppResources.DashboardWidgetListsLayoutTitle, current.ListsLayout, l => s => s with { ListsLayout = l });
     }
 
-    /// <summary>Gets the choice between list and grid for the contacts.</summary>
-    public ChoiceGroupViewModel ContactsLayoutGroup { get; }
+    /// <summary>Gets the search overlay in which contacts are added to the start page.</summary>
+    public DashboardContactPickerViewModel ContactPicker { get; } = new();
 
-    /// <summary>Gets the choice between list and grid for the places.</summary>
-    public ChoiceGroupViewModel PlacesLayoutGroup { get; }
+    /// <summary>Gets the contacts chosen for the start page, ordered by name.</summary>
+    public ObservableCollection<ContactPickerItemViewModel> SelectedContacts { get; } = new();
 
-    /// <summary>Gets the choice between list and grid for the open lists.</summary>
-    public ChoiceGroupViewModel ListsLayoutGroup { get; }
+    /// <summary>Gets a value indicating whether at least one contact is chosen.</summary>
+    public bool HasSelectedContacts => !HasNoSelectedContacts;
 
-    /// <summary>Gets the active contacts that can be chosen for the start page.</summary>
-    public ObservableCollection<DashboardWidgetOptionViewModel> ContactOptions { get; } = new();
+    /// <summary>Gets a value indicating whether the contacts of the address book can be searched.</summary>
+    public bool CanAddContacts => !HasNoContacts;
 
     /// <summary>Gets the places with a known position that can be chosen for the start page.</summary>
     public ObservableCollection<DashboardWidgetOptionViewModel> PlaceOptions { get; } = new();
@@ -81,21 +80,12 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     {
         IsContactsAvailable = _features.IsEnabled(FeatureNames.Contacts);
         IsPlacesAvailable = _features.IsEnabled(FeatureNames.Places);
-        IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
         var current = _widgets.Current;
 
-        ContactOptions.Clear();
-        if (IsContactsAvailable)
-        {
-            var contacts = (await _contacts.GetContactsAsync())
-                .Where(c => c.IsActive)
-                .OrderBy(c => c.DisplayName, StringComparer.CurrentCultureIgnoreCase);
-            foreach (var contact in contacts)
-            {
-                var detail = contact.Group is null ? string.Empty : ContactPresentation.GetGroupTitle(contact.Group);
-                ContactOptions.Add(new(contact.Id, contact.DisplayName, detail, current.SelectedContactIds.Contains(contact.Id), SaveContactSelection));
-            }
-        }
+        var contacts = IsContactsAvailable ? await LoadContactsAsync(current.SelectedContactIds) : [];
+        ContactPicker.SetContacts(contacts);
+        HasNoContacts = IsContactsAvailable && contacts.Count == 0;
+        RefreshSelectedContacts(contacts);
 
         PlaceOptions.Clear();
         if (IsPlacesAvailable)
@@ -109,7 +99,6 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
             }
         }
 
-        HasNoContacts = IsContactsAvailable && ContactOptions.Count == 0;
         HasNoPlaces = IsPlacesAvailable && PlaceOptions.Count == 0;
     });
 
@@ -117,11 +106,13 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     [RelayCommand]
     private void ResetContactSelection()
     {
-        foreach (var option in ContactOptions)
+        foreach (var contact in SelectedContacts.ToList())
         {
-            option.SetSilently(false);
+            contact.IsSelected = false;
         }
 
+        SelectedContacts.Clear();
+        HasNoSelectedContacts = true;
         SaveContactSelection();
     }
 
@@ -140,21 +131,50 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     private static HashSet<Guid> Chosen(IEnumerable<DashboardWidgetOptionViewModel> options) =>
         options.Where(o => o.IsSelected).Select(o => o.Id).ToHashSet();
 
-    private void SaveContactSelection() => Save(s => s with { SelectedContactIds = Chosen(ContactOptions) });
+    private async Task<IReadOnlyList<ContactPickerItemViewModel>> LoadContactsAsync(IReadOnlySet<Guid> selected)
+    {
+        var numbers = (await _contacts.GetAllPhoneNumbersAsync()).ToLookup(p => p.ContactId, p => p.Number);
+        return (await _contacts.GetContactsAsync())
+            .Where(c => c.IsActive)
+            .OrderBy(c => c.DisplayName, StringComparer.CurrentCultureIgnoreCase)
+            .Select(contact =>
+            {
+                var contactNumbers = numbers[contact.Id].ToList();
+                var group = contact.Group is null ? string.Empty : ContactPresentation.GetGroupTitle(contact.Group);
+                var detail = string.Join(" · ", new[] { group, contactNumbers.FirstOrDefault() ?? string.Empty }.Where(part => part.Length > 0));
+                return new ContactPickerItemViewModel(
+                    contact.Id,
+                    contact.DisplayName,
+                    detail,
+                    ContactPickerSearch.BuildSearchText(contact.DisplayName, group, contactNumbers),
+                    ContactPickerSearch.BuildPhoneDigits(contactNumbers),
+                    selected.Contains(contact.Id),
+                    ToggleContact);
+            })
+            .ToList();
+    }
+
+    private void ToggleContact(ContactPickerItemViewModel contact)
+    {
+        contact.IsSelected = !contact.IsSelected;
+        RefreshSelectedContacts(ContactPicker.AllContacts);
+        SaveContactSelection();
+    }
+
+    private void RefreshSelectedContacts(IEnumerable<ContactPickerItemViewModel> contacts)
+    {
+        SelectedContacts.Clear();
+        foreach (var contact in contacts.Where(c => c.IsSelected))
+        {
+            SelectedContacts.Add(contact);
+        }
+
+        HasNoSelectedContacts = SelectedContacts.Count == 0;
+    }
+
+    private void SaveContactSelection() => Save(s => s with { SelectedContactIds = SelectedContacts.Select(c => c.Id).ToHashSet() });
 
     private void SavePlaceSelection() => Save(s => s with { SelectedPlaceIds = Chosen(PlaceOptions) });
-
-    private ChoiceGroupViewModel LayoutGroup(
-        string title,
-        DashboardWidgetLayout selected,
-        Func<DashboardWidgetLayout, Func<DashboardWidgetSettings, DashboardWidgetSettings>> change) => new(
-        title,
-        selected,
-        [
-            new Choice(AppResources.DashboardWidgetLayoutList, DashboardWidgetLayout.List),
-            new Choice(AppResources.DashboardWidgetLayoutGrid, DashboardWidgetLayout.Grid)
-        ],
-        value => Save(change((DashboardWidgetLayout)value)));
 
     private void Save(Func<DashboardWidgetSettings, DashboardWidgetSettings> change)
     {

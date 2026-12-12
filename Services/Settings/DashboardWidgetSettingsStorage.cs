@@ -6,19 +6,13 @@ namespace Erinnerfant.Services.Settings;
 
 /// <summary>
 /// Maps <see cref="DashboardWidgetSettings"/> to and from stored key/value pairs. Missing or invalid values fall back
-/// to the defaults, so a fresh installation shows the automatic choice of contacts and places in the grid layout.
+/// to the defaults, so a fresh installation shows the automatic choice of contacts and places. The list or grid choice
+/// of earlier versions (<c>dashboard.contactsLayout</c>, <c>dashboard.placesLayout</c>, <c>dashboard.listsLayout</c>)
+/// is neither written nor read any more: the arrangement follows the text size (issue #42), so stored values of
+/// updated installations stay in the preferences unused and the widgets show in the grid.
 /// </summary>
 public static class DashboardWidgetSettingsStorage
 {
-    /// <summary>Key of <see cref="DashboardWidgetSettings.ContactsLayout"/>.</summary>
-    public const string ContactsLayoutKey = "dashboard.contactsLayout";
-
-    /// <summary>Key of <see cref="DashboardWidgetSettings.PlacesLayout"/>.</summary>
-    public const string PlacesLayoutKey = "dashboard.placesLayout";
-
-    /// <summary>Key of <see cref="DashboardWidgetSettings.ListsLayout"/>.</summary>
-    public const string ListsLayoutKey = "dashboard.listsLayout";
-
     /// <summary>Key of <see cref="DashboardWidgetSettings.SelectedContactIds"/>.</summary>
     public const string ContactIdsKey = "dashboard.contactIds";
 
@@ -27,17 +21,12 @@ public static class DashboardWidgetSettingsStorage
 
     private const char Separator = ',';
 
-    private static readonly DashboardWidgetSettings Defaults = new();
-
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
     public static IReadOnlyDictionary<string, string> ToStoredValues(DashboardWidgetSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
         return new Dictionary<string, string>
         {
-            [ContactsLayoutKey] = SettingsValueParser.ToStoredValue(settings.ContactsLayout),
-            [PlacesLayoutKey] = SettingsValueParser.ToStoredValue(settings.PlacesLayout),
-            [ListsLayoutKey] = SettingsValueParser.ToStoredValue(settings.ListsLayout),
             [ContactIdsKey] = ToStoredIds(settings.SelectedContactIds),
             [PlaceIdsKey] = ToStoredIds(settings.SelectedPlaceIds)
         };
@@ -53,9 +42,6 @@ public static class DashboardWidgetSettingsStorage
 
         return new DashboardWidgetSettings
         {
-            ContactsLayout = ReadLayout(read, ContactsLayoutKey, Defaults.ContactsLayout, logger),
-            PlacesLayout = ReadLayout(read, PlacesLayoutKey, Defaults.PlacesLayout, logger),
-            ListsLayout = ReadLayout(read, ListsLayoutKey, Defaults.ListsLayout, logger),
             SelectedContactIds = ReadIds(read, ContactIdsKey, logger),
             SelectedPlaceIds = ReadIds(read, PlaceIdsKey, logger)
         };
@@ -63,23 +49,6 @@ public static class DashboardWidgetSettingsStorage
 
     private static string ToStoredIds(IReadOnlySet<Guid> ids) =>
         string.Join(Separator, ids.Order().Select(id => id.ToString("D", CultureInfo.InvariantCulture)));
-
-    private static DashboardWidgetLayout ReadLayout(Func<string, string?> read, string key, DashboardWidgetLayout fallback, ILogger logger)
-    {
-        var stored = read(key);
-        if (stored is null)
-        {
-            return fallback;
-        }
-
-        if (SettingsValueParser.TryParse(stored, out DashboardWidgetLayout layout))
-        {
-            return layout;
-        }
-
-        logger.LogWarning("Invalid stored value '{Value}' for {Key}; using {Fallback}", stored, key, fallback);
-        return fallback;
-    }
 
     private static HashSet<Guid> ReadIds(Func<string, string?> read, string key, ILogger logger)
     {

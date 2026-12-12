@@ -1,15 +1,15 @@
 namespace Erinnerfant.Models;
 
 /// <summary>
-/// Presentation of the widget sections on the start page (issues #29, #11): the layout of each section and which
-/// contacts and places are shown. Only presentation is stored here; contacts and places themselves stay untouched.
+/// Presentation of the widget sections on the start page (issues #29, #11, #42): which contacts and places are shown
+/// and how the sections are laid out. Only presentation is stored here; contacts and places themselves stay untouched.
 /// </summary>
 public sealed record DashboardWidgetSettings
 {
     private static readonly IReadOnlySet<Guid> NoSelection = new HashSet<Guid>();
 
-    // Grid is the default of all three sections: compact widgets side by side keep the start page short, and the
-    // list layout stays one tap away in the settings.
+    // The layouts are no longer chosen in the settings and not stored (issue #42): the grid is used and the number of
+    // widgets side by side follows the text size.
     /// <summary>Gets the layout of the contacts section.</summary>
     public DashboardWidgetLayout ContactsLayout { get; init; } = DashboardWidgetLayout.Grid;
 

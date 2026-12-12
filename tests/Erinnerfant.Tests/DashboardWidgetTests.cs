@@ -57,15 +57,12 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     [Fact]
-    public void Storage_RoundTripsLayoutsAndChosenIds()
+    public void Storage_RoundTripsTheChosenIds()
     {
         var contact = Guid.NewGuid();
         var place = Guid.NewGuid();
         var original = new DashboardWidgetSettings
         {
-            ContactsLayout = DashboardWidgetLayout.List,
-            PlacesLayout = DashboardWidgetLayout.Grid,
-            ListsLayout = DashboardWidgetLayout.List,
             SelectedContactIds = new HashSet<Guid> { contact },
             SelectedPlaceIds = new HashSet<Guid> { place }
         };
@@ -73,26 +70,28 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var stored = DashboardWidgetSettingsStorage.ToStoredValues(original);
         var read = DashboardWidgetSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
 
-        Assert.Equal(DashboardWidgetLayout.List, read.ContactsLayout);
-        Assert.Equal(DashboardWidgetLayout.Grid, read.PlacesLayout);
-        Assert.Equal(DashboardWidgetLayout.List, read.ListsLayout);
         Assert.Equal([contact], read.SelectedContactIds);
         Assert.Equal([place], read.SelectedPlaceIds);
+        Assert.DoesNotContain(stored.Keys, key => key.Contains("Layout", StringComparison.Ordinal));
     }
 
     [Fact]
-    public void Storage_IgnoresInvalidValues()
+    public void Storage_IgnoresInvalidIdsAndTheLayoutsOfEarlierVersions()
     {
         var valid = Guid.NewGuid();
         var stored = new Dictionary<string, string>
         {
-            [DashboardWidgetSettingsStorage.ContactsLayoutKey] = "Kacheln",
+            ["dashboard.contactsLayout"] = "List",
+            ["dashboard.placesLayout"] = "List",
+            ["dashboard.listsLayout"] = "List",
             [DashboardWidgetSettingsStorage.ContactIdsKey] = $"kaputt,{valid}"
         };
 
         var read = DashboardWidgetSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
 
         Assert.Equal(DashboardWidgetLayout.Grid, read.ContactsLayout);
+        Assert.Equal(DashboardWidgetLayout.Grid, read.PlacesLayout);
+        Assert.Equal(DashboardWidgetLayout.Grid, read.ListsLayout);
         Assert.Equal([valid], read.SelectedContactIds);
     }
 
@@ -465,7 +464,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     // Settings page
 
     [Fact]
-    public async Task Settings_ChoosingContactsAndPlacesAndLayoutsIsSaved()
+    public async Task Settings_ChoosingContactsAndPlacesIsSaved()
     {
         var anna = Contact("Anna");
         var ben = Contact("Ben");
@@ -480,20 +479,21 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
             NullLogger<DashboardWidgetSettingsViewModel>.Instance);
 
         await viewModel.LoadCommand.ExecuteAsync(null);
-        Assert.Equal(["Anna", "Ben"], viewModel.ContactOptions.Select(o => o.Title));
+        Assert.Equal(["Anna", "Ben"], viewModel.ContactPicker.AllContacts.Select(o => o.Title));
         Assert.Equal(["Daheim"], viewModel.PlaceOptions.Select(o => o.Title));
+        Assert.True(viewModel.HasNoSelectedContacts);
 
-        viewModel.ContactOptions[1].IsSelected = true;
+        viewModel.ContactPicker.AllContacts[1].ToggleCommand.Execute(null);
         viewModel.PlaceOptions[0].IsSelected = true;
-        viewModel.ContactsLayoutGroup.Options.Single(o => o.Title == "Liste").SelectCommand.Execute(null);
 
         Assert.Equal([ben.Id], widgets.Current.SelectedContactIds);
         Assert.Equal([home.Id], widgets.Current.SelectedPlaceIds);
-        Assert.Equal(DashboardWidgetLayout.List, widgets.Current.ContactsLayout);
+        Assert.Equal(["Ben"], viewModel.SelectedContacts.Select(c => c.Title));
 
         viewModel.ResetContactSelectionCommand.Execute(null);
         Assert.Empty(widgets.Current.SelectedContactIds);
-        Assert.False(viewModel.ContactOptions[1].IsSelected);
+        Assert.Empty(viewModel.SelectedContacts);
+        Assert.False(viewModel.ContactPicker.AllContacts[1].IsSelected);
     }
 
     [Fact]
@@ -511,25 +511,25 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         await viewModel.LoadCommand.ExecuteAsync(null);
 
         Assert.False(viewModel.IsContactsAvailable);
-        Assert.False(viewModel.IsListsAvailable);
         Assert.True(viewModel.IsPlacesAvailable);
         Assert.True(viewModel.HasNoPlaces);
-        Assert.Empty(viewModel.ContactOptions);
+        Assert.Empty(viewModel.ContactPicker.AllContacts);
     }
 
     [Fact]
-    public void Settings_RefuseToSaveWhileTheAdminTierIsLocked()
+    public async Task Settings_RefuseToSaveWhileTheAdminTierIsLocked()
     {
         var widgets = new FakeDashboardWidgetSettingsService();
         var viewModel = new DashboardWidgetSettingsViewModel(
             widgets,
-            new DashboardViewModelTests.StubContactService([], null),
+            new DashboardViewModelTests.StubContactService([Contact("Anna")], null),
             new DashboardViewModelTests.StubPlaceService([]),
             _features,
             new FakeAdminSession { IsAdminUnlocked = false },
             NullLogger<DashboardWidgetSettingsViewModel>.Instance);
 
-        viewModel.ListsLayoutGroup.Options.Single(o => o.Title == "Liste").SelectCommand.Execute(null);
+        await viewModel.LoadCommand.ExecuteAsync(null);
+        viewModel.ContactPicker.AllContacts[0].ToggleCommand.Execute(null);
 
         Assert.Equal(0, widgets.SaveCount);
     }
@@ -547,15 +547,15 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     [Fact]
-    public void SettingsPage_OffersSelectionAndLayoutForEverySection()
+    public void SettingsPage_OffersNoLayoutChoiceAndNoInlineContactList()
     {
         var bindings = Load("Views/DashboardWidgetSettingsPage.xaml").Descendants()
             .SelectMany(e => e.Attributes()).Select(a => a.Value).ToList();
 
-        Assert.Contains("{Binding ContactsLayoutGroup}", bindings);
-        Assert.Contains("{Binding PlacesLayoutGroup}", bindings);
-        Assert.Contains("{Binding ListsLayoutGroup}", bindings);
-        Assert.Contains("{Binding ContactOptions}", bindings);
+        Assert.DoesNotContain(bindings, b => b.Contains("LayoutGroup", StringComparison.Ordinal));
+        Assert.DoesNotContain(bindings, b => b.Contains("ChoiceOptionsView", StringComparison.Ordinal));
+        Assert.DoesNotContain("{Binding ContactOptions}", bindings);
+        Assert.Contains("{Binding SelectedContacts}", bindings);
         Assert.Contains("{Binding PlaceOptions}", bindings);
         Assert.Contains("{Binding IsSelected, Mode=TwoWay}", bindings);
     }
@@ -621,7 +621,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var badge = Assert.Single(tile, e => (string?)e.Attribute("Command") == "{Binding ToggleMenuCommand}");
         Assert.Equal("End", (string?)badge.Attribute("HorizontalOptions"));
         Assert.Equal("End", (string?)badge.Attribute("VerticalOptions"));
-        Assert.Equal("{Binding MoreActionsDescription}", (string?)badge.Attribute("SemanticProperties.Description"));
+        Assert.Equal("{Binding MoreActionsDescription}", (string?)badge.Attribute("Description"));
     }
 
     [Fact]

@@ -2766,28 +2766,13 @@
     <value>Startseite</value>
   </data>
   <data name="DashboardWidgetSettingsIntro" xml:space="preserve">
-    <value>Lege fest, welche Kontakte und Orte die Startseite zeigt und ob Kontakte, Orte und offene Listen als Liste oder als Raster mit zwei Kacheln nebeneinander erscheinen.</value>
-  </data>
-  <data name="DashboardWidgetLayoutList" xml:space="preserve">
-    <value>Liste</value>
-  </data>
-  <data name="DashboardWidgetLayoutGrid" xml:space="preserve">
-    <value>Raster</value>
-  </data>
-  <data name="DashboardWidgetContactsLayoutTitle" xml:space="preserve">
-    <value>Darstellung der Kontakte</value>
-  </data>
-  <data name="DashboardWidgetPlacesLayoutTitle" xml:space="preserve">
-    <value>Darstellung der Orte</value>
-  </data>
-  <data name="DashboardWidgetListsLayoutTitle" xml:space="preserve">
-    <value>Darstellung der offenen Listen</value>
+    <value>Lege fest, welche Kontakte und Orte die Startseite zeigt. Wie viele Kacheln nebeneinander stehen, richtet sich nach der Schriftgröße.</value>
   </data>
   <data name="DashboardWidgetContactsSelectionTitle" xml:space="preserve">
     <value>Kontakte auf der Startseite</value>
   </data>
   <data name="DashboardWidgetContactsSelectionHint" xml:space="preserve">
-    <value>Ist niemand ausgewählt, zeigt die Startseite automatisch die wichtigsten Kontakte: Herz und Stern zuerst, dann die zuletzt angerufenen.</value>
+    <value>Diese Kontakte erscheinen auf der Startseite.</value>
   </data>
   <data name="DashboardWidgetPlacesSelectionTitle" xml:space="preserve">
     <value>Orte auf der Startseite</value>
@@ -3082,5 +3067,41 @@
   </data>
   <data name="GentleImpulseChannelDescription" xml:space="preserve">
     <value>Ruhige Check-ins über den Tag mit leisem Klang</value>
+  </data>
+  <data name="DashboardWidgetContactsEmpty" xml:space="preserve">
+    <value>Niemand ausgewählt: Die Startseite zeigt automatisch die wichtigsten Kontakte – Herz und Stern zuerst, dann die zuletzt angerufenen.</value>
+  </data>
+  <data name="DashboardWidgetAddContactButton" xml:space="preserve">
+    <value>+ Kontakt hinzufügen</value>
+  </data>
+  <data name="DashboardWidgetAddContact" xml:space="preserve">
+    <value>Kontakt hinzufügen</value>
+  </data>
+  <data name="DashboardWidgetRemoveContactFormat" xml:space="preserve">
+    <value>{0} von der Startseite entfernen</value>
+  </data>
+  <data name="ContactPickerTitle" xml:space="preserve">
+    <value>Kontaktsuche</value>
+  </data>
+  <data name="ContactPickerSearchPlaceholder" xml:space="preserve">
+    <value>Name, Gruppe oder Telefonnummer</value>
+  </data>
+  <data name="ContactPickerClearSearch" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="ContactPickerNoResults" xml:space="preserve">
+    <value>Keine Kontakte gefunden.</value>
+  </data>
+  <data name="ContactPickerMore" xml:space="preserve">
+    <value>Es gibt weitere Treffer. Grenze die Suche ein, um sie zu sehen.</value>
+  </data>
+  <data name="ContactPickerDone" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="ContactPickerSelectedFormat" xml:space="preserve">
+    <value>{0}, ausgewählt. Antippen zum Entfernen.</value>
+  </data>
+  <data name="ContactPickerNotSelectedFormat" xml:space="preserve">
+    <value>{0}, nicht ausgewählt. Antippen zum Hinzufügen.</value>
   </data>
 </root>

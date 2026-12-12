@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
@@ -16,7 +16,7 @@
                 <themes:SettingsSizes />
             </ResourceDictionary.MergedDictionaries>
 
-            <!-- One contact or place that can be chosen for the start page; the switch saves at once. -->
+            <!-- One place that can be chosen for the start page; the switch saves at once. -->
             <DataTemplate x:Key="WidgetOptionTemplate"
                           x:DataType="vm:DashboardWidgetOptionViewModel">
                 <Grid ColumnDefinitions="*,Auto"
@@ -37,88 +37,169 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <ScrollView Style="{StaticResource PageScrollView}">
-        <VerticalStackLayout Style="{StaticResource PageLayout}">
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.DashboardWidgetSettingsIntro}" />
+    <Grid SafeAreaEdges="All">
+        <ScrollView Style="{StaticResource PageScrollView}">
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DashboardWidgetSettingsIntro}" />
 
-            <Label Style="{StaticResource ErrorLabel}"
-                   Text="{Binding ErrorMessage}"
-                   IsVisible="{Binding HasError}" />
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
 
-            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                 IsVisible="{Binding IsContactsAvailable}">
-                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                     BindingContext="{Binding ContactsLayoutGroup}"
-                                     x:DataType="vm:ChoiceGroupViewModel">
+                <!-- Contacts (issue #42): only the chosen ones are listed; the plus opens the search overlay. -->
+                <VerticalStackLayout x:Name="ContactSelection"
+                                     Spacing="{DynamicResource SpacingS}"
+                                     IsVisible="{Binding IsContactsAvailable}">
                     <Label Style="{StaticResource SubheadlineLabel}"
                            SemanticProperties.HeadingLevel="Level2"
-                           Text="{Binding Title}" />
-                    <controls:ChoiceOptionsView />
+                           Text="{x:Static strings:AppResources.DashboardWidgetContactsSelectionTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetContactsSelectionHint}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetNoContacts}"
+                           IsVisible="{Binding HasNoContacts}" />
+                    <Label x:Name="NoSelectedContacts"
+                           Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetContactsEmpty}"
+                           IsVisible="{Binding HasNoSelectedContacts}" />
+                    <VerticalStackLayout x:Name="SelectedContactList"
+                                         Style="{StaticResource ListLayout}"
+                                         BindableLayout.ItemsSource="{Binding SelectedContacts}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ContactPickerItemViewModel">
+                                <Grid ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="{DynamicResource SpacingSM}"
+                                      MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                                    <VerticalStackLayout VerticalOptions="Center">
+                                        <Label Text="{Binding Title}" />
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               Text="{Binding Detail}"
+                                               IsVisible="{Binding HasDetail}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="1"
+                                            Style="{StaticResource IconButton}"
+                                            Text="{x:Static res:Icons.Close}"
+                                            Command="{Binding ToggleCommand}"
+                                            SemanticProperties.Description="{Binding RemoveDescription}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button x:Name="AddContactButton"
+                            Text="{x:Static strings:AppResources.DashboardWidgetAddContactButton}"
+                            Command="{Binding ContactPicker.OpenCommand}"
+                            IsVisible="{Binding CanAddContacts}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetAddContact}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.DashboardWidgetResetSelection}"
+                            Command="{Binding ResetContactSelectionCommand}"
+                            IsVisible="{Binding HasSelectedContacts}" />
                 </VerticalStackLayout>
-            </VerticalStackLayout>
 
-            <VerticalStackLayout x:Name="ContactSelection"
-                                 Spacing="{DynamicResource SpacingS}"
-                                 IsVisible="{Binding IsContactsAvailable}">
-                <Label Style="{StaticResource SubheadlineLabel}"
-                       SemanticProperties.HeadingLevel="Level2"
-                       Text="{x:Static strings:AppResources.DashboardWidgetContactsSelectionTitle}" />
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.DashboardWidgetContactsSelectionHint}" />
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.DashboardWidgetNoContacts}"
-                       IsVisible="{Binding HasNoContacts}" />
-                <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                     BindableLayout.ItemsSource="{Binding ContactOptions}"
-                                     BindableLayout.ItemTemplate="{StaticResource WidgetOptionTemplate}" />
-                <Button Style="{StaticResource SecondaryButton}"
-                        Text="{x:Static strings:AppResources.DashboardWidgetResetSelection}"
-                        Command="{Binding ResetContactSelectionCommand}" />
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                 IsVisible="{Binding IsPlacesAvailable}">
-                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                     BindingContext="{Binding PlacesLayoutGroup}"
-                                     x:DataType="vm:ChoiceGroupViewModel">
+                <VerticalStackLayout x:Name="PlaceSelection"
+                                     Spacing="{DynamicResource SpacingS}"
+                                     IsVisible="{Binding IsPlacesAvailable}">
                     <Label Style="{StaticResource SubheadlineLabel}"
                            SemanticProperties.HeadingLevel="Level2"
-                           Text="{Binding Title}" />
-                    <controls:ChoiceOptionsView />
+                           Text="{x:Static strings:AppResources.DashboardWidgetPlacesSelectionTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetPlacesSelectionHint}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetNoPlaces}"
+                           IsVisible="{Binding HasNoPlaces}" />
+                    <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                         BindableLayout.ItemsSource="{Binding PlaceOptions}"
+                                         BindableLayout.ItemTemplate="{StaticResource WidgetOptionTemplate}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.DashboardWidgetResetSelection}"
+                            Command="{Binding ResetPlaceSelectionCommand}" />
                 </VerticalStackLayout>
             </VerticalStackLayout>
+        </ScrollView>
 
-            <VerticalStackLayout x:Name="PlaceSelection"
-                                 Spacing="{DynamicResource SpacingS}"
-                                 IsVisible="{Binding IsPlacesAvailable}">
-                <Label Style="{StaticResource SubheadlineLabel}"
-                       SemanticProperties.HeadingLevel="Level2"
-                       Text="{x:Static strings:AppResources.DashboardWidgetPlacesSelectionTitle}" />
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.DashboardWidgetPlacesSelectionHint}" />
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.DashboardWidgetNoPlaces}"
-                       IsVisible="{Binding HasNoPlaces}" />
-                <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                     BindableLayout.ItemsSource="{Binding PlaceOptions}"
-                                     BindableLayout.ItemTemplate="{StaticResource WidgetOptionTemplate}" />
-                <Button Style="{StaticResource SecondaryButton}"
-                        Text="{x:Static strings:AppResources.DashboardWidgetResetSelection}"
-                        Command="{Binding ResetPlaceSelectionCommand}" />
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                 IsVisible="{Binding IsListsAvailable}">
-                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                     BindingContext="{Binding ListsLayoutGroup}"
-                                     x:DataType="vm:ChoiceGroupViewModel">
+        <!--
+            Contact search (issue #42): a dimmed backdrop and a card with a search field and the matching contacts of an
+            address book with hundreds of entries; a tap on a contact adds or removes it without losing the search.
+        -->
+        <Grid x:Name="ContactPickerOverlay"
+              BindingContext="{Binding ContactPicker}"
+              x:DataType="vm:DashboardContactPickerViewModel"
+              IsVisible="{Binding IsOpen}"
+              BackgroundColor="{StaticResource OverlayScrim}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseCommand}" />
+            </Grid.GestureRecognizers>
+            <Border Style="{StaticResource CardBorder}"
+                    Margin="{DynamicResource SpacingM}"
+                    SemanticProperties.Description="{x:Static strings:AppResources.ContactPickerTitle}">
+                <Border.GestureRecognizers>
+                    <!-- Taps on the card itself never close the search. -->
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <Grid RowDefinitions="Auto,Auto,*,Auto"
+                      RowSpacing="{DynamicResource SpacingSM}">
                     <Label Style="{StaticResource SubheadlineLabel}"
                            SemanticProperties.HeadingLevel="Level2"
-                           Text="{Binding Title}" />
-                    <controls:ChoiceOptionsView />
-                </VerticalStackLayout>
-            </VerticalStackLayout>
-        </VerticalStackLayout>
-    </ScrollView>
+                           Text="{x:Static strings:AppResources.ContactPickerTitle}" />
+                    <Border Grid.Row="1"
+                            Style="{StaticResource InputBorder}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Entry x:Name="SearchEntry"
+                                   Text="{Binding SearchText}"
+                                   Placeholder="{x:Static strings:AppResources.ContactPickerSearchPlaceholder}"
+                                   ReturnType="Search"
+                                   SemanticProperties.Description="{x:Static strings:AppResources.ContactPickerSearchPlaceholder}" />
+                            <Button x:Name="ClearSearchButton"
+                                    Grid.Column="1"
+                                    Style="{StaticResource IconButton}"
+                                    Text="{x:Static res:Icons.Close}"
+                                    Command="{Binding ClearSearchCommand}"
+                                    IsVisible="{Binding HasSearchText}"
+                                    SemanticProperties.Description="{x:Static strings:AppResources.ContactPickerClearSearch}" />
+                        </Grid>
+                    </Border>
+                    <Grid Grid.Row="2"
+                          RowDefinitions="*,Auto">
+                        <CollectionView x:Name="ContactResults"
+                                        ItemsSource="{Binding Results}"
+                                        SelectionMode="None">
+                            <CollectionView.EmptyView>
+                                <Label Style="{StaticResource SecondaryLabel}"
+                                       Text="{x:Static strings:AppResources.ContactPickerNoResults}" />
+                            </CollectionView.EmptyView>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ContactPickerItemViewModel">
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="{DynamicResource SpacingSM}"
+                                          MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                          SemanticProperties.Description="{Binding AccessibleName}">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                                        </Grid.GestureRecognizers>
+                                        <Label Style="{StaticResource IconLabel}"
+                                               Text="{Binding Glyph}" />
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             VerticalOptions="Center">
+                                            <Label Text="{Binding Title}" />
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   Text="{Binding Detail}"
+                                                   IsVisible="{Binding HasDetail}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                        <Label Grid.Row="1"
+                               Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.ContactPickerMore}"
+                               IsVisible="{Binding HasMoreResults}" />
+                    </Grid>
+                    <Button Grid.Row="3"
+                            Text="{x:Static strings:AppResources.ContactPickerDone}"
+                            Command="{Binding CloseCommand}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
 </ContentPage>

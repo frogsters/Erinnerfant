@@ -8229,56 +8229,11 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Lege fest, welche Kontakte und Orte die Startseite zeigt und ob Kontakte, Orte und offene Listen als Liste oder als Raster mit zwei Kacheln nebeneinander erscheinen..
+        ///   Looks up a localized string similar to Lege fest, welche Kontakte und Orte die Startseite zeigt. Wie viele Kacheln nebeneinander stehen, richtet sich nach der Schriftgröße.
         /// </summary>
         public static string DashboardWidgetSettingsIntro {
             get {
                 return ResourceManager.GetString("DashboardWidgetSettingsIntro", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Liste.
-        /// </summary>
-        public static string DashboardWidgetLayoutList {
-            get {
-                return ResourceManager.GetString("DashboardWidgetLayoutList", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Raster.
-        /// </summary>
-        public static string DashboardWidgetLayoutGrid {
-            get {
-                return ResourceManager.GetString("DashboardWidgetLayoutGrid", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Darstellung der Kontakte.
-        /// </summary>
-        public static string DashboardWidgetContactsLayoutTitle {
-            get {
-                return ResourceManager.GetString("DashboardWidgetContactsLayoutTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Darstellung der Orte.
-        /// </summary>
-        public static string DashboardWidgetPlacesLayoutTitle {
-            get {
-                return ResourceManager.GetString("DashboardWidgetPlacesLayoutTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Darstellung der offenen Listen.
-        /// </summary>
-        public static string DashboardWidgetListsLayoutTitle {
-            get {
-                return ResourceManager.GetString("DashboardWidgetListsLayoutTitle", resourceCulture);
             }
         }
 
@@ -8292,7 +8247,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Ist niemand ausgewählt, zeigt die Startseite automatisch die wichtigsten Kontakte: Herz und Stern zuerst, dann die zuletzt angerufenen..
+        ///   Looks up a localized string similar to Diese Kontakte erscheinen auf der Startseite.
         /// </summary>
         public static string DashboardWidgetContactsSelectionHint {
             get {
@@ -9179,6 +9134,114 @@ namespace Erinnerfant.Resources.Strings {
         public static string GentleImpulseChannelDescription {
             get {
                 return ResourceManager.GetString("GentleImpulseChannelDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Niemand ausgewählt: Die Startseite zeigt automatisch die wichtigsten Kontakte – Herz und Stern zuerst, dann die zuletzt angerufenen.
+        /// </summary>
+        public static string DashboardWidgetContactsEmpty {
+            get {
+                return ResourceManager.GetString("DashboardWidgetContactsEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to + Kontakt hinzufügen.
+        /// </summary>
+        public static string DashboardWidgetAddContactButton {
+            get {
+                return ResourceManager.GetString("DashboardWidgetAddContactButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt hinzufügen.
+        /// </summary>
+        public static string DashboardWidgetAddContact {
+            get {
+                return ResourceManager.GetString("DashboardWidgetAddContact", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von der Startseite entfernen.
+        /// </summary>
+        public static string DashboardWidgetRemoveContactFormat {
+            get {
+                return ResourceManager.GetString("DashboardWidgetRemoveContactFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontaktsuche.
+        /// </summary>
+        public static string ContactPickerTitle {
+            get {
+                return ResourceManager.GetString("ContactPickerTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name, Gruppe oder Telefonnummer.
+        /// </summary>
+        public static string ContactPickerSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("ContactPickerSearchPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Suche löschen.
+        /// </summary>
+        public static string ContactPickerClearSearch {
+            get {
+                return ResourceManager.GetString("ContactPickerClearSearch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Kontakte gefunden.
+        /// </summary>
+        public static string ContactPickerNoResults {
+            get {
+                return ResourceManager.GetString("ContactPickerNoResults", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es gibt weitere Treffer. Grenze die Suche ein, um sie zu sehen.
+        /// </summary>
+        public static string ContactPickerMore {
+            get {
+                return ResourceManager.GetString("ContactPickerMore", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fertig.
+        /// </summary>
+        public static string ContactPickerDone {
+            get {
+                return ResourceManager.GetString("ContactPickerDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, ausgewählt. Antippen zum Entfernen.
+        /// </summary>
+        public static string ContactPickerSelectedFormat {
+            get {
+                return ResourceManager.GetString("ContactPickerSelectedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, nicht ausgewählt. Antippen zum Hinzufügen.
+        /// </summary>
+        public static string ContactPickerNotSelectedFormat {
+            get {
+                return ResourceManager.GetString("ContactPickerNotSelectedFormat", resourceCulture);
             }
         }
     }

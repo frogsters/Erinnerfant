@@ -97,8 +97,8 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Gastmodus: nur Alltagsfragen, keine Profilantworten werden gespeichert, Gäste werden nicht gewertet
 
 ### Gestaltungsregeln für alle Spiele
-- **Spiel-Header:** Oben links steht der Spielname, oben rechts der aktuelle Spielername. Ein Tipp auf den Spielernamen öffnet die Spielerauswahl zum Wechseln. (Begründung: spart Platz gegenüber einer dauerhaft sichtbaren Spielerauswahl-Leiste.)
-- **Kompakter Footer & kein Scrollen im Spielbereich:** Der Footer ist kompakt (geringe Höhe, reduzierte Ränder/Padding). Während des Spiels darf kein Scrollen nötig sein – alle Karten/Elemente sind vollständig sichtbar, und zentrale Aktionsbuttons (wie „Karten umdrehen“ bei „Finde Hugo“) bleiben dauerhaft im Blickfeld und erreichbar.
+- **Spiel-Header:** Oben links steht der Spielname, oben rechts der aktuelle Spielername. Ein Tipp auf den Spielernamen öffnet die Spielerauswahl zum Wechseln. (Begründung: spart Platz gegenüber einer dauerhaft sichtbaren Spielerauswahl-Leiste.) – *Umgesetzt in 1.16.0 für „Bilder-Puzzle“, „Finde Hugo“ und „Durchgerüttelt“ ([#36](https://github.com/frogsters/Erinnerfant/issues/36)).*
+- **Kompakter Footer & kein Scrollen im Spielbereich:** Der Footer ist kompakt (geringe Höhe, reduzierte Ränder/Padding). Während des Spiels darf kein Scrollen nötig sein – alle Karten/Elemente sind vollständig sichtbar, und zentrale Aktionsbuttons (wie „Karten umdrehen“ bei „Finde Hugo“) bleiben dauerhaft im Blickfeld und erreichbar. Sinnvolle Ausnahme: Brauchen Inhalte mehr Platz (z. B. viele Antwortvorschläge bei „Durchgerüttelt“ oder große Schriftgrößen), darf der mittlere Spielbereich sauber scrollen, damit nie etwas abgeschnitten oder gequetscht wird – Header, Footer und Antwort-Buttons bleiben dabei fest sichtbar. – *Umgesetzt in 1.16.0 für alle drei Spiele ([#36](https://github.com/frogsters/Erinnerfant/issues/36)).*
 - Gilt für Bilder-Puzzle, „Finde Hugo“, „Durchgerüttelt“ und alle künftigen Spiele; die Umsetzung im Code folgt in einem eigenen Schritt.
 
 ### Nicht im MVP

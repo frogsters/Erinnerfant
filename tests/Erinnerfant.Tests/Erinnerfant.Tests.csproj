@@ -63,6 +63,7 @@
   <ItemGroup>
     <None Include="..\..\Resources\Themes\*.xaml" Link="Themes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Resources\Raw\games\sounds\*" Link="Sounds\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Resources\Raw\questions\*.json" Link="Questions\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Resources\Styles\Styles.xaml" Link="Markup\Styles\Styles.xaml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Views\*.xaml" Link="Markup\Views\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Controls\*.xaml" Link="Markup\Controls\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

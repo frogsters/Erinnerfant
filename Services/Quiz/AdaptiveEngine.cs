@@ -165,10 +165,11 @@ public sealed class AdaptiveEngine : IAdaptiveEngine
             return available[0];
         }
 
-        // Weaker dimensions weigh more: a score of 20 is offered about three times as often as one of 80.
+        // Weaker dimensions weigh more: a score of 20 is offered about three times as often as one of 80. A game training
+        // two dimensions counts with their mean.
         var dimensions = await GetDimensionScoresAsync(cancellationToken).ConfigureAwait(false);
         var weights = available
-            .Select(type => 110 - dimensions.GetValueOrDefault(QuizCatalog.Get(type).Dimension, NeutralScore))
+            .Select(type => 110 - QuizCatalog.Get(type).Dimensions.Average(d => dimensions.GetValueOrDefault(d, NeutralScore)))
             .ToArray();
         var pick = _random.NextDouble() * weights.Sum();
         for (var i = 0; i < available.Count; i++)

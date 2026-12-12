@@ -5,7 +5,7 @@ namespace Erinnerfant.Models.Quiz;
 /// </summary>
 public enum CognitiveDimension
 {
-    /// <summary>Reaction speed.</summary>
+    /// <summary>Reaction and processing speed, e.g. how quickly a heard tone sequence is tapped back (issue #46).</summary>
     Reaction = 0,
 
     /// <summary>Short-term memory.</summary>
@@ -18,5 +18,8 @@ public enum CognitiveDimension
     SpatialOrientation = 3,
 
     /// <summary>Executive control: inhibiting the automatic reading, e.g. in the Stroop test (issue #45).</summary>
-    ExecutiveControl = 4
+    ExecutiveControl = 4,
+
+    /// <summary>Auditory working memory: keeping a heard sequence in mind, e.g. in "Klangfolge" (issue #46).</summary>
+    AuditoryWorkingMemory = 5
 }

@@ -28,6 +28,9 @@ public static class GameArt
     /// <summary>The illustrated tile of "Startampel" in the games menu.</summary>
     public const string StroopTile = "games/tile_stroop.jpg";
 
+    /// <summary>The illustrated tile of "Klangfolge" in the games menu.</summary>
+    public const string SimonSaysTile = "games/tile_simon_says.jpg";
+
     /// <summary>The illustrated tile of the random game in the games menu.</summary>
     public const string SurpriseTile = "games/tile_surprise.jpg";
 
@@ -39,6 +42,20 @@ public static class GameArt
 
     /// <summary>The Formula 1 racetrack at the start line that "Startampel" is played on.</summary>
     public const string RacetrackBackground = "games/bg_racetrack.jpg";
+
+    /// <summary>The calm music garden that "Klangfolge" is played in.</summary>
+    public const string MusicGardenBackground = "games/bg_music_garden.jpg";
+
+    /// <summary>Gets the tone clip of a "Klangfolge" pad: C4, E4, G4 and C5, a calm major chord from low to high.</summary>
+    /// <param name="pad">The pad.</param>
+    public static string SimonSaysTone(SimonPad pad) => pad switch
+    {
+        SimonPad.Red => "games/sounds/simon_c4.ogg",
+        SimonPad.Blue => "games/sounds/simon_e4.ogg",
+        SimonPad.Yellow => "games/sounds/simon_g4.ogg",
+        SimonPad.Green => "games/sounds/simon_c5.ogg",
+        _ => throw new ArgumentOutOfRangeException(nameof(pad), pad, "Unknown pad.")
+    };
 
     /// <summary>Gets the built-in puzzle photo for a random number from 0 (inclusive) to 1 (exclusive).</summary>
     public static PuzzlePhoto PickBuiltInPhoto(double random)

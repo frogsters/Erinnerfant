@@ -19,5 +19,8 @@ public enum QuizType
     DiceQuiz = 3,
 
     /// <summary>"Startampel": the Stroop test in Formula 1 design, tapping the ink color of a color word (issue #45).</summary>
-    Stroop = 4
+    Stroop = 4,
+
+    /// <summary>"Klangfolge": Simon-Says, repeating a tone sequence on four colored pads (issue #46).</summary>
+    SimonSays = 5
 }

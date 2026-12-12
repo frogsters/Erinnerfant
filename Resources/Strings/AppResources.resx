@@ -3224,4 +3224,88 @@
   <data name="StroopLeaveMessage" xml:space="preserve">
     <value>Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten.</value>
   </data>
+  <data name="GamesSimonSaysTitle" xml:space="preserve">
+    <value>Klangfolge</value>
+  </data>
+  <data name="GamesSimonSaysSubtitle" xml:space="preserve">
+    <value>Hör die Töne und spiel sie nach.</value>
+  </data>
+  <data name="SimonSaysTitle" xml:space="preserve">
+    <value>Klangfolge</value>
+  </data>
+  <data name="SimonSaysBriefingHeadlineFormat" xml:space="preserve">
+    <value>Stufe {0}: Hör gut zu!</value>
+  </data>
+  <data name="SimonSaysBriefingGoalSingle" xml:space="preserve">
+    <value>Ein Knopf leuchtet und spielt einen Ton. Tippe danach auf denselben Knopf.</value>
+  </data>
+  <data name="SimonSaysBriefingGoalFormat" xml:space="preserve">
+    <value>Die Knöpfe leuchten nacheinander und spielen {0} Töne. Tippe sie danach in derselben Reihenfolge nach.</value>
+  </data>
+  <data name="SimonSaysBriefingRoundFormat" xml:space="preserve">
+    <value>Es gibt {0} Folgen.</value>
+  </data>
+  <data name="SimonSaysBriefingRetry" xml:space="preserve">
+    <value>Bei einem Fehler hörst du die Folge in Ruhe noch einmal.</value>
+  </data>
+  <data name="SimonSaysToneLow" xml:space="preserve">
+    <value>tiefer Ton</value>
+  </data>
+  <data name="SimonSaysToneMiddleLow" xml:space="preserve">
+    <value>mittlerer Ton</value>
+  </data>
+  <data name="SimonSaysToneMiddleHigh" xml:space="preserve">
+    <value>höherer Ton</value>
+  </data>
+  <data name="SimonSaysToneHigh" xml:space="preserve">
+    <value>hoher Ton</value>
+  </data>
+  <data name="SimonSaysPadDescriptionFormat" xml:space="preserve">
+    <value>Knopf {0}, {1}</value>
+  </data>
+  <data name="SimonSaysPromptListen" xml:space="preserve">
+    <value>Hör gut zu …</value>
+  </data>
+  <data name="SimonSaysPromptRepeat" xml:space="preserve">
+    <value>Jetzt du!</value>
+  </data>
+  <data name="SimonSaysFeedbackCorrect" xml:space="preserve">
+    <value>Richtig!</value>
+  </data>
+  <data name="SimonSaysFeedbackRetry" xml:space="preserve">
+    <value>Fast! Hör noch einmal zu.</value>
+  </data>
+  <data name="SimonSaysFeedbackNext" xml:space="preserve">
+    <value>Diese Folge war knifflig. Weiter geht's.</value>
+  </data>
+  <data name="SimonSaysProgressFormat" xml:space="preserve">
+    <value>Folge {0} von {1}</value>
+  </data>
+  <data name="SimonSaysPraiseGreat" xml:space="preserve">
+    <value>Wunderbar zugehört!</value>
+  </data>
+  <data name="SimonSaysPraiseGood" xml:space="preserve">
+    <value>Gut gemacht!</value>
+  </data>
+  <data name="SimonSaysPraiseDone" xml:space="preserve">
+    <value>Geschafft!</value>
+  </data>
+  <data name="SimonSaysResultFormat" xml:space="preserve">
+    <value>{0} Punkte – {1} von {2} Folgen nachgespielt, {3} s pro Ton.</value>
+  </data>
+  <data name="SimonSaysNextLevelButton" xml:space="preserve">
+    <value>Nächste Stufe</value>
+  </data>
+  <data name="SimonSaysPlayAgainButton" xml:space="preserve">
+    <value>Nochmal</value>
+  </data>
+  <data name="SimonSaysBackButton" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="SimonSaysLeaveTitle" xml:space="preserve">
+    <value>Klangfolge verlassen?</value>
+  </data>
+  <data name="SimonSaysLeaveMessage" xml:space="preserve">
+    <value>Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten.</value>
+  </data>
 </root>

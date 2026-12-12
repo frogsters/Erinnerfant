@@ -9604,5 +9604,257 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("StroopLeaveMessage", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klangfolge.
+        /// </summary>
+        public static string GamesSimonSaysTitle {
+            get {
+                return ResourceManager.GetString("GamesSimonSaysTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hör die Töne und spiel sie nach..
+        /// </summary>
+        public static string GamesSimonSaysSubtitle {
+            get {
+                return ResourceManager.GetString("GamesSimonSaysSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klangfolge.
+        /// </summary>
+        public static string SimonSaysTitle {
+            get {
+                return ResourceManager.GetString("SimonSaysTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stufe {0}: Hör gut zu!.
+        /// </summary>
+        public static string SimonSaysBriefingHeadlineFormat {
+            get {
+                return ResourceManager.GetString("SimonSaysBriefingHeadlineFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein Knopf leuchtet und spielt einen Ton. Tippe danach auf denselben Knopf..
+        /// </summary>
+        public static string SimonSaysBriefingGoalSingle {
+            get {
+                return ResourceManager.GetString("SimonSaysBriefingGoalSingle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Knöpfe leuchten nacheinander und spielen {0} Töne. Tippe sie danach in derselben Reihenfolge nach..
+        /// </summary>
+        public static string SimonSaysBriefingGoalFormat {
+            get {
+                return ResourceManager.GetString("SimonSaysBriefingGoalFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es gibt {0} Folgen..
+        /// </summary>
+        public static string SimonSaysBriefingRoundFormat {
+            get {
+                return ResourceManager.GetString("SimonSaysBriefingRoundFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bei einem Fehler hörst du die Folge in Ruhe noch einmal..
+        /// </summary>
+        public static string SimonSaysBriefingRetry {
+            get {
+                return ResourceManager.GetString("SimonSaysBriefingRetry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to tiefer Ton.
+        /// </summary>
+        public static string SimonSaysToneLow {
+            get {
+                return ResourceManager.GetString("SimonSaysToneLow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to mittlerer Ton.
+        /// </summary>
+        public static string SimonSaysToneMiddleLow {
+            get {
+                return ResourceManager.GetString("SimonSaysToneMiddleLow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to höherer Ton.
+        /// </summary>
+        public static string SimonSaysToneMiddleHigh {
+            get {
+                return ResourceManager.GetString("SimonSaysToneMiddleHigh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to hoher Ton.
+        /// </summary>
+        public static string SimonSaysToneHigh {
+            get {
+                return ResourceManager.GetString("SimonSaysToneHigh", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Knopf {0}, {1}.
+        /// </summary>
+        public static string SimonSaysPadDescriptionFormat {
+            get {
+                return ResourceManager.GetString("SimonSaysPadDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Hör gut zu ….
+        /// </summary>
+        public static string SimonSaysPromptListen {
+            get {
+                return ResourceManager.GetString("SimonSaysPromptListen", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jetzt du!.
+        /// </summary>
+        public static string SimonSaysPromptRepeat {
+            get {
+                return ResourceManager.GetString("SimonSaysPromptRepeat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Richtig!.
+        /// </summary>
+        public static string SimonSaysFeedbackCorrect {
+            get {
+                return ResourceManager.GetString("SimonSaysFeedbackCorrect", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fast! Hör noch einmal zu..
+        /// </summary>
+        public static string SimonSaysFeedbackRetry {
+            get {
+                return ResourceManager.GetString("SimonSaysFeedbackRetry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Folge war knifflig. Weiter geht's..
+        /// </summary>
+        public static string SimonSaysFeedbackNext {
+            get {
+                return ResourceManager.GetString("SimonSaysFeedbackNext", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Folge {0} von {1}.
+        /// </summary>
+        public static string SimonSaysProgressFormat {
+            get {
+                return ResourceManager.GetString("SimonSaysProgressFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wunderbar zugehört!.
+        /// </summary>
+        public static string SimonSaysPraiseGreat {
+            get {
+                return ResourceManager.GetString("SimonSaysPraiseGreat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gut gemacht!.
+        /// </summary>
+        public static string SimonSaysPraiseGood {
+            get {
+                return ResourceManager.GetString("SimonSaysPraiseGood", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Geschafft!.
+        /// </summary>
+        public static string SimonSaysPraiseDone {
+            get {
+                return ResourceManager.GetString("SimonSaysPraiseDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Punkte – {1} von {2} Folgen nachgespielt, {3} s pro Ton..
+        /// </summary>
+        public static string SimonSaysResultFormat {
+            get {
+                return ResourceManager.GetString("SimonSaysResultFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Stufe.
+        /// </summary>
+        public static string SimonSaysNextLevelButton {
+            get {
+                return ResourceManager.GetString("SimonSaysNextLevelButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal.
+        /// </summary>
+        public static string SimonSaysPlayAgainButton {
+            get {
+                return ResourceManager.GetString("SimonSaysPlayAgainButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück.
+        /// </summary>
+        public static string SimonSaysBackButton {
+            get {
+                return ResourceManager.GetString("SimonSaysBackButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klangfolge verlassen?.
+        /// </summary>
+        public static string SimonSaysLeaveTitle {
+            get {
+                return ResourceManager.GetString("SimonSaysLeaveTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese kurze Runde wird nicht gespeichert. Du kannst sie jederzeit neu starten..
+        /// </summary>
+        public static string SimonSaysLeaveMessage {
+            get {
+                return ResourceManager.GetString("SimonSaysLeaveMessage", resourceCulture);
+            }
+        }
     }
 }

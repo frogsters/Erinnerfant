@@ -37,6 +37,7 @@
     <Compile Include="..\..\Services\Dashboard\*.cs" Link="Linked\Services\Dashboard\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Kiosk\*.cs" Link="Linked\Services\Kiosk\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Apps\*.cs" Link="Linked\Services\Apps\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Home\*.cs" Link="Linked\Services\Home\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Gamification\*.cs" Link="Linked\Services\Gamification\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Metrics\*.cs" Link="Linked\Services\Metrics\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Demo\*.cs" Link="Linked\Services\Demo\%(Filename)%(Extension)" />

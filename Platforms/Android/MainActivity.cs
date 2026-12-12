@@ -5,6 +5,7 @@ using Android.Content.Res;
 using Android.OS;
 using AndroidX.Activity;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Theming;
 
@@ -16,7 +17,8 @@ namespace Erinnerfant;
 /// <c>OnBackPressedDispatcher</c> that <see cref="MauiAppCompatActivity"/> registers; this activity must not
 /// override the deprecated <c>OnBackPressed</c>.
 /// The fixed Java name is the target of the optional home launcher alias in <c>AndroidManifest.xml</c> (issue #30);
-/// <see cref="LaunchMode.SingleTask"/> lets the home button return to this instance instead of starting a second one.
+/// <see cref="LaunchMode.SingleTask"/> lets the home button return to this instance instead of starting a second one, and the
+/// <c>MAIN</c> + <c>HOME</c> intent it delivers shows the start page (issue #52).
 /// </remarks>
 [Activity(
     Name = "at.erinnerfant.app.MainActivity",
@@ -41,6 +43,7 @@ public class MainActivity : MauiAppCompatActivity
         if (savedInstanceState is null)
         {
             ForwardCallNoteRequest(Intent);
+            ForwardHomeButton(Intent);
         }
     }
 
@@ -93,10 +96,27 @@ public class MainActivity : MauiAppCompatActivity
     {
         base.OnNewIntent(intent);
         ForwardCallNoteRequest(intent);
+        ForwardHomeButton(intent);
     }
 
     private static T? GetService<T>()
         where T : class => IPlatformApplication.Current?.Services.GetService<T>();
+
+    /// <summary>
+    /// Shows the start page when the home button was pressed while Erinnerfant is the home app. Other launches, such as the
+    /// notification, an app icon or the recent apps list, keep the page the user left.
+    /// </summary>
+    private static void ForwardHomeButton(Intent? intent)
+    {
+        if (intent is null
+            || !HomeRoute.IsHomeButtonIntent(intent.Action, intent.Categories, intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory)))
+        {
+            return;
+        }
+
+        // Never throws; the activity must not wait for the navigation.
+        _ = GetService<IHomeNavigationService>()?.GoHomeAsync();
+    }
 
     /// <summary>
     /// Hands a tap on the "Worum ging es?" notification to the <see cref="IPendingCallNoteCoordinator"/>;

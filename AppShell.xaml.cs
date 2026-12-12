@@ -1,6 +1,7 @@
 using Erinnerfant.Controls;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Home;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 
@@ -16,7 +17,7 @@ public partial class AppShell : Shell
     /// <summary>
     /// Initializes a new instance of the <see cref="AppShell"/> class.
     /// </summary>
-    public AppShell(FlyoutViewModel flyout, IFeatureFlagService features)
+    public AppShell(FlyoutViewModel flyout, IFeatureFlagService features, IHomeNavigationService home)
     {
         InitializeComponent();
         _features = features;
@@ -56,12 +57,26 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.MemoryQuiz, typeof(RecallQuizPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };
-        Navigated += (_, _) => flyout.UpdateSelection(CurrentState?.Location?.OriginalString);
+        Navigated += (_, e) =>
+        {
+            flyout.UpdateSelection(CurrentState?.Location?.OriginalString);
+
+            // Issue #52: choosing the "Start" tab always shows the start page itself, not a sub-page left open earlier.
+            if (IsTabSwitch(e.Source) && HomeRoute.IsInStartTab(e.Current?.Location?.OriginalString))
+            {
+                _ = home.GoHomeAsync();
+            }
+        };
 
         // The shell lives as long as the app, so the subscription does not outlive it.
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(UpdateTabVisibility);
         UpdateTabVisibility();
     }
+
+    private static bool IsTabSwitch(ShellNavigationSource source) =>
+        source is ShellNavigationSource.ShellItemChanged
+            or ShellNavigationSource.ShellSectionChanged
+            or ShellNavigationSource.ShellContentChanged;
 
     /// <summary>Hides the tabs of disabled features; leaving such a page is up to the access coordinator.</summary>
     private void UpdateTabVisibility()

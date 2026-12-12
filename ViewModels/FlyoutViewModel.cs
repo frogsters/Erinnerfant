@@ -5,6 +5,7 @@ using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
@@ -35,6 +36,7 @@ public partial class FlyoutViewModel : ObservableObject
         IAdminSessionService adminSession,
         IFeatureFlagService features,
         INavigationService navigation,
+        IHomeNavigationService home,
         ILogger<FlyoutViewModel> logger)
     {
         _adminSession = adminSession;
@@ -44,7 +46,7 @@ public partial class FlyoutViewModel : ObservableObject
 
         _userItems = new[]
         {
-            new NavigationItemViewModel(Routes.Main, AppResources.NavStart, Icons.Home, navigation.GoToAsync),
+            new NavigationItemViewModel(Routes.Main, AppResources.NavStart, Icons.Home, _ => home.GoHomeAsync()),
             new NavigationItemViewModel(Routes.Diary, AppResources.NavDiary, Icons.Diary, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.LogEvent, AppResources.NavLogEvent, Icons.LogEvent, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Appointments, AppResources.NavAppointments, Icons.Appointments, navigation.GoToAsync),

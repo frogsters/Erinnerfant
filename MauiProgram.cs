@@ -19,6 +19,8 @@ using Erinnerfant.Services.Emergency;
 using Erinnerfant.Services.Emergency.Maui;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Gamification;
+using Erinnerfant.Services.Home;
+using Erinnerfant.Services.Home.Maui;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Matching;
@@ -326,6 +328,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<ITextToSpeechService, MauiTextToSpeechService>();
 
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+        builder.Services.AddSingleton<INavigationStackHost, ShellNavigationStackHost>();
+        builder.Services.AddSingleton<IHomeNavigationService, HomeNavigationService>();
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();
         builder.Services.AddSingleton<IUiDispatcher, MainThreadUiDispatcher>();
         builder.Services.AddSingleton(TimeProvider.System);

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             x:Class="Erinnerfant.Controls.MicrophoneIconButton">
+
+    <!--
+        Drawn as a bordered circle with an icon label instead of a native Button: on Android the MaterialButton
+        text of a Button can stay blank until the first tap changes its state. The code-behind mirrors the
+        control properties onto the circle and the glyph.
+    -->
+    <ContentView.Content>
+        <Border x:Name="Circle">
+            <Border.StrokeShape>
+                <RoundRectangle x:Name="CircleShape" CornerRadius="24" />
+            </Border.StrokeShape>
+            <Label x:Name="GlyphLabel"
+                   FontFamily="{x:Static res:Icons.FontAlias}"
+                   FontAttributes="None"
+                   Text="{x:Static res:Icons.Microphone}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center" />
+        </Border>
+    </ContentView.Content>
+</ContentView>

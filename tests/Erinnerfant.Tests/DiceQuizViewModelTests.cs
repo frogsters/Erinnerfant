@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
 using Erinnerfant.Models.Photos;
 using Erinnerfant.Models.Quiz;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Matching;
 using Erinnerfant.Services.Quiz;
@@ -17,6 +18,8 @@ namespace Erinnerfant.Tests;
 public sealed class DiceQuizViewModelTests : IAsyncDisposable
 {
     private readonly TestDatabase _db = new();
+    private readonly FakeNavigation _navigation = new();
+    private readonly FakeDialogService _dialogs = new();
     private readonly DiceQuizEngine _engine;
 
     public DiceQuizViewModelTests()
@@ -37,8 +40,8 @@ public sealed class DiceQuizViewModelTests : IAsyncDisposable
         new SpeechStub(),
         new UnsupportedAudioClipPlayer(),
         new InvitationStub(),
-        new NavigationStub(),
-        new DialogStub(),
+        _navigation,
+        _dialogs,
         new DispatcherStub(),
         new VoiceInputViewModel(new SpeechToTextStub(), new FakeFeatureFlagService()),
         TimeProvider.System,
@@ -56,6 +59,73 @@ public sealed class DiceQuizViewModelTests : IAsyncDisposable
         await vm.ContinueCommand.ExecuteAsync(null);
         Assert.True(vm.IsAsking);
         return vm;
+    }
+
+    [Fact]
+    public async Task Leave_WhileAsking_BackToTheGameStays()
+    {
+        var vm = await StartAsync(1);
+        _dialogs.ConfirmResult = false;
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _dialogs.ConfirmCount);
+        Assert.Equal((AppResources.GameLeaveTitle, AppResources.GameLeaveMessage, "Wirklich verlassen", "Zurück zum Spiel"), _dialogs.LastConfirm);
+        Assert.True(vm.IsAsking);
+        Assert.Equal(0, _navigation.BackCount);
+    }
+
+    [Fact]
+    public async Task Leave_Confirmed_KeepsTheOpenGameAndLeavesOnce()
+    {
+        var vm = await StartAsync(1);
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
+        Assert.NotNull(await _db.GameSessions.GetAsync(QuizType.DiceQuiz));
+    }
+
+    [Fact]
+    public async Task Leave_OnTheResult_LeavesWithoutAsking()
+    {
+        var vm = await StartAsync(1);
+        await AnswerQuestionsAsync(vm);
+        var wanted = vm.Round!.Items[0].Name;
+        await ((IAsyncRelayCommand)vm.Options.Single(o => o.Text == wanted).ChooseCommand).ExecuteAsync(null);
+        Assert.True(vm.IsFinished);
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
+    }
+
+    [Fact]
+    public async Task Leave_OnTheBriefing_LeavesWithoutAsking()
+    {
+        var vm = CreateViewModel();
+        vm.Initialize(1);
+        await vm.LoadCommand.ExecuteAsync(null);
+        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+        Assert.True(vm.IsBriefing);
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
+    }
+
+    [Fact]
+    public async Task ContinueLater_DoesNotAskTheBackButtonQuestion()
+    {
+        var vm = await StartAsync(1);
+
+        await vm.ContinueLaterCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
     }
 
     private static async Task AnswerQuestionsAsync(DiceQuizViewModel vm)
@@ -248,28 +318,6 @@ public sealed class DiceQuizViewModelTests : IAsyncDisposable
     private sealed class InvitationStub : IQuizInvitationService
     {
         public Task RefreshAsync(CancellationToken cancellationToken = default) => Task.CompletedTask;
-    }
-
-    private sealed class NavigationStub : INavigationService
-    {
-        public Task GoToAsync(string route) => Task.CompletedTask;
-
-        public Task PushAsync(string route, IDictionary<string, object>? parameters = null) => Task.CompletedTask;
-
-        public Task ReplaceAsync(string route, IDictionary<string, object>? parameters = null) => Task.CompletedTask;
-
-        public Task GoBackAsync() => Task.CompletedTask;
-    }
-
-    private sealed class DialogStub : IDialogService
-    {
-        public Task<bool> ConfirmAsync(string title, string message, string accept, string cancel) => Task.FromResult(false);
-
-        public Task AlertAsync(string title, string message, string cancel) => Task.CompletedTask;
-
-        public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) => Task.FromResult<string?>(null);
-
-        public Task<string?> ChooseAsync(string title, string cancel, IReadOnlyList<string> options) => Task.FromResult<string?>(null);
     }
 
     private sealed class DispatcherStub : IUiDispatcher

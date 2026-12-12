@@ -1859,6 +1859,18 @@
   <data name="AbortKeepPlaying" xml:space="preserve">
     <value>Weiterspielen</value>
   </data>
+  <data name="GameLeaveTitle" xml:space="preserve">
+    <value>Spiel wirklich verlassen?</value>
+  </data>
+  <data name="GameLeaveMessage" xml:space="preserve">
+    <value>Wenn du jetzt gehst, bleibt dein Spiel als offenes Spiel gespeichert. Du kannst es später auf der Startseite weiterspielen.</value>
+  </data>
+  <data name="GameLeaveConfirm" xml:space="preserve">
+    <value>Wirklich verlassen</value>
+  </data>
+  <data name="GameLeaveStay" xml:space="preserve">
+    <value>Zurück zum Spiel</value>
+  </data>
   <data name="AbortReasonTooHard" xml:space="preserve">
     <value>Zu schwer</value>
   </data>

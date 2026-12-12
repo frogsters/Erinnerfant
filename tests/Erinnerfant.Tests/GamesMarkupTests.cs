@@ -111,6 +111,22 @@ public class GamesMarkupTests
         Assert.Contains(elements, e => e.Name.LocalName == "MicrophoneIconButton");
     }
 
+    [Theory]
+    [InlineData("ImagePuzzlePage.xaml")]
+    [InlineData("FindHugoPage.xaml")]
+    [InlineData("DiceQuizPage.xaml")]
+    public void GamePages_AskBeforeTheBackButtonLeavesARunningRound(string page)
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!;
+        var behavior = Assert.Single(root.Descendants(), e => e.Name.LocalName == "BackButtonBehavior");
+        var codeBehind = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind", "Views", page + ".cs"));
+
+        Assert.Equal("Shell.BackButtonBehavior", behavior.Parent!.Name.LocalName);
+        Assert.Equal("{Binding LeaveCommand}", (string?)behavior.Attribute("Command"));
+        Assert.Contains("protected override bool OnBackButtonPressed()", codeBehind, StringComparison.Ordinal);
+        Assert.Contains("LeaveCommand.Execute(null)", codeBehind, StringComparison.Ordinal);
+    }
+
     private static XElement Content(string page) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements()
             .First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));

@@ -53,6 +53,7 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
     private int? _requestedLevel;
     private bool _isLoaded;
     private bool _isFinishing;
+    private bool _isConfirmingLeave;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsPlaying), nameof(IsFinished), nameof(ShowsReference), nameof(ShowsSolvedPicture), nameof(CanRotate))]
@@ -365,6 +366,44 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private Task ContinueLaterAsync() => RunSafeAsync(async () =>
     {
+        await PauseAsync();
+        await _navigation.GoBackAsync();
+    });
+
+    /// <summary>
+    /// Leaves the game by the back button. A running round asks first and then stays kept as an open game; without a
+    /// running round, e.g. on the briefing or the result, the page simply closes.
+    /// </summary>
+    [RelayCommand]
+    private Task LeaveAsync() => RunSafeAsync(async () =>
+    {
+        if (_isConfirmingLeave)
+        {
+            return;
+        }
+
+        if (IsPlaying)
+        {
+            _isConfirmingLeave = true;
+            try
+            {
+                PauseClock();
+                if (!await GameLeaveConfirmation.AskAsync(_dialogs))
+                {
+                    if (!PlayerPicker.IsVisible)
+                    {
+                        ResumeClock();
+                    }
+
+                    return;
+                }
+            }
+            finally
+            {
+                _isConfirmingLeave = false;
+            }
+        }
+
         await PauseAsync();
         await _navigation.GoBackAsync();
     });

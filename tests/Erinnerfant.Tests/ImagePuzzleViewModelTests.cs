@@ -1,5 +1,6 @@
 using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.ViewModels;
@@ -349,6 +350,100 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
     public void FormatClock_ShowsMinutesAndSeconds(double seconds, string expected)
     {
         Assert.Equal(expected, ImagePuzzleViewModel.FormatClock(TimeSpan.FromSeconds(seconds)));
+    }
+
+    [Fact]
+    public async Task Leave_WhilePlaying_AsksWithTheOpenGameHint()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        _dialogs.ConfirmResult = false;
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _dialogs.ConfirmCount);
+        Assert.Equal((AppResources.GameLeaveTitle, AppResources.GameLeaveMessage, "Wirklich verlassen", "Zurück zum Spiel"), _dialogs.LastConfirm);
+    }
+
+    [Fact]
+    public async Task Leave_BackToTheGame_StaysAndKeepsTheClockRunning()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        _dialogs.ConfirmResult = false;
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+        _time.Advance(TimeSpan.FromSeconds(5));
+
+        Assert.True(vm.IsPlaying);
+        Assert.Equal(0, _navigation.BackCount);
+        Assert.Equal(5, vm.Elapsed.TotalSeconds, 3);
+        Assert.Empty(await _db.Scores.GetAbortsAsync(DateTime.MinValue, includeExcluded: true));
+    }
+
+    [Fact]
+    public async Task Leave_Confirmed_KeepsTheOpenGameAndLeavesOnce()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        _time.Advance(TimeSpan.FromSeconds(12));
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
+        var kept = await _db.GameSessions.GetAsync(QuizType.ImagePuzzle);
+        Assert.NotNull(kept);
+        Assert.Equal(12, kept.ElapsedSeconds, 3);
+        Assert.Empty(await _db.Scores.GetAbortsAsync(DateTime.MinValue, includeExcluded: true));
+    }
+
+    [Fact]
+    public async Task Leave_OnTheBriefing_LeavesWithoutAsking()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
+    }
+
+    [Fact]
+    public async Task Leave_OnTheResult_LeavesWithoutAsking()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        await SolveAsync(vm);
+        Assert.True(vm.IsFinished);
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
+    }
+
+    [Fact]
+    public async Task ContinueLaterAndEndGame_DoNotAskTheBackButtonQuestion()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        await vm.ContinueLaterCommand.ExecuteAsync(null);
+
+        var next = CreateViewModel();
+        await StartAsMainUserAsync(next);
+        next.StartCommand.Execute(null);
+        _dialogs.Choice = "Einfach beenden";
+        await next.EndGameCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(2, _navigation.BackCount);
     }
 
     private static async Task StartAsMainUserAsync(ImagePuzzleViewModel vm)

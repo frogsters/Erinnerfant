@@ -5510,6 +5510,42 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Spiel wirklich verlassen?.
+        /// </summary>
+        public static string GameLeaveTitle {
+            get {
+                return ResourceManager.GetString("GameLeaveTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wenn du jetzt gehst, bleibt dein Spiel als offenes Spiel gespeichert. Du kannst es später auf der Startseite weiterspielen..
+        /// </summary>
+        public static string GameLeaveMessage {
+            get {
+                return ResourceManager.GetString("GameLeaveMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wirklich verlassen.
+        /// </summary>
+        public static string GameLeaveConfirm {
+            get {
+                return ResourceManager.GetString("GameLeaveConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zum Spiel.
+        /// </summary>
+        public static string GameLeaveStay {
+            get {
+                return ResourceManager.GetString("GameLeaveStay", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Zu schwer.
         /// </summary>
         public static string AbortReasonTooHard {

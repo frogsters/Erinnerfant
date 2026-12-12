@@ -63,9 +63,12 @@ internal sealed class FakeDialogService : IDialogService
 
     public int ConfirmCount { get; private set; }
 
+    public (string Title, string Message, string Accept, string Cancel)? LastConfirm { get; private set; }
+
     public Task<bool> ConfirmAsync(string title, string message, string accept, string cancel)
     {
         ConfirmCount++;
+        LastConfirm = (title, message, accept, cancel);
         return Task.FromResult(ConfirmResult);
     }
 

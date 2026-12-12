@@ -1,6 +1,7 @@
 using Erinnerfant.Models;
 using Erinnerfant.Models.Photos;
 using Erinnerfant.Models.Quiz;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.ViewModels;
@@ -251,6 +252,73 @@ public sealed class FindHugoViewModelTests : IAsyncDisposable
         {
             _time.Advance(TimeSpan.FromSeconds(1));
         }
+    }
+
+    [Fact]
+    public async Task Leave_WhileMemorizingOrSearching_AsksWithTheOpenGameHint()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        _dialogs.ConfirmResult = false;
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+        await vm.FlipCardsCommand.ExecuteAsync(null);
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(2, _dialogs.ConfirmCount);
+        Assert.Equal((AppResources.GameLeaveTitle, AppResources.GameLeaveMessage, "Wirklich verlassen", "Zurück zum Spiel"), _dialogs.LastConfirm);
+        Assert.True(vm.IsSearching);
+        Assert.Equal(0, _navigation.BackCount);
+    }
+
+    [Fact]
+    public async Task Leave_Confirmed_KeepsTheOpenGameAndLeavesOnce()
+    {
+        var vm = CreateViewModel();
+        vm.Initialize(5);
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+        await vm.FlipCardsCommand.ExecuteAsync(null);
+        _time.Advance(TimeSpan.FromSeconds(6));
+
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
+        var kept = await _db.GameSessions.GetAsync(QuizType.FindHugo);
+        Assert.NotNull(kept);
+        Assert.Equal(6, kept.ElapsedSeconds, 3);
+        Assert.Empty(await _db.Scores.GetAbortsAsync(DateTime.MinValue, includeExcluded: true));
+    }
+
+    [Fact]
+    public async Task Leave_OnTheBriefingOrTheResult_LeavesWithoutAsking()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        await vm.LeaveCommand.ExecuteAsync(null);
+
+        var finished = CreateViewModel();
+        await StartAsMainUserAsync(finished);
+        await StartAndFinishAsync(finished);
+        await finished.LeaveCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(2, _navigation.BackCount);
+    }
+
+    [Fact]
+    public async Task ContinueLater_DoesNotAskTheBackButtonQuestion()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+        vm.StartCommand.Execute(null);
+
+        await vm.ContinueLaterCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialogs.ConfirmCount);
+        Assert.Equal(1, _navigation.BackCount);
     }
 
     private static async Task StartAsMainUserAsync(FindHugoViewModel vm)

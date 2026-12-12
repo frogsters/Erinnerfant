@@ -36,4 +36,17 @@ public partial class DiceQuizPage : ContentPage
             await vm.PauseAsync();
         }
     }
+
+    /// <inheritdoc />
+    protected override bool OnBackButtonPressed()
+    {
+        // The system back button asks like the back arrow of the title bar before a running round is left.
+        if (BindingContext is DiceQuizViewModel vm)
+        {
+            vm.LeaveCommand.Execute(null);
+            return true;
+        }
+
+        return base.OnBackButtonPressed();
+    }
 }

@@ -16,6 +16,10 @@
         "Wer spielt?" covers everything until a player is chosen.
     -->
 
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding LeaveCommand}" />
+    </Shell.BackButtonBehavior>
+
     <Shell.TitleView>
         <controls:GameHeaderView x:Name="GameHeader"
                                  GameName="{x:Static strings:AppResources.FindHugoTitle}" />

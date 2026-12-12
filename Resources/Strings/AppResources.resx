@@ -83,6 +83,54 @@
   <data name="MainLogEventButton" xml:space="preserve">
     <value>Was war heute wichtig?</value>
   </data>
+  <data name="TodayPromptEmpty1" xml:space="preserve">
+    <value>Ist heute wirklich noch gar nichts passiert?</value>
+  </data>
+  <data name="TodayPromptEmpty2" xml:space="preserve">
+    <value>Gab es heute schon einen schönen Moment?</value>
+  </data>
+  <data name="TodayPromptEmpty3" xml:space="preserve">
+    <value>Was hat dir heute ein Lächeln geschenkt?</value>
+  </data>
+  <data name="TodayPromptEmpty4" xml:space="preserve">
+    <value>Möchtest du kurz festhalten, wie dein Tag bisher war?</value>
+  </data>
+  <data name="TodayPromptEmpty5" xml:space="preserve">
+    <value>Mit wem hast du heute gesprochen oder was hast du erlebt?</value>
+  </data>
+  <data name="TodayPromptEmpty6" xml:space="preserve">
+    <value>Auch kleine Dinge sind schön – willst du kurz etwas notieren?</value>
+  </data>
+  <data name="TodayPromptEmpty7" xml:space="preserve">
+    <value>Was hat dir heute gut getan?</value>
+  </data>
+  <data name="TodayPromptEmpty8" xml:space="preserve">
+    <value>Was möchtest du von heute nicht vergessen?</value>
+  </data>
+  <data name="TodayPromptInvite1" xml:space="preserve">
+    <value>Möchtest du noch etwas Persönliches zu heute festhalten?</value>
+  </data>
+  <data name="TodayPromptInvite2" xml:space="preserve">
+    <value>Wie war dein Tag bisher? Kurz notieren.</value>
+  </data>
+  <data name="TodayPromptInvite3" xml:space="preserve">
+    <value>Gab es heute neben dem Alltag noch etwas Schönes?</value>
+  </data>
+  <data name="TodayPromptInvite4" xml:space="preserve">
+    <value>Was ist dir heute noch durch den Kopf gegangen?</value>
+  </data>
+  <data name="TodayPromptInvite5" xml:space="preserve">
+    <value>Ein kurzer Satz zu heute – dann vergisst du ihn nicht.</value>
+  </data>
+  <data name="TodayCardNoteDescription" xml:space="preserve">
+    <value>Öffnet die Eingabe, um festzuhalten, was heute wichtig war</value>
+  </data>
+  <data name="TodayCardAddMoreButton" xml:space="preserve">
+    <value>Noch etwas ergänzen</value>
+  </data>
+  <data name="TodayCardAddMoreDescription" xml:space="preserve">
+    <value>Öffnet die Eingabe, um noch etwas zu heute zu ergänzen</value>
+  </data>
   <data name="LogEventTitle" xml:space="preserve">
     <value>Heute protokollieren</value>
   </data>

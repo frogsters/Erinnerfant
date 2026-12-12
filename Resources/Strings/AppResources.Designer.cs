@@ -182,6 +182,150 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Ist heute wirklich noch gar nichts passiert?.
+        /// </summary>
+        public static string TodayPromptEmpty1 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty1", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gab es heute schon einen schönen Moment?.
+        /// </summary>
+        public static string TodayPromptEmpty2 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty2", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was hat dir heute ein Lächeln geschenkt?.
+        /// </summary>
+        public static string TodayPromptEmpty3 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty3", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Möchtest du kurz festhalten, wie dein Tag bisher war?.
+        /// </summary>
+        public static string TodayPromptEmpty4 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty4", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mit wem hast du heute gesprochen oder was hast du erlebt?.
+        /// </summary>
+        public static string TodayPromptEmpty5 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty5", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auch kleine Dinge sind schön – willst du kurz etwas notieren?.
+        /// </summary>
+        public static string TodayPromptEmpty6 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty6", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was hat dir heute gut getan?.
+        /// </summary>
+        public static string TodayPromptEmpty7 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty7", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was möchtest du von heute nicht vergessen?.
+        /// </summary>
+        public static string TodayPromptEmpty8 {
+            get {
+                return ResourceManager.GetString("TodayPromptEmpty8", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Möchtest du noch etwas Persönliches zu heute festhalten?.
+        /// </summary>
+        public static string TodayPromptInvite1 {
+            get {
+                return ResourceManager.GetString("TodayPromptInvite1", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie war dein Tag bisher? Kurz notieren..
+        /// </summary>
+        public static string TodayPromptInvite2 {
+            get {
+                return ResourceManager.GetString("TodayPromptInvite2", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gab es heute neben dem Alltag noch etwas Schönes?.
+        /// </summary>
+        public static string TodayPromptInvite3 {
+            get {
+                return ResourceManager.GetString("TodayPromptInvite3", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Was ist dir heute noch durch den Kopf gegangen?.
+        /// </summary>
+        public static string TodayPromptInvite4 {
+            get {
+                return ResourceManager.GetString("TodayPromptInvite4", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein kurzer Satz zu heute – dann vergisst du ihn nicht..
+        /// </summary>
+        public static string TodayPromptInvite5 {
+            get {
+                return ResourceManager.GetString("TodayPromptInvite5", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Öffnet die Eingabe, um festzuhalten, was heute wichtig war.
+        /// </summary>
+        public static string TodayCardNoteDescription {
+            get {
+                return ResourceManager.GetString("TodayCardNoteDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch etwas ergänzen.
+        /// </summary>
+        public static string TodayCardAddMoreButton {
+            get {
+                return ResourceManager.GetString("TodayCardAddMoreButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Öffnet die Eingabe, um noch etwas zu heute zu ergänzen.
+        /// </summary>
+        public static string TodayCardAddMoreDescription {
+            get {
+                return ResourceManager.GetString("TodayCardAddMoreDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Heute protokollieren.
         /// </summary>
         public static string LogEventTitle {

@@ -134,17 +134,36 @@ public class GamesMarkupTests
         var elements = Content("GamesPage.xaml").DescendantsAndSelf().ToList();
         var grid = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "GameTiles");
         var tile = grid.Descendants().First(e => e.Name.LocalName == "Border");
-        var rows = ((string?)grid.Attribute("RowDefinitions"))!.Split(',').Length;
 
         Assert.Equal("Grid", grid.Name.LocalName);
         Assert.Equal("{StaticResource TwoColumnTileGrid}", (string?)grid.Attribute("Style"));
         Assert.Equal("{Binding Tiles}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
         Assert.Equal("{Binding GridRow}", (string?)tile.Attribute("Grid.Row"));
         Assert.Equal("{Binding GridColumn}", (string?)tile.Attribute("Grid.Column"));
-        Assert.True(rows * 2 >= QuizCatalog.All.Count);
-        Assert.Contains(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Title}");
-        Assert.Contains(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding LevelText}");
-        Assert.Contains(tile.Descendants(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding PlayCommand}");
+
+        // The compact layout stays the two-column tile; the wide layout is one horizontal row per game (issue #41).
+        var layouts = tile.Elements().Single(e => e.Name.LocalName == "Grid").Elements().Where(e => e.Name.LocalName == "Grid").ToList();
+        Assert.Equal(["{Binding IsCompact}", "{Binding IsWide}"], layouts.Select(l => (string?)l.Attribute("IsVisible")));
+        Assert.Equal("112,*", (string?)layouts[1].Attribute("ColumnDefinitions"));
+        foreach (var layout in layouts)
+        {
+            Assert.Contains(layout.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Title}");
+            Assert.Contains(layout.Descendants(), e => (string?)e.Attribute("Text") == "{Binding LevelText}");
+            Assert.Equal(1, layout.Descendants().Count(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding PlayCommand}"));
+            Assert.Equal(1, layout.Descendants().Count(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding ChooseLevelCommand}"));
+        }
+    }
+
+    [Fact]
+    public void GamesPage_FollowsTheColumnCountOfTheTextSize()
+    {
+        var codeBehind = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind", "Views", "GamesPage.xaml.cs"));
+
+        Assert.Contains("_viewModel.Activate();", codeBehind, StringComparison.Ordinal);
+        Assert.Contains("_viewModel.Deactivate();", codeBehind, StringComparison.Ordinal);
+        Assert.Contains("GameTiles.ColumnDefinitions = columns;", codeBehind, StringComparison.Ordinal);
+        Assert.Contains("GameTiles.RowDefinitions = rows;", codeBehind, StringComparison.Ordinal);
+        Assert.Contains("_viewModel.TileColumns", codeBehind, StringComparison.Ordinal);
     }
 
     [Fact]

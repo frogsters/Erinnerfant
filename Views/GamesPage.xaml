@@ -7,7 +7,7 @@
              x:DataType="vm:GamesViewModel"
              Title="{x:Static strings:AppResources.GamesTitle}">
 
-    <!-- Games menu of issues #26/#27: a warm illustrated background with compact, colorful game tiles, two per row. -->
+    <!-- Games menu of issues #26/#27: a warm illustrated background with compact, colorful game tiles, two per row or one wide row per game for large text (issue #41). -->
     <Grid>
         <Image Source="{Binding BackgroundFile}"
                Aspect="AspectFill"
@@ -48,10 +48,9 @@
                        Text="{Binding ErrorMessage}"
                        IsVisible="{Binding HasError}" />
 
-                <!-- Two compact game tiles side by side; the grid has a row for every two games of the catalog. -->
+                <!-- Compact game tiles, two side by side or one wide row per game for large text; the rows follow the games of the catalog. -->
                 <Grid x:Name="GameTiles"
                       Style="{StaticResource TwoColumnTileGrid}"
-                      RowDefinitions="Auto,Auto"
                       BindableLayout.ItemsSource="{Binding Tiles}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:GameTileViewModel">
@@ -62,45 +61,95 @@
                                     StrokeShape="RoundRectangle 24"
                                     StrokeThickness="3"
                                     Stroke="#F9A825">
-                                <Grid RowDefinitions="Auto,*,Auto">
-                                    <Image Source="{Binding ImageFile}"
-                                           Aspect="AspectFill"
-                                           HeightRequest="104"
-                                           SemanticProperties.Description="{Binding AccessibleText}">
-                                        <Image.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding PlayCommand}" />
-                                        </Image.GestureRecognizers>
-                                    </Image>
-                                    <VerticalStackLayout Grid.Row="1"
-                                                         Padding="10,8,10,4"
-                                                         Spacing="{DynamicResource SpacingXS}">
-                                        <Label Style="{StaticResource CompactTileTitleLabel}"
-                                               Text="{Binding Title}"
-                                               SemanticProperties.HeadingLevel="Level1" />
-                                        <Label Style="{StaticResource CardDetailLabel}"
-                                               Text="{Binding Subtitle}"
-                                               MaxLines="3"
-                                               LineBreakMode="TailTruncation"
-                                               AutomationProperties.IsInAccessibleTree="False" />
-                                        <Label Style="{StaticResource CardDetailLabel}"
-                                               Text="{Binding LevelText}"
-                                               FontAttributes="Bold"
-                                               AutomationProperties.IsInAccessibleTree="False" />
-                                        <Label Style="{StaticResource CardDetailLabel}"
-                                               Text="{Binding PersonalBestText}"
-                                               AutomationProperties.IsInAccessibleTree="False" />
-                                    </VerticalStackLayout>
-                                    <VerticalStackLayout Grid.Row="2"
-                                                         Padding="10,4,10,10"
-                                                         Spacing="{DynamicResource SpacingXS}">
-                                        <Button Style="{StaticResource CompactTileButton}"
-                                                Text="{x:Static strings:AppResources.PuzzleStartButton}"
-                                                Command="{Binding PlayCommand}" />
-                                        <Button Style="{StaticResource CompactTileSecondaryButton}"
-                                                Text="{x:Static strings:AppResources.GamesChooseLevelButton}"
-                                                SemanticProperties.Description="{x:Static strings:AppResources.GamesChooseLevelDescription}"
-                                                Command="{Binding ChooseLevelCommand}" />
-                                    </VerticalStackLayout>
+                                <Grid>
+                                    <!-- Two tiles per row: picture on top, details and stacked buttons beneath. -->
+                                    <Grid RowDefinitions="Auto,*,Auto"
+                                          IsVisible="{Binding IsCompact}">
+                                        <Image Source="{Binding ImageFile}"
+                                               Aspect="AspectFill"
+                                               HeightRequest="104"
+                                               SemanticProperties.Description="{Binding AccessibleText}">
+                                            <Image.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding PlayCommand}" />
+                                            </Image.GestureRecognizers>
+                                        </Image>
+                                        <VerticalStackLayout Grid.Row="1"
+                                                             Padding="10,8,10,4"
+                                                             Spacing="{DynamicResource SpacingXS}">
+                                            <Label Style="{StaticResource CompactTileTitleLabel}"
+                                                   Text="{Binding Title}"
+                                                   SemanticProperties.HeadingLevel="Level1" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding Subtitle}"
+                                                   MaxLines="3"
+                                                   LineBreakMode="TailTruncation"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding LevelText}"
+                                                   FontAttributes="Bold"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding PersonalBestText}"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                        </VerticalStackLayout>
+                                        <VerticalStackLayout Grid.Row="2"
+                                                             Padding="10,4,10,10"
+                                                             Spacing="{DynamicResource SpacingXS}">
+                                            <Button Style="{StaticResource CompactTileButton}"
+                                                    Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                                    Command="{Binding PlayCommand}" />
+                                            <Button Style="{StaticResource CompactTileSecondaryButton}"
+                                                    Text="{x:Static strings:AppResources.GamesChooseLevelButton}"
+                                                    SemanticProperties.Description="{x:Static strings:AppResources.GamesChooseLevelDescription}"
+                                                    Command="{Binding ChooseLevelCommand}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+
+                                    <!-- One tile per row for large text: a compact horizontal row with the picture on the left. -->
+                                    <Grid ColumnDefinitions="112,*"
+                                          IsVisible="{Binding IsWide}">
+                                        <Image Source="{Binding ImageFile}"
+                                               Aspect="AspectFill"
+                                               WidthRequest="112"
+                                               MinimumHeightRequest="112"
+                                               SemanticProperties.Description="{Binding AccessibleText}">
+                                            <Image.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding PlayCommand}" />
+                                            </Image.GestureRecognizers>
+                                        </Image>
+                                        <VerticalStackLayout Grid.Column="1"
+                                                             Padding="12,8"
+                                                             Spacing="{DynamicResource SpacingXS}"
+                                                             VerticalOptions="Center">
+                                            <Label Style="{StaticResource CompactTileTitleLabel}"
+                                                   Text="{Binding Title}"
+                                                   SemanticProperties.HeadingLevel="Level1" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding Subtitle}"
+                                                   MaxLines="2"
+                                                   LineBreakMode="TailTruncation"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding LevelText}"
+                                                   FontAttributes="Bold"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding PersonalBestText}"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                            <Grid ColumnDefinitions="*,*"
+                                                  ColumnSpacing="{DynamicResource SpacingXS}"
+                                                  Padding="0,4,0,0">
+                                                <Button Style="{StaticResource CompactTileButton}"
+                                                        Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                                        Command="{Binding PlayCommand}" />
+                                                <Button Grid.Column="1"
+                                                        Style="{StaticResource CompactTileSecondaryButton}"
+                                                        Text="{x:Static strings:AppResources.GamesChooseLevelButton}"
+                                                        SemanticProperties.Description="{x:Static strings:AppResources.GamesChooseLevelDescription}"
+                                                        Command="{Binding ChooseLevelCommand}" />
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </Grid>
                                 </Grid>
                             </Border>
                         </DataTemplate>

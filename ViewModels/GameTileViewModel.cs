@@ -19,6 +19,14 @@ public sealed partial class GameTileViewModel : ObservableObject
     private string? imageFile;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(GridRow), nameof(GridColumn))]
+    private int gridIndex;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(GridRow), nameof(GridColumn), nameof(IsWide), nameof(IsCompact))]
+    private int gridColumns = GamesViewModel.DefaultTileColumns;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(LevelText), nameof(AccessibleText))]
     private int recommendedLevel = 1;
 
@@ -55,11 +63,17 @@ public sealed partial class GameTileViewModel : ObservableObject
     /// <summary>Gets one short line on what the game is about.</summary>
     public string Subtitle { get; }
 
-    /// <summary>Gets the row of the tile in the two-column grid of the games menu.</summary>
-    public int GridRow { get; private set; }
+    /// <summary>Gets the row of the tile in the grid of the games menu.</summary>
+    public int GridRow => GridIndex / Math.Max(1, GridColumns);
 
-    /// <summary>Gets the column of the tile in the two-column grid of the games menu.</summary>
-    public int GridColumn { get; private set; }
+    /// <summary>Gets the column of the tile in the grid of the games menu.</summary>
+    public int GridColumn => GridIndex % Math.Max(1, GridColumns);
+
+    /// <summary>Gets a value indicating whether the tile spans the full width as a compact horizontal row.</summary>
+    public bool IsWide => GridColumns == 1;
+
+    /// <summary>Gets a value indicating whether the tile shares its row with another tile.</summary>
+    public bool IsCompact => !IsWide;
 
     /// <summary>Gets the level the adaptive engine suggests.</summary>
     public string LevelText => string.Format(CultureInfo.CurrentCulture, AppResources.GamesRecommendedLevelFormat, RecommendedLevel);
@@ -82,8 +96,8 @@ public sealed partial class GameTileViewModel : ObservableObject
     {
         ArgumentOutOfRangeException.ThrowIfNegative(index);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(columns);
-        GridRow = index / columns;
-        GridColumn = index % columns;
+        GridIndex = index;
+        GridColumns = columns;
     }
 
     /// <summary>Plays at the adaptive level.</summary>

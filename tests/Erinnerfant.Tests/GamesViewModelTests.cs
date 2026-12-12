@@ -1,3 +1,4 @@
+using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
@@ -15,6 +16,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
     private readonly FakeNavigation _navigation = new();
     private readonly FakeDialogService _dialogs = new();
     private readonly FakeFeatureFlagService _features = new();
+    private readonly FakeSettingsService _settings = new();
 
     public ValueTask DisposeAsync() => _db.DisposeAsync();
 
@@ -43,7 +45,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
     {
         var vm = CreateGames();
 
-        Assert.Equal(2, GamesViewModel.TileColumns);
+        Assert.Equal(2, GamesViewModel.DefaultTileColumns);
         Assert.Equal([(0, 0), (0, 1), (1, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
     }
 
@@ -195,6 +197,66 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         Assert.Equal(Routes.FindHugo, Assert.Single(_navigation.Pushed).Route);
     }
 
+    [Theory]
+    [InlineData(TextScale.ExtraSmall, 2)]
+    [InlineData(TextScale.Small, 2)]
+    [InlineData(TextScale.Normal, 2)]
+    [InlineData(TextScale.Large, 1)]
+    [InlineData(TextScale.ExtraLarge, 1)]
+    public void Tiles_FollowTheColumnCountOfTheTextSize(TextScale scale, int columns)
+    {
+        _settings.Save(new AppSettings { TextScale = scale });
+        var vm = CreateGames();
+
+        Assert.Equal(columns, vm.TileColumns);
+        Assert.Equal(columns == 2 ? 2 : 3, vm.TileRows);
+        Assert.Equal(Enumerable.Range(0, vm.Tiles.Count).Select(i => (i / columns, i % columns)), vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
+        Assert.All(vm.Tiles, t => Assert.Equal(columns == 1, t.IsWide));
+        Assert.All(vm.Tiles, t => Assert.Equal(columns != 1, t.IsCompact));
+    }
+
+    [Fact]
+    public void Tiles_RearrangeLiveWhenTheTextSizeChanges()
+    {
+        var vm = CreateGames();
+        vm.Activate();
+        var changed = new List<string?>();
+        vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+        vm.Tiles[2].PropertyChanged += (_, e) => changed.Add("tile:" + e.PropertyName);
+
+        _settings.Save(new AppSettings { TextScale = TextScale.ExtraLarge });
+
+        Assert.Equal(1, vm.TileColumns);
+        Assert.Equal(3, vm.TileRows);
+        Assert.Equal([(0, 0), (1, 0), (2, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
+        Assert.Contains(nameof(GamesViewModel.TileColumns), changed);
+        Assert.Contains(nameof(GamesViewModel.TileRows), changed);
+        Assert.Contains("tile:" + nameof(GameTileViewModel.GridRow), changed);
+        Assert.Contains("tile:" + nameof(GameTileViewModel.IsWide), changed);
+
+        _settings.Save(new AppSettings { TextScale = TextScale.Small });
+
+        Assert.Equal(2, vm.TileColumns);
+        Assert.Equal([(0, 0), (0, 1), (1, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
+        Assert.All(vm.Tiles, t => Assert.True(t.IsCompact));
+    }
+
+    [Fact]
+    public void Tiles_FollowTheTextSizeOnAppearingButNotAfterLeaving()
+    {
+        var vm = CreateGames();
+        _settings.Save(new AppSettings { TextScale = TextScale.Large });
+        vm.Activate();
+        Assert.Equal(1, vm.TileColumns);
+
+        vm.Deactivate();
+        _settings.Save(new AppSettings { TextScale = TextScale.Normal });
+        Assert.Equal(1, vm.TileColumns);
+
+        vm.Activate();
+        Assert.Equal(2, vm.TileColumns);
+    }
+
     private OpenGameCardViewModel CreateCard() =>
         new(_db.GameSessions, CreateEngine(), CreateFindHugoEngine(), _features, _navigation, NullLogger<OpenGameCardViewModel>.Instance);
 
@@ -208,5 +270,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         new FakeGameImageStore(),
         _navigation,
         _dialogs,
+        _settings,
+        new InlineUiDispatcher(),
         NullLogger<GamesViewModel>.Instance);
 }

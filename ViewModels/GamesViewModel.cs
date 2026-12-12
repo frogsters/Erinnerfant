@@ -3,10 +3,14 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
+using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Quiz;
+using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
+using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -17,8 +21,8 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public sealed partial class GamesViewModel : ViewModelBase
 {
-    /// <summary>The number of game tiles side by side in one row of the menu.</summary>
-    public const int TileColumns = 2;
+    /// <summary>The number of game tiles side by side in one row of the menu for the default text size.</summary>
+    public const int DefaultTileColumns = 2;
 
     private readonly IAdaptiveEngine _adaptive;
     private readonly IScoringEngine _scoring;
@@ -26,6 +30,13 @@ public sealed partial class GamesViewModel : ViewModelBase
     private readonly IGameImageStore _images;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
+    private readonly ISettingsService _settings;
+    private readonly IUiDispatcher _dispatcher;
+    private bool _isActive;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(TileRows))]
+    private int tileColumns = DefaultTileColumns;
 
     [ObservableProperty]
     private string? backgroundFile;
@@ -43,6 +54,8 @@ public sealed partial class GamesViewModel : ViewModelBase
         IGameImageStore images,
         INavigationService navigation,
         IDialogService dialogs,
+        ISettingsService settings,
+        IUiDispatcher dispatcher,
         ILogger<GamesViewModel> logger)
         : base(logger)
     {
@@ -52,16 +65,58 @@ public sealed partial class GamesViewModel : ViewModelBase
         _images = images;
         _navigation = navigation;
         _dialogs = dialogs;
+        _settings = settings;
+        _dispatcher = dispatcher;
+        tileColumns = ResponsiveGridColumns.Games.GetColumns(settings.Current.TextScale);
         foreach (var definition in QuizCatalog.All)
         {
             var tile = CreateTile(definition.QuizType);
-            tile.PlaceInGrid(Tiles.Count, TileColumns);
+            tile.PlaceInGrid(Tiles.Count, tileColumns);
             Tiles.Add(tile);
         }
     }
 
     /// <summary>Gets one tile per playable game.</summary>
     public ObservableCollection<GameTileViewModel> Tiles { get; } = new();
+
+    /// <summary>Gets the rows the game tiles need with the current number of columns.</summary>
+    public int TileRows => Math.Max(1, (Tiles.Count + TileColumns - 1) / TileColumns);
+
+    /// <summary>Reads the text size again and follows later changes until <see cref="Deactivate"/>.</summary>
+    public void Activate()
+    {
+        RefreshColumns();
+        if (_isActive)
+        {
+            return;
+        }
+
+        _isActive = true;
+        _settings.Changed += OnSettingsChanged;
+    }
+
+    /// <summary>Stops following changes of the text size.</summary>
+    public void Deactivate()
+    {
+        if (!_isActive)
+        {
+            return;
+        }
+
+        _isActive = false;
+        _settings.Changed -= OnSettingsChanged;
+    }
+
+    private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(RefreshColumns);
+
+    private void RefreshColumns()
+    {
+        TileColumns = ResponsiveGridColumns.Games.GetColumns(_settings.Current.TextScale);
+        for (var index = 0; index < Tiles.Count; index++)
+        {
+            Tiles[index].PlaceInGrid(index, TileColumns);
+        }
+    }
 
     /// <summary>Gets the text screen readers read for the random game tile.</summary>
     public string SurpriseAccessibleText => string.Join(". ", AppResources.GamesSurpriseTitle, AppResources.GamesSurpriseSubtitle);

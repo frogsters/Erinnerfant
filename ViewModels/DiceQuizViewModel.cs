@@ -54,7 +54,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     private bool _isFinishing;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsMemorizing), nameof(IsAsking), nameof(IsRecalling), nameof(IsPlaying), nameof(IsFinished), nameof(IsAnswering), nameof(ShowsVisualItems), nameof(ShowsSoundControls))]
+    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsMemorizing), nameof(IsAsking), nameof(IsRecalling), nameof(IsPlaying), nameof(IsFinished), nameof(IsAnswering), nameof(ShowsVisualItems), nameof(ShowsSoundControls), nameof(ShowSubmitButton), nameof(ShowAnswerActions))]
     private DiceQuizStage stage = DiceQuizStage.Loading;
 
     [ObservableProperty]
@@ -102,13 +102,20 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     private string questionProgressText = string.Empty;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasOptions))]
+    [NotifyPropertyChangedFor(
+        nameof(HasOptions),
+        nameof(ShowManualTextInput),
+        nameof(HasCollectedAnswer),
+        nameof(ShowSubmitButton),
+        nameof(ShowAnswerActions))]
     private IReadOnlyList<DiceQuizOptionViewModel> options = [];
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowAnswerActions))]
     private bool canSkip;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasCollectedAnswer))]
     private string answerText = string.Empty;
 
     [ObservableProperty]
@@ -210,6 +217,26 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets a value indicating whether answer buttons are shown.</summary>
     public bool HasOptions => Options.Count > 0;
+
+    /// <summary>
+    /// Gets a value indicating whether the answer can be typed: only for open questions without suggestions, such as
+    /// profile questions. While suggestions are shown, a tap answers and the keyboard stays away.
+    /// </summary>
+    public bool ShowManualTextInput => !HasOptions;
+
+    /// <summary>Gets a value indicating whether tapped or spoken answers are shown as a calm read-only line.</summary>
+    public bool HasCollectedAnswer => HasOptions && !string.IsNullOrWhiteSpace(AnswerText);
+
+    /// <summary>
+    /// Gets a value indicating whether the submit button is shown: for typed answers, and while suggestions are shown
+    /// once an answer was collected by tapping several items or by speaking. A single tapped suggestion answers directly.
+    /// </summary>
+    public bool ShowSubmitButton => ShowManualTextInput || HasCollectedAnswer;
+
+    /// <summary>Gets a value indicating whether the row with submit, clear and skip is shown.</summary>
+    public bool ShowAnswerActions => ShowSubmitButton || (IsRecalling && HasCollectedAnswer) || (IsAsking && CanSkip);
+
+    private bool RecallAnswersDirectly => _round is { Items.Count: <= 1 };
 
     /// <summary>Gets a value indicating whether feedback to the last answer is shown.</summary>
     public bool HasFeedback => !string.IsNullOrEmpty(FeedbackText);
@@ -334,9 +361,13 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         {
             await AnswerAsync(option);
         }
+        else if (IsRecalling && RecallAnswersDirectly)
+        {
+            await FinishRoundAsync(option);
+        }
         else if (IsRecalling)
         {
-            // Tapped items are collected in the answer field, so they can be checked and corrected before answering.
+            // Several remembered items: taps are collected in order and confirmed with the submit button.
             AnswerText = string.IsNullOrWhiteSpace(AnswerText) ? option : $"{AnswerText.TrimEnd()} {option}";
         }
     });

@@ -103,6 +103,19 @@ public class GamesMarkupTests
         Assert.Contains(elements, e => (string?)e.Attribute("Command") == "{Binding ReplaySoundCommand}");
     }
 
+    [Fact]
+    public void DiceQuizPage_HidesTheKeyboardFieldWhileSuggestionsAreShown()
+    {
+        var root = Content("DiceQuizPage.xaml");
+        var elements = root.Descendants().ToList();
+        string? Named(string name, string attribute) => (string?)Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name).Attribute(attribute);
+
+        Assert.Equal("{Binding ShowManualTextInput}", Named("ManualAnswerEntry", "IsVisible"));
+        Assert.Equal("{Binding HasCollectedAnswer}", Named("CollectedAnswer", "IsVisible"));
+        Assert.Equal("{Binding AnswerText}", Named("CollectedAnswer", "Text"));
+        Assert.Contains(elements, e => e.Name.LocalName == "MicrophoneIconButton");
+    }
+
     private static XElement Content(string page) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements()
             .First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));

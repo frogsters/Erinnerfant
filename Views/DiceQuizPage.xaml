@@ -154,10 +154,17 @@
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
                             </FlexLayout>
+                            <!-- Tapped or spoken answers while suggestions are shown; the keyboard field stays hidden then. -->
+                            <Label x:Name="CollectedAnswer"
+                                   Style="{StaticResource CardTitleLabel}"
+                                   Text="{Binding AnswerText}"
+                                   IsVisible="{Binding HasCollectedAnswer}" />
                             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
-                                <Entry Text="{Binding AnswerText}"
+                                <Entry x:Name="ManualAnswerEntry"
+                                       Text="{Binding AnswerText}"
                                        Placeholder="{x:Static strings:AppResources.DiceQuizAnswerPlaceholder}"
-                                       ReturnCommand="{Binding SubmitAnswerCommand}" />
+                                       ReturnCommand="{Binding SubmitAnswerCommand}"
+                                       IsVisible="{Binding ShowManualTextInput}" />
                                 <controls:MicrophoneIconButton Grid.Column="1"
                                                                Text="{Binding Voice.ButtonGlyph}"
                                                                IsListening="{Binding Voice.IsListening}"
@@ -165,14 +172,17 @@
                                                                Command="{Binding SpeakCommand}"
                                                                IsVisible="{Binding Voice.IsAvailable}" />
                             </Grid>
-                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Grid ColumnDefinitions="*,Auto,Auto"
+                                  ColumnSpacing="{DynamicResource SpacingSM}"
+                                  IsVisible="{Binding ShowAnswerActions}">
                                 <Button Text="{x:Static strings:AppResources.DiceQuizSubmitButton}"
-                                        Command="{Binding SubmitAnswerCommand}" />
+                                        Command="{Binding SubmitAnswerCommand}"
+                                        IsVisible="{Binding ShowSubmitButton}" />
                                 <Button Grid.Column="1"
                                         Style="{StaticResource SecondaryButton}"
                                         Text="{x:Static strings:AppResources.DiceQuizClearButton}"
                                         Command="{Binding ClearAnswerCommand}"
-                                        IsVisible="{Binding IsRecalling}" />
+                                        IsVisible="{Binding HasCollectedAnswer}" />
                                 <Button Grid.Column="2"
                                         Style="{StaticResource SecondaryButton}"
                                         Text="{x:Static strings:AppResources.DiceQuizSkipButton}"

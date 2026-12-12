@@ -149,7 +149,15 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
 
         try
         {
-            Status = await _tamagotchi.GetStatusAsync();
+            var next = await _tamagotchi.GetStatusAsync();
+
+            // A status read again holds a new list of categories, so it is compared by content: the same mood must not
+            // notify every bound property and rebuild the feed overview on each appearance of the start page (issue #54).
+            if (!TamagotchiStatus.AreEquivalent(Status, next))
+            {
+                Status = next;
+            }
+
             ResolveVisitors();
         }
         catch (Exception ex)
@@ -181,8 +189,14 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
         }
     }
 
-    private void ResolveVisitors() =>
-        Visitors = SocialVisitorPolicy.Resolve(Status, Scene, _timeProvider.GetUtcNow(), _demo?.IsEnabled == true, Invitation is not null);
+    private void ResolveVisitors()
+    {
+        var next = SocialVisitorPolicy.Resolve(Status, Scene, _timeProvider.GetUtcNow(), _demo?.IsEnabled == true, Invitation is not null);
+        if (!Visitors.SequenceEqual(next))
+        {
+            Visitors = next;
+        }
+    }
 
     /// <summary>Opens or closes the feed overview.</summary>
     [RelayCommand]

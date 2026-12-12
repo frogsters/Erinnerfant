@@ -140,17 +140,19 @@ public sealed partial class HeadsUpStackViewModel : ViewModelBase
 
         var hadNotices = HasNotices;
         _menus.CloseAll();
-        Notices.Clear();
-        foreach (var card in newest)
-        {
-            Notices.Add(new HeadsUpNoticeViewModel(
+
+        // Unchanged hints keep their instances, so only new hints slide in and the others stay put (issue #54).
+        var shown = Notices.ToDictionary(n => (n.Card.Id, n.Card.Card.UpdatedAtUtc));
+        var desired = newest
+            .Select(card => shown.GetValueOrDefault((card.Id, card.UpdatedAtUtc)) ?? new HeadsUpNoticeViewModel(
                 card,
                 NoticeArrivalFormatter.Format(card.CreatedAtUtc, _timeProvider),
                 RunPrimaryAsync,
                 id => RunSafeAsync(() => _cards.ParkAsync(id)),
                 id => RunSafeAsync(() => _cards.DismissAsync(id)),
-                _menus));
-        }
+                _menus))
+            .ToList();
+        DashboardCollectionReconciler.Reconcile(Notices, desired);
 
         OnPropertyChanged(nameof(HasNotices));
         if (hadNotices != HasNotices)

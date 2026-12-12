@@ -28,6 +28,24 @@ public sealed record TamagotchiStatus(
     /// <summary>Gets the number of fully fed activities.</summary>
     public int FedCategoryCount => Categories.Count(c => c.IsFed);
 
+    /// <summary>
+    /// Gets a value indicating whether two statuses say the same: the record equality compares the categories by reference,
+    /// so a status read again would never equal the previous one.
+    /// </summary>
+    public static bool AreEquivalent(TamagotchiStatus? left, TamagotchiStatus? right)
+    {
+        if (left is null || right is null)
+        {
+            return ReferenceEquals(left, right);
+        }
+
+        return left.Mood == right.Mood
+            && left.FulfillmentRatio.Equals(right.FulfillmentRatio)
+            && left.Activity == right.Activity
+            && left.Window == right.Window
+            && left.Categories.SequenceEqual(right.Categories);
+    }
+
     /// <summary>Gets the status of <paramref name="category"/>.</summary>
     public TamagotchiCategoryStatus For(TamagotchiCategory category) => Categories.Single(c => c.Category == category);
 }

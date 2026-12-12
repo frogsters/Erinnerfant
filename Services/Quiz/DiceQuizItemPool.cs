@@ -30,10 +30,15 @@ public static class DiceQuizItemPool
             .Select(w => new DiceQuizItem(DiceQuizMode.Words, w.ToLowerInvariant(), w, []))
             .ToArray();
 
+    // Six unmistakable, clearly distinguishable real animal calls (issue #35).
     private static readonly DiceQuizItem[] SoundItems =
     [
-        Sound("elephant", "Elefant", "🐘"), Sound("bird", "Vogel", "🐦"), Sound("bee", "Biene", "🐝"),
-        Sound("dog", "Hund", "🐶"), Sound("cat", "Katze", "🐱"), Sound("horse", "Pferd", "🐴")
+        Sound("rooster", "Hahn", "🐓", "Hähne", "Gockel", "Kikeriki"),
+        Sound("dog", "Hund", "🐶", "Hunde", "Wuff", "Wau", "Wauwau"),
+        Sound("cat", "Katze", "🐱", "Katzen", "Kater", "Mieze", "Miau"),
+        Sound("cow", "Kuh", "🐄", "Kühe", "Muh"),
+        Sound("sheep", "Schaf", "🐑", "Schafe", "Mäh"),
+        Sound("horse", "Pferd", "🐴", "Pferde", "Ross", "Wiehern", "Hü")
     ];
 
     /// <summary>Gets all items of a mode.</summary>
@@ -66,6 +71,6 @@ public static class DiceQuizItemPool
     private static DiceQuizItem Color(string key, string name, string hex, params string[] aliases) =>
         new(DiceQuizMode.Colors, key, name, aliases, ColorHex: hex);
 
-    private static DiceQuizItem Sound(string key, string name, string glyph) =>
-        new(DiceQuizMode.AnimalSounds, key, name, [], Glyph: glyph, SoundAsset: $"games/sounds/{key}.wav");
+    private static DiceQuizItem Sound(string key, string name, string glyph, params string[] aliases) =>
+        new(DiceQuizMode.AnimalSounds, key, name, aliases, Glyph: glyph, SoundAsset: $"games/sounds/{key}.ogg");
 }

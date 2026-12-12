@@ -79,6 +79,54 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
     }
 
     [Fact]
+    public void AnimalSounds_AreSixIconicAnimalsEachWithItsBundledRecording()
+    {
+        var sounds = DiceQuizItemPool.For(DiceQuizMode.AnimalSounds);
+
+        Assert.Equal(["Hahn", "Hund", "Katze", "Kuh", "Schaf", "Pferd"], sounds.Select(s => s.Name));
+        Assert.Equal(sounds.Count, sounds.Select(s => s.SoundAsset).Distinct().Count());
+        var folder = Path.Combine(AppContext.BaseDirectory, "Sounds");
+        Assert.Equal(
+            sounds.Select(s => $"{s.Key}.ogg").Order(),
+            Directory.GetFiles(folder, "*.ogg").Select(Path.GetFileName).Order());
+        foreach (var sound in sounds)
+        {
+            Assert.Equal($"games/sounds/{sound.Key}.ogg", sound.SoundAsset);
+            var file = Path.Combine(folder, $"{sound.Key}.ogg");
+            Assert.True(File.Exists(file), $"{sound.Name}: {file} is missing");
+            var bytes = File.ReadAllBytes(file);
+            Assert.True(bytes.Length > 4000, $"{sound.Name}: recording is too small");
+            Assert.Equal("OggS", System.Text.Encoding.ASCII.GetString(bytes, 0, 4));
+            Assert.True(bytes.AsSpan().IndexOf("vorbis"u8) > 0, $"{sound.Name}: not Vorbis audio");
+        }
+
+        Assert.True(Directory.GetFiles(folder, "*.ogg").Sum(f => new FileInfo(f).Length) < 300 * 1024);
+    }
+
+    [Theory]
+    [InlineData("rooster", "Kikeriki")]
+    [InlineData("dog", "wuff")]
+    [InlineData("cat", "Miau")]
+    [InlineData("cow", "Muh")]
+    [InlineData("sheep", "mäh")]
+    [InlineData("horse", "Wiehern")]
+    public async Task AnimalSounds_AcceptTheAnimalNameAndItsCall(string key, string call)
+    {
+        var matching = new MatchingService(new NoOpUnknownMatchAiFallback(), NullLogger<MatchingService>.Instance);
+        var sounds = DiceQuizItemPool.For(DiceQuizMode.AnimalSounds);
+        var animal = sounds.Single(s => s.Key == key);
+
+        var byName = await matching.MatchItemsAsync(animal.Name, [animal.ToAnswerKey()], [], ItemOrder.Any);
+        var byCall = await matching.MatchItemsAsync(call, [animal.ToAnswerKey()], [], ItemOrder.Any);
+        var other = sounds.First(s => s.Key != key);
+        var wrong = await matching.MatchItemsAsync(other.Name, [animal.ToAnswerKey()], [other.ToAnswerKey()], ItemOrder.Any);
+
+        Assert.Equal(MatchOutcome.Matched, byName.Outcome);
+        Assert.Equal(MatchOutcome.Matched, byCall.Outcome);
+        Assert.Equal(0, wrong.Hits);
+    }
+
+    [Fact]
     public void ProfileCatalog_HasOneHundredQuestionsInAllEightCategoriesWithFieldsAndIntervals()
     {
         var all = ProfileQuestionCatalog.All;

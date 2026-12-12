@@ -89,7 +89,7 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
 
 13. **„Durchgerüttelt“** (#35) – Arbeitsgedächtnis, Ablenkungsresistenz und sanfter Profilaufbau
    - Ablauf: Merken (Würfel wird gewürfelt bzw. Stimulus gezeigt/abgespielt, ruhiger Countdown, „Weiter“ jederzeit) → 3 bis 8 Zwischenfragen → Kernfrage „Welche Augenzahl hast du gewürfelt?“ (bzw. passend zum Modus)
-   - Sechs Modi: Würfel, Bilder/Symbole, Farben mit Namen, Zahlenkombinationen, kurze Wörter, Tierstimmen (Audio-Modus mit „Nochmal anhören“ und zuschaltbarem Text)
+   - Sechs Modi: Würfel, Bilder/Symbole, Farben mit Namen, Zahlenkombinationen, kurze Wörter, Tierstimmen (Audio-Modus mit „Nochmal anhören“ und zuschaltbarem Text; sechs eindeutige echte Aufnahmen: Hahn, Hund, Katze, Kuh, Schaf, Pferd – Tiername und Tierruf wie „Kikeriki“ oder „Miau“ zählen als Antwort)
    - Der Modus wird nicht vom Spieler gewählt, sondern wechselt automatisch mit der Stufennummer: `(Stufe − 1) mod 6` in der Reihenfolge Würfel, Bilder/Symbole, Farben, Zahlen, Wörter, Tierstimmen (Stufe 1 = Würfel, Stufe 6 = Tierstimmen, Stufe 7 = Würfel … Stufe 20 = Bilder/Symbole). Das Stufen-Briefing nennt Stufe und Modus in der Überschrift.
    - 20 feste Stufen: 1 → 2 → 3 → 4 Dinge zum Merken und 3 → 5 → 7 → 8 Zwischenfragen; alle zwei Stufen ein Schritt mehr, die zweite Stufe eines Paares zeigt etwas kürzer
    - Fragenkatalog: 100 profilbildende Fragen (Basisdaten, Wohnen, Familie, Alltag, Gesundheit, Biografie, Vorlieben, Gewohnheiten; je mit Profilfeld und Wiederholungsintervall, die fälligen werden gezogen) und 300 Alltagsfragen (Wetter, Tagesablauf, Allgemeinwissen; nie geloggt, nie gewertet)

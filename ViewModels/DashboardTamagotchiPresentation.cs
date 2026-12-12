@@ -1,6 +1,7 @@
 using System.Globalization;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Gamification;
 
 namespace Erinnerfant.ViewModels;
@@ -64,5 +65,19 @@ public static class DashboardTamagotchiPresentation
             ? string.Format(CultureInfo.CurrentCulture, format, Math.Floor(category.Amount), category.Target)
             : AppResources.TamagotchiCategoryOff;
         return new DashboardTamagotchiFeedItem(glyph, title, value, category.IsFed, category.IsAvailable, category.IsAvailable ? category.Fill : 0);
+    }
+
+    /// <summary>Gets an invitation as a visitor says it (issue #37), or the elephant without visitors.</summary>
+    public static string GetInvitationText(SocialVisitorKind? visitor, string suggestion)
+    {
+        var name = visitor switch
+        {
+            SocialVisitorKind.Bird => AppResources.VisitorBird,
+            SocialVisitorKind.Hedgehog => AppResources.VisitorHedgehog,
+            SocialVisitorKind.Meerkat => AppResources.VisitorMeerkat,
+            SocialVisitorKind.Fennec => AppResources.VisitorFennec,
+            _ => AppResources.VisitorElephant
+        };
+        return string.Format(CultureInfo.CurrentCulture, AppResources.TamagotchiInvitationFormat, name, suggestion);
     }
 }

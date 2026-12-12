@@ -61,6 +61,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardListsViewModel lists,
         DashboardAppsViewModel apps,
         DashboardTamagotchiViewModel tamagotchi,
+        DashboardEngagementViewModel engagement,
         AnchoredMenuCoordinator menus,
         IDemoHintCycler demoHints,
         TimeProvider timeProvider,
@@ -83,6 +84,7 @@ public partial class MainViewModel : ViewModelBase
         Lists = lists;
         Apps = apps;
         Tamagotchi = tamagotchi;
+        Engagement = engagement;
         _menus = menus;
         _quizInvitations = quizInvitations;
         _people = people;
@@ -95,7 +97,26 @@ public partial class MainViewModel : ViewModelBase
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshFeatures);
         RefreshFeatures();
 
-        HeadsUp.HasNoticesChanged += (_, hasNotices) => Header.UpdateNotices(hasNotices);
+        HeadsUp.HasNoticesChanged += (_, hasNotices) =>
+        {
+            Header.UpdateNotices(hasNotices);
+            UpdateEngagementCues();
+        };
+        OpenGame.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(OpenGameCardViewModel.HasOpenGame))
+            {
+                UpdateEngagementCues();
+            }
+        };
+        Lists.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(DashboardListsViewModel.HasNoOpenLists))
+            {
+                UpdateEngagementCues();
+            }
+        };
+        Tamagotchi.InvitationAccepted += async (_, invitation) => await Engagement.AcceptAsync(invitation);
         Header.ModeChanged += (_, _) => UpdateTamagotchiLayout();
 
         // The header clock ticks every minute, so the greeting follows the time of day while the page stays open.
@@ -111,6 +132,7 @@ public partial class MainViewModel : ViewModelBase
             if (e.PropertyName == nameof(DashboardAppearanceViewModel.Appearance))
             {
                 UpdateTamagotchiLayout();
+                UpdateEngagementCues();
             }
         };
         UpdateTamagotchiLayout();
@@ -152,6 +174,9 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the elephant in the header with its feed overview.</summary>
     public DashboardTamagotchiViewModel Tamagotchi { get; }
 
+    /// <summary>Gets the gentle impulses of the start page (issue #37).</summary>
+    public DashboardEngagementViewModel Engagement { get; }
+
     /// <summary>Starts the clock and follows settings and hints while the start page is shown.</summary>
     public void Activate()
     {
@@ -172,6 +197,7 @@ public partial class MainViewModel : ViewModelBase
         HeadsUp.Deactivate();
         Lists.DismissOverlay();
         Apps.DismissDrawer();
+        Engagement.Deactivate();
         Appearance.Deactivate();
     }
 
@@ -222,7 +248,18 @@ public partial class MainViewModel : ViewModelBase
             Tamagotchi.LoadCommand.ExecuteAsync(null),
             weather);
         await RefreshQuizInvitationAsync();
+        Tamagotchi.SetInvitation(await Engagement.GetInvitationAsync());
+        UpdateEngagementCues();
     });
+
+    /// <summary>Greets softly after a longer pause (issue #37); call once the page is loaded.</summary>
+    public Task GreetAsync() => Engagement.GreetAsync();
+
+    private void UpdateEngagementCues() => Engagement.UpdateCues(
+        Appearance.Appearance.ShowAttentionCues,
+        OpenGame.HasOpenGame,
+        Lists.IsAvailable && Lists.Lists.Count > 0,
+        HeadsUp.HasNotices);
 
     private void UpdateGreeting() => Greeting = DashboardGreeting.For(_timeProvider.GetLocalNow().DateTime, _greetingName);
 

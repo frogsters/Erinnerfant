@@ -66,7 +66,7 @@ public partial class MainPage : ContentPage
         base.OnAppearing();
         _viewModel.Activate();
         await _viewModel.LoadCommand.ExecuteAsync(null);
-        await Mascot.PlayEntranceAsync();
+        await Task.WhenAll(Mascot.PlayEntranceAsync(), _viewModel.GreetAsync());
     }
 
     /// <inheritdoc />

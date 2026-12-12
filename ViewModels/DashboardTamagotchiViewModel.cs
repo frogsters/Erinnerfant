@@ -4,6 +4,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Gamification;
+using Erinnerfant.Services.Proactive;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -29,16 +30,21 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
         nameof(EncouragementText),
         nameof(FeedIntro),
         nameof(AccessibleText),
-        nameof(FeedItems))]
+        nameof(FeedItems),
+        nameof(ShowInvitation))]
     private TamagotchiStatus? status;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowVisitors))]
+    [NotifyPropertyChangedFor(nameof(ShowVisitors), nameof(InvitationText))]
     private IReadOnlyList<SocialVisitorKind> visitors = [];
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(ShowScene), nameof(ShowMascot), nameof(ShowVisitors), nameof(WeatherBesideClock), nameof(WeatherAtRight))]
+    [NotifyPropertyChangedFor(nameof(ShowScene), nameof(ShowMascot), nameof(ShowVisitors), nameof(WeatherBesideClock), nameof(WeatherAtRight), nameof(ShowInvitation))]
     private DashboardHeaderLayout layout = DashboardHeaderLayout.Plain;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowInvitation), nameof(InvitationText))]
+    private EngagementInvitation? invitation;
 
     [ObservableProperty]
     private TamagotchiScene scene;
@@ -67,6 +73,17 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
         _demo = demo;
         _timeProvider = timeProvider ?? TimeProvider.System;
     }
+
+    /// <summary>Raised when the senior taps the invitation a visitor brings (issue #37).</summary>
+    public event EventHandler<EngagementInvitation>? InvitationAccepted;
+
+    /// <summary>Gets a value indicating whether a visitor's invitation is shown beneath the date: only beside the elephant.</summary>
+    public bool ShowInvitation => ShowMascot && Invitation is not null;
+
+    /// <summary>Gets the invitation as the first visitor says it.</summary>
+    public string InvitationText => Invitation is null
+        ? string.Empty
+        : DashboardTamagotchiPresentation.GetInvitationText(Visitors.Count > 0 ? Visitors[0] : null, Invitation.Text);
 
     /// <summary>Gets a value indicating whether visitor animals stand beside the elephant (issue #33).</summary>
     public bool ShowVisitors => ShowMascot && Visitors.Count > 0;
@@ -133,7 +150,7 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
         try
         {
             Status = await _tamagotchi.GetStatusAsync();
-            Visitors = SocialVisitorPolicy.Resolve(Status, Scene, _timeProvider.GetUtcNow(), _demo?.IsEnabled == true);
+            ResolveVisitors();
         }
         catch (Exception ex)
         {
@@ -141,6 +158,31 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
             Logger.LogError(ex, "Reading the elephant's mood failed");
         }
     }
+
+    /// <summary>
+    /// Shows the invitation of something waiting, e.g. an open game or a check-in (issue #37); a visitor comes to bring it.
+    /// </summary>
+    public void SetInvitation(EngagementInvitation? value)
+    {
+        Invitation = value;
+        if (Status is not null)
+        {
+            ResolveVisitors();
+        }
+    }
+
+    /// <summary>Accepts the shown invitation.</summary>
+    [RelayCommand]
+    private void AcceptInvitation()
+    {
+        if (Invitation is { } accepted)
+        {
+            InvitationAccepted?.Invoke(this, accepted);
+        }
+    }
+
+    private void ResolveVisitors() =>
+        Visitors = SocialVisitorPolicy.Resolve(Status, Scene, _timeProvider.GetUtcNow(), _demo?.IsEnabled == true, Invitation is not null);
 
     /// <summary>Opens or closes the feed overview.</summary>
     [RelayCommand]

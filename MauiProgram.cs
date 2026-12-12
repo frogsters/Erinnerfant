@@ -104,6 +104,8 @@ public static class MauiProgram
             services.GetRequiredService<ISettingsService>(),
             services.GetRequiredService<ILogger<CallNoteReminderService>>()));
         builder.Services.AddSingleton<IAppTonePlayer, Platforms.Android.Services.AndroidAppTonePlayer>();
+        builder.Services.AddSingleton(HapticFeedback.Default);
+        builder.Services.AddSingleton<IGentleHapticsService, Platforms.Android.Services.AndroidGentleHapticsService>();
         builder.Services.AddSingleton<ICallMonitorScheduler, Platforms.Android.Services.AndroidCallMonitorScheduler>();
         builder.Services.AddSingleton<ICallPermissionService, Platforms.Android.Services.AndroidCallPermissionService>();
 #else
@@ -116,6 +118,7 @@ public static class MauiProgram
             services.GetRequiredService<ISettingsService>(),
             services.GetRequiredService<ILogger<CallNoteReminderService>>()));
         builder.Services.AddSingleton<IAppTonePlayer, UnsupportedAppTonePlayer>();
+        builder.Services.AddSingleton<IGentleHapticsService, UnsupportedGentleHapticsService>();
         builder.Services.AddSingleton<ICallMonitorScheduler, UnsupportedCallMonitorScheduler>();
         builder.Services.AddSingleton<ICallPermissionService, UnsupportedCallPermissionService>();
 #endif
@@ -227,6 +230,7 @@ public static class MauiProgram
 #else
         builder.Services.AddSingleton<ICardAlertService, UnsupportedCardAlertService>();
 #endif
+        builder.Services.AddSingleton<IGentleCueService, GentleCueService>();
         builder.Services.AddSingleton<ICardAlertCoordinator, CardAlertCoordinator>();
         builder.Services.AddSingleton<ICardService, CardService>();
 
@@ -239,6 +243,10 @@ public static class MauiProgram
         builder.Services.AddSingleton<IRandomProvider, SystemRandomProvider>();
         builder.Services.AddSingleton<IProactiveDeliveryRepository, ProactiveDeliveryRepository>();
         builder.Services.AddSingleton<IProactiveCardProducer, ContactReminderCardProducer>();
+        builder.Services.AddSingleton(new ProactiveEngagementOptions());
+        builder.Services.AddSingleton<IEngagementStateStore, PreferencesEngagementStateStore>();
+        builder.Services.AddSingleton<IProactiveEngagementService, ProactiveEngagementService>();
+        builder.Services.AddSingleton<IProactiveCardProducer, CheckInCardProducer>();
         builder.Services.AddSingleton<IProactiveWorkerService, ProactiveWorkerService>();
 #if ANDROID
         builder.Services.AddSingleton<IProactiveWorkerScheduler, Platforms.Android.Services.Proactive.AndroidProactiveWorkerScheduler>();
@@ -352,6 +360,7 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardListsViewModel>();
         builder.Services.AddTransient<DashboardAppsViewModel>();
         builder.Services.AddTransient<DashboardTamagotchiViewModel>();
+        builder.Services.AddTransient<DashboardEngagementViewModel>();
         builder.Services.AddTransient<DiaryTimelineViewModel>();
         builder.Services.AddTransient<CardFeedViewModel>();
         builder.Services.AddTransient<DiaryViewModel>();

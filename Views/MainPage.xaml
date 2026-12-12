@@ -97,6 +97,19 @@
                         </HorizontalStackLayout>
                         <Label Style="{StaticResource DashboardHeaderDateLabel}"
                                Text="{Binding Header.DateText}" />
+                        <!-- A visitor brings a gentle invitation to something waiting (issue #37); a tap opens it. -->
+                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                               Text="{Binding Tamagotchi.InvitationText}"
+                               TextDecorations="Underline"
+                               MaxLines="2"
+                               LineBreakMode="WordWrap"
+                               Margin="0,4,0,0"
+                               IsVisible="{Binding Tamagotchi.ShowInvitation}"
+                               SemanticProperties.Hint="{x:Static strings:AppResources.TamagotchiInvitationHint}">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Tamagotchi.AcceptInvitationCommand}" />
+                            </Label.GestureRecognizers>
+                        </Label>
                     </VerticalStackLayout>
                     <VerticalStackLayout Grid.Column="1"
                                          VerticalOptions="Center"
@@ -324,6 +337,7 @@
                 <!-- Stacked hints (variant B): newest first, each with only its own arrival time. -->
                 <VerticalStackLayout x:Name="NoticeStack"
                                      Spacing="{DynamicResource SpacingSM}"
+                                     controls:AttentionPulse.IsActive="{Binding Engagement.PulseNotices}"
                                      IsVisible="{Binding HeadsUp.HasNotices}"
                                      BindableLayout.ItemsSource="{Binding HeadsUp.Notices}">
                     <BindableLayout.ItemTemplate>
@@ -361,8 +375,10 @@
                                      IsVisible="{Binding IsLogEventAvailable}" />
 
                 <!-- A game left in the middle (issue #27): kept and offered to continue -->
+                <!-- It breathes gently while attention cues are allowed (issue #37). -->
                 <Border Style="{StaticResource CardBorder}"
                         MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenGame}"
                         IsVisible="{Binding OpenGame.HasOpenGame}"
                         SemanticProperties.Description="{Binding OpenGame.AccessibleText}">
                     <Border.GestureRecognizers>
@@ -569,6 +585,7 @@
                            IsVisible="{Binding Lists.HasNoOpenLists}" />
                     <VerticalStackLayout x:Name="ListsList"
                                          Spacing="{DynamicResource SpacingSM}"
+                                         controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenLists}"
                                          IsVisible="{Binding Lists.IsList}"
                                          BindableLayout.ItemsSource="{Binding Lists.Lists}">
                         <BindableLayout.ItemTemplate>
@@ -580,6 +597,7 @@
                     <!-- Grid layout: two compact widgets side by side in plain rows. -->
                     <VerticalStackLayout x:Name="ListsGrid"
                                          Spacing="{DynamicResource SpacingSM}"
+                                         controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenLists}"
                                          IsVisible="{Binding Lists.IsGrid}"
                                          BindableLayout.ItemsSource="{Binding Lists.Rows}">
                         <BindableLayout.ItemTemplate>

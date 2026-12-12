@@ -15,7 +15,7 @@ namespace Erinnerfant.ViewModels;
 /// <summary>
 /// Admin settings of the proactive hints (issue #22): the minimum call duration that counts as contact and the
 /// thresholds below which a vehicle trip is not evaluated; the channel of the call reminder, the start tone preview and
-/// the demo mode (issue #33). Changes are saved immediately.
+/// the demo mode (issue #33); the gentle impulses with their quiet hours (issue #37). Changes are saved immediately.
 /// </summary>
 public partial class ProactiveSettingsViewModel : AdminViewModelBase
 {
@@ -24,6 +24,8 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     private static readonly int[] TripMeters = [1000, 2000, 3000, 5000];
 
     private readonly ISettingsService _settings;
+    private readonly ProactiveWorkerOptions _options;
+    private string _rulesText = string.Empty;
     private readonly INavigationService _navigation;
     private readonly IAppTonePlayer? _tones;
     private readonly IBatteryOptimizationService? _battery;
@@ -44,6 +46,7 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         : base(adminSession, logger)
     {
         _settings = settings;
+        _options = options;
         _navigation = navigation;
         _tones = tones;
         _battery = battery;
@@ -68,13 +71,50 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
             value => Save(s => s with { DemoMode = (bool)value }),
             AppResources.DemoModeHint);
 
-        RulesText = string.Format(
-            CultureInfo.CurrentCulture,
-            AppResources.ProactiveSettingsRulesFormat,
-            options.MaxPerHour,
-            options.MaxPerDay,
-            options.QuietHoursStart,
-            options.QuietHoursEnd);
+        UpdateRulesText();
+
+        // Gentle impulses (issue #37): calm defaults, each switchable on its own.
+        EngagementGroups =
+        [
+            new ChoiceGroupViewModel(
+                AppResources.CheckInsTitle,
+                current.DailyCheckIns,
+                [new Choice(AppResources.KioskOff, false), new Choice(AppResources.KioskOn, true)],
+                value => Save(s => s with { DailyCheckIns = (bool)value }),
+                AppResources.CheckInsHint),
+            new ChoiceGroupViewModel(
+                AppResources.AppOpenGreetingTitle,
+                current.AppOpenGreeting,
+                [
+                    new Choice(AppResources.KioskOff, AppOpenGreeting.Off),
+                    new Choice(AppResources.AppOpenGreetingChime, AppOpenGreeting.Chime),
+                    new Choice(AppResources.AppOpenGreetingVoice, AppOpenGreeting.ChimeAndVoice, ShortTitle: AppResources.AppOpenGreetingVoiceShort)
+                ],
+                value => Save(s => s with { AppOpenGreeting = (AppOpenGreeting)value }),
+                AppResources.AppOpenGreetingHint,
+                preferSegmentedRow: true),
+            new ChoiceGroupViewModel(
+                AppResources.GentleHapticsTitle,
+                current.GentleHaptics,
+                [new Choice(AppResources.KioskOff, false), new Choice(AppResources.KioskOn, true)],
+                value => Save(s => s with { GentleHaptics = (bool)value }),
+                AppResources.GentleHapticsHint),
+            new ChoiceGroupViewModel(
+                AppResources.QuietHoursTitle,
+                current.QuietHours,
+                [
+                    new Choice(AppResources.QuietHoursEarly, QuietHoursPreset.Early, ShortTitle: AppResources.QuietHoursEarlyShort),
+                    new Choice(AppResources.QuietHoursStandard, QuietHoursPreset.Standard, ShortTitle: AppResources.QuietHoursStandardShort),
+                    new Choice(AppResources.QuietHoursLate, QuietHoursPreset.Late, ShortTitle: AppResources.QuietHoursLateShort)
+                ],
+                value =>
+                {
+                    Save(s => s with { QuietHours = (QuietHoursPreset)value });
+                    UpdateRulesText();
+                },
+                AppResources.QuietHoursHint,
+                preferSegmentedRow: true)
+        ];
 
         Groups =
         [
@@ -107,8 +147,15 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         ];
     }
 
-    /// <summary>Gets the fixed rules of the hints: hourly and daily budget, quiet hours and the dismiss cooldown.</summary>
-    public string RulesText { get; }
+    /// <summary>Gets the rules of the hints: hourly and daily budget, the chosen quiet hours and the dismiss cooldown.</summary>
+    public string RulesText
+    {
+        get => _rulesText;
+        private set => SetProperty(ref _rulesText, value);
+    }
+
+    /// <summary>Gets the switches of the gentle impulses (issue #37): check-ins, greeting, vibration and quiet hours.</summary>
+    public IReadOnlyList<ChoiceGroupViewModel> EngagementGroups { get; }
 
     /// <summary>Gets how the reminder to note a finished call is delivered (issue #33).</summary>
     public ChoiceGroupViewModel ReminderGroup { get; }
@@ -235,6 +282,18 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
             v,
             ShortTitle: string.Format(CultureInfo.CurrentCulture, shortFormat, toDisplay(v))));
         return new ChoiceGroupViewModel(title, current, choices, value => Save(s => change(s, (int)value)), hint, preferSegmentedRow: true);
+    }
+
+    private void UpdateRulesText()
+    {
+        var quiet = QuietHours.For(_settings.Current.QuietHours);
+        RulesText = string.Format(
+            CultureInfo.CurrentCulture,
+            AppResources.ProactiveSettingsRulesFormat,
+            _options.MaxPerHour,
+            _options.MaxPerDay,
+            quiet.Start,
+            quiet.End);
     }
 
     private void Save(Func<AppSettings, AppSettings> change)

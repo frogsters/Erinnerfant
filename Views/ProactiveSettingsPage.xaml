@@ -46,6 +46,32 @@
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
 
+            <!-- Gentle impulses (issue #37): check-ins, greeting, vibration and quiet hours. -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{x:Static strings:AppResources.EngagementSettingsTitle}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.EngagementSettingsHint}" />
+            <VerticalStackLayout x:Name="EngagementGroupsLayout"
+                                 Spacing="{DynamicResource SpacingL}"
+                                 BindableLayout.ItemsSource="{Binding EngagementGroups}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ChoiceGroupViewModel">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   SemanticProperties.HeadingLevel="Level3"
+                                   Text="{Binding Title}" />
+
+                            <Label Style="{StaticResource SecondaryLabel}"
+                                   Text="{Binding Hint}"
+                                   IsVisible="{Binding HasHint}" />
+
+                            <controls:ChoiceOptionsView />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
             <Button Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.ScoringRecordsOpen}"
                     Command="{Binding OpenRecordsCommand}" />

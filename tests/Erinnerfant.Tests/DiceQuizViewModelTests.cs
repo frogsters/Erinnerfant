@@ -131,6 +131,31 @@ public sealed class DiceQuizViewModelTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task RecallOfSeveralItems_KeepsAnswerVisibleAfterEachTapAndSubmitsTheCollectedWords()
+    {
+        var vm = await StartAsync(5);
+        await AnswerQuestionsAsync(vm);
+        var changed = new List<string?>();
+        vm.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        var first = vm.Round!.Items[0].Name;
+        var second = vm.Round.Items[1].Name;
+        await ((IAsyncRelayCommand)vm.Options.First(o => o.Text == first).ChooseCommand).ExecuteAsync(null);
+        await ((IAsyncRelayCommand)vm.Options.First(o => o.Text == second).ChooseCommand).ExecuteAsync(null);
+
+        Assert.False(vm.ShowManualTextInput);
+        Assert.Equal($"{first} {second}", vm.AnswerText);
+        Assert.True(vm.ShowSubmitButton);
+        Assert.True(vm.ShowAnswerActions);
+        Assert.Contains(nameof(DiceQuizViewModel.ShowSubmitButton), changed);
+        Assert.Contains(nameof(DiceQuizViewModel.ShowAnswerActions), changed);
+
+        await vm.SubmitAnswerCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsFinished);
+    }
+
+    [Fact]
     public async Task RecallOfSeveralItems_TapsAreCollectedAndConfirmedWithSubmit()
     {
         var vm = await StartAsync(5);
@@ -139,7 +164,9 @@ public sealed class DiceQuizViewModelTests : IAsyncDisposable
         Assert.True(vm.IsRecalling);
         Assert.True(vm.Round!.Items.Count > 1);
         Assert.False(vm.ShowManualTextInput);
-        Assert.False(vm.ShowSubmitButton);
+        Assert.True(vm.IsCollectingItems);
+        Assert.True(vm.ShowSubmitButton);
+        Assert.True(vm.ShowAnswerActions);
         Assert.False(vm.HasCollectedAnswer);
 
         foreach (var item in vm.Round.Items)

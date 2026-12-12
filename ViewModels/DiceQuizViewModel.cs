@@ -115,7 +115,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     private bool canSkip;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasCollectedAnswer))]
+    [NotifyPropertyChangedFor(nameof(HasCollectedAnswer), nameof(ShowSubmitButton), nameof(ShowAnswerActions))]
     private string answerText = string.Empty;
 
     [ObservableProperty]
@@ -228,10 +228,16 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     public bool HasCollectedAnswer => HasOptions && !string.IsNullOrWhiteSpace(AnswerText);
 
     /// <summary>
-    /// Gets a value indicating whether the submit button is shown: for typed answers, and while suggestions are shown
-    /// once an answer was collected by tapping several items or by speaking. A single tapped suggestion answers directly.
+    /// Gets a value indicating whether several remembered items are collected by tapping suggestions and confirmed with
+    /// the submit button.
     /// </summary>
-    public bool ShowSubmitButton => ShowManualTextInput || HasCollectedAnswer;
+    public bool IsCollectingItems => IsRecalling && HasOptions && !RecallAnswersDirectly;
+
+    /// <summary>
+    /// Gets a value indicating whether the submit button is shown: for typed answers, always while several remembered
+    /// items are collected by tapping, and once an answer was spoken. A single tapped suggestion answers directly.
+    /// </summary>
+    public bool ShowSubmitButton => ShowManualTextInput || IsCollectingItems || HasCollectedAnswer;
 
     /// <summary>Gets a value indicating whether the row with submit, clear and skip is shown.</summary>
     public bool ShowAnswerActions => ShowSubmitButton || (IsRecalling && HasCollectedAnswer) || (IsAsking && CanSkip);

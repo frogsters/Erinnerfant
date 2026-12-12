@@ -51,7 +51,7 @@ public class InteractiveWidgetCardMarkupTests
         Assert.Equal("End", (string?)overlay.Attribute("VerticalOptions"));
         Assert.Null(overlay.Attribute("TranslationX"));
         Assert.Equal("False", (string?)overlay.Attribute("IsVisible"));
-        Assert.False(string.IsNullOrWhiteSpace((string?)overlay.Attribute("SemanticProperties.Description")));
+        Assert.False(string.IsNullOrWhiteSpace((string?)overlay.Attribute("Description")));
     }
 
     [Fact]

@@ -14,7 +14,8 @@
 
     <!--
         Compact contact of the grid layout: a round photo or initials avatar directly on the page background with the
-        centered name beneath; a tap calls, a long press or the small three-dot badge opens the menu.
+        centered name beneath (left out at the text sizes "Groß" and "Sehr groß", screen readers still read it); a tap calls,
+        a long press or the three-dot button opens the menu.
     -->
     <ContentView.Content>
         <VerticalStackLayout Spacing="0">
@@ -42,18 +43,17 @@
                                    AutomationProperties.IsInAccessibleTree="False" />
                         </Grid>
                     </Border>
-                    <Button Style="{StaticResource DashboardContactBadgeButton}"
-                            HorizontalOptions="End"
-                            VerticalOptions="End"
-                            Text="{x:Static res:Icons.MoreHoriz}"
-                            Command="{Binding ToggleMenuCommand}"
-                            IsVisible="{Binding HasMenu}"
-                            SemanticProperties.Description="{Binding MoreActionsDescription}" />
+                    <controls:MoreActionsButton HorizontalOptions="End"
+                                                VerticalOptions="End"
+                                                Command="{Binding ToggleMenuCommand}"
+                                                IsVisible="{Binding HasMenu}"
+                                                Description="{Binding MoreActionsDescription}" />
                 </Grid>
                 <Label Style="{StaticResource CardTitleLabel}"
                        HorizontalTextAlignment="Center"
                        VerticalOptions="Start"
                        Text="{Binding Name}"
+                       IsVisible="{DynamicResource DashboardShowContactNames}"
                        MaxLines="2"
                        LineBreakMode="TailTruncation" />
             </VerticalStackLayout>

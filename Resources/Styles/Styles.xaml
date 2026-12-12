@@ -726,33 +726,12 @@
         <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
     </Style>
 
-    <!-- Small three-dot button of start page items; its touch area keeps the minimum of 48. -->
-    <Style x:Key="DashboardMoreButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
-        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
-        <Setter Property="BorderWidth" Value="0" />
-        <Setter Property="BorderColor" Value="Transparent" />
-        <Setter Property="VerticalOptions" Value="Center" />
-    </Style>
-
     <!-- Round avatar of a contact in the start page grid, with a subtle ring that follows the theme. -->
     <Style x:Key="DashboardContactGridAvatarBorder" TargetType="Border" BasedOn="{StaticResource DashboardAvatarBorder}">
         <Setter Property="WidthRequest" Value="{StaticResource DashboardContactGridAvatarSize}" />
         <Setter Property="HeightRequest" Value="{StaticResource DashboardContactGridAvatarSize}" />
         <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
         <Setter Property="StrokeThickness" Value="2" />
-    </Style>
-
-    <!-- Small three-dot badge on the corner of a grid contact avatar; the touch area stays 48. -->
-    <Style x:Key="DashboardContactBadgeButton" TargetType="Button" BasedOn="{StaticResource DashboardMoreButton}">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
-        <Setter Property="BorderColor" Value="{DynamicResource SurfaceStroke}" />
-        <Setter Property="BorderWidth" Value="1" />
-        <Setter Property="CornerRadius" Value="24" />
-        <Setter Property="MinimumHeightRequest" Value="48" />
-        <Setter Property="MinimumWidthRequest" Value="48" />
-        <Setter Property="WidthRequest" Value="48" />
-        <Setter Property="HeightRequest" Value="48" />
-        <Setter Property="Padding" Value="0" />
     </Style>
 
     <Style x:Key="DashboardTileBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">

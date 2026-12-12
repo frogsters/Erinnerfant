@@ -27,7 +27,9 @@ public sealed partial class DashboardAppearanceViewModel : ObservableObject
         nameof(IsHelpProminent),
         nameof(IsHelpCompact),
         nameof(IsHelpShown),
-        nameof(AnimationsEnabled))]
+        nameof(AnimationsEnabled),
+        nameof(ShowMoreButtons),
+        nameof(ShowContactNames))]
     private DashboardAppearance appearance;
 
     /// <summary>
@@ -61,6 +63,12 @@ public sealed partial class DashboardAppearanceViewModel : ObservableObject
 
     /// <summary>Gets a value indicating whether header, hints and menus are animated.</summary>
     public bool AnimationsEnabled => Appearance.AnimationsEnabled;
+
+    /// <summary>Gets a value indicating whether the three-dot buttons are shown (never in the simple view).</summary>
+    public bool ShowMoreButtons => Appearance.ShowMoreButtons;
+
+    /// <summary>Gets a value indicating whether the contact grid shows the names beneath the pictures.</summary>
+    public bool ShowContactNames => Appearance.ShowContactNames;
 
     /// <summary>Reads the appearance again and follows later changes until <see cref="Deactivate"/>.</summary>
     public void Activate()

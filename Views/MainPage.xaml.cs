@@ -17,6 +17,12 @@ public partial class MainPage : ContentPage
     /// <summary>Resource key telling item templates whether menus are revealed with a short animation.</summary>
     private const string AnimationsEnabledKey = "DashboardAnimationsEnabled";
 
+    /// <summary>Resource key telling the three-dot buttons whether they are shown (issue #42).</summary>
+    private const string ShowMoreButtonsKey = "DashboardShowMoreButtons";
+
+    /// <summary>Resource key telling the contact grid whether the names are shown beneath the pictures (issue #42).</summary>
+    private const string ShowContactNamesKey = "DashboardShowContactNames";
+
     private const string HeaderAnimationName = "DashboardHeader";
     private const uint HeaderAnimationMilliseconds = 220;
     private const uint NoticeAnimationMilliseconds = 260;
@@ -120,6 +126,8 @@ public partial class MainPage : ContentPage
     {
         Resources[ShowDecorationsKey] = _viewModel.Appearance.ShowDecorations;
         Resources[AnimationsEnabledKey] = _viewModel.Appearance.AnimationsEnabled;
+        Resources[ShowMoreButtonsKey] = _viewModel.Appearance.ShowMoreButtons;
+        Resources[ShowContactNamesKey] = _viewModel.Appearance.ShowContactNames;
     }
 
     private void OnHeaderSizeChanged(object? sender, EventArgs e)

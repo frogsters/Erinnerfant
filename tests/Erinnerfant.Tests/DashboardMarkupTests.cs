@@ -135,7 +135,7 @@ public class DashboardMarkupTests
         var menu = Assert.Single(items, e => e.Name.LocalName == "AnchoredMenuPanel");
 
         Assert.Equal("{Binding OpenMenuCommand}", (string?)press.Attribute("LongPressCommand"));
-        Assert.Equal("{Binding MoreActionsDescription}", (string?)more.Attribute("SemanticProperties.Description"));
+        Assert.Equal("{Binding MoreActionsDescription}", (string?)more.Attribute("Description"));
         Assert.Equal("{Binding IsMenuOpen}", (string?)menu.Attribute("IsOpen"));
 
         // The menu follows the tapped item directly in the same item template.

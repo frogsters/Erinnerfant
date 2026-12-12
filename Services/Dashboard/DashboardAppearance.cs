@@ -23,13 +23,23 @@ namespace Erinnerfant.Services.Dashboard;
 /// Whether cards waiting for the senior breathe gently (issue #37): only with animations, in the normal view and with
 /// normal contrast.
 /// </param>
+/// <param name="ShowMoreButtons">
+/// Whether the three-dot buttons of cards, contacts and places are shown (issue #42): never in the simple view, where
+/// a long press still opens the actions.
+/// </param>
+/// <param name="ShowContactNames">
+/// Whether the grid of contacts shows the name beneath each round picture (issue #42): up to the text size "Normal";
+/// at "Groß" and "Sehr groß" only the pictures are shown to save space, screen readers still read the names.
+/// </param>
 public sealed record DashboardAppearance(
     bool ShowDecorations,
     HelpButtonStyle HelpButtonStyle,
     bool AnimationsEnabled,
     bool ShowTamagotchi = false,
     TamagotchiScene TamagotchiScene = TamagotchiScene.Meadow,
-    bool ShowAttentionCues = false)
+    bool ShowAttentionCues = false,
+    bool ShowMoreButtons = true,
+    bool ShowContactNames = true)
 {
     /// <summary>Gets the appearance of the given settings and system accessibility state.</summary>
     public static DashboardAppearance Resolve(AppSettings settings, SystemAccessibilityState system)
@@ -45,6 +55,8 @@ public sealed record DashboardAppearance(
             AnimationsEnabled: !system.AreAnimationsReduced,
             ShowTamagotchi: showDecorations && settings.ShowTamagotchi,
             settings.TamagotchiScene,
-            ShowAttentionCues: showDecorations && !system.AreAnimationsReduced);
+            ShowAttentionCues: showDecorations && !system.AreAnimationsReduced,
+            ShowMoreButtons: !settings.SimpleView,
+            ShowContactNames: settings.TextScale is TextScale.ExtraSmall or TextScale.Small or TextScale.Normal);
     }
 }

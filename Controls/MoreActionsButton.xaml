@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             x:Class="Erinnerfant.Controls.MoreActionsButton">
+
+    <!--
+        The one three-dot button of the app: the round dark button of the start page widgets (32 dp visible in a 48 dp
+        touch area) that opens the secondary actions of a card, contact or place. It disappears in the simple view.
+    -->
+    <ContentView.Content>
+        <Grid x:Name="TouchArea"
+              WidthRequest="{StaticResource WidgetOverlayTouchSize}"
+              HeightRequest="{StaticResource WidgetOverlayTouchSize}"
+              BackgroundColor="Transparent"
+              IsVisible="{DynamicResource DashboardShowMoreButtons}">
+            <Border Style="{StaticResource WidgetOverlayButtonBorder}">
+                <Label Style="{StaticResource WidgetOverlayIconLabel}"
+                       Text="{x:Static res:Icons.MoreVert}" />
+            </Border>
+        </Grid>
+    </ContentView.Content>
+</ContentView>

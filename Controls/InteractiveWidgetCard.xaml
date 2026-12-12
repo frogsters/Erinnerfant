@@ -55,22 +55,13 @@
                     Clicked="OnNextClicked"
                     SemanticProperties.Description="{x:Static strings:AppResources.WidgetNextDescription}" />
 
-            <Grid x:Name="OverlayButton"
-                  WidthRequest="{StaticResource WidgetOverlayTouchSize}"
-                  HeightRequest="{StaticResource WidgetOverlayTouchSize}"
-                  HorizontalOptions="End"
-                  VerticalOptions="End"
-                  Margin="0,0,4,4"
-                  IsVisible="False"
-                  SemanticProperties.Description="{x:Static strings:AppResources.WidgetMoreActionsDescription}">
-                <Grid.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnOverlayTapped" />
-                </Grid.GestureRecognizers>
-                <Border Style="{StaticResource WidgetOverlayButtonBorder}">
-                    <Label Style="{StaticResource WidgetOverlayIconLabel}"
-                           Text="{x:Static res:Icons.MoreVert}" />
-                </Border>
-            </Grid>
+            <controls:MoreActionsButton x:Name="OverlayButton"
+                                        HorizontalOptions="End"
+                                        VerticalOptions="End"
+                                        Margin="0,0,4,4"
+                                        IsVisible="False"
+                                        Description="{x:Static strings:AppResources.WidgetMoreActionsDescription}"
+                                        Tapped="OnOverlayTapped" />
         </Grid>
     </ContentView.Content>
 </ContentView>

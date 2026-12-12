@@ -16,8 +16,8 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The quick-launch apps of the start page (issue #38): the apps chosen by the admin as tiles in the same text-size
-/// dependent columns as the contacts (5/5/4/3/2), and an app drawer over the start page that keeps them reachable in the simple view and in the kiosk mode (issue #30), where the
-/// system app drawer is out of reach.
+/// dependent columns as the contacts (5/5/4/3/2), and an app drawer over the start page that keeps them reachable in the simple view and when Erinnerfant is the home
+/// app (issue #30). While the kiosk mode is active (<see cref="IExternalAppPolicy"/>, issue #52), no other app is offered at all.
 /// </summary>
 public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewModel
 {
@@ -32,6 +32,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     private readonly IInstalledAppCatalog _catalog;
     private readonly IExternalAppLauncher _launcher;
     private readonly IKioskService _kiosk;
+    private readonly IExternalAppPolicy _policy;
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
     private readonly IUiDispatcher _dispatcher;
@@ -42,7 +43,11 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     private bool isSimpleView;
 
     [ObservableProperty]
-    private bool isKioskMode;
+    private bool isHomeApp;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsSectionVisible))]
+    private bool areExternalAppsAllowed = true;
 
     [ObservableProperty]
     private bool showTiles;
@@ -69,6 +74,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         IInstalledAppCatalog catalog,
         IExternalAppLauncher launcher,
         IKioskService kiosk,
+        IExternalAppPolicy policy,
         INavigationService navigation,
         IAdminSessionService adminSession,
         IUiDispatcher dispatcher,
@@ -80,6 +86,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         _catalog = catalog;
         _launcher = launcher;
         _kiosk = kiosk;
+        _policy = policy;
         _navigation = navigation;
         _adminSession = adminSession;
         _dispatcher = dispatcher;
@@ -98,13 +105,16 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     /// <summary>Gets the number of apps shown on the start page itself: <see cref="MaxInlineRows"/> full rows.</summary>
     public int MaxInlineApps => _columns * MaxInlineRows;
 
-    /// <summary>Gets a value indicating whether the section is shown: with apps, or with the hint for the admin to choose some.</summary>
-    public bool IsSectionVisible => IsAvailable || ShowSetupHint;
+    /// <summary>
+    /// Gets a value indicating whether the section is shown: with apps, or with the hint for the admin to choose some, and
+    /// never while the kiosk mode is active.
+    /// </summary>
+    public bool IsSectionVisible => AreExternalAppsAllowed && (IsAvailable || ShowSetupHint);
 
     /// <summary>Gets a value indicating whether a calm notice about the last tap is shown.</summary>
     public bool HasNotice => !string.IsNullOrEmpty(Notice);
 
-    /// <summary>Reads the text size again and follows later changes until <see cref="Deactivate"/>.</summary>
+    /// <summary>Reads the text size again and follows later changes of the text size and the kiosk mode until <see cref="Deactivate"/>.</summary>
     public void Activate()
     {
         RefreshColumns();
@@ -115,9 +125,10 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
         _isActive = true;
         _settings.Changed += OnSettingsChanged;
+        _policy.Changed += OnPolicyChanged;
     }
 
-    /// <summary>Stops following changes of the text size.</summary>
+    /// <summary>Stops following changes of the text size and the kiosk mode.</summary>
     public void Deactivate()
     {
         if (!_isActive)
@@ -127,11 +138,13 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
         _isActive = false;
         _settings.Changed -= OnSettingsChanged;
+        _policy.Changed -= OnPolicyChanged;
     }
 
     /// <summary>
     /// Loads the chosen apps; apps uninstalled meanwhile are left out. Without a choice the section stays hidden, except
-    /// that an unlocked admin sees a hint where to choose the apps, so the missing tiles are never a mystery.
+    /// that an unlocked admin sees a hint where to choose the apps, so the missing tiles are never a mystery. While the kiosk
+    /// mode is active nothing is loaded and the whole section stays hidden.
     /// </summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
@@ -141,7 +154,12 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         Rows.Clear();
         DrawerRows.Clear();
         IsSimpleView = _settings.Current.SimpleView;
-        IsKioskMode = _kiosk.IsActive || _kiosk.IsDefaultHomeApp;
+        IsHomeApp = _kiosk.IsDefaultHomeApp;
+        if (!RefreshPolicy())
+        {
+            return;
+        }
+
         if (configured.Count == 0 || !_catalog.IsSupported)
         {
             UpdateVisibility(offerSetup: _catalog.IsSupported && _adminSession.IsAdminUnlocked);
@@ -149,6 +167,13 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         }
 
         var installed = await _catalog.GetLaunchableAppsAsync(configured);
+
+        // The kiosk mode may have started while the apps were read.
+        if (!RefreshPolicy())
+        {
+            return;
+        }
+
         var entries = QuickLaunchEntry.Resolve(configured, installed);
         foreach (var entry in entries)
         {
@@ -194,6 +219,13 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     private async Task LaunchAsync(DashboardAppTileViewModel tile)
     {
         Notice = null;
+        if (!RefreshPolicy())
+        {
+            // A tap that was already on its way when the kiosk mode started must not leave the app.
+            Logger.LogInformation("Quick-launch app {Package} not started: the kiosk mode is active", tile.PackageName);
+            return;
+        }
+
         var result = _launcher.Launch(tile.PackageName);
         switch (result)
         {
@@ -214,6 +246,31 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     }
 
     private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(RefreshColumns);
+
+    private void OnPolicyChanged(object? sender, EventArgs e) => _dispatcher.Post(() =>
+    {
+        if (RefreshPolicy())
+        {
+            LoadCommand.Execute(null);
+        }
+    });
+
+    /// <summary>Reads the kiosk state; while other apps are not allowed, empties and hides the section and the drawer.</summary>
+    /// <returns><c>true</c> if other apps may be offered.</returns>
+    private bool RefreshPolicy()
+    {
+        AreExternalAppsAllowed = _policy.AreExternalAppsAllowed;
+        if (AreExternalAppsAllowed)
+        {
+            return true;
+        }
+
+        Apps.Clear();
+        Rows.Clear();
+        DrawerRows.Clear();
+        UpdateVisibility();
+        return false;
+    }
 
     private void RefreshColumns()
     {
@@ -250,9 +307,9 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         OnPropertyChanged(nameof(IsSectionVisible));
 
         // Decision: the simple view shows one large "Apps" button instead of tiles, so the start page stays reduced; the
-        // kiosk mode always offers the drawer as well, because the system app drawer is out of reach there.
+        // drawer is always offered when Erinnerfant is the home app, because the system app drawer is out of reach there.
         ShowTiles = IsAvailable && !IsSimpleView;
-        ShowDrawerButton = IsAvailable && (IsSimpleView || IsKioskMode || Apps.Count > MaxInlineApps);
+        ShowDrawerButton = IsAvailable && (IsSimpleView || IsHomeApp || Apps.Count > MaxInlineApps);
         if (!IsAvailable)
         {
             IsDrawerOpen = false;

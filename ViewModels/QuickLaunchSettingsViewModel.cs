@@ -20,6 +20,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 
     private readonly IQuickLaunchAppSettingsService _quickLaunch;
     private readonly IInstalledAppCatalog _catalog;
+    private readonly IExternalAppPolicy _policy;
     private readonly List<QuickLaunchAppOptionViewModel> _allOptions = new();
 
     [ObservableProperty]
@@ -28,6 +29,9 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 
     [ObservableProperty]
     private bool hasNoApps;
+
+    [ObservableProperty]
+    private bool isKioskActive;
 
     [ObservableProperty]
     private bool hasNoSelection = true;
@@ -47,12 +51,14 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     public QuickLaunchSettingsViewModel(
         IQuickLaunchAppSettingsService quickLaunch,
         IInstalledAppCatalog catalog,
+        IExternalAppPolicy policy,
         IAdminSessionService adminSession,
         ILogger<QuickLaunchSettingsViewModel> logger)
         : base(adminSession, logger)
     {
         _quickLaunch = quickLaunch;
         _catalog = catalog;
+        _policy = policy;
     }
 
     /// <summary>Gets a value indicating whether the device cannot list or start other apps.</summary>
@@ -69,6 +75,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     private Task LoadAsync() => RunAdminAsync(async () =>
     {
         IsSupported = _catalog.IsSupported;
+        IsKioskActive = !_policy.AreExternalAppsAllowed;
         var installed = IsSupported ? await _catalog.GetLaunchableAppsAsync() : [];
         var chosen = _quickLaunch.PackageNames;
         var chosenSet = chosen.ToHashSet(StringComparer.Ordinal);

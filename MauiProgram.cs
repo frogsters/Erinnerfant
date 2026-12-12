@@ -164,6 +164,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IExternalAppPlatform, UnsupportedExternalAppPlatform>();
 #endif
         builder.Services.AddSingleton<IExternalAppLauncher, ExternalAppLauncher>();
+        builder.Services.AddSingleton<IExternalAppPolicy, KioskExternalAppPolicy>();
         builder.Services.AddSingleton(Map.Default);
         builder.Services.AddSingleton<IMapLauncher, MauiMapLauncher>();
 

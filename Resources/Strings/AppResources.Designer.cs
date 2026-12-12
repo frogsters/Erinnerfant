@@ -8625,11 +8625,20 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Im Kioskmodus bleiben die Apps über die Startseite erreichbar. Ist Erinnerfant angeheftet, wird die Anheftung vor dem Start einer App kurz gelöst und bei der Rückkehr wieder angeboten..
+        ///   Looks up a localized string similar to Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Apps öffnen“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist..
         /// </summary>
         public static string QuickLaunchSettingsKioskHint {
             get {
                 return ResourceManager.GetString("QuickLaunchSettingsKioskHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Kioskmodus ist gerade aktiv – die gewählten Apps sind auf der Startseite ausgeblendet..
+        /// </summary>
+        public static string QuickLaunchSettingsKioskActiveHint {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsKioskActiveHint", resourceCulture);
             }
         }
 

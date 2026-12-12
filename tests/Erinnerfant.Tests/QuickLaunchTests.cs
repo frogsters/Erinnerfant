@@ -29,8 +29,14 @@ public sealed class QuickLaunchTests
     private readonly FakeInstalledAppCatalog _catalog = new(WhatsApp, Camera, Gallery, Phone, Radio);
     private readonly FakeExternalAppLauncher _launcher = new();
     private readonly FakeKioskService _kiosk = new();
+    private readonly FakeExternalAppPolicy _policy;
     private readonly FakeAdminSession _session = new();
     private readonly FakeNavigation _navigation = new();
+
+    public QuickLaunchTests()
+    {
+        _policy = new FakeExternalAppPolicy(_kiosk);
+    }
 
     // Settings storage
 
@@ -298,19 +304,17 @@ public sealed class QuickLaunchTests
         Assert.True(vm.ShowDrawerButton);
     }
 
-    [Theory]
-    [InlineData(true, false)]
-    [InlineData(false, true)]
-    public async Task Dashboard_InTheKioskMode_AlwaysOffersTheDrawer(bool pinned, bool defaultHome)
+    [Fact]
+    public async Task Dashboard_AsTheHomeApp_AlwaysOffersTheDrawer()
     {
         _quickLaunch.Save([WhatsApp.PackageName]);
-        _kiosk.LockState = pinned ? KioskLockState.Pinned : KioskLockState.Inactive;
-        _kiosk.IsDefaultHomeApp = defaultHome;
+        _kiosk.IsDefaultHomeApp = true;
         var vm = CreateDashboard();
 
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.True(vm.IsKioskMode);
+        Assert.True(vm.IsHomeApp);
+        Assert.True(vm.IsSectionVisible);
         Assert.True(vm.ShowTiles);
         Assert.True(vm.ShowDrawerButton);
     }
@@ -498,7 +502,7 @@ public sealed class QuickLaunchTests
 
         var many = new FakeInstalledAppCatalog(Enumerable.Range(1, QuickLaunchSettingsViewModel.SearchThreshold + 1)
             .Select(i => new InstalledAppInfo($"com.example.app{i}", $"App {i}")).ToArray());
-        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, many, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, many, _policy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
         await vm.LoadCommand.ExecuteAsync(null);
         Assert.True(vm.IsSearchVisible);
     }
@@ -530,7 +534,7 @@ public sealed class QuickLaunchTests
     [Fact]
     public async Task Settings_OnAnUnsupportedPlatform_ExplainWhy()
     {
-        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, new UnsupportedInstalledAppCatalog(), _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, new UnsupportedInstalledAppCatalog(), _policy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
 
         await vm.LoadCommand.ExecuteAsync(null);
 
@@ -644,8 +648,8 @@ public sealed class QuickLaunchTests
         new(platform, kiosk, NullLogger<ExternalAppLauncher>.Instance);
 
     private DashboardAppsViewModel CreateDashboard() =>
-        new(_quickLaunch, _settings, _catalog, _launcher, _kiosk, _navigation, _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
+        new(_quickLaunch, _settings, _catalog, _launcher, _kiosk, _policy, _navigation, _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
 
     private QuickLaunchSettingsViewModel CreateSettings() =>
-        new(_quickLaunch, _catalog, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        new(_quickLaunch, _catalog, _policy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
 }

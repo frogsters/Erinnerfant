@@ -626,10 +626,10 @@
 
                 <!--
                     Quick-launch apps (issue #38): the apps chosen by the admin as tiles in the columns of the text size, exactly
-                    like the contacts (issue #41). The simple view shows one large "Apps öffnen" button instead; in the
-                    kiosk mode the button is always offered, so every chosen app stays reachable without the system app
-                    drawer. While no app is chosen the section stays hidden, except for an unlocked admin, who gets a
-                    hint with a button to the choice.
+                    like the contacts (issue #41). The simple view shows one large "Apps öffnen" button instead; as home
+                    app the button is always offered, so every chosen app stays reachable without the system app drawer.
+                    While the kiosk mode is active the whole section stays hidden (issue #52). While no app is chosen the
+                    section stays hidden, except for an unlocked admin, who gets a hint with a button to the choice.
                 -->
                 <VerticalStackLayout x:Name="AppsSection"
                                      Spacing="{DynamicResource SpacingSM}"
@@ -812,7 +812,8 @@
 
         <!--
             App drawer of the start page (issue #38): every chosen app as tiles in the same columns as the start page over a dimmed backdrop, so
-            the apps stay reachable in the simple view and in the kiosk mode without the system app drawer.
+            the apps stay reachable in the simple view and as home app without the system app drawer. It is closed whenever the
+            kiosk mode starts (issue #52).
         -->
         <Grid x:Name="AppDrawer"
               Grid.RowSpan="2"

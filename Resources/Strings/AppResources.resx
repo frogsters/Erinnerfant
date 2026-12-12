@@ -2898,7 +2898,10 @@
     <value>Wähle die Apps, die auf der Startseite als Kacheln und unter „Apps öffnen“ erscheinen. Mit den Pfeilen legst du die Reihenfolge fest.</value>
   </data>
   <data name="QuickLaunchSettingsKioskHint" xml:space="preserve">
-    <value>Im Kioskmodus bleiben die Apps über die Startseite erreichbar. Ist Erinnerfant angeheftet, wird die Anheftung vor dem Start einer App kurz gelöst und bei der Rückkehr wieder angeboten.</value>
+    <value>Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Apps öffnen“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist.</value>
+  </data>
+  <data name="QuickLaunchSettingsKioskActiveHint" xml:space="preserve">
+    <value>Der Kioskmodus ist gerade aktiv – die gewählten Apps sind auf der Startseite ausgeblendet.</value>
   </data>
   <data name="QuickLaunchSettingsSelectedTitle" xml:space="preserve">
     <value>Angezeigte Apps und Reihenfolge</value>

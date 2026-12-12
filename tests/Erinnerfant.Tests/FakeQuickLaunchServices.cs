@@ -1,5 +1,6 @@
 using Erinnerfant.Models;
 using Erinnerfant.Services.Apps;
+using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Settings;
 
 namespace Erinnerfant.Tests;
@@ -62,6 +63,18 @@ internal sealed class FakeExternalAppLauncher : IExternalAppLauncher
 
         return Result;
     }
+}
+
+/// <summary>Allows other apps while the fake kiosk is inactive; <see cref="Raise"/> stands for the status poll noticing a change.</summary>
+internal sealed class FakeExternalAppPolicy(IKioskService kiosk) : IExternalAppPolicy
+{
+    public event EventHandler? Changed;
+
+    public bool AreExternalAppsAllowed => !kiosk.IsActive;
+
+    public int Subscribers => Changed?.GetInvocationList().Length ?? 0;
+
+    public void Raise() => Changed?.Invoke(this, EventArgs.Empty);
 }
 
 internal sealed class FakeExternalAppPlatform(params string[] installed) : IExternalAppPlatform

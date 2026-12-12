@@ -27,6 +27,10 @@
                    Text="{x:Static strings:AppResources.QuickLaunchSettingsIntro}" />
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.QuickLaunchSettingsKioskHint}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   FontAttributes="Bold"
+                   Text="{x:Static strings:AppResources.QuickLaunchSettingsKioskActiveHint}"
+                   IsVisible="{Binding IsKioskActive}" />
 
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"

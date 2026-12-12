@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <!--
+    Runs real MAUI controls with their central styles on the plain net10.0 runtime, without handlers or a device.
+    The markup is inflated at runtime from the app's own XAML files, so a style or constructor error that only
+    shows up on the device (such as a style applied inside the base constructor) fails here.
+  -->
+  <ItemGroup>
+    <Compile Include="..\..\Controls\MicrophoneIconButton.cs" Link="Linked\Controls\MicrophoneIconButton.cs" />
+    <Compile Include="..\..\Resources\Icons.cs" Link="Linked\Resources\Icons.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\Controls\MicrophoneIconButton.xaml" Link="Markup\MicrophoneIconButton.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Resources\Styles\Styles.xaml" Link="Markup\Styles.xaml" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\Resources\Themes\*.xaml" Link="Markup\Themes\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="10.0.130" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>

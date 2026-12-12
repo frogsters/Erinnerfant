@@ -60,6 +60,7 @@ export PATH="$DOTNET_ROOT:$JAVA_HOME/bin:$PATH"
 
 dotnet build Erinnerfant.sln          # app (Android on Linux) + tests
 dotnet test tests/Erinnerfant.Tests   # unit tests, no Android SDK needed
+dotnet test tests/Erinnerfant.ControlTests   # real MAUI controls with the central styles, no device needed
 ```
 
 The debug APK is written to `bin/Debug/net10.0-android/at.erinnerfant.app-Signed.apk`.
@@ -101,6 +102,7 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 | `Resources/AppIcon/`, `Resources/Splash/` | Elephant logo (white on `#1D5BBF`) as SVG: adaptive app icon and splash screen |
 | `Controls/` | Reusable controls (`FlyoutMenu`, `ActionCard`, `InteractiveWidgetCard`, `MicrophoneIconButton`, `TrackingStatusBanner`) |
 | `tests/Erinnerfant.Tests/` | xUnit tests for MAUI-free logic incl. services and SQLite repositories on a temporary database (source files are linked from the app) |
+| `tests/Erinnerfant.ControlTests/` | xUnit tests that build real MAUI controls (e.g. the microphone button) with the app's own XAML and styles on plain net10.0, so style and constructor errors fail before a device build |
 | `Platforms/` | Platform entry points and native services (calendar, biometrics, call log, call notification, background job, location foreground service, Bluetooth vehicle monitor, address book, help button location and call, kiosk screen pinning and home launcher alias); iOS/Mac Catalyst unverified |
 | `AppAccessCoordinator.cs` | Creates the window and the shell; enforces the security tiers and feature flags in the UI: loads the flags on start, route guard, lock on background, user lock screen; opens the call note requested by the notification and keeps the background call check and the location tracking in sync |
 | `tools/` | `android-smoke-test.sh`: installs and cold-starts an APK and fails on a crash |

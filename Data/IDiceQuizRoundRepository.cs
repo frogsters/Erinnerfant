@@ -2,7 +2,7 @@ using Erinnerfant.Models.Quiz;
 
 namespace Erinnerfant.Data;
 
-/// <summary>Stores the silent round records of the "Würfel-Quiz" (issue #35).</summary>
+/// <summary>Stores the silent round records of the "Durchgerüttelt" (issue #35).</summary>
 public interface IDiceQuizRoundRepository
 {
     /// <summary>Adds a round record.</summary>

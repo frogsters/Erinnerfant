@@ -1,6 +1,6 @@
 namespace Erinnerfant.Services.Quiz;
 
-/// <summary>An everyday question of the "Würfel-Quiz" (issue #35); answered in every round but never logged or scored.</summary>
+/// <summary>An everyday question of the "Durchgerüttelt" (issue #35); answered in every round but never logged or scored.</summary>
 /// <param name="Id">The stable identifier, e.g. <c>E001</c>.</param>
 /// <param name="Topic">The topic: weather, daily routine or general knowledge.</param>
 /// <param name="Text">The German question.</param>
@@ -26,7 +26,7 @@ public enum EverydayTopic
 }
 
 /// <summary>
-/// The 300 everyday questions of the "Würfel-Quiz" (issue #35): weather, daily routine and gentle general knowledge.
+/// The 300 everyday questions of the "Durchgerüttelt" (issue #35): weather, daily routine and gentle general knowledge.
 /// They fill the intermediate questions of every round, may repeat and are never logged or counted in the score.
 /// </summary>
 public static class EverydayQuestionCatalog

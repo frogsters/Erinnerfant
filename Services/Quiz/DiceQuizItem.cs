@@ -3,7 +3,7 @@ using Erinnerfant.Services.Matching;
 
 namespace Erinnerfant.Services.Quiz;
 
-/// <summary>One remembered item of the "Würfel-Quiz" (issue #35).</summary>
+/// <summary>One remembered item of the "Durchgerüttelt" (issue #35).</summary>
 /// <param name="Mode">The stimulus mode.</param>
 /// <param name="Key">The stable key, e.g. <c>elephant</c> or <c>3</c>.</param>
 /// <param name="Name">The German name shown and spoken, e.g. "Elefant" or "3".</param>

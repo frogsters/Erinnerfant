@@ -3,7 +3,7 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// The "Würfel-Quiz". Leaving the page pauses the clock and keeps the game.
+/// The "Durchgerüttelt". Leaving the page pauses the clock and keeps the game.
 /// </summary>
 public partial class DiceQuizPage : ContentPage
 {

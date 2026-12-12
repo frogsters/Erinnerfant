@@ -5,7 +5,7 @@ using Erinnerfant.Resources.Strings;
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// The short, read-aloud level briefing and the core question of the "Würfel-Quiz" (issues #26, #35).
+/// The short, read-aloud level briefing and the core question of the "Durchgerüttelt" (issues #26, #35).
 /// </summary>
 public static class DiceQuizBriefing
 {

@@ -22,7 +22,7 @@ public static class GameArt
     /// <summary>The illustrated tile of "Finde Hugo" in the games menu.</summary>
     public const string FindHugoTile = "games/tile_find_hugo.jpg";
 
-    /// <summary>The illustrated tile of the "Würfel-Quiz" in the games menu.</summary>
+    /// <summary>The illustrated tile of the "Durchgerüttelt" in the games menu.</summary>
     public const string DiceQuizTile = "games/tile_dice_quiz.jpg";
 
     /// <summary>The illustrated tile of the random game in the games menu.</summary>

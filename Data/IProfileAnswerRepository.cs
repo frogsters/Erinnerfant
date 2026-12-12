@@ -2,7 +2,7 @@ using Erinnerfant.Models.Quiz;
 
 namespace Erinnerfant.Data;
 
-/// <summary>Stores the main user's profile answers of the "Würfel-Quiz" (issue #35).</summary>
+/// <summary>Stores the main user's profile answers of the "Durchgerüttelt" (issue #35).</summary>
 public interface IProfileAnswerRepository
 {
     /// <summary>Adds an answer.</summary>

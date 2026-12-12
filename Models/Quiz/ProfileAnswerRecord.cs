@@ -3,7 +3,7 @@ using SQLite;
 namespace Erinnerfant.Models.Quiz;
 
 /// <summary>
-/// One answer of the main user to a profile-building question of the "Würfel-Quiz" (issue #35). Guests never write
+/// One answer of the main user to a profile-building question of the "Durchgerüttelt" (issue #35). Guests never write
 /// these. Whether a repeated answer agrees with the earlier one feeds the silent profile stability.
 /// </summary>
 public class ProfileAnswerRecord

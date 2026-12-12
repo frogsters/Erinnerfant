@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the compact assets of the "Würfel-Quiz" (issue #35): six short animal sound clips (mono, 16 kHz,
+"""Generates the compact assets of the "Durchgerüttelt" (issue #35): six short animal sound clips (mono, 16 kHz,
 16 bit) and the illustrated games menu tile. Run from the repository root: python3 tools/generate_dice_quiz_assets.py"""
 import math
 import random

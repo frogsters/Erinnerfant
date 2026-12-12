@@ -26,7 +26,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
 
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(["Bilder-Puzzle", "Finde Hugo", "Würfel-Quiz"], vm.Tiles.Select(t => t.Title));
+        Assert.Equal(["Bilder-Puzzle", "Finde Hugo", "Durchgerüttelt"], vm.Tiles.Select(t => t.Title));
         Assert.Equal("/cache/" + GameArt.DiceQuizTile, vm.Tiles[2].ImageFile);
         Assert.Equal("/cache/" + GameArt.FindHugoTile, vm.Tiles[1].ImageFile);
         var tile = vm.Tiles[0];

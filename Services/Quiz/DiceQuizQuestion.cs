@@ -1,6 +1,6 @@
 namespace Erinnerfant.Services.Quiz;
 
-/// <summary>One intermediate question of a "Würfel-Quiz" round (issue #35): an everyday or a profile-building question.</summary>
+/// <summary>One intermediate question of a "Durchgerüttelt" round (issue #35): an everyday or a profile-building question.</summary>
 /// <param name="Id">The identifier of the catalog question.</param>
 /// <param name="Text">The German question.</param>
 /// <param name="Options">The answer buttons; empty for free answers.</param>
@@ -29,7 +29,7 @@ public sealed record DiceQuizQuestion(string Id, string Text, IReadOnlyList<stri
     }
 }
 
-/// <summary>The steps of a "Würfel-Quiz" round.</summary>
+/// <summary>The steps of a "Durchgerüttelt" round.</summary>
 public enum DiceQuizPhase
 {
     /// <summary>The items are shown to be remembered.</summary>
@@ -66,7 +66,7 @@ public enum DiceQuizFeedback
 /// <param name="CorrectAnswer">The right answer after a wrong one, otherwise <c>null</c>.</param>
 public sealed record DiceQuizAnswerFeedback(DiceQuizFeedback Kind, string? CorrectAnswer = null);
 
-/// <summary>The silent measures of the "Würfel-Quiz" for engine and admin, never shown to the player (issue #35).</summary>
+/// <summary>The silent measures of the "Durchgerüttelt" for engine and admin, never shown to the player (issue #35).</summary>
 /// <param name="ProfileStability">The share of repeated profile answers agreeing with the earlier one, or <c>null</c>.</param>
 /// <param name="DistractionResistance">The recall hit rate with many intermediate questions relative to few, from 0 to 1, or <c>null</c>.</param>
 public sealed record DiceQuizInsights(double? ProfileStability, double? DistractionResistance)

@@ -1,6 +1,6 @@
 namespace Erinnerfant.Models.Quiz;
 
-/// <summary>Category of a profile-building question of the "Würfel-Quiz" (issue #35); stored as a number.</summary>
+/// <summary>Category of a profile-building question of the "Durchgerüttelt" (issue #35); stored as a number.</summary>
 public enum ProfileQuestionCategory
 {
     /// <summary>Name, birth name, date and place of birth, marital status.</summary>

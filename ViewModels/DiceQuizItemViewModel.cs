@@ -3,7 +3,7 @@ using Erinnerfant.Services.Quiz;
 
 namespace Erinnerfant.ViewModels;
 
-/// <summary>One remembered item of the "Würfel-Quiz" as shown on the table (issue #35).</summary>
+/// <summary>One remembered item of the "Durchgerüttelt" as shown on the table (issue #35).</summary>
 public sealed class DiceQuizItemViewModel
 {
     /// <summary>

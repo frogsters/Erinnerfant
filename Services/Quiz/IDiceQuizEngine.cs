@@ -4,7 +4,7 @@ using Erinnerfant.Services.Matching;
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// The engine of the "Würfel-Quiz" (issue #35): deals rounds with due profile questions and everyday questions, evaluates
+/// The engine of the "Durchgerüttelt" (issue #35): deals rounds with due profile questions and everyday questions, evaluates
 /// every answer with the central <see cref="IMatchingService"/>, keeps profile answers of the main user only and
 /// records the silent profile stability and distraction resistance.
 /// </summary>

@@ -2493,19 +2493,19 @@
     <value>Finde Hugo, Stufe {0}: {1} von {2} Karten gefunden.</value>
   </data>
   <data name="DiceQuizTitle" xml:space="preserve">
-    <value>Würfel-Quiz</value>
+    <value>Durchgerüttelt</value>
   </data>
   <data name="GamesDiceQuizTitle" xml:space="preserve">
-    <value>Würfel-Quiz</value>
+    <value>Durchgerüttelt</value>
   </data>
   <data name="GamesDiceQuizSubtitle" xml:space="preserve">
     <value>Merk dir den Wurf – auch nach ein paar Zwischenfragen.</value>
   </data>
   <data name="OpenGameDiceQuizFormat" xml:space="preserve">
-    <value>Würfel-Quiz, Stufe {0}: Frage {1} von {2}.</value>
+    <value>Durchgerüttelt, Stufe {0}: Frage {1} von {2}.</value>
   </data>
   <data name="DiceQuizRestoreFailed" xml:space="preserve">
-    <value>Das gemerkte Würfel-Quiz ließ sich nicht öffnen. Wir starten eine neue Runde.</value>
+    <value>Das gemerkte Durchgerüttelt ließ sich nicht öffnen. Wir starten eine neue Runde.</value>
   </data>
   <data name="DiceQuizBriefingHeadlineFormat" xml:space="preserve">
     <value>Stufe {0}: {1}</value>

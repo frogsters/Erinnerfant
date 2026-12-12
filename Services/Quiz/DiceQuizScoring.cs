@@ -3,7 +3,7 @@ using Erinnerfant.Services.Matching;
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// The visible score of a "Würfel-Quiz" round (issue #35): the recall hit rate from 0 to 100. Unrecognized answers are
+/// The visible score of a "Durchgerüttelt" round (issue #35): the recall hit rate from 0 to 100. Unrecognized answers are
 /// discarded and count as no hit; intermediate questions never count.
 /// </summary>
 public static class DiceQuizScoring

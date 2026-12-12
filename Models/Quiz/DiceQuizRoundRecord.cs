@@ -3,7 +3,7 @@ using SQLite;
 namespace Erinnerfant.Models.Quiz;
 
 /// <summary>
-/// The silent record of one finished "Würfel-Quiz" round of the main user (issue #35): with the number of intermediate
+/// The silent record of one finished "Durchgerüttelt" round of the main user (issue #35): with the number of intermediate
 /// questions and the recall hit rate it gives the distraction resistance; never shown to the player.
 /// </summary>
 public class DiceQuizRoundRecord

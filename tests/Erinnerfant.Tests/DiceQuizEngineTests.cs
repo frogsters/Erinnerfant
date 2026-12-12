@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Covers the levels, catalogs, rounds, engine and silent measures of the "Würfel-Quiz" (issue #35).</summary>
+/// <summary>Covers the levels, catalogs, rounds, engine and silent measures of the "Durchgerüttelt" (issue #35).</summary>
 public sealed class DiceQuizEngineTests : IAsyncDisposable
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 12, 10, 0, 0, TimeSpan.Zero);

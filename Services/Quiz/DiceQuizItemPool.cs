@@ -3,7 +3,7 @@ using Erinnerfant.Models.Quiz;
 
 namespace Erinnerfant.Services.Quiz;
 
-/// <summary>The items of every "Würfel-Quiz" mode (issue #35).</summary>
+/// <summary>The items of every "Durchgerüttelt" mode (issue #35).</summary>
 public static class DiceQuizItemPool
 {
     private static readonly DiceQuizItem[] DiceFaces = Enumerable.Range(1, 6).Select(n => Number(DiceQuizMode.Dice, n)).ToArray();

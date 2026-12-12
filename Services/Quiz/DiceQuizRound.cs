@@ -4,7 +4,7 @@ using Erinnerfant.Models.Quiz;
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// A "Würfel-Quiz" round (issue #35): the remembered items, the intermediate questions and how far the player got. The
+/// A "Durchgerüttelt" round (issue #35): the remembered items, the intermediate questions and how far the player got. The
 /// items follow from level, mode and seed, so only the progress is kept in the <see cref="GameSession"/>.
 /// </summary>
 public sealed class DiceQuizRound
@@ -111,7 +111,7 @@ public sealed class DiceQuizRound
         ArgumentNullException.ThrowIfNull(session);
         if (session.QuizType != QuizType.DiceQuiz || session.DifficultyLevel < 1 || session.DifficultyLevel > DiceQuizLevelCatalog.MaxLevel)
         {
-            throw new FormatException("The kept game is no \"Würfel-Quiz\" of a known level.");
+            throw new FormatException("The kept game is no \"Durchgerüttelt\" of a known level.");
         }
 
         var fields = session.BoardState.Split(Separator);
@@ -122,7 +122,7 @@ public sealed class DiceQuizRound
             || !int.TryParse(fields[3], NumberStyles.None, CultureInfo.InvariantCulture, out var compared)
             || !int.TryParse(fields[4], NumberStyles.None, CultureInfo.InvariantCulture, out var consistent))
         {
-            throw new FormatException("The kept \"Würfel-Quiz\" is damaged.");
+            throw new FormatException("The kept \"Durchgerüttelt\" is damaged.");
         }
 
         var questions = fields[5].Split(',', StringSplitOptions.RemoveEmptyEntries).Select(DiceQuizQuestion.FromId).ToList();

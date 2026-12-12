@@ -7410,7 +7410,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Würfel-Quiz.
+        ///   Looks up a localized string similar to Durchgerüttelt.
         /// </summary>
         public static string DiceQuizTitle {
             get {
@@ -7419,7 +7419,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Würfel-Quiz.
+        ///   Looks up a localized string similar to Durchgerüttelt.
         /// </summary>
         public static string GamesDiceQuizTitle {
             get {
@@ -7437,7 +7437,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Würfel-Quiz, Stufe {0}: Frage {1} von {2}..
+        ///   Looks up a localized string similar to Durchgerüttelt, Stufe {0}: Frage {1} von {2}..
         /// </summary>
         public static string OpenGameDiceQuizFormat {
             get {
@@ -7446,7 +7446,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Das gemerkte Würfel-Quiz ließ sich nicht öffnen. Wir starten eine neue Runde..
+        ///   Looks up a localized string similar to Das gemerkte Durchgerüttelt ließ sich nicht öffnen. Wir starten eine neue Runde..
         /// </summary>
         public static string DiceQuizRestoreFailed {
             get {

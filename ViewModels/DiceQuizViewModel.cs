@@ -15,7 +15,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The "Würfel-Quiz" of issue #35 in the game frame of issue #26: "Wer spielt?", the player bar, the read-aloud briefing
+/// The "Durchgerüttelt" of issue #35 in the game frame of issue #26: "Wer spielt?", the player bar, the read-aloud briefing
 /// with the mode choice, remembering the items, the intermediate questions, the core question and the result. Every
 /// answer is typed, spoken or tapped and evaluated by the central matching; unrecognized answers are discarded.
 /// </summary>
@@ -258,7 +258,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Keeping the Würfel-Quiz game failed");
+            Logger.LogError(ex, "Keeping the Durchgerüttelt game failed");
         }
     }
 
@@ -559,7 +559,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
                 }
                 catch (FormatException ex)
                 {
-                    Logger.LogError(ex, "A kept Würfel-Quiz game was damaged and is replaced");
+                    Logger.LogError(ex, "A kept Durchgerüttelt game was damaged and is replaced");
                     NoticeText = AppResources.DiceQuizRestoreFailed;
                 }
             }
@@ -877,7 +877,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Moving on in the Würfel-Quiz failed");
+            Logger.LogError(ex, "Moving on in the Durchgerüttelt failed");
             ErrorMessage = AppResources.ErrorGeneric;
         }
     }

@@ -10,7 +10,7 @@
              Title="{x:Static strings:AppResources.DiceQuizTitle}">
 
     <!--
-        The "Würfel-Quiz" of issue #35 on the warm wood table: the player bar at the top, briefing with mode choice,
+        The "Durchgerüttelt" of issue #35 on the warm wood table: the player bar at the top, briefing with mode choice,
         the items to remember, the intermediate questions, the core question and the result in the middle and the game
         buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
     -->

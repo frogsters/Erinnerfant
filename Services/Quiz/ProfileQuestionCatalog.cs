@@ -2,7 +2,7 @@ using Erinnerfant.Models.Quiz;
 
 namespace Erinnerfant.Services.Quiz;
 
-/// <summary>A profile-building question of the "Würfel-Quiz" (issue #35).</summary>
+/// <summary>A profile-building question of the "Durchgerüttelt" (issue #35).</summary>
 /// <param name="Id">The stable identifier, e.g. <c>P001</c>.</param>
 /// <param name="QuestionText">The German question.</param>
 /// <param name="Category">The category.</param>
@@ -11,7 +11,7 @@ namespace Erinnerfant.Services.Quiz;
 public sealed record ProfileQuestion(string Id, string QuestionText, ProfileQuestionCategory Category, string ProfileField, int RepetitionIntervalDays);
 
 /// <summary>
-/// The 100 profile-building questions of the "Würfel-Quiz" (issue #35) in eight categories. Only the main user answers
+/// The 100 profile-building questions of the "Durchgerüttelt" (issue #35) in eight categories. Only the main user answers
 /// them; repeated answers are compared silently for the profile stability.
 /// </summary>
 public static class ProfileQuestionCatalog

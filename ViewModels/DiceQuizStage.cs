@@ -1,6 +1,6 @@
 namespace Erinnerfant.ViewModels;
 
-/// <summary>The steps of one "Würfel-Quiz" visit.</summary>
+/// <summary>The steps of one "Durchgerüttelt" visit.</summary>
 public enum DiceQuizStage
 {
     /// <summary>The page is being prepared.</summary>

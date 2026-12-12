@@ -1,7 +1,7 @@
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// The fixed, deterministic level table of the "Würfel-Quiz" (issue #35): the items grow from 1 to 4 and the
+/// The fixed, deterministic level table of the "Durchgerüttelt" (issue #35): the items grow from 1 to 4 and the
 /// intermediate questions from 3 over 5 and 7 to 8. Every second level is one step harder; the second level of a pair
 /// shows the items a little shorter.
 /// </summary>

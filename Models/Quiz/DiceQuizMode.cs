@@ -1,7 +1,7 @@
 namespace Erinnerfant.Models.Quiz;
 
 /// <summary>
-/// The interchangeable stimulus of the "Würfel-Quiz" (issue #35); stored as a number, so existing values must never change.
+/// The interchangeable stimulus of the "Durchgerüttelt" (issue #35); stored as a number, so existing values must never change.
 /// </summary>
 public enum DiceQuizMode
 {

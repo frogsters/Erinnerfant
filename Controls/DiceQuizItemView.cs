@@ -1,7 +1,7 @@
 namespace Erinnerfant.Controls;
 
 /// <summary>
-/// Draws one item of the "Würfel-Quiz" (issue #35) crisply at any size: a die face with its pips or a color swatch.
+/// Draws one item of the "Durchgerüttelt" (issue #35) crisply at any size: a die face with its pips or a color swatch.
 /// Symbols, digits and words are shown as text on top of the tile.
 /// </summary>
 public sealed class DiceQuizItemView : GraphicsView

@@ -1,6 +1,6 @@
 namespace Erinnerfant.Services.Quiz;
 
-/// <summary>Plays short sound clips of the games, e.g. the animal sounds of the "Würfel-Quiz" (issue #35).</summary>
+/// <summary>Plays short sound clips of the games, e.g. the animal sounds of the "Durchgerüttelt" (issue #35).</summary>
 public interface IAudioClipPlayer
 {
     /// <summary>Plays a local sound file to the end.</summary>

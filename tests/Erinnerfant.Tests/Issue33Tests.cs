@@ -37,15 +37,29 @@ internal sealed class FakeEmergencySmsSender : IEmergencySmsSender
 
     public bool HasPermission { get; set; } = true;
 
+    public bool GrantsOnRequest { get; set; }
+
+    public int PermissionRequests { get; private set; }
+
     public bool Throws { get; set; }
 
     public bool Hangs { get; set; }
 
+    /// <summary>When set, sending waits for it, like a slow network.</summary>
+    public TaskCompletionSource? Gate { get; set; }
+
+    public EmergencySmsSendResult Result { get; set; } = new(EmergencySmsSendStatus.Sent);
+
     public List<(string Number, string Text)> Sent { get; } = new();
 
-    public Task<bool> RequestPermissionAsync() => Task.FromResult(HasPermission);
+    public Task<bool> RequestPermissionAsync()
+    {
+        PermissionRequests++;
+        HasPermission |= GrantsOnRequest;
+        return Task.FromResult(HasPermission);
+    }
 
-    public Task<bool> SendAsync(string phoneNumber, string text, CancellationToken cancellationToken = default)
+    public async Task<EmergencySmsSendResult> SendAsync(string phoneNumber, string text, CancellationToken cancellationToken = default)
     {
         if (Throws)
         {
@@ -54,11 +68,16 @@ internal sealed class FakeEmergencySmsSender : IEmergencySmsSender
 
         if (Hangs)
         {
-            return new TaskCompletionSource<bool>().Task;
+            return await new TaskCompletionSource<EmergencySmsSendResult>().Task;
         }
 
         Sent.Add((phoneNumber, text));
-        return Task.FromResult(true);
+        if (Gate is not null)
+        {
+            await Gate.Task;
+        }
+
+        return Result;
     }
 }
 
@@ -389,7 +408,7 @@ public sealed class EmergencySmsTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task SendHelp_SendsTheMapLinkBeforeTheCall()
+    public async Task SendHelp_SendsTheMapLinkAlongsideTheCall()
     {
         var result = await _service.SendHelpAsync();
 

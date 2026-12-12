@@ -13,5 +13,6 @@ public sealed class UnsupportedEmergencySmsSender : IEmergencySmsSender
     public Task<bool> RequestPermissionAsync() => Task.FromResult(false);
 
     /// <inheritdoc />
-    public Task<bool> SendAsync(string phoneNumber, string text, CancellationToken cancellationToken = default) => Task.FromResult(false);
+    public Task<EmergencySmsSendResult> SendAsync(string phoneNumber, string text, CancellationToken cancellationToken = default) =>
+        Task.FromResult(new EmergencySmsSendResult(EmergencySmsSendStatus.Unsupported));
 }

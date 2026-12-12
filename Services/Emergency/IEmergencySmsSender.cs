@@ -1,7 +1,8 @@
 namespace Erinnerfant.Services.Emergency;
 
 /// <summary>
-/// Sends the location text message of a help request to the first emergency contact before the call (issue #33).
+/// Sends the location text message of a help request to the first emergency contact, in parallel to the call
+/// (issues #33 and #51).
 /// </summary>
 public interface IEmergencySmsSender
 {
@@ -15,7 +16,10 @@ public interface IEmergencySmsSender
     /// <returns><c>true</c> if granted.</returns>
     Task<bool> RequestPermissionAsync();
 
-    /// <summary>Sends <paramref name="text"/> to <paramref name="phoneNumber"/>.</summary>
-    /// <returns><c>true</c> if the message was handed to the system for sending.</returns>
-    Task<bool> SendAsync(string phoneNumber, string text, CancellationToken cancellationToken = default);
+    /// <summary>
+    /// Sends <paramref name="text"/> to <paramref name="phoneNumber"/> and waits for the confirmation of the mobile
+    /// network until <paramref name="cancellationToken"/> is cancelled. Never throws for send failures.
+    /// </summary>
+    /// <returns>The outcome; <see cref="EmergencySmsSendStatus.HandedToSystem"/> if no confirmation arrived in time.</returns>
+    Task<EmergencySmsSendResult> SendAsync(string phoneNumber, string text, CancellationToken cancellationToken = default);
 }

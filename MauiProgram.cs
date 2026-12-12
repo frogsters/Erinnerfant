@@ -286,6 +286,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IImagePuzzleEngine, ImagePuzzleEngine>();
         builder.Services.AddSingleton<IFindHugoEngine, FindHugoEngine>();
         builder.Services.AddSingleton<IDiceQuizEngine, DiceQuizEngine>();
+        builder.Services.AddSingleton<IStroopEngine, StroopEngine>();
         builder.Services.AddSingleton<IQuestionCatalogAssetReader, MauiQuestionCatalogAssetReader>();
         builder.Services.AddSingleton<IQuestionCatalogService, QuestionCatalogService>();
 #if ANDROID
@@ -400,6 +401,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ImagePuzzleViewModel>();
         builder.Services.AddTransient<FindHugoViewModel>();
         builder.Services.AddTransient<DiceQuizViewModel>();
+        builder.Services.AddTransient<StroopViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -439,6 +441,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ImagePuzzlePage>();
         builder.Services.AddTransient<FindHugoPage>();
         builder.Services.AddTransient<DiceQuizPage>();
+        builder.Services.AddTransient<StroopPage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

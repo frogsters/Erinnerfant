@@ -98,6 +98,18 @@ public class StroopEngineTests
     }
 
     [Fact]
+    public void QuizCatalog_KnowsStartampelAsExecutiveControlAfterDurchgeruettelt()
+    {
+        var types = QuizCatalog.All.Select(d => d.QuizType).ToList();
+
+        Assert.Equal(types.IndexOf(QuizType.DiceQuiz) + 1, types.IndexOf(QuizType.Stroop));
+        Assert.Equal(CognitiveDimension.ExecutiveControl, QuizCatalog.Get(QuizType.Stroop).Dimension);
+        Assert.Equal(10, QuizCatalog.Get(QuizType.Stroop).MaxLevel);
+        Assert.Equal(4, (int)QuizType.Stroop);
+        Assert.Equal(4, (int)CognitiveDimension.ExecutiveControl);
+    }
+
+    [Fact]
     public void Scoring_GivesFullPointsForFastRightAnswers()
     {
         var level = StroopLevelCatalog.Get(1);

@@ -113,6 +113,12 @@ public static class Routes
     /// <summary>Location of the "Durchgerüttelt" below the games menu, e.g. to continue a kept game from the start page.</summary>
     public const string GamesDiceQuiz = Games + "/" + DiceQuiz;
 
+    /// <summary>Sub-page of the games menu playing "Startampel", starting with "Wer spielt?" (issue #45).</summary>
+    public const string Stroop = "StroopPage";
+
+    /// <summary>Location of "Startampel" below the games menu.</summary>
+    public const string GamesStroop = Games + "/" + Stroop;
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

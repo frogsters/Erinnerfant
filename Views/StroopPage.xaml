@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.StroopPage"
+             x:DataType="vm:StroopViewModel"
+             Title="{x:Static strings:AppResources.StroopTitle}">
+
+    <!--
+        "Startampel" of issue #45 on the racetrack, in the shared game layout of issue #36: the game name and the player
+        in the title bar, the status and the five-lamp starting gantry on top, the color word and the four large color
+        buttons in the remaining space without scrolling, and the compact footer with the progress and "Beenden".
+        "Wer spielt?" covers everything until a player is chosen.
+    -->
+
+    <ContentPage.Resources>
+        <controls:StroopInkColorConverter x:Key="StroopInk" />
+        <Style x:Key="StroopColorButton" TargetType="Button">
+            <Setter Property="TextColor" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="CornerRadius" Value="22" />
+            <Setter Property="BorderColor" Value="#FFFFFF" />
+            <Setter Property="BorderWidth" Value="3" />
+            <Setter Property="MinimumHeightRequest" Value="88" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding LeaveCommand}" />
+    </Shell.BackButtonBehavior>
+
+    <Shell.TitleView>
+        <controls:GameHeaderView x:Name="GameHeader"
+                                 GameName="{x:Static strings:AppResources.StroopTitle}" />
+    </Shell.TitleView>
+
+    <Grid>
+        <Image Source="{Binding BackgroundFile}"
+               Aspect="AspectFill"
+               AutomationProperties.IsInAccessibleTree="False" />
+
+        <Grid x:Name="GameLayout"
+              Style="{StaticResource GamePageGrid}"
+              RowDefinitions="Auto,*,Auto"
+              SafeAreaEdges="All">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
+            </VerticalStackLayout>
+
+            <!-- Briefing: read aloud at every level start; scrolls only if a tiny screen needs it. -->
+            <ScrollView x:Name="BriefingScroll"
+                        Grid.Row="1"
+                        IsVisible="{Binding IsBriefing}">
+                <Border x:Name="BriefingCard"
+                        Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsBriefing}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label x:Name="BriefingHeadline"
+                               Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding BriefingHeadline}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                               Text="{Binding BriefingText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
+                                Command="{Binding ReadBriefingCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsReading}" Value="True">
+                                    <Setter Property="Text" Value="{x:Static strings:AppResources.PuzzleStopReadingButton}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                Command="{Binding StartCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+
+            <!-- Playing and result: status and gantry on top, word and color buttons in the remaining space. -->
+            <Grid x:Name="PlayArea"
+                  Grid.Row="1"
+                  RowDefinitions="Auto,Auto,*"
+                  RowSpacing="{DynamicResource SpacingS}">
+                <Border x:Name="StatusCard"
+                        Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}"
+                        IsVisible="{Binding IsPlaying}">
+                    <Grid ColumnDefinitions="*,Auto"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          RowSpacing="{DynamicResource SpacingXS}">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding LevelText}"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding FeedbackText}"
+                               IsVisible="{Binding HasFeedback}"
+                               VerticalOptions="Center" />
+                        <Label Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               FontSize="{DynamicResource FontSizeBody}"
+                               FontAttributes="Bold"
+                               Text="{Binding PromptText}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                    </Grid>
+                </Border>
+
+                <!-- The Formula 1 starting gantry with five lamps; the lit lamps of the task go out when the word appears. -->
+                <controls:StroopStartLightsView x:Name="StartLights"
+                                                Grid.Row="1"
+                                                LitCount="{Binding LitLights}"
+                                                ActiveCount="{Binding ActiveLights}"
+                                                SemanticProperties.Description="{Binding LightsDescription}"
+                                                IsVisible="{Binding IsPlaying}" />
+
+                <Grid Grid.Row="2"
+                      RowDefinitions="Auto,*"
+                      RowSpacing="{DynamicResource SpacingM}"
+                      IsVisible="{Binding IsPlaying}">
+                    <Border x:Name="WordCard"
+                            BackgroundColor="#1F2A30"
+                            Stroke="#FFFFFF"
+                            StrokeThickness="3"
+                            StrokeShape="RoundRectangle 22"
+                            MinimumHeightRequest="112"
+                            Padding="12">
+                        <Label x:Name="ColorWord"
+                               Text="{Binding WordText}"
+                               TextColor="{Binding WordInk, Converter={StaticResource StroopInk}}"
+                               FontSize="52"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"
+                               SemanticProperties.Description="{Binding WordDescription}" />
+                    </Border>
+
+                    <!-- Four large color buttons, named for color-blind and screen-reader players. -->
+                    <Grid x:Name="ColorButtons"
+                          Grid.Row="1"
+                          ColumnDefinitions="*,*"
+                          RowDefinitions="*,*"
+                          ColumnSpacing="{DynamicResource SpacingM}"
+                          RowSpacing="{DynamicResource SpacingM}">
+                        <Button Grid.Row="0"
+                                Grid.Column="0"
+                                Style="{StaticResource StroopColorButton}"
+                                Text="{Binding ColorOptions[0].Name}"
+                                BackgroundColor="{Binding ColorOptions[0].Color, Converter={StaticResource StroopInk}}"
+                                SemanticProperties.Description="{Binding ColorOptions[0].Description}"
+                                Command="{Binding ChooseColorCommand}"
+                                CommandParameter="{Binding ColorOptions[0]}" />
+                        <Button Grid.Row="0"
+                                Grid.Column="1"
+                                Style="{StaticResource StroopColorButton}"
+                                Text="{Binding ColorOptions[1].Name}"
+                                BackgroundColor="{Binding ColorOptions[1].Color, Converter={StaticResource StroopInk}}"
+                                SemanticProperties.Description="{Binding ColorOptions[1].Description}"
+                                Command="{Binding ChooseColorCommand}"
+                                CommandParameter="{Binding ColorOptions[1]}" />
+                        <Button Grid.Row="1"
+                                Grid.Column="0"
+                                Style="{StaticResource StroopColorButton}"
+                                Text="{Binding ColorOptions[2].Name}"
+                                BackgroundColor="{Binding ColorOptions[2].Color, Converter={StaticResource StroopInk}}"
+                                SemanticProperties.Description="{Binding ColorOptions[2].Description}"
+                                Command="{Binding ChooseColorCommand}"
+                                CommandParameter="{Binding ColorOptions[2]}" />
+                        <Button Grid.Row="1"
+                                Grid.Column="1"
+                                Style="{StaticResource StroopColorButton}"
+                                Text="{Binding ColorOptions[3].Name}"
+                                BackgroundColor="{Binding ColorOptions[3].Color, Converter={StaticResource StroopInk}}"
+                                SemanticProperties.Description="{Binding ColorOptions[3].Description}"
+                                Command="{Binding ChooseColorCommand}"
+                                CommandParameter="{Binding ColorOptions[3]}" />
+                    </Grid>
+                </Grid>
+
+                <!-- Result: praise, points, personal best, next level, again, back. -->
+                <Border x:Name="ResultCard"
+                        Grid.Row="2"
+                        Style="{StaticResource CardBorder}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding IsFinished}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding ResultTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               Text="{Binding ResultText}" />
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                               IsVisible="{Binding IsNewPersonalBest}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Trophy}"
+                                   TextColor="#F9A825" />
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{x:Static strings:AppResources.PuzzleNewPersonalBest}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
+                               IsVisible="{Binding IsGuestResult}" />
+                        <Button Style="{StaticResource GameFooterButton}"
+                                Text="{x:Static strings:AppResources.StroopNextLevelButton}"
+                                Command="{Binding NextLevelCommand}"
+                                IsVisible="{Binding HasNextLevel}" />
+                        <Grid Style="{StaticResource GameFooterGrid}" ColumnDefinitions="*,*">
+                            <Button Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.StroopPlayAgainButton}"
+                                    Command="{Binding PlayAgainCommand}" />
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.StroopBackButton}"
+                                    Command="{Binding BackToGamesCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- The unified footer: the progress of the round and "Beenden". -->
+            <Grid x:Name="GameFooter"
+                  Grid.Row="2"
+                  Style="{StaticResource GameFooterGrid}"
+                  ColumnDefinitions="*,*"
+                  IsVisible="{Binding IsPlaying}">
+                <Label x:Name="ProgressLabel"
+                       Style="{StaticResource GameFooterProgressLabel}"
+                       Text="{Binding ProgressText}" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource GameFooterSecondaryButton}"
+                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
+                        Command="{Binding EndGameCommand}" />
+            </Grid>
+        </Grid>
+
+        <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
+                                   SafeAreaEdges="All"
+                                   BindingContext="{Binding PlayerPicker}" />
+    </Grid>
+</ContentPage>

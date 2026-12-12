@@ -13,9 +13,10 @@ public class GameLayoutMarkupTests
         { "ImagePuzzlePage", ["PlayingArea", "FinishedArea", "GameFooter"] },
         { "FindHugoPage", ["PlayArea", "StatusCard", "FlipButton", "ResultCard", "GameFooter"] },
         { "DiceQuizPage", ["MemorizeCard", "AnswerCard", "ManualAnswerEntry", "CollectedAnswer", "SubmitAnswerButton", "GameFooter"] },
+        { "StroopPage", ["PlayArea", "StatusCard", "StartLights", "WordCard", "ColorButtons", "GameFooter"] },
     };
 
-    public static TheoryData<string> GamePages() => new() { "ImagePuzzlePage", "FindHugoPage", "DiceQuizPage" };
+    public static TheoryData<string> GamePages() => new() { "ImagePuzzlePage", "FindHugoPage", "DiceQuizPage", "StroopPage" };
 
     [Theory]
     [MemberData(nameof(GamePages))]

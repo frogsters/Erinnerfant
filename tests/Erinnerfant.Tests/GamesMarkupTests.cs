@@ -116,6 +116,7 @@ public class GamesMarkupTests
     [InlineData("ImagePuzzlePage.xaml")]
     [InlineData("FindHugoPage.xaml")]
     [InlineData("DiceQuizPage.xaml")]
+    [InlineData("StroopPage.xaml")]
     public void GamePages_AskBeforeTheBackButtonLeavesARunningRound(string page)
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!;
@@ -226,6 +227,37 @@ public class GamesMarkupTests
 
         Assert.DoesNotContain(elements, e => ((string?)e.Attribute("Text"))?.Contains("GamesIntro", StringComparison.Ordinal) == true);
         Assert.Equal("SurpriseTile", (string?)elements.First(e => e.Name.LocalName == "Border").Attribute(X + "Name"));
+    }
+
+    [Fact]
+    public void StroopPage_FollowsTheGameFrameWithGantryWordColorButtonsAndProgressFooter()
+    {
+        var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "StroopPage.xaml")).Root!;
+        var root = Content("StroopPage.xaml");
+        var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
+        var elements = root.Descendants().ToList();
+        XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var buttons = Named("ColorButtons").Elements().Where(e => e.Name.LocalName == "Button").ToList();
+        var footer = Named("GameFooter");
+
+        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
+        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
+        Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
+        Assert.Equal("StroopStartLightsView", Named("StartLights").Name.LocalName);
+        Assert.Equal("{Binding LitLights}", (string?)Named("StartLights").Attribute("LitCount"));
+        Assert.Equal("{Binding ActiveLights}", (string?)Named("StartLights").Attribute("ActiveCount"));
+        Assert.Equal("{Binding WordInk, Converter={StaticResource StroopInk}}", (string?)Named("ColorWord").Attribute("TextColor"));
+        Assert.Equal(4, buttons.Count);
+        Assert.All(buttons, b => Assert.Equal("{Binding ChooseColorCommand}", (string?)b.Attribute("Command")));
+        Assert.All(buttons, b => Assert.StartsWith("{Binding ColorOptions[", (string?)b.Attribute("SemanticProperties.Description"), StringComparison.Ordinal));
+        Assert.All(buttons, b => Assert.Null(b.Attribute("IsEnabled")));
+        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
+        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
+        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        Assert.True(elements.IndexOf(Named("StartLights")) < elements.IndexOf(Named("WordCard")));
+        Assert.True(elements.IndexOf(Named("WordCard")) < elements.IndexOf(Named("ColorButtons")));
     }
 
     private static XElement Content(string page) =>

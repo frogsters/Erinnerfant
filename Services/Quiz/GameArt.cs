@@ -25,6 +25,9 @@ public static class GameArt
     /// <summary>The illustrated tile of the "Durchgerüttelt" in the games menu.</summary>
     public const string DiceQuizTile = "games/tile_dice_quiz.jpg";
 
+    /// <summary>The illustrated tile of "Startampel" in the games menu.</summary>
+    public const string StroopTile = "games/tile_stroop.jpg";
+
     /// <summary>The illustrated tile of the random game in the games menu.</summary>
     public const string SurpriseTile = "games/tile_surprise.jpg";
 
@@ -33,6 +36,9 @@ public static class GameArt
 
     /// <summary>The wooden workshop table the picture puzzle is played on.</summary>
     public const string WoodTableBackground = "games/bg_wood_table.jpg";
+
+    /// <summary>The Formula 1 racetrack at the start line that "Startampel" is played on.</summary>
+    public const string RacetrackBackground = "games/bg_racetrack.jpg";
 
     /// <summary>Gets the built-in puzzle photo for a random number from 0 (inclusive) to 1 (exclusive).</summary>
     public static PuzzlePhoto PickBuiltInPhoto(double random)

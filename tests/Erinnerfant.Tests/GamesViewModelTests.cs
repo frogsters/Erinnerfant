@@ -28,7 +28,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
 
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(["Bilder-Puzzle", "Finde Hugo", "Durchgerüttelt"], vm.Tiles.Select(t => t.Title));
+        Assert.Equal(["Bilder-Puzzle", "Finde Hugo", "Durchgerüttelt", "Startampel"], vm.Tiles.Select(t => t.Title));
         Assert.Equal("/cache/" + GameArt.DiceQuizTile, vm.Tiles[2].ImageFile);
         Assert.Equal("/cache/" + GameArt.FindHugoTile, vm.Tiles[1].ImageFile);
         var tile = vm.Tiles[0];
@@ -46,7 +46,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         var vm = CreateGames();
 
         Assert.Equal(2, GamesViewModel.DefaultTileColumns);
-        Assert.Equal([(0, 0), (0, 1), (1, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
+        Assert.Equal([(0, 0), (0, 1), (1, 0), (1, 1)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
     }
 
     [Fact]
@@ -84,7 +84,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
 
         await vm.SurpriseCommand.ExecuteAsync(null);
 
-        Assert.Contains(Assert.Single(_navigation.Pushed).Route, new[] { Routes.ImagePuzzle, Routes.FindHugo });
+        Assert.Contains(Assert.Single(_navigation.Pushed).Route, new[] { Routes.ImagePuzzle, Routes.FindHugo, Routes.DiceQuiz, Routes.Stroop });
     }
 
     [Fact]
@@ -209,7 +209,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         var vm = CreateGames();
 
         Assert.Equal(columns, vm.TileColumns);
-        Assert.Equal(columns == 2 ? 2 : 3, vm.TileRows);
+        Assert.Equal(columns == 2 ? 2 : 4, vm.TileRows);
         Assert.Equal(Enumerable.Range(0, vm.Tiles.Count).Select(i => (i / columns, i % columns)), vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
         Assert.All(vm.Tiles, t => Assert.Equal(columns == 1, t.IsWide));
         Assert.All(vm.Tiles, t => Assert.Equal(columns != 1, t.IsCompact));
@@ -227,8 +227,8 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         _settings.Save(new AppSettings { TextScale = TextScale.ExtraLarge });
 
         Assert.Equal(1, vm.TileColumns);
-        Assert.Equal(3, vm.TileRows);
-        Assert.Equal([(0, 0), (1, 0), (2, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
+        Assert.Equal(4, vm.TileRows);
+        Assert.Equal([(0, 0), (1, 0), (2, 0), (3, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
         Assert.Contains(nameof(GamesViewModel.TileColumns), changed);
         Assert.Contains(nameof(GamesViewModel.TileRows), changed);
         Assert.Contains("tile:" + nameof(GameTileViewModel.GridRow), changed);
@@ -237,7 +237,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         _settings.Save(new AppSettings { TextScale = TextScale.Small });
 
         Assert.Equal(2, vm.TileColumns);
-        Assert.Equal([(0, 0), (0, 1), (1, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
+        Assert.Equal([(0, 0), (0, 1), (1, 0), (1, 1)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
         Assert.All(vm.Tiles, t => Assert.True(t.IsCompact));
     }
 

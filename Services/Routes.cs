@@ -119,6 +119,12 @@ public static class Routes
     /// <summary>Location of "Startampel" below the games menu.</summary>
     public const string GamesStroop = Games + "/" + Stroop;
 
+    /// <summary>Sub-page of the games menu playing "Klangfolge" (Simon-Says), starting with "Wer spielt?" (issue #46).</summary>
+    public const string SimonSays = "SimonSaysPage";
+
+    /// <summary>Location of "Klangfolge" below the games menu.</summary>
+    public const string GamesSimonSays = Games + "/" + SimonSays;
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

@@ -117,6 +117,7 @@ public class GamesMarkupTests
     [InlineData("FindHugoPage.xaml")]
     [InlineData("DiceQuizPage.xaml")]
     [InlineData("StroopPage.xaml")]
+    [InlineData("SimonSaysPage.xaml")]
     public void GamePages_AskBeforeTheBackButtonLeavesARunningRound(string page)
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!;
@@ -258,6 +259,46 @@ public class GamesMarkupTests
         Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
         Assert.True(elements.IndexOf(Named("StartLights")) < elements.IndexOf(Named("WordCard")));
         Assert.True(elements.IndexOf(Named("WordCard")) < elements.IndexOf(Named("ColorButtons")));
+    }
+
+    [Fact]
+    public void SimonSaysPage_FollowsTheGameFrameWithFourLitPadsAndProgressFooter()
+    {
+        var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "SimonSaysPage.xaml")).Root!;
+        var root = Content("SimonSaysPage.xaml");
+        var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
+        var elements = root.Descendants().ToList();
+        XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var pads = Named("SimonPads").Elements().Where(e => e.Name.LocalName == "Button").ToList();
+        var footer = Named("GameFooter");
+
+        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
+        Assert.Equal("{x:Static strings:AppResources.SimonSaysTitle}", (string?)header.Attribute("GameName"));
+        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("{Binding BackgroundFile}", (string?)layers[0].Attribute("Source"));
+        Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
+        Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
+        Assert.Equal("*,*", (string?)Named("SimonPads").Attribute("ColumnDefinitions"));
+        Assert.Equal("*,*", (string?)Named("SimonPads").Attribute("RowDefinitions"));
+        Assert.Equal(4, pads.Count);
+        for (var i = 0; i < pads.Count; i++)
+        {
+            var pad = pads[i];
+            var lit = Assert.Single(pad.Descendants(), e => e.Name.LocalName == "DataTrigger");
+            Assert.Equal("{Binding TapPadCommand}", (string?)pad.Attribute("Command"));
+            Assert.Equal($"{{Binding Pads[{i}]}}", (string?)pad.Attribute("CommandParameter"));
+            Assert.Equal($"{{Binding Pads[{i}].Description}}", (string?)pad.Attribute("SemanticProperties.Description"));
+            Assert.Equal($"{{Binding Pads[{i}].Symbol}}", (string?)pad.Attribute("Text"));
+            Assert.Equal($"{{Binding Pads[{i}].IsLit}}", (string?)lit.Attribute("Binding"));
+            Assert.Contains(lit.Elements(), e => (string?)e.Attribute("Property") == "BackgroundColor" && ((string?)e.Attribute("Value"))!.Contains("ConverterParameter=Lit", StringComparison.Ordinal));
+            Assert.Null(pad.Attribute("IsEnabled"));
+        }
+
+        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
+        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
+        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(Named("SimonPads")));
     }
 
     private static XElement Content(string page) =>

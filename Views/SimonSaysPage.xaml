@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.SimonSaysPage"
+             x:DataType="vm:SimonSaysViewModel"
+             Title="{x:Static strings:AppResources.SimonSaysTitle}">
+
+    <!--
+        "Klangfolge" (Simon-Says) of issue #46 in the music garden, in the shared game layout of issue #36: the game name
+        and the player in the title bar, a small status on top, the four large pads with their own color, shape and tone
+        in the remaining space without scrolling, and the compact footer with the progress and "Beenden". The game needs
+        no reading: pads light up while their tones play and when tapped. "Wer spielt?" covers everything until a player
+        is chosen.
+    -->
+
+    <ContentPage.Resources>
+        <controls:SimonPadColorConverter x:Key="SimonPadColor" />
+        <Style x:Key="SimonPadButton" TargetType="Button">
+            <Setter Property="TextColor" Value="#1A1A1A" />
+            <Setter Property="FontSize" Value="44" />
+            <Setter Property="CornerRadius" Value="28" />
+            <Setter Property="BorderColor" Value="#FFFFFF" />
+            <Setter Property="BorderWidth" Value="3" />
+            <Setter Property="MinimumHeightRequest" Value="96" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding LeaveCommand}" />
+    </Shell.BackButtonBehavior>
+
+    <Shell.TitleView>
+        <controls:GameHeaderView x:Name="GameHeader"
+                                 GameName="{x:Static strings:AppResources.SimonSaysTitle}" />
+    </Shell.TitleView>
+
+    <Grid>
+        <Image Source="{Binding BackgroundFile}"
+               Aspect="AspectFill"
+               AutomationProperties.IsInAccessibleTree="False" />
+
+        <Grid x:Name="GameLayout"
+              Style="{StaticResource GamePageGrid}"
+              RowDefinitions="Auto,*,Auto"
+              SafeAreaEdges="All">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
+            </VerticalStackLayout>
+
+            <!-- Briefing: read aloud at every level start; scrolls only if a tiny screen needs it. -->
+            <ScrollView x:Name="BriefingScroll"
+                        Grid.Row="1"
+                        IsVisible="{Binding IsBriefing}">
+                <Border x:Name="BriefingCard"
+                        Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsBriefing}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label x:Name="BriefingHeadline"
+                               Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding BriefingHeadline}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                               Text="{Binding BriefingText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
+                                Command="{Binding ReadBriefingCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsReading}" Value="True">
+                                    <Setter Property="Text" Value="{x:Static strings:AppResources.PuzzleStopReadingButton}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                Command="{Binding StartCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+
+            <!-- Playing and result: the status on top, the four pads in the remaining space. -->
+            <Grid x:Name="PlayArea"
+                  Grid.Row="1"
+                  RowDefinitions="Auto,*"
+                  RowSpacing="{DynamicResource SpacingM}">
+                <Border x:Name="StatusCard"
+                        Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}"
+                        IsVisible="{Binding IsPlaying}">
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.VolumeUp}"
+                               IsVisible="{Binding IsListening}"
+                               VerticalOptions="Center"
+                               AutomationProperties.IsInAccessibleTree="False" />
+                        <Label Grid.Column="1"
+                               FontSize="{DynamicResource FontSizeBody}"
+                               FontAttributes="Bold"
+                               Text="{Binding PromptText}"
+                               VerticalOptions="Center"
+                               SemanticProperties.HeadingLevel="Level2" />
+                        <Label Grid.Column="2"
+                               Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding LevelText}"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Border>
+
+                <!-- Four large pads, each with its own color, shape and tone; named for screen readers. -->
+                <Grid x:Name="SimonPads"
+                      Grid.Row="1"
+                      ColumnDefinitions="*,*"
+                      RowDefinitions="*,*"
+                      ColumnSpacing="{DynamicResource SpacingM}"
+                      RowSpacing="{DynamicResource SpacingM}"
+                      IsVisible="{Binding IsPlaying}">
+                    <Button x:Name="Pad0"
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource SimonPadButton}"
+                            Text="{Binding Pads[0].Symbol}"
+                            BackgroundColor="{Binding Pads[0].Pad, Converter={StaticResource SimonPadColor}}"
+                            SemanticProperties.Description="{Binding Pads[0].Description}"
+                            Command="{Binding TapPadCommand}"
+                            CommandParameter="{Binding Pads[0]}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding Pads[0].IsLit}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{Binding Pads[0].Pad, Converter={StaticResource SimonPadColor}, ConverterParameter=Lit}" />
+                                <Setter Property="BorderWidth" Value="8" />
+                                <Setter Property="Scale" Value="1.05" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button x:Name="Pad1"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Style="{StaticResource SimonPadButton}"
+                            Text="{Binding Pads[1].Symbol}"
+                            BackgroundColor="{Binding Pads[1].Pad, Converter={StaticResource SimonPadColor}}"
+                            SemanticProperties.Description="{Binding Pads[1].Description}"
+                            Command="{Binding TapPadCommand}"
+                            CommandParameter="{Binding Pads[1]}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding Pads[1].IsLit}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{Binding Pads[1].Pad, Converter={StaticResource SimonPadColor}, ConverterParameter=Lit}" />
+                                <Setter Property="BorderWidth" Value="8" />
+                                <Setter Property="Scale" Value="1.05" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button x:Name="Pad2"
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource SimonPadButton}"
+                            Text="{Binding Pads[2].Symbol}"
+                            BackgroundColor="{Binding Pads[2].Pad, Converter={StaticResource SimonPadColor}}"
+                            SemanticProperties.Description="{Binding Pads[2].Description}"
+                            Command="{Binding TapPadCommand}"
+                            CommandParameter="{Binding Pads[2]}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding Pads[2].IsLit}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{Binding Pads[2].Pad, Converter={StaticResource SimonPadColor}, ConverterParameter=Lit}" />
+                                <Setter Property="BorderWidth" Value="8" />
+                                <Setter Property="Scale" Value="1.05" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                    <Button x:Name="Pad3"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource SimonPadButton}"
+                            Text="{Binding Pads[3].Symbol}"
+                            BackgroundColor="{Binding Pads[3].Pad, Converter={StaticResource SimonPadColor}}"
+                            SemanticProperties.Description="{Binding Pads[3].Description}"
+                            Command="{Binding TapPadCommand}"
+                            CommandParameter="{Binding Pads[3]}">
+                        <Button.Triggers>
+                            <DataTrigger TargetType="Button" Binding="{Binding Pads[3].IsLit}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{Binding Pads[3].Pad, Converter={StaticResource SimonPadColor}, ConverterParameter=Lit}" />
+                                <Setter Property="BorderWidth" Value="8" />
+                                <Setter Property="Scale" Value="1.05" />
+                            </DataTrigger>
+                        </Button.Triggers>
+                    </Button>
+                </Grid>
+
+                <!-- Result: praise, points, personal best, next level, again, back. -->
+                <Border x:Name="ResultCard"
+                        Grid.Row="1"
+                        Style="{StaticResource CardBorder}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding IsFinished}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding ResultTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               Text="{Binding ResultText}" />
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                               IsVisible="{Binding IsNewPersonalBest}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Trophy}"
+                                   TextColor="#F9A825" />
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{x:Static strings:AppResources.PuzzleNewPersonalBest}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
+                               IsVisible="{Binding IsGuestResult}" />
+                        <Button Style="{StaticResource GameFooterButton}"
+                                Text="{x:Static strings:AppResources.SimonSaysNextLevelButton}"
+                                Command="{Binding NextLevelCommand}"
+                                IsVisible="{Binding HasNextLevel}" />
+                        <Grid Style="{StaticResource GameFooterGrid}" ColumnDefinitions="*,*">
+                            <Button Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.SimonSaysPlayAgainButton}"
+                                    Command="{Binding PlayAgainCommand}" />
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.SimonSaysBackButton}"
+                                    Command="{Binding BackToGamesCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- The unified footer: the progress of the round and "Beenden". -->
+            <Grid x:Name="GameFooter"
+                  Grid.Row="2"
+                  Style="{StaticResource GameFooterGrid}"
+                  ColumnDefinitions="*,*"
+                  IsVisible="{Binding IsPlaying}">
+                <Label x:Name="ProgressLabel"
+                       Style="{StaticResource GameFooterProgressLabel}"
+                       Text="{Binding ProgressText}" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource GameFooterSecondaryButton}"
+                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
+                        Command="{Binding EndGameCommand}" />
+            </Grid>
+        </Grid>
+
+        <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
+                                   SafeAreaEdges="All"
+                                   BindingContext="{Binding PlayerPicker}" />
+    </Grid>
+</ContentPage>

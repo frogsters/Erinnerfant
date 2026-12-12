@@ -15,6 +15,7 @@ public class GameHeaderTests
         { "ImagePuzzlePage", "PuzzleTitle" },
         { "FindHugoPage", "FindHugoTitle" },
         { "DiceQuizPage", "DiceQuizTitle" },
+        { "SimonSaysPage", "SimonSaysTitle" },
     };
 
     [Fact]

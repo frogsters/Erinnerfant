@@ -6,7 +6,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Emergency;
 
 /// <summary>
-/// Default <see cref="IEmergencyHelpService"/>.
+/// Default <see cref="IEmergencyHelpService"/>: the call to the first emergency contact starts right away, while the
+/// position is looked up and the request to the admins and the location text message go out in parallel (issue #51).
 /// </summary>
 public sealed class EmergencyHelpService : IEmergencyHelpService
 {
@@ -29,7 +30,7 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
     /// <param name="people">The people, for the senior's name.</param>
     /// <param name="options">The timing.</param>
     /// <param name="logger">The logger.</param>
-    /// <param name="sms">Sends the location text message before the call (issue #33).</param>
+    /// <param name="sms">Sends the location text message in parallel to the call (issues #33 and #51).</param>
     public EmergencyHelpService(
         IEmergencyLocationProvider location,
         IEmergencyAlertDispatcher dispatcher,
@@ -56,14 +57,18 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
     /// <inheritdoc />
     public async Task<EmergencyHelpResult> SendHelpAsync()
     {
-        var location = await GetLocationAsync().ConfigureAwait(false);
-        var message = await CreateMessageAsync().ConfigureAwait(false);
-        var dispatch = await _dispatcher.DispatchAsync(location, message).ConfigureAwait(false);
-        await TrySendLocationSmsAsync(location, message).ConfigureAwait(false);
-        var isCallPlaced = await TryCallAsync().ConfigureAwait(false);
-        if (isCallPlaced)
+        var settings = await GetSettingsAsync().ConfigureAwait(false);
+
+        // The call is started first and never waits for the position or the text message.
+        var call = TryCallAsync(settings);
+        var alert = LocateAndNotifyAsync(settings);
+        await Task.WhenAll(call, alert).ConfigureAwait(false);
+
+        var isCallPlaced = await call.ConfigureAwait(false);
+        var dispatch = await alert.ConfigureAwait(false);
+        if (isCallPlaced && dispatch.AlertId != Guid.Empty)
         {
-            await _dispatcher.MarkCallPlacedAsync(dispatch.AlertId).ConfigureAwait(false);
+            await MarkCallPlacedAsync(dispatch.AlertId).ConfigureAwait(false);
         }
 
         return new EmergencyHelpResult(dispatch, isCallPlaced);
@@ -71,6 +76,32 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
 
     /// <inheritdoc />
     public Task RetryQueuedAsync() => _dispatcher.RetryQueuedAsync();
+
+    private async Task<EmergencySettings?> GetSettingsAsync()
+    {
+        try
+        {
+            return await _settings.GetAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Reading the emergency settings failed; the help request goes out without call and text message");
+            return null;
+        }
+    }
+
+    /// <summary>Looks up the position, then sends the request to the admins and the location text message at the same time.</summary>
+    private async Task<EmergencyDispatchResult> LocateAndNotifyAsync(EmergencySettings? settings)
+    {
+        var messageTask = CreateMessageAsync();
+        var location = await GetLocationAsync().ConfigureAwait(false);
+        var message = await messageTask.ConfigureAwait(false);
+
+        var dispatch = DispatchAsync(location, message);
+        var sms = TrySendLocationSmsAsync(settings?.EmergencyPhoneNumber, location, message);
+        await Task.WhenAll(dispatch, sms).ConfigureAwait(false);
+        return await dispatch.ConfigureAwait(false);
+    }
 
     private async Task<EmergencyLocation?> GetLocationAsync()
     {
@@ -103,26 +134,32 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
         return AppResources.EmergencyAlertMessage;
     }
 
-    /// <summary>
-    /// Sends the help message with a Google Maps link to the first emergency contact (issue #33). Every failure only logs a
-    /// warning, and the wait is capped by <see cref="EmergencyOptions.SmsTimeout"/>, so the call is never blocked.
-    /// </summary>
-    private async Task TrySendLocationSmsAsync(EmergencyLocation? location, string message)
+    private async Task<EmergencyDispatchResult> DispatchAsync(EmergencyLocation? location, string message)
     {
-        if (!_sms.IsSupported)
+        try
+        {
+            return await _dispatcher.DispatchAsync(location, message).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Dispatching the help request failed");
+            return new EmergencyDispatchResult(EmergencyAlertStatus.Failed, Guid.Empty, 0, location is not null);
+        }
+    }
+
+    /// <summary>
+    /// Sends the help message with a Google Maps link to the first emergency contact (issues #33 and #51). Every failure
+    /// only logs a warning; the wait for the confirmation is capped by <see cref="EmergencyOptions.SmsTimeout"/>.
+    /// </summary>
+    private async Task TrySendLocationSmsAsync(string? number, EmergencyLocation? location, string message)
+    {
+        if (string.IsNullOrWhiteSpace(number) || !_sms.IsSupported)
         {
             return;
         }
 
         try
         {
-            var settings = await _settings.GetAsync().ConfigureAwait(false);
-            var number = settings.EmergencyPhoneNumber;
-            if (string.IsNullOrWhiteSpace(number))
-            {
-                return;
-            }
-
             if (!_sms.HasPermission)
             {
                 _logger.LogWarning("Location text message skipped: the permission to send text messages is missing");
@@ -139,35 +176,28 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
             var finished = await Task.WhenAny(send, Task.Delay(_options.SmsTimeout)).ConfigureAwait(false);
             if (finished != send)
             {
-                _logger.LogWarning("Location text message not confirmed within {Timeout}; calling anyway", _options.SmsTimeout);
+                _logger.LogWarning("Location text message not confirmed within {Timeout}", _options.SmsTimeout);
                 _ = send.ContinueWith(t => _logger.LogWarning(t.Exception, "Location text message failed late"), TaskContinuationOptions.OnlyOnFaulted);
                 return;
             }
 
-            var sent = await send.ConfigureAwait(false);
-            _logger.Log(sent ? LogLevel.Information : LogLevel.Warning, "Location text message sent: {Sent}", sent);
+            var result = await send.ConfigureAwait(false);
+            _logger.Log(
+                result.IsHandedOver ? LogLevel.Information : LogLevel.Warning,
+                "Location text message: {Status} (error code {ErrorCode})",
+                result.Status,
+                result.ErrorCode);
         }
         catch (Exception ex)
         {
-            _logger.LogWarning(ex, "Sending the location text message failed; calling anyway");
+            _logger.LogWarning(ex, "Sending the location text message failed");
         }
     }
 
     /// <summary>Calls the first emergency contact if the admin switched the automatic call on.</summary>
-    private async Task<bool> TryCallAsync()
+    private async Task<bool> TryCallAsync(EmergencySettings? settings)
     {
-        EmergencySettings settings;
-        try
-        {
-            settings = await _settings.GetAsync().ConfigureAwait(false);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Reading the emergency call settings failed");
-            return false;
-        }
-
-        if (!settings.ShouldAutoCall)
+        if (settings is not { ShouldAutoCall: true })
         {
             return false;
         }
@@ -182,6 +212,18 @@ public sealed class EmergencyHelpService : IEmergencyHelpService
         {
             _logger.LogError(ex, "Calling the first emergency contact failed");
             return false;
+        }
+    }
+
+    private async Task MarkCallPlacedAsync(Guid alertId)
+    {
+        try
+        {
+            await _dispatcher.MarkCallPlacedAsync(alertId).ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Noting the call on the help request failed");
         }
     }
 }

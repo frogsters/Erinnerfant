@@ -67,7 +67,7 @@ public sealed class EmergencyHelpServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task SendHelp_CallsAfterTheRequestWasDispatched()
+    public async Task SendHelp_CallsEvenWhenTheRequestIsQueuedOffline()
     {
         await _db.EmergencySettings.SaveAsync(new EmergencySettings { EmergencyPhoneNumber = "144", IsAutoCallEnabled = true });
         _push.IsConfigured = false;

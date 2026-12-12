@@ -40,10 +40,18 @@ internal sealed class FakeEmergencyLocationProvider : IEmergencyLocationProvider
 
     public List<TimeSpan> Requests { get; } = new();
 
-    public Task<EmergencyLocation?> GetLocationAsync(TimeSpan timeout, CancellationToken cancellationToken = default)
+    /// <summary>When set, the lookup waits for it, like a slow GPS fix.</summary>
+    public TaskCompletionSource? Gate { get; set; }
+
+    public async Task<EmergencyLocation?> GetLocationAsync(TimeSpan timeout, CancellationToken cancellationToken = default)
     {
         Requests.Add(timeout);
-        return Failure is null ? Task.FromResult(Location) : Task.FromException<EmergencyLocation?>(Failure);
+        if (Gate is not null)
+        {
+            await Gate.Task;
+        }
+
+        return Failure is null ? Location : throw Failure;
     }
 }
 

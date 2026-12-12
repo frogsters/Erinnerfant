@@ -247,6 +247,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IEngagementStateStore, PreferencesEngagementStateStore>();
         builder.Services.AddSingleton<IProactiveEngagementService, ProactiveEngagementService>();
         builder.Services.AddSingleton<IProactiveCardProducer, CheckInCardProducer>();
+        builder.Services.AddSingleton<IMorningRoutineStateStore, PreferencesMorningRoutineStateStore>();
+        builder.Services.AddSingleton<IProactiveCardProducer, MorningRoutineCardProducer>();
         builder.Services.AddSingleton<IProactiveWorkerService, ProactiveWorkerService>();
 #if ANDROID
         builder.Services.AddSingleton<IProactiveWorkerScheduler, Platforms.Android.Services.Proactive.AndroidProactiveWorkerScheduler>();
@@ -293,6 +295,10 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDrawingGameEngine, DrawingGameEngine>();
         builder.Services.AddSingleton<IQuestionCatalogAssetReader, MauiQuestionCatalogAssetReader>();
         builder.Services.AddSingleton<IQuestionCatalogService, QuestionCatalogService>();
+        builder.Services.AddSingleton<IQuizQuestionSource, CatalogQuestionSource>();
+        builder.Services.AddSingleton<IQuizQuestionSource, DiaryQuestionSource>();
+        builder.Services.AddSingleton<IQuizQuestionSourceResolver, QuizQuestionSourceResolver>();
+        builder.Services.AddSingleton<IMorningRoutineService, MorningRoutineService>();
 #if ANDROID
         builder.Services.AddSingleton<Erinnerfant.Services.Power.IBatteryOptimizationService, Platforms.Android.Services.Power.AndroidBatteryOptimizationService>();
 #else
@@ -409,6 +415,8 @@ public static class MauiProgram
         builder.Services.AddTransient<SimonSaysViewModel>();
         builder.Services.AddTransient<ReactionTestViewModel>();
         builder.Services.AddTransient<DrawingViewModel>();
+        builder.Services.AddTransient<MorningRoutineViewModel>();
+        builder.Services.AddTransient<RecallQuizViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -452,6 +460,8 @@ public static class MauiProgram
         builder.Services.AddTransient<SimonSaysPage>();
         builder.Services.AddTransient<ReactionTestPage>();
         builder.Services.AddTransient<DrawingPage>();
+        builder.Services.AddTransient<MorningRoutinePage>();
+        builder.Services.AddTransient<RecallQuizPage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

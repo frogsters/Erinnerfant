@@ -31,5 +31,8 @@ public enum ProactiveCardType
     Demo = 7,
 
     /// <summary>A gentle daily check-in inviting to a small activity (issue #37).</summary>
-    CheckIn = 8
+    CheckIn = 8,
+
+    /// <summary>The morning invitation to look back on yesterday and the last week, followed by a recall quiz (issue #49).</summary>
+    MorningRoutine = 9
 }

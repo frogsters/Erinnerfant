@@ -79,6 +79,12 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.QuietHours"/> (added with the impulses of issue #37).</summary>
     public const string QuietHoursKey = "settings.quietHours";
 
+    /// <summary>Key of <see cref="AppSettings.MorningRoutine"/> (added with the morning routine of issue #49).</summary>
+    public const string MorningRoutineKey = "settings.morningRoutine";
+
+    /// <summary>Key of <see cref="AppSettings.MorningRoutineMinutes"/> (added with the morning routine of issue #49).</summary>
+    public const string MorningRoutineMinutesKey = "settings.morningRoutineMinutes";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -109,7 +115,9 @@ public static class AppSettingsStorage
             [DailyCheckInsKey] = SettingsValueParser.ToStoredValue(settings.DailyCheckIns),
             [AppOpenGreetingKey] = SettingsValueParser.ToStoredValue(settings.AppOpenGreeting),
             [GentleHapticsKey] = SettingsValueParser.ToStoredValue(settings.GentleHaptics),
-            [QuietHoursKey] = SettingsValueParser.ToStoredValue(settings.QuietHours)
+            [QuietHoursKey] = SettingsValueParser.ToStoredValue(settings.QuietHours),
+            [MorningRoutineKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutine),
+            [MorningRoutineMinutesKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutineMinutes)
         };
     }
 
@@ -144,7 +152,9 @@ public static class AppSettingsStorage
             Read(read, DailyCheckInsKey, Defaults.DailyCheckIns, SettingsValueParser.TryParseFlag, logger),
             Read(read, AppOpenGreetingKey, Defaults.AppOpenGreeting, SettingsValueParser.TryParse, logger),
             Read(read, GentleHapticsKey, Defaults.GentleHaptics, SettingsValueParser.TryParseFlag, logger),
-            Read(read, QuietHoursKey, Defaults.QuietHours, SettingsValueParser.TryParse, logger));
+            Read(read, QuietHoursKey, Defaults.QuietHours, SettingsValueParser.TryParse, logger),
+            Read(read, MorningRoutineKey, Defaults.MorningRoutine, SettingsValueParser.TryParseFlag, logger),
+            Read(read, MorningRoutineMinutesKey, Defaults.MorningRoutineMinutes, InRange(AppSettings.IsValidMorningRoutineMinutes), logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

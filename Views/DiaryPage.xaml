@@ -23,6 +23,12 @@
                 </BindableLayout.ItemTemplate>
             </VerticalStackLayout>
 
+            <!-- Morning routine (issue #49): the review of yesterday and the last week with the recall quiz, at any time. -->
+            <Button x:Name="MorningRoutineButton"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.MorningRoutineOpenButton}"
+                    Command="{Binding OpenMorningRoutineCommand}" />
+
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding Cards.ErrorMessage}"
                    IsVisible="{Binding Cards.HasError}" />

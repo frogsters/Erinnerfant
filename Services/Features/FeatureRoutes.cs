@@ -25,7 +25,8 @@ public static class FeatureRoutes
         [Routes.Games] = FeatureNames.Games,
         [Routes.ImagePuzzle] = FeatureNames.Games,
         [Routes.FindHugo] = FeatureNames.Games,
-        [Routes.DiceQuiz] = FeatureNames.Games
+        [Routes.DiceQuiz] = FeatureNames.Games,
+        [Routes.MorningRoutine] = FeatureNames.Diary
     };
 
     /// <summary>Gets the feature <paramref name="route"/> belongs to, or <c>null</c> for pages that are always available.</summary>

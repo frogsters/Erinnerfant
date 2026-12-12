@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.RecallQuizPage"
+             x:DataType="vm:RecallQuizViewModel"
+             Title="{x:Static strings:AppResources.RecallQuizTitle}">
+
+    <!--
+        "Erinnerungs-Quiz" of issue #49 in the shared game layout of issue #36: the game name and the player in the title
+        bar, the prompt on top, two to four large answer chips in the remaining space without scrolling, and the compact
+        footer with the progress and "Beenden".
+    -->
+
+    <ContentPage.Resources>
+        <Style x:Key="RecallOptionButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
+            <Setter Property="MinimumHeightRequest" Value="64" />
+            <Setter Property="LineBreakMode" Value="WordWrap" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding LeaveCommand}" />
+    </Shell.BackButtonBehavior>
+
+    <Shell.TitleView>
+        <controls:GameHeaderView x:Name="GameHeader"
+                                 GameName="{x:Static strings:AppResources.RecallQuizTitle}" />
+    </Shell.TitleView>
+
+    <Grid SafeAreaEdges="All">
+        <Grid x:Name="GameLayout"
+              Style="{StaticResource GamePageGrid}"
+              RowDefinitions="Auto,*,Auto">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
+            </VerticalStackLayout>
+
+            <!-- Briefing: read aloud at the start; scrolls only if a tiny screen needs it. -->
+            <ScrollView x:Name="BriefingScroll"
+                        Grid.Row="1"
+                        IsVisible="{Binding IsBriefing}">
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{x:Static strings:AppResources.RecallQuizTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                               Text="{Binding BriefingText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
+                                Command="{Binding ReadAloudCommand}" />
+                        <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                Command="{Binding StartCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+
+            <Grid x:Name="PlayArea"
+                  Grid.Row="1"
+                  RowDefinitions="Auto,*,Auto"
+                  RowSpacing="{DynamicResource SpacingS}">
+                <Border x:Name="StatusCard"
+                        Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}"
+                        IsVisible="{Binding IsPlaying}">
+                    <Grid ColumnDefinitions="*,Auto"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          RowSpacing="{DynamicResource SpacingXS}">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding InstructionText}"
+                               VerticalOptions="Center" />
+                        <Button Grid.Column="1"
+                                Style="{StaticResource GameFooterSecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.RecallQuizReadAloudDescription}"
+                                Command="{Binding ReadAloudCommand}" />
+                        <Label x:Name="PromptLabel"
+                               Grid.Row="1"
+                               Grid.ColumnSpan="2"
+                               FontSize="{DynamicResource FontSizeSubheadline}"
+                               FontAttributes="Bold"
+                               Text="{Binding PromptText}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                    </Grid>
+                </Border>
+
+                <!-- Two to four large answer chips, zero typing. -->
+                <VerticalStackLayout x:Name="AnswerOptions"
+                                     Grid.Row="1"
+                                     Spacing="{DynamicResource SpacingS}"
+                                     IsVisible="{Binding IsPlaying}"
+                                     BindableLayout.ItemsSource="{Binding Options}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:RecallQuizOptionViewModel">
+                            <Button Style="{StaticResource RecallOptionButton}"
+                                    Text="{Binding Text}"
+                                    Command="{Binding ChooseCommand}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsRevealedCorrect}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsChosenWrong}" Value="True">
+                                        <Setter Property="Opacity" Value="0.55" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="FeedbackArea"
+                                     Grid.Row="2"
+                                     Spacing="{DynamicResource SpacingS}"
+                                     IsVisible="{Binding IsAnswered}">
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           Text="{Binding FeedbackText}" />
+                    <Button Style="{StaticResource GameFooterButton}"
+                            Text="{x:Static strings:AppResources.RecallQuizNextButton}"
+                            Command="{Binding NextCommand}" />
+                </VerticalStackLayout>
+
+                <Border x:Name="ResultCard"
+                        Grid.Row="1"
+                        Style="{StaticResource CardBorder}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding IsFinished}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding ResultTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               Text="{Binding ResultText}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
+                               IsVisible="{Binding IsGuestResult}" />
+                        <Button Style="{StaticResource GameFooterButton}"
+                                Text="{x:Static strings:AppResources.RecallQuizDoneButton}"
+                                Command="{Binding DoneCommand}" />
+                        <Button Style="{StaticResource GameFooterSecondaryButton}"
+                                Text="{x:Static strings:AppResources.StroopPlayAgainButton}"
+                                Command="{Binding PlayAgainCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- The unified footer: the progress of the round and "Beenden". -->
+            <Grid x:Name="GameFooter"
+                  Grid.Row="2"
+                  Style="{StaticResource GameFooterGrid}"
+                  ColumnDefinitions="*,*"
+                  IsVisible="{Binding IsPlaying}">
+                <Label Style="{StaticResource GameFooterProgressLabel}"
+                       Text="{Binding ProgressText}" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource GameFooterSecondaryButton}"
+                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
+                        Command="{Binding EndGameCommand}" />
+            </Grid>
+        </Grid>
+
+        <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
+                                   SafeAreaEdges="All"
+                                   BindingContext="{Binding PlayerPicker}" />
+    </Grid>
+</ContentPage>

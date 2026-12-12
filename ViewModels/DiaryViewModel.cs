@@ -18,6 +18,7 @@ public partial class DiaryViewModel : ViewModelBase
     private const string DayQueryFormat = "yyyy-MM-dd";
 
     private readonly IProactiveWorkerService _proactiveWorker;
+    private readonly INavigationService _navigation;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DiaryViewModel"/> class.
@@ -26,12 +27,14 @@ public partial class DiaryViewModel : ViewModelBase
         DiaryTimelineViewModel timeline,
         CardFeedViewModel cards,
         IProactiveWorkerService proactiveWorker,
+        INavigationService navigation,
         ILogger<DiaryViewModel> logger)
         : base(logger)
     {
         Timeline = timeline;
         Cards = cards;
         _proactiveWorker = proactiveWorker;
+        _navigation = navigation;
     }
 
     /// <summary>Gets the diary timeline showing one day at a time.</summary>
@@ -82,4 +85,8 @@ public partial class DiaryViewModel : ViewModelBase
         await Cards.LoadCommand.ExecuteAsync(null);
         await Timeline.LoadCommand.ExecuteAsync(null);
     }
+
+    /// <summary>Opens the morning review of yesterday and the last week with the recall quiz (issue #49), at any time.</summary>
+    [RelayCommand]
+    private Task OpenMorningRoutineAsync() => RunSafeAsync(() => _navigation.PushAsync(Routes.MorningRoutine));
 }

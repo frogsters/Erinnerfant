@@ -431,7 +431,7 @@ public class Issue37Tests
         var groups = viewModel.EngagementGroups;
 
         Assert.Equal(
-            [AppResources.CheckInsTitle, AppResources.AppOpenGreetingTitle, AppResources.GentleHapticsTitle, AppResources.QuietHoursTitle],
+            [AppResources.CheckInsTitle, AppResources.AppOpenGreetingTitle, AppResources.GentleHapticsTitle, AppResources.QuietHoursTitle, AppResources.MorningRoutineSettingTitle, AppResources.MorningRoutineTimeTitle],
             groups.Select(g => g.Title));
         Assert.True(groups[1].UsesSegmentedRow);
         Assert.True(groups[3].UsesSegmentedRow);

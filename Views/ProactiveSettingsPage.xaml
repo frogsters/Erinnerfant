@@ -73,6 +73,10 @@
             </VerticalStackLayout>
 
             <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.MorningRoutineTryButton}"
+                    Command="{Binding TryMorningRoutineCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.ScoringRecordsOpen}"
                     Command="{Binding OpenRecordsCommand}" />
 

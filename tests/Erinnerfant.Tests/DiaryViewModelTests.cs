@@ -30,7 +30,7 @@ public sealed class DiaryViewModelTests : IAsyncLifetime
         var producer = new ContactReminderCardProducer(_reminders, _db.Contacts, _pool, new FixedRandomProvider(0.5));
         var worker = new ProactiveWorkerService(
             [producer], _cards, _db.ProactiveDeliveries, new FakeSettingsService(), new ProactiveWorkerOptions(), time, NullLogger<ProactiveWorkerService>.Instance);
-        _diary = new DiaryViewModel(timeline, feed, worker, NullLogger<DiaryViewModel>.Instance);
+        _diary = new DiaryViewModel(timeline, feed, worker, new FakeNavigation(), NullLogger<DiaryViewModel>.Instance);
     }
 
     public Task InitializeAsync() => Task.CompletedTask;

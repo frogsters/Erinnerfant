@@ -22,6 +22,7 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     private static readonly int[] CallSeconds = [30, 45, 60, 90, 120];
     private static readonly int[] TripMinutes = [2, 5, 10, 15];
     private static readonly int[] TripMeters = [1000, 2000, 3000, 5000];
+    private static readonly int[] MorningMinutes = [420, 450, 480, 510, 540, 570, 600];
 
     private readonly ISettingsService _settings;
     private readonly ProactiveWorkerOptions _options;
@@ -113,7 +114,21 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
                     UpdateRulesText();
                 },
                 AppResources.QuietHoursHint,
-                preferSegmentedRow: true)
+                preferSegmentedRow: true),
+
+            // Morning routine (issue #49): on by default at 08:30.
+            new ChoiceGroupViewModel(
+                AppResources.MorningRoutineSettingTitle,
+                current.MorningRoutine,
+                [new Choice(AppResources.KioskOff, false), new Choice(AppResources.KioskOn, true)],
+                value => Save(s => s with { MorningRoutine = (bool)value }),
+                AppResources.MorningRoutineSettingHint),
+            new ChoiceGroupViewModel(
+                AppResources.MorningRoutineTimeTitle,
+                current.MorningRoutineMinutes,
+                (MorningMinutes.Contains(current.MorningRoutineMinutes) ? MorningMinutes : MorningMinutes.Append(current.MorningRoutineMinutes).Order().ToArray())
+                    .Select(m => new Choice(string.Format(CultureInfo.CurrentCulture, AppResources.MorningRoutineTimeFormat, TimeOnly.FromTimeSpan(TimeSpan.FromMinutes(m))), m)),
+                value => Save(s => s with { MorningRoutineMinutes = (int)value }))
         ];
 
         Groups =
@@ -185,6 +200,10 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     /// <summary>Opens the list of recorded entries, where single entries can be excluded from the evaluation.</summary>
     [RelayCommand]
     private Task OpenRecordsAsync() => RunAdminAsync(() => _navigation.PushAsync(Routes.ScoringRecords));
+
+    /// <summary>Opens the morning routine right away, e.g. to try it without waiting for the morning (issue #49).</summary>
+    [RelayCommand]
+    private Task TryMorningRoutineAsync() => RunAdminAsync(() => _navigation.PushAsync(Routes.MorningRoutine));
 
     /// <summary>Plays the elephant trumpet once, the start tone of all app messages (issue #33).</summary>
     [RelayCommand]

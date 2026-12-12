@@ -141,6 +141,10 @@ public enum CallNoteReminderChannel
 /// <param name="AppOpenGreeting">How the start page greets after a longer pause (issue #37).</param>
 /// <param name="GentleHaptics">Whether gentle impulses come with a short, soft vibration (issue #37).</param>
 /// <param name="QuietHours">The quiet hours of all hints, check-ins and greetings (issue #37).</param>
+/// <param name="MorningRoutine">Whether a calm morning invitation offers the diary review with a recall quiz (issue #49).</param>
+/// <param name="MorningRoutineMinutes">
+/// The local time of the morning invitation in minutes after midnight, by default 08:30 (issue #49).
+/// </param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
@@ -164,4 +168,16 @@ public sealed record AppSettings(
     bool DailyCheckIns = true,
     AppOpenGreeting AppOpenGreeting = AppOpenGreeting.Chime,
     bool GentleHaptics = true,
-    QuietHoursPreset QuietHours = QuietHoursPreset.Standard);
+    QuietHoursPreset QuietHours = QuietHoursPreset.Standard,
+    bool MorningRoutine = true,
+    int MorningRoutineMinutes = AppSettings.DefaultMorningRoutineMinutes)
+{
+    /// <summary>The default time of the morning invitation: 08:30.</summary>
+    public const int DefaultMorningRoutineMinutes = (8 * 60) + 30;
+
+    /// <summary>Gets a value indicating whether <paramref name="minutes"/> is a valid time of day in minutes after midnight.</summary>
+    public static bool IsValidMorningRoutineMinutes(int minutes) => minutes is >= 0 and < 24 * 60;
+
+    /// <summary>Gets the time of the morning invitation.</summary>
+    public TimeOnly MorningRoutineTime => TimeOnly.FromTimeSpan(TimeSpan.FromMinutes(MorningRoutineMinutes));
+}

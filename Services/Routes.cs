@@ -137,6 +137,15 @@ public static class Routes
     /// <summary>Location of "Malstunde" below the games menu.</summary>
     public const string GamesDrawing = Games + "/" + Drawing;
 
+    /// <summary>Sub-page of the diary with the calm morning review of yesterday and the last week (issue #49).</summary>
+    public const string MorningRoutine = "MorningRoutinePage";
+
+    /// <summary>Location of the morning review below the diary, e.g. opened by the morning card.</summary>
+    public const string DiaryMorningRoutine = Diary + "/" + MorningRoutine;
+
+    /// <summary>Sub-page playing the "Erinnerungs-Quiz" with a question source chosen at launch (issue #49).</summary>
+    public const string MemoryQuiz = "RecallQuizPage";
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Dashboard;
 using Erinnerfant.ViewModels;
 
@@ -41,6 +42,22 @@ public partial class MainPage : ContentPage
         viewModel.Tamagotchi.PropertyChanged += OnTamagotchiChanged;
         HeaderPanel.SizeChanged += OnHeaderSizeChanged;
         NoticeStack.ChildAdded += OnNoticeAdded;
+    }
+
+    private async void OnTrackingIconTapped(object? sender, TappedEventArgs e)
+    {
+        var indicator = _viewModel.TrackingIndicator;
+        var message = indicator.HasModeText
+            ? AppResources.TrackingInfoText + " " + indicator.ModeText + "."
+            : AppResources.TrackingInfoText;
+        try
+        {
+            await DisplayAlertAsync(AppResources.TrackingInfoTitle, message, AppResources.CommonClose);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
     }
 
     /// <inheritdoc />

@@ -13,6 +13,30 @@
              Shell.ForegroundColor="{DynamicResource OnDashboardHeader}"
              Shell.TitleColor="{DynamicResource OnDashboardHeader}">
 
+    <!-- The app title with a small location pin while location tracking is on (issues #14, #29). -->
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="6"
+                               VerticalOptions="Center">
+            <Label Text="{x:Static strings:AppResources.AppTitle}"
+                   FontSize="20"
+                   VerticalOptions="Center"
+                   TextColor="{DynamicResource OnDashboardHeader}" />
+            <Label x:Name="TrackingIcon"
+                   Style="{StaticResource IconLabel}"
+                   Text="{x:Static res:Icons.Place}"
+                   FontSize="20"
+                   TextColor="{DynamicResource OnDashboardHeader}"
+                   Padding="10,6"
+                   VerticalOptions="Center"
+                   IsVisible="{Binding TrackingIndicator.IsActive}"
+                   SemanticProperties.Description="{x:Static strings:AppResources.TrackingInfoTitle}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnTrackingIconTapped" />
+                </Label.GestureRecognizers>
+            </Label>
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
     <ContentPage.Resources>
         <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
     </ContentPage.Resources>
@@ -335,9 +359,6 @@
                                      Text="{x:Static strings:AppResources.MainLogEventButton}"
                                      Command="{Binding GoToLogEventCommand}"
                                      IsVisible="{Binding IsLogEventAvailable}" />
-
-                <controls:TrackingStatusBanner Indicator="{Binding TrackingIndicator}"
-                                               IsVisible="{Binding TrackingIndicator.IsActive}" />
 
                 <!-- A game left in the middle (issue #27): kept and offered to continue -->
                 <Border Style="{StaticResource CardBorder}"

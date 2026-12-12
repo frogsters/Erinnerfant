@@ -8,9 +8,15 @@ public class PlacesMarkupTests
     [Fact]
     public void StartPage_ShowsTheIndicatorWhileTracking()
     {
-        var banner = Assert.Single(Elements("Views/MainPage.xaml", "TrackingStatusBanner"));
+        Assert.Empty(Elements("Views/MainPage.xaml", "TrackingStatusBanner"));
+        var icon = Assert.Single(Elements("Views/MainPage.xaml", "Label"), e => (string?)e.Attribute(X + "Name") == "TrackingIcon");
+        var titleView = Assert.Single(icon.Ancestors(), a => a.Name.LocalName == "Shell.TitleView");
 
-        Assert.Equal("{Binding TrackingIndicator.IsActive}", (string?)banner.Attribute("IsVisible"));
+        Assert.NotNull(titleView);
+        Assert.Equal("{Binding TrackingIndicator.IsActive}", (string?)icon.Attribute("IsVisible"));
+        Assert.Equal("{x:Static strings:AppResources.TrackingInfoTitle}", (string?)icon.Attribute("SemanticProperties.Description"));
+        Assert.Equal("OnTrackingIconTapped", (string?)Assert.Single(icon.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer").Attribute("Tapped"));
+        Assert.Contains(titleView.Descendants(), e => (string?)e.Attribute("Text") == "{x:Static strings:AppResources.AppTitle}");
     }
 
     [Fact]
@@ -28,6 +34,8 @@ public class PlacesMarkupTests
 
         Assert.Equal("{Binding Indicator.AccessibleText}", (string?)border.Attribute("SemanticProperties.Description"));
     }
+
+    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
 
     private static IEnumerable<XElement> Elements(string file, string name) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(file)).Descendants().Where(e => e.Name.LocalName == name);

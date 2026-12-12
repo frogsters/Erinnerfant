@@ -2627,6 +2627,12 @@
   <data name="DiceQuizBriefingRecall" xml:space="preserve">
     <value>Zum Schluss fragen wir, was du dir gemerkt hast.</value>
   </data>
+  <data name="TrackingInfoTitle" xml:space="preserve">
+    <value>Ortung ist eingeschaltet</value>
+  </data>
+  <data name="TrackingInfoText" xml:space="preserve">
+    <value>Erinnerfant merkt sich im Hintergrund, wo du bist. So kann dir im Notfall schneller geholfen werden, weil deine Angehörigen sehen, wo du gerade bist.</value>
+  </data>
   <data name="LevelBriefingHarderNotice" xml:space="preserve">
     <value>Jetzt wird es schwieriger:</value>
   </data>

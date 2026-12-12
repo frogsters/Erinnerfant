@@ -7815,6 +7815,24 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Ortung ist eingeschaltet.
+        /// </summary>
+        public static string TrackingInfoTitle {
+            get {
+                return ResourceManager.GetString("TrackingInfoTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant merkt sich im Hintergrund, wo du bist..
+        /// </summary>
+        public static string TrackingInfoText {
+            get {
+                return ResourceManager.GetString("TrackingInfoText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Jetzt wird es schwieriger:.
         /// </summary>
         public static string LevelBriefingHarderNotice {

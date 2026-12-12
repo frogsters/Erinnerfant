@@ -10,8 +10,10 @@
              Title="{x:Static strings:AppResources.PuzzleTitle}">
 
     <!--
-        Picture puzzle of issue #27 on a warm wood table: the game header with the player in the title bar, the briefing, the board or the
-        result in the middle and the game buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
+        Picture puzzle of issue #27 on a warm wood table, in the shared game layout of issue #36: the game name and the
+        player in the title bar, a compact status with the finished picture on helper levels, the board sized to the
+        remaining space so it never scrolls, and the compact game buttons at the bottom.
+        "Wer spielt?" covers everything until a player is chosen.
     -->
 
     <Shell.TitleView>
@@ -24,59 +26,80 @@
                Aspect="AspectFill"
                AutomationProperties.IsInAccessibleTree="False" />
 
-        <Grid RowDefinitions="Auto,*,Auto"
-              SafeAreaEdges="All"
-              Padding="{DynamicResource PagePadding}"
-              RowSpacing="{DynamicResource SpacingM}">
+        <Grid x:Name="GameLayout"
+              Style="{StaticResource GamePageGrid}"
+              RowDefinitions="Auto,*,Auto"
+              SafeAreaEdges="All">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
 
-            <ScrollView Grid.Row="1">
-                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                    <Label Style="{StaticResource ErrorLabel}"
-                           Text="{Binding ErrorMessage}"
-                           IsVisible="{Binding HasError}" />
+                <Border Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}"
+                        IsVisible="{Binding HasNotice}">
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding NoticeText}" />
+                </Border>
 
-                    <Border Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding HasNotice}">
-                        <Label Style="{StaticResource CardDetailLabel}"
-                               Text="{Binding NoticeText}" />
-                    </Border>
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="{DynamicResource Primary}" />
+            </VerticalStackLayout>
 
-                    <ActivityIndicator IsRunning="{Binding IsBusy}"
-                                       IsVisible="{Binding IsBusy}"
-                                       Color="{DynamicResource Primary}" />
+            <!-- Briefing: two or three sentences, read aloud on request; scrolls only if a tiny screen needs it. -->
+            <ScrollView x:Name="BriefingScroll"
+                        Grid.Row="1"
+                        IsVisible="{Binding IsBriefing}">
+                <Border x:Name="BriefingCard"
+                        Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsBriefing}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding BriefingHeadline}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                               Text="{Binding BriefingText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
+                                Command="{Binding ReadBriefingCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsReading}" Value="True">
+                                    <Setter Property="Text" Value="{x:Static strings:AppResources.PuzzleStopReadingButton}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                Command="{Binding StartCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
 
-                    <!-- Briefing: two or three sentences, big text, read aloud on request. -->
-                    <Border x:Name="BriefingCard"
-                            Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding IsBriefing}">
-                        <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label Style="{StaticResource HeadlineLabel}"
-                                   Text="{Binding BriefingHeadline}"
-                                   SemanticProperties.HeadingLevel="Level1" />
-                            <Label FontSize="{DynamicResource FontSizeSubheadline}"
-                                   Text="{Binding BriefingText}" />
-                            <Button Style="{StaticResource SecondaryButton}"
-                                    Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
-                                    SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
-                                    Command="{Binding ReadBriefingCommand}">
-                                <Button.Triggers>
-                                    <DataTrigger TargetType="Button" Binding="{Binding IsReading}" Value="True">
-                                        <Setter Property="Text" Value="{x:Static strings:AppResources.PuzzleStopReadingButton}" />
-                                    </DataTrigger>
-                                </Button.Triggers>
-                            </Button>
-                            <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
-                                    Command="{Binding StartCommand}" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                    <!-- Playing: status, the finished picture on helper levels, and the board. -->
-                    <VerticalStackLayout x:Name="PlayingArea"
-                                         Spacing="{DynamicResource SpacingM}"
-                                         IsVisible="{Binding IsPlaying}">
-                        <Border Style="{StaticResource CardBorder}"
-                                Padding="{DynamicResource ListItemPadding}">
-                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{DynamicResource SpacingSM}">
+            <!-- Playing: compact status with the reference picture, the board in the remaining space. -->
+            <Grid x:Name="PlayingArea"
+                  Grid.Row="1"
+                  RowDefinitions="Auto,*"
+                  RowSpacing="{DynamicResource SpacingS}"
+                  IsVisible="{Binding IsPlaying}">
+                <Border Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Border Padding="2"
+                                StrokeShape="RoundRectangle 8"
+                                StrokeThickness="0"
+                                WidthRequest="72"
+                                HeightRequest="72"
+                                VerticalOptions="Center"
+                                IsVisible="{Binding ShowsReference}">
+                            <Image Source="{Binding PhotoFile}"
+                                   Aspect="AspectFill"
+                                   SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReferenceDescription}" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1"
+                                             Spacing="{DynamicResource SpacingXS}"
+                                             VerticalOptions="Center">
+                            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{DynamicResource SpacingS}">
                                 <Label Style="{StaticResource CardTitleLabel}"
                                        Text="{Binding LevelText}"
                                        VerticalOptions="Center" />
@@ -97,100 +120,96 @@
                                     </Label.Triggers>
                                 </Label>
                             </Grid>
-                        </Border>
-
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
-                            <Border Style="{StaticResource CardBorder}"
-                                    Padding="4"
-                                    WidthRequest="110"
-                                    HeightRequest="110"
-                                    VerticalOptions="Start"
-                                    IsVisible="{Binding ShowsReference}">
-                                <Image Source="{Binding PhotoFile}"
-                                       Aspect="AspectFill"
-                                       SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReferenceDescription}" />
-                            </Border>
-                            <Label Grid.Column="1"
-                                   Style="{StaticResource CardDetailLabel}"
-                                   TextColor="White"
-                                   Text="{Binding MovesText}"
-                                   VerticalOptions="Center" />
-                        </Grid>
-
-                        <Border Padding="6"
-                                BackgroundColor="#4E342E"
-                                StrokeShape="RoundRectangle 12"
-                                StrokeThickness="0"
-                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleBoardDescription}">
-                            <controls:PuzzleBoardView Pieces="{Binding Pieces}"
-                                                      GridSize="{Binding GridSize}"
-                                                      PhotoFile="{Binding PhotoFile}"
-                                                      SelectCommand="{Binding SelectPieceCommand}"
-                                                      MoveCommand="{Binding MovePieceCommand}" />
-                        </Border>
-                    </VerticalStackLayout>
-
-                    <!-- The solved picture stays in view above the result, whole and without piece gaps. -->
-                    <Border Padding="6"
-                            BackgroundColor="#4E342E"
-                            StrokeShape="RoundRectangle 12"
-                            StrokeThickness="0"
-                            IsVisible="{Binding ShowsSolvedPicture}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.PuzzleSolvedPictureDescription}">
-                        <controls:SquarePhotoView PhotoFile="{Binding PhotoFile}" />
-                    </Border>
-
-                    <!-- Result: praise, points, personal best. -->
-                    <Border x:Name="ResultCard"
-                            Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding IsFinished}">
-                        <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label Style="{StaticResource HeadlineLabel}"
-                                   Text="{Binding ResultTitle}"
-                                   SemanticProperties.HeadingLevel="Level1" />
-                            <Label FontSize="{DynamicResource FontSizeSubheadline}"
-                                   Text="{Binding ResultText}" />
-                            <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
-                                                   IsVisible="{Binding IsNewPersonalBest}">
-                                <Label Style="{StaticResource IconLabel}"
-                                       Text="{x:Static res:Icons.Trophy}"
-                                       TextColor="#F9A825" />
-                                <Label Style="{StaticResource CardTitleLabel}"
-                                       Text="{x:Static strings:AppResources.PuzzleNewPersonalBest}"
-                                       VerticalOptions="Center" />
-                            </HorizontalStackLayout>
                             <Label Style="{StaticResource CardDetailLabel}"
-                                   Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
-                                   IsVisible="{Binding IsGuestResult}" />
-                            <Button Text="{x:Static strings:AppResources.PuzzleNextRoundButton}"
-                                    Command="{Binding NextRoundCommand}" />
-                            <Button Style="{StaticResource SecondaryButton}"
-                                    Text="{x:Static strings:AppResources.PuzzleBackToGamesButton}"
-                                    Command="{Binding BackToGamesCommand}" />
+                                   Text="{Binding MovesText}" />
                         </VerticalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
-            </ScrollView>
+                    </Grid>
+                </Border>
 
-            <!-- Game buttons: keep for later, turn the selected piece, end. -->
+                <Border Grid.Row="1"
+                        Padding="6"
+                        BackgroundColor="#4E342E"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleBoardDescription}">
+                    <controls:PuzzleBoardView Pieces="{Binding Pieces}"
+                                              GridSize="{Binding GridSize}"
+                                              PhotoFile="{Binding PhotoFile}"
+                                              SelectCommand="{Binding SelectPieceCommand}"
+                                              MoveCommand="{Binding MovePieceCommand}" />
+                </Border>
+            </Grid>
+
+            <!-- Finished: the solved picture, whole and without piece gaps, in the remaining space above the result. -->
+            <Grid x:Name="FinishedArea"
+                  Grid.Row="1"
+                  RowDefinitions="*,Auto"
+                  RowSpacing="{DynamicResource SpacingS}"
+                  IsVisible="{Binding IsFinished}">
+                <Border Padding="6"
+                        BackgroundColor="#4E342E"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding ShowsSolvedPicture}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleSolvedPictureDescription}">
+                    <controls:SquarePhotoView PhotoFile="{Binding PhotoFile}" />
+                </Border>
+
+                <!-- Result: praise, points, personal best. -->
+                <Border x:Name="ResultCard"
+                        Grid.Row="1"
+                        Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsFinished}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding ResultTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               Text="{Binding ResultText}" />
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                               IsVisible="{Binding IsNewPersonalBest}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Trophy}"
+                                   TextColor="#F9A825" />
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{x:Static strings:AppResources.PuzzleNewPersonalBest}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
+                               IsVisible="{Binding IsGuestResult}" />
+                        <Button Style="{StaticResource GameFooterButton}"
+                                Text="{x:Static strings:AppResources.PuzzleNextRoundButton}"
+                                Command="{Binding NextRoundCommand}" />
+                        <Button Style="{StaticResource GameFooterSecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleBackToGamesButton}"
+                                Command="{Binding BackToGamesCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Compact game buttons: keep for later, turn the selected piece, end. -->
             <Grid x:Name="GameFooter"
                   Grid.Row="2"
+                  Style="{StaticResource GameFooterGrid}"
                   ColumnDefinitions="*,Auto,*"
-                  ColumnSpacing="{DynamicResource SpacingSM}"
                   IsVisible="{Binding IsPlaying}">
-                <Button Text="{x:Static strings:AppResources.PuzzleLaterButton}"
+                <Button Style="{StaticResource GameFooterButton}"
+                        Text="{x:Static strings:AppResources.GameFooterLaterButton}"
                         SemanticProperties.Description="{x:Static strings:AppResources.PuzzleLaterDescription}"
                         Command="{Binding ContinueLaterCommand}" />
                 <Button Grid.Column="1"
-                        Style="{StaticResource IconButton}"
-                        BackgroundColor="{DynamicResource Surface}"
+                        Style="{StaticResource GameFooterIconButton}"
                         Text="{x:Static res:Icons.RotateRight}"
                         SemanticProperties.Description="{x:Static strings:AppResources.PuzzleRotateDescription}"
                         Command="{Binding RotateCommand}"
                         IsVisible="{Binding AllowsRotation}" />
                 <Button Grid.Column="2"
-                        Style="{StaticResource SecondaryButton}"
-                        BackgroundColor="{DynamicResource Surface}"
+                        Style="{StaticResource GameFooterSecondaryButton}"
                         Text="{x:Static strings:AppResources.PuzzleEndButton}"
                         SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
                         Command="{Binding EndGameCommand}" />

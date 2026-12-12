@@ -10,9 +10,10 @@
              Title="{x:Static strings:AppResources.DiceQuizTitle}">
 
     <!--
-        The "Durchgerüttelt" of issue #35 on the warm wood table: the game header with the player in the title bar, briefing naming the mode of the level,
-        the items to remember, the intermediate questions, the core question and the result in the middle and the game
-        buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
+        The "Durchgerüttelt" of issue #35 on the warm wood table, in the shared game layout of issue #36: the game name and
+        the player in the title bar, the briefing naming the mode of the level, the items to remember, the intermediate
+        questions, the core question and the result filling the space in the middle without scrolling during play, and the
+        compact game buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
     -->
 
     <Shell.TitleView>
@@ -25,67 +26,77 @@
                Aspect="AspectFill"
                AutomationProperties.IsInAccessibleTree="False" />
 
-        <Grid RowDefinitions="Auto,*,Auto"
-              SafeAreaEdges="All"
-              Padding="{DynamicResource PagePadding}"
-              RowSpacing="{DynamicResource SpacingM}">
+        <Grid x:Name="GameLayout"
+              Style="{StaticResource GamePageGrid}"
+              RowDefinitions="Auto,*,Auto"
+              SafeAreaEdges="All">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
 
-            <ScrollView Grid.Row="1">
-                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                    <Label Style="{StaticResource ErrorLabel}"
-                           Text="{Binding ErrorMessage}"
-                           IsVisible="{Binding HasError}" />
+                <Border Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}"
+                        IsVisible="{Binding HasNotice}">
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding NoticeText}" />
+                </Border>
 
-                    <Border Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding HasNotice}">
-                        <Label Style="{StaticResource CardDetailLabel}"
-                               Text="{Binding NoticeText}" />
-                    </Border>
+                <ActivityIndicator IsRunning="{Binding IsBusy}"
+                                   IsVisible="{Binding IsBusy}"
+                                   Color="{DynamicResource Primary}" />
+            </VerticalStackLayout>
 
-                    <ActivityIndicator IsRunning="{Binding IsBusy}"
-                                       IsVisible="{Binding IsBusy}"
-                                       Color="{DynamicResource Primary}" />
+            <!-- Briefing: two or three sentences, read aloud on request; scrolls only if a tiny screen needs it. -->
+            <ScrollView x:Name="BriefingScroll"
+                        Grid.Row="1"
+                        IsVisible="{Binding IsBriefing}">
+                <Border x:Name="BriefingCard"
+                        Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsBriefing}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label x:Name="BriefingHeadline"
+                               Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding BriefingHeadline}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                               Text="{Binding BriefingText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
+                                Command="{Binding ReadBriefingCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsReading}" Value="True">
+                                    <Setter Property="Text" Value="{x:Static strings:AppResources.PuzzleStopReadingButton}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                Command="{Binding StartCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
 
-                    <!-- Briefing: the level with its automatically assigned mode and two or three sentences, read aloud on request. -->
-                    <Border x:Name="BriefingCard"
-                            Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding IsBriefing}">
-                        <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label x:Name="BriefingHeadline"
-                                   Style="{StaticResource HeadlineLabel}"
-                                   Text="{Binding BriefingHeadline}"
-                                   SemanticProperties.HeadingLevel="Level1" />
-                            <Label FontSize="{DynamicResource FontSizeSubheadline}"
-                                   Text="{Binding BriefingText}" />
-                            <Button Style="{StaticResource SecondaryButton}"
-                                    Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
-                                    SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
-                                    Command="{Binding ReadBriefingCommand}">
-                                <Button.Triggers>
-                                    <DataTrigger TargetType="Button" Binding="{Binding IsReading}" Value="True">
-                                        <Setter Property="Text" Value="{x:Static strings:AppResources.PuzzleStopReadingButton}" />
-                                    </DataTrigger>
-                                </Button.Triggers>
-                            </Button>
-                            <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
-                                    Command="{Binding StartCommand}" />
-                        </VerticalStackLayout>
-                    </Border>
-
-                    <!-- Remembering: the items on the table with a calm countdown, or the animal sounds. -->
-                    <Border x:Name="MemorizeCard"
-                            Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding IsMemorizing}">
-                        <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
-                                <Label Style="{StaticResource CardTitleLabel}"
-                                       Text="{Binding LevelText}" />
-                                <Label Grid.Column="1"
-                                       Style="{StaticResource CardTitleLabel}"
-                                       Text="{Binding TimeText}" />
-                            </Grid>
-                            <Label FontSize="{DynamicResource FontSizeSubheadline}"
-                                   Text="{Binding PromptText}" />
+            <!-- Remembering: the items on the table with a calm countdown, or the animal sounds; "Weiter" stays at the bottom. -->
+            <Border x:Name="MemorizeCard"
+                    Grid.Row="1"
+                    Style="{StaticResource CardBorder}"
+                    Padding="{DynamicResource ListItemPadding}"
+                    IsVisible="{Binding IsMemorizing}">
+                <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="{DynamicResource SpacingS}">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding LevelText}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding TimeText}" />
+                    </Grid>
+                    <Label Grid.Row="1"
+                           FontSize="{DynamicResource FontSizeBody}"
+                           Text="{Binding PromptText}" />
+                    <ScrollView x:Name="MemorizeScroll" Grid.Row="2">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                             VerticalOptions="Center">
                             <FlexLayout x:Name="ItemTable"
                                         Wrap="Wrap"
                                         JustifyContent="Center"
@@ -94,13 +105,13 @@
                                         BindableLayout.ItemsSource="{Binding Items}">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate x:DataType="vm:DiceQuizItemViewModel">
-                                        <VerticalStackLayout Margin="6" WidthRequest="120" Spacing="4"
+                                        <VerticalStackLayout Margin="4" WidthRequest="104" Spacing="2"
                                                              SemanticProperties.Description="{Binding Name}">
-                                            <Grid HeightRequest="110" WidthRequest="110">
+                                            <Grid HeightRequest="96" WidthRequest="96">
                                                 <controls:DiceQuizItemView Pips="{Binding Pips}"
                                                                            ColorHex="{Binding ColorHex}" />
                                                 <Label Text="{Binding CenterText}"
-                                                       FontSize="44"
+                                                       FontSize="40"
                                                        FontAttributes="Bold"
                                                        HorizontalOptions="Center"
                                                        VerticalOptions="Center"
@@ -114,136 +125,164 @@
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
                             </FlexLayout>
-                            <VerticalStackLayout Spacing="{DynamicResource SpacingSM}"
+                            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
                                                  IsVisible="{Binding ShowsSoundControls}">
-                                <Button Text="{x:Static strings:AppResources.DiceQuizReplayButton}"
+                                <Button Style="{StaticResource GameFooterButton}"
+                                        Text="{x:Static strings:AppResources.DiceQuizReplayButton}"
                                         Command="{Binding ReplaySoundCommand}" />
-                                <Button Style="{StaticResource SecondaryButton}"
+                                <Button Style="{StaticResource GameFooterSecondaryButton}"
                                         Text="{x:Static strings:AppResources.DiceQuizShowCaptionButton}"
                                         Command="{Binding ToggleCaptionCommand}" />
                             </VerticalStackLayout>
-                            <Button Text="{x:Static strings:AppResources.DiceQuizContinueButton}"
-                                    Command="{Binding ContinueCommand}" />
                         </VerticalStackLayout>
-                    </Border>
+                    </ScrollView>
+                    <Button Grid.Row="3"
+                            Style="{StaticResource GameFooterButton}"
+                            Text="{x:Static strings:AppResources.DiceQuizContinueButton}"
+                            Command="{Binding ContinueCommand}" />
+                </Grid>
+            </Border>
 
-                    <!-- Intermediate questions and the core question: tap, speak or type. -->
-                    <Border x:Name="AnswerCard"
-                            Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding IsAnswering}">
-                        <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label Style="{StaticResource CardDetailLabel}"
-                                   FontAttributes="Bold"
-                                   Text="{Binding FeedbackText}"
-                                   IsVisible="{Binding HasFeedback}"
-                                   SemanticProperties.Description="{Binding FeedbackText}" />
-                            <Label Style="{StaticResource CardTitleLabel}"
-                                   Text="{Binding QuestionProgressText}" />
-                            <Label Style="{StaticResource HeadlineLabel}"
-                                   Text="{Binding QuestionText}"
-                                   SemanticProperties.HeadingLevel="Level1" />
-                            <Label Style="{StaticResource CardDetailLabel}"
-                                   Text="{Binding PromptText}" />
-                            <FlexLayout x:Name="AnswerOptions"
-                                        Wrap="Wrap"
-                                        JustifyContent="Start"
-                                        IsVisible="{Binding HasOptions}"
-                                        BindableLayout.ItemsSource="{Binding Options}">
-                                <BindableLayout.ItemTemplate>
-                                    <DataTemplate x:DataType="vm:DiceQuizOptionViewModel">
-                                        <Button Style="{StaticResource SecondaryButton}"
-                                                Margin="0,0,8,8"
-                                                Text="{Binding Text}"
-                                                Command="{Binding ChooseCommand}" />
-                                    </DataTemplate>
-                                </BindableLayout.ItemTemplate>
-                            </FlexLayout>
-                            <!-- Tapped or spoken answers while suggestions are shown; the keyboard field stays hidden then. -->
+            <!--
+                Intermediate questions and the core question: the question on top, the suggestions in the middle and the
+                answer actions always at the bottom. The suggestions scroll inside the card when many chips or large text need the room, so nothing is clipped.
+            -->
+            <Border x:Name="AnswerCard"
+                    Grid.Row="1"
+                    Style="{StaticResource CardBorder}"
+                    Padding="{DynamicResource ListItemPadding}"
+                    IsVisible="{Binding IsAnswering}">
+                <Grid RowDefinitions="Auto,*,Auto" RowSpacing="{DynamicResource SpacingS}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               FontAttributes="Bold"
+                               Text="{Binding FeedbackText}"
+                               IsVisible="{Binding HasFeedback}"
+                               SemanticProperties.Description="{Binding FeedbackText}" />
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding QuestionProgressText}" />
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{Binding QuestionText}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding PromptText}" />
+                    </VerticalStackLayout>
+                    <ScrollView x:Name="AnswerOptionsScroll"
+                                Grid.Row="1"
+                                IsVisible="{Binding HasOptions}">
+                        <FlexLayout x:Name="AnswerOptions"
+                                    Wrap="Wrap"
+                                    JustifyContent="Start"
+                                    AlignContent="Start"
+                                    IsVisible="{Binding HasOptions}"
+                                    BindableLayout.ItemsSource="{Binding Options}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DiceQuizOptionViewModel">
+                                    <Button Style="{StaticResource GameChipButton}"
+                                            Text="{Binding Text}"
+                                            Command="{Binding ChooseCommand}" />
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </ScrollView>
+                    <VerticalStackLayout Grid.Row="2" Spacing="{DynamicResource SpacingS}">
+                        <!-- The tapped or spoken answer shares the row with the keyboard field, which stays hidden while suggestions are shown. -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
                             <Label x:Name="CollectedAnswer"
                                    Style="{StaticResource CardTitleLabel}"
                                    Text="{Binding AnswerText}"
+                                   VerticalOptions="Center"
                                    IsVisible="{Binding HasCollectedAnswer}" />
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
-                                <Entry x:Name="ManualAnswerEntry"
-                                       Text="{Binding AnswerText}"
-                                       Placeholder="{x:Static strings:AppResources.DiceQuizAnswerPlaceholder}"
-                                       ReturnCommand="{Binding SubmitAnswerCommand}"
-                                       IsVisible="{Binding ShowManualTextInput}" />
-                                <controls:MicrophoneIconButton Grid.Column="1"
-                                                               Text="{Binding Voice.ButtonGlyph}"
-                                                               IsListening="{Binding Voice.IsListening}"
-                                                               SemanticProperties.Description="{Binding Voice.ButtonText}"
-                                                               Command="{Binding SpeakCommand}"
-                                                               IsVisible="{Binding Voice.IsAvailable}" />
-                            </Grid>
-                            <Grid ColumnDefinitions="*,Auto,Auto"
-                                  ColumnSpacing="{DynamicResource SpacingSM}"
-                                  IsVisible="{Binding ShowAnswerActions}">
-                                <Button Text="{x:Static strings:AppResources.DiceQuizSubmitButton}"
-                                        Command="{Binding SubmitAnswerCommand}"
-                                        IsVisible="{Binding ShowSubmitButton}" />
-                                <Button Grid.Column="1"
-                                        Style="{StaticResource SecondaryButton}"
-                                        Text="{x:Static strings:AppResources.DiceQuizClearButton}"
-                                        Command="{Binding ClearAnswerCommand}"
-                                        IsVisible="{Binding HasCollectedAnswer}" />
-                                <Button Grid.Column="2"
-                                        Style="{StaticResource SecondaryButton}"
-                                        Text="{x:Static strings:AppResources.DiceQuizSkipButton}"
-                                        Command="{Binding SkipQuestionCommand}"
-                                        IsVisible="{Binding CanSkip}" />
-                            </Grid>
-                        </VerticalStackLayout>
-                    </Border>
+                            <Entry x:Name="ManualAnswerEntry"
+                                   Text="{Binding AnswerText}"
+                                   Placeholder="{x:Static strings:AppResources.DiceQuizAnswerPlaceholder}"
+                                   ReturnCommand="{Binding SubmitAnswerCommand}"
+                                   IsVisible="{Binding ShowManualTextInput}" />
+                            <controls:MicrophoneIconButton Grid.Column="1"
+                                                           Style="{StaticResource GameMicrophoneButton}"
+                                                           Text="{Binding Voice.ButtonGlyph}"
+                                                           IsListening="{Binding Voice.IsListening}"
+                                                           SemanticProperties.Description="{Binding Voice.ButtonText}"
+                                                           Command="{Binding SpeakCommand}"
+                                                           IsVisible="{Binding Voice.IsAvailable}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto,Auto"
+                              ColumnSpacing="{DynamicResource SpacingS}"
+                              IsVisible="{Binding ShowAnswerActions}">
+                            <Button x:Name="SubmitAnswerButton"
+                                    Style="{StaticResource GameFooterButton}"
+                                    Text="{x:Static strings:AppResources.DiceQuizSubmitButton}"
+                                    Command="{Binding SubmitAnswerCommand}"
+                                    IsVisible="{Binding ShowSubmitButton}" />
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.DiceQuizClearButton}"
+                                    Command="{Binding ClearAnswerCommand}"
+                                    IsVisible="{Binding HasCollectedAnswer}" />
+                            <Button Grid.Column="2"
+                                    Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.DiceQuizSkipButton}"
+                                    Command="{Binding SkipQuestionCommand}"
+                                    IsVisible="{Binding CanSkip}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
 
-                    <!-- Result: praise, points, personal best, next level, again, back. -->
-                    <Border x:Name="ResultCard"
-                            Style="{StaticResource CardBorder}"
-                            IsVisible="{Binding IsFinished}">
-                        <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label Style="{StaticResource HeadlineLabel}"
-                                   Text="{Binding ResultTitle}"
-                                   SemanticProperties.HeadingLevel="Level1" />
-                            <Label FontSize="{DynamicResource FontSizeSubheadline}"
-                                   Text="{Binding ResultText}" />
-                            <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
-                                                   IsVisible="{Binding IsNewPersonalBest}">
-                                <Label Style="{StaticResource IconLabel}"
-                                       Text="{x:Static res:Icons.Trophy}"
-                                       TextColor="#F9A825" />
-                                <Label Style="{StaticResource CardTitleLabel}"
-                                       Text="{x:Static strings:AppResources.PuzzleNewPersonalBest}"
-                                       VerticalOptions="Center" />
-                            </HorizontalStackLayout>
-                            <Label Style="{StaticResource CardDetailLabel}"
-                                   Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
-                                   IsVisible="{Binding IsGuestResult}" />
-                            <Button Text="{x:Static strings:AppResources.DiceQuizNextLevelButton}"
-                                    Command="{Binding NextLevelCommand}"
-                                    IsVisible="{Binding HasNextLevel}" />
-                            <Button Style="{StaticResource SecondaryButton}"
+            <!-- Result: praise, points, personal best, next level, again, back. -->
+            <ScrollView x:Name="ResultScroll"
+                        Grid.Row="1"
+                        IsVisible="{Binding IsFinished}">
+                <Border x:Name="ResultCard"
+                        Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsFinished}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding ResultTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               Text="{Binding ResultText}" />
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                               IsVisible="{Binding IsNewPersonalBest}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Trophy}"
+                                   TextColor="#F9A825" />
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{x:Static strings:AppResources.PuzzleNewPersonalBest}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
+                               IsVisible="{Binding IsGuestResult}" />
+                        <Button Style="{StaticResource GameFooterButton}"
+                                Text="{x:Static strings:AppResources.DiceQuizNextLevelButton}"
+                                Command="{Binding NextLevelCommand}"
+                                IsVisible="{Binding HasNextLevel}" />
+                        <Grid Style="{StaticResource GameFooterGrid}" ColumnDefinitions="*,*">
+                            <Button Style="{StaticResource GameFooterSecondaryButton}"
                                     Text="{x:Static strings:AppResources.DiceQuizPlayAgainButton}"
                                     Command="{Binding PlayAgainCommand}" />
-                            <Button Style="{StaticResource SecondaryButton}"
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource GameFooterSecondaryButton}"
                                     Text="{x:Static strings:AppResources.DiceQuizBackButton}"
                                     Command="{Binding BackToGamesCommand}" />
-                        </VerticalStackLayout>
-                    </Border>
-                </VerticalStackLayout>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
             </ScrollView>
 
-            <!-- Game buttons: keep for later, end. -->
+            <!-- Compact game buttons: keep for later, end. -->
             <Grid x:Name="GameFooter"
                   Grid.Row="2"
+                  Style="{StaticResource GameFooterGrid}"
                   ColumnDefinitions="*,*"
-                  ColumnSpacing="{DynamicResource SpacingSM}"
                   IsVisible="{Binding IsPlaying}">
-                <Button Text="{x:Static strings:AppResources.PuzzleLaterButton}"
+                <Button Style="{StaticResource GameFooterButton}"
+                        Text="{x:Static strings:AppResources.GameFooterLaterButton}"
                         SemanticProperties.Description="{x:Static strings:AppResources.PuzzleLaterDescription}"
                         Command="{Binding ContinueLaterCommand}" />
                 <Button Grid.Column="1"
-                        Style="{StaticResource SecondaryButton}"
-                        BackgroundColor="{DynamicResource Surface}"
+                        Style="{StaticResource GameFooterSecondaryButton}"
                         Text="{x:Static strings:AppResources.PuzzleEndButton}"
                         SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
                         Command="{Binding EndGameCommand}" />

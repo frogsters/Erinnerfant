@@ -9138,6 +9138,78 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Ein kurzer Eintrag ins Tagebuch tut gut und hilft beim Erinnern – vielleicht magst du heute ein paar Zeilen festhalten..
+        /// </summary>
+        public static string EngagementWriteDiary {
+            get {
+                return ResourceManager.GetString("EngagementWriteDiary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du hast schon seit {0} Tagen nichts ins Tagebuch eingetragen. Magst du heute ein paar Zeilen festhalten?.
+        /// </summary>
+        public static string EngagementDiaryGapFormat {
+            get {
+                return ResourceManager.GetString("EngagementDiaryGapFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kleiner Gruß am Mittag.
+        /// </summary>
+        public static string CheckInNoonTitle {
+            get {
+                return ResourceManager.GetString("CheckInNoonTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kleiner Gruß zum Tagesausklang.
+        /// </summary>
+        public static string CheckInLateEveningTitle {
+            get {
+                return ResourceManager.GetString("CheckInLateEveningTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anzahl der Check-ins pro Tag.
+        /// </summary>
+        public static string CheckInsPerDayTitle {
+            get {
+                return ResourceManager.GetString("CheckInsPerDayTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie viele sanfte Anregungen Erinnerfant am Tag zeigt, verteilt von vormittags bis abends und nie in den ruhigen Stunden..
+        /// </summary>
+        public static string CheckInsPerDayHint {
+            get {
+                return ResourceManager.GetString("CheckInsPerDayHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} pro Tag.
+        /// </summary>
+        public static string CheckInsPerDayFormat {
+            get {
+                return ResourceManager.GetString("CheckInsPerDayFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}.
+        /// </summary>
+        public static string CheckInsPerDayShortFormat {
+            get {
+                return ResourceManager.GetString("CheckInsPerDayShortFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Tägliche Check-ins.
         /// </summary>
         public static string CheckInsTitle {
@@ -9147,7 +9219,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Bis zu drei sanfte Anregungen am Vormittag, Nachmittag und frühen Abend, mindestens drei Stunden auseinander..
+        ///   Looks up a localized string similar to Sanfte Anregungen am Vormittag, mittags, am Nachmittag und am Abend, mindestens anderthalb Stunden auseinander. Wie viele es sind, stellst du darunter ein..
         /// </summary>
         public static string CheckInsHint {
             get {

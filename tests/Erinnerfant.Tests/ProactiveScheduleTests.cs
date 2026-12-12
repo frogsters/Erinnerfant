@@ -17,7 +17,7 @@ public class ProactiveScheduleTests
         Assert.Equal(new TimeOnly(21, 0), QuietHours.Standard.Start);
         Assert.Equal(new TimeOnly(8, 0), QuietHours.Standard.End);
         Assert.Equal(1, Options.MaxPerHour);
-        Assert.InRange(Options.MaxPerDay, 3, 4);
+        Assert.InRange(Options.MaxPerDay, AppSettings.MaxCheckInsPerDay, 10);
     }
 
     [Theory]
@@ -57,13 +57,13 @@ public class ProactiveScheduleTests
     }
 
     [Fact]
-    public void Budget_AllowsAtMostFourHintsPerDay()
+    public void Budget_AllowsAtMostTheDailyMaximumOfHints()
     {
-        var four = Enumerable.Range(1, 4).Select(h => Now.AddHours(-h * 2)).ToList();
-        var three = four.Skip(1).ToList();
+        var all = Enumerable.Range(1, Options.MaxPerDay).Select(h => Now.AddMinutes(-h * 70)).ToList();
+        var oneLess = all.Skip(1).ToList();
 
-        Assert.Equal(0, ProactiveSchedule.GetRemainingBudget(Now, DayStart, four, Options));
-        Assert.Equal(1, ProactiveSchedule.GetRemainingBudget(Now, DayStart, three, Options));
+        Assert.Equal(0, ProactiveSchedule.GetRemainingBudget(Now, DayStart, all, Options));
+        Assert.Equal(1, ProactiveSchedule.GetRemainingBudget(Now, DayStart, oneLess, Options));
     }
 
     [Fact]

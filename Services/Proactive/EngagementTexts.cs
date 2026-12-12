@@ -19,6 +19,11 @@ public static class EngagementTexts
                 string.Format(CultureInfo.CurrentCulture, AppResources.EngagementOpenListFormat, snapshot.OpenListTitle),
                 Routes.Lists),
             EngagementActivity.PlayGame => new(activity, AppResources.EngagementPlayGame, Routes.Games),
+            EngagementActivity.DiaryGap when snapshot.DaysWithoutDiaryEntry is { } days => new(
+                activity,
+                string.Format(CultureInfo.CurrentCulture, AppResources.EngagementDiaryGapFormat, days),
+                Routes.LogEvent),
+            EngagementActivity.WriteDiary or EngagementActivity.DiaryGap => new(activity, AppResources.EngagementWriteDiary, Routes.LogEvent),
             EngagementActivity.CallSomeone => new(activity, AppResources.EngagementCallSomeone, Routes.CallLog),
             _ => new(activity, AppResources.EngagementWalk, null)
         };
@@ -28,7 +33,9 @@ public static class EngagementTexts
     public static string GetCheckInTitle(CheckInSlot slot) => slot switch
     {
         CheckInSlot.Morning => AppResources.CheckInMorningTitle,
+        CheckInSlot.Noon => AppResources.CheckInNoonTitle,
         CheckInSlot.Afternoon => AppResources.CheckInAfternoonTitle,
+        CheckInSlot.Evening => AppResources.CheckInLateEveningTitle,
         _ => AppResources.CheckInEveningTitle
     };
 
@@ -38,6 +45,7 @@ public static class EngagementTexts
         EngagementActivity.ContinueGame or EngagementActivity.PlayGame => Icons.Games,
         EngagementActivity.OpenList => Icons.Lists,
         EngagementActivity.CallSomeone => Icons.Call,
+        EngagementActivity.WriteDiary or EngagementActivity.DiaryGap => Icons.Diary,
         _ => Icons.Walk
     };
 }

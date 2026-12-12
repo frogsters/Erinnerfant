@@ -84,6 +84,17 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
                 value => Save(s => s with { DailyCheckIns = (bool)value }),
                 AppResources.CheckInsHint),
             new ChoiceGroupViewModel(
+                AppResources.CheckInsPerDayTitle,
+                current.CheckInsPerDay,
+                Enumerable.Range(AppSettings.MinCheckInsPerDay, AppSettings.MaxCheckInsPerDay - AppSettings.MinCheckInsPerDay + 1)
+                    .Select(count => new Choice(
+                        string.Format(CultureInfo.CurrentCulture, AppResources.CheckInsPerDayFormat, count),
+                        count,
+                        ShortTitle: string.Format(CultureInfo.CurrentCulture, AppResources.CheckInsPerDayShortFormat, count))),
+                value => Save(s => s with { CheckInsPerDay = (int)value }),
+                AppResources.CheckInsPerDayHint,
+                preferSegmentedRow: true),
+            new ChoiceGroupViewModel(
                 AppResources.AppOpenGreetingTitle,
                 current.AppOpenGreeting,
                 [

@@ -4,13 +4,13 @@ using Erinnerfant.Services.Cards;
 namespace Erinnerfant.Services.Proactive;
 
 /// <summary>
-/// Producer of the daily check-ins (issue #37): at most one gentle card per window (late morning, afternoon, early
-/// evening) with a concrete small activity. The worker adds the global budget and the quiet hours; in the background the
+/// Producer of the daily check-ins (issue #37): at most one gentle card per window (late morning, noon, afternoon, early
+/// evening, late evening; as many as the setting allows, issue #53) with a concrete small activity. The worker adds the global budget and the quiet hours; in the background the
 /// card arrives as a calm notification with a soft chime on the lock screen.
 /// </summary>
 /// <remarks>
-/// Cooldowns come from the persisted delivery ledger: once per window and day, at most three a day and three hours
-/// apart. Check-ins of earlier days are retired.
+/// Cooldowns come from the persisted delivery ledger: once per window and day, at most as many a day as chosen and
+/// ninety minutes apart. Check-ins of earlier days are retired.
 /// </remarks>
 public sealed class CheckInCardProducer : IProactiveCardProducer
 {
@@ -59,14 +59,15 @@ public sealed class CheckInCardProducer : IProactiveCardProducer
             context.NowUtc,
             QuietHours.For(context.Settings.QuietHours),
             deliveredToday.Select(d => (d.Slot!.Value, d.DeliveredAtUtc)).ToList(),
-            _options);
+            _options,
+            context.Settings.CheckInsPerDay);
         if (slot is null)
         {
             return new ProactiveProduction([], currentKeys);
         }
 
         var snapshot = await _engagement.GetSnapshotAsync(cancellationToken).ConfigureAwait(false);
-        var activity = ProactiveEngagementPlanner.ChooseActivity(snapshot, slot.Value, context.Today);
+        var activity = ProactiveEngagementPlanner.ChooseActivity(snapshot, slot.Value, context.Today, context.Settings.CheckInsPerDay);
         var invitation = EngagementTexts.CreateInvitation(activity, snapshot);
         var key = ProactiveEngagementPlanner.CreateCheckInKey(slot.Value, context.Today);
         var card = new ProactiveCard

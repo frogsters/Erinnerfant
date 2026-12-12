@@ -137,7 +137,11 @@ public enum CallNoteReminderChannel
 /// <param name="UseDeviceGallery">
 /// Whether the photo pool also reads the newest photos of the device gallery, which needs the photo permission (issue #34).
 /// </param>
-/// <param name="DailyCheckIns">Whether up to three gentle check-ins are spread over the day (issue #37).</param>
+/// <param name="DailyCheckIns">Whether gentle check-ins are spread over the day (issue #37).</param>
+/// <param name="CheckInsPerDay">
+/// How many check-ins are shown per day, from <see cref="MinCheckInsPerDay"/> to <see cref="MaxCheckInsPerDay"/>; the
+/// number of the check-ins of <paramref name="DailyCheckIns"/> (issue #53).
+/// </param>
 /// <param name="AppOpenGreeting">How the start page greets after a longer pause (issue #37).</param>
 /// <param name="GentleHaptics">Whether gentle impulses come with a short, soft vibration (issue #37).</param>
 /// <param name="QuietHours">The quiet hours of all hints, check-ins and greetings (issue #37).</param>
@@ -170,10 +174,23 @@ public sealed record AppSettings(
     bool GentleHaptics = true,
     QuietHoursPreset QuietHours = QuietHoursPreset.Standard,
     bool MorningRoutine = true,
-    int MorningRoutineMinutes = AppSettings.DefaultMorningRoutineMinutes)
+    int MorningRoutineMinutes = AppSettings.DefaultMorningRoutineMinutes,
+    int CheckInsPerDay = AppSettings.DefaultCheckInsPerDay)
 {
+    /// <summary>The fewest check-ins per day.</summary>
+    public const int MinCheckInsPerDay = 1;
+
+    /// <summary>The most check-ins per day; one for each of the five daily windows.</summary>
+    public const int MaxCheckInsPerDay = 5;
+
+    /// <summary>The default number of check-ins per day (issue #53); up from the three of issue #37.</summary>
+    public const int DefaultCheckInsPerDay = 4;
+
     /// <summary>The default time of the morning invitation: 08:30.</summary>
     public const int DefaultMorningRoutineMinutes = (8 * 60) + 30;
+
+    /// <summary>Gets a value indicating whether <paramref name="count"/> is an allowed number of check-ins per day.</summary>
+    public static bool IsValidCheckInsPerDay(int count) => count is >= MinCheckInsPerDay and <= MaxCheckInsPerDay;
 
     /// <summary>Gets a value indicating whether <paramref name="minutes"/> is a valid time of day in minutes after midnight.</summary>
     public static bool IsValidMorningRoutineMinutes(int minutes) => minutes is >= 0 and < 24 * 60;

@@ -4,6 +4,8 @@ using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Cards;
+using Erinnerfant.Services.DataPool;
+using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Settings;
@@ -17,6 +19,7 @@ public sealed class ProactiveEngagementService : IProactiveEngagementService
     private readonly IGameSessionRepository _sessions;
     private readonly IListService _lists;
     private readonly ICardService _cards;
+    private readonly IDataPoolService _dataPool;
     private readonly IFeatureFlagService _features;
     private readonly ISettingsService _settings;
     private readonly IEngagementStateStore _state;
@@ -31,6 +34,7 @@ public sealed class ProactiveEngagementService : IProactiveEngagementService
         IGameSessionRepository sessions,
         IListService lists,
         ICardService cards,
+        IDataPoolService dataPool,
         IFeatureFlagService features,
         ISettingsService settings,
         IEngagementStateStore state,
@@ -41,6 +45,7 @@ public sealed class ProactiveEngagementService : IProactiveEngagementService
         _sessions = sessions;
         _lists = lists;
         _cards = cards;
+        _dataPool = dataPool;
         _features = features;
         _settings = settings;
         _state = state;
@@ -67,13 +72,34 @@ public sealed class ProactiveEngagementService : IProactiveEngagementService
                     ?.List.Title;
             }
 
-            return new EngagementSnapshot(gamesAvailable, hasOpenGame, openList);
+            var diaryAvailable = _features.IsEnabled(FeatureNames.DailyLog);
+            var daysWithoutDiaryEntry = diaryAvailable ? await ReadDaysWithoutDiaryEntryAsync(cancellationToken).ConfigureAwait(false) : null;
+            return new EngagementSnapshot(gamesAvailable, hasOpenGame, openList, diaryAvailable, daysWithoutDiaryEntry);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             // The impulses are a friendly extra; without the snapshot they simply suggest a walk or a call.
             _logger.LogError(ex, "Reading what is waiting for the impulses failed");
             return EngagementSnapshot.Empty;
+        }
+    }
+
+    /// <summary>Reads how long ago the last personal diary entry was; unknown while the entries cannot be read completely.</summary>
+    private async Task<int?> ReadDaysWithoutDiaryEntryAsync(CancellationToken cancellationToken)
+    {
+        try
+        {
+            var today = DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime);
+            var range = new DataPoolRange(today.AddDays(-DiaryGapPolicy.LookbackDays), today);
+            var result = await _dataPool.GetEntriesAsync(range, [DataPoolSourceKind.Event], cancellationToken).ConfigureAwait(false);
+
+            // A source that failed may hold the missing entry, so no gap is claimed from an incomplete read.
+            return result.IsComplete ? DiaryGapPolicy.GetDaysWithoutEntry(result.Entries, today) : null;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogError(ex, "Reading the last diary entry for the impulses failed");
+            return null;
         }
     }
 
@@ -102,7 +128,8 @@ public sealed class ProactiveEngagementService : IProactiveEngagementService
         var activity = ProactiveEngagementPlanner.ChooseActivity(
             snapshot,
             ProactiveEngagementPlanner.GetPartOfDay(TimeOnly.FromDateTime(localNow)),
-            DateOnly.FromDateTime(localNow));
+            DateOnly.FromDateTime(localNow),
+            settings.CheckInsPerDay);
         var invitation = EngagementTexts.CreateInvitation(activity, snapshot);
         _logger.LogInformation("Start page greets with {Activity}", activity);
         return new AppOpenGreetingCue(

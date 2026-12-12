@@ -85,6 +85,9 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.MorningRoutineMinutes"/> (added with the morning routine of issue #49).</summary>
     public const string MorningRoutineMinutesKey = "settings.morningRoutineMinutes";
 
+    /// <summary>Key of <see cref="AppSettings.CheckInsPerDay"/> (added with the configurable check-ins of issue #53).</summary>
+    public const string CheckInsPerDayKey = "settings.checkInsPerDay";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -117,7 +120,8 @@ public static class AppSettingsStorage
             [GentleHapticsKey] = SettingsValueParser.ToStoredValue(settings.GentleHaptics),
             [QuietHoursKey] = SettingsValueParser.ToStoredValue(settings.QuietHours),
             [MorningRoutineKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutine),
-            [MorningRoutineMinutesKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutineMinutes)
+            [MorningRoutineMinutesKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutineMinutes),
+            [CheckInsPerDayKey] = SettingsValueParser.ToStoredValue(settings.CheckInsPerDay)
         };
     }
 
@@ -154,7 +158,8 @@ public static class AppSettingsStorage
             Read(read, GentleHapticsKey, Defaults.GentleHaptics, SettingsValueParser.TryParseFlag, logger),
             Read(read, QuietHoursKey, Defaults.QuietHours, SettingsValueParser.TryParse, logger),
             Read(read, MorningRoutineKey, Defaults.MorningRoutine, SettingsValueParser.TryParseFlag, logger),
-            Read(read, MorningRoutineMinutesKey, Defaults.MorningRoutineMinutes, InRange(AppSettings.IsValidMorningRoutineMinutes), logger));
+            Read(read, MorningRoutineMinutesKey, Defaults.MorningRoutineMinutes, InRange(AppSettings.IsValidMorningRoutineMinutes), logger),
+            Read(read, CheckInsPerDayKey, Defaults.CheckInsPerDay, InRange(AppSettings.IsValidCheckInsPerDay), logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

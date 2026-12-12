@@ -83,7 +83,7 @@ public class ProactiveSettingsViewModelTests
         var text = CreateViewModel().RulesText;
 
         Assert.Contains("1 Hinweis pro Stunde", text);
-        Assert.Contains("4 Hinweise am Tag", text);
+        Assert.Contains("8 Hinweise am Tag", text);
         Assert.Contains("21:00", text);
         Assert.Contains("08:00", text);
     }

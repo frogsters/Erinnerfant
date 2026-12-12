@@ -16,7 +16,13 @@ public enum EngagementActivity
     CallSomeone,
 
     /// <summary>Take a short walk.</summary>
-    Walk
+    Walk,
+
+    /// <summary>Gently recommend a short diary entry (issue #53).</summary>
+    WriteDiary,
+
+    /// <summary>Name the days without a diary entry and invite to write again (issue #53).</summary>
+    DiaryGap
 }
 
 /// <summary>The daily check-in windows (issue #37).</summary>
@@ -29,7 +35,13 @@ public enum CheckInSlot
     Afternoon,
 
     /// <summary>Early evening.</summary>
-    EarlyEvening
+    EarlyEvening,
+
+    /// <summary>Around noon, added with the configurable number of check-ins (issue #53).</summary>
+    Noon,
+
+    /// <summary>Late evening before the quiet hours, added with the configurable number of check-ins (issue #53).</summary>
+    Evening
 }
 
 /// <summary>One daily window in which a check-in may be delivered.</summary>
@@ -46,7 +58,16 @@ public sealed record CheckInWindow(CheckInSlot Slot, TimeOnly Start, TimeOnly En
 /// <param name="GamesAvailable">Whether the games feature is on.</param>
 /// <param name="HasOpenGame">Whether a game was left in the middle.</param>
 /// <param name="OpenListTitle">The title of the newest list with open entries, or <c>null</c>.</param>
-public sealed record EngagementSnapshot(bool GamesAvailable, bool HasOpenGame, string? OpenListTitle)
+/// <param name="DiaryAvailable">Whether diary entries can be written, i.e. the daily log feature is on (issue #53).</param>
+/// <param name="DaysWithoutDiaryEntry">
+/// The days since the last personal diary entry (0 = one today), or <c>null</c> when none is known (issue #53).
+/// </param>
+public sealed record EngagementSnapshot(
+    bool GamesAvailable,
+    bool HasOpenGame,
+    string? OpenListTitle,
+    bool DiaryAvailable = false,
+    int? DaysWithoutDiaryEntry = null)
 {
     /// <summary>Gets a snapshot with nothing waiting.</summary>
     public static EngagementSnapshot Empty { get; } = new(false, false, null);

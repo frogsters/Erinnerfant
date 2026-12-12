@@ -64,9 +64,9 @@ public sealed class ProactiveWorkerServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Run_DeliversAtMostFourCardsPerDay()
+    public async Task Run_DeliversAtMostTheDailyBudgetOfCards()
     {
-        _reminders.Due("1", "2", "3", "4", "5", "6");
+        _reminders.Due("1", "2", "3", "4", "5", "6", "7", "8", "9", "10");
         var worker = Worker();
 
         for (var hour = 9; hour <= 20; hour++)
@@ -75,7 +75,7 @@ public sealed class ProactiveWorkerServiceTests : IAsyncLifetime
             await worker.RunAsync();
         }
 
-        Assert.Equal(4, (await _cards.GetVisibleCardsAsync()).Count);
+        Assert.Equal(new ProactiveWorkerOptions().MaxPerDay, (await _cards.GetVisibleCardsAsync()).Count);
     }
 
     [Fact]
@@ -94,8 +94,8 @@ public sealed class ProactiveWorkerServiceTests : IAsyncLifetime
     [Fact]
     public async Task DailyBudget_SurvivesARestartAndResetsTheNextLocalDay()
     {
-        _reminders.Due("1", "2", "3", "4", "5");
-        for (var hour = 9; hour <= 12; hour++)
+        _reminders.Due("1", "2", "3", "4", "5", "6", "7", "8", "9");
+        for (var hour = 9; hour < 9 + new ProactiveWorkerOptions().MaxPerDay; hour++)
         {
             _time.Now = Local(hour, 0);
             await Worker().RunAsync();

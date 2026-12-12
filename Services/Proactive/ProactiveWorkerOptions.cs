@@ -11,8 +11,11 @@ public sealed record ProactiveWorkerOptions
     /// <summary>Gets the most hints delivered within any 60 minutes.</summary>
     public int MaxPerHour { get; init; } = 1;
 
-    /// <summary>Gets the most hints delivered per local day; the concept allows three to four.</summary>
-    public int MaxPerDay { get; init; } = 4;
+    /// <summary>
+    /// Gets the most hints delivered per local day: up to five check-ins (issue #53) plus the reminders, the morning
+    /// invitation and the other hints.
+    /// </summary>
+    public int MaxPerDay { get; init; } = 8;
 
     /// <summary>Gets how far back the rotation looks at earlier suggestions.</summary>
     public TimeSpan RotationWindow { get; init; } = TimeSpan.FromDays(7);

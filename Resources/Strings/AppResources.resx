@@ -3068,11 +3068,35 @@
   <data name="EngagementSettingsHint" xml:space="preserve">
     <value>Ruhige Einladungen über den Tag – nie fordernd und immer mit langen Pausen dazwischen.</value>
   </data>
+  <data name="EngagementWriteDiary" xml:space="preserve">
+    <value>Ein kurzer Eintrag ins Tagebuch tut gut und hilft beim Erinnern – vielleicht magst du heute ein paar Zeilen festhalten.</value>
+  </data>
+  <data name="EngagementDiaryGapFormat" xml:space="preserve">
+    <value>Du hast schon seit {0} Tagen nichts ins Tagebuch eingetragen. Magst du heute ein paar Zeilen festhalten?</value>
+  </data>
+  <data name="CheckInNoonTitle" xml:space="preserve">
+    <value>Kleiner Gruß am Mittag</value>
+  </data>
+  <data name="CheckInLateEveningTitle" xml:space="preserve">
+    <value>Kleiner Gruß zum Tagesausklang</value>
+  </data>
+  <data name="CheckInsPerDayTitle" xml:space="preserve">
+    <value>Anzahl der Check-ins pro Tag</value>
+  </data>
+  <data name="CheckInsPerDayHint" xml:space="preserve">
+    <value>Wie viele sanfte Anregungen Erinnerfant am Tag zeigt, verteilt von vormittags bis abends und nie in den ruhigen Stunden.</value>
+  </data>
+  <data name="CheckInsPerDayFormat" xml:space="preserve">
+    <value>{0} pro Tag</value>
+  </data>
+  <data name="CheckInsPerDayShortFormat" xml:space="preserve">
+    <value>{0}</value>
+  </data>
   <data name="CheckInsTitle" xml:space="preserve">
     <value>Tägliche Check-ins</value>
   </data>
   <data name="CheckInsHint" xml:space="preserve">
-    <value>Bis zu drei sanfte Anregungen am Vormittag, Nachmittag und frühen Abend, mindestens drei Stunden auseinander.</value>
+    <value>Sanfte Anregungen am Vormittag, mittags, am Nachmittag und am Abend, mindestens anderthalb Stunden auseinander. Wie viele es sind, stellst du darunter ein.</value>
   </data>
   <data name="AppOpenGreetingTitle" xml:space="preserve">
     <value>Begrüßung beim Öffnen</value>

@@ -19,6 +19,7 @@ public class Issue37Tests
 {
     private static readonly ProactiveEngagementOptions Options = new();
     private static readonly DateOnly Day = new(2026, 12, 12);
+    private const int PerDay = AppSettings.DefaultCheckInsPerDay;
     private static readonly EngagementSnapshot Nothing = new(GamesAvailable: true, HasOpenGame: false, OpenListTitle: null);
 
     // --- Quiet hours ---------------------------------------------------------------------------------------------
@@ -54,18 +55,18 @@ public class Issue37Tests
     {
         var now = Day.ToDateTime(new TimeOnly(hour, minute));
 
-        Assert.Equal(expected, ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [], Options));
+        Assert.Equal(expected, ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [], Options, PerDay));
     }
 
     [Theory]
     [InlineData(8, 30)]
-    [InlineData(12, 0)]
+    [InlineData(14, 0)]
     [InlineData(20, 0)]
     public void OutsideTheWindows_NoCheckInIsDue(int hour, int minute)
     {
         var now = Day.ToDateTime(new TimeOnly(hour, minute));
 
-        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [], Options));
+        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [], Options, PerDay));
     }
 
     [Fact]
@@ -74,7 +75,7 @@ public class Issue37Tests
         var now = Day.ToDateTime(new TimeOnly(19, 0));
         var quiet = new QuietHours(new TimeOnly(18, 30), new TimeOnly(8, 0));
 
-        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, quiet, [], Options));
+        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, quiet, [], Options, PerDay));
     }
 
     [Fact]
@@ -83,7 +84,7 @@ public class Issue37Tests
         var now = Day.ToDateTime(new TimeOnly(10, 30));
         var earlier = now.AddHours(-4);
 
-        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, earlier)], Options));
+        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, earlier)], Options, PerDay));
     }
 
     [Fact]
@@ -91,19 +92,17 @@ public class Issue37Tests
     {
         var now = Day.ToDateTime(new TimeOnly(14, 45));
 
-        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, now.AddHours(-2))], Options));
+        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, now.AddMinutes(-60))], Options, PerDay));
         Assert.Equal(
             CheckInSlot.Afternoon,
-            ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, now.AddHours(-4))], Options));
+            ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, now.AddHours(-2))], Options, PerDay));
     }
 
     [Fact]
     public void CheckIns_StopAtTheDailyMaximum()
     {
         var now = Day.ToDateTime(new TimeOnly(18, 0));
-        var strict = Options with { MaxCheckInsPerDay = 1 };
-
-        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, now.AddHours(-8))], strict));
+        Assert.Null(ProactiveEngagementPlanner.GetDueSlot(now, now, QuietHours.Standard, [(CheckInSlot.Morning, now.AddHours(-8))], Options, checkInsPerDay: 1));
     }
 
     [Fact]
@@ -407,6 +406,7 @@ public class Issue37Tests
         var defaults = new AppSettings();
 
         Assert.True(defaults.DailyCheckIns);
+        Assert.Equal(4, defaults.CheckInsPerDay);
         Assert.Equal(AppOpenGreeting.Chime, defaults.AppOpenGreeting);
         Assert.True(defaults.GentleHaptics);
         Assert.Equal(QuietHoursPreset.Standard, defaults.QuietHours);
@@ -431,16 +431,17 @@ public class Issue37Tests
         var groups = viewModel.EngagementGroups;
 
         Assert.Equal(
-            [AppResources.CheckInsTitle, AppResources.AppOpenGreetingTitle, AppResources.GentleHapticsTitle, AppResources.QuietHoursTitle, AppResources.MorningRoutineSettingTitle, AppResources.MorningRoutineTimeTitle],
+            [AppResources.CheckInsTitle, AppResources.CheckInsPerDayTitle, AppResources.AppOpenGreetingTitle, AppResources.GentleHapticsTitle, AppResources.QuietHoursTitle, AppResources.MorningRoutineSettingTitle, AppResources.MorningRoutineTimeTitle],
             groups.Select(g => g.Title));
         Assert.True(groups[1].UsesSegmentedRow);
-        Assert.True(groups[3].UsesSegmentedRow);
+        Assert.True(groups[2].UsesSegmentedRow);
+        Assert.True(groups[4].UsesSegmentedRow);
         Assert.False(groups[0].UsesSegmentedRow);
 
         groups[0].Options.Single(o => o.Value.Equals(false)).SelectCommand.Execute(null);
-        groups[1].Options.Single(o => o.Value.Equals(AppOpenGreeting.ChimeAndVoice)).SelectCommand.Execute(null);
-        groups[2].Options.Single(o => o.Value.Equals(false)).SelectCommand.Execute(null);
-        groups[3].Options.Single(o => o.Value.Equals(QuietHoursPreset.Late)).SelectCommand.Execute(null);
+        groups[2].Options.Single(o => o.Value.Equals(AppOpenGreeting.ChimeAndVoice)).SelectCommand.Execute(null);
+        groups[3].Options.Single(o => o.Value.Equals(false)).SelectCommand.Execute(null);
+        groups[4].Options.Single(o => o.Value.Equals(QuietHoursPreset.Late)).SelectCommand.Execute(null);
 
         Assert.Equal(new AppSettings(DailyCheckIns: false, AppOpenGreeting: AppOpenGreeting.ChimeAndVoice, GentleHaptics: false, QuietHours: QuietHoursPreset.Late), settings.Current);
         Assert.Contains("22:00", viewModel.RulesText);
@@ -485,6 +486,7 @@ public class Issue37Tests
         null!,
         null!,
         new CardService(new InMemoryCardRepository(), new FakeCardAlertCoordinator(), time, NullLogger<CardService>.Instance),
+        new FakeDataPoolService(),
         Features(),
         settings,
         state,

@@ -1,5 +1,6 @@
 using System.Globalization;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Diary;
 
 namespace Erinnerfant.Services.Proactive;
 
@@ -33,24 +34,50 @@ public static class ProactiveEngagementPlanner
             : null;
     }
 
+    /// <summary>
+    /// Gets the check-in slots used for <paramref name="checkInsPerDay"/> check-ins, spread over the day: one gets the
+    /// afternoon, two the morning and the early evening, three add the afternoon, four add noon and five the late evening.
+    /// </summary>
+    /// <param name="checkInsPerDay">The chosen number; values outside the allowed range are clamped.</param>
+    public static IReadOnlyList<CheckInSlot> GetActiveSlots(int checkInsPerDay) =>
+        Math.Clamp(checkInsPerDay, AppSettings.MinCheckInsPerDay, AppSettings.MaxCheckInsPerDay) switch
+        {
+            1 => [CheckInSlot.Afternoon],
+            2 => [CheckInSlot.Morning, CheckInSlot.EarlyEvening],
+            3 => [CheckInSlot.Morning, CheckInSlot.Afternoon, CheckInSlot.EarlyEvening],
+            4 => [CheckInSlot.Morning, CheckInSlot.Noon, CheckInSlot.Afternoon, CheckInSlot.EarlyEvening],
+            _ => [CheckInSlot.Morning, CheckInSlot.Noon, CheckInSlot.Afternoon, CheckInSlot.EarlyEvening, CheckInSlot.Evening]
+        };
+
+    /// <summary>
+    /// Gets the one slot of the day that carries the diary messages (issue #53): the afternoon check-in if it is the only
+    /// one, otherwise the early evening, when the day can be looked back on.
+    /// </summary>
+    /// <param name="checkInsPerDay">The chosen number of check-ins per day.</param>
+    public static CheckInSlot GetDiarySlot(int checkInsPerDay) =>
+        checkInsPerDay <= AppSettings.MinCheckInsPerDay ? CheckInSlot.Afternoon : CheckInSlot.EarlyEvening;
+
     /// <summary>Gets the check-in slot due now, or <c>null</c>.</summary>
     /// <param name="localNow">The current local time.</param>
     /// <param name="nowUtc">The current time in UTC.</param>
     /// <param name="quietHours">The quiet hours.</param>
     /// <param name="deliveredToday">The slots already delivered today with their delivery time in UTC.</param>
     /// <param name="options">The windows and cooldowns.</param>
+    /// <param name="checkInsPerDay">The chosen number of check-ins per day (issue #53); it limits the count and selects the windows.</param>
     public static CheckInSlot? GetDueSlot(
         DateTime localNow,
         DateTime nowUtc,
         QuietHours quietHours,
         IReadOnlyCollection<(CheckInSlot Slot, DateTime DeliveredAtUtc)> deliveredToday,
-        ProactiveEngagementOptions options)
+        ProactiveEngagementOptions options,
+        int checkInsPerDay)
     {
         ArgumentNullException.ThrowIfNull(deliveredToday);
         ArgumentNullException.ThrowIfNull(options);
 
+        var active = GetActiveSlots(checkInsPerDay);
         var time = TimeOnly.FromDateTime(localNow);
-        if (quietHours.Contains(time) || deliveredToday.Count >= options.MaxCheckInsPerDay)
+        if (quietHours.Contains(time) || deliveredToday.Count >= active.Count)
         {
             return null;
         }
@@ -60,15 +87,25 @@ public static class ProactiveEngagementPlanner
             return null;
         }
 
-        var window = options.Windows.FirstOrDefault(w => w.Contains(time) && deliveredToday.All(d => d.Slot != w.Slot));
+        var window = options.Windows.FirstOrDefault(w => active.Contains(w.Slot) && w.Contains(time) && deliveredToday.All(d => d.Slot != w.Slot));
         return window?.Slot;
     }
 
     /// <summary>
-    /// Chooses the activity of an impulse: a game left in the middle first, then an open list, otherwise a calm rotation
-    /// of a short game, a walk and a call that changes with the slot and the day.
+    /// Chooses the activity of an impulse: a game left in the middle first. In the diary slot of the day
+    /// (<see cref="GetDiarySlot"/>) a longer pause names the days without a diary entry, an open list comes next and
+    /// otherwise a gentle recommendation to write one. Else a calm rotation of a short game, a walk and a call that
+    /// changes with the slot and the day.
     /// </summary>
-    public static EngagementActivity ChooseActivity(EngagementSnapshot snapshot, CheckInSlot slot, DateOnly day)
+    /// <param name="snapshot">What is waiting for the senior.</param>
+    /// <param name="slot">The slot of the impulse.</param>
+    /// <param name="day">The local day.</param>
+    /// <param name="checkInsPerDay">The chosen number of check-ins per day, which decides the diary slot.</param>
+    public static EngagementActivity ChooseActivity(
+        EngagementSnapshot snapshot,
+        CheckInSlot slot,
+        DateOnly day,
+        int checkInsPerDay = AppSettings.DefaultCheckInsPerDay)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         if (snapshot.GamesAvailable && snapshot.HasOpenGame)
@@ -76,9 +113,20 @@ public static class ProactiveEngagementPlanner
             return EngagementActivity.ContinueGame;
         }
 
+        var isDiarySlot = snapshot.DiaryAvailable && slot == GetDiarySlot(checkInsPerDay);
+        if (isDiarySlot && DiaryGapPolicy.IsGap(snapshot.DaysWithoutDiaryEntry))
+        {
+            return EngagementActivity.DiaryGap;
+        }
+
         if (snapshot.OpenListTitle is not null)
         {
             return EngagementActivity.OpenList;
+        }
+
+        if (isDiarySlot && DiaryGapPolicy.NeedsGentleHint(snapshot.DaysWithoutDiaryEntry))
+        {
+            return EngagementActivity.WriteDiary;
         }
 
         var candidates = snapshot.GamesAvailable ? Rotation : Rotation.Where(a => a != EngagementActivity.PlayGame).ToArray();

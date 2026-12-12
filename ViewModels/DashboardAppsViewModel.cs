@@ -146,13 +146,11 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     /// that an unlocked admin sees a hint where to choose the apps, so the missing tiles are never a mystery. While the kiosk
     /// mode is active nothing is loaded and the whole section stays hidden.
     /// </summary>
+    /// <remarks>Only what changed is updated, so unchanged tiles keep their instances when the start page appears again (issue #54).</remarks>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
         var configured = _quickLaunch.PackageNames;
-        Apps.Clear();
-        Rows.Clear();
-        DrawerRows.Clear();
         IsSimpleView = _settings.Current.SimpleView;
         IsHomeApp = _kiosk.IsDefaultHomeApp;
         if (!RefreshPolicy())
@@ -162,6 +160,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
         if (configured.Count == 0 || !_catalog.IsSupported)
         {
+            Show([]);
             UpdateVisibility(offerSetup: _catalog.IsSupported && _adminSession.IsAdminUnlocked);
             return;
         }
@@ -175,13 +174,11 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         }
 
         var entries = QuickLaunchEntry.Resolve(configured, installed);
-        foreach (var entry in entries)
-        {
-            if (entry.App is { } app)
-            {
-                Apps.Add(new DashboardAppTileViewModel(app, LaunchAsync));
-            }
-        }
+        var candidates = entries
+            .Where(e => e.App is not null)
+            .Select(e => new DashboardAppTileViewModel(e.App!, LaunchAsync))
+            .ToList();
+        Show(DashboardCollectionReconciler.KeepUnchanged(Apps, candidates, (shown, fresh) => shown.ShowsSameAs(fresh)));
 
         var missing = entries.Count - Apps.Count;
         if (missing > 0)
@@ -189,7 +186,6 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
             Logger.LogInformation("{Count} chosen quick-launch apps are no longer installed and are left out", missing);
         }
 
-        FillGridRows();
         UpdateVisibility();
     });
 
@@ -265,9 +261,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
             return true;
         }
 
-        Apps.Clear();
-        Rows.Clear();
-        DrawerRows.Clear();
+        Show([]);
         UpdateVisibility();
         return false;
     }
@@ -285,19 +279,16 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         UpdateVisibility(ShowSetupHint);
     }
 
+    private void Show(IReadOnlyList<DashboardAppTileViewModel> apps)
+    {
+        DashboardCollectionReconciler.Reconcile(Apps, apps);
+        FillGridRows();
+    }
+
     private void FillGridRows()
     {
-        Rows.Clear();
-        DrawerRows.Clear();
-        foreach (var chunk in Apps.Take(MaxInlineApps).Chunk(_columns))
-        {
-            Rows.Add(new AppWidgetRow(chunk, _columns));
-        }
-
-        foreach (var chunk in Apps.Chunk(_columns))
-        {
-            DrawerRows.Add(new AppWidgetRow(chunk, _columns));
-        }
+        FillColumnRows(Rows, Apps.Take(MaxInlineApps), _columns, (chunk, columns) => new AppWidgetRow(chunk, columns));
+        FillColumnRows(DrawerRows, Apps, _columns, (chunk, columns) => new AppWidgetRow(chunk, columns));
     }
 
     private void UpdateVisibility(bool offerSetup = false)

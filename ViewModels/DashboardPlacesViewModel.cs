@@ -78,25 +78,27 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
             .ThenByDescending(p => p.VisitCount)
             .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase);
 
-    /// <summary>Loads the places; the section stays hidden while the places feature is off or no place is known.</summary>
+    /// <summary>
+    /// Loads the places; the section stays hidden while the places feature is off or no place is known. Only what changed
+    /// is updated, so unchanged tiles keep their instances when the start page appears again (issue #54).
+    /// </summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        Places.Clear();
-        Rows.Clear();
         if (!_features.IsEnabled(FeatureNames.Places))
         {
+            Show([]);
             IsAvailable = false;
             return;
         }
 
         var settings = _widgets.Current;
-        Layout = settings.PlacesLayout;
+        var candidates = new List<PlaceTileViewModel>();
         foreach (var place in Select(await _places.GetPlacesAsync(), settings.SelectedPlaceIds))
         {
             var position = new GeoCoordinate(place.Latitude!.Value, place.Longitude!.Value);
             var name = place.Name;
-            Places.Add(new PlaceTileViewModel(
+            candidates.Add(new PlaceTileViewModel(
                 place,
                 () => ShowAsync(position, name),
                 [
@@ -106,9 +108,16 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
                 _menus));
         }
 
-        FillRows(Rows, Places, (left, right) => new PlaceWidgetRow(left, right));
+        Layout = settings.PlacesLayout;
+        Show(DashboardCollectionReconciler.KeepUnchanged(Places, candidates, (shown, fresh) => shown.ShowsSameAs(fresh)));
         IsAvailable = Places.Count > 0;
     });
+
+    private void Show(IReadOnlyList<PlaceTileViewModel> places)
+    {
+        DashboardCollectionReconciler.Reconcile(Places, places);
+        FillRows(Rows, Places, (left, right) => new PlaceWidgetRow(left, right));
+    }
 
     private Task ShowAsync(GeoCoordinate position, string name) => OpenMapAsync(() => _maps.ShowAsync(position, name));
 

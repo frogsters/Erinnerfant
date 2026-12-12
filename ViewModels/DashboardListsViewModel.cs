@@ -75,33 +75,42 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         return summary.Counts.Total == 0 || summary.Counts.Checked < summary.Counts.Total;
     }
 
-    /// <summary>Loads the open lists; the section is hidden only while the lists feature is off.</summary>
+    /// <summary>
+    /// Loads the open lists; the section is hidden only while the lists feature is off. Only what changed is updated, so
+    /// unchanged widgets keep their instances when the start page appears again (issue #54).
+    /// </summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        Lists.Clear();
-        Rows.Clear();
         if (!_features.IsEnabled(FeatureNames.Lists))
         {
+            Show([]);
             IsAvailable = false;
             HasNoOpenLists = false;
             return;
         }
 
-        Layout = _widgets.Current.ListsLayout;
-        IsAvailable = true;
+        var candidates = new List<DashboardListWidgetViewModel>();
         foreach (var summary in (await _lists.GetActiveListsAsync()).Where(IsOpen))
         {
             var details = await _lists.GetListAsync(summary.List.Id);
             if (details is not null)
             {
-                Lists.Add(new DashboardListWidgetViewModel(details, OpenOverlayAsync));
+                candidates.Add(new DashboardListWidgetViewModel(details, OpenOverlayAsync));
             }
         }
 
-        FillRows(Rows, Lists, (left, right) => new ListWidgetRow(left, right));
+        Layout = _widgets.Current.ListsLayout;
+        IsAvailable = true;
+        Show(DashboardCollectionReconciler.KeepUnchanged(Lists, candidates, (shown, fresh) => shown.ShowsSameAs(fresh)));
         HasNoOpenLists = Lists.Count == 0;
     });
+
+    private void Show(IReadOnlyList<DashboardListWidgetViewModel> lists)
+    {
+        DashboardCollectionReconciler.Reconcile(Lists, lists);
+        FillRows(Rows, Lists, (left, right) => new ListWidgetRow(left, right));
+    }
 
     /// <summary>Hides the overlay without reloading, e.g. when the start page is left.</summary>
     public void DismissOverlay()
@@ -203,7 +212,13 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
             return;
         }
 
-        Lists[index] = new DashboardListWidgetViewModel(details, OpenOverlayAsync);
+        var fresh = new DashboardListWidgetViewModel(details, OpenOverlayAsync);
+        if (Lists[index].ShowsSameAs(fresh))
+        {
+            return;
+        }
+
+        Lists[index] = fresh;
         FillRows(Rows, Lists, (left, right) => new ListWidgetRow(left, right));
     }
 }

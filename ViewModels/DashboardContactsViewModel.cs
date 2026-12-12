@@ -140,22 +140,25 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         FillGridRows();
     }
 
-    /// <summary>Loads the contacts; the section stays hidden while the contacts feature is off or no contact exists.</summary>
+    /// <summary>
+    /// Loads the contacts; the section stays hidden while the contacts feature is off or no contact exists. The page reloads
+    /// on every appearance, so the shown contacts and rows are only updated where something changed (issue #54): unchanged
+    /// tiles keep their instances and are not rebuilt.
+    /// </summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        Contacts.Clear();
-        Rows.Clear();
         if (!_features.IsEnabled(FeatureNames.Contacts))
         {
+            Show([]);
             IsAvailable = false;
             return;
         }
 
         var settings = _widgets.Current;
-        Layout = settings.ContactsLayout;
         var now = _time.GetUtcNow();
         var callLogAvailable = _features.IsEnabled(FeatureNames.CallLog);
+        var candidates = new List<ContactAvatarViewModel>();
         foreach (var contact in Select(await _contacts.GetContactsAsync(), settings.SelectedContactIds))
         {
             var id = contact.Id;
@@ -169,21 +172,22 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             }
 
             var lastCall = ContactPresentation.GetLastCallText(contact.LastCalledAtUtc, now, _time.LocalTimeZone);
-            Contacts.Add(new ContactAvatarViewModel(contact, lastCall, () => CallContactAsync(id), actions, _menus));
+            candidates.Add(new ContactAvatarViewModel(contact, lastCall, () => CallContactAsync(id), actions, _menus));
         }
 
-        FillGridRows();
+        Layout = settings.ContactsLayout;
+        Show(DashboardCollectionReconciler.KeepUnchanged(Contacts, candidates, (shown, fresh) => shown.ShowsSameAs(fresh)));
         IsAvailable = Contacts.Count > 0;
     });
 
-    private void FillGridRows()
+    private void Show(IReadOnlyList<ContactAvatarViewModel> contacts)
     {
-        Rows.Clear();
-        foreach (var chunk in Contacts.Chunk(_gridColumns))
-        {
-            Rows.Add(new ContactWidgetRow(chunk, _gridColumns));
-        }
+        DashboardCollectionReconciler.Reconcile(Contacts, contacts);
+        FillGridRows();
     }
+
+    private void FillGridRows() =>
+        FillColumnRows(Rows, Contacts, _gridColumns, (chunk, columns) => new ContactWidgetRow(chunk, columns));
 
     private Task CallContactAsync(Guid id) => RunSafeAsync(async () =>
     {

@@ -34,6 +34,9 @@ public static class GameArt
     /// <summary>The illustrated tile of "Blitzschnell" in the games menu.</summary>
     public const string ReactionTestTile = "games/tile_reaction_test.jpg";
 
+    /// <summary>The illustrated tile of "Malstunde" in the games menu.</summary>
+    public const string DrawingTile = "games/tile_drawing.jpg";
+
     /// <summary>The illustrated tile of the random game in the games menu.</summary>
     public const string SurpriseTile = "games/tile_surprise.jpg";
 
@@ -65,6 +68,9 @@ public static class GameArt
 
     /// <summary>The gentle tone played with the red field of "Blitzschnell".</summary>
     public const string ReactionGoTone = "games/sounds/reaction_go.ogg";
+
+    /// <summary>The calm painting studio that "Malstunde" is played in.</summary>
+    public const string DrawingStudioBackground = "games/bg_drawing_studio.jpg";
 
     /// <summary>Gets the built-in puzzle photo for a random number from 0 (inclusive) to 1 (exclusive).</summary>
     public static PuzzlePhoto PickBuiltInPhoto(double random)

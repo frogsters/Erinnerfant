@@ -131,6 +131,12 @@ public static class Routes
     /// <summary>Location of "Blitzschnell" below the games menu.</summary>
     public const string GamesReactionTest = Games + "/" + ReactionTest;
 
+    /// <summary>Sub-page of the games menu playing "Malstunde", starting with "Wer spielt?" (issue #48).</summary>
+    public const string Drawing = "DrawingPage";
+
+    /// <summary>Location of "Malstunde" below the games menu.</summary>
+    public const string GamesDrawing = Games + "/" + Drawing;
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

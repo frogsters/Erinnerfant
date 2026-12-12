@@ -264,6 +264,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IQuizControlRepository, QuizControlRepository>();
         builder.Services.AddSingleton<IProfileAnswerRepository, ProfileAnswerRepository>();
         builder.Services.AddSingleton<IDiceQuizRoundRepository, DiceQuizRoundRepository>();
+        builder.Services.AddSingleton<IDrawingRoundRepository, DrawingRoundRepository>();
         builder.Services.AddSingleton<IPlayerService, PlayerService>();
         builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
         builder.Services.AddSingleton<IUnknownMatchAiFallback, NoOpUnknownMatchAiFallback>();
@@ -289,6 +290,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IStroopEngine, StroopEngine>();
         builder.Services.AddSingleton<ISimonSaysEngine, SimonSaysEngine>();
         builder.Services.AddSingleton<IReactionTestEngine, ReactionTestEngine>();
+        builder.Services.AddSingleton<IDrawingGameEngine, DrawingGameEngine>();
         builder.Services.AddSingleton<IQuestionCatalogAssetReader, MauiQuestionCatalogAssetReader>();
         builder.Services.AddSingleton<IQuestionCatalogService, QuestionCatalogService>();
 #if ANDROID
@@ -406,6 +408,7 @@ public static class MauiProgram
         builder.Services.AddTransient<StroopViewModel>();
         builder.Services.AddTransient<SimonSaysViewModel>();
         builder.Services.AddTransient<ReactionTestViewModel>();
+        builder.Services.AddTransient<DrawingViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -448,6 +451,7 @@ public static class MauiProgram
         builder.Services.AddTransient<StroopPage>();
         builder.Services.AddTransient<SimonSaysPage>();
         builder.Services.AddTransient<ReactionTestPage>();
+        builder.Services.AddTransient<DrawingPage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

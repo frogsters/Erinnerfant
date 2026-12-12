@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.DrawingPage"
+             x:DataType="vm:DrawingViewModel"
+             Title="{x:Static strings:AppResources.DrawingTitle}">
+
+    <!--
+        "Malstunde" of issue #48 in a calm painting studio, in the shared game layout of issue #36: the game name and the
+        player in the title bar, the status on top, the square drawing area in the remaining space without scrolling with
+        "Nochmal zeichnen" and "Fertig" below it, and the compact footer with the progress and "Beenden".
+        "Wer spielt?" covers everything until a player is chosen.
+    -->
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior Command="{Binding LeaveCommand}" />
+    </Shell.BackButtonBehavior>
+
+    <Shell.TitleView>
+        <controls:GameHeaderView x:Name="GameHeader"
+                                 GameName="{x:Static strings:AppResources.DrawingTitle}" />
+    </Shell.TitleView>
+
+    <Grid>
+        <Image Source="{Binding BackgroundFile}"
+               Aspect="AspectFill"
+               AutomationProperties.IsInAccessibleTree="False" />
+
+        <Grid x:Name="GameLayout"
+              Style="{StaticResource GamePageGrid}"
+              RowDefinitions="Auto,*,Auto"
+              SafeAreaEdges="All">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
+            </VerticalStackLayout>
+
+            <!-- Briefing: read aloud at every level start; scrolls only if a tiny screen needs it. -->
+            <ScrollView x:Name="BriefingScroll"
+                        Grid.Row="1"
+                        IsVisible="{Binding IsBriefing}">
+                <Border x:Name="BriefingCard"
+                        Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsBriefing}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label x:Name="BriefingHeadline"
+                               Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding BriefingHeadline}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                               Text="{Binding BriefingText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleReadAloudButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleReadAloudDescription}"
+                                Command="{Binding ReadBriefingCommand}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsReading}" Value="True">
+                                    <Setter Property="Text" Value="{x:Static strings:AppResources.PuzzleStopReadingButton}" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                Command="{Binding StartCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </ScrollView>
+
+            <!-- Playing and result: status or result on top, the drawing area in the remaining space, the drawing buttons below. -->
+            <Grid x:Name="PlayArea"
+                  Grid.Row="1"
+                  RowDefinitions="Auto,*,Auto"
+                  RowSpacing="{DynamicResource SpacingS}">
+                <Border x:Name="StatusCard"
+                        Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}"
+                        IsVisible="{Binding IsPlaying}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding LevelText}" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               FontAttributes="Bold"
+                               Text="{Binding PromptText}"
+                               SemanticProperties.HeadingLevel="Level2" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Result: praise, points, the elements drawn, personal best, next level, again, back. -->
+                <Border x:Name="ResultCard"
+                        Style="{StaticResource CardBorder}"
+                        Padding="{DynamicResource ListItemPadding}"
+                        IsVisible="{Binding IsFinished}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{Binding ResultTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               Text="{Binding ResultText}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding PartsText}" />
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                               IsVisible="{Binding IsNewPersonalBest}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Trophy}"
+                                   TextColor="#F9A825" />
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{x:Static strings:AppResources.PuzzleNewPersonalBest}"
+                                   VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.PuzzleGuestNotScored}"
+                               IsVisible="{Binding IsGuestResult}" />
+                        <Button Style="{StaticResource GameFooterButton}"
+                                Text="{x:Static strings:AppResources.DrawingNextLevelButton}"
+                                Command="{Binding NextLevelCommand}"
+                                IsVisible="{Binding HasNextLevel}" />
+                        <Grid Style="{StaticResource GameFooterGrid}" ColumnDefinitions="*,*">
+                            <Button Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.DrawingPlayAgainButton}"
+                                    Command="{Binding PlayAgainCommand}" />
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource GameFooterSecondaryButton}"
+                                    Text="{x:Static strings:AppResources.DrawingBackButton}"
+                                    Command="{Binding BackToGamesCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- The square sheet with the template; with the result it shows the drawing over the full template. -->
+                <controls:DrawingCanvasView x:Name="DrawingCanvas"
+                                            Grid.Row="1"
+                                            Template="{Binding Template}"
+                                            GuideMode="{Binding GuideMode}"
+                                            Sketch="{Binding Sketch}"
+                                            SemanticProperties.Description="{Binding CanvasDescription}"
+                                            IsVisible="{Binding IsCanvasVisible}" />
+
+                <Grid x:Name="DrawingButtons"
+                      Grid.Row="2"
+                      Style="{StaticResource GameFooterGrid}"
+                      ColumnDefinitions="*,*"
+                      IsVisible="{Binding IsDrawing}">
+                    <Button Style="{StaticResource GameFooterSecondaryButton}"
+                            Text="{x:Static strings:AppResources.DrawingClearButton}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DrawingClearDescription}"
+                            Command="{Binding ClearCommand}" />
+                    <Button x:Name="FinishButton"
+                            Grid.Column="1"
+                            Style="{StaticResource GameFooterButton}"
+                            Text="{x:Static strings:AppResources.DrawingFinishButton}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DrawingFinishDescription}"
+                            Command="{Binding FinishCommand}" />
+                </Grid>
+            </Grid>
+
+            <!-- The unified footer: the elements drawn so far and "Beenden". -->
+            <Grid x:Name="GameFooter"
+                  Grid.Row="2"
+                  Style="{StaticResource GameFooterGrid}"
+                  ColumnDefinitions="*,*"
+                  IsVisible="{Binding IsPlaying}">
+                <Label x:Name="ProgressLabel"
+                       Style="{StaticResource GameFooterProgressLabel}"
+                       Text="{Binding ProgressText}" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource GameFooterSecondaryButton}"
+                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
+                        Command="{Binding EndGameCommand}" />
+            </Grid>
+        </Grid>
+
+        <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
+                                   SafeAreaEdges="All"
+                                   BindingContext="{Binding PlayerPicker}" />
+    </Grid>
+</ContentPage>

@@ -119,6 +119,7 @@ public class GamesMarkupTests
     [InlineData("StroopPage.xaml")]
     [InlineData("SimonSaysPage.xaml")]
     [InlineData("ReactionTestPage.xaml")]
+    [InlineData("DrawingPage.xaml")]
     public void GamePages_AskBeforeTheBackButtonLeavesARunningRound(string page)
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!;
@@ -331,6 +332,37 @@ public class GamesMarkupTests
         Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
         Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
         Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(Named("ReactionBoard")));
+    }
+
+    [Fact]
+    public void DrawingPage_FollowsTheGameFrameWithSquareSheetDrawingButtonsAndProgressFooter()
+    {
+        var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "DrawingPage.xaml")).Root!;
+        var root = Content("DrawingPage.xaml");
+        var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
+        var elements = root.Descendants().ToList();
+        XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var canvas = Named("DrawingCanvas");
+        var buttons = Named("DrawingButtons").Elements().Where(e => e.Name.LocalName == "Button").ToList();
+        var footer = Named("GameFooter");
+
+        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
+        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
+        Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
+        Assert.Equal("DrawingCanvasView", canvas.Name.LocalName);
+        Assert.Equal("{Binding Sketch}", (string?)canvas.Attribute("Sketch"));
+        Assert.Equal("{Binding Template}", (string?)canvas.Attribute("Template"));
+        Assert.Equal("{Binding GuideMode}", (string?)canvas.Attribute("GuideMode"));
+        Assert.Equal("{Binding CanvasDescription}", (string?)canvas.Attribute("SemanticProperties.Description"));
+        Assert.Equal(["{Binding ClearCommand}", "{Binding FinishCommand}"], buttons.Select(b => (string?)b.Attribute("Command")));
+        Assert.All(buttons, b => Assert.NotNull(b.Attribute("SemanticProperties.Description")));
+        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
+        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
+        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(canvas));
+        Assert.True(elements.IndexOf(canvas) < elements.IndexOf(Named("DrawingButtons")));
     }
 
     private static XElement Content(string page) =>

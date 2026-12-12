@@ -51,6 +51,7 @@ public partial class MicrophoneIconButton : ContentView
         BindableProperty.Create(nameof(IsListening), typeof(bool), typeof(MicrophoneIconButton), false);
 
     private readonly TapGestureRecognizer _tap = new();
+    private bool _isInitialized;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MicrophoneIconButton"/> class.
@@ -58,6 +59,7 @@ public partial class MicrophoneIconButton : ContentView
     public MicrophoneIconButton()
     {
         InitializeComponent();
+        _isInitialized = true;
         _tap.Tapped += OnTapped;
         GestureRecognizers.Add(_tap);
         ApplyVisuals();
@@ -138,6 +140,13 @@ public partial class MicrophoneIconButton : ContentView
 
     private void ApplyVisuals()
     {
+        // The implicit style is applied by the VisualElement base constructor, before InitializeComponent has
+        // created the circle and the glyph. The constructor applies the visuals once they exist.
+        if (!_isInitialized)
+        {
+            return;
+        }
+
         GlyphLabel.Text = string.IsNullOrEmpty(Text) ? Icons.Microphone : Text;
         GlyphLabel.TextColor = TextColor;
         GlyphLabel.FontSize = FontSize;

@@ -259,4 +259,31 @@ public static class Icons
 
     /// <summary>Material "arrow_downward": move down.</summary>
     public const string ArrowDown = "\ue5db";
+
+    /// <summary>Material "wifi": kiosk status bar, Wi-Fi connected.</summary>
+    public const string NetworkWifi = "\ue63e";
+
+    /// <summary>Material "signal_cellular_alt": kiosk status bar, mobile network connected.</summary>
+    public const string NetworkCellular = "\ue202";
+
+    /// <summary>Material "lan": kiosk status bar, other network connected.</summary>
+    public const string NetworkOther = "\ueb2f";
+
+    /// <summary>Material "signal_wifi_off": kiosk status bar, no connection.</summary>
+    public const string NetworkOffline = "\ue1da";
+
+    /// <summary>Material "battery_std": kiosk status bar, battery.</summary>
+    public const string Battery = "\ue1a5";
+
+    /// <summary>Material "battery_charging_full": kiosk status bar, battery charging.</summary>
+    public const string BatteryCharging = "\ue1a3";
+
+    /// <summary>Material "battery_alert": kiosk status bar, battery low.</summary>
+    public const string BatteryLow = "\ue19c";
+
+    /// <summary>Material "volume_off": kiosk status bar, ringer silent.</summary>
+    public const string RingerSilent = "\ue04f";
+
+    /// <summary>Material "vibration": kiosk status bar, ringer on vibrate.</summary>
+    public const string RingerVibrate = "\ue62d";
 }

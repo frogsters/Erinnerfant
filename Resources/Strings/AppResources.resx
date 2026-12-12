@@ -3731,4 +3731,43 @@
   <data name="MorningRoutineTryButton" xml:space="preserve">
     <value>Morgenroutine jetzt ausprobieren</value>
   </data>
+  <data name="KioskStatusTimeFormat" xml:space="preserve">
+    <value>{0:HH:mm}</value>
+  </data>
+  <data name="KioskStatusTimeDescriptionFormat" xml:space="preserve">
+    <value>{0:HH:mm} Uhr</value>
+  </data>
+  <data name="KioskStatusNetworkWifi" xml:space="preserve">
+    <value>WLAN verbunden</value>
+  </data>
+  <data name="KioskStatusNetworkCellular" xml:space="preserve">
+    <value>Mobilfunk verbunden</value>
+  </data>
+  <data name="KioskStatusNetworkOther" xml:space="preserve">
+    <value>Netzwerk verbunden</value>
+  </data>
+  <data name="KioskStatusNetworkOffline" xml:space="preserve">
+    <value>Keine Verbindung</value>
+  </data>
+  <data name="KioskStatusBatteryFormat" xml:space="preserve">
+    <value>{0} %</value>
+  </data>
+  <data name="KioskStatusBatteryDescriptionFormat" xml:space="preserve">
+    <value>Akku {0} Prozent</value>
+  </data>
+  <data name="KioskStatusBatteryCharging" xml:space="preserve">
+    <value>wird geladen</value>
+  </data>
+  <data name="KioskStatusBatteryLow" xml:space="preserve">
+    <value>Akku fast leer, bitte aufladen</value>
+  </data>
+  <data name="KioskStatusRingerSilent" xml:space="preserve">
+    <value>Klingelton stumm</value>
+  </data>
+  <data name="KioskStatusRingerVibrate" xml:space="preserve">
+    <value>Klingelton auf Vibration</value>
+  </data>
+  <data name="KioskStatusDescriptionFormat" xml:space="preserve">
+    <value>Statusleiste: {0}</value>
+  </data>
 </root>

@@ -11126,5 +11126,122 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("MorningRoutineTryButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:HH:mm}.
+        /// </summary>
+        public static string KioskStatusTimeFormat {
+            get {
+                return ResourceManager.GetString("KioskStatusTimeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0:HH:mm} Uhr.
+        /// </summary>
+        public static string KioskStatusTimeDescriptionFormat {
+            get {
+                return ResourceManager.GetString("KioskStatusTimeDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to WLAN verbunden.
+        /// </summary>
+        public static string KioskStatusNetworkWifi {
+            get {
+                return ResourceManager.GetString("KioskStatusNetworkWifi", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mobilfunk verbunden.
+        /// </summary>
+        public static string KioskStatusNetworkCellular {
+            get {
+                return ResourceManager.GetString("KioskStatusNetworkCellular", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Netzwerk verbunden.
+        /// </summary>
+        public static string KioskStatusNetworkOther {
+            get {
+                return ResourceManager.GetString("KioskStatusNetworkOther", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Verbindung.
+        /// </summary>
+        public static string KioskStatusNetworkOffline {
+            get {
+                return ResourceManager.GetString("KioskStatusNetworkOffline", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} %.
+        /// </summary>
+        public static string KioskStatusBatteryFormat {
+            get {
+                return ResourceManager.GetString("KioskStatusBatteryFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Akku {0} Prozent.
+        /// </summary>
+        public static string KioskStatusBatteryDescriptionFormat {
+            get {
+                return ResourceManager.GetString("KioskStatusBatteryDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to wird geladen.
+        /// </summary>
+        public static string KioskStatusBatteryCharging {
+            get {
+                return ResourceManager.GetString("KioskStatusBatteryCharging", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Akku fast leer, bitte aufladen.
+        /// </summary>
+        public static string KioskStatusBatteryLow {
+            get {
+                return ResourceManager.GetString("KioskStatusBatteryLow", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klingelton stumm.
+        /// </summary>
+        public static string KioskStatusRingerSilent {
+            get {
+                return ResourceManager.GetString("KioskStatusRingerSilent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klingelton auf Vibration.
+        /// </summary>
+        public static string KioskStatusRingerVibrate {
+            get {
+                return ResourceManager.GetString("KioskStatusRingerVibrate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Statusleiste: {0}.
+        /// </summary>
+        public static string KioskStatusDescriptionFormat {
+            get {
+                return ResourceManager.GetString("KioskStatusDescriptionFormat", resourceCulture);
+            }
+        }
 }
 }

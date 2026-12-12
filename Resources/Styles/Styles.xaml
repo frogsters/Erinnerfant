@@ -643,6 +643,9 @@
         contact avatars, place tiles with subtle pictures and the context menu anchored beneath the tapped item.
     -->
     <x:Double x:Key="DashboardAvatarSize">56</x:Double>
+    <x:Double x:Key="DashboardContactGridAvatarSize">76</x:Double>
+    <!-- Avatar plus room at the right for the three-dot badge sitting on its lower right edge. -->
+    <x:Double x:Key="DashboardContactAvatarArea">92</x:Double>
 
     <Style x:Key="DashboardClockLabel" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeClock}" />
@@ -727,6 +730,27 @@
         <Setter Property="BorderWidth" Value="0" />
         <Setter Property="BorderColor" Value="Transparent" />
         <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <!-- Round avatar of a contact in the start page grid, with a subtle ring that follows the theme. -->
+    <Style x:Key="DashboardContactGridAvatarBorder" TargetType="Border" BasedOn="{StaticResource DashboardAvatarBorder}">
+        <Setter Property="WidthRequest" Value="{StaticResource DashboardContactGridAvatarSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource DashboardContactGridAvatarSize}" />
+        <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="2" />
+    </Style>
+
+    <!-- Small three-dot badge on the corner of a grid contact avatar; the touch area stays 48. -->
+    <Style x:Key="DashboardContactBadgeButton" TargetType="Button" BasedOn="{StaticResource DashboardMoreButton}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="BorderColor" Value="{DynamicResource SurfaceStroke}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="MinimumWidthRequest" Value="48" />
+        <Setter Property="WidthRequest" Value="48" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="Padding" Value="0" />
     </Style>
 
     <Style x:Key="DashboardTileBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">

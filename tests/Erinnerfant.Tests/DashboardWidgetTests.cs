@@ -164,17 +164,38 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Contacts_InTheGrid_AreArrangedInRowsOfTwo()
+    public async Task Contacts_InTheGrid_AreArrangedInRowsOfThree()
     {
-        var section = CreateContacts([Contact("A"), Contact("B"), Contact("C")], new FakeDashboardWidgetSettingsService());
+        var section = CreateContacts(
+            [Contact("A"), Contact("B"), Contact("C"), Contact("D"), Contact("E")],
+            new FakeDashboardWidgetSettingsService());
 
         await section.LoadCommand.ExecuteAsync(null);
 
         Assert.True(section.IsGrid);
         Assert.Equal(2, section.Rows.Count);
+        Assert.True(section.Rows[0].HasMiddle);
         Assert.True(section.Rows[0].HasRight);
+        Assert.Equal("B", section.Rows[0].Middle!.Name);
+        Assert.Equal("D", section.Rows[1].Left.Name);
+        Assert.True(section.Rows[1].HasMiddle);
         Assert.False(section.Rows[1].HasRight);
-        Assert.Equal("C", section.Rows[1].Left.Name);
+        Assert.Equal("E", section.Rows[1].Middle!.Name);
+    }
+
+    [Fact]
+    public async Task Contacts_InTheGrid_LeaveTheMiddleEmptyInALastRowWithOneContact()
+    {
+        var section = CreateContacts(
+            [Contact("A"), Contact("B"), Contact("C"), Contact("D")],
+            new FakeDashboardWidgetSettingsService());
+
+        await section.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(2, section.Rows.Count);
+        Assert.Equal("D", section.Rows[1].Left.Name);
+        Assert.False(section.Rows[1].HasMiddle);
+        Assert.False(section.Rows[1].HasRight);
     }
 
     // Places
@@ -560,7 +581,34 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         Assert.Equal($"{{Binding {section}.IsList}}", (string?)list.Attribute("IsVisible"));
         Assert.Equal($"{{Binding {section}.IsGrid}}", (string?)grid.Attribute("IsVisible"));
         Assert.Equal($"{{Binding {section}.Rows}}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
-        Assert.Contains(grid.Descendants(), e => (string?)e.Attribute("ColumnDefinitions") == "*,*");
+        Assert.Contains(grid.Descendants(), e => (string?)e.Attribute("ColumnDefinitions") == (section == "Contacts" ? "*,*,*" : "*,*"));
+    }
+
+    [Fact]
+    public void ContactGridTile_IsARoundAvatarWithNameAndCornerBadgeWithoutCardGroupOrLastCall()
+    {
+        var tile = Load("Controls/ContactWidgetTile.xaml").Descendants().ToList();
+        var borders = tile.Where(e => e.Name.LocalName is "Border" or "Frame").ToList();
+
+        var avatar = Assert.Single(borders);
+        Assert.Equal("{StaticResource DashboardContactGridAvatarBorder}", (string?)avatar.Attribute("Style"));
+
+        var texts = tile.Where(e => e.Name.LocalName == "Label").Select(e => (string?)e.Attribute("Text")).ToList();
+        Assert.DoesNotContain("{Binding RoleText}", texts);
+        Assert.DoesNotContain("{Binding LastCallText}", texts);
+        var name = Assert.Single(tile, e => (string?)e.Attribute("Text") == "{Binding Name}");
+        Assert.Equal("Center", (string?)name.Attribute("HorizontalTextAlignment"));
+        Assert.Equal("Start", (string?)name.Attribute("VerticalOptions"));
+        Assert.Equal("2", (string?)name.Attribute("MaxLines"));
+        Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
+
+        var press = Assert.Single(tile, e => e.Name.LocalName == "PressBehavior");
+        Assert.Equal("{Binding CallCommand}", (string?)press.Attribute("Command"));
+        Assert.Equal("{Binding OpenMenuCommand}", (string?)press.Attribute("LongPressCommand"));
+        var badge = Assert.Single(tile, e => (string?)e.Attribute("Command") == "{Binding ToggleMenuCommand}");
+        Assert.Equal("End", (string?)badge.Attribute("HorizontalOptions"));
+        Assert.Equal("End", (string?)badge.Attribute("VerticalOptions"));
+        Assert.Equal("{Binding MoreActionsDescription}", (string?)badge.Attribute("SemanticProperties.Description"));
     }
 
     [Fact]

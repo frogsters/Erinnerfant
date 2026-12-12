@@ -1,7 +1,7 @@
 namespace Erinnerfant.Controls;
 
 /// <summary>
-/// Compact contact widget of the grid layout on the start page: photo or initials, name and last call (issue #29).
+/// Compact contact of the grid layout on the start page: a round photo or initials avatar with the name beneath (issue #29).
 /// </summary>
 public partial class ContactWidgetTile : ContentView
 {

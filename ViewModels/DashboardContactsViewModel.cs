@@ -14,12 +14,15 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The contact widgets on the start page (issue #29): photo or initials, name and the last call, as a list or as a
-/// grid of two. Without a choice in the settings the most important people are shown automatically.
+/// grid of three round avatars. Without a choice in the settings the most important people are shown automatically.
 /// </summary>
 public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionViewModel
 {
     /// <summary>Most contacts shown by the automatic choice.</summary>
     public const int MaxContacts = 6;
+
+    /// <summary>Columns of the grid layout; six contacts fill two rows.</summary>
+    public const int ContactGridColumns = 3;
 
     private readonly IContactService _contacts;
     private readonly IFeatureFlagService _features;
@@ -116,9 +119,21 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             Contacts.Add(new ContactAvatarViewModel(contact, lastCall, () => CallContactAsync(id), actions, _menus));
         }
 
-        FillRows(Rows, Contacts, (left, right) => new ContactWidgetRow(left, right));
+        FillGridRows();
         IsAvailable = Contacts.Count > 0;
     });
+
+    private void FillGridRows()
+    {
+        Rows.Clear();
+        foreach (var chunk in Contacts.Chunk(ContactGridColumns))
+        {
+            Rows.Add(new ContactWidgetRow(
+                chunk[0],
+                chunk.Length > 1 ? chunk[1] : null,
+                chunk.Length > 2 ? chunk[2] : null));
+        }
+    }
 
     private Task CallContactAsync(Guid id) => RunSafeAsync(async () =>
     {

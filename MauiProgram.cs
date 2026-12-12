@@ -146,6 +146,15 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<IKioskService, KioskService>();
 
+        // Own status bar at the very top while the kiosk mode is active (#50).
+#if ANDROID
+        builder.Services.AddSingleton<IKioskStatusProvider, Platforms.Android.Services.AndroidKioskStatusProvider>();
+        builder.Services.AddSingleton<Platforms.Android.Services.AndroidKioskStatusBar>();
+#else
+        builder.Services.AddSingleton<IKioskStatusProvider, UnsupportedKioskStatusProvider>();
+#endif
+        builder.Services.AddSingleton<IKioskStatusService, KioskStatusService>();
+
         // Quick-launch apps of the start page (#38): installed launcher apps, started kiosk-aware.
 #if ANDROID
         builder.Services.AddSingleton<IInstalledAppCatalog, Platforms.Android.Services.Apps.AndroidInstalledAppCatalog>();

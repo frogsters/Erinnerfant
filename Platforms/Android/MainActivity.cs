@@ -35,6 +35,7 @@ public class MainActivity : MauiAppCompatActivity
         // Draw behind transparent system bars and the display cutout; MAUI's safe area handling insets the content.
         EdgeToEdge.Enable(this);
         GetService<ISystemBarService>()?.Reapply();
+        GetService<Platforms.Android.Services.AndroidKioskStatusBar>()?.Attach(this);
 
         // A restored activity still carries its launch intent, which was handled before.
         if (savedInstanceState is null)
@@ -51,6 +52,33 @@ public class MainActivity : MauiAppCompatActivity
         // Wallpaper colors, font scale and contrast may have changed in the system settings meanwhile.
         GetService<IThemeService>()?.Refresh();
         GetService<IKioskService>()?.OnAppResumed();
+        GetService<IKioskStatusService>()?.Start();
+    }
+
+    /// <inheritdoc />
+    protected override void OnPause()
+    {
+        GetService<IKioskStatusService>()?.Stop();
+        base.OnPause();
+    }
+
+    /// <inheritdoc />
+    protected override void OnDestroy()
+    {
+        GetService<Platforms.Android.Services.AndroidKioskStatusBar>()?.Detach(this);
+        base.OnDestroy();
+    }
+
+    /// <inheritdoc />
+    public override void OnWindowFocusChanged(bool hasFocus)
+    {
+        base.OnWindowFocusChanged(hasFocus);
+
+        // The pinning confirmation is a system dialog; the app regains the focus once it is answered.
+        if (hasFocus)
+        {
+            GetService<IKioskStatusService>()?.Refresh();
+        }
     }
 
     /// <inheritdoc />

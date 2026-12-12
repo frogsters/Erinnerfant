@@ -214,6 +214,31 @@ public partial class StartupSafetyTests
         Assert.Equal(2, Regex.Matches(program, @"AddSingleton<ISystemBarService,").Count);
     }
 
+    [Theory]
+    [InlineData("KioskStatusService")]
+    [InlineData("AndroidKioskStatusProvider")]
+    public void KioskStatusServices_OnlyDependOnInterfacesAndTheClock(string type)
+    {
+        var source = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", $"{type}.cs"));
+        var parameters = Regex.IsMatch(source, $@"public {type}\(") ? ConstructorParameterTypes($"{type}.cs", type) : [];
+
+        Assert.All(parameters, parameter => Assert.Matches(NonUiDependency(), parameter));
+    }
+
+    [Fact]
+    public void KioskStatusBar_IsRegisteredForAndroidAndOtherPlatformsAndNotResolvedByTheApp()
+    {
+        var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+        var app = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "App.xaml.cs"));
+        var activity = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MainActivity.cs"));
+
+        Assert.Equal(2, Regex.Matches(program, @"AddSingleton<IKioskStatusProvider,").Count);
+        Assert.Single(Regex.Matches(program, @"AddSingleton<IKioskStatusService, KioskStatusService>"));
+        Assert.Single(Regex.Matches(program, @"AddSingleton<Platforms\.Android\.Services\.AndroidKioskStatusBar>"));
+        Assert.DoesNotContain("KioskStatus", app, StringComparison.Ordinal);
+        Assert.Contains("AndroidKioskStatusBar>()?.Attach(this)", activity, StringComparison.Ordinal);
+    }
+
     private static string[] ConstructorParameterTypes(string file, string type)
     {
         var source = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", file));

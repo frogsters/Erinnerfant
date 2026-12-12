@@ -50,6 +50,7 @@
     <Compile Include="..\..\Services\Theming\*.cs" Link="Linked\Services\Theming\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Settings\*.cs" Link="Linked\Services\Settings\%(Filename)%(Extension)" />
     <Compile Include="..\..\Resources\Icons.cs" Link="Linked\Resources\Icons.cs" />
+    <Compile Include="..\..\Controls\GameBoardLayout.cs" Link="Linked\Controls\GameBoardLayout.cs" />
     <Compile Include="..\..\Services\Speech\ITextToSpeechService.cs;..\..\Services\Speech\ISpeechToTextService.cs;..\..\ViewModels\VoiceInputStatus.cs;..\..\Services\Speech\SpeechRecognitionResult.cs" Link="Linked\Services\Speech\ITextToSpeechService.cs" />
   </ItemGroup>
 

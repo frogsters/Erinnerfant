@@ -86,17 +86,7 @@ public sealed class PuzzleBoardView : ContentView
     /// <inheritdoc />
     protected override Size MeasureOverride(double widthConstraint, double heightConstraint)
     {
-        var side = Math.Min(widthConstraint, heightConstraint);
-        if (double.IsInfinity(side))
-        {
-            side = double.IsInfinity(widthConstraint) ? heightConstraint : widthConstraint;
-        }
-
-        if (double.IsInfinity(side) || side <= 0)
-        {
-            side = 300;
-        }
-
+        var side = GameBoardLayout.FitSquare(widthConstraint, heightConstraint);
         base.MeasureOverride(side, side);
         return new Size(side, side);
     }

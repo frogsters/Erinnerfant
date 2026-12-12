@@ -6,8 +6,8 @@ using Microsoft.Maui.Controls.Shapes;
 namespace Erinnerfant.Controls;
 
 /// <summary>
-/// The card table of "Finde Hugo" (issue #28): up to 5×5 portrait cards that share the available width, so even the
-/// largest board fits a portrait phone. A face-up card shows the portrait and name, a face-down card the warm card back;
+/// The card table of "Finde Hugo" (issue #28): up to 5×5 portrait cards sized to the available width and height
+/// (issue #36), so every card stays in view without scrolling. A face-up card shows the portrait and name, a face-down card the warm card back;
 /// found cards get a green and missed cards a red frame with a mark, so the feedback never depends on color alone.
 /// Cards turn without animation, which keeps the board calm for reduced motion.
 /// </summary>
@@ -69,19 +69,14 @@ public sealed class FindHugoBoardView : ContentView
     /// <inheritdoc />
     protected override Size MeasureOverride(double widthConstraint, double heightConstraint)
     {
-        var width = double.IsInfinity(widthConstraint) || widthConstraint <= 0 ? 320 : widthConstraint;
-        var columns = Math.Max(1, Columns);
-        var rows = Math.Max(1, (int)Math.Ceiling((Cards?.Count ?? 0) / (double)columns));
-        var cardWidth = (width - ((columns - 1) * CardGap)) / columns;
-        var cardHeight = cardWidth * CardAspect;
+        var board = GameBoardLayout.FitCards(widthConstraint, heightConstraint, Columns, Cards?.Count ?? 0, CardGap, CardAspect);
         foreach (var view in _cardViews)
         {
-            view.Resize(cardWidth);
+            view.Resize(board.CardWidth);
         }
 
-        var height = (rows * cardHeight) + ((rows - 1) * CardGap);
-        base.MeasureOverride(width, height);
-        return new Size(width, height);
+        base.MeasureOverride(board.Width, board.Height);
+        return new Size(board.Width, board.Height);
     }
 
     private static void OnBoardChanged(BindableObject bindable, object? oldValue, object? newValue) =>

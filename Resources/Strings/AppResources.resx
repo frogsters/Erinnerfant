@@ -3103,6 +3103,7 @@
   </data>
   <data name="ContactPickerNotSelectedFormat" xml:space="preserve">
     <value>{0}, nicht ausgewählt. Antippen zum Hinzufügen.</value>
+  </data>
   <data name="DiceQuizSamplesTitle" xml:space="preserve">
     <value>Töne noch einmal anhören</value>
   </data>

@@ -84,6 +84,46 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Location text message sent in parallel to the call (issue #51) -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Emergency}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{x:Static strings:AppResources.EmergencySmsTitle}" />
+                    </Grid>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.EmergencySmsIntro}" />
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           Text="{Binding SmsStatusText}"
+                           IsVisible="{Binding IsSmsStatusCalm}" />
+                    <Label Style="{StaticResource ErrorLabel}"
+                           Text="{Binding SmsStatusText}"
+                           IsVisible="{Binding IsSmsPermissionMissing}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.EmergencySmsGrantButton}"
+                            Command="{Binding RequestSmsPermissionCommand}"
+                            IsVisible="{Binding IsSmsPermissionMissing}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.EmergencySmsRestrictedSettingsHint}"
+                           IsVisible="{Binding ShowSmsRestrictedSettingsHint}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.EmergencySmsOpenAppSettingsButton}"
+                            Command="{Binding OpenAppSettingsCommand}"
+                            IsVisible="{Binding IsSmsPermissionMissing}" />
+                    <Button Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.EmergencyTestSmsButton}"
+                            Command="{Binding SendTestSmsCommand}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding TestSmsResult}"
+                           IsVisible="{Binding HasTestSmsResult}"
+                           SemanticProperties.Description="{Binding TestSmsResult}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Button Text="{x:Static strings:AppResources.EmergencySaveButton}"
                     Command="{Binding SaveCommand}" />
 

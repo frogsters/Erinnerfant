@@ -11243,5 +11243,175 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("KioskStatusDescriptionFormat", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Standort-SMS.
+        /// </summary>
+        public static string EmergencySmsTitle {
+            get {
+                return ResourceManager.GetString("EmergencySmsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beim Hilferuf schickt Erinnerfant gleichzeitig zum Anruf eine SMS mit Google-Maps-Link zum Standort an den ersten Notfallkontakt..
+        /// </summary>
+        public static string EmergencySmsIntro {
+            get {
+                return ResourceManager.GetString("EmergencySmsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SMS-Berechtigung erteilt – der Standort-Link wird beim Notruf automatisch gesendet..
+        /// </summary>
+        public static string EmergencySmsStatusGranted {
+            get {
+                return ResourceManager.GetString("EmergencySmsStatusGranted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SMS-Berechtigung fehlt – ohne Freigabe wird beim Notruf keine Standort-SMS gesendet..
+        /// </summary>
+        public static string EmergencySmsStatusMissing {
+            get {
+                return ResourceManager.GetString("EmergencySmsStatusMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SMS wird auf diesem Gerät nicht unterstützt..
+        /// </summary>
+        public static string EmergencySmsStatusUnsupported {
+            get {
+                return ResourceManager.GetString("EmergencySmsStatusUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SMS-Berechtigung freigeben.
+        /// </summary>
+        public static string EmergencySmsGrantButton {
+            get {
+                return ResourceManager.GetString("EmergencySmsGrantButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Android hat die Freigabe blockiert. Bei direkt installierten Apps (Android 13 bis 16) so freischalten: App-Einstellungen öffnen → ⋮ (oben rechts) → „Eingeschränkte Einstellungen zulassen“ → Berechtigungen → SMS → Zulassen..
+        /// </summary>
+        public static string EmergencySmsRestrictedSettingsHint {
+            get {
+                return ResourceManager.GetString("EmergencySmsRestrictedSettingsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App-Einstellungen öffnen.
+        /// </summary>
+        public static string EmergencySmsOpenAppSettingsButton {
+            get {
+                return ResourceManager.GetString("EmergencySmsOpenAppSettingsButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die App-Einstellungen konnten nicht geöffnet werden..
+        /// </summary>
+        public static string EmergencySmsOpenAppSettingsFailed {
+            get {
+                return ResourceManager.GetString("EmergencySmsOpenAppSettingsFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Test-SMS mit Standort senden.
+        /// </summary>
+        public static string EmergencyTestSmsButton {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Test-SMS wird gesendet ….
+        /// </summary>
+        public static string EmergencyTestSmsSending {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsSending", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to [Test] Das ist eine Test-Nachricht von Erinnerfant, keine echte Hilfe-Anfrage..
+        /// </summary>
+        public static string EmergencyTestSmsMessage {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Test-SMS mit Google-Maps-Link an {0} gesendet..
+        /// </summary>
+        public static string EmergencyTestSmsSentWithLocationFormat {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsSentWithLocationFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Test-SMS ohne Standort an {0} gesendet (GPS nicht verfügbar)..
+        /// </summary>
+        public static string EmergencyTestSmsSentWithoutLocationFormat {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsSentWithoutLocationFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Android hat den Versand noch nicht bestätigt – bitte am Handy des Notfallkontakts nachsehen..
+        /// </summary>
+        public static string EmergencyTestSmsUnconfirmed {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsUnconfirmed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to SMS-Berechtigung fehlt – bitte zuerst „SMS-Berechtigung freigeben“ tippen..
+        /// </summary>
+        public static string EmergencyTestSmsPermissionMissing {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsPermissionMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Versand fehlgeschlagen: kein Mobilfunknetz oder Flugmodus aktiv..
+        /// </summary>
+        public static string EmergencyTestSmsNoService {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsNoService", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Versand fehlgeschlagen. Bitte SIM-Karte und Mobilfunkvertrag prüfen..
+        /// </summary>
+        public static string EmergencyTestSmsFailed {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Versand fehlgeschlagen (Android-Fehlercode {0}). Bitte SIM-Karte und Mobilfunkvertrag prüfen..
+        /// </summary>
+        public static string EmergencyTestSmsFailedWithCodeFormat {
+            get {
+                return ResourceManager.GetString("EmergencyTestSmsFailedWithCodeFormat", resourceCulture);
+            }
+        }
 }
 }

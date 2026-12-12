@@ -25,4 +25,8 @@ public static class EmergencySmsText
             ? string.Format(CultureInfo.CurrentCulture, AppResources.EmergencySmsWithoutLocationFormat, message)
             : string.Format(CultureInfo.CurrentCulture, AppResources.EmergencySmsWithLocationFormat, message, CreateMapsLink(location));
     }
+
+    /// <summary>Gets the text of the clearly marked test message sent from the emergency settings (issue #51).</summary>
+    /// <param name="location">The position, or <c>null</c> if none could be determined.</param>
+    public static string CreateTest(EmergencyLocation? location) => Create(AppResources.EmergencyTestSmsMessage, location);
 }

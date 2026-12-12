@@ -3770,4 +3770,61 @@
   <data name="KioskStatusDescriptionFormat" xml:space="preserve">
     <value>Statusleiste: {0}</value>
   </data>
+  <data name="EmergencySmsTitle" xml:space="preserve">
+    <value>Standort-SMS</value>
+  </data>
+  <data name="EmergencySmsIntro" xml:space="preserve">
+    <value>Beim Hilferuf schickt Erinnerfant gleichzeitig zum Anruf eine SMS mit Google-Maps-Link zum Standort an den ersten Notfallkontakt.</value>
+  </data>
+  <data name="EmergencySmsStatusGranted" xml:space="preserve">
+    <value>SMS-Berechtigung erteilt – der Standort-Link wird beim Notruf automatisch gesendet.</value>
+  </data>
+  <data name="EmergencySmsStatusMissing" xml:space="preserve">
+    <value>SMS-Berechtigung fehlt – ohne Freigabe wird beim Notruf keine Standort-SMS gesendet.</value>
+  </data>
+  <data name="EmergencySmsStatusUnsupported" xml:space="preserve">
+    <value>SMS wird auf diesem Gerät nicht unterstützt.</value>
+  </data>
+  <data name="EmergencySmsGrantButton" xml:space="preserve">
+    <value>SMS-Berechtigung freigeben</value>
+  </data>
+  <data name="EmergencySmsRestrictedSettingsHint" xml:space="preserve">
+    <value>Android hat die Freigabe blockiert. Bei direkt installierten Apps (Android 13 bis 16) so freischalten: App-Einstellungen öffnen → ⋮ (oben rechts) → „Eingeschränkte Einstellungen zulassen“ → Berechtigungen → SMS → Zulassen.</value>
+  </data>
+  <data name="EmergencySmsOpenAppSettingsButton" xml:space="preserve">
+    <value>App-Einstellungen öffnen</value>
+  </data>
+  <data name="EmergencySmsOpenAppSettingsFailed" xml:space="preserve">
+    <value>Die App-Einstellungen konnten nicht geöffnet werden.</value>
+  </data>
+  <data name="EmergencyTestSmsButton" xml:space="preserve">
+    <value>Test-SMS mit Standort senden</value>
+  </data>
+  <data name="EmergencyTestSmsSending" xml:space="preserve">
+    <value>Test-SMS wird gesendet …</value>
+  </data>
+  <data name="EmergencyTestSmsMessage" xml:space="preserve">
+    <value>[Test] Das ist eine Test-Nachricht von Erinnerfant, keine echte Hilfe-Anfrage.</value>
+  </data>
+  <data name="EmergencyTestSmsSentWithLocationFormat" xml:space="preserve">
+    <value>Test-SMS mit Google-Maps-Link an {0} gesendet.</value>
+  </data>
+  <data name="EmergencyTestSmsSentWithoutLocationFormat" xml:space="preserve">
+    <value>Test-SMS ohne Standort an {0} gesendet (GPS nicht verfügbar).</value>
+  </data>
+  <data name="EmergencyTestSmsUnconfirmed" xml:space="preserve">
+    <value>Android hat den Versand noch nicht bestätigt – bitte am Handy des Notfallkontakts nachsehen.</value>
+  </data>
+  <data name="EmergencyTestSmsPermissionMissing" xml:space="preserve">
+    <value>SMS-Berechtigung fehlt – bitte zuerst „SMS-Berechtigung freigeben“ tippen.</value>
+  </data>
+  <data name="EmergencyTestSmsNoService" xml:space="preserve">
+    <value>Versand fehlgeschlagen: kein Mobilfunknetz oder Flugmodus aktiv.</value>
+  </data>
+  <data name="EmergencyTestSmsFailed" xml:space="preserve">
+    <value>Versand fehlgeschlagen. Bitte SIM-Karte und Mobilfunkvertrag prüfen.</value>
+  </data>
+  <data name="EmergencyTestSmsFailedWithCodeFormat" xml:space="preserve">
+    <value>Versand fehlgeschlagen (Android-Fehlercode {0}). Bitte SIM-Karte und Mobilfunkvertrag prüfen.</value>
+  </data>
 </root>

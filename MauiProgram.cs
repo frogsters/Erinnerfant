@@ -221,6 +221,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IPhoneCallLauncher>(services => services.GetRequiredService<IEmergencyDialer>());
         builder.Services.AddSingleton<IEmergencyAlertDispatcher, EmergencyAlertDispatcher>();
         builder.Services.AddSingleton<IEmergencyHelpService, EmergencyHelpService>();
+        builder.Services.AddSingleton<IAppSettingsLauncher, MauiAppSettingsLauncher>();
 
         // The shared read-only data pool of the diary and future quizzes; new sources are added here only.
         builder.Services.AddSingleton<IDataPoolSource, EventDataPoolSource>();

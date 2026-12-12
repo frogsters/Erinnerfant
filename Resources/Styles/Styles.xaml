@@ -335,6 +335,33 @@
     </Style>
 
     <!-- Compact game page chrome and footer (issue #36): tight margins, buttons stay at least 48 dp tall. -->
+    <!-- Compact two-column tiles of the games menu and of "Wer spielt?", sized for phones of about 360 to 412 dp. -->
+    <Style x:Key="TwoColumnTileGrid" TargetType="Grid">
+        <Setter Property="ColumnDefinitions" Value="*,*" />
+        <Setter Property="ColumnSpacing" Value="{DynamicResource SpacingSM}" />
+        <Setter Property="RowSpacing" Value="{DynamicResource SpacingSM}" />
+    </Style>
+
+    <Style x:Key="CompactTileTitleLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
+    </Style>
+
+    <Style x:Key="CompactTileButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource GameButtonMinHeight}" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
+    <Style x:Key="CompactTileSecondaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource GameButtonMinHeight}" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="CornerRadius" Value="14" />
+    </Style>
+
     <Style x:Key="GamePageGrid" TargetType="Grid">
         <Setter Property="Padding" Value="{DynamicResource GamePagePadding}" />
         <Setter Property="RowSpacing" Value="{DynamicResource SpacingS}" />

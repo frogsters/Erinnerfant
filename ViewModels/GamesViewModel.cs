@@ -17,6 +17,9 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public sealed partial class GamesViewModel : ViewModelBase
 {
+    /// <summary>The number of game tiles side by side in one row of the menu.</summary>
+    public const int TileColumns = 2;
+
     private readonly IAdaptiveEngine _adaptive;
     private readonly IScoringEngine _scoring;
     private readonly IGameSessionRepository _sessions;
@@ -51,7 +54,9 @@ public sealed partial class GamesViewModel : ViewModelBase
         _dialogs = dialogs;
         foreach (var definition in QuizCatalog.All)
         {
-            Tiles.Add(CreateTile(definition.QuizType));
+            var tile = CreateTile(definition.QuizType);
+            tile.PlaceInGrid(Tiles.Count, TileColumns);
+            Tiles.Add(tile);
         }
     }
 

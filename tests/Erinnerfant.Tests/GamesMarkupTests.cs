@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Erinnerfant.Services.Quiz;
 
 namespace Erinnerfant.Tests;
 
@@ -125,6 +126,64 @@ public class GamesMarkupTests
         Assert.Equal("{Binding LeaveCommand}", (string?)behavior.Attribute("Command"));
         Assert.Contains("protected override bool OnBackButtonPressed()", codeBehind, StringComparison.Ordinal);
         Assert.Contains("LeaveCommand.Execute(null)", codeBehind, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void GamesPage_LaysTheGameTilesOutTwoPerRow()
+    {
+        var elements = Content("GamesPage.xaml").DescendantsAndSelf().ToList();
+        var grid = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "GameTiles");
+        var tile = grid.Descendants().First(e => e.Name.LocalName == "Border");
+        var rows = ((string?)grid.Attribute("RowDefinitions"))!.Split(',').Length;
+
+        Assert.Equal("Grid", grid.Name.LocalName);
+        Assert.Equal("{StaticResource TwoColumnTileGrid}", (string?)grid.Attribute("Style"));
+        Assert.Equal("{Binding Tiles}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
+        Assert.Equal("{Binding GridRow}", (string?)tile.Attribute("Grid.Row"));
+        Assert.Equal("{Binding GridColumn}", (string?)tile.Attribute("Grid.Column"));
+        Assert.True(rows * 2 >= QuizCatalog.All.Count);
+        Assert.Contains(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Title}");
+        Assert.Contains(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding LevelText}");
+        Assert.Contains(tile.Descendants(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding PlayCommand}");
+    }
+
+    [Fact]
+    public void TwoColumnTileGrid_PutsTwoTilesSideBySide()
+    {
+        var setters = XamlStyles.Find("TwoColumnTileGrid").Elements()
+            .ToDictionary(e => (string)e.Attribute("Property")!, e => (string?)e.Attribute("Value"));
+
+        Assert.Equal("*,*", setters["ColumnDefinitions"]);
+    }
+
+    [Fact]
+    public void CompactTileButtons_KeepTheMinimumTouchTarget()
+    {
+        foreach (var key in new[] { "CompactTileButton", "CompactTileSecondaryButton" })
+        {
+            var setters = XamlStyles.Find(key).Elements()
+                .ToDictionary(e => (string)e.Attribute("Property")!, e => (string?)e.Attribute("Value"));
+
+            Assert.Equal("{StaticResource GameButtonMinHeight}", setters["MinimumHeightRequest"]);
+        }
+    }
+
+    [Fact]
+    public void PlayerPicker_ShowsMainUserAndGuestSideBySide()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls", "PlayerPickerView.xaml")).Root!;
+        var grid = Assert.Single(root.Descendants(), e => (string?)e.Attribute(X + "Name") == "PlayerTiles");
+        var tiles = grid.Elements().Where(e => e.Name.LocalName == "Border").ToList();
+
+        Assert.Equal("{StaticResource TwoColumnTileGrid}", (string?)grid.Attribute("Style"));
+        Assert.Equal(2, tiles.Count);
+        Assert.Null(tiles[0].Attribute("Grid.Column"));
+        Assert.Equal("1", (string?)tiles[1].Attribute("Grid.Column"));
+        Assert.Equal("{Binding ChooseMainUserCommand}", (string?)tiles[0].Descendants().Single(e => e.Name.LocalName == "TapGestureRecognizer").Attribute("Command"));
+        Assert.Equal("{Binding ChooseGuestCommand}", (string?)tiles[1].Descendants().Single(e => e.Name.LocalName == "TapGestureRecognizer").Attribute("Command"));
+        Assert.Contains(tiles[0].Descendants(), e => (string?)e.Attribute("Text") == "{Binding MainUserName}");
+        Assert.Contains(tiles[1].Descendants(), e => (string?)e.Attribute("Text") == "{Binding GuestName}");
+        Assert.All(tiles, t => Assert.Equal("{StaticResource SettingsTileMinHeight}", (string?)t.Attribute("MinimumHeightRequest")));
     }
 
     private static XElement Content(string page) =>

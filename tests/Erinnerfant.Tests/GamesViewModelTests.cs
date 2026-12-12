@@ -39,6 +39,15 @@ public sealed class GamesViewModelTests : IAsyncDisposable
     }
 
     [Fact]
+    public void Tiles_FillTwoColumnsRowByRow()
+    {
+        var vm = CreateGames();
+
+        Assert.Equal(2, GamesViewModel.TileColumns);
+        Assert.Equal([(0, 0), (0, 1), (1, 0)], vm.Tiles.Select(t => (t.GridRow, t.GridColumn)));
+    }
+
+    [Fact]
     public async Task Play_OpensThePuzzleAtTheAdaptiveLevel()
     {
         var vm = CreateGames();

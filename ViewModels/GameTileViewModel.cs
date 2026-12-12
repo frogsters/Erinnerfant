@@ -55,6 +55,12 @@ public sealed partial class GameTileViewModel : ObservableObject
     /// <summary>Gets one short line on what the game is about.</summary>
     public string Subtitle { get; }
 
+    /// <summary>Gets the row of the tile in the two-column grid of the games menu.</summary>
+    public int GridRow { get; private set; }
+
+    /// <summary>Gets the column of the tile in the two-column grid of the games menu.</summary>
+    public int GridColumn { get; private set; }
+
     /// <summary>Gets the level the adaptive engine suggests.</summary>
     public string LevelText => string.Format(CultureInfo.CurrentCulture, AppResources.GamesRecommendedLevelFormat, RecommendedLevel);
 
@@ -68,6 +74,17 @@ public sealed partial class GameTileViewModel : ObservableObject
 
     /// <summary>Gets the text screen readers read for the tile.</summary>
     public string AccessibleText => string.Join(". ", Title, Subtitle, LevelText, PersonalBestText);
+
+    /// <summary>Places the tile in a grid that fills the rows from left to right.</summary>
+    /// <param name="index">The position of the tile in the menu.</param>
+    /// <param name="columns">The number of tiles per row.</param>
+    internal void PlaceInGrid(int index, int columns)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(index);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(columns);
+        GridRow = index / columns;
+        GridColumn = index % columns;
+    }
 
     /// <summary>Plays at the adaptive level.</summary>
     [RelayCommand]

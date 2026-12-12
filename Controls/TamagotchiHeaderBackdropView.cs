@@ -117,8 +117,11 @@ public sealed class TamagotchiHeaderBackdropView : GraphicsView
                 EndPoint = new Point(0, 1),
                 GradientStops = [new PaintGradientStop(0f, view.SkyTopColor), new PaintGradientStop(1f, view.SkyBottomColor)]
             };
+            // Android keeps a gradient shader on the paint until the state is restored, which would hide everything drawn after the sky.
+            canvas.SaveState();
             canvas.SetFillPaint(sky, bounds);
             canvas.FillRectangle(bounds);
+            canvas.RestoreState();
 
             DrawMoodHint(canvas, bounds, view.Mood);
 
@@ -131,6 +134,10 @@ public sealed class TamagotchiHeaderBackdropView : GraphicsView
             if (!isDesert)
             {
                 DrawGrass(canvas, bounds, back);
+            }
+            else
+            {
+                DrawDesertDetails(canvas, bounds, back);
             }
         }
 
@@ -183,6 +190,32 @@ public sealed class TamagotchiHeaderBackdropView : GraphicsView
             path.Close();
             canvas.FillColor = color;
             canvas.FillPath(path);
+        }
+
+        private static void DrawDesertDetails(ICanvas canvas, RectF bounds, Color color)
+        {
+            canvas.StrokeColor = color;
+            canvas.StrokeSize = 1.5f;
+            canvas.StrokeLineCap = LineCap.Round;
+
+            // Gentle sand ripples along the front dune.
+            for (var x = bounds.Left + 24; x < bounds.Right - 20; x += 70)
+            {
+                var y = bounds.Bottom - 7;
+                canvas.DrawArc(x, y - 3, 22, 6, 200, 340, clockwise: false, closed: false);
+            }
+
+            // Two small, calm cactus silhouettes on the lower dune edge.
+            foreach (var share in new[] { 0.18f, 0.88f })
+            {
+                var x = bounds.Left + (bounds.Width * share);
+                var y = bounds.Bottom - 4;
+                canvas.DrawLine(x, y, x, y - 12);
+                canvas.DrawLine(x, y - 6, x - 4, y - 6);
+                canvas.DrawLine(x - 4, y - 6, x - 4, y - 10);
+                canvas.DrawLine(x, y - 8, x + 4, y - 8);
+                canvas.DrawLine(x + 4, y - 8, x + 4, y - 11);
+            }
         }
 
         private static void DrawGrass(ICanvas canvas, RectF bounds, Color color)

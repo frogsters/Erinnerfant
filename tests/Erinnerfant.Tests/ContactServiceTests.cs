@@ -14,7 +14,7 @@ public sealed class ContactServiceTests : IAsyncLifetime
 
     public ContactServiceTests()
     {
-        _service = new ContactService(_db.Contacts, _time, NullLogger<ContactService>.Instance);
+        _service = new ContactService(_db.Contacts, new ContactCacheService(_db.Contacts, _time, NullLogger<ContactCacheService>.Instance), _time, NullLogger<ContactService>.Instance);
     }
 
     public Task InitializeAsync() => Task.CompletedTask;

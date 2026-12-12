@@ -198,6 +198,7 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<IContactCallTracker, ContactCallTracker>();
         builder.Services.AddSingleton<IContactReminderService, ContactReminderService>();
+        builder.Services.AddSingleton<IContactCacheService, ContactCacheService>();
         builder.Services.AddSingleton<IContactService, ContactService>();
         builder.Services.AddSingleton<IContactSyncService, ContactSyncService>();
         builder.Services.AddSingleton<ICallLogService, CallLogService>();
@@ -298,6 +299,15 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDeviceGalleryPhotoReader, UnsupportedDeviceGalleryPhotoReader>();
         builder.Services.AddSingleton<IGalleryPermissionService, UnsupportedGalleryPermissionService>();
 #endif
+        builder.Services.AddSingleton(new ThumbnailOptions(Path.Combine(FileSystem.CacheDirectory, ThumbnailOptions.DefaultFolderName)));
+        builder.Services.AddSingleton<IPhotoThumbnailRepository, PhotoThumbnailRepository>();
+#if ANDROID
+        builder.Services.AddSingleton<IThumbnailGenerator, Platforms.Android.Services.Photos.AndroidThumbnailGenerator>();
+#else
+        builder.Services.AddSingleton<IThumbnailGenerator, UnsupportedThumbnailGenerator>();
+#endif
+        builder.Services.AddSingleton<IPhotoThumbnailService, PhotoThumbnailService>();
+        builder.Services.AddSingleton<IDiaryPhotoReader, DiaryPhotoReader>();
         builder.Services.AddSingleton<IUserPhotoPoolService, UserPhotoPoolService>();
         builder.Services.AddSingleton<IPuzzlePhotoCandidateProvider, UserPhotoPoolPuzzleProvider>();
         builder.Services.AddSingleton<IPuzzlePhotoSource, PuzzlePhotoSource>();
@@ -392,6 +402,7 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardTamagotchiViewModel>();
         builder.Services.AddTransient<DashboardEngagementViewModel>();
         builder.Services.AddTransient<DiaryTimelineViewModel>();
+        builder.Services.AddTransient<DiaryCallAccessViewModel>();
         builder.Services.AddTransient<CardFeedViewModel>();
         builder.Services.AddTransient<DiaryViewModel>();
         builder.Services.AddTransient<DiaryWidgetViewModel>();
@@ -415,7 +426,6 @@ public static class MauiProgram
         builder.Services.AddTransient<PersonEditViewModel>();
         builder.Services.AddTransient<EmergencySettingsViewModel>();
         builder.Services.AddTransient<FeatureSettingsViewModel>();
-        builder.Services.AddTransient<CallLogViewModel>();
         builder.Services.AddTransient<CallNoteViewModel>();
         builder.Services.AddTransient<PlacesViewModel>();
         builder.Services.AddTransient<PlaceEditViewModel>();
@@ -461,7 +471,6 @@ public static class MauiProgram
         builder.Services.AddTransient<PersonEditPage>();
         builder.Services.AddTransient<EmergencySettingsPage>();
         builder.Services.AddTransient<FeatureSettingsPage>();
-        builder.Services.AddTransient<CallLogPage>();
         builder.Services.AddTransient<CallNotePage>();
         builder.Services.AddTransient<PlacesPage>();
         builder.Services.AddTransient<PlaceEditPage>();

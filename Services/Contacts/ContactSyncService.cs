@@ -16,6 +16,7 @@ namespace Erinnerfant.Services.Contacts;
 /// </remarks>
 public sealed class ContactSyncService : IContactSyncService
 {
+    private readonly IContactCacheService _cache;
     private readonly IDeviceContactReader _reader;
     private readonly IContactRepository _contacts;
     private readonly IContactCallTracker _contactCalls;
@@ -32,9 +33,11 @@ public sealed class ContactSyncService : IContactSyncService
         IContactCallTracker contactCalls,
         IFeatureFlagService features,
         TimeProvider timeProvider,
+        IContactCacheService cache,
         ILogger<ContactSyncService> logger)
     {
         _reader = reader;
+        _cache = cache;
         _contacts = contacts;
         _contactCalls = contactCalls;
         _features = features;
@@ -151,6 +154,7 @@ public sealed class ContactSyncService : IContactSyncService
         }
 
         await _contacts.ApplySyncAsync(upserts, deactivated);
+        _cache.Invalidate();
         return new ContactSyncResult(ContactSyncStatus.Completed, added, updated, deactivated.Count, reactivated);
     }
 

@@ -6,6 +6,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
+using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Theming;
@@ -27,6 +28,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     public const int DefaultContactGridColumns = 4;
 
     private readonly IContactService _contacts;
+    private readonly IContactCacheService _contactCache;
     private readonly IFeatureFlagService _features;
     private readonly IPhoneCallLauncher _phone;
     private readonly INavigationService _navigation;
@@ -43,6 +45,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     /// </summary>
     public DashboardContactsViewModel(
         IContactService contacts,
+        IContactCacheService contactCache,
         IFeatureFlagService features,
         IPhoneCallLauncher phone,
         INavigationService navigation,
@@ -55,6 +58,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         : base(logger)
     {
         _contacts = contacts;
+        _contactCache = contactCache;
         _features = features;
         _phone = phone;
         _navigation = navigation;
@@ -143,7 +147,8 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     /// <summary>
     /// Loads the contacts; the section stays hidden while the contacts feature is off or no contact exists. The page reloads
     /// on every appearance, so the shown contacts and rows are only updated where something changed (issue #54): unchanged
-    /// tiles keep their instances and are not rebuilt.
+    /// tiles keep their instances and are not rebuilt. Cached contacts are shown at once and refreshed in the background
+    /// (issue #55), which only updates the section if anything changed.
     /// </summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
@@ -155,11 +160,41 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             return;
         }
 
+        var cached = _contactCache.Current;
+        ShowContacts((cached ?? await _contactCache.GetAsync()).Contacts);
+        if (cached is not null && !_contactCache.IsFresh)
+        {
+            BackgroundRefresh = RefreshInBackgroundAsync();
+        }
+    });
+
+    /// <summary>Gets the background refresh started by the last load, if any; awaited by tests.</summary>
+    internal Task? BackgroundRefresh { get; private set; }
+
+    private async Task RefreshInBackgroundAsync()
+    {
+        try
+        {
+            var refresh = await _contactCache.RefreshAsync();
+            if (refresh.Changed)
+            {
+                _dispatcher.Post(() => ShowContacts(refresh.Snapshot.Contacts));
+            }
+        }
+        catch (Exception ex)
+        {
+            // The cached contacts stay visible; the next load tries again.
+            Logger.LogWarning(ex, "Refreshing the start page contacts failed");
+        }
+    }
+
+    private void ShowContacts(IReadOnlyList<SocialContact> stored)
+    {
         var settings = _widgets.Current;
         var now = _time.GetUtcNow();
-        var callLogAvailable = _features.IsEnabled(FeatureNames.CallLog);
+        var callLogAvailable = _features.IsEnabled(FeatureNames.CallLog) && _features.IsEnabled(FeatureNames.Diary);
         var candidates = new List<ContactAvatarViewModel>();
-        foreach (var contact in Select(await _contacts.GetContactsAsync(), settings.SelectedContactIds))
+        foreach (var contact in Select(stored, settings.SelectedContactIds))
         {
             var id = contact.Id;
             var actions = new List<(string, string, Func<Task>)>
@@ -168,7 +203,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             };
             if (callLogAvailable)
             {
-                actions.Add((AppResources.MenuActionRecentCalls, Icons.History, () => _navigation.GoToAsync(Routes.CallLog)));
+                actions.Add((AppResources.MenuActionRecentCalls, Icons.History, () => _navigation.GoToAsync(DiaryFilters.CreateLocation(DiaryFilter.Calls))));
             }
 
             var lastCall = ContactPresentation.GetLastCallText(contact.LastCalledAtUtc, now, _time.LocalTimeZone);
@@ -178,7 +213,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         Layout = settings.ContactsLayout;
         Show(DashboardCollectionReconciler.KeepUnchanged(Contacts, candidates, (shown, fresh) => shown.ShowsSameAs(fresh)));
         IsAvailable = Contacts.Count > 0;
-    });
+    }
 
     private void Show(IReadOnlyList<ContactAvatarViewModel> contacts)
     {

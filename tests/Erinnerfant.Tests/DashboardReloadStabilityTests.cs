@@ -422,8 +422,11 @@ public sealed class DashboardReloadStabilityTests
     private static Task PublishAsync(CardService cards, string title) =>
         cards.PublishAsync(new ProactiveCard { CardType = ProactiveCardType.General, Title = title, ShortText = title });
 
-    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts) =>
-        new(new DashboardViewModelTests.StubContactService(contacts, "1"), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, _settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts)
+    {
+        var service = new DashboardViewModelTests.StubContactService(contacts, "1");
+        return new(service, new PassThroughContactCache(service), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, _settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+    }
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places) =>
         new(new DashboardViewModelTests.StubPlaceService(places), _features, new DashboardViewModelTests.StubMapLauncher(), _menus, new FakeDashboardWidgetSettingsService(), NullLogger<DashboardPlacesViewModel>.Instance);

@@ -68,8 +68,6 @@ public static class Routes
     /// <summary>Sub-page of the settings switching feature packages and individual features (admin tier).</summary>
     public const string FeatureSettings = "FeatureSettingsPage";
 
-    /// <summary>Recent phone calls and manual call entry.</summary>
-    public const string CallLog = "CallLogPage";
 
     /// <summary>Sub-page capturing what a phone call was about.</summary>
     public const string CallNote = "CallNotePage";

@@ -140,7 +140,7 @@ public class Issue37Tests
     {
         Assert.Equal(Routes.Games, EngagementTexts.CreateInvitation(EngagementActivity.ContinueGame, Nothing).Route);
         Assert.Equal(Routes.Lists, EngagementTexts.CreateInvitation(EngagementActivity.OpenList, Nothing with { OpenListTitle = "Apotheke" }).Route);
-        Assert.Equal(Routes.CallLog, EngagementTexts.CreateInvitation(EngagementActivity.CallSomeone, Nothing).Route);
+        Assert.Equal(Erinnerfant.Services.Diary.DiaryFilters.CreateLocation(Erinnerfant.Services.Diary.DiaryFilter.Calls), EngagementTexts.CreateInvitation(EngagementActivity.CallSomeone, Nothing).Route);
         Assert.Null(EngagementTexts.CreateInvitation(EngagementActivity.Walk, Nothing).Route);
         Assert.Contains("Apotheke", EngagementTexts.CreateInvitation(EngagementActivity.OpenList, Nothing with { OpenListTitle = "Apotheke" }).Text);
     }

@@ -18,4 +18,18 @@ public static class DashboardResources
         dictionary[DashboardColorKeys.WaveOpacity] = colors.WaveOpacity;
         return dictionary;
     }
+
+    /// <summary>Creates the resources of the diary entry tints (issue #55).</summary>
+    public static ResourceDictionary Create(DiaryColors colors)
+    {
+        ArgumentNullException.ThrowIfNull(colors);
+
+        var dictionary = new ResourceDictionary();
+        foreach (var (key, color) in colors.ToResources())
+        {
+            dictionary[key] = PaletteResources.ToColor(color);
+        }
+
+        return dictionary;
+    }
 }

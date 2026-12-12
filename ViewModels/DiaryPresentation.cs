@@ -3,6 +3,7 @@ using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.DataPool;
+using Erinnerfant.Services.Diary;
 
 namespace Erinnerfant.ViewModels;
 
@@ -25,6 +26,21 @@ public static class DiaryPresentation
     /// <summary>Gets the full date line below the headline, e.g. "Freitag, 11. Dezember 2026".</summary>
     public static string GetDateText(DateOnly day) => day.ToDateTime(TimeOnly.MinValue).ToString(AppResources.MainDateFormat);
 
+    /// <summary>Gets the title of a photo tile, e.g. "Vormittag · Freitag, 11. Dezember".</summary>
+    /// <param name="day">The day of the photos.</param>
+    /// <param name="part">The part of the day, or <c>null</c> for the whole day.</param>
+    public static string GetPhotoTileTitle(DateOnly day, DiaryDayPart? part)
+    {
+        var date = day.ToDateTime(TimeOnly.MinValue);
+        return part switch
+        {
+            DiaryDayPart.Morning => string.Format(AppResources.DiaryPhotoTilePartFormat, AppResources.DiaryPhotoTileMorning, date),
+            DiaryDayPart.Afternoon => string.Format(AppResources.DiaryPhotoTilePartFormat, AppResources.DiaryPhotoTileAfternoon, date),
+            DiaryDayPart.Evening => string.Format(AppResources.DiaryPhotoTilePartFormat, AppResources.DiaryPhotoTileEvening, date),
+            _ => string.Format(AppResources.DiaryPhotoTileDayFormat, date)
+        };
+    }
+
     /// <summary>Creates the timeline line of a data pool entry.</summary>
     public static DiaryEntryViewModel CreateEntry(DataPoolEntry entry)
     {
@@ -35,7 +51,7 @@ public static class DiaryPresentation
         var spokenTime = entry.HasTimeOfDay ? string.Format(AppResources.DiaryTimeSpokenFormat, entry.LocalTime) : null;
         var accessible = string.Join(", ", new[] { spokenTime, text, detail }.Where(part => !string.IsNullOrEmpty(part)));
 
-        return new DiaryEntryViewModel(timeText, GetGlyph(entry), text, detail ?? string.Empty, accessible);
+        return new DiaryEntryViewModel(DiaryFilters.GetKind(entry), timeText, GetGlyph(entry), text, detail ?? string.Empty, accessible);
     }
 
     private static (string Text, string? Detail) GetTexts(DataPoolEntry entry) => entry.Kind switch

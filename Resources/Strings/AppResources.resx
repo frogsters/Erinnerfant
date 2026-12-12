@@ -3902,4 +3902,97 @@
   <data name="EmergencyTestSmsFailedWithCodeFormat" xml:space="preserve">
     <value>Versand fehlgeschlagen (Android-Fehlercode {0}). Bitte SIM-Karte und Mobilfunkvertrag prüfen.</value>
   </data>
+  <data name="DiaryFilterAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="DiaryFilterCalls" xml:space="preserve">
+    <value>Telefonate</value>
+  </data>
+  <data name="DiaryFilterTrips" xml:space="preserve">
+    <value>Fahrten</value>
+  </data>
+  <data name="DiaryFilterNotes" xml:space="preserve">
+    <value>Notizen</value>
+  </data>
+  <data name="DiaryFilterPhotos" xml:space="preserve">
+    <value>Fotos</value>
+  </data>
+  <data name="DiaryFiltersDescription" xml:space="preserve">
+    <value>Filter des Tagebuchs</value>
+  </data>
+  <data name="DiaryTripFromToFormat" xml:space="preserve">
+    <value>Von {0} nach {1}</value>
+  </data>
+  <data name="DiaryDetailStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="DiaryDetailDestination" xml:space="preserve">
+    <value>Ziel</value>
+  </data>
+  <data name="DiaryDetailTime" xml:space="preserve">
+    <value>Zeit</value>
+  </data>
+  <data name="DiaryDetailDuration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
+  <data name="DiaryDetailNote" xml:space="preserve">
+    <value>Notiz</value>
+  </data>
+  <data name="DiaryTimeRangeFormat" xml:space="preserve">
+    <value>{0:HH:mm} bis {1:HH:mm} Uhr</value>
+  </data>
+  <data name="DiaryNoteAttachedDescription" xml:space="preserve">
+    <value>mit Notiz</value>
+  </data>
+  <data name="DiaryExpandHint" xml:space="preserve">
+    <value>Antippen zeigt Details</value>
+  </data>
+  <data name="DiaryCallBackButton" xml:space="preserve">
+    <value>Zurückrufen</value>
+  </data>
+  <data name="DiaryCallBackNoNumber" xml:space="preserve">
+    <value>Für diesen Anruf ist keine Telefonnummer gespeichert.</value>
+  </data>
+  <data name="DiaryCallBackFailed" xml:space="preserve">
+    <value>Der Anruf konnte nicht gestartet werden. Bitte noch einmal versuchen.</value>
+  </data>
+  <data name="DiaryPhotoTileDayFormat" xml:space="preserve">
+    <value>Fotos vom {0:dddd, d. MMMM}</value>
+  </data>
+  <data name="DiaryPhotoTilePartFormat" xml:space="preserve">
+    <value>{0} · {1:dddd, d. MMMM}</value>
+  </data>
+  <data name="DiaryPhotoTileMorning" xml:space="preserve">
+    <value>Vormittag</value>
+  </data>
+  <data name="DiaryPhotoTileAfternoon" xml:space="preserve">
+    <value>Nachmittag</value>
+  </data>
+  <data name="DiaryPhotoTileEvening" xml:space="preserve">
+    <value>Abend</value>
+  </data>
+  <data name="DiaryPhotoCountOne" xml:space="preserve">
+    <value>1 Foto</value>
+  </data>
+  <data name="DiaryPhotoCountFormat" xml:space="preserve">
+    <value>{0} Fotos</value>
+  </data>
+  <data name="DiaryMorePhotosFormat" xml:space="preserve">
+    <value>Mehr: +{0} weitere Fotos</value>
+  </data>
+  <data name="DiaryPhotosEmptyWeek" xml:space="preserve">
+    <value>In den letzten sieben Tagen gibt es keine Fotos.</value>
+  </data>
+  <data name="DiaryEmptyFilter" xml:space="preserve">
+    <value>An diesem Tag gibt es hier keine Einträge.</value>
+  </data>
+  <data name="DiaryPhotoOpenDescription" xml:space="preserve">
+    <value>Foto in voller Größe öffnen</value>
+  </data>
+  <data name="DiaryPhotoViewerClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="DiaryCallAccessTitle" xml:space="preserve">
+    <value>Anrufe im Tagebuch</value>
+  </data>
 </root>

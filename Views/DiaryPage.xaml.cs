@@ -37,5 +37,18 @@ public partial class DiaryPage : ContentPage, IQueryAttributable
         base.OnDisappearing();
     }
 
+    /// <inheritdoc />
+    protected override bool OnBackButtonPressed()
+    {
+        // The back button first closes the fullscreen photo view.
+        if (_viewModel.Timeline.Viewer.IsOpen)
+        {
+            _viewModel.Timeline.Viewer.CloseCommand.Execute(null);
+            return true;
+        }
+
+        return base.OnBackButtonPressed();
+    }
+
     private void OnScrolled(object? sender, ScrolledEventArgs e) => _viewModel.Cards.NotifyScrolled();
 }

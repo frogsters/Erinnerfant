@@ -11638,5 +11638,284 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("EmergencyTestSmsFailedWithCodeFormat", resourceCulture);
             }
         }
-}
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alle.
+        /// </summary>
+        public static string DiaryFilterAll {
+            get {
+                return ResourceManager.GetString("DiaryFilterAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonate.
+        /// </summary>
+        public static string DiaryFilterCalls {
+            get {
+                return ResourceManager.GetString("DiaryFilterCalls", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fahrten.
+        /// </summary>
+        public static string DiaryFilterTrips {
+            get {
+                return ResourceManager.GetString("DiaryFilterTrips", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notizen.
+        /// </summary>
+        public static string DiaryFilterNotes {
+            get {
+                return ResourceManager.GetString("DiaryFilterNotes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos.
+        /// </summary>
+        public static string DiaryFilterPhotos {
+            get {
+                return ResourceManager.GetString("DiaryFilterPhotos", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Filter des Tagebuchs.
+        /// </summary>
+        public static string DiaryFiltersDescription {
+            get {
+                return ResourceManager.GetString("DiaryFiltersDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Von {0} nach {1}.
+        /// </summary>
+        public static string DiaryTripFromToFormat {
+            get {
+                return ResourceManager.GetString("DiaryTripFromToFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start.
+        /// </summary>
+        public static string DiaryDetailStart {
+            get {
+                return ResourceManager.GetString("DiaryDetailStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ziel.
+        /// </summary>
+        public static string DiaryDetailDestination {
+            get {
+                return ResourceManager.GetString("DiaryDetailDestination", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeit.
+        /// </summary>
+        public static string DiaryDetailTime {
+            get {
+                return ResourceManager.GetString("DiaryDetailTime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dauer.
+        /// </summary>
+        public static string DiaryDetailDuration {
+            get {
+                return ResourceManager.GetString("DiaryDetailDuration", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notiz.
+        /// </summary>
+        public static string DiaryDetailNote {
+            get {
+                return ResourceManager.GetString("DiaryDetailNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0:HH:mm} bis {1:HH:mm} Uhr.
+        /// </summary>
+        public static string DiaryTimeRangeFormat {
+            get {
+                return ResourceManager.GetString("DiaryTimeRangeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to mit Notiz.
+        /// </summary>
+        public static string DiaryNoteAttachedDescription {
+            get {
+                return ResourceManager.GetString("DiaryNoteAttachedDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Antippen zeigt Details.
+        /// </summary>
+        public static string DiaryExpandHint {
+            get {
+                return ResourceManager.GetString("DiaryExpandHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zurückrufen.
+        /// </summary>
+        public static string DiaryCallBackButton {
+            get {
+                return ResourceManager.GetString("DiaryCallBackButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Für diesen Anruf ist keine Telefonnummer gespeichert..
+        /// </summary>
+        public static string DiaryCallBackNoNumber {
+            get {
+                return ResourceManager.GetString("DiaryCallBackNoNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Anruf konnte nicht gestartet werden. Bitte noch einmal versuchen..
+        /// </summary>
+        public static string DiaryCallBackFailed {
+            get {
+                return ResourceManager.GetString("DiaryCallBackFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos vom {0:dddd, d. MMMM}.
+        /// </summary>
+        public static string DiaryPhotoTileDayFormat {
+            get {
+                return ResourceManager.GetString("DiaryPhotoTileDayFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1:dddd, d. MMMM}.
+        /// </summary>
+        public static string DiaryPhotoTilePartFormat {
+            get {
+                return ResourceManager.GetString("DiaryPhotoTilePartFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vormittag.
+        /// </summary>
+        public static string DiaryPhotoTileMorning {
+            get {
+                return ResourceManager.GetString("DiaryPhotoTileMorning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nachmittag.
+        /// </summary>
+        public static string DiaryPhotoTileAfternoon {
+            get {
+                return ResourceManager.GetString("DiaryPhotoTileAfternoon", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Abend.
+        /// </summary>
+        public static string DiaryPhotoTileEvening {
+            get {
+                return ResourceManager.GetString("DiaryPhotoTileEvening", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Foto.
+        /// </summary>
+        public static string DiaryPhotoCountOne {
+            get {
+                return ResourceManager.GetString("DiaryPhotoCountOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos.
+        /// </summary>
+        public static string DiaryPhotoCountFormat {
+            get {
+                return ResourceManager.GetString("DiaryPhotoCountFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mehr: +{0} weitere Fotos.
+        /// </summary>
+        public static string DiaryMorePhotosFormat {
+            get {
+                return ResourceManager.GetString("DiaryMorePhotosFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In den letzten sieben Tagen gibt es keine Fotos..
+        /// </summary>
+        public static string DiaryPhotosEmptyWeek {
+            get {
+                return ResourceManager.GetString("DiaryPhotosEmptyWeek", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An diesem Tag gibt es hier keine Einträge..
+        /// </summary>
+        public static string DiaryEmptyFilter {
+            get {
+                return ResourceManager.GetString("DiaryEmptyFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Foto in voller Größe öffnen.
+        /// </summary>
+        public static string DiaryPhotoOpenDescription {
+            get {
+                return ResourceManager.GetString("DiaryPhotoOpenDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string DiaryPhotoViewerClose {
+            get {
+                return ResourceManager.GetString("DiaryPhotoViewerClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe im Tagebuch.
+        /// </summary>
+        public static string DiaryCallAccessTitle {
+            get {
+                return ResourceManager.GetString("DiaryCallAccessTitle", resourceCulture);
+            }
+        }
+    }
 }

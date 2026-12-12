@@ -264,7 +264,7 @@ public sealed class AppAccessCoordinator
         try
         {
             await _shell.GoToAsync(
-                $"//{Routes.CallLog}/{Routes.CallNote}",
+                $"//{Routes.Diary}/{Routes.CallNote}",
                 CallNoteViewModel.CreateParameters(callRecordId, startVoiceInput: true));
         }
         catch (Exception ex)

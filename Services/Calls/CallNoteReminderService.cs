@@ -50,7 +50,7 @@ public sealed class CallNoteReminderService : ICallNotificationService
 
     /// <summary>Gets the shell location opening the note of a call with voice input ready.</summary>
     public static string CreateNoteRoute(Guid callRecordId) =>
-        string.Create(CultureInfo.InvariantCulture, $"{Routes.CallLog}/{Routes.CallNote}?callRecordId={callRecordId:D}&startVoiceInput=true");
+        string.Create(CultureInfo.InvariantCulture, $"{Routes.Diary}/{Routes.CallNote}?callRecordId={callRecordId:D}&startVoiceInput=true");
 
     /// <inheritdoc />
     public async Task ShowCallNoteRequestAsync(CallRecord call, string callerName)

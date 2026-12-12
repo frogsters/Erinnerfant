@@ -47,6 +47,9 @@ public sealed record DataPoolEntry
     /// <summary>Gets the direction of a call; <c>null</c> for other kinds.</summary>
     public CallDirection? CallDirection { get; init; }
 
+    /// <summary>Gets the phone number of a call, used to call back; <c>null</c> for other kinds or if unknown.</summary>
+    public string? PhoneNumber { get; init; }
+
     /// <summary>Gets a value indicating whether a call was entered manually, so its length is unknown.</summary>
     public bool IsManualCall { get; init; }
 

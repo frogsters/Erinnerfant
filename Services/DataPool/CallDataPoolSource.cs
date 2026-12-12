@@ -74,6 +74,7 @@ public sealed class CallDataPoolSource : IDataPoolSource
                     RelatedContactId = contact?.Id,
                     RelatedCallId = call.Id,
                     CallDirection = call.Direction,
+                    PhoneNumber = string.IsNullOrWhiteSpace(call.PhoneNumber) ? null : call.PhoneNumber,
                     IsManualCall = call.IsManual,
                     IsExcludedFromScoring = call.IsExcludedFromScoring
                 };

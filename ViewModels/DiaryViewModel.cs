@@ -1,6 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Proactive;
 using Microsoft.Extensions.Logging;
 
@@ -28,9 +29,11 @@ public partial class DiaryViewModel : ViewModelBase
         CardFeedViewModel cards,
         IProactiveWorkerService proactiveWorker,
         INavigationService navigation,
-        ILogger<DiaryViewModel> logger)
+        ILogger<DiaryViewModel> logger,
+        DiaryCallAccessViewModel? callAccess = null)
         : base(logger)
     {
+        CallAccess = callAccess;
         Timeline = timeline;
         Cards = cards;
         _proactiveWorker = proactiveWorker;
@@ -39,6 +42,9 @@ public partial class DiaryViewModel : ViewModelBase
 
     /// <summary>Gets the diary timeline showing one day at a time.</summary>
     public DiaryTimelineViewModel Timeline { get; }
+
+    /// <summary>Gets the call log access and manual entry of the filter "Telefonate", or <c>null</c> where not offered.</summary>
+    public DiaryCallAccessViewModel? CallAccess { get; }
 
     /// <summary>Gets the proactive card feed above the timeline.</summary>
     public CardFeedViewModel Cards { get; }
@@ -66,6 +72,12 @@ public partial class DiaryViewModel : ViewModelBase
         {
             Timeline.SelectDay(day);
         }
+
+        if (query.TryGetValue(DiaryFilters.QueryKey, out var value)
+            && DiaryFilters.TryParse(Convert.ToString(value, CultureInfo.InvariantCulture), out var filter))
+        {
+            Timeline.SelectFilter(filter);
+        }
     }
 
     /// <summary>Starts following card changes while the page is shown.</summary>
@@ -84,6 +96,7 @@ public partial class DiaryViewModel : ViewModelBase
         await _proactiveWorker.RunAsync();
         await Cards.LoadCommand.ExecuteAsync(null);
         await Timeline.LoadCommand.ExecuteAsync(null);
+        CallAccess?.Refresh();
     }
 
     /// <summary>Opens the morning review of yesterday and the last week with the recall quiz (issue #49), at any time.</summary>

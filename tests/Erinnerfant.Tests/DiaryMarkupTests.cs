@@ -41,7 +41,7 @@ public class DiaryMarkupTests
     [Fact]
     public void DiaryPage_ReportsScrollingToTheCardFeed()
     {
-        var scrollView = Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "ScrollView");
+        var scrollView = Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "ScrollView" && e.Attribute("Orientation") is null);
 
         Assert.Equal("OnScrolled", (string?)scrollView.Attribute("Scrolled"));
     }
@@ -82,9 +82,7 @@ public class DiaryMarkupTests
     [Fact]
     public void DiaryPage_PreviewsYesterdayAndOpensItOnTap()
     {
-        var tap = Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "TapGestureRecognizer");
-
-        Assert.Equal("{Binding Timeline.ShowYesterdayCommand}", (string?)tap.Attribute("Command"));
+        Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding Timeline.ShowYesterdayCommand}");
         Assert.Contains(Descendants(DiaryPage), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Timeline.YesterdayPreview}");
     }
 

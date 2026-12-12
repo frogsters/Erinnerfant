@@ -17,6 +17,15 @@ public static class Icons
     /// <summary>Secondary actions of a widget (more_vert).</summary>
     public const string MoreVert = "\ue5d4";
 
+    /// <summary>Pen of personal diary notes (edit).</summary>
+    public const string Edit = "\ue3c9";
+
+    /// <summary>Subtle hint that a call carries a note (sticky_note_2).</summary>
+    public const string NoteAttached = "\uf1fc";
+
+    /// <summary>Expandable entry (expand_more).</summary>
+    public const string ExpandMore = "\ue5cf";
+
     /// <summary>Note with pencil.</summary>
     public const string LogEvent = "\ue745";
 

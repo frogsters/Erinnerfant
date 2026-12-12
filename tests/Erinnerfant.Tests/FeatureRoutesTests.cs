@@ -28,7 +28,6 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
     [InlineData(Routes.Lists, FeatureNames.Lists)]
     [InlineData(Routes.ListDetail, FeatureNames.Lists)]
     [InlineData(Routes.CreateList, FeatureNames.Lists)]
-    [InlineData(Routes.CallLog, FeatureNames.CallLog)]
     [InlineData(Routes.CallNote, FeatureNames.CallLog)]
     [InlineData(Routes.Places, FeatureNames.Places)]
     [InlineData(Routes.PlaceEdit, FeatureNames.Places)]
@@ -73,7 +72,7 @@ public sealed class FeatureRoutesTests : IAsyncLifetime
 
         Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Contacts}", _features));
         Assert.False(FeatureRoutes.IsAvailable($"//{Routes.Contacts}/{Routes.ContactEdit}?contactId=1", _features));
-        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.CallLog}", _features));
+        Assert.True(FeatureRoutes.IsAvailable($"//{Routes.Diary}/{Routes.CallNote}", _features));
     }
 
     [Fact]

@@ -24,6 +24,7 @@ public sealed class ThemeService : IThemeService
     private readonly ILogger<ThemeService> _logger;
     private ResourceDictionary? _palette;
     private ResourceDictionary? _sizes;
+    private ResourceDictionary? _diary;
     private ResourceDictionary? _dashboard;
     private ThemeInputs? _applied;
     private bool _initialized;
@@ -129,6 +130,7 @@ public sealed class ThemeService : IThemeService
             Replace(dictionaries, ref _palette, palette);
             Replace(dictionaries, ref _sizes, ScaledResources.CreateAppWide(fontScale, spacingScale, cardFontScale));
             Replace(dictionaries, ref _dashboard, DashboardResources.Create(DashboardColors.For(inputs.Palette)));
+            Replace(dictionaries, ref _diary, DashboardResources.Create(DiaryColors.For(inputs.Palette)));
             _applied = inputs;
 
             _systemBars.Apply(new SystemBarAppearance(colors.PageBackground, ThemeResolver.IsDark(inputs.Palette), colors.TextPrimary, colors.Danger));

@@ -16,6 +16,9 @@
 
     <!-- Touch targets and shapes (not user-scalable, so targets never shrink below 48) -->
     <x:Double x:Key="ButtonMinHeight">56</x:Double>
+    <!-- Diary (issue #55): the large icon in front of each entry and the height of a frameless photo tile. -->
+    <x:Double x:Key="DiaryEntryIconSize">56</x:Double>
+    <x:Double x:Key="DiaryPhotoTileHeight">240</x:Double>
     <x:Double x:Key="GameButtonMinHeight">48</x:Double>
     <x:Double x:Key="EmergencyButtonMinHeight">72</x:Double>
     <x:Double x:Key="SettingsTileMinHeight">96</x:Double>
@@ -448,6 +451,39 @@
     <Style x:Key="DiaryEntryBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="Padding" Value="{DynamicResource DiaryEntryPadding}" />
     </Style>
+
+    <!-- Diary entry types (issue #55): tinted, borderless cards with a large icon in front. -->
+
+
+
+    <Style x:Key="DiaryEntryIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />
+        <Setter Property="WidthRequest" Value="{StaticResource DiaryEntryIconSize}" />
+        <Setter Property="HeightRequest" Value="{StaticResource DiaryEntryIconSize}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalTextAlignment" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Start" />
+    </Style>
+
+    <!-- Frameless photo tile: no stroke and no padding, only the rounded outer edge clips the photo. -->
+    <Style x:Key="DiaryPhotoTileBorder" TargetType="Border">
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource FocusBackground}" />
+        <Setter Property="HeightRequest" Value="{StaticResource DiaryPhotoTileHeight}" />
+    </Style>
+
+    <!-- Filter chip: one fixed height per text size and no font auto scaling, so the row never wraps or jumps. -->
+    <Style x:Key="DiaryFilterChipButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
+        <Setter Property="MinimumHeightRequest" Value="0" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="LineBreakMode" Value="NoWrap" />
+    </Style>
+
 
     <!--
         Round high-contrast three-dot button bottom right of a widget: the text color as background inverts it

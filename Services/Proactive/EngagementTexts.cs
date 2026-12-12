@@ -1,6 +1,7 @@
 using System.Globalization;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Diary;
 
 namespace Erinnerfant.Services.Proactive;
 
@@ -24,7 +25,7 @@ public static class EngagementTexts
                 string.Format(CultureInfo.CurrentCulture, AppResources.EngagementDiaryGapFormat, days),
                 Routes.LogEvent),
             EngagementActivity.WriteDiary or EngagementActivity.DiaryGap => new(activity, AppResources.EngagementWriteDiary, Routes.LogEvent),
-            EngagementActivity.CallSomeone => new(activity, AppResources.EngagementCallSomeone, Routes.CallLog),
+            EngagementActivity.CallSomeone => new(activity, AppResources.EngagementCallSomeone, DiaryFilters.CreateLocation(DiaryFilter.Calls)),
             _ => new(activity, AppResources.EngagementWalk, null)
         };
     }

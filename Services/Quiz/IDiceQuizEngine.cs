@@ -26,6 +26,14 @@ public interface IDiceQuizEngine
     /// <summary>Evaluates the answer to the core question.</summary>
     Task<ListMatchResult> EvaluateRecallAsync(DiceQuizRound round, string? input, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Gets the items of the round's mode that an answer names, e.g. the animals a player tapped or said. Deterministic,
+    /// without the AI fallback; negated or unknown mentions are left out.
+    /// </summary>
+    /// <param name="round">The round.</param>
+    /// <param name="input">The answer to the core question.</param>
+    IReadOnlyList<DiceQuizItem> ResolveNamedItems(DiceQuizRound round, string? input);
+
     /// <summary>Records the silent round measures; guests are never recorded.</summary>
     Task CompleteRoundAsync(DiceQuizRound round, PlayerKind player, ListMatchResult recall, CancellationToken cancellationToken = default);
 

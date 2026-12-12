@@ -22,6 +22,33 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
     public ValueTask DisposeAsync() => _db.DisposeAsync();
 
     [Fact]
+    public void ResolveNamedItems_FindsEveryAnimalTheAnswerNamesIncludingAliases()
+    {
+        var named = _engine.ResolveNamedItems(SoundRound(), "Hund, Miau und die Kuh");
+
+        Assert.Equal(["cat", "cow", "dog"], named.Select(i => i.Key).Order(StringComparer.Ordinal));
+        Assert.All(named, i => Assert.Contains(i, DiceQuizItemPool.For(DiceQuizMode.AnimalSounds)));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("bla bla")]
+    public void ResolveNamedItems_ReturnsNothingForEmptyOrUnknownAnswers(string? input) =>
+        Assert.Empty(_engine.ResolveNamedItems(SoundRound(), input));
+
+    [Fact]
+    public void ResolveNamedItems_IgnoresNegatedAnimals()
+    {
+        var named = _engine.ResolveNamedItems(SoundRound(), "nicht der Hund sondern die Katze");
+
+        Assert.Equal(["cat"], named.Select(i => i.Key));
+    }
+
+    private static DiceQuizRound SoundRound() => new(DiceQuizLevelCatalog.Get(6), DiceQuizMode.AnimalSounds, 1, []);
+
+    [Fact]
     public void Levels_AreTwentyDeterministicStepsFromOneToFourItemsAndThreeToEightQuestions()
     {
         var levels = DiceQuizLevelCatalog.Levels;

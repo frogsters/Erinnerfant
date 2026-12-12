@@ -103,6 +103,20 @@ public sealed class DiceQuizEngine : IDiceQuizEngine
     }
 
     /// <inheritdoc />
+    public IReadOnlyList<DiceQuizItem> ResolveNamedItems(DiceQuizRound round, string? input)
+    {
+        ArgumentNullException.ThrowIfNull(round);
+        if (string.IsNullOrWhiteSpace(input))
+        {
+            return [];
+        }
+
+        return DiceQuizItemPool.For(round.Mode)
+            .Where(item => _matching.EvaluateItems(input, [item.ToAnswerKey()], [], ItemOrder.Any).Hits > 0)
+            .ToList();
+    }
+
+    /// <inheritdoc />
     public async Task CompleteRoundAsync(DiceQuizRound round, PlayerKind player, ListMatchResult recall, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(round);

@@ -35,14 +35,38 @@ public class DashboardMarkupTests
     }
 
     [Fact]
-    public void StartPage_OrdersHelpStripLogActionAndDiaryWidget()
+    public void StartPage_ShowsTheTodayCardDirectlyBeneathTheHelpStripBeforeTheOtherWidgets()
     {
         var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
-        var logAction = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding GoToLogEventCommand}");
         var help = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding EmergencyHelp.RequestHelpCommand}");
         var widget = elements.IndexOf(Widget(elements));
+        var standalone = elements.FindIndex(e => (string?)e.Attribute("IsVisible") == "{Binding TodayCard.IsStandalone}");
+        var notices = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "NoticeStack");
+        var contacts = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "ContactsSection");
 
-        Assert.True(help >= 0 && help < logAction && logAction < widget);
+        Assert.True(help >= 0 && help < widget && widget < standalone && standalone < notices && notices < contacts);
+    }
+
+    [Fact]
+    public void TodayCard_CarriesTheInvitationOnlyForTodayAndOffersItAloneWithoutTheDiary()
+    {
+        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
+        var prompts = elements.Where(e => e.Name.LocalName == "TodayPromptView").ToList();
+
+        Assert.Equal(2, prompts.Count);
+        Assert.Contains(prompts[0].Ancestors(), a => a.Name.LocalName == "InteractiveWidgetCard");
+        Assert.Equal("{Binding DiaryWidget.IsToday}", (string?)prompts[0].Parent!.Attribute("IsVisible"));
+        Assert.Contains(prompts[1].Ancestors(), a => (string?)a.Attribute("IsVisible") == "{Binding TodayCard.IsStandalone}");
+    }
+
+    [Fact]
+    public void TodayPromptView_UsesResourcesAndThemeStylesOnly()
+    {
+        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls/TodayPromptView.xaml")).Descendants().ToList();
+
+        Assert.Equal(2, elements.Count(e => e.Name.LocalName == "Button"));
+        Assert.All(elements.Where(e => e.Attribute("Text") is not null), e => Assert.StartsWith("{Binding ", (string?)e.Attribute("Text"), StringComparison.Ordinal));
+        Assert.DoesNotContain(elements, e => e.Attributes().Any(a => a.Name.LocalName is "TextColor" or "BackgroundColor" or "FontSize" or "HeightRequest"));
     }
 
     [Fact]

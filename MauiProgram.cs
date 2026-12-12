@@ -10,6 +10,7 @@ using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Contacts;
+using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Diagnostics;
@@ -235,6 +236,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IScoringExclusionRepository, ScoringExclusionRepository>();
         builder.Services.AddSingleton<IScoringExclusionService, ScoringExclusionService>();
         builder.Services.AddSingleton<IDiarySummaryBuilder, DiarySummaryBuilder>();
+        builder.Services.AddSingleton<ITodayPromptProvider, TodayPromptProvider>();
 
         // Central card system (#24): producers such as the periodic worker (#22) only publish card data.
         builder.Services.AddSingleton<ICardRepository, CardRepository>();
@@ -393,6 +395,7 @@ public static class MauiProgram
         builder.Services.AddTransient<CardFeedViewModel>();
         builder.Services.AddTransient<DiaryViewModel>();
         builder.Services.AddTransient<DiaryWidgetViewModel>();
+        builder.Services.AddTransient<DashboardTodayCardViewModel>();
         builder.Services.AddTransient<EmergencyHelpViewModel>();
         builder.Services.AddTransient<LogEventViewModel>();
         builder.Services.AddTransient<AppointmentViewModel>();

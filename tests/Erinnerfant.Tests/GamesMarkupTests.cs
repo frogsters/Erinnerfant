@@ -50,13 +50,13 @@ public class GamesMarkupTests
     }
 
     [Fact]
-    public void StartPage_OffersTheOpenGameBeforeTheDiaryWidget()
+    public void StartPage_OffersTheOpenGameAfterTheTodayCard()
     {
         var elements = Content("MainPage.xaml").DescendantsAndSelf().ToList();
         var openGame = elements.FindIndex(e => (string?)e.Attribute("IsVisible") == "{Binding OpenGame.HasOpenGame}");
         var diary = elements.FindIndex(e => e.Name.LocalName == "InteractiveWidgetCard");
 
-        Assert.True(openGame >= 0 && openGame < diary);
+        Assert.True(diary >= 0 && diary < openGame);
     }
 
     [Fact]

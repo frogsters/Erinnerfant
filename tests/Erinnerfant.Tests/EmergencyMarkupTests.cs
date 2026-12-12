@@ -14,9 +14,9 @@ public class EmergencyMarkupTests
         var header = elements.FindIndex(e => (string?)e.Attribute(X + "Name") == "HeaderPanel");
         var help = elements.FindIndex(e => (string?)e.Attribute("Command") == RequestHelp);
         var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
-        var logAction = elements.FindIndex(e => e.Name.LocalName == "ActionCard" && (string?)e.Attribute("Command") == "{Binding GoToLogEventCommand}");
+        var todayCard = elements.FindIndex(e => e.Name.LocalName == "InteractiveWidgetCard");
 
-        Assert.True(header >= 0 && header < help && help < scroll && scroll < logAction);
+        Assert.True(header >= 0 && header < help && help < scroll && scroll < todayCard);
 
         // The strip shares the sticky container with the header, outside the scrolling content and without a gap.
         var sticky = elements[header].Parent!;

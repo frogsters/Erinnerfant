@@ -344,6 +344,52 @@
                     </VerticalStackLayout>
                 </Border>
 
+                <!--
+                    Today card (issue #53), directly beneath the help strip: the optional diary widget with the rule-based
+                    summary of one day (browsed by swiping, a tap opens the diary) joined with the daily changing invitation and
+                    the button "Was war heute wichtig?". The invitation belongs to today only, so it hides on other days.
+                -->
+                <controls:InteractiveWidgetCard IsVisible="{Binding DiaryWidget.IsAvailable}"
+                                                PrimaryCommand="{Binding DiaryWidget.OpenDiaryCommand}"
+                                                SecondaryCommand="{Binding DiaryWidget.ShowActionsCommand}"
+                                                PreviousCommand="{Binding DiaryWidget.PreviousDayCommand}"
+                                                NextCommand="{Binding DiaryWidget.NextDayCommand}"
+                                                Description="{Binding DiaryWidget.AccessibleText}"
+                                                Hint="{x:Static strings:AppResources.DiaryWidgetHint}"
+                                                PreviousDescription="{x:Static strings:AppResources.DiaryPreviousDayDescription}"
+                                                NextDescription="{x:Static strings:AppResources.DiaryNextDayDescription}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Diary}" />
+                            <VerticalStackLayout Grid.Column="1"
+                                                 VerticalOptions="Center">
+                                <Label Style="{StaticResource SubheadlineLabel}"
+                                       SemanticProperties.HeadingLevel="Level2"
+                                       Text="{Binding DiaryWidget.DayHeadline}" />
+                                <Label Style="{StaticResource CardDetailLabel}"
+                                       Text="{Binding DiaryWidget.DateText}" />
+                            </VerticalStackLayout>
+                        </Grid>
+                        <Label Text="{Binding DiaryWidget.SummaryText}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.DiaryIncompleteHint}"
+                               IsVisible="{Binding DiaryWidget.IsIncomplete}" />
+                        <Label Style="{StaticResource ErrorLabel}"
+                               Text="{Binding DiaryWidget.ErrorMessage}"
+                               IsVisible="{Binding DiaryWidget.HasError}" />
+                        <VerticalStackLayout IsVisible="{Binding DiaryWidget.IsToday}">
+                            <controls:TodayPromptView BindingContext="{Binding TodayCard}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </controls:InteractiveWidgetCard>
+
+                <!-- Without the diary feature the Today card is only the invitation with its button. -->
+                <Border Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding TodayCard.IsStandalone}">
+                    <controls:TodayPromptView BindingContext="{Binding TodayCard}" />
+                </Border>
+
                 <!-- Stacked hints (variant B): newest first, each with only its own arrival time. -->
                 <VerticalStackLayout x:Name="NoticeStack"
                                      Spacing="{DynamicResource SpacingSM}"
@@ -378,11 +424,6 @@
 
                 <Label Style="{StaticResource SubheadlineLabel}"
                        Text="{Binding Greeting}" />
-
-                <controls:ActionCard Glyph="{x:Static res:Icons.LogEvent}"
-                                     Text="{x:Static strings:AppResources.MainLogEventButton}"
-                                     Command="{Binding GoToLogEventCommand}"
-                                     IsVisible="{Binding IsLogEventAvailable}" />
 
                 <!-- A game left in the middle (issue #27): kept and offered to continue -->
                 <!-- It breathes gently while attention cues are allowed (issue #37). -->
@@ -677,39 +718,6 @@
                             Command="{Binding Apps.OpenDrawerCommand}"
                             IsVisible="{Binding Apps.ShowDrawerButton}" />
                 </VerticalStackLayout>
-
-                <!-- Optional diary widget: a rule-based summary of one day, browsed by swiping; a tap opens the diary -->
-                <controls:InteractiveWidgetCard IsVisible="{Binding DiaryWidget.IsAvailable}"
-                                                PrimaryCommand="{Binding DiaryWidget.OpenDiaryCommand}"
-                                                SecondaryCommand="{Binding DiaryWidget.ShowActionsCommand}"
-                                                PreviousCommand="{Binding DiaryWidget.PreviousDayCommand}"
-                                                NextCommand="{Binding DiaryWidget.NextDayCommand}"
-                                                Description="{Binding DiaryWidget.AccessibleText}"
-                                                Hint="{x:Static strings:AppResources.DiaryWidgetHint}"
-                                                PreviousDescription="{x:Static strings:AppResources.DiaryPreviousDayDescription}"
-                                                NextDescription="{x:Static strings:AppResources.DiaryNextDayDescription}">
-                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
-                            <Label Style="{StaticResource IconLabel}"
-                                   Text="{x:Static res:Icons.Diary}" />
-                            <VerticalStackLayout Grid.Column="1"
-                                                 VerticalOptions="Center">
-                                <Label Style="{StaticResource SubheadlineLabel}"
-                                       SemanticProperties.HeadingLevel="Level2"
-                                       Text="{Binding DiaryWidget.DayHeadline}" />
-                                <Label Style="{StaticResource CardDetailLabel}"
-                                       Text="{Binding DiaryWidget.DateText}" />
-                            </VerticalStackLayout>
-                        </Grid>
-                        <Label Text="{Binding DiaryWidget.SummaryText}" />
-                        <Label Style="{StaticResource SecondaryLabel}"
-                               Text="{x:Static strings:AppResources.DiaryIncompleteHint}"
-                               IsVisible="{Binding DiaryWidget.IsIncomplete}" />
-                        <Label Style="{StaticResource ErrorLabel}"
-                               Text="{Binding DiaryWidget.ErrorMessage}"
-                               IsVisible="{Binding DiaryWidget.HasError}" />
-                    </VerticalStackLayout>
-                </controls:InteractiveWidgetCard>
             </VerticalStackLayout>
         </ScrollView>
 

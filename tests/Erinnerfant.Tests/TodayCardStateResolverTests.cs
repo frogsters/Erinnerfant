@@ -1,6 +1,6 @@
 using Erinnerfant.Models;
-using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Dashboard;
+using Erinnerfant.Services.DataPool;
 using static Erinnerfant.Tests.DiaryEntries;
 
 namespace Erinnerfant.Tests;

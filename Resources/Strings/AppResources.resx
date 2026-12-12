@@ -1643,14 +1643,11 @@
   <data name="PlayerChooseDescriptionFormat" xml:space="preserve">
     <value>{0} spielt. {1}</value>
   </data>
-  <data name="PlayerBarDescriptionFormat" xml:space="preserve">
-    <value>Es spielt: {0}</value>
+  <data name="GameHeaderPlayerDescriptionFormat" xml:space="preserve">
+    <value>Spieler wechseln: {0}</value>
   </data>
-  <data name="PlayerSwitchButton" xml:space="preserve">
-    <value>Wechseln</value>
-  </data>
-  <data name="PlayerSwitchDescription" xml:space="preserve">
-    <value>Spieler wechseln</value>
+  <data name="GameFooterLaterButton" xml:space="preserve">
+    <value>Später weiter</value>
   </data>
   <data name="PlayerSwitchCancelButton" xml:space="preserve">
     <value>Weiterspielen wie bisher</value>

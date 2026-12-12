@@ -7,8 +7,8 @@ using Erinnerfant.Services.Quiz;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The calm, persistent player bar at the top of every game (issue #26): photo or initials and name of the active player
-/// and a button to switch the player, which asks "Wer spielt?" again.
+/// The active player of a game (issue #26), shown as the tappable player chip in the shared game header (issue #36):
+/// name, photo or initials and the switch command, which asks "Wer spielt?" again.
 /// </summary>
 public sealed partial class PlayerBarViewModel : ObservableObject
 {
@@ -45,8 +45,8 @@ public sealed partial class PlayerBarViewModel : ObservableObject
     /// <summary>Gets a value indicating whether the initials are shown instead of a photo.</summary>
     public bool ShowsInitials => HasPlayer && !HasPhoto;
 
-    /// <summary>Gets the text screen readers read for the bar.</summary>
-    public string AccessibleText => string.Format(CultureInfo.CurrentCulture, AppResources.PlayerBarDescriptionFormat, Name);
+    /// <summary>Gets the text screen readers read for the player chip, e.g. "Spieler wechseln: Martin".</summary>
+    public string AccessibleText => string.Format(CultureInfo.CurrentCulture, AppResources.GameHeaderPlayerDescriptionFormat, Name);
 
     /// <summary>Asks "Wer spielt?" again.</summary>
     [RelayCommand]

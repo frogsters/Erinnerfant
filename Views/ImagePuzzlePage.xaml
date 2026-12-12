@@ -10,9 +10,15 @@
              Title="{x:Static strings:AppResources.PuzzleTitle}">
 
     <!--
-        Picture puzzle of issue #27 on a warm wood table: the player bar at the top, the briefing, the board or the
+        Picture puzzle of issue #27 on a warm wood table: the game header with the player in the title bar, the briefing, the board or the
         result in the middle and the game buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
     -->
+
+    <Shell.TitleView>
+        <controls:GameHeaderView x:Name="GameHeader"
+                                 GameName="{x:Static strings:AppResources.PuzzleTitle}" />
+    </Shell.TitleView>
+
     <Grid>
         <Image Source="{Binding BackgroundFile}"
                Aspect="AspectFill"
@@ -22,8 +28,6 @@
               SafeAreaEdges="All"
               Padding="{DynamicResource PagePadding}"
               RowSpacing="{DynamicResource SpacingM}">
-            <controls:PlayerBar x:Name="PlayerBarView"
-                                BindingContext="{Binding PlayerBar}" />
 
             <ScrollView Grid.Row="1">
                 <VerticalStackLayout Spacing="{DynamicResource SpacingM}">

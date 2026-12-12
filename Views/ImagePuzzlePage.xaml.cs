@@ -14,6 +14,7 @@ public partial class ImagePuzzlePage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
+        GameHeader.BindingContext = viewModel.PlayerBar;
     }
 
     /// <inheritdoc />

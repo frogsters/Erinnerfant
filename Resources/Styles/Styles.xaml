@@ -295,6 +295,27 @@
         <Setter Property="FontSize" Value="{DynamicResource FontSizeIcon}" />
     </Style>
 
+    <!-- Shared game header (issue #36): game name left, the active player as a tappable chip right. -->
+    <Style x:Key="GameHeaderTitleLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="MaxLines" Value="1" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style x:Key="GameHeaderPlayerChip" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="MinimumHeightRequest" Value="44" />
+        <Setter Property="MaximumWidthRequest" Value="180" />
+        <Setter Property="Padding" Value="12,4" />
+        <Setter Property="CornerRadius" Value="22" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+        <Setter Property="ContentLayout" Value="Left,6" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
     <!-- Cards and inputs -->
     <Style x:Key="CardBorder" TargetType="Border">
         <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />

@@ -4862,29 +4862,20 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Es spielt: {0}.
+        ///   Looks up a localized string similar to Spieler wechseln: {0}.
         /// </summary>
-        public static string PlayerBarDescriptionFormat {
+        public static string GameHeaderPlayerDescriptionFormat {
             get {
-                return ResourceManager.GetString("PlayerBarDescriptionFormat", resourceCulture);
+                return ResourceManager.GetString("GameHeaderPlayerDescriptionFormat", resourceCulture);
             }
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Wechseln.
+        ///   Looks up a localized string similar to Später weiter.
         /// </summary>
-        public static string PlayerSwitchButton {
+        public static string GameFooterLaterButton {
             get {
-                return ResourceManager.GetString("PlayerSwitchButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Spieler wechseln.
-        /// </summary>
-        public static string PlayerSwitchDescription {
-            get {
-                return ResourceManager.GetString("PlayerSwitchDescription", resourceCulture);
+                return ResourceManager.GetString("GameFooterLaterButton", resourceCulture);
             }
         }
 

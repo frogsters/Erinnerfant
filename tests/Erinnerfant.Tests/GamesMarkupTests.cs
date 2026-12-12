@@ -8,15 +8,12 @@ public class GamesMarkupTests
     private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
 
     [Fact]
-    public void PuzzlePage_KeepsThePlayerBarOnTopAndWhoIsPlayingOverEverything()
+    public void PuzzlePage_KeepsWhoIsPlayingOverEverything()
     {
         var root = Content("ImagePuzzlePage.xaml");
         var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
-        var game = layers[1];
 
         Assert.Equal("Image", layers[0].Name.LocalName);
-        Assert.Equal("PlayerBar", game.Elements().First().Name.LocalName);
-        Assert.Equal("{Binding PlayerBar}", (string?)game.Elements().First().Attribute("BindingContext"));
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding PlayerPicker}", (string?)layers[^1].Attribute("BindingContext"));
     }
@@ -71,7 +68,6 @@ public class GamesMarkupTests
         var result = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "ResultCard");
         var footer = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "GameFooter");
 
-        Assert.Equal("PlayerBar", layers[1].Elements().First().Name.LocalName);
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding RevealCardCommand}", (string?)board.Attribute("RevealCommand"));
         Assert.Equal("{Binding ShowsBoard}", (string?)board.Parent!.Attribute("IsVisible"));
@@ -89,7 +85,6 @@ public class GamesMarkupTests
         var elements = root.Descendants().ToList();
         string? Named(string name, string attribute) => (string?)Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name).Attribute(attribute);
 
-        Assert.Equal("PlayerBar", layers[1].Elements().First().Name.LocalName);
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding IsBriefing}", Named("BriefingCard", "IsVisible"));
         Assert.DoesNotContain(elements, e => (string?)e.Attribute(X + "Name") == "ModeChoice");

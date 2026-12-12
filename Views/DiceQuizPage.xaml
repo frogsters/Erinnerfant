@@ -10,10 +10,16 @@
              Title="{x:Static strings:AppResources.DiceQuizTitle}">
 
     <!--
-        The "Durchgerüttelt" of issue #35 on the warm wood table: the player bar at the top, briefing naming the mode of the level,
+        The "Durchgerüttelt" of issue #35 on the warm wood table: the game header with the player in the title bar, briefing naming the mode of the level,
         the items to remember, the intermediate questions, the core question and the result in the middle and the game
         buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
     -->
+
+    <Shell.TitleView>
+        <controls:GameHeaderView x:Name="GameHeader"
+                                 GameName="{x:Static strings:AppResources.DiceQuizTitle}" />
+    </Shell.TitleView>
+
     <Grid>
         <Image Source="{Binding BackgroundFile}"
                Aspect="AspectFill"
@@ -23,8 +29,6 @@
               SafeAreaEdges="All"
               Padding="{DynamicResource PagePadding}"
               RowSpacing="{DynamicResource SpacingM}">
-            <controls:PlayerBar x:Name="PlayerBarView"
-                                BindingContext="{Binding PlayerBar}" />
 
             <ScrollView Grid.Row="1">
                 <VerticalStackLayout Spacing="{DynamicResource SpacingM}">

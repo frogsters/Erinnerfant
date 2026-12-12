@@ -14,6 +14,7 @@ public partial class FindHugoPage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
+        GameHeader.BindingContext = viewModel.PlayerBar;
     }
 
     /// <inheritdoc />

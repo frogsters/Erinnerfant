@@ -408,6 +408,8 @@ public sealed class DashboardViewModelTests
     {
         public Task<IReadOnlyList<SocialContact>> GetContactsAsync() => Task.FromResult(contacts);
 
+        public Task<IReadOnlyList<ContactPhoneNumber>> GetAllPhoneNumbersAsync() => Task.FromResult<IReadOnlyList<ContactPhoneNumber>>(number is null ? [] : contacts.Select(c => new ContactPhoneNumber { ContactId = c.Id, Number = number }).ToList());
+
         public Task<SocialContactDetails?> GetContactAsync(Guid id)
         {
             var contact = contacts.FirstOrDefault(c => c.Id == id);

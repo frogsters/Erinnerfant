@@ -38,6 +38,9 @@ public static class Icons
     /// <summary>Gear.</summary>
     public const string Settings = "\ue8b8";
 
+    /// <summary>Plus (add).</summary>
+    public const string Add = "\ue145";
+
     /// <summary>Check mark.</summary>
     public const string Check = "\ue5ca";
 

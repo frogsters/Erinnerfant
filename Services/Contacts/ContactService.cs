@@ -27,6 +27,9 @@ public sealed class ContactService : IContactService
     public Task<IReadOnlyList<SocialContact>> GetContactsAsync() => _contacts.GetContactsAsync();
 
     /// <inheritdoc />
+    public Task<IReadOnlyList<ContactPhoneNumber>> GetAllPhoneNumbersAsync() => _contacts.GetAllPhoneNumbersAsync();
+
+    /// <inheritdoc />
     public async Task<SocialContactDetails?> GetContactAsync(Guid id)
     {
         var contact = await _contacts.GetContactAsync(id);

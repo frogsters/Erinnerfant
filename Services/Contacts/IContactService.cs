@@ -10,6 +10,9 @@ public interface IContactService
     /// <summary>Gets all contacts, active and inactive, ordered by name.</summary>
     Task<IReadOnlyList<SocialContact>> GetContactsAsync();
 
+    /// <summary>Gets the phone numbers of all contacts, e.g. to search a large address book by number.</summary>
+    Task<IReadOnlyList<ContactPhoneNumber>> GetAllPhoneNumbersAsync();
+
     /// <summary>Gets a contact with its phone numbers, or <c>null</c> if it does not exist.</summary>
     Task<SocialContactDetails?> GetContactAsync(Guid id);
 

@@ -536,6 +536,8 @@ public class PhotoPoolTests
     {
         public Task<IReadOnlyList<SocialContact>> GetContactsAsync() => Task.FromResult<IReadOnlyList<SocialContact>>(contacts.ToList());
 
+        public Task<IReadOnlyList<ContactPhoneNumber>> GetAllPhoneNumbersAsync() => throw new NotSupportedException();
+
         public Task<SocialContactDetails?> GetContactAsync(Guid id) => throw new NotSupportedException();
 
         public Task SetGroupAsync(Guid id, ContactGroup? group) => throw new NotSupportedException();

@@ -1,9 +1,11 @@
+using Erinnerfant.Models.Quiz;
+
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
 /// The fixed, deterministic level table of the "Durchgerüttelt" (issue #35): the items grow from 1 to 4 and the
 /// intermediate questions from 3 over 5 and 7 to 8. Every second level is one step harder; the second level of a pair
-/// shows the items a little shorter.
+/// shows the items a little shorter. The stimulus mode is not chosen by the player but follows from the level number.
 /// </summary>
 public static class DiceQuizLevelCatalog
 {
@@ -24,6 +26,18 @@ public static class DiceQuizLevelCatalog
 
     /// <summary>Gets the highest level.</summary>
     public static int MaxLevel => AllLevels[^1].Level;
+
+    /// <summary>
+    /// Gets the stimulus mode of <paramref name="level"/>: the six modes rotate with the level number in the order dice,
+    /// symbols, colors, numbers, words and animal sounds, so level 1 is dice, level 6 animal sounds and level 7 dice again.
+    /// </summary>
+    /// <exception cref="ArgumentOutOfRangeException">The level does not exist.</exception>
+    public static DiceQuizMode ModeFor(int level)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(level, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(level, MaxLevel);
+        return (DiceQuizMode)((level - 1) % Enum.GetValues<DiceQuizMode>().Length);
+    }
 
     /// <summary>Gets the parameters of <paramref name="level"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The level does not exist.</exception>

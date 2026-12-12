@@ -2510,9 +2510,6 @@
   <data name="DiceQuizBriefingHeadlineFormat" xml:space="preserve">
     <value>Stufe {0}: {1}</value>
   </data>
-  <data name="DiceQuizModeTitle" xml:space="preserve">
-    <value>Was möchtest du dir merken?</value>
-  </data>
   <data name="DiceQuizModeDice" xml:space="preserve">
     <value>Würfel</value>
   </data>

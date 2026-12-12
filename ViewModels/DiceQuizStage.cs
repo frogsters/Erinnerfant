@@ -9,7 +9,7 @@ public enum DiceQuizStage
     /// <summary>"Wer spielt?" is shown.</summary>
     ChoosingPlayer,
 
-    /// <summary>The level briefing with the mode choice is shown.</summary>
+    /// <summary>The level briefing with the mode of the level is shown.</summary>
     Briefing,
 
     /// <summary>The items are shown or played to be remembered.</summary>

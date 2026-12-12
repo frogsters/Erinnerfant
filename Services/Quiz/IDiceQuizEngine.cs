@@ -11,11 +11,10 @@ namespace Erinnerfant.Services.Quiz;
 public interface IDiceQuizEngine
 {
     /// <summary>Deals a new round.</summary>
-    /// <param name="level">The level, from 1 to <see cref="DiceQuizLevelCatalog.MaxLevel"/>.</param>
-    /// <param name="mode">The stimulus mode.</param>
+    /// <param name="level">The level, from 1 to <see cref="DiceQuizLevelCatalog.MaxLevel"/>; it also decides the stimulus mode.</param>
     /// <param name="player">Who plays; guests only get everyday questions.</param>
     /// <param name="cancellationToken">Token to cancel the operation.</param>
-    Task<DiceQuizRound> CreateRoundAsync(int level, DiceQuizMode mode, PlayerKind player, CancellationToken cancellationToken = default);
+    Task<DiceQuizRound> CreateRoundAsync(int level, PlayerKind player, CancellationToken cancellationToken = default);
 
     /// <summary>Restores a kept round.</summary>
     /// <exception cref="FormatException">The kept game is damaged.</exception>

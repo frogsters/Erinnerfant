@@ -40,6 +40,44 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
         Assert.Equal(QuizType.DiceQuiz, QuizCatalog.Get(QuizType.DiceQuiz).QuizType);
     }
 
+    [Theory]
+    [InlineData(1, DiceQuizMode.Dice)]
+    [InlineData(2, DiceQuizMode.Symbols)]
+    [InlineData(3, DiceQuizMode.Colors)]
+    [InlineData(4, DiceQuizMode.Numbers)]
+    [InlineData(5, DiceQuizMode.Words)]
+    [InlineData(6, DiceQuizMode.AnimalSounds)]
+    [InlineData(7, DiceQuizMode.Dice)]
+    [InlineData(8, DiceQuizMode.Symbols)]
+    [InlineData(9, DiceQuizMode.Colors)]
+    [InlineData(10, DiceQuizMode.Numbers)]
+    [InlineData(11, DiceQuizMode.Words)]
+    [InlineData(12, DiceQuizMode.AnimalSounds)]
+    [InlineData(13, DiceQuizMode.Dice)]
+    [InlineData(14, DiceQuizMode.Symbols)]
+    [InlineData(15, DiceQuizMode.Colors)]
+    [InlineData(16, DiceQuizMode.Numbers)]
+    [InlineData(17, DiceQuizMode.Words)]
+    [InlineData(18, DiceQuizMode.AnimalSounds)]
+    [InlineData(19, DiceQuizMode.Dice)]
+    [InlineData(20, DiceQuizMode.Symbols)]
+    public async Task Modes_RotateAutomaticallyWithTheLevelNumber(int level, DiceQuizMode expected)
+    {
+        Assert.Equal(expected, DiceQuizLevelCatalog.ModeFor(level));
+
+        var round = await _engine.CreateRoundAsync(level, PlayerKind.MainUser);
+
+        Assert.Equal(expected, round.Mode);
+        Assert.All(round.Items, i => Assert.Equal(expected, i.Mode));
+    }
+
+    [Fact]
+    public void Modes_AreUndefinedOutsideTheTwentyLevels()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => DiceQuizLevelCatalog.ModeFor(0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => DiceQuizLevelCatalog.ModeFor(21));
+    }
+
     [Fact]
     public void ProfileCatalog_HasOneHundredQuestionsInAllEightCategoriesWithFieldsAndIntervals()
     {
@@ -102,7 +140,7 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
     [Fact]
     public async Task MainUser_GetsDueProfileQuestionsBesideEverydayQuestions()
     {
-        var round = await _engine.CreateRoundAsync(19, DiceQuizMode.Dice, PlayerKind.MainUser);
+        var round = await _engine.CreateRoundAsync(19, PlayerKind.MainUser);
 
         Assert.Equal(8, round.Questions.Count);
         Assert.Equal(2, round.Questions.Count(q => q.IsProfile));
@@ -112,7 +150,7 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
     [Fact]
     public async Task Guest_GetsOnlyEverydayQuestionsAndNeverStoresProfileAnswers()
     {
-        var round = await _engine.CreateRoundAsync(19, DiceQuizMode.Dice, PlayerKind.Guest);
+        var round = await _engine.CreateRoundAsync(19, PlayerKind.Guest);
         Assert.DoesNotContain(round.Questions, q => q.IsProfile);
 
         round.Phase = DiceQuizPhase.Distracting;
@@ -131,7 +169,7 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
     [Fact]
     public async Task ProfileAnswers_AreKeptForTheMainUserAndRepeatedAnswersComparedSilently()
     {
-        var first = await _engine.CreateRoundAsync(1, DiceQuizMode.Dice, PlayerKind.MainUser);
+        var first = await _engine.CreateRoundAsync(1, PlayerKind.MainUser);
         first.Phase = DiceQuizPhase.Distracting;
         first.QuestionIndex = first.Questions.ToList().FindIndex(q => q.IsProfile);
         await _engine.AnswerQuestionAsync(first, "Maria", PlayerKind.MainUser);
@@ -190,7 +228,7 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
     [Fact]
     public async Task Round_IsKeptAndRestoredWithItsProgress()
     {
-        var round = await _engine.CreateRoundAsync(13, DiceQuizMode.Colors, PlayerKind.MainUser);
+        var round = await _engine.CreateRoundAsync(13, PlayerKind.MainUser);
         round.Phase = DiceQuizPhase.Distracting;
         round.QuestionIndex = 3;
 
@@ -198,7 +236,7 @@ public sealed class DiceQuizEngineTests : IAsyncDisposable
 
         Assert.Equal(round.Items, restored.Items);
         Assert.Equal(round.Questions.Select(q => q.Id), restored.Questions.Select(q => q.Id));
-        Assert.Equal((DiceQuizMode.Colors, DiceQuizPhase.Distracting, 3), (restored.Mode, restored.Phase, restored.QuestionIndex));
+        Assert.Equal((DiceQuizMode.Dice, DiceQuizPhase.Distracting, 3), (restored.Mode, restored.Phase, restored.QuestionIndex));
         Assert.Throws<FormatException>(() => _engine.Restore(new GameSession { QuizType = QuizType.DiceQuiz, DifficultyLevel = 1, BoardState = "x" }));
     }
 

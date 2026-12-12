@@ -41,7 +41,7 @@ public sealed class DiceQuizEngine : IDiceQuizEngine
     public static int ProfileQuestionSlots(int distractors) => (distractors + 1) / 4;
 
     /// <inheritdoc />
-    public async Task<DiceQuizRound> CreateRoundAsync(int level, DiceQuizMode mode, PlayerKind player, CancellationToken cancellationToken = default)
+    public async Task<DiceQuizRound> CreateRoundAsync(int level, PlayerKind player, CancellationToken cancellationToken = default)
     {
         var parameters = DiceQuizLevelCatalog.Get(level);
         var seed = (int)(_random.NextDouble() * int.MaxValue);
@@ -66,7 +66,7 @@ public sealed class DiceQuizEngine : IDiceQuizEngine
             questions.Insert(Math.Min(positions[i] + i, questions.Count), DiceQuizQuestion.FromId(profile[i].Id));
         }
 
-        return new DiceQuizRound(parameters, mode, seed, questions);
+        return new DiceQuizRound(parameters, DiceQuizLevelCatalog.ModeFor(level), seed, questions);
     }
 
     /// <inheritdoc />

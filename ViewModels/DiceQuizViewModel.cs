@@ -16,7 +16,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The "Durchgerüttelt" of issue #35 in the game frame of issue #26: "Wer spielt?", the player bar, the read-aloud briefing
-/// with the mode choice, remembering the items, the intermediate questions, the core question and the result. Every
+/// with the level's mode, remembering the items, the intermediate questions, the core question and the result. Every
 /// answer is typed, spoken or tapped and evaluated by the central matching; unrecognized answers are discarded.
 /// </summary>
 public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
@@ -41,7 +41,6 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
 
     private DiceQuizRound? _round;
     private ActivePlayer? _roundPlayer;
-    private DiceQuizMode _mode = DiceQuizMode.Dice;
     private Guid _sessionId;
     private DateTime _startedAtUtc;
     private TimeSpan _playedBefore;
@@ -171,7 +170,6 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         Voice = voice;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
-        Modes = Enum.GetValues<DiceQuizMode>().Select(m => new DiceQuizModeOptionViewModel(m, ModeTitle(m), ChooseMode)).ToList();
     }
 
     /// <summary>Gets the player bar.</summary>
@@ -182,9 +180,6 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets the speech input.</summary>
     public VoiceInputViewModel Voice { get; }
-
-    /// <summary>Gets the six stimulus modes of the briefing.</summary>
-    public IReadOnlyList<DiceQuizModeOptionViewModel> Modes { get; }
 
     /// <summary>Gets a value indicating whether the briefing is shown.</summary>
     public bool IsBriefing => Stage == DiceQuizStage.Briefing;
@@ -222,8 +217,8 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     /// <summary>Gets a value indicating whether a notice is shown.</summary>
     public bool HasNotice => !string.IsNullOrEmpty(NoticeText);
 
-    /// <summary>Gets the chosen stimulus mode.</summary>
-    public DiceQuizMode Mode => _round?.Mode ?? _mode;
+    /// <summary>Gets the stimulus mode of the current level.</summary>
+    public DiceQuizMode Mode => _round?.Mode ?? DiceQuizLevelCatalog.ModeFor(1);
 
     /// <summary>Gets the current round, or <c>null</c>.</summary>
     internal DiceQuizRound? Round => _round;
@@ -293,17 +288,6 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         Stage = DiceQuizStage.ChoosingPlayer;
         await PlayerPicker.ShowAsync(canCancel: false);
     });
-
-    private void ChooseMode(DiceQuizModeOptionViewModel? option)
-    {
-        if (option is null || !IsBriefing || _round is null || _round.Phase != DiceQuizPhase.Memorizing)
-        {
-            return;
-        }
-
-        _mode = option.Mode;
-        ShowRound(new DiceQuizRound(_round.Level, option.Mode, _round.Seed, _round.Questions));
-    }
 
     [RelayCommand]
     private Task StartAsync() => RunSafeAsync(async () =>
@@ -553,7 +537,6 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
                     _startedAtUtc = kept.StartedAtUtc;
                     _playedBefore = TimeSpan.FromSeconds(kept.ElapsedSeconds);
                     _roundPlayer = player;
-                    _mode = restored.Mode;
                     ShowRound(restored);
                     return;
                 }
@@ -581,7 +564,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     {
         PauseClock();
         var chosenLevel = level ?? (player.IsMainUser ? (await _adaptive.RecommendAsync(QuizType.DiceQuiz)).Level : 1);
-        var round = await _engine.CreateRoundAsync(chosenLevel, _mode, player.Kind);
+        var round = await _engine.CreateRoundAsync(chosenLevel, player.Kind);
         _roundPlayer = player;
         _sessionId = Guid.NewGuid();
         _startedAtUtc = _timeProvider.GetUtcNow().UtcDateTime;
@@ -597,11 +580,6 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         _memorizedBefore = TimeSpan.Zero;
         var culture = CultureInfo.CurrentCulture;
         var level = round.Level;
-        foreach (var option in Modes)
-        {
-            option.IsSelected = option.Mode == round.Mode;
-        }
-
         Items = round.Items.Select(i => new DiceQuizItemViewModel(i)).ToList();
         IsSoundMode = round.Mode == DiceQuizMode.AnimalSounds;
         IsCaptionVisible = false;

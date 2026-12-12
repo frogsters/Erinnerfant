@@ -39,33 +39,6 @@ public sealed class DiceQuizItemViewModel
     public bool ShowsName => Item.Mode is DiceQuizMode.Symbols or DiceQuizMode.Colors;
 }
 
-/// <summary>One stimulus mode on the briefing (issue #35).</summary>
-public sealed partial class DiceQuizModeOptionViewModel : CommunityToolkit.Mvvm.ComponentModel.ObservableObject
-{
-    [CommunityToolkit.Mvvm.ComponentModel.ObservableProperty]
-    private bool isSelected;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DiceQuizModeOptionViewModel"/> class.
-    /// </summary>
-    public DiceQuizModeOptionViewModel(DiceQuizMode mode, string title, Action<DiceQuizModeOptionViewModel> choose)
-    {
-        ArgumentNullException.ThrowIfNull(choose);
-        Mode = mode;
-        Title = title;
-        ChooseCommand = new CommunityToolkit.Mvvm.Input.RelayCommand(() => choose(this));
-    }
-
-    /// <summary>Gets the command choosing the mode.</summary>
-    public System.Windows.Input.ICommand ChooseCommand { get; }
-
-    /// <summary>Gets the mode.</summary>
-    public DiceQuizMode Mode { get; }
-
-    /// <summary>Gets the German title.</summary>
-    public string Title { get; }
-}
-
 /// <summary>One answer button of an intermediate or the core question (issue #35).</summary>
 public sealed class DiceQuizOptionViewModel
 {

@@ -10,7 +10,7 @@
              Title="{x:Static strings:AppResources.DiceQuizTitle}">
 
     <!--
-        The "Durchgerüttelt" of issue #35 on the warm wood table: the player bar at the top, briefing with mode choice,
+        The "Durchgerüttelt" of issue #35 on the warm wood table: the player bar at the top, briefing naming the mode of the level,
         the items to remember, the intermediate questions, the core question and the result in the middle and the game
         buttons at the bottom. "Wer spielt?" covers everything until a player is chosen.
     -->
@@ -42,36 +42,15 @@
                                        IsVisible="{Binding IsBusy}"
                                        Color="{DynamicResource Primary}" />
 
-                    <!-- Briefing: mode choice and two or three sentences, read aloud on request. -->
+                    <!-- Briefing: the level with its automatically assigned mode and two or three sentences, read aloud on request. -->
                     <Border x:Name="BriefingCard"
                             Style="{StaticResource CardBorder}"
                             IsVisible="{Binding IsBriefing}">
                         <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label Style="{StaticResource HeadlineLabel}"
+                            <Label x:Name="BriefingHeadline"
+                                   Style="{StaticResource HeadlineLabel}"
                                    Text="{Binding BriefingHeadline}"
                                    SemanticProperties.HeadingLevel="Level1" />
-                            <Label Style="{StaticResource CardTitleLabel}"
-                                   Text="{x:Static strings:AppResources.DiceQuizModeTitle}" />
-                            <FlexLayout x:Name="ModeChoice"
-                                        Wrap="Wrap"
-                                        JustifyContent="Start"
-                                        BindableLayout.ItemsSource="{Binding Modes}">
-                                <BindableLayout.ItemTemplate>
-                                    <DataTemplate x:DataType="vm:DiceQuizModeOptionViewModel">
-                                        <Button Style="{StaticResource SecondaryButton}"
-                                                Margin="0,0,8,8"
-                                                Text="{Binding Title}"
-                                                Command="{Binding ChooseCommand}">
-                                            <Button.Triggers>
-                                                <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
-                                                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                                                    <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
-                                                </DataTrigger>
-                                            </Button.Triggers>
-                                        </Button>
-                                    </DataTemplate>
-                                </BindableLayout.ItemTemplate>
-                            </FlexLayout>
                             <Label FontSize="{DynamicResource FontSizeSubheadline}"
                                    Text="{Binding BriefingText}" />
                             <Button Style="{StaticResource SecondaryButton}"

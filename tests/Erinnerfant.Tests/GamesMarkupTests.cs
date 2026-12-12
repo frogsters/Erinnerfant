@@ -92,7 +92,8 @@ public class GamesMarkupTests
         Assert.Equal("PlayerBar", layers[1].Elements().First().Name.LocalName);
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding IsBriefing}", Named("BriefingCard", "IsVisible"));
-        Assert.Equal("{Binding Modes}", Named("ModeChoice", "BindableLayout.ItemsSource"));
+        Assert.DoesNotContain(elements, e => (string?)e.Attribute(X + "Name") == "ModeChoice");
+        Assert.Equal("{Binding BriefingHeadline}", Named("BriefingHeadline", "Text"));
         Assert.Equal("{Binding ShowsVisualItems}", Named("ItemTable", "IsVisible"));
         Assert.Equal("{Binding IsAnswering}", Named("AnswerCard", "IsVisible"));
         Assert.Equal("{Binding IsFinished}", Named("ResultCard", "IsVisible"));

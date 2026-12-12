@@ -7464,15 +7464,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Was möchtest du dir merken?.
-        /// </summary>
-        public static string DiceQuizModeTitle {
-            get {
-                return ResourceManager.GetString("DiceQuizModeTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Würfel.
         /// </summary>
         public static string DiceQuizModeDice {

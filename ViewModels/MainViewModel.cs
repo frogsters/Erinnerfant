@@ -58,6 +58,7 @@ public partial class MainViewModel : ViewModelBase
         HeadsUpStackViewModel headsUp,
         DashboardContactsViewModel contacts,
         DashboardPlacesViewModel places,
+        DashboardListsViewModel lists,
         DashboardTamagotchiViewModel tamagotchi,
         AnchoredMenuCoordinator menus,
         IDemoHintCycler demoHints,
@@ -78,6 +79,7 @@ public partial class MainViewModel : ViewModelBase
         HeadsUp = headsUp;
         Contacts = contacts;
         Places = places;
+        Lists = lists;
         Tamagotchi = tamagotchi;
         _menus = menus;
         _quizInvitations = quizInvitations;
@@ -139,6 +141,9 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the place tiles.</summary>
     public DashboardPlacesViewModel Places { get; }
 
+    /// <summary>Gets the open lists section of the start page (issue #11).</summary>
+    public DashboardListsViewModel Lists { get; }
+
     /// <summary>Gets the elephant in the header with its feed overview.</summary>
     public DashboardTamagotchiViewModel Tamagotchi { get; }
 
@@ -160,6 +165,7 @@ public partial class MainViewModel : ViewModelBase
         Tamagotchi.CloseFeedCommand.Execute(null);
         Header.Stop();
         HeadsUp.Deactivate();
+        Lists.DismissOverlay();
         Appearance.Deactivate();
     }
 
@@ -205,6 +211,7 @@ public partial class MainViewModel : ViewModelBase
             HeadsUp.LoadCommand.ExecuteAsync(null),
             Contacts.LoadCommand.ExecuteAsync(null),
             Places.LoadCommand.ExecuteAsync(null),
+            Lists.LoadCommand.ExecuteAsync(null),
             Tamagotchi.LoadCommand.ExecuteAsync(null),
             weather);
         await RefreshQuizInvitationAsync();

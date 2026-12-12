@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.ListWidgetTile"
+             x:DataType="vm:DashboardListWidgetViewModel">
+
+    <!--
+        Open list widget of the start page (issue #11), used by the list and the grid layout: type and name, the first
+        open entries ending with an ellipsis and how many more are open; a tap opens the list in the overlay.
+    -->
+    <ContentView.Content>
+            <Border Style="{StaticResource DashboardTileBorder}"
+                    SemanticProperties.Description="{Binding AccessibleName}"
+                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardListHint}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{Binding Glyph}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center">
+                            <Label Style="{StaticResource CardTitleLabel}"
+                                   Text="{Binding Title}"
+                                   MaxLines="1"
+                                   LineBreakMode="TailTruncation" />
+                            <Label Style="{StaticResource CardDetailLabel}"
+                                   Text="{Binding SummaryText}"
+                                   MaxLines="1"
+                                   LineBreakMode="TailTruncation" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding PreviewItems}"
+                                         IsVisible="{Binding HasPreview}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding .}"
+                                       MaxLines="1"
+                                       LineBreakMode="TailTruncation" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding RemainingText}"
+                           IsVisible="{Binding HasRemaining}" />
+                </VerticalStackLayout>
+            </Border>
+    </ContentView.Content>
+</ContentView>

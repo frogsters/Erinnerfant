@@ -70,6 +70,19 @@ public partial class MainPage : ContentPage
     }
 
     /// <inheritdoc />
+    protected override bool OnBackButtonPressed()
+    {
+        // The back button first closes a list opened in the overlay, as users expect from a pop-up.
+        if (_viewModel.Lists.IsOverlayOpen)
+        {
+            _viewModel.Lists.CloseOverlayCommand.Execute(null);
+            return true;
+        }
+
+        return base.OnBackButtonPressed();
+    }
+
+    /// <inheritdoc />
     protected override void OnDisappearing()
     {
         Mascot.Stop();

@@ -36,6 +36,7 @@ public partial class SettingsViewModel : AdminViewModelBase
         _allTiles = new[]
         {
             Tile(Routes.AppearanceSettings, AppResources.SettingsTileAppearance, AppResources.SettingsTileAppearanceHint, Icons.Settings),
+            Tile(Routes.DashboardWidgetSettings, AppResources.SettingsTileDashboard, AppResources.SettingsTileDashboardHint, Icons.Home),
             Tile(Routes.SecuritySettings, AppResources.SettingsTileSecurity, AppResources.SettingsTileSecurityHint, Icons.Security),
             Tile(Routes.EmergencySettings, AppResources.SettingsTileEmergency, AppResources.SettingsTileEmergencyHint, Icons.Emergency),
             Tile(Routes.Contacts, AppResources.SettingsTileContacts, AppResources.SettingsTileContactsHint, Icons.Contacts),

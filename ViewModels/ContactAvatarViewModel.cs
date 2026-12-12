@@ -4,7 +4,7 @@ using Erinnerfant.Models;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// One contact on the start page (issue #29): a round photo or initials, the name and the group, on the page
+/// One contact widget on the start page (issue #29): a round photo or initials, the name, the group and the last call, on the page
 /// background without a surrounding box. A tap calls, the three-dot button or a long press opens the menu beneath it.
 /// </summary>
 public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
@@ -15,11 +15,13 @@ public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
     /// Initializes a new instance of the <see cref="ContactAvatarViewModel"/> class.
     /// </summary>
     /// <param name="contact">The contact shown.</param>
+    /// <param name="lastCallText">The last call as a phrase, e.g. "Gestern telefoniert"; empty if never called.</param>
     /// <param name="call">Calls the contact.</param>
     /// <param name="actions">The secondary actions of the menu.</param>
     /// <param name="coordinator">Keeps only one menu open.</param>
     public ContactAvatarViewModel(
         SocialContact contact,
+        string lastCallText,
         Func<Task> call,
         IEnumerable<(string Title, string Glyph, Func<Task> Run)> actions,
         AnchoredMenuCoordinator coordinator)
@@ -30,6 +32,7 @@ public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
         Name = contact.DisplayName;
         PhotoUri = contact.PhotoUri;
         RoleText = contact.Group is null ? string.Empty : ContactPresentation.GetGroupTitle(contact.Group);
+        LastCallText = lastCallText ?? string.Empty;
         Initials = ProactiveCardViewModel.GetInitials(contact.DisplayName);
         _call = call;
         SetMenuActions(actions);
@@ -59,8 +62,14 @@ public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
     /// <summary>Gets a value indicating whether a group is shown.</summary>
     public bool HasRole => RoleText.Length > 0;
 
+    /// <summary>Gets the last call as a phrase, e.g. "Vor 3 Tagen telefoniert"; empty if the contact was never called.</summary>
+    public string LastCallText { get; }
+
+    /// <summary>Gets a value indicating whether the last call is shown.</summary>
+    public bool HasLastCall => LastCallText.Length > 0;
+
     /// <inheritdoc />
-    public override string AccessibleName => HasRole ? $"{Name}, {RoleText}" : Name;
+    public override string AccessibleName => string.Join(", ", new[] { Name, RoleText, LastCallText }.Where(t => t.Length > 0));
 
     /// <summary>Calls the contact.</summary>
     [RelayCommand]

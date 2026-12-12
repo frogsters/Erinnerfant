@@ -32,6 +32,9 @@ public static class Routes
     /// <summary>Sub-page for the central photo pool: pool size, device gallery and picked own photos (admin tier, issue #34).</summary>
     public const string PhotoSettings = "PhotoSettingsPage";
 
+    /// <summary>Sub-page choosing the contacts and places of the start page and the layout of its widget sections (admin tier).</summary>
+    public const string DashboardWidgetSettings = "DashboardWidgetSettingsPage";
+
     /// <summary>Sub-page with the curves of the key figures (admin tier, issue #32).</summary>
     public const string AdminDashboard = "AdminDashboardPage";
 

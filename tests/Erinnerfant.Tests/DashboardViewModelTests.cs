@@ -393,10 +393,10 @@ public sealed class DashboardViewModelTests
     }
 
     private DashboardContactsViewModel CreateContacts(IContactService contacts) =>
-        new(contacts, _features, _phone, _navigation, _menus, NullLogger<DashboardContactsViewModel>.Instance);
+        new(contacts, _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, NullLogger<DashboardContactsViewModel>.Instance);
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places, IMapLauncher maps) =>
-        new(new StubPlaceService(places), _features, maps, _menus, NullLogger<DashboardPlacesViewModel>.Instance);
+        new(new StubPlaceService(places), _features, maps, _menus, new FakeDashboardWidgetSettingsService(), NullLogger<DashboardPlacesViewModel>.Instance);
 
     private sealed class StubWeatherService(WeatherSnapshot? weather, bool fail) : IWeatherService
     {
@@ -404,7 +404,7 @@ public sealed class DashboardViewModelTests
             fail ? throw new HttpRequestException("offline") : Task.FromResult(weather);
     }
 
-    private sealed class StubContactService(IReadOnlyList<SocialContact> contacts, string? number) : IContactService
+    internal sealed class StubContactService(IReadOnlyList<SocialContact> contacts, string? number) : IContactService
     {
         public Task<IReadOnlyList<SocialContact>> GetContactsAsync() => Task.FromResult(contacts);
 
@@ -422,7 +422,7 @@ public sealed class DashboardViewModelTests
         public Task DeleteContactAsync(Guid id) => throw new NotSupportedException();
     }
 
-    private sealed class StubPlaceService(IReadOnlyList<Place> places) : IPlaceService
+    internal sealed class StubPlaceService(IReadOnlyList<Place> places) : IPlaceService
     {
         public Task<IReadOnlyList<Place>> GetPlacesAsync() => Task.FromResult(places);
 
@@ -443,7 +443,7 @@ public sealed class DashboardViewModelTests
         public Task<Place> SaveVehicleAsync(Guid? id, string name, BluetoothDeviceInfo? device) => throw new NotSupportedException();
     }
 
-    private sealed class StubMapLauncher : IMapLauncher
+    internal sealed class StubMapLauncher : IMapLauncher
     {
         public List<string> Opened { get; } = new();
 

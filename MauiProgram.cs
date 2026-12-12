@@ -288,6 +288,7 @@ public static class MauiProgram
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
+        builder.Services.AddSingleton<IDashboardWidgetSettingsService, PreferencesDashboardWidgetSettingsService>();
 #if ANDROID
         builder.Services.AddSingleton<IDynamicColorProvider, Platforms.Android.Services.AndroidDynamicColorProvider>();
         builder.Services.AddSingleton<ISystemAccessibilityService, Platforms.Android.Services.AndroidSystemAccessibilityService>();
@@ -336,6 +337,7 @@ public static class MauiProgram
         builder.Services.AddTransient<HeadsUpStackViewModel>();
         builder.Services.AddTransient<DashboardContactsViewModel>();
         builder.Services.AddTransient<DashboardPlacesViewModel>();
+        builder.Services.AddTransient<DashboardListsViewModel>();
         builder.Services.AddTransient<DashboardTamagotchiViewModel>();
         builder.Services.AddTransient<DiaryTimelineViewModel>();
         builder.Services.AddTransient<CardFeedViewModel>();
@@ -347,6 +349,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SetupViewModel>();
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<AppearanceSettingsViewModel>();
+        builder.Services.AddTransient<DashboardWidgetSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
@@ -385,6 +388,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SetupPage>();
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<AppearanceSettingsPage>();
+        builder.Services.AddTransient<DashboardWidgetSettingsPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<AdminDashboardPage>();

@@ -9,6 +9,7 @@ public static class AdminRoutes
     {
         Routes.Settings,
         Routes.AppearanceSettings,
+        Routes.DashboardWidgetSettings,
         Routes.KioskSettings,
         Routes.PhotoSettings,
         Routes.AdminDashboard,

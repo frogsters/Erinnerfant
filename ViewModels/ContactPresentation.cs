@@ -44,4 +44,32 @@ public static class ContactPresentation
         ContactImportance.Star => AppResources.ContactImportanceStar,
         _ => AppResources.ContactImportanceUnmarked
     };
+
+    /// <summary>Days after which the last call is only described as "more than a month ago".</summary>
+    public const int LastCallRecentDays = 30;
+
+    /// <summary>
+    /// Describes when a contact was last called, counted in calendar days of <paramref name="timeZone"/>:
+    /// "Heute telefoniert", "Gestern telefoniert", "Vor 3 Tagen telefoniert" or "Vor über einem Monat telefoniert";
+    /// empty if the contact was never called.
+    /// </summary>
+    public static string GetLastCallText(DateTime? lastCalledAtUtc, DateTimeOffset now, TimeZoneInfo timeZone)
+    {
+        ArgumentNullException.ThrowIfNull(timeZone);
+        if (lastCalledAtUtc is not { } calledUtc)
+        {
+            return string.Empty;
+        }
+
+        var today = TimeZoneInfo.ConvertTime(now, timeZone).Date;
+        var calledDay = TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(calledUtc, DateTimeKind.Utc), timeZone).Date;
+        var days = (today - calledDay).Days;
+        return days switch
+        {
+            <= 0 => AppResources.DashboardContactLastCallToday,
+            1 => AppResources.DashboardContactLastCallYesterday,
+            <= LastCallRecentDays => string.Format(System.Globalization.CultureInfo.CurrentCulture, AppResources.DashboardContactLastCallDaysFormat, days),
+            _ => AppResources.DashboardContactLastCallLongAgo
+        };
+    }
 }

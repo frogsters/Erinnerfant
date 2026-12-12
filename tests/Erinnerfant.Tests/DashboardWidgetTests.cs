@@ -1,0 +1,594 @@
+using System.Xml.Linq;
+using Erinnerfant.Models;
+using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Lists;
+using Erinnerfant.Services.Settings;
+using Erinnerfant.ViewModels;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>
+/// The configurable widget sections of the start page: contacts and places as a list or a grid with a chosen
+/// selection (issue #29), the open lists with a compact preview and the check-off overlay (issue #11), and their
+/// settings page in the fixed "Sehr klein" size (issue #23).
+/// </summary>
+public sealed class DashboardWidgetTests : IAsyncLifetime
+{
+    private static readonly DateTimeOffset Now = new(2026, 12, 11, 17, 4, 30, TimeSpan.Zero);
+    private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
+
+    private readonly ManualTimeProvider _time = new(Now);
+    private readonly AnchoredMenuCoordinator _menus = new();
+    private readonly FakePhoneCallLauncher _phone = new();
+    private readonly FakeNavigation _navigation = new();
+    private readonly FakeFeatureFlagService _features = new();
+    private readonly TestDatabase _db = new();
+    private readonly FeatureFlagService _realFeatures;
+    private readonly ListService _listService;
+
+    public DashboardWidgetTests()
+    {
+        _realFeatures = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
+        _listService = new ListService(_db.Lists, _db.Database, _db.People, _realFeatures, _time, NullLogger<ListService>.Instance);
+    }
+
+    public Task InitializeAsync() => _realFeatures.InitializeAsync();
+
+    public async Task DisposeAsync()
+    {
+        _realFeatures.Dispose();
+        await _db.DisposeAsync();
+    }
+
+    // Settings storage
+
+    [Fact]
+    public void Storage_WithoutStoredValues_UsesTheGridAndTheAutomaticChoice()
+    {
+        var settings = DashboardWidgetSettingsStorage.FromStoredValues(_ => null, NullLogger.Instance);
+
+        Assert.Equal(DashboardWidgetLayout.Grid, settings.ContactsLayout);
+        Assert.Equal(DashboardWidgetLayout.Grid, settings.PlacesLayout);
+        Assert.Equal(DashboardWidgetLayout.Grid, settings.ListsLayout);
+        Assert.Empty(settings.SelectedContactIds);
+        Assert.Empty(settings.SelectedPlaceIds);
+    }
+
+    [Fact]
+    public void Storage_RoundTripsLayoutsAndChosenIds()
+    {
+        var contact = Guid.NewGuid();
+        var place = Guid.NewGuid();
+        var original = new DashboardWidgetSettings
+        {
+            ContactsLayout = DashboardWidgetLayout.List,
+            PlacesLayout = DashboardWidgetLayout.Grid,
+            ListsLayout = DashboardWidgetLayout.List,
+            SelectedContactIds = new HashSet<Guid> { contact },
+            SelectedPlaceIds = new HashSet<Guid> { place }
+        };
+
+        var stored = DashboardWidgetSettingsStorage.ToStoredValues(original);
+        var read = DashboardWidgetSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+
+        Assert.Equal(DashboardWidgetLayout.List, read.ContactsLayout);
+        Assert.Equal(DashboardWidgetLayout.Grid, read.PlacesLayout);
+        Assert.Equal(DashboardWidgetLayout.List, read.ListsLayout);
+        Assert.Equal([contact], read.SelectedContactIds);
+        Assert.Equal([place], read.SelectedPlaceIds);
+    }
+
+    [Fact]
+    public void Storage_IgnoresInvalidValues()
+    {
+        var valid = Guid.NewGuid();
+        var stored = new Dictionary<string, string>
+        {
+            [DashboardWidgetSettingsStorage.ContactsLayoutKey] = "Kacheln",
+            [DashboardWidgetSettingsStorage.ContactIdsKey] = $"kaputt,{valid}"
+        };
+
+        var read = DashboardWidgetSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+
+        Assert.Equal(DashboardWidgetLayout.Grid, read.ContactsLayout);
+        Assert.Equal([valid], read.SelectedContactIds);
+    }
+
+    // Contacts
+
+    [Fact]
+    public void ContactSelection_WithoutChoice_FallsBackToTheMostImportant()
+    {
+        var contacts = Enumerable.Range(1, 8).Select(i => Contact($"K{i}")).Append(Contact("Herz", ContactImportance.Heart)).ToList();
+
+        var shown = DashboardContactsViewModel.Select(contacts, new HashSet<Guid>()).ToList();
+
+        Assert.Equal(DashboardContactsViewModel.MaxContacts, shown.Count);
+        Assert.Equal("Herz", shown[0].DisplayName);
+    }
+
+    [Fact]
+    public void ContactSelection_ShowsOnlyTheChosenActiveContacts()
+    {
+        var anna = Contact("Anna");
+        var ben = Contact("Ben", ContactImportance.Heart);
+        var old = Contact("Old", isActive: false);
+        var carl = Contact("Carl");
+
+        var shown = DashboardContactsViewModel.Select([anna, ben, old, carl], new HashSet<Guid> { anna.Id, ben.Id, old.Id });
+
+        Assert.Equal(["Ben", "Anna"], shown.Select(c => c.DisplayName));
+    }
+
+    [Theory]
+    [InlineData(0, "Heute telefoniert")]
+    [InlineData(1, "Gestern telefoniert")]
+    [InlineData(3, "Vor 3 Tagen telefoniert")]
+    [InlineData(45, "Vor über einem Monat telefoniert")]
+    public void LastCall_IsDescribedInCalendarDays(int daysAgo, string expected)
+    {
+        var text = ContactPresentation.GetLastCallText(Now.UtcDateTime.AddDays(-daysAgo), Now, TimeZoneInfo.Utc);
+
+        Assert.Equal(expected, text);
+    }
+
+    [Fact]
+    public void LastCall_IsEmptyForNeverCalledContacts()
+    {
+        Assert.Equal(string.Empty, ContactPresentation.GetLastCallText(null, Now, TimeZoneInfo.Utc));
+    }
+
+    [Fact]
+    public async Task Contacts_FollowTheChosenLayoutAndSelectionAndShowTheLastCall()
+    {
+        var anna = Contact("Anna", lastCalled: Now.UtcDateTime.AddDays(-1));
+        var ben = Contact("Ben");
+        var carl = Contact("Carl");
+        var widgets = new FakeDashboardWidgetSettingsService(new DashboardWidgetSettings
+        {
+            ContactsLayout = DashboardWidgetLayout.List,
+            SelectedContactIds = new HashSet<Guid> { anna.Id, carl.Id }
+        });
+        var section = CreateContacts([anna, ben, carl], widgets);
+
+        await section.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(section.IsList);
+        Assert.False(section.IsGrid);
+        Assert.Equal(["Anna", "Carl"], section.Contacts.Select(c => c.Name));
+        Assert.True(section.Contacts[0].HasLastCall);
+        Assert.False(section.Contacts[1].HasLastCall);
+        Assert.Contains(section.Contacts[0].LastCallText, section.Contacts[0].AccessibleName, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Contacts_InTheGrid_AreArrangedInRowsOfTwo()
+    {
+        var section = CreateContacts([Contact("A"), Contact("B"), Contact("C")], new FakeDashboardWidgetSettingsService());
+
+        await section.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(section.IsGrid);
+        Assert.Equal(2, section.Rows.Count);
+        Assert.True(section.Rows[0].HasRight);
+        Assert.False(section.Rows[1].HasRight);
+        Assert.Equal("C", section.Rows[1].Left.Name);
+    }
+
+    // Places
+
+    [Fact]
+    public void PlaceSelection_WithoutChoice_FallsBackToTheAutomaticChoice()
+    {
+        var places = new[] { Place("Apotheke", PlaceIcon.Pharmacy, 5), Place("Daheim", PlaceIcon.Home), Place("Auto", PlaceIcon.Car, 50) };
+
+        Assert.Equal(["Daheim", "Apotheke"], DashboardPlacesViewModel.Select(places, new HashSet<Guid>()).Select(p => p.Name));
+    }
+
+    [Fact]
+    public void PlaceSelection_ShowsOnlyTheChosenPlacesWithAPosition()
+    {
+        var pharmacy = Place("Apotheke", PlaceIcon.Pharmacy);
+        var school = Place("Schule", PlaceIcon.School);
+        var unknown = Place("Irgendwo", PlaceIcon.None, withPosition: false);
+        var car = Place("Auto", PlaceIcon.Car);
+
+        var shown = DashboardPlacesViewModel.Select([pharmacy, school, unknown, car], new HashSet<Guid> { school.Id, unknown.Id, car.Id });
+
+        Assert.Equal(["Schule"], shown.Select(p => p.Name));
+    }
+
+    [Fact]
+    public async Task Places_FollowTheChosenLayout()
+    {
+        var places = new[] { Place("Daheim", PlaceIcon.Home), Place("Apotheke", PlaceIcon.Pharmacy), Place("Schule", PlaceIcon.School) };
+        var widgets = new FakeDashboardWidgetSettingsService(new DashboardWidgetSettings { PlacesLayout = DashboardWidgetLayout.List });
+        var section = new DashboardPlacesViewModel(new DashboardViewModelTests.StubPlaceService(places), _features, new DashboardViewModelTests.StubMapLauncher(), _menus, widgets, NullLogger<DashboardPlacesViewModel>.Instance);
+
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.True(section.IsList);
+        Assert.Equal(3, section.Places.Count);
+
+        widgets.Save(widgets.Current with { PlacesLayout = DashboardWidgetLayout.Grid });
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.True(section.IsGrid);
+        Assert.Equal(2, section.Rows.Count);
+    }
+
+    // Open lists
+
+    [Fact]
+    public void OpenList_CountsListsWithoutEntriesOrWithUncheckedOnes()
+    {
+        var list = new List { Id = Guid.NewGuid(), Title = "Einkauf", Type = ListType.Shopping };
+
+        Assert.True(DashboardListsViewModel.IsOpen(new ListSummary(list, ListItemCounts.Empty)));
+        Assert.True(DashboardListsViewModel.IsOpen(new ListSummary(list, new ListItemCounts(3, 2))));
+        Assert.False(DashboardListsViewModel.IsOpen(new ListSummary(list, new ListItemCounts(3, 3))));
+    }
+
+    [Fact]
+    public void ListWidget_PreviewsTwoOpenEntriesWithEllipsisAndTheRemainingCount()
+    {
+        var details = Details("Urlaub", ListType.Packing, Enumerable.Range(1, 20).Select(i => ($"Teil {i}", i == 1)).ToArray());
+
+        var widget = new DashboardListWidgetViewModel(details, _ => Task.CompletedTask);
+
+        Assert.Equal(["Teil 2", "Teil 3…"], widget.PreviewItems);
+        Assert.Equal("+ 17 weitere offen", widget.RemainingText);
+        Assert.Equal("Packen · 19 offen", widget.SummaryText);
+        Assert.Equal(19, widget.OpenCount);
+    }
+
+    [Fact]
+    public void ListWidget_WithFewEntries_ShowsThemWithoutEllipsisOrRemainingCount()
+    {
+        var widget = new DashboardListWidgetViewModel(Details("Einkauf", ListType.Shopping, ("Milch", false), ("Brot", false)), _ => Task.CompletedTask);
+
+        Assert.Equal(["Milch", "Brot"], widget.PreviewItems);
+        Assert.False(widget.HasRemaining);
+        Assert.Equal("2 offen", widget.OpenCountText);
+    }
+
+    [Fact]
+    public void ListWidget_ShortensLongEntries()
+    {
+        var text = DashboardListWidgetViewModel.Shorten(new string('a', 60), moreFollow: false);
+
+        Assert.Equal(DashboardListWidgetViewModel.MaxPreviewLength, text.Length);
+        Assert.EndsWith("…", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ListWidget_WithoutEntries_SaysItIsEmpty()
+    {
+        var widget = new DashboardListWidgetViewModel(Details("Neu", ListType.Other), _ => Task.CompletedTask);
+
+        Assert.False(widget.HasPreview);
+        Assert.Equal("Sonstiges · Noch leer", widget.SummaryText);
+    }
+
+    [Fact]
+    public async Task Lists_ShowOnlyOpenListsInTheChosenLayout()
+    {
+        var shopping = await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        var milk = await _listService.AddItemAsync(shopping.Id, "Milch");
+        await _listService.AddItemAsync(shopping.Id, "Brot");
+        var done = await _listService.CreateListAsync("Erledigt", ListType.Tasks);
+        var item = await _listService.AddItemAsync(done.Id, "Anrufen");
+        await _listService.SetItemCheckedAsync(item.Id, true);
+        var widgets = new FakeDashboardWidgetSettingsService(new DashboardWidgetSettings { ListsLayout = DashboardWidgetLayout.List });
+        var section = CreateLists(widgets);
+
+        await section.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(section.IsAvailable);
+        Assert.True(section.IsList);
+        Assert.False(section.HasNoOpenLists);
+        var widget = Assert.Single(section.Lists);
+        Assert.Equal("Einkauf", widget.Title);
+        Assert.Equal("Einkauf · 2 offen", widget.SummaryText);
+        Assert.Equal(["Milch", "Brot"], widget.PreviewItems);
+        Assert.NotEqual(Guid.Empty, milk.Id);
+    }
+
+    [Fact]
+    public async Task Lists_WithoutOpenLists_ShowTheEmptyState()
+    {
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+
+        await section.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(section.IsAvailable);
+        Assert.True(section.HasNoOpenLists);
+        Assert.Empty(section.Lists);
+    }
+
+    [Fact]
+    public async Task Lists_StayHiddenWhileTheFeatureIsOff()
+    {
+        await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        _features.Disabled.Add(FeatureNames.Lists);
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+
+        await section.LoadCommand.ExecuteAsync(null);
+
+        Assert.False(section.IsAvailable);
+        Assert.False(section.HasNoOpenLists);
+        Assert.Empty(section.Lists);
+    }
+
+    [Fact]
+    public async Task Overlay_ChecksOffEntriesDirectlyAndUpdatesThePreview()
+    {
+        var list = await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        foreach (var text in new[] { "Milch", "Brot", "Eier" })
+        {
+            await _listService.AddItemAsync(list.Id, text);
+        }
+
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.Equal("+ 1 weitere offen", section.Lists[0].RemainingText);
+
+        await section.Lists[0].OpenCommand.ExecuteAsync(null);
+        Assert.True(section.IsOverlayOpen);
+        Assert.Equal("Einkauf", section.OverlayTitle);
+        Assert.Equal(["Milch", "Brot", "Eier"], section.OverlayItems.Select(i => i.Text));
+
+        section.OverlayItems[0].IsChecked = true;
+        await WaitUntilAsync(() => section.Lists[0].OpenCount == 2);
+
+        var stored = await _listService.GetListAsync(list.Id);
+        Assert.True(stored!.Items.Single(i => i.Text == "Milch").IsChecked);
+        Assert.Equal(["Brot", "Eier"], section.Lists[0].PreviewItems);
+        Assert.False(section.Lists[0].HasRemaining);
+        Assert.Same(section.Lists[0], section.Rows[0].Left);
+    }
+
+    [Fact]
+    public async Task Overlay_ClosingAfterEverythingIsCheckedOff_RemovesTheList()
+    {
+        var list = await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        await _listService.AddItemAsync(list.Id, "Milch");
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+        await section.LoadCommand.ExecuteAsync(null);
+        await section.Lists[0].OpenCommand.ExecuteAsync(null);
+
+        section.OverlayItems[0].ToggleCommand.Execute(null);
+        await WaitUntilAsync(() => section.Lists[0].OpenCount == 0);
+        await section.CloseOverlayCommand.ExecuteAsync(null);
+
+        Assert.False(section.IsOverlayOpen);
+        Assert.Empty(section.OverlayItems);
+        Assert.True(section.HasNoOpenLists);
+    }
+
+    [Fact]
+    public async Task Overlay_OpensTheFullListOnRequest()
+    {
+        var list = await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        var section = CreateLists(new FakeDashboardWidgetSettingsService());
+        await section.LoadCommand.ExecuteAsync(null);
+        await section.Lists[0].OpenCommand.ExecuteAsync(null);
+
+        await section.OpenFullListCommand.ExecuteAsync(null);
+
+        Assert.False(section.IsOverlayOpen);
+        var (route, parameters) = Assert.Single(_navigation.Pushed);
+        Assert.Equal(Routes.ListDetail, route);
+        Assert.Equal(list.Id, parameters![ListNavigation.ListIdParameter]);
+    }
+
+    // Settings page
+
+    [Fact]
+    public async Task Settings_ChoosingContactsAndPlacesAndLayoutsIsSaved()
+    {
+        var anna = Contact("Anna");
+        var ben = Contact("Ben");
+        var home = Place("Daheim", PlaceIcon.Home);
+        var widgets = new FakeDashboardWidgetSettingsService();
+        var viewModel = new DashboardWidgetSettingsViewModel(
+            widgets,
+            new DashboardViewModelTests.StubContactService([ben, anna, Contact("Old", isActive: false)], null),
+            new DashboardViewModelTests.StubPlaceService([home, Place("Auto", PlaceIcon.Car)]),
+            _features,
+            new FakeAdminSession(),
+            NullLogger<DashboardWidgetSettingsViewModel>.Instance);
+
+        await viewModel.LoadCommand.ExecuteAsync(null);
+        Assert.Equal(["Anna", "Ben"], viewModel.ContactOptions.Select(o => o.Title));
+        Assert.Equal(["Daheim"], viewModel.PlaceOptions.Select(o => o.Title));
+
+        viewModel.ContactOptions[1].IsSelected = true;
+        viewModel.PlaceOptions[0].IsSelected = true;
+        viewModel.ContactsLayoutGroup.Options.Single(o => o.Title == "Liste").SelectCommand.Execute(null);
+
+        Assert.Equal([ben.Id], widgets.Current.SelectedContactIds);
+        Assert.Equal([home.Id], widgets.Current.SelectedPlaceIds);
+        Assert.Equal(DashboardWidgetLayout.List, widgets.Current.ContactsLayout);
+
+        viewModel.ResetContactSelectionCommand.Execute(null);
+        Assert.Empty(widgets.Current.SelectedContactIds);
+        Assert.False(viewModel.ContactOptions[1].IsSelected);
+    }
+
+    [Fact]
+    public async Task Settings_HideTheAreasOfDisabledFeatures()
+    {
+        _features.Disabled.UnionWith([FeatureNames.Contacts, FeatureNames.Lists]);
+        var viewModel = new DashboardWidgetSettingsViewModel(
+            new FakeDashboardWidgetSettingsService(),
+            new DashboardViewModelTests.StubContactService([Contact("Anna")], null),
+            new DashboardViewModelTests.StubPlaceService([]),
+            _features,
+            new FakeAdminSession(),
+            NullLogger<DashboardWidgetSettingsViewModel>.Instance);
+
+        await viewModel.LoadCommand.ExecuteAsync(null);
+
+        Assert.False(viewModel.IsContactsAvailable);
+        Assert.False(viewModel.IsListsAvailable);
+        Assert.True(viewModel.IsPlacesAvailable);
+        Assert.True(viewModel.HasNoPlaces);
+        Assert.Empty(viewModel.ContactOptions);
+    }
+
+    [Fact]
+    public void Settings_RefuseToSaveWhileTheAdminTierIsLocked()
+    {
+        var widgets = new FakeDashboardWidgetSettingsService();
+        var viewModel = new DashboardWidgetSettingsViewModel(
+            widgets,
+            new DashboardViewModelTests.StubContactService([], null),
+            new DashboardViewModelTests.StubPlaceService([]),
+            _features,
+            new FakeAdminSession { IsAdminUnlocked = false },
+            NullLogger<DashboardWidgetSettingsViewModel>.Instance);
+
+        viewModel.ListsLayoutGroup.Options.Single(o => o.Title == "Liste").SelectCommand.Execute(null);
+
+        Assert.Equal(0, widgets.SaveCount);
+    }
+
+    // Markup
+
+    [Fact]
+    public void SettingsPage_UsesTheFixedSettingsSizes()
+    {
+        var page = Load("Views/DashboardWidgetSettingsPage.xaml");
+        var merged = Assert.Single(page.Descendants(), e => e.Name.LocalName == "ResourceDictionary.MergedDictionaries");
+
+        Assert.Contains(merged.Elements(), e => e.Name.LocalName == "SettingsSizes");
+        Assert.True(Services.Security.AdminRoutes.Contains(Routes.DashboardWidgetSettings));
+    }
+
+    [Fact]
+    public void SettingsPage_OffersSelectionAndLayoutForEverySection()
+    {
+        var bindings = Load("Views/DashboardWidgetSettingsPage.xaml").Descendants()
+            .SelectMany(e => e.Attributes()).Select(a => a.Value).ToList();
+
+        Assert.Contains("{Binding ContactsLayoutGroup}", bindings);
+        Assert.Contains("{Binding PlacesLayoutGroup}", bindings);
+        Assert.Contains("{Binding ListsLayoutGroup}", bindings);
+        Assert.Contains("{Binding ContactOptions}", bindings);
+        Assert.Contains("{Binding PlaceOptions}", bindings);
+        Assert.Contains("{Binding IsSelected, Mode=TwoWay}", bindings);
+    }
+
+    [Fact]
+    public void MainPage_OrdersContactsThenPlacesThenOpenLists()
+    {
+        var elements = Load("Views/MainPage.xaml").Descendants().ToList();
+        int IndexOf(string name) => elements.FindIndex(e => (string?)e.Attribute(X + "Name") == name);
+
+        Assert.InRange(IndexOf("ContactsSection"), 0, IndexOf("PlacesSection") - 1);
+        Assert.InRange(IndexOf("PlacesSection"), 0, IndexOf("ListsSection") - 1);
+    }
+
+    [Theory]
+    [InlineData("Contacts")]
+    [InlineData("Places")]
+    [InlineData("Lists")]
+    public void MainPage_SwitchesEverySectionBetweenListAndGrid(string section)
+    {
+        var elements = Load("Views/MainPage.xaml").Descendants().ToList();
+        var list = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == section + "List");
+        var grid = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == section + "Grid");
+
+        Assert.Equal($"{{Binding {section}.IsList}}", (string?)list.Attribute("IsVisible"));
+        Assert.Equal($"{{Binding {section}.IsGrid}}", (string?)grid.Attribute("IsVisible"));
+        Assert.Equal($"{{Binding {section}.Rows}}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
+        Assert.Contains(grid.Descendants(), e => (string?)e.Attribute("ColumnDefinitions") == "*,*");
+    }
+
+    [Fact]
+    public void MainPage_ShowsTheEmptyStateOfTheOpenLists()
+    {
+        var section = Assert.Single(Load("Views/MainPage.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "ListsSection");
+
+        Assert.Equal("{Binding Lists.IsAvailable}", (string?)section.Attribute("IsVisible"));
+        Assert.Contains(section.Descendants(), e => (string?)e.Attribute("IsVisible") == "{Binding Lists.HasNoOpenLists}");
+    }
+
+    [Fact]
+    public void MainPage_OpensListsInAnOverlayWithCheckBoxesAndAClosingButton()
+    {
+        var overlay = Assert.Single(Load("Views/MainPage.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "ListOverlay");
+        var items = overlay.Descendants().ToList();
+
+        Assert.Equal("{Binding Lists.IsOverlayOpen}", (string?)overlay.Attribute("IsVisible"));
+        Assert.Equal("2", (string?)overlay.Attribute("Grid.RowSpan"));
+        Assert.Contains(items, e => e.Name.LocalName == "CheckBox" && (string?)e.Attribute("IsChecked") == "{Binding IsChecked, Mode=TwoWay}");
+        Assert.Contains(items, e => (string?)e.Attribute("Command") == "{Binding Lists.CloseOverlayCommand}");
+        Assert.Contains(items, e => (string?)e.Attribute("Command") == "{Binding Lists.OpenFullListCommand}");
+    }
+
+    [Fact]
+    public void ListWidget_ShowsThePreviewAndTheRemainingCount()
+    {
+        var bindings = Load("Controls/ListWidgetTile.xaml").Descendants().SelectMany(e => e.Attributes()).Select(a => a.Value).ToList();
+
+        Assert.Contains("{Binding PreviewItems}", bindings);
+        Assert.Contains("{Binding RemainingText}", bindings);
+        Assert.Contains("{Binding SummaryText}", bindings);
+        Assert.Contains("{Binding OpenCommand}", bindings);
+    }
+
+    [Theory]
+    [InlineData("Controls/ContactWidgetTile.xaml")]
+    [InlineData("Controls/PlaceWidgetTile.xaml")]
+    [InlineData("Controls/ListWidgetTile.xaml")]
+    public void WidgetTiles_SetTheirContentExplicitly(string file)
+    {
+        Assert.Contains(Load(file).Root!.Elements(), e => e.Name.LocalName == "ContentView.Content");
+    }
+
+    private static XDocument Load(string file) => XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(file));
+
+    private static async Task WaitUntilAsync(Func<bool> condition)
+    {
+        for (var i = 0; i < 200 && !condition(); i++)
+        {
+            await Task.Delay(10);
+        }
+
+        Assert.True(condition());
+    }
+
+    private static ListDetails Details(string title, ListType type, params (string Text, bool IsChecked)[] items)
+    {
+        var list = new List { Id = Guid.NewGuid(), Title = title, Type = type };
+        return new ListDetails(
+            list,
+            items.Select((item, index) => new ListItem { Id = Guid.NewGuid(), ListId = list.Id, Text = item.Text, IsChecked = item.IsChecked, SortOrder = index }).ToList());
+    }
+
+    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeDashboardWidgetSettingsService widgets) =>
+        new(new DashboardViewModelTests.StubContactService(contacts, "1"), _features, _phone, _navigation, _menus, widgets, _time, NullLogger<DashboardContactsViewModel>.Instance);
+
+    private DashboardListsViewModel CreateLists(FakeDashboardWidgetSettingsService widgets) =>
+        new(_listService, _features, _navigation, widgets, NullLogger<DashboardListsViewModel>.Instance);
+
+    private static SocialContact Contact(
+        string name,
+        ContactImportance importance = ContactImportance.Unmarked,
+        DateTime? lastCalled = null,
+        bool isActive = true) =>
+        new() { Id = Guid.NewGuid(), DisplayName = name, Importance = importance, LastCalledAtUtc = lastCalled, IsActive = isActive };
+
+    private static Place Place(string name, PlaceIcon icon, int visits = 0, bool withPosition = true) =>
+        new()
+        {
+            Id = Guid.NewGuid(),
+            Name = name,
+            Icon = icon,
+            VisitCount = visits,
+            Latitude = withPosition ? 48.2 : null,
+            Longitude = withPosition ? 16.4 : null
+        };
+}

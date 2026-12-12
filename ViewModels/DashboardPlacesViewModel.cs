@@ -1,30 +1,29 @@
 using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Places;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The place tiles on the start page (issue #29): the home first, then the most visited places with a known position.
+/// The place widgets on the start page (issue #29) as a list or as a grid of two. Without a choice in the settings
+/// the home comes first, then the most visited places with a known position.
 /// </summary>
-public sealed partial class DashboardPlacesViewModel : ViewModelBase
+public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionViewModel
 {
-    /// <summary>Most place tiles shown on the start page.</summary>
+    /// <summary>Most places shown by the automatic choice.</summary>
     public const int MaxPlaces = 4;
 
     private readonly IPlaceService _places;
     private readonly IFeatureFlagService _features;
     private readonly IMapLauncher _maps;
     private readonly AnchoredMenuCoordinator _menus;
-
-    [ObservableProperty]
-    private bool isAvailable;
+    private readonly IDashboardWidgetSettingsService _widgets;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardPlacesViewModel"/> class.
@@ -34,6 +33,7 @@ public sealed partial class DashboardPlacesViewModel : ViewModelBase
         IFeatureFlagService features,
         IMapLauncher maps,
         AnchoredMenuCoordinator menus,
+        IDashboardWidgetSettingsService widgets,
         ILogger<DashboardPlacesViewModel> logger)
         : base(logger)
     {
@@ -41,32 +41,55 @@ public sealed partial class DashboardPlacesViewModel : ViewModelBase
         _features = features;
         _maps = maps;
         _menus = menus;
+        _widgets = widgets;
     }
 
-    /// <summary>Gets the place tiles shown.</summary>
+    /// <summary>Gets the place widgets shown.</summary>
     public ObservableCollection<PlaceTileViewModel> Places { get; } = new();
 
-    /// <summary>Orders places for the start page: home first, then by visits, then by name; vehicles are left out.</summary>
+    /// <summary>Gets the <see cref="Places"/> in rows of two for the grid layout.</summary>
+    public ObservableCollection<PlaceWidgetRow> Rows { get; } = new();
+
+    /// <summary>Gets a value indicating whether <paramref name="place"/> can appear on the start page: it has a position and is no vehicle.</summary>
+    public static bool IsCandidate(Place place) => place.HasCoordinates && place.Icon != PlaceIcon.Car;
+
+    /// <summary>Automatic choice for the start page: home first, then by visits, then by name; vehicles are left out.</summary>
     public static IEnumerable<Place> Select(IEnumerable<Place> places) =>
+        Order(places.Where(IsCandidate)).Take(MaxPlaces);
+
+    /// <summary>
+    /// Places for the start page: the places chosen in the settings in the order of <see cref="Select(IEnumerable{Place})"/>,
+    /// or the automatic choice while no place is chosen.
+    /// </summary>
+    public static IEnumerable<Place> Select(IEnumerable<Place> places, IReadOnlySet<Guid> selectedIds)
+    {
+        ArgumentNullException.ThrowIfNull(selectedIds);
+        return selectedIds.Count == 0
+            ? Select(places)
+            : Order(places.Where(p => IsCandidate(p) && selectedIds.Contains(p.Id)));
+    }
+
+    private static IEnumerable<Place> Order(IEnumerable<Place> places) =>
         places
-            .Where(p => p.HasCoordinates && p.Icon != PlaceIcon.Car)
             .OrderByDescending(p => p.Icon == PlaceIcon.Home)
             .ThenByDescending(p => p.VisitCount)
-            .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase)
-            .Take(MaxPlaces);
+            .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase);
 
     /// <summary>Loads the places; the section stays hidden while the places feature is off or no place is known.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
         Places.Clear();
+        Rows.Clear();
         if (!_features.IsEnabled(FeatureNames.Places))
         {
             IsAvailable = false;
             return;
         }
 
-        foreach (var place in Select(await _places.GetPlacesAsync()))
+        var settings = _widgets.Current;
+        Layout = settings.PlacesLayout;
+        foreach (var place in Select(await _places.GetPlacesAsync(), settings.SelectedPlaceIds))
         {
             var position = new GeoCoordinate(place.Latitude!.Value, place.Longitude!.Value);
             var name = place.Name;
@@ -80,6 +103,7 @@ public sealed partial class DashboardPlacesViewModel : ViewModelBase
                 _menus));
         }
 
+        FillRows(Rows, Places, (left, right) => new PlaceWidgetRow(left, right));
         IsAvailable = Places.Count > 0;
     });
 

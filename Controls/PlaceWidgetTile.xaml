@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.PlaceWidgetTile"
+             x:DataType="vm:PlaceTileViewModel">
+
+    <!-- Compact place widget of the grid layout (issue #29): symbol, name and address; a tap shows the place on the map. -->
+    <ContentView.Content>
+        <VerticalStackLayout Spacing="0">
+            <Border Style="{StaticResource DashboardTileBorder}"
+                    SemanticProperties.Description="{Binding AccessibleName}"
+                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardPlaceHint}">
+                <Border.Behaviors>
+                    <controls:PressBehavior Command="{Binding OpenCommand}"
+                                            LongPressCommand="{Binding OpenMenuCommand}" />
+                </Border.Behaviors>
+                <Grid RowDefinitions="Auto,Auto,Auto"
+                      RowSpacing="{DynamicResource SpacingXS}">
+                    <controls:PlaceTileArtView Grid.RowSpan="3"
+                                               Art="{Binding Art}"
+                                               ArtColor="{DynamicResource DashboardPlaceArt}"
+                                               IsVisible="{DynamicResource DashboardShowDecorations}" />
+                    <Label Style="{StaticResource IconLabel}"
+                           HorizontalOptions="Start"
+                           VerticalOptions="Center"
+                           Text="{Binding Glyph}" />
+                    <Button Style="{StaticResource DashboardMoreButton}"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start"
+                            Text="{x:Static res:Icons.MoreHoriz}"
+                            Command="{Binding ToggleMenuCommand}"
+                            IsVisible="{Binding HasMenu}"
+                            SemanticProperties.Description="{Binding MoreActionsDescription}" />
+                    <Label Grid.Row="1"
+                           Style="{StaticResource CardTitleLabel}"
+                           Text="{Binding Name}"
+                           MaxLines="2"
+                           LineBreakMode="TailTruncation" />
+                    <Label Grid.Row="2"
+                           Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding Detail}"
+                           MaxLines="2"
+                           LineBreakMode="TailTruncation"
+                           IsVisible="{Binding HasDetail}" />
+                </Grid>
+            </Border>
+            <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
+                                        IsOpen="{Binding IsMenuOpen}"
+                                        IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
+                                     BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
+            </controls:AnchoredMenuPanel>
+        </VerticalStackLayout>
+    </ContentView.Content>
+</ContentView>

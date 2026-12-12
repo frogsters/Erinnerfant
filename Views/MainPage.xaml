@@ -387,7 +387,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- Favorite contacts: round avatars without a surrounding card; a tap calls, a long press opens the menu. -->
+                <!-- Contact widgets as a list or a grid of two (settings "Startseite"); a tap calls, a long press opens the menu. -->
                 <VerticalStackLayout x:Name="ContactsSection"
                                      Spacing="{DynamicResource SpacingXS}"
                                      IsVisible="{Binding Contacts.IsAvailable}">
@@ -397,7 +397,10 @@
                     <Label Style="{StaticResource ErrorLabel}"
                            Text="{Binding Contacts.ErrorMessage}"
                            IsVisible="{Binding Contacts.HasError}" />
-                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Contacts.Contacts}">
+                    <!-- List layout: one contact per row. -->
+                    <VerticalStackLayout x:Name="ContactsList"
+                                         IsVisible="{Binding Contacts.IsList}"
+                                         BindableLayout.ItemsSource="{Binding Contacts.Contacts}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:ContactAvatarViewModel">
                                 <VerticalStackLayout Spacing="0"
@@ -431,6 +434,9 @@
                                             <Label Style="{StaticResource CardDetailLabel}"
                                                    Text="{Binding RoleText}"
                                                    IsVisible="{Binding HasRole}" />
+                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                   Text="{Binding LastCallText}"
+                                                   IsVisible="{Binding HasLastCall}" />
                                         </VerticalStackLayout>
                                         <Button Grid.Column="2"
                                                 Style="{StaticResource DashboardMoreButton}"
@@ -449,9 +455,27 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
+                    <!-- Grid layout: two compact widgets side by side in plain rows. -->
+                    <VerticalStackLayout x:Name="ContactsGrid"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         IsVisible="{Binding Contacts.IsGrid}"
+                                         BindableLayout.ItemsSource="{Binding Contacts.Rows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ContactWidgetRow">
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="{DynamicResource SpacingSM}">
+                                    <controls:ContactWidgetTile BindingContext="{Binding Left}" />
+                                    <ContentView Grid.Column="1"
+                                                 IsVisible="{Binding HasRight}">
+                                        <controls:ContactWidgetTile BindingContext="{Binding Right}" />
+                                    </ContentView>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
 
-                <!-- Places: tiles with a subtle picture of the kind of place; a tap shows it on the map. -->
+                <!-- Place widgets as a list or a grid of two (settings "Startseite"); a tap shows the place on the map. -->
                 <VerticalStackLayout x:Name="PlacesSection"
                                      Spacing="{DynamicResource SpacingSM}"
                                      IsVisible="{Binding Places.IsAvailable}">
@@ -461,7 +485,10 @@
                     <Label Style="{StaticResource ErrorLabel}"
                            Text="{Binding Places.ErrorMessage}"
                            IsVisible="{Binding Places.HasError}" />
-                    <VerticalStackLayout Spacing="{DynamicResource SpacingSM}"
+                    <!-- List layout: one place per row. -->
+                    <VerticalStackLayout x:Name="PlacesList"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         IsVisible="{Binding Places.IsList}"
                                          BindableLayout.ItemsSource="{Binding Places.Places}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:PlaceTileViewModel">
@@ -507,6 +534,67 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
+                    <!-- Grid layout: two compact widgets side by side in plain rows. -->
+                    <VerticalStackLayout x:Name="PlacesGrid"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         IsVisible="{Binding Places.IsGrid}"
+                                         BindableLayout.ItemsSource="{Binding Places.Rows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlaceWidgetRow">
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="{DynamicResource SpacingSM}">
+                                    <controls:PlaceWidgetTile BindingContext="{Binding Left}" />
+                                    <ContentView Grid.Column="1"
+                                                 IsVisible="{Binding HasRight}">
+                                        <controls:PlaceWidgetTile BindingContext="{Binding Right}" />
+                                    </ContentView>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Open lists (issue #11): compact widgets with the first open entries; a tap opens the list in the overlay. -->
+                <VerticalStackLayout x:Name="ListsSection"
+                                     Spacing="{DynamicResource SpacingSM}"
+                                     IsVisible="{Binding Lists.IsAvailable}">
+                    <Label Style="{StaticResource DashboardSectionTitleLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.DashboardListsTitle}" />
+                    <Label Style="{StaticResource ErrorLabel}"
+                           Text="{Binding Lists.ErrorMessage}"
+                           IsVisible="{Binding Lists.HasError}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardListsEmpty}"
+                           IsVisible="{Binding Lists.HasNoOpenLists}" />
+                    <VerticalStackLayout x:Name="ListsList"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         IsVisible="{Binding Lists.IsList}"
+                                         BindableLayout.ItemsSource="{Binding Lists.Lists}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DashboardListWidgetViewModel">
+                                <controls:ListWidgetTile />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <!-- Grid layout: two compact widgets side by side in plain rows. -->
+                    <VerticalStackLayout x:Name="ListsGrid"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         IsVisible="{Binding Lists.IsGrid}"
+                                         BindableLayout.ItemsSource="{Binding Lists.Rows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ListWidgetRow">
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="{DynamicResource SpacingSM}">
+                                    <controls:ListWidgetTile BindingContext="{Binding Left}" />
+                                    <ContentView Grid.Column="1"
+                                                 IsVisible="{Binding HasRight}">
+                                        <controls:ListWidgetTile BindingContext="{Binding Right}" />
+                                    </ContentView>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
                 </VerticalStackLayout>
 
                 <!-- Optional diary widget: a rule-based summary of one day, browsed by swiping; a tap opens the diary -->
@@ -543,5 +631,76 @@
                 </controls:InteractiveWidgetCard>
             </VerticalStackLayout>
         </ScrollView>
+
+        <!--
+            A list opened from the start page (issue #11): a dimmed backdrop and a card at the bottom where entries are
+            checked off directly; the start page stays beneath it.
+        -->
+        <Grid x:Name="ListOverlay"
+              Grid.RowSpan="2"
+              IsVisible="{Binding Lists.IsOverlayOpen}"
+              BackgroundColor="#99000000">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding Lists.CloseOverlayCommand}" />
+            </Grid.GestureRecognizers>
+            <Border Style="{StaticResource CardBorder}"
+                    VerticalOptions="End"
+                    Margin="{DynamicResource SpacingM}"
+                    SemanticProperties.Description="{Binding Lists.OverlayTitle}"
+                    MaximumHeightRequest="560">
+                <Border.GestureRecognizers>
+                    <!-- Taps on the card itself never close the overlay. -->
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <Grid RowDefinitions="Auto,Auto,*,Auto"
+                      RowSpacing="{DynamicResource SpacingSM}">
+                    <VerticalStackLayout>
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{Binding Lists.OverlayTitle}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding Lists.OverlaySubtitle}" />
+                    </VerticalStackLayout>
+                    <Label Grid.Row="1"
+                           Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardListOverlayHint}" />
+                    <ScrollView Grid.Row="2">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Lists.OverlayItems}">
+                            <BindableLayout.EmptyView>
+                                <Label Style="{StaticResource SecondaryLabel}"
+                                       Text="{x:Static strings:AppResources.DashboardListOverlayEmpty}" />
+                            </BindableLayout.EmptyView>
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:DashboardListItemViewModel">
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="{DynamicResource SpacingSM}"
+                                          MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                                        <Grid.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+                                        </Grid.GestureRecognizers>
+                                        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}"
+                                                  VerticalOptions="Center"
+                                                  SemanticProperties.Description="{Binding Text}" />
+                                        <Label Grid.Column="1"
+                                               VerticalOptions="Center"
+                                               Text="{Binding Text}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </ScrollView>
+                    <Grid Grid.Row="3"
+                          ColumnDefinitions="*,*"
+                          ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.DashboardListOverlayOpenFull}"
+                                Command="{Binding Lists.OpenFullListCommand}" />
+                        <Button Grid.Column="1"
+                                Text="{x:Static strings:AppResources.DashboardListOverlayClose}"
+                                Command="{Binding Lists.CloseOverlayCommand}" />
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </ContentPage>

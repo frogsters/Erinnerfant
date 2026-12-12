@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.DashboardWidgetSettingsPage"
+             x:DataType="vm:DashboardWidgetSettingsViewModel"
+             Title="{x:Static strings:AppResources.DashboardWidgetSettingsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing (issue #23). -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- One contact or place that can be chosen for the start page; the switch saves at once. -->
+            <DataTemplate x:Key="WidgetOptionTemplate"
+                          x:DataType="vm:DashboardWidgetOptionViewModel">
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="{DynamicResource SpacingSM}"
+                      MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="{Binding Title}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{Binding Detail}"
+                               IsVisible="{Binding HasDetail}" />
+                    </VerticalStackLayout>
+                    <Switch Grid.Column="1"
+                            VerticalOptions="Center"
+                            IsToggled="{Binding IsSelected, Mode=TwoWay}"
+                            SemanticProperties.Description="{Binding Title}" />
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.DashboardWidgetSettingsIntro}" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsContactsAvailable}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding ContactsLayoutGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{Binding Title}" />
+                    <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                         BindableLayout.ItemsSource="{Binding Options}"
+                                         BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="ContactSelection"
+                                 Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsContactsAvailable}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.DashboardWidgetContactsSelectionTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DashboardWidgetContactsSelectionHint}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DashboardWidgetNoContacts}"
+                       IsVisible="{Binding HasNoContacts}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding ContactOptions}"
+                                     BindableLayout.ItemTemplate="{StaticResource WidgetOptionTemplate}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.DashboardWidgetResetSelection}"
+                        Command="{Binding ResetContactSelectionCommand}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsPlacesAvailable}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding PlacesLayoutGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{Binding Title}" />
+                    <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                         BindableLayout.ItemsSource="{Binding Options}"
+                                         BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="PlaceSelection"
+                                 Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsPlacesAvailable}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.DashboardWidgetPlacesSelectionTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DashboardWidgetPlacesSelectionHint}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DashboardWidgetNoPlaces}"
+                       IsVisible="{Binding HasNoPlaces}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding PlaceOptions}"
+                                     BindableLayout.ItemTemplate="{StaticResource WidgetOptionTemplate}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.DashboardWidgetResetSelection}"
+                        Command="{Binding ResetPlaceSelectionCommand}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsListsAvailable}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding ListsLayoutGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{Binding Title}" />
+                    <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                         BindableLayout.ItemsSource="{Binding Options}"
+                                         BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -2756,4 +2756,94 @@
   <data name="DiceQuizBackButton" xml:space="preserve">
     <value>Zurück zu den Spielen</value>
   </data>
+  <data name="SettingsTileDashboard" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="SettingsTileDashboardHint" xml:space="preserve">
+    <value>Kontakte, Orte und Listen</value>
+  </data>
+  <data name="DashboardWidgetSettingsTitle" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="DashboardWidgetSettingsIntro" xml:space="preserve">
+    <value>Lege fest, welche Kontakte und Orte die Startseite zeigt und ob Kontakte, Orte und offene Listen als Liste oder als Raster mit zwei Kacheln nebeneinander erscheinen.</value>
+  </data>
+  <data name="DashboardWidgetLayoutList" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="DashboardWidgetLayoutGrid" xml:space="preserve">
+    <value>Raster</value>
+  </data>
+  <data name="DashboardWidgetContactsLayoutTitle" xml:space="preserve">
+    <value>Darstellung der Kontakte</value>
+  </data>
+  <data name="DashboardWidgetPlacesLayoutTitle" xml:space="preserve">
+    <value>Darstellung der Orte</value>
+  </data>
+  <data name="DashboardWidgetListsLayoutTitle" xml:space="preserve">
+    <value>Darstellung der offenen Listen</value>
+  </data>
+  <data name="DashboardWidgetContactsSelectionTitle" xml:space="preserve">
+    <value>Kontakte auf der Startseite</value>
+  </data>
+  <data name="DashboardWidgetContactsSelectionHint" xml:space="preserve">
+    <value>Ist niemand ausgewählt, zeigt die Startseite automatisch die wichtigsten Kontakte: Herz und Stern zuerst, dann die zuletzt angerufenen.</value>
+  </data>
+  <data name="DashboardWidgetPlacesSelectionTitle" xml:space="preserve">
+    <value>Orte auf der Startseite</value>
+  </data>
+  <data name="DashboardWidgetPlacesSelectionHint" xml:space="preserve">
+    <value>Ist kein Ort ausgewählt, zeigt die Startseite automatisch das Zuhause und die am häufigsten besuchten Orte.</value>
+  </data>
+  <data name="DashboardWidgetNoContacts" xml:space="preserve">
+    <value>Noch keine Kontakte vorhanden.</value>
+  </data>
+  <data name="DashboardWidgetNoPlaces" xml:space="preserve">
+    <value>Noch keine Orte mit bekannter Lage vorhanden.</value>
+  </data>
+  <data name="DashboardWidgetResetSelection" xml:space="preserve">
+    <value>Automatische Auswahl verwenden</value>
+  </data>
+  <data name="DashboardContactLastCallToday" xml:space="preserve">
+    <value>Heute telefoniert</value>
+  </data>
+  <data name="DashboardContactLastCallYesterday" xml:space="preserve">
+    <value>Gestern telefoniert</value>
+  </data>
+  <data name="DashboardContactLastCallDaysFormat" xml:space="preserve">
+    <value>Vor {0} Tagen telefoniert</value>
+  </data>
+  <data name="DashboardContactLastCallLongAgo" xml:space="preserve">
+    <value>Vor über einem Monat telefoniert</value>
+  </data>
+  <data name="DashboardListsTitle" xml:space="preserve">
+    <value>Offene Listen</value>
+  </data>
+  <data name="DashboardListsEmpty" xml:space="preserve">
+    <value>Gerade ist keine Liste offen – alles erledigt.</value>
+  </data>
+  <data name="DashboardListOpenCountFormat" xml:space="preserve">
+    <value>{0} offen</value>
+  </data>
+  <data name="DashboardListEmptyItems" xml:space="preserve">
+    <value>Noch leer</value>
+  </data>
+  <data name="DashboardListRemainingFormat" xml:space="preserve">
+    <value>+ {0} weitere offen</value>
+  </data>
+  <data name="DashboardListHint" xml:space="preserve">
+    <value>Öffnet die Liste zum Abhaken</value>
+  </data>
+  <data name="DashboardListOverlayClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="DashboardListOverlayOpenFull" xml:space="preserve">
+    <value>Ganze Liste öffnen</value>
+  </data>
+  <data name="DashboardListOverlayEmpty" xml:space="preserve">
+    <value>Diese Liste hat noch keine Einträge.</value>
+  </data>
+  <data name="DashboardListOverlayHint" xml:space="preserve">
+    <value>Tippe einen Eintrag an, um ihn abzuhaken.</value>
+  </data>
 </root>

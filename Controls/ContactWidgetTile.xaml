@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.ContactWidgetTile"
+             x:DataType="vm:ContactAvatarViewModel">
+
+    <ContentView.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+    </ContentView.Resources>
+
+    <!-- Compact contact widget of the grid layout (issue #29): photo or initials, name and the last call; a tap calls. -->
+    <ContentView.Content>
+        <VerticalStackLayout Spacing="0">
+            <Border Style="{StaticResource DashboardTileBorder}"
+                    SemanticProperties.Description="{Binding AccessibleName}"
+                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardContactHint}">
+                <Border.Behaviors>
+                    <controls:PressBehavior Command="{Binding CallCommand}"
+                                            LongPressCommand="{Binding OpenMenuCommand}" />
+                </Border.Behaviors>
+                <Grid RowDefinitions="Auto,Auto,Auto,Auto"
+                      RowSpacing="{DynamicResource SpacingXS}">
+                    <Border Style="{StaticResource DashboardAvatarBorder}"
+                            HorizontalOptions="Center">
+                        <Grid>
+                            <Label Style="{StaticResource DashboardInitialsLabel}"
+                                   Text="{Binding Initials}"
+                                   IsVisible="{Binding ShowsInitials}" />
+                            <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
+                                   Aspect="AspectFill"
+                                   IsVisible="{Binding HasPhoto}"
+                                   AutomationProperties.IsInAccessibleTree="False" />
+                        </Grid>
+                    </Border>
+                    <Button Style="{StaticResource DashboardMoreButton}"
+                            HorizontalOptions="End"
+                            VerticalOptions="Start"
+                            Text="{x:Static res:Icons.MoreHoriz}"
+                            Command="{Binding ToggleMenuCommand}"
+                            IsVisible="{Binding HasMenu}"
+                            SemanticProperties.Description="{Binding MoreActionsDescription}" />
+                    <Label Grid.Row="1"
+                           Style="{StaticResource CardTitleLabel}"
+                           HorizontalTextAlignment="Center"
+                           Text="{Binding Name}"
+                           MaxLines="2"
+                           LineBreakMode="TailTruncation" />
+                    <Label Grid.Row="2"
+                           Style="{StaticResource CardDetailLabel}"
+                           HorizontalTextAlignment="Center"
+                           Text="{Binding RoleText}"
+                           MaxLines="1"
+                           LineBreakMode="TailTruncation"
+                           IsVisible="{Binding HasRole}" />
+                    <Label Grid.Row="3"
+                           Style="{StaticResource CardDetailLabel}"
+                           HorizontalTextAlignment="Center"
+                           Text="{Binding LastCallText}"
+                           IsVisible="{Binding HasLastCall}" />
+                </Grid>
+            </Border>
+            <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
+                                        IsOpen="{Binding IsMenuOpen}"
+                                        IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
+                                     BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
+            </controls:AnchoredMenuPanel>
+        </VerticalStackLayout>
+    </ContentView.Content>
+</ContentView>

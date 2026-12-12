@@ -1,0 +1,181 @@
+using System.Collections.ObjectModel;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Lists;
+using Erinnerfant.Services.Settings;
+using Microsoft.Extensions.Logging;
+
+namespace Erinnerfant.ViewModels;
+
+/// <summary>
+/// The open lists on the start page (issue #11), after the contacts and places: compact widgets with a preview of the
+/// first open entries. A tap opens the list in an overlay over the start page, where entries are checked off directly.
+/// </summary>
+public sealed partial class DashboardListsViewModel : DashboardWidgetSectionViewModel
+{
+    private readonly IListService _lists;
+    private readonly IFeatureFlagService _features;
+    private readonly INavigationService _navigation;
+    private readonly IDashboardWidgetSettingsService _widgets;
+
+    [ObservableProperty]
+    private bool hasNoOpenLists;
+
+    [ObservableProperty]
+    private bool isOverlayOpen;
+
+    [ObservableProperty]
+    private string overlayTitle = string.Empty;
+
+    [ObservableProperty]
+    private string overlaySubtitle = string.Empty;
+
+    private Guid? _overlayListId;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DashboardListsViewModel"/> class.
+    /// </summary>
+    public DashboardListsViewModel(
+        IListService lists,
+        IFeatureFlagService features,
+        INavigationService navigation,
+        IDashboardWidgetSettingsService widgets,
+        ILogger<DashboardListsViewModel> logger)
+        : base(logger)
+    {
+        _lists = lists;
+        _features = features;
+        _navigation = navigation;
+        _widgets = widgets;
+    }
+
+    /// <summary>Gets the open lists shown.</summary>
+    public ObservableCollection<DashboardListWidgetViewModel> Lists { get; } = new();
+
+    /// <summary>Gets the <see cref="Lists"/> in rows of two for the grid layout.</summary>
+    public ObservableCollection<ListWidgetRow> Rows { get; } = new();
+
+    /// <summary>Gets the entries of the list opened in the overlay.</summary>
+    public ObservableCollection<DashboardListItemViewModel> OverlayItems { get; } = new();
+
+    /// <summary>Gets a value indicating whether a list counts as open: it has no entries yet or still unchecked ones.</summary>
+    public static bool IsOpen(ListSummary summary)
+    {
+        ArgumentNullException.ThrowIfNull(summary);
+        return summary.Counts.Total == 0 || summary.Counts.Checked < summary.Counts.Total;
+    }
+
+    /// <summary>Loads the open lists; the section is hidden only while the lists feature is off.</summary>
+    [RelayCommand]
+    private Task LoadAsync() => RunSafeAsync(async () =>
+    {
+        Lists.Clear();
+        Rows.Clear();
+        if (!_features.IsEnabled(FeatureNames.Lists))
+        {
+            IsAvailable = false;
+            HasNoOpenLists = false;
+            return;
+        }
+
+        Layout = _widgets.Current.ListsLayout;
+        IsAvailable = true;
+        foreach (var summary in (await _lists.GetActiveListsAsync()).Where(IsOpen))
+        {
+            var details = await _lists.GetListAsync(summary.List.Id);
+            if (details is not null)
+            {
+                Lists.Add(new DashboardListWidgetViewModel(details, OpenOverlayAsync));
+            }
+        }
+
+        FillRows(Rows, Lists, (left, right) => new ListWidgetRow(left, right));
+        HasNoOpenLists = Lists.Count == 0;
+    });
+
+    /// <summary>Hides the overlay without reloading, e.g. when the start page is left.</summary>
+    public void DismissOverlay()
+    {
+        IsOverlayOpen = false;
+        OverlayItems.Clear();
+        _overlayListId = null;
+    }
+
+    /// <summary>Closes the overlay; lists whose entries are all checked off leave the section.</summary>
+    [RelayCommand]
+    private async Task CloseOverlayAsync()
+    {
+        DismissOverlay();
+        await LoadAsync();
+    }
+
+    /// <summary>Leaves the overlay for the full list page, e.g. to add entries.</summary>
+    [RelayCommand]
+    private Task OpenFullListAsync() => RunSafeAsync(async () =>
+    {
+        if (_overlayListId is not { } listId)
+        {
+            return;
+        }
+
+        DismissOverlay();
+        await _navigation.PushAsync(Routes.ListDetail, ListNavigation.CreateDetailParameters(listId));
+    });
+
+    private Task OpenOverlayAsync(Guid listId) => RunSafeAsync(async () =>
+    {
+        var details = await _lists.GetListAsync(listId);
+        if (details is null)
+        {
+            await LoadAsync();
+            return;
+        }
+
+        _overlayListId = listId;
+        OverlayTitle = details.List.Title;
+        OverlaySubtitle = ListTypePresentation.GetName(details.List.Type);
+        OverlayItems.Clear();
+        foreach (var item in details.Items.OrderBy(i => i.SortOrder))
+        {
+            OverlayItems.Add(new DashboardListItemViewModel(item.Id, item.Text, item.IsChecked, ToggleItemAsync));
+        }
+
+        IsOverlayOpen = true;
+    });
+
+    private async Task ToggleItemAsync(DashboardListItemViewModel item, bool isChecked)
+    {
+        try
+        {
+            ErrorMessage = null;
+            await _lists.SetItemCheckedAsync(item.Id, isChecked);
+            if (_overlayListId is { } listId)
+            {
+                await RefreshWidgetAsync(listId);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Checking off a list entry on the start page failed");
+            item.Revert(!isChecked);
+            ErrorMessage = AppResources.ErrorGeneric;
+        }
+    }
+
+    private async Task RefreshWidgetAsync(Guid listId)
+    {
+        var details = await _lists.GetListAsync(listId);
+        var index = Lists.ToList().FindIndex(l => l.Id == listId);
+        if (details is null || index < 0)
+        {
+            return;
+        }
+
+        Lists[index] = new DashboardListWidgetViewModel(details, OpenOverlayAsync);
+        FillRows(Rows, Lists, (left, right) => new ListWidgetRow(left, right));
+    }
+}

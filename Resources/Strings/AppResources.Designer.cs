@@ -8201,5 +8201,274 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Startseite.
+        /// </summary>
+        public static string SettingsTileDashboard {
+            get {
+                return ResourceManager.GetString("SettingsTileDashboard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte, Orte und Listen.
+        /// </summary>
+        public static string SettingsTileDashboardHint {
+            get {
+                return ResourceManager.GetString("SettingsTileDashboardHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startseite.
+        /// </summary>
+        public static string DashboardWidgetSettingsTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lege fest, welche Kontakte und Orte die Startseite zeigt und ob Kontakte, Orte und offene Listen als Liste oder als Raster mit zwei Kacheln nebeneinander erscheinen..
+        /// </summary>
+        public static string DashboardWidgetSettingsIntro {
+            get {
+                return ResourceManager.GetString("DashboardWidgetSettingsIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Liste.
+        /// </summary>
+        public static string DashboardWidgetLayoutList {
+            get {
+                return ResourceManager.GetString("DashboardWidgetLayoutList", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Raster.
+        /// </summary>
+        public static string DashboardWidgetLayoutGrid {
+            get {
+                return ResourceManager.GetString("DashboardWidgetLayoutGrid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung der Kontakte.
+        /// </summary>
+        public static string DashboardWidgetContactsLayoutTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetContactsLayoutTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung der Orte.
+        /// </summary>
+        public static string DashboardWidgetPlacesLayoutTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetPlacesLayoutTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung der offenen Listen.
+        /// </summary>
+        public static string DashboardWidgetListsLayoutTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetListsLayoutTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte auf der Startseite.
+        /// </summary>
+        public static string DashboardWidgetContactsSelectionTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetContactsSelectionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ist niemand ausgewählt, zeigt die Startseite automatisch die wichtigsten Kontakte: Herz und Stern zuerst, dann die zuletzt angerufenen..
+        /// </summary>
+        public static string DashboardWidgetContactsSelectionHint {
+            get {
+                return ResourceManager.GetString("DashboardWidgetContactsSelectionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte auf der Startseite.
+        /// </summary>
+        public static string DashboardWidgetPlacesSelectionTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetPlacesSelectionTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ist kein Ort ausgewählt, zeigt die Startseite automatisch das Zuhause und die am häufigsten besuchten Orte..
+        /// </summary>
+        public static string DashboardWidgetPlacesSelectionHint {
+            get {
+                return ResourceManager.GetString("DashboardWidgetPlacesSelectionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Kontakte vorhanden..
+        /// </summary>
+        public static string DashboardWidgetNoContacts {
+            get {
+                return ResourceManager.GetString("DashboardWidgetNoContacts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Orte mit bekannter Lage vorhanden..
+        /// </summary>
+        public static string DashboardWidgetNoPlaces {
+            get {
+                return ResourceManager.GetString("DashboardWidgetNoPlaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatische Auswahl verwenden.
+        /// </summary>
+        public static string DashboardWidgetResetSelection {
+            get {
+                return ResourceManager.GetString("DashboardWidgetResetSelection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Heute telefoniert.
+        /// </summary>
+        public static string DashboardContactLastCallToday {
+            get {
+                return ResourceManager.GetString("DashboardContactLastCallToday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gestern telefoniert.
+        /// </summary>
+        public static string DashboardContactLastCallYesterday {
+            get {
+                return ResourceManager.GetString("DashboardContactLastCallYesterday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vor {0} Tagen telefoniert.
+        /// </summary>
+        public static string DashboardContactLastCallDaysFormat {
+            get {
+                return ResourceManager.GetString("DashboardContactLastCallDaysFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vor über einem Monat telefoniert.
+        /// </summary>
+        public static string DashboardContactLastCallLongAgo {
+            get {
+                return ResourceManager.GetString("DashboardContactLastCallLongAgo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Offene Listen.
+        /// </summary>
+        public static string DashboardListsTitle {
+            get {
+                return ResourceManager.GetString("DashboardListsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gerade ist keine Liste offen – alles erledigt..
+        /// </summary>
+        public static string DashboardListsEmpty {
+            get {
+                return ResourceManager.GetString("DashboardListsEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} offen.
+        /// </summary>
+        public static string DashboardListOpenCountFormat {
+            get {
+                return ResourceManager.GetString("DashboardListOpenCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch leer.
+        /// </summary>
+        public static string DashboardListEmptyItems {
+            get {
+                return ResourceManager.GetString("DashboardListEmptyItems", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to + {0} weitere offen.
+        /// </summary>
+        public static string DashboardListRemainingFormat {
+            get {
+                return ResourceManager.GetString("DashboardListRemainingFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Öffnet die Liste zum Abhaken.
+        /// </summary>
+        public static string DashboardListHint {
+            get {
+                return ResourceManager.GetString("DashboardListHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string DashboardListOverlayClose {
+            get {
+                return ResourceManager.GetString("DashboardListOverlayClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ganze Liste öffnen.
+        /// </summary>
+        public static string DashboardListOverlayOpenFull {
+            get {
+                return ResourceManager.GetString("DashboardListOverlayOpenFull", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Liste hat noch keine Einträge..
+        /// </summary>
+        public static string DashboardListOverlayEmpty {
+            get {
+                return ResourceManager.GetString("DashboardListOverlayEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe einen Eintrag an, um ihn abzuhaken..
+        /// </summary>
+        public static string DashboardListOverlayHint {
+            get {
+                return ResourceManager.GetString("DashboardListOverlayHint", resourceCulture);
+            }
+        }
     }
 }

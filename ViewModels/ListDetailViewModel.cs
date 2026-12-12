@@ -13,7 +13,7 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
 {
-    private const string ListIdParameter = "listId";
+    private const string ListIdParameter = ListNavigation.ListIdParameter;
 
     /// <summary>Pause after the last keystroke before suggestions are looked up, so fast typing never flickers.</summary>
     private static readonly TimeSpan SuggestionDelay = TimeSpan.FromMilliseconds(200);
@@ -75,8 +75,7 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
     public ObservableCollection<ItemSuggestionViewModel> Suggestions { get; } = new();
 
     /// <summary>Creates the navigation parameters that open the list <paramref name="listId"/>.</summary>
-    public static IDictionary<string, object> CreateParameters(Guid listId) =>
-        new Dictionary<string, object> { [ListIdParameter] = listId };
+    public static IDictionary<string, object> CreateParameters(Guid listId) => ListNavigation.CreateDetailParameters(listId);
 
     /// <inheritdoc />
     public void ApplyQueryAttributes(IDictionary<string, object> query)

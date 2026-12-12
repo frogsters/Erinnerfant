@@ -101,6 +101,12 @@ public static class Routes
     /// <summary>Location of "Finde Hugo" below the games menu, e.g. to continue a kept game from the start page.</summary>
     public const string GamesFindHugo = Games + "/" + FindHugo;
 
+    /// <summary>Sub-page of the games menu playing the "Würfel-Quiz", starting with "Wer spielt?" (issue #35).</summary>
+    public const string DiceQuiz = "DiceQuizPage";
+
+    /// <summary>Location of the "Würfel-Quiz" below the games menu, e.g. to continue a kept game from the start page.</summary>
+    public const string GamesDiceQuiz = Games + "/" + DiceQuiz;
+
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
 }

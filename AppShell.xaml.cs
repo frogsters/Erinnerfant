@@ -45,6 +45,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.ScoringRecords, typeof(ScoringRecordsPage));
         Routing.RegisterRoute(Routes.ImagePuzzle, typeof(ImagePuzzlePage));
         Routing.RegisterRoute(Routes.FindHugo, typeof(FindHugoPage));
+        Routing.RegisterRoute(Routes.DiceQuiz, typeof(DiceQuizPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };
         Navigated += (_, _) => flyout.UpdateSelection(CurrentState?.Location?.OriginalString);

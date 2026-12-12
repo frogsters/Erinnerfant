@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The open game card of the start page (issues #27, #28): a game left in the middle is kept and offered to continue with
+/// The open game card of the start page (issues #27, #28, #35): a game left in the middle is kept and offered to continue with
 /// "Weiterspielen".
 /// </summary>
 public sealed partial class OpenGameCardViewModel : ObservableObject
@@ -61,17 +61,27 @@ public sealed partial class OpenGameCardViewModel : ObservableObject
         try
         {
             var session = _features.IsEnabled(FeatureNames.Games) ? await _sessions.GetLatestAsync() : null;
-            if (session?.QuizType is not (QuizType.ImagePuzzle or QuizType.FindHugo))
+            if (session?.QuizType is not (QuizType.ImagePuzzle or QuizType.FindHugo or QuizType.DiceQuiz))
             {
                 HasOpenGame = false;
                 return;
             }
 
             var culture = CultureInfo.CurrentCulture;
-            _route = session.QuizType == QuizType.FindHugo ? Routes.GamesFindHugo : Routes.GamesImagePuzzle;
+            _route = session.QuizType switch
+            {
+                QuizType.FindHugo => Routes.GamesFindHugo,
+                QuizType.DiceQuiz => Routes.GamesDiceQuiz,
+                _ => Routes.GamesImagePuzzle
+            };
             try
             {
-                Text = session.QuizType == QuizType.FindHugo ? DescribeFindHugo(session, culture) : DescribeImagePuzzle(session, culture);
+                Text = session.QuizType switch
+                {
+                    QuizType.FindHugo => DescribeFindHugo(session, culture),
+                    QuizType.DiceQuiz => DescribeDiceQuiz(session, culture),
+                    _ => DescribeImagePuzzle(session, culture)
+                };
             }
             catch (FormatException)
             {
@@ -107,6 +117,12 @@ public sealed partial class OpenGameCardViewModel : ObservableObject
     {
         var board = _engine.Restore(session).Board;
         return string.Format(culture, AppResources.OpenGameImagePuzzleFormat, session.DifficultyLevel, board.CorrectCount, board.PieceCount);
+    }
+
+    private static string DescribeDiceQuiz(GameSession session, CultureInfo culture)
+    {
+        var round = DiceQuizRound.Restore(session);
+        return string.Format(culture, AppResources.OpenGameDiceQuizFormat, session.DifficultyLevel, Math.Min(round.QuestionIndex + 1, round.Questions.Count), round.Questions.Count);
     }
 
     private string DescribeFindHugo(GameSession session, CultureInfo culture)

@@ -243,6 +243,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IQuizHighScoreRepository, QuizHighScoreRepository>();
         builder.Services.AddSingleton<IGameSessionRepository, GameSessionRepository>();
         builder.Services.AddSingleton<IQuizControlRepository, QuizControlRepository>();
+        builder.Services.AddSingleton<IProfileAnswerRepository, ProfileAnswerRepository>();
+        builder.Services.AddSingleton<IDiceQuizRoundRepository, DiceQuizRoundRepository>();
         builder.Services.AddSingleton<IPlayerService, PlayerService>();
         builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
         builder.Services.AddSingleton<IUnknownMatchAiFallback, NoOpUnknownMatchAiFallback>();
@@ -264,6 +266,12 @@ public static class MauiProgram
         builder.Services.AddSingleton<IPuzzlePhotoSource, PuzzlePhotoSource>();
         builder.Services.AddSingleton<IImagePuzzleEngine, ImagePuzzleEngine>();
         builder.Services.AddSingleton<IFindHugoEngine, FindHugoEngine>();
+        builder.Services.AddSingleton<IDiceQuizEngine, DiceQuizEngine>();
+#if ANDROID
+        builder.Services.AddSingleton<IAudioClipPlayer, Platforms.Android.Services.Quiz.AndroidAudioClipPlayer>();
+#else
+        builder.Services.AddSingleton<IAudioClipPlayer, UnsupportedAudioClipPlayer>();
+#endif
         builder.Services.AddSingleton<IGameImageStore, MauiGameImageStore>();
         builder.Services.AddSingleton<IQuizInvitationService, QuizInvitationService>();
         builder.Services.AddSingleton(TextToSpeech.Default);
@@ -358,6 +366,7 @@ public static class MauiProgram
         builder.Services.AddTransient<GamesViewModel>();
         builder.Services.AddTransient<ImagePuzzleViewModel>();
         builder.Services.AddTransient<FindHugoViewModel>();
+        builder.Services.AddTransient<DiceQuizViewModel>();
         builder.Services.AddSingleton<TrackingIndicatorViewModel>();
         builder.Services.AddSingleton<FlyoutViewModel>();
 
@@ -394,6 +403,7 @@ public static class MauiProgram
         builder.Services.AddTransient<GamesPage>();
         builder.Services.AddTransient<ImagePuzzlePage>();
         builder.Services.AddTransient<FindHugoPage>();
+        builder.Services.AddTransient<DiceQuizPage>();
 
         var app = builder.Build();
         crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();

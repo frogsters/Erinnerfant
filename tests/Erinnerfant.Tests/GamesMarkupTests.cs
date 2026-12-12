@@ -81,6 +81,27 @@ public class GamesMarkupTests
         Assert.DoesNotContain(elements, e => e.Name.LocalName is "SwipeGestureRecognizer" or "SwipeView");
     }
 
+    [Fact]
+    public void DiceQuizPage_FollowsTheGameLayoutWithItemsAnswersAndResult()
+    {
+        var root = Content("DiceQuizPage.xaml");
+        var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
+        var elements = root.Descendants().ToList();
+        string? Named(string name, string attribute) => (string?)Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name).Attribute(attribute);
+
+        Assert.Equal("PlayerBar", layers[1].Elements().First().Name.LocalName);
+        Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
+        Assert.Equal("{Binding IsBriefing}", Named("BriefingCard", "IsVisible"));
+        Assert.Equal("{Binding Modes}", Named("ModeChoice", "BindableLayout.ItemsSource"));
+        Assert.Equal("{Binding ShowsVisualItems}", Named("ItemTable", "IsVisible"));
+        Assert.Equal("{Binding IsAnswering}", Named("AnswerCard", "IsVisible"));
+        Assert.Equal("{Binding IsFinished}", Named("ResultCard", "IsVisible"));
+        Assert.Equal("{Binding IsPlaying}", Named("GameFooter", "IsVisible"));
+        Assert.Contains(elements, e => e.Name.LocalName == "DiceQuizItemView");
+        Assert.Contains(elements, e => e.Name.LocalName == "MicrophoneIconButton" && (string?)e.Attribute("Command") == "{Binding SpeakCommand}");
+        Assert.Contains(elements, e => (string?)e.Attribute("Command") == "{Binding ReplaySoundCommand}");
+    }
+
     private static XElement Content(string page) =>
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!.Elements()
             .First(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal));

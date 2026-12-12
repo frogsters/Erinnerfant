@@ -2972,4 +2972,115 @@
   <data name="DashboardAppFailedNotice" xml:space="preserve">
     <value>Die App ließ sich gerade nicht öffnen. Bitte versuche es gleich noch einmal.</value>
   </data>
+  <data name="EngagementContinueGame" xml:space="preserve">
+    <value>Magst du dein angefangenes Spiel weiterspielen?</value>
+  </data>
+  <data name="EngagementOpenListFormat" xml:space="preserve">
+    <value>Auf deiner Liste „{0}“ wartet noch etwas. Magst du kurz nachsehen?</value>
+  </data>
+  <data name="EngagementPlayGame" xml:space="preserve">
+    <value>Lust auf ein kleines Gedächtnisspiel?</value>
+  </data>
+  <data name="EngagementCallSomeone" xml:space="preserve">
+    <value>Wie wäre es mit einem kurzen Anruf bei einem lieben Menschen?</value>
+  </data>
+  <data name="EngagementWalk" xml:space="preserve">
+    <value>Wie wäre es mit einem kleinen Spaziergang an der frischen Luft?</value>
+  </data>
+  <data name="CheckInMorningTitle" xml:space="preserve">
+    <value>Kleiner Gruß am Vormittag</value>
+  </data>
+  <data name="CheckInAfternoonTitle" xml:space="preserve">
+    <value>Kleiner Gruß am Nachmittag</value>
+  </data>
+  <data name="CheckInEveningTitle" xml:space="preserve">
+    <value>Kleiner Gruß am Abend</value>
+  </data>
+  <data name="AppOpenGreetingSpokenFormat" xml:space="preserve">
+    <value>Schön, dass du da bist. {0}</value>
+  </data>
+  <data name="TamagotchiInvitationFormat" xml:space="preserve">
+    <value>{0} fragt: {1}</value>
+  </data>
+  <data name="TamagotchiInvitationHint" xml:space="preserve">
+    <value>Tippen, um die Einladung anzunehmen</value>
+  </data>
+  <data name="VisitorBird" xml:space="preserve">
+    <value>Der Vogel</value>
+  </data>
+  <data name="VisitorHedgehog" xml:space="preserve">
+    <value>Der Igel</value>
+  </data>
+  <data name="VisitorMeerkat" xml:space="preserve">
+    <value>Das Erdmännchen</value>
+  </data>
+  <data name="VisitorFennec" xml:space="preserve">
+    <value>Der Wüstenfuchs</value>
+  </data>
+  <data name="VisitorElephant" xml:space="preserve">
+    <value>Der Elefant</value>
+  </data>
+  <data name="EngagementSettingsTitle" xml:space="preserve">
+    <value>Sanfte Impulse</value>
+  </data>
+  <data name="EngagementSettingsHint" xml:space="preserve">
+    <value>Ruhige Einladungen über den Tag – nie fordernd und immer mit langen Pausen dazwischen.</value>
+  </data>
+  <data name="CheckInsTitle" xml:space="preserve">
+    <value>Tägliche Check-ins</value>
+  </data>
+  <data name="CheckInsHint" xml:space="preserve">
+    <value>Bis zu drei sanfte Anregungen am Vormittag, Nachmittag und frühen Abend, mindestens drei Stunden auseinander.</value>
+  </data>
+  <data name="AppOpenGreetingTitle" xml:space="preserve">
+    <value>Begrüßung beim Öffnen</value>
+  </data>
+  <data name="AppOpenGreetingHint" xml:space="preserve">
+    <value>Nach einer längeren Pause klingt die Startseite leise an und schlägt etwas Passendes vor – höchstens alle zwei Stunden.</value>
+  </data>
+  <data name="AppOpenGreetingChime" xml:space="preserve">
+    <value>Klang</value>
+  </data>
+  <data name="AppOpenGreetingVoice" xml:space="preserve">
+    <value>Klang und Stimme</value>
+  </data>
+  <data name="AppOpenGreetingVoiceShort" xml:space="preserve">
+    <value>Klang + Stimme</value>
+  </data>
+  <data name="GentleHapticsTitle" xml:space="preserve">
+    <value>Sanfte Vibration</value>
+  </data>
+  <data name="GentleHapticsHint" xml:space="preserve">
+    <value>Ein kurzer, weicher Vibrationsimpuls begleitet Klang und Einladung.</value>
+  </data>
+  <data name="QuietHoursTitle" xml:space="preserve">
+    <value>Ruhezeiten</value>
+  </data>
+  <data name="QuietHoursHint" xml:space="preserve">
+    <value>In dieser Zeit bleiben Hinweise, Check-ins und Begrüßung still.</value>
+  </data>
+  <data name="QuietHoursEarly" xml:space="preserve">
+    <value>20:00 bis 08:00 Uhr</value>
+  </data>
+  <data name="QuietHoursEarlyShort" xml:space="preserve">
+    <value>20–8 Uhr</value>
+  </data>
+  <data name="QuietHoursStandard" xml:space="preserve">
+    <value>21:00 bis 08:00 Uhr</value>
+  </data>
+  <data name="QuietHoursStandardShort" xml:space="preserve">
+    <value>21–8 Uhr</value>
+  </data>
+  <data name="QuietHoursLate" xml:space="preserve">
+    <value>22:00 bis 07:30 Uhr</value>
+  </data>
+  <data name="QuietHoursLateShort" xml:space="preserve">
+    <value>22–7:30 Uhr</value>
+  </data>
+  <data name="GentleImpulseChannelName" xml:space="preserve">
+    <value>Sanfte Impulse</value>
+  </data>
+  <data name="GentleImpulseChannelDescription" xml:space="preserve">
+    <value>Ruhige Check-ins über den Tag mit leisem Klang</value>
+  </data>
 </root>

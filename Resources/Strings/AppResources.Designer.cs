@@ -8848,5 +8848,338 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DashboardAppFailedNotice", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Magst du dein angefangenes Spiel weiterspielen?.
+        /// </summary>
+        public static string EngagementContinueGame {
+            get {
+                return ResourceManager.GetString("EngagementContinueGame", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf deiner Liste „{0}“ wartet noch etwas. Magst du kurz nachsehen?.
+        /// </summary>
+        public static string EngagementOpenListFormat {
+            get {
+                return ResourceManager.GetString("EngagementOpenListFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lust auf ein kleines Gedächtnisspiel?.
+        /// </summary>
+        public static string EngagementPlayGame {
+            get {
+                return ResourceManager.GetString("EngagementPlayGame", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie wäre es mit einem kurzen Anruf bei einem lieben Menschen?.
+        /// </summary>
+        public static string EngagementCallSomeone {
+            get {
+                return ResourceManager.GetString("EngagementCallSomeone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie wäre es mit einem kleinen Spaziergang an der frischen Luft?.
+        /// </summary>
+        public static string EngagementWalk {
+            get {
+                return ResourceManager.GetString("EngagementWalk", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kleiner Gruß am Vormittag.
+        /// </summary>
+        public static string CheckInMorningTitle {
+            get {
+                return ResourceManager.GetString("CheckInMorningTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kleiner Gruß am Nachmittag.
+        /// </summary>
+        public static string CheckInAfternoonTitle {
+            get {
+                return ResourceManager.GetString("CheckInAfternoonTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kleiner Gruß am Abend.
+        /// </summary>
+        public static string CheckInEveningTitle {
+            get {
+                return ResourceManager.GetString("CheckInEveningTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schön, dass du da bist. {0}.
+        /// </summary>
+        public static string AppOpenGreetingSpokenFormat {
+            get {
+                return ResourceManager.GetString("AppOpenGreetingSpokenFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} fragt: {1}.
+        /// </summary>
+        public static string TamagotchiInvitationFormat {
+            get {
+                return ResourceManager.GetString("TamagotchiInvitationFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen, um die Einladung anzunehmen.
+        /// </summary>
+        public static string TamagotchiInvitationHint {
+            get {
+                return ResourceManager.GetString("TamagotchiInvitationHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Vogel.
+        /// </summary>
+        public static string VisitorBird {
+            get {
+                return ResourceManager.GetString("VisitorBird", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Igel.
+        /// </summary>
+        public static string VisitorHedgehog {
+            get {
+                return ResourceManager.GetString("VisitorHedgehog", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Erdmännchen.
+        /// </summary>
+        public static string VisitorMeerkat {
+            get {
+                return ResourceManager.GetString("VisitorMeerkat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Wüstenfuchs.
+        /// </summary>
+        public static string VisitorFennec {
+            get {
+                return ResourceManager.GetString("VisitorFennec", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Elefant.
+        /// </summary>
+        public static string VisitorElephant {
+            get {
+                return ResourceManager.GetString("VisitorElephant", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sanfte Impulse.
+        /// </summary>
+        public static string EngagementSettingsTitle {
+            get {
+                return ResourceManager.GetString("EngagementSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ruhige Einladungen über den Tag – nie fordernd und immer mit langen Pausen dazwischen..
+        /// </summary>
+        public static string EngagementSettingsHint {
+            get {
+                return ResourceManager.GetString("EngagementSettingsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tägliche Check-ins.
+        /// </summary>
+        public static string CheckInsTitle {
+            get {
+                return ResourceManager.GetString("CheckInsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bis zu drei sanfte Anregungen am Vormittag, Nachmittag und frühen Abend, mindestens drei Stunden auseinander..
+        /// </summary>
+        public static string CheckInsHint {
+            get {
+                return ResourceManager.GetString("CheckInsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Begrüßung beim Öffnen.
+        /// </summary>
+        public static string AppOpenGreetingTitle {
+            get {
+                return ResourceManager.GetString("AppOpenGreetingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nach einer längeren Pause klingt die Startseite leise an und schlägt etwas Passendes vor – höchstens alle zwei Stunden..
+        /// </summary>
+        public static string AppOpenGreetingHint {
+            get {
+                return ResourceManager.GetString("AppOpenGreetingHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klang.
+        /// </summary>
+        public static string AppOpenGreetingChime {
+            get {
+                return ResourceManager.GetString("AppOpenGreetingChime", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klang und Stimme.
+        /// </summary>
+        public static string AppOpenGreetingVoice {
+            get {
+                return ResourceManager.GetString("AppOpenGreetingVoice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klang + Stimme.
+        /// </summary>
+        public static string AppOpenGreetingVoiceShort {
+            get {
+                return ResourceManager.GetString("AppOpenGreetingVoiceShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sanfte Vibration.
+        /// </summary>
+        public static string GentleHapticsTitle {
+            get {
+                return ResourceManager.GetString("GentleHapticsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein kurzer, weicher Vibrationsimpuls begleitet Klang und Einladung..
+        /// </summary>
+        public static string GentleHapticsHint {
+            get {
+                return ResourceManager.GetString("GentleHapticsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ruhezeiten.
+        /// </summary>
+        public static string QuietHoursTitle {
+            get {
+                return ResourceManager.GetString("QuietHoursTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to In dieser Zeit bleiben Hinweise, Check-ins und Begrüßung still..
+        /// </summary>
+        public static string QuietHoursHint {
+            get {
+                return ResourceManager.GetString("QuietHoursHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 20:00 bis 08:00 Uhr.
+        /// </summary>
+        public static string QuietHoursEarly {
+            get {
+                return ResourceManager.GetString("QuietHoursEarly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 20–8 Uhr.
+        /// </summary>
+        public static string QuietHoursEarlyShort {
+            get {
+                return ResourceManager.GetString("QuietHoursEarlyShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 21:00 bis 08:00 Uhr.
+        /// </summary>
+        public static string QuietHoursStandard {
+            get {
+                return ResourceManager.GetString("QuietHoursStandard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 21–8 Uhr.
+        /// </summary>
+        public static string QuietHoursStandardShort {
+            get {
+                return ResourceManager.GetString("QuietHoursStandardShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 22:00 bis 07:30 Uhr.
+        /// </summary>
+        public static string QuietHoursLate {
+            get {
+                return ResourceManager.GetString("QuietHoursLate", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 22–7:30 Uhr.
+        /// </summary>
+        public static string QuietHoursLateShort {
+            get {
+                return ResourceManager.GetString("QuietHoursLateShort", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sanfte Impulse.
+        /// </summary>
+        public static string GentleImpulseChannelName {
+            get {
+                return ResourceManager.GetString("GentleImpulseChannelName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ruhige Check-ins über den Tag mit leisem Klang.
+        /// </summary>
+        public static string GentleImpulseChannelDescription {
+            get {
+                return ResourceManager.GetString("GentleImpulseChannelDescription", resourceCulture);
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
 using Erinnerfant.Models;
+using Erinnerfant.Services.Notifications;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
@@ -13,6 +14,7 @@ public sealed class CardAlertCoordinator : ICardAlertCoordinator
     private readonly ISettingsService _settings;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CardAlertCoordinator> _logger;
+    private readonly IGentleCueService? _gentleCues;
     private readonly object _lock = new();
     private bool _isFeedScrolling;
     private bool _isToneDeferred;
@@ -21,8 +23,19 @@ public sealed class CardAlertCoordinator : ICardAlertCoordinator
     /// <summary>
     /// Initializes a new instance of the <see cref="CardAlertCoordinator"/> class.
     /// </summary>
-    public CardAlertCoordinator(ICardAlertService alerts, ISettingsService settings, TimeProvider timeProvider, ILogger<CardAlertCoordinator> logger)
+    /// <param name="alerts">The platform tone and notification.</param>
+    /// <param name="settings">The mute setting.</param>
+    /// <param name="timeProvider">The clock of the tone interval.</param>
+    /// <param name="logger">The logger.</param>
+    /// <param name="gentleCues">The soft chime with gentle vibration of the daily check-ins (issue #37), if available.</param>
+    public CardAlertCoordinator(
+        ICardAlertService alerts,
+        ISettingsService settings,
+        TimeProvider timeProvider,
+        ILogger<CardAlertCoordinator> logger,
+        IGentleCueService? gentleCues = null)
     {
+        _gentleCues = gentleCues;
         _alerts = alerts;
         _settings = settings;
         _timeProvider = timeProvider;
@@ -60,6 +73,10 @@ public sealed class CardAlertCoordinator : ICardAlertCoordinator
             _logger.LogInformation("Card {CardId} of type {CardType} announced by {AlertKind}", card.Id, card.CardType, kind);
             switch (kind)
             {
+                case CardAlertKind.Tone when card.CardType == ProactiveCardType.CheckIn && _gentleCues is not null:
+                    // A check-in is an invitation: the soft chime with a gentle vibration instead of the trumpet.
+                    await _gentleCues.PlayAsync(withSound: true, cancellationToken).ConfigureAwait(false);
+                    break;
                 case CardAlertKind.Tone:
                     await PlayToneIfDueAsync(cancellationToken).ConfigureAwait(false);
                     break;

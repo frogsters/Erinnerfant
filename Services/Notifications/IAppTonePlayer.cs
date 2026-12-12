@@ -24,4 +24,7 @@ public interface IAppTonePlayer
 {
     /// <summary>Plays the start tone once.</summary>
     Task<AppTonePlayResult> PlayStartToneAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Plays the soft chime of the gentle impulses once (issue #37), much calmer than the trumpet.</summary>
+    Task<AppTonePlayResult> PlaySoftChimeAsync(CancellationToken cancellationToken = default);
 }

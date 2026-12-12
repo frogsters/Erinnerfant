@@ -1,3 +1,4 @@
+using Erinnerfant.Models;
 using Erinnerfant.Services.Proactive;
 
 namespace Erinnerfant.Tests;
@@ -13,8 +14,8 @@ public class ProactiveScheduleTests
     public void Defaults_FollowTheConcept()
     {
         Assert.InRange(Options.Interval, TimeSpan.FromMinutes(30), TimeSpan.FromMinutes(60));
-        Assert.Equal(new TimeOnly(21, 0), Options.QuietHoursStart);
-        Assert.Equal(new TimeOnly(8, 0), Options.QuietHoursEnd);
+        Assert.Equal(new TimeOnly(21, 0), QuietHours.Standard.Start);
+        Assert.Equal(new TimeOnly(8, 0), QuietHours.Standard.End);
         Assert.Equal(1, Options.MaxPerHour);
         Assert.InRange(Options.MaxPerDay, 3, 4);
     }
@@ -29,13 +30,13 @@ public class ProactiveScheduleTests
     [InlineData(20, 59, false)]
     public void QuietHours_RunFromNineInTheEveningToEightInTheMorning(int hour, int minute, bool expected)
     {
-        Assert.Equal(expected, ProactiveSchedule.IsQuietTime(new TimeOnly(hour, minute), Options));
+        Assert.Equal(expected, ProactiveSchedule.IsQuietTime(new TimeOnly(hour, minute), QuietHours.Standard));
     }
 
     [Fact]
     public void QuietHours_WithinOneDay_AreSupportedToo()
     {
-        var lunch = Options with { QuietHoursStart = new TimeOnly(12, 0), QuietHoursEnd = new TimeOnly(14, 0) };
+        var lunch = new QuietHours(new TimeOnly(12, 0), new TimeOnly(14, 0));
 
         Assert.True(ProactiveSchedule.IsQuietTime(new TimeOnly(13, 0), lunch));
         Assert.False(ProactiveSchedule.IsQuietTime(new TimeOnly(14, 0), lunch));

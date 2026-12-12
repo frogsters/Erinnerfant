@@ -1,23 +1,17 @@
 namespace Erinnerfant.Services.Proactive;
 
 /// <summary>
-/// Pure timing rules of the periodic worker (issue #22): the quiet hours and the global budget per hour and per day.
+/// Pure timing rules of the periodic worker (issue #22): the quiet hours of the settings and the global budget per hour and per day.
 /// </summary>
 public static class ProactiveSchedule
 {
     private static readonly TimeSpan Hour = TimeSpan.FromHours(1);
 
     /// <summary>
-    /// Gets a value indicating whether <paramref name="localTime"/> lies in the quiet hours, e.g. from 21:00 to 08:00;
-    /// the start is quiet, the end is not.
+    /// Gets a value indicating whether <paramref name="localTime"/> lies in the quiet hours chosen in the settings
+    /// (issue #37), e.g. from 21:00 to 08:00; the start is quiet, the end is not.
     /// </summary>
-    public static bool IsQuietTime(TimeOnly localTime, ProactiveWorkerOptions options)
-    {
-        ArgumentNullException.ThrowIfNull(options);
-        return options.QuietHoursStart <= options.QuietHoursEnd
-            ? localTime >= options.QuietHoursStart && localTime < options.QuietHoursEnd
-            : localTime >= options.QuietHoursStart || localTime < options.QuietHoursEnd;
-    }
+    public static bool IsQuietTime(TimeOnly localTime, Models.QuietHours quietHours) => quietHours.Contains(localTime);
 
     /// <summary>Gets how many more hints may be delivered now without exceeding the hourly and the daily budget.</summary>
     /// <param name="nowUtc">The current time in UTC.</param>

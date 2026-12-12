@@ -90,7 +90,7 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
             .Select(c => c.CardType)
             .ToHashSet();
 
-        var isQuiet = ProactiveSchedule.IsQuietTime(TimeOnly.FromDateTime(nowLocal), _options);
+        var isQuiet = ProactiveSchedule.IsQuietTime(TimeOnly.FromDateTime(nowLocal), QuietHours.For(_settings.Current.QuietHours));
         var budget = isQuiet ? 0 : ProactiveSchedule.GetRemainingBudget(nowUtc, dayStartUtc, recent.Select(d => d.DeliveredAtUtc), _options);
         var context = new ProactiveContext(nowUtc, today, recent, _settings.Current);
 

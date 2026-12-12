@@ -13,5 +13,8 @@ public enum ProactiveProducerPriority
     ContactReminders = 1,
 
     /// <summary>Hints about movement and places.</summary>
-    Movement = 2
+    Movement = 2,
+
+    /// <summary>The gentle daily check-ins (issue #37); they only fill what the budget leaves.</summary>
+    CheckIns = 3
 }

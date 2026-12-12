@@ -24,6 +24,10 @@ internal static class AndroidAppTone
         .SetContentType(AudioContentType.Sonification)!
         .Build()!;
 
+    /// <summary>Gets the soft chime of the gentle impulses (issue #37), <c>Resources/raw/soft_chime.wav</c>.</summary>
+    public static AndroidUri SoftChimeUri =>
+        AndroidUri.Parse($"{ContentResolver.SchemeAndroidResource}://{AndroidApplication.Context.PackageName}/{Resource.Raw.soft_chime}")!;
+
     /// <summary>Gives <paramref name="channel"/> the elephant trumpet.</summary>
     public static void ApplyTo(NotificationChannel channel) => channel.SetSound(Uri, Attributes);
 
@@ -55,7 +59,14 @@ public sealed class AndroidAppTonePlayer : IAppTonePlayer
     }
 
     /// <inheritdoc />
-    public Task<AppTonePlayResult> PlayStartToneAsync(CancellationToken cancellationToken = default)
+    public Task<AppTonePlayResult> PlayStartToneAsync(CancellationToken cancellationToken = default) =>
+        PlayAsync(Resource.Raw.elephant_trumpet, cancellationToken);
+
+    /// <inheritdoc />
+    public Task<AppTonePlayResult> PlaySoftChimeAsync(CancellationToken cancellationToken = default) =>
+        PlayAsync(Resource.Raw.soft_chime, cancellationToken);
+
+    private Task<AppTonePlayResult> PlayAsync(int resourceId, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
         var context = AndroidApplication.Context;
@@ -68,7 +79,7 @@ public sealed class AndroidAppTonePlayer : IAppTonePlayer
             }
 
             var sessionId = ((AudioManager?)context.GetSystemService(Context.AudioService))?.GenerateAudioSessionId() ?? 0;
-            var player = MediaPlayer.Create(context, Resource.Raw.elephant_trumpet, AndroidAppTone.Attributes, sessionId);
+            var player = MediaPlayer.Create(context, resourceId, AndroidAppTone.Attributes, sessionId);
             if (player is null)
             {
                 _logger.LogWarning("The start tone could not be prepared");

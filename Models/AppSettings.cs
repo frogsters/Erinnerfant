@@ -137,6 +137,10 @@ public enum CallNoteReminderChannel
 /// <param name="UseDeviceGallery">
 /// Whether the photo pool also reads the newest photos of the device gallery, which needs the photo permission (issue #34).
 /// </param>
+/// <param name="DailyCheckIns">Whether up to three gentle check-ins are spread over the day (issue #37).</param>
+/// <param name="AppOpenGreeting">How the start page greets after a longer pause (issue #37).</param>
+/// <param name="GentleHaptics">Whether gentle impulses come with a short, soft vibration (issue #37).</param>
+/// <param name="QuietHours">The quiet hours of all hints, check-ins and greetings (issue #37).</param>
 public sealed record AppSettings(
     ThemeMode Theme = ThemeMode.System,
     ContrastMode Contrast = ContrastMode.System,
@@ -156,4 +160,8 @@ public sealed record AppSettings(
     CallNoteReminderChannel CallNoteReminderChannel = CallNoteReminderChannel.Both,
     bool DemoMode = false,
     int PhotoPoolSize = Photos.PhotoPoolSize.Default,
-    bool UseDeviceGallery = false);
+    bool UseDeviceGallery = false,
+    bool DailyCheckIns = true,
+    AppOpenGreeting AppOpenGreeting = AppOpenGreeting.Chime,
+    bool GentleHaptics = true,
+    QuietHoursPreset QuietHours = QuietHoursPreset.Standard);

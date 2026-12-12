@@ -6,6 +6,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Notifications;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 using AndroidApplication = Android.App.Application;
 
@@ -22,19 +23,29 @@ public sealed class AndroidCardAlertService : ICardAlertService
     /// <remarks>Versioned, as Android keeps the sound of an existing channel; v2 carries the elephant trumpet (issue #33).</remarks>
     public const string ChannelId = "proactive_cards_v2";
 
+    /// <summary>Id of the calm channel of the daily check-ins with a short, soft vibration (issue #37).</summary>
+    public const string GentleChannelId = "gentle_impulses_v1";
+
+    /// <summary>Id of the calm channel of the daily check-ins without vibration (issue #37).</summary>
+    public const string GentleSilentChannelId = "gentle_impulses_no_vibration_v1";
+
     private const string LegacyChannelId = "proactive_cards";
+
+    private static readonly long[] GentleVibrationPattern = [0, 120];
 
     private static readonly long[] VibrationPattern = [0, 600, 250, 600];
 
     private readonly IAppTonePlayer _tones;
+    private readonly ISettingsService _settings;
     private readonly ILogger<AndroidCardAlertService> _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AndroidCardAlertService"/> class.
     /// </summary>
-    public AndroidCardAlertService(IAppTonePlayer tones, ILogger<AndroidCardAlertService> logger)
+    public AndroidCardAlertService(IAppTonePlayer tones, ISettingsService settings, ILogger<AndroidCardAlertService> logger)
     {
         _tones = tones;
+        _settings = settings;
         _logger = logger;
     }
 
@@ -76,7 +87,19 @@ public sealed class AndroidCardAlertService : ICardAlertService
             return Task.CompletedTask;
         }
 
-        EnsureChannel();
+        // Check-ins are invitations, never alarms: a calm channel with the soft chime instead of the trumpet (issue #37).
+        var isGentle = card.CardType == ProactiveCardType.CheckIn;
+        var channelId = isGentle
+            ? _settings.Current.GentleHaptics ? GentleChannelId : GentleSilentChannelId
+            : ChannelId;
+        if (isGentle)
+        {
+            EnsureGentleChannels();
+        }
+        else
+        {
+            EnsureChannel();
+        }
 
         var intent = new Intent(AppContext, typeof(MainActivity))
             .SetAction(Intent.ActionMain)!
@@ -89,16 +112,16 @@ public sealed class AndroidCardAlertService : ICardAlertService
             PendingIntentFlags.Immutable | PendingIntentFlags.UpdateCurrent);
 
         // Sound and vibration on the builder only apply before Android 8; from then on the channel decides.
-        var notification = new NotificationCompat.Builder(AppContext, ChannelId)
+        var notification = new NotificationCompat.Builder(AppContext, channelId)
             .SetSmallIcon(Resource.Drawable.ic_stat_card)!
             .SetContentTitle(card.Title)!
             .SetContentText(card.ShortText)!
             .SetStyle(new NotificationCompat.BigTextStyle().BigText(card.ShortText))!
-            .SetPriority(NotificationCompat.PriorityMax)!
+            .SetPriority(isGentle ? NotificationCompat.PriorityDefault : NotificationCompat.PriorityMax)!
             .SetCategory(NotificationCompat.CategoryReminder)!
             .SetVisibility(NotificationCompat.VisibilityPublic)!
-            .SetSound(AndroidAppTone.Uri)!
-            .SetVibrate(VibrationPattern)!
+            .SetSound(isGentle ? AndroidAppTone.SoftChimeUri : AndroidAppTone.Uri)!
+            .SetVibrate(isGentle ? GentleVibrationPattern : VibrationPattern)!
             .SetAutoCancel(true)!
             .SetContentIntent(open)!
             .Build()!;
@@ -112,6 +135,31 @@ public sealed class AndroidCardAlertService : ICardAlertService
 
     // Stable across processes, so the app can remove a notification posted by a background worker.
     private static int GetNotificationId(Guid cardId) => BitConverter.ToInt32(cardId.ToByteArray(), 0);
+
+    private static void EnsureGentleChannels()
+    {
+        if (!OperatingSystem.IsAndroidVersionAtLeast(26))
+        {
+            return;
+        }
+
+        foreach (var (id, vibrate) in new[] { (GentleChannelId, true), (GentleSilentChannelId, false) })
+        {
+            var channel = new NotificationChannel(id, AppResources.GentleImpulseChannelName, NotificationImportance.Default)
+            {
+                Description = AppResources.GentleImpulseChannelDescription,
+                LockscreenVisibility = NotificationVisibility.Public
+            };
+            channel.SetSound(AndroidAppTone.SoftChimeUri, AndroidAppTone.Attributes);
+            channel.EnableVibration(vibrate);
+            if (vibrate)
+            {
+                channel.SetVibrationPattern(GentleVibrationPattern);
+            }
+
+            Manager.CreateNotificationChannel(channel);
+        }
+    }
 
     private static void EnsureChannel()
     {

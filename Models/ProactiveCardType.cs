@@ -28,5 +28,8 @@ public enum ProactiveCardType
     CallNote = 6,
 
     /// <summary>A sample hint of the demo mode (issue #33); retired as soon as the demo mode is switched off.</summary>
-    Demo = 7
+    Demo = 7,
+
+    /// <summary>A gentle daily check-in inviting to a small activity (issue #37).</summary>
+    CheckIn = 8
 }

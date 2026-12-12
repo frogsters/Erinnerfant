@@ -19,12 +19,17 @@ namespace Erinnerfant.Services.Dashboard;
 /// in the normal view, never in the simple view or with high contrast.
 /// </param>
 /// <param name="TamagotchiScene">The landscape the elephant stands in.</param>
+/// <param name="ShowAttentionCues">
+/// Whether cards waiting for the senior breathe gently (issue #37): only with animations, in the normal view and with
+/// normal contrast.
+/// </param>
 public sealed record DashboardAppearance(
     bool ShowDecorations,
     HelpButtonStyle HelpButtonStyle,
     bool AnimationsEnabled,
     bool ShowTamagotchi = false,
-    TamagotchiScene TamagotchiScene = TamagotchiScene.Meadow)
+    TamagotchiScene TamagotchiScene = TamagotchiScene.Meadow,
+    bool ShowAttentionCues = false)
 {
     /// <summary>Gets the appearance of the given settings and system accessibility state.</summary>
     public static DashboardAppearance Resolve(AppSettings settings, SystemAccessibilityState system)
@@ -39,6 +44,7 @@ public sealed record DashboardAppearance(
             settings.HelpButtonStyle,
             AnimationsEnabled: !system.AreAnimationsReduced,
             ShowTamagotchi: showDecorations && settings.ShowTamagotchi,
-            settings.TamagotchiScene);
+            settings.TamagotchiScene,
+            ShowAttentionCues: showDecorations && !system.AreAnimationsReduced);
     }
 }

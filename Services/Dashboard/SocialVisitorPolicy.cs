@@ -26,7 +26,13 @@ public static class SocialVisitorPolicy
     /// <param name="scene">The landscape.</param>
     /// <param name="nowUtc">The current time.</param>
     /// <param name="isDemoMode">Whether the visitors cycle quickly for a demonstration.</param>
-    public static IReadOnlyList<SocialVisitorKind> Resolve(TamagotchiStatus? status, TamagotchiScene scene, DateTimeOffset nowUtc, bool isDemoMode)
+    /// <param name="hasInvitation">Whether a visitor brings an invitation (issue #37); then at least one visitor comes.</param>
+    public static IReadOnlyList<SocialVisitorKind> Resolve(
+        TamagotchiStatus? status,
+        TamagotchiScene scene,
+        DateTimeOffset nowUtc,
+        bool isDemoMode,
+        bool hasInvitation = false)
     {
         if (status is null)
         {
@@ -43,6 +49,10 @@ public static class SocialVisitorPolicy
         }
 
         var visitors = status.CallsCount >= 2 ? 2 : status.CallsCount == 1 ? 1 : status.Mood == TamagotchiMood.Happy ? 1 : 0;
+        if (hasInvitation)
+        {
+            visitors = Math.Max(visitors, 1);
+        }
 
         // A different first visitor every other day keeps the scene lively.
         return Pick(species, visitors, nowUtc.DayOfYear % species.Count);

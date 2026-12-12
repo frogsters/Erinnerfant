@@ -122,6 +122,9 @@
                       SemanticProperties.Description="{x:Static strings:AppResources.FindHugoBoardDescription}">
                     <controls:FindHugoBoardView Cards="{Binding Cards}"
                                                 Columns="{Binding Columns}"
+                                                Rows="{Binding Rows}"
+                                                IsScattered="{Binding IsScattered}"
+                                                LayoutSeed="{Binding LayoutSeed}"
                                                 RevealCommand="{Binding RevealCardCommand}" />
                 </Grid>
 

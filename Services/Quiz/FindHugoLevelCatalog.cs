@@ -10,6 +10,9 @@ public static class FindHugoLevelCatalog
     /// <summary>The last level whose cards are turned by hand.</summary>
     public const int LastManualFlipLevel = 5;
 
+    /// <summary>The first level whose coasters are scattered freely on the table instead of lying in a grid.</summary>
+    public const int FirstScatteredLevel = 5;
+
     private static readonly FindHugoLevel[] AllLevels =
     [
         // Levels 1–5: small boards, turned by hand when the player is ready.
@@ -63,8 +66,8 @@ public static class FindHugoLevelCatalog
 
     /// <summary>
     /// Gets whether <paramref name="level"/> is clearly harder than the level before it: the board grows to a new,
-    /// larger square step (2 to 3, 3 to 4, 4 to 5 columns) or the cards start turning by themselves. Level 1 is never a
-    /// jump.
+    /// larger square step (2 to 3, 3 to 4, 4 to 5 columns), the coasters start lying scattered on the table or the cards
+    /// start turning by themselves. Level 1 is never a jump.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">The level does not exist.</exception>
     public static bool IsDifficultyJump(int level)
@@ -76,7 +79,9 @@ public static class FindHugoLevelCatalog
         }
 
         var previous = Get(level - 1);
-        return current.Columns > previous.Columns || (previous.IsManualFlip && !current.IsManualFlip);
+        return current.Columns > previous.Columns
+            || (!previous.IsScattered && current.IsScattered)
+            || (previous.IsManualFlip && !current.IsManualFlip);
     }
 
     private static FindHugoLevel Manual(int level, int columns, int rows, int copies) =>

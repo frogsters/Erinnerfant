@@ -71,6 +71,12 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
     private int rows = 2;
 
     [ObservableProperty]
+    private bool isScattered;
+
+    [ObservableProperty]
+    private int layoutSeed;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanFlipByHand))]
     private bool isManualFlip;
 
@@ -504,6 +510,8 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         var culture = CultureInfo.CurrentCulture;
         Columns = level.Columns;
         Rows = level.Rows;
+        IsScattered = level.IsScattered;
+        LayoutSeed = round.Seed;
         IsManualFlip = level.IsManualFlip;
         TargetName = round.TargetName;
         LevelText = string.Format(culture, AppResources.PuzzleLevelFormat, level.Level);

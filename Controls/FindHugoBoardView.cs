@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows.Input;
+using Erinnerfant.Services.Quiz;
 using Erinnerfant.ViewModels;
 using Microsoft.Maui.Controls.Shapes;
 
@@ -7,7 +8,8 @@ namespace Erinnerfant.Controls;
 
 /// <summary>
 /// The card table of "Finde Hugo" (issue #28): up to 5×5 round beer coasters ("Bierdeckel") sized to the available
-/// width and height (issue #36), so every coaster stays in view without scrolling. The coasters lie directly on the
+/// width and height (issue #36), so every coaster stays in view without scrolling. Levels 1–4 lay them out in a grid,
+/// from level 5 they lie freely scattered on the table (<see cref="FindHugoScatterLayout"/>). The coasters lie directly on the
 /// wooden table: no board, frame or shadow behind them. A face-up coaster shows the portrait with the name on a small
 /// label, a face-down coaster its warm back; found coasters get a green and missed coasters a red ring with a mark, so
 /// the feedback never depends on color alone. Coasters turn without animation, which keeps the table calm for reduced
@@ -23,6 +25,18 @@ public sealed class FindHugoBoardView : ContentView
     public static readonly BindableProperty ColumnsProperty =
         BindableProperty.Create(nameof(Columns), typeof(int), typeof(FindHugoBoardView), 2, propertyChanged: OnBoardChanged);
 
+    /// <summary>Identifies the <see cref="Rows"/> property.</summary>
+    public static readonly BindableProperty RowsProperty =
+        BindableProperty.Create(nameof(Rows), typeof(int), typeof(FindHugoBoardView), 2, propertyChanged: OnBoardChanged);
+
+    /// <summary>Identifies the <see cref="IsScattered"/> property.</summary>
+    public static readonly BindableProperty IsScatteredProperty =
+        BindableProperty.Create(nameof(IsScattered), typeof(bool), typeof(FindHugoBoardView), false, propertyChanged: OnBoardChanged);
+
+    /// <summary>Identifies the <see cref="LayoutSeed"/> property.</summary>
+    public static readonly BindableProperty LayoutSeedProperty =
+        BindableProperty.Create(nameof(LayoutSeed), typeof(int), typeof(FindHugoBoardView), 0, propertyChanged: OnBoardChanged);
+
     /// <summary>Identifies the <see cref="RevealCommand"/> property.</summary>
     public static readonly BindableProperty RevealCommandProperty =
         BindableProperty.Create(nameof(RevealCommand), typeof(ICommand), typeof(FindHugoBoardView));
@@ -36,6 +50,8 @@ public sealed class FindHugoBoardView : ContentView
     private static readonly Color EdgeColor = Color.FromArgb("#5D4037");
 
     private readonly Grid _grid = new() { ColumnSpacing = CoasterGap, RowSpacing = CoasterGap };
+    private readonly AbsoluteLayout _scatter = new();
+    private readonly Grid _host = new();
     private readonly List<CoasterView> _coasterViews = [];
 
     /// <summary>
@@ -43,7 +59,8 @@ public sealed class FindHugoBoardView : ContentView
     /// </summary>
     public FindHugoBoardView()
     {
-        Content = _grid;
+        _host.Children.Add(_grid);
+        Content = _host;
         BackgroundColor = Colors.Transparent;
     }
 
@@ -61,6 +78,27 @@ public sealed class FindHugoBoardView : ContentView
         set => SetValue(ColumnsProperty, value);
     }
 
+    /// <summary>Gets or sets the number of rows, used for the scattered placement.</summary>
+    public int Rows
+    {
+        get => (int)GetValue(RowsProperty);
+        set => SetValue(RowsProperty, value);
+    }
+
+    /// <summary>Gets or sets a value indicating whether the coasters are scattered freely instead of lying in a grid.</summary>
+    public bool IsScattered
+    {
+        get => (bool)GetValue(IsScatteredProperty);
+        set => SetValue(IsScatteredProperty, value);
+    }
+
+    /// <summary>Gets or sets the seed of the round, so a continued game scatters the coasters the same way.</summary>
+    public int LayoutSeed
+    {
+        get => (int)GetValue(LayoutSeedProperty);
+        set => SetValue(LayoutSeedProperty, value);
+    }
+
     /// <summary>Gets or sets the command run with the tapped <see cref="FindHugoCardViewModel"/>.</summary>
     public ICommand? RevealCommand
     {
@@ -71,6 +109,24 @@ public sealed class FindHugoBoardView : ContentView
     /// <inheritdoc />
     protected override Size MeasureOverride(double widthConstraint, double heightConstraint)
     {
+        if (IsScattered)
+        {
+            // The scattered coasters use the whole table area, so they have room to lie freely.
+            var width = IsUsable(widthConstraint) ? widthConstraint : GameBoardLayout.FallbackSide;
+            var height = IsUsable(heightConstraint) ? heightConstraint : GameBoardLayout.FallbackSide;
+            var places = FindHugoScatterLayout.Place(width, height, _coasterViews.Count, Columns, Math.Max(1, Rows), LayoutSeed);
+            for (var i = 0; i < places.Count; i++)
+            {
+                var place = places[i];
+                var root = _coasterViews[i].Root;
+                AbsoluteLayout.SetLayoutBounds(root, new Rect(place.X, place.Y, place.Diameter, place.Diameter));
+                _coasterViews[i].Resize(place.Diameter);
+            }
+
+            base.MeasureOverride(width, height);
+            return new Size(width, height);
+        }
+
         var board = GameBoardLayout.FitCards(widthConstraint, heightConstraint, Columns, Cards?.Count ?? 0, CoasterGap, CoasterAspect);
         var side = Math.Min(board.CardWidth, board.CardHeight);
         foreach (var view in _coasterViews)
@@ -81,6 +137,8 @@ public sealed class FindHugoBoardView : ContentView
         base.MeasureOverride(board.Width, board.Height);
         return new Size(board.Width, board.Height);
     }
+
+    private static bool IsUsable(double value) => !double.IsNaN(value) && !double.IsInfinity(value) && value > 0;
 
     private static void OnBoardChanged(BindableObject bindable, object? oldValue, object? newValue) =>
         ((FindHugoBoardView)bindable).Rebuild();
@@ -96,8 +154,25 @@ public sealed class FindHugoBoardView : ContentView
         _grid.Children.Clear();
         _grid.ColumnDefinitions.Clear();
         _grid.RowDefinitions.Clear();
+        _scatter.Children.Clear();
+        _host.Children.Clear();
+        _host.Children.Add(IsScattered ? _scatter : _grid);
         if (Cards is not { Count: > 0 } cards)
         {
+            InvalidateMeasure();
+            return;
+        }
+
+        if (IsScattered)
+        {
+            foreach (var card in cards)
+            {
+                var coaster = new CoasterView(this, card);
+                _coasterViews.Add(coaster);
+                AbsoluteLayout.SetLayoutFlags(coaster.Root, Microsoft.Maui.Layouts.AbsoluteLayoutFlags.None);
+                _scatter.Children.Add(coaster.Root);
+            }
+
             InvalidateMeasure();
             return;
         }

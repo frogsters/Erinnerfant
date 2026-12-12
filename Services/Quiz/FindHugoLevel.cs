@@ -29,6 +29,13 @@ public sealed record FindHugoLevel(
     /// <summary>Gets a value indicating whether the player turns the cards face down by hand, without a time limit.</summary>
     public bool IsManualFlip => PreviewTime is null;
 
+    /// <summary>Gets how the coasters lie on the table: in a grid on the early levels, scattered from level 5.</summary>
+    public FindHugoBoardLayoutMode LayoutMode =>
+        Level >= FindHugoLevelCatalog.FirstScatteredLevel ? FindHugoBoardLayoutMode.Scattered : FindHugoBoardLayoutMode.Grid;
+
+    /// <summary>Gets a value indicating whether the coasters are scattered freely on the table.</summary>
+    public bool IsScattered => LayoutMode == FindHugoBoardLayoutMode.Scattered;
+
     /// <summary>Gets the number of different people wanted for the board.</summary>
     public int PeopleCount => Math.Min(CardCount - TargetCopies + 1, MaxPeople);
 }

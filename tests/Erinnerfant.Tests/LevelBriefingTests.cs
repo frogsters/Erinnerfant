@@ -31,7 +31,7 @@ public class LevelBriefingTests
     [Fact]
     public void FindHugo_AnnouncesLargerSquareBoardsAndSelfTurningCards()
     {
-        AssertJumps(FindHugoLevelCatalog.Levels.Select(l => l.Level), FindHugoLevelCatalog.IsDifficultyJump, [4, 6, 10, 17]);
+        AssertJumps(FindHugoLevelCatalog.Levels.Select(l => l.Level), FindHugoLevelCatalog.IsDifficultyJump, [4, 5, 6, 10, 17]);
 
         foreach (var level in FindHugoLevelCatalog.Levels)
         {

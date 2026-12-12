@@ -4,6 +4,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Notifications;
+using Erinnerfant.Services.Power;
 using Erinnerfant.Services.Proactive;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
@@ -25,6 +26,8 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     private readonly ISettingsService _settings;
     private readonly INavigationService _navigation;
     private readonly IAppTonePlayer? _tones;
+    private readonly IBatteryOptimizationService? _battery;
+    private bool _batteryExempt;
     private string? _toneStatusText;
 
     /// <summary>
@@ -36,12 +39,15 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         ProactiveWorkerOptions options,
         IAdminSessionService adminSession,
         ILogger<ProactiveSettingsViewModel> logger,
-        IAppTonePlayer? tones = null)
+        IAppTonePlayer? tones = null,
+        IBatteryOptimizationService? battery = null)
         : base(adminSession, logger)
     {
         _settings = settings;
         _navigation = navigation;
         _tones = tones;
+        _battery = battery;
+        _batteryExempt = battery?.IsIgnoringBatteryOptimizations() ?? false;
         var current = settings.Current;
 
         ReminderGroup = new ChoiceGroupViewModel(
@@ -150,6 +156,60 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
             ToneStatusText = AppResources.ErrorGeneric;
         }
     }
+
+    /// <summary>Gets a value indicating whether the battery optimization row is shown (issue #33).</summary>
+    public bool IsBatteryOptimizationSupported => _battery?.IsSupported == true;
+
+    /// <summary>Gets the current battery optimization state.</summary>
+    public string BatteryStatusText => _batteryExempt
+        ? AppResources.BatteryOptimizationUnrestricted
+        : AppResources.BatteryOptimizationRestricted;
+
+    /// <summary>Gets a value indicating whether the exemption can still be requested.</summary>
+    public bool CanRequestBatteryExemption => IsBatteryOptimizationSupported && !_batteryExempt;
+
+    /// <summary>Reads the battery optimization state again, e.g. when the page appears after the system dialog.</summary>
+    [RelayCommand]
+    private void RefreshBatteryStatus()
+    {
+        if (_battery is null)
+        {
+            return;
+        }
+
+        try
+        {
+            _batteryExempt = _battery.IsIgnoringBatteryOptimizations();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Reading the battery optimization state failed");
+        }
+
+        OnPropertyChanged(nameof(BatteryStatusText));
+        OnPropertyChanged(nameof(CanRequestBatteryExemption));
+    }
+
+    /// <summary>Opens the system dialog to exempt Erinnerfant from battery optimization.</summary>
+    [RelayCommand]
+    private Task RequestBatteryExemptionAsync() => RunAdminAsync(async () =>
+    {
+        if (_battery is null)
+        {
+            return;
+        }
+
+        try
+        {
+            await _battery.RequestExemptionAsync();
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Requesting the battery optimization exemption failed");
+        }
+
+        RefreshBatteryStatus();
+    });
 
     /// <summary>Builds a choice group; a stored value outside the presets stays selectable.</summary>
     private ChoiceGroupViewModel Group(

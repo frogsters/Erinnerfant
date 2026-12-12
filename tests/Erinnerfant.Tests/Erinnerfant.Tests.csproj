@@ -40,6 +40,7 @@
     <Compile Include="..\..\Services\Metrics\*.cs" Link="Linked\Services\Metrics\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Demo\*.cs" Link="Linked\Services\Demo\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Notifications\*.cs" Link="Linked\Services\Notifications\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Power\*.cs" Link="Linked\Services\Power\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Routes.cs" Link="Linked\Services\Routes.cs" />
     <Compile Include="..\..\Services\INavigationService.cs" Link="Linked\Services\INavigationService.cs" />
     <Compile Include="..\..\Services\IDialogService.cs" Link="Linked\Services\IDialogService.cs" />

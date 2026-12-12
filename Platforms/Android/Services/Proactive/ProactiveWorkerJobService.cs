@@ -29,6 +29,9 @@ public sealed class ProactiveWorkerJobService : JobService
 
         _cancellation?.Dispose();
         _cancellation = new CancellationTokenSource();
+
+        // After a reboot the alarm is gone until the app starts; the persisted job brings it back (issue #33).
+        ProactiveAlarmScheduler.EnsureScheduled();
         _ = RunAsync(@params, services, _cancellation.Token);
         return true;
     }

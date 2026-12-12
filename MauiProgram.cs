@@ -268,6 +268,11 @@ public static class MauiProgram
         builder.Services.AddSingleton<IFindHugoEngine, FindHugoEngine>();
         builder.Services.AddSingleton<IDiceQuizEngine, DiceQuizEngine>();
 #if ANDROID
+        builder.Services.AddSingleton<Erinnerfant.Services.Power.IBatteryOptimizationService, Platforms.Android.Services.Power.AndroidBatteryOptimizationService>();
+#else
+        builder.Services.AddSingleton<Erinnerfant.Services.Power.IBatteryOptimizationService, Erinnerfant.Services.Power.UnsupportedBatteryOptimizationService>();
+#endif
+#if ANDROID
         builder.Services.AddSingleton<IAudioClipPlayer, Platforms.Android.Services.Quiz.AndroidAudioClipPlayer>();
 #else
         builder.Services.AddSingleton<IAudioClipPlayer, UnsupportedAudioClipPlayer>();

@@ -79,6 +79,22 @@
                        IsVisible="{Binding HasToneStatus}" />
             </VerticalStackLayout>
 
+            <!-- Battery optimization (issue #33): background checks keep running with a dark or locked screen. -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsBatteryOptimizationSupported}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.BatteryOptimizationTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.BatteryOptimizationHint}" />
+                <Label Style="{StaticResource CardTitleLabel}"
+                       Text="{Binding BatteryStatusText}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.BatteryOptimizationButton}"
+                        Command="{Binding RequestBatteryExemptionCommand}"
+                        IsVisible="{Binding CanRequestBatteryExemption}" />
+            </VerticalStackLayout>
+
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
                                  BindingContext="{Binding DemoGroup}"
                                  x:DataType="vm:ChoiceGroupViewModel">

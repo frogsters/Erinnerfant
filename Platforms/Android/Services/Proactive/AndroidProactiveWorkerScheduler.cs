@@ -40,6 +40,7 @@ public sealed class AndroidProactiveWorkerScheduler : IProactiveWorkerScheduler
             var scheduler = GetScheduler();
 
             // Re-scheduling an existing id would stop the job if it is running, so only a missing job is added.
+            ProactiveAlarmScheduler.EnsureScheduled(_logger);
             if (scheduler is null || IsPending(scheduler))
             {
                 return;
@@ -60,6 +61,9 @@ public sealed class AndroidProactiveWorkerScheduler : IProactiveWorkerScheduler
             {
                 _logger.LogWarning("Scheduling the proactive worker was refused");
             }
+
+            // Doze-resilient wake-up beside the periodic job (issue #33).
+            ProactiveAlarmScheduler.EnsureScheduled(_logger);
         }
         catch (Java.Lang.Exception ex)
         {

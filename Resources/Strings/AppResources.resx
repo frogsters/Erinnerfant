@@ -2336,6 +2336,21 @@
   <data name="CallReminderChannelCard" xml:space="preserve">
     <value>Nur Hinweis-Karte auf der Startseite</value>
   </data>
+  <data name="BatteryOptimizationTitle" xml:space="preserve">
+    <value>Akku-Optimierung</value>
+  </data>
+  <data name="BatteryOptimizationHint" xml:space="preserve">
+    <value>Damit Erinnerfant auch bei dunklem oder gesperrtem Bildschirm rechtzeitig prüft und Hinweise mit Ton meldet, sollte die App von der Akku-Optimierung ausgenommen sein („Nicht eingeschränkt“).</value>
+  </data>
+  <data name="BatteryOptimizationUnrestricted" xml:space="preserve">
+    <value>Status: Nicht eingeschränkt</value>
+  </data>
+  <data name="BatteryOptimizationRestricted" xml:space="preserve">
+    <value>Status: Eingeschränkt – Hintergrundprüfungen können pausieren.</value>
+  </data>
+  <data name="BatteryOptimizationButton" xml:space="preserve">
+    <value>Akku-Optimierung aufheben</value>
+  </data>
   <data name="ToneTestTitle" xml:space="preserve">
     <value>Startton (Elefantentröten)</value>
   </data>

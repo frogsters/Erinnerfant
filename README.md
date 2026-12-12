@@ -325,6 +325,12 @@ One switch **Demo-Modus** under Einstellungen → Hinweise (admin tier, off by d
 - Hints: `DemoHintCycler` runs while the start page is shown and pulses every 10 seconds; every 40 seconds a demo hint card (`ProactiveCardType.Demo`) appears, stays 30 seconds and disappears; "Später" hides any card for 30 seconds instead of 3 hours.
 - Switching it off retires all demo cards at once and restores the real intervals; real cards, calls and diary entries are never changed.
 
+### Hints on the lock screen
+
+A hint plays the elephant trumpet inside the app only while the app is in the foreground, the screen is on and the device is unlocked (`CardAlertForegroundPolicy`). With a dark or locked screen it is posted as a high-importance notification with the trumpet instead (`AndroidCardAlertService`, [#33](https://github.com/frogsters/Erinnerfant/issues/33)).
+
+Beside the periodic background job, `ProactiveAlarmScheduler` schedules a wake-up every 15 minutes with `AlarmManager.SetAndAllowWhileIdle`. `ProactiveAlarmReceiver` runs one proactive check while holding a partial wake lock for at most 15 seconds, releases it in `finally` and schedules the next alarm; the persisted job restores the alarm after a reboot. Under Einstellungen → Hinweise the row **Akku-Optimierung** (`IBatteryOptimizationService`) shows whether Erinnerfant is exempt ("Nicht eingeschränkt") and opens the system dialog to lift the restriction.
+
 ## Key Figures
 
 Admin dashboard of [#32](https://github.com/frogsters/Erinnerfant/issues/32) (`Services/Metrics/`, `AdminDashboardPage`, PIN-protected tile **Kennzahlen** in the settings).

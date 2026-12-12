@@ -32,6 +32,10 @@
 	<uses-permission android:name="android.permission.SEND_SMS" />
 	<uses-permission android:name="android.permission.USE_BIOMETRIC" />
 	<uses-permission android:name="android.permission.VIBRATE" />
+	<!-- Keeps a short proactive check awake in Doze (issue #33). -->
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<!-- Lets the user exempt Erinnerfant from battery optimization, so background checks keep running (issue #33). -->
+	<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 	<queries>
 		<intent>
 			<action android:name="android.intent.action.MAIN" />

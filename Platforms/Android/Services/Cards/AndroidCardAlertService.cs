@@ -1,5 +1,6 @@
 using Android.App;
 using Android.Content;
+using Android.OS;
 using AndroidX.Core.App;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
@@ -49,7 +50,12 @@ public sealed class AndroidCardAlertService : ICardAlertService
         {
             var state = new ActivityManager.RunningAppProcessInfo();
             ActivityManager.GetMyMemoryState(state);
-            return state.Importance == Importance.Foreground;
+            var power = AppContext.GetSystemService(Context.PowerService) as PowerManager;
+            var keyguard = AppContext.GetSystemService(Context.KeyguardService) as KeyguardManager;
+            return CardAlertForegroundPolicy.IsAppInForeground(
+                state.Importance == Importance.Foreground,
+                power?.IsInteractive ?? true,
+                keyguard?.IsKeyguardLocked ?? false);
         }
     }
 

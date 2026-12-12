@@ -6942,6 +6942,51 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Akku-Optimierung.
+        /// </summary>
+        public static string BatteryOptimizationTitle {
+            get {
+                return ResourceManager.GetString("BatteryOptimizationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant auch bei dunklem oder gesperrtem Bildschirm rechtzeitig prüft und Hinweise mit Ton meldet, sollte die App von der Akku-Optimierung ausgenommen sein („Nicht eingeschränkt“)..
+        /// </summary>
+        public static string BatteryOptimizationHint {
+            get {
+                return ResourceManager.GetString("BatteryOptimizationHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status: Nicht eingeschränkt.
+        /// </summary>
+        public static string BatteryOptimizationUnrestricted {
+            get {
+                return ResourceManager.GetString("BatteryOptimizationUnrestricted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status: Eingeschränkt – Hintergrundprüfungen können pausieren..
+        /// </summary>
+        public static string BatteryOptimizationRestricted {
+            get {
+                return ResourceManager.GetString("BatteryOptimizationRestricted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Akku-Optimierung aufheben.
+        /// </summary>
+        public static string BatteryOptimizationButton {
+            get {
+                return ResourceManager.GetString("BatteryOptimizationButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Startton (Elefantentröten).
         /// </summary>
         public static string ToneTestTitle {

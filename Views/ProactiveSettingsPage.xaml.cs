@@ -15,4 +15,14 @@ public partial class ProactiveSettingsPage : ContentPage
         InitializeComponent();
         BindingContext = viewModel;
     }
+
+    /// <inheritdoc />
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        if (BindingContext is ProactiveSettingsViewModel viewModel)
+        {
+            viewModel.RefreshBatteryStatusCommand.Execute(null);
+        }
+    }
 }

@@ -643,6 +643,8 @@
         contact avatars, place tiles with subtle pictures and the context menu anchored beneath the tapped item.
     -->
     <x:Double x:Key="DashboardAvatarSize">56</x:Double>
+    <!-- Extra header height beneath a visible visitor invitation, keeping it above the grass and animals. -->
+    <x:Double x:Key="InvitationClearanceHeight">44</x:Double>
     <x:Double x:Key="DashboardContactGridAvatarSize">76</x:Double>
     <!-- Avatar plus room at the right for the three-dot badge sitting on its lower right edge. -->
     <x:Double x:Key="DashboardContactAvatarArea">92</x:Double>

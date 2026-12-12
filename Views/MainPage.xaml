@@ -81,8 +81,17 @@
                                                            MeadowShadeColor="{DynamicResource DashboardMeadowShade}"
                                                            DesertColor="{DynamicResource DashboardDesert}"
                                                            DesertShadeColor="{DynamicResource DashboardDesertShade}" />
-                    <VerticalStackLayout VerticalOptions="Center">
-                        <HorizontalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Grid RowDefinitions="Auto,Auto"
+                          VerticalOptions="Start">
+                        <!-- Room beneath a visitor invitation, so its two lines stay above the grass and the animals (issue #37). -->
+                        <BoxView x:Name="InvitationClearance"
+                                 Grid.Row="1"
+                                 HeightRequest="{StaticResource InvitationClearanceHeight}"
+                                 IsVisible="{Binding Tamagotchi.ShowInvitation}"
+                                 InputTransparent="True"
+                                 AutomationProperties.IsInAccessibleTree="False" />
+                        <VerticalStackLayout VerticalOptions="Start">
+                            <HorizontalStackLayout Spacing="{DynamicResource SpacingM}">
                             <Label Style="{StaticResource DashboardClockLabel}"
                                    Text="{Binding Header.TimeText}" />
                             <!-- With the elephant the weather moves beside the clock. -->
@@ -110,7 +119,8 @@
                                 <TapGestureRecognizer Command="{Binding Tamagotchi.AcceptInvitationCommand}" />
                             </Label.GestureRecognizers>
                         </Label>
-                    </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Grid>
                     <VerticalStackLayout Grid.Column="1"
                                          VerticalOptions="Center"
                                          IsVisible="{Binding Header.ShowWeatherAtRight}">

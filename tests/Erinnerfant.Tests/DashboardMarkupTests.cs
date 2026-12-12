@@ -93,6 +93,30 @@ public class DashboardMarkupTests
     }
 
     [Fact]
+    public void VisitorInvitation_GetsClearanceAboveTheGrassAndAnimalsOnlyWhileVisible()
+    {
+        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
+        var clearance = Named(elements, "InvitationClearance");
+        var invitation = Assert.Single(elements, e => (string?)e.Attribute("Text") == "{Binding Tamagotchi.InvitationText}");
+        var visitors = Named(elements, "Visitors");
+        var textArea = clearance.Parent!;
+
+        // The invitation sits in the upper row, the clearance in the row beneath it, and both stay left of the elephant.
+        Assert.Equal("Auto,Auto", (string?)textArea.Attribute("RowDefinitions"));
+        Assert.Equal("1", (string?)clearance.Attribute("Grid.Row"));
+        Assert.Null(invitation.Attribute("Grid.Row"));
+        Assert.Same(textArea, invitation.Parent!.Parent);
+        Assert.Equal("Start", (string?)invitation.Parent!.Attribute("VerticalOptions"));
+        Assert.Null(textArea.Attribute("Grid.ColumnSpan"));
+        Assert.Equal("{StaticResource InvitationClearanceHeight}", (string?)clearance.Attribute("HeightRequest"));
+        Assert.Equal("{Binding Tamagotchi.ShowInvitation}", (string?)clearance.Attribute("IsVisible"));
+
+        // The animals stay anchored to the bottom of the header, which grows with the clearance.
+        Assert.Equal("End", (string?)visitors.Attribute("VerticalOptions"));
+        Assert.True(elements.IndexOf(clearance) < elements.IndexOf(visitors));
+    }
+
+    [Fact]
     public void AmbientBackground_IsOnlyDrawnInTheNormalView()
     {
         var ambient = Assert.Single(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), e => e.Name.LocalName == "AmbientBackgroundView");

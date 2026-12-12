@@ -79,6 +79,27 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Richtig aufgedeckt: grüner Rahmen mit Haken, andere Person: roter Rahmen mit Kreuz; danach liegen alle Karten offen, mit „Nächste Stufe“, „Nochmal“ und „Zurück“
    - Punkte für das Kurzzeitgedächtnis: Treffsicherheit (80 %) und Suchzeit (20 %); „Wer spielt?“, Vorlesen, Weiterspielen und Bestleistung wie bei allen Spielen
 
+12. **Zentraler Antwort-Abgleich (`MatchingService`)** (#35) – Basis für alle Quizzes und Funktionen
+   - Eingaben (getippt, gesprochen oder angetippt) werden normalisiert: Kleinschreibung, ohne Satzzeichen, Abkürzungen aufgelöst (z. B. „z. B.“, „ca.“, „Str.“), Umlaute und ß tolerant („Muenchen“ = „München“)
+   - Abgleich gegen akzeptierte Antworten und Synonyme pro Frage; kleine Tipp- und Hörfehler bei längeren Wörtern werden toleriert
+   - Verneinungen („nicht“, „kein“, „nie“, „glaube nicht“, „auf keinen Fall“, „eher nicht“ …) kippen die Antwort; bei Widersprüchen („ich glaube nicht, oder doch, eigentlich schon“) entscheidet das letzte klare Signalwort
+   - Zahlwörter und Ziffern sind gleichwertig („drei“ = „3“, „drei und fünf“ = „3 5“)
+   - Nicht erkannte Eingaben („unbekannt“) werden **verworfen**: Sie zählen als falsche Antwort, es wird nichts gespeichert, und der Spieler bekommt eine ruhige, klare Rückmeldung, dass die Antwort nicht erkannt wurde
+   - Vorbereitet: eine optionale spätere KI-Schicht, die ausschließlich bei „unbekannt“ gefragt wird (`IUnknownMatchAiFallback`, derzeit ohne Funktion)
+
+13. **„Würfel-Quiz“** (#35) – Arbeitsgedächtnis, Ablenkungsresistenz und sanfter Profilaufbau
+   - Ablauf: Merken (Würfel wird gewürfelt bzw. Stimulus gezeigt/abgespielt, ruhiger Countdown, „Weiter“ jederzeit) → 3 bis 8 Zwischenfragen → Kernfrage „Welche Augenzahl hast du gewürfelt?“ (bzw. passend zum Modus)
+   - Sechs Modi: Würfel, Bilder/Symbole, Farben mit Namen, Zahlenkombinationen, kurze Wörter, Tierstimmen (Audio-Modus mit „Nochmal anhören“ und zuschaltbarem Text)
+   - 20 feste Stufen: 1 → 2 → 3 → 4 Dinge zum Merken und 3 → 5 → 7 → 8 Zwischenfragen; alle zwei Stufen ein Schritt mehr, die zweite Stufe eines Paares zeigt etwas kürzer
+   - Fragenkatalog: 100 profilbildende Fragen (Basisdaten, Wohnen, Familie, Alltag, Gesundheit, Biografie, Vorlieben, Gewohnheiten; je mit Profilfeld und Wiederholungsintervall, die fälligen werden gezogen) und 300 Alltagsfragen (Wetter, Tagesablauf, Allgemeinwissen; nie geloggt, nie gewertet)
+   - Drei getrennte Maße: sichtbare Trefferquote mit kurzer Ermutigung; still im Hintergrund die Profilstabilität (stimmen wiederholte Antworten überein?) und die Ablenkungsresistenz (viele vs. wenige Zwischenfragen)
+   - Gastmodus: nur Alltagsfragen, keine Profilantworten werden gespeichert, Gäste werden nicht gewertet
+
+### Gestaltungsregeln für alle Spiele
+- **Spiel-Header:** Oben links steht der Spielname, oben rechts der aktuelle Spielername. Ein Tipp auf den Spielernamen öffnet die Spielerauswahl zum Wechseln. (Begründung: spart Platz gegenüber einer dauerhaft sichtbaren Spielerauswahl-Leiste.)
+- **Kompakter Footer & kein Scrollen im Spielbereich:** Der Footer ist kompakt (geringe Höhe, reduzierte Ränder/Padding). Während des Spiels darf kein Scrollen nötig sein – alle Karten/Elemente sind vollständig sichtbar, und zentrale Aktionsbuttons (wie „Karten umdrehen“ bei „Finde Hugo“) bleiben dauerhaft im Blickfeld und erreichbar.
+- Gilt für Bilder-Puzzle, „Finde Hugo“, „Würfel-Quiz“ und alle künftigen Spiele; die Umsetzung im Code folgt in einem eigenen Schritt.
+
 ### Nicht im MVP
 - Spiele und Quizzes
 - Einkaufslisten

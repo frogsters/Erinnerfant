@@ -1,6 +1,7 @@
 using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Accessibility;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.ViewModels;
@@ -17,6 +18,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
     private readonly FakeDialogService _dialogs = new();
     private readonly FakeFeatureFlagService _features = new();
     private readonly FakeSettingsService _settings = new();
+    private readonly FakeSystemAccessibilityService _accessibility = new();
 
     public ValueTask DisposeAsync() => _db.DisposeAsync();
 
@@ -269,6 +271,66 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         Assert.Equal(2, vm.TileColumns);
     }
 
+    [Fact]
+    public void Decorations_ShowTheMenuBackgroundInTheNormalView()
+    {
+        var vm = CreateGames();
+
+        Assert.True(vm.ShowDecorations);
+    }
+
+    [Theory]
+    [InlineData(true, ContrastMode.Normal)]
+    [InlineData(false, ContrastMode.High)]
+    public void Decorations_HideTheMenuBackgroundInTheSimpleViewAndWithHighContrast(bool simpleView, ContrastMode contrast)
+    {
+        _settings.Save(new AppSettings { SimpleView = simpleView, Contrast = contrast });
+
+        var vm = CreateGames();
+
+        Assert.False(vm.ShowDecorations);
+    }
+
+    [Fact]
+    public void Decorations_HideTheMenuBackgroundWithSystemHighContrast()
+    {
+        _settings.Save(new AppSettings { Contrast = ContrastMode.System });
+        _accessibility.Current = new SystemAccessibilityState(IsHighContrastEnabled: true);
+
+        var vm = CreateGames();
+
+        Assert.False(vm.ShowDecorations);
+    }
+
+    [Fact]
+    public void Decorations_FollowTheDisplayModeLiveWhileTheMenuIsShown()
+    {
+        var vm = CreateGames();
+        var changes = new List<bool>();
+        vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(GamesViewModel.ShowDecorations))
+            {
+                changes.Add(vm.ShowDecorations);
+            }
+        };
+        vm.Activate();
+
+        _settings.Save(_settings.Current with { SimpleView = true });
+        Assert.False(vm.ShowDecorations);
+
+        _settings.Save(_settings.Current with { SimpleView = false });
+        Assert.True(vm.ShowDecorations);
+        Assert.Equal([false, true], changes);
+
+        vm.Deactivate();
+        _settings.Save(_settings.Current with { SimpleView = true });
+        Assert.True(vm.ShowDecorations);
+
+        vm.Activate();
+        Assert.False(vm.ShowDecorations);
+    }
+
     private OpenGameCardViewModel CreateCard() =>
         new(_db.GameSessions, CreateEngine(), CreateFindHugoEngine(), _features, _navigation, NullLogger<OpenGameCardViewModel>.Instance);
 
@@ -284,5 +346,6 @@ public sealed class GamesViewModelTests : IAsyncDisposable
         _dialogs,
         _settings,
         new InlineUiDispatcher(),
+        _accessibility,
         NullLogger<GamesViewModel>.Instance);
 }

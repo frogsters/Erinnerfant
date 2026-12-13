@@ -6,6 +6,8 @@ using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Accessibility;
+using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Theming;
@@ -16,7 +18,8 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The games menu (issues #26, #27, #28): an illustrated tile per game with the adaptive level and the personal best, a manual
-/// level choice and a random game. A kept game is offered to continue before a new one replaces it.
+/// level choice and a random game. A kept game is offered to continue before a new one replaces it. In the simple view and
+/// with high contrast the decorative menu background is hidden (issue #61).
 /// </summary>
 public sealed partial class GamesViewModel : ViewModelBase
 {
@@ -31,6 +34,7 @@ public sealed partial class GamesViewModel : ViewModelBase
     private readonly IDialogService _dialogs;
     private readonly ISettingsService _settings;
     private readonly IUiDispatcher _dispatcher;
+    private readonly ISystemAccessibilityService _accessibility;
     private bool _isActive;
 
     [ObservableProperty]
@@ -39,6 +43,8 @@ public sealed partial class GamesViewModel : ViewModelBase
 
     [ObservableProperty]
     private string? backgroundFile;
+
+    private bool showDecorations;
 
     [ObservableProperty]
     private string? surpriseImageFile;
@@ -55,6 +61,7 @@ public sealed partial class GamesViewModel : ViewModelBase
         IDialogService dialogs,
         ISettingsService settings,
         IUiDispatcher dispatcher,
+        ISystemAccessibilityService accessibility,
         ILogger<GamesViewModel> logger)
         : base(logger)
     {
@@ -66,6 +73,8 @@ public sealed partial class GamesViewModel : ViewModelBase
         _dialogs = dialogs;
         _settings = settings;
         _dispatcher = dispatcher;
+        _accessibility = accessibility;
+        showDecorations = ResolveShowDecorations();
         tileColumns = ResponsiveGridColumns.Games.GetColumns(settings.Current.TextScale);
         foreach (var definition in QuizCatalog.All)
         {
@@ -81,10 +90,21 @@ public sealed partial class GamesViewModel : ViewModelBase
     /// <summary>Gets the rows the game tiles need with the current number of columns.</summary>
     public int TileRows => Math.Max(1, (Tiles.Count + TileColumns - 1) / TileColumns);
 
-    /// <summary>Reads the text size again and follows later changes until <see cref="Deactivate"/>.</summary>
+    /// <summary>
+    /// Gets a value indicating whether the decorative menu background is shown (issue #61): only in the normal view,
+    /// never in the simple view or with high contrast, like the decorations of the start page.
+    /// </summary>
+    public bool ShowDecorations
+    {
+        get => showDecorations;
+        private set => SetProperty(ref showDecorations, value);
+    }
+
+    /// <summary>Reads the text size and the appearance again and follows later changes until <see cref="Deactivate"/>.</summary>
     public void Activate()
     {
         RefreshColumns();
+        RefreshDecorations();
         if (_isActive)
         {
             return;
@@ -92,9 +112,10 @@ public sealed partial class GamesViewModel : ViewModelBase
 
         _isActive = true;
         _settings.Changed += OnSettingsChanged;
+        _accessibility.Changed += OnAccessibilityChanged;
     }
 
-    /// <summary>Stops following changes of the text size.</summary>
+    /// <summary>Stops following changes of the text size and the appearance.</summary>
     public void Deactivate()
     {
         if (!_isActive)
@@ -104,9 +125,20 @@ public sealed partial class GamesViewModel : ViewModelBase
 
         _isActive = false;
         _settings.Changed -= OnSettingsChanged;
+        _accessibility.Changed -= OnAccessibilityChanged;
     }
 
-    private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(RefreshColumns);
+    private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(() =>
+    {
+        RefreshColumns();
+        RefreshDecorations();
+    });
+
+    private void OnAccessibilityChanged(object? sender, SystemAccessibilityState e) => _dispatcher.Post(RefreshDecorations);
+
+    private void RefreshDecorations() => ShowDecorations = ResolveShowDecorations();
+
+    private bool ResolveShowDecorations() => DashboardAppearance.Resolve(_settings.Current, _accessibility.Current).ShowDecorations;
 
     private void RefreshColumns()
     {

@@ -9,8 +9,11 @@
 
     <!-- Games menu of issues #26/#27: a warm illustrated background with compact, colorful game tiles, two per row or one wide row per game for large text (issue #41). -->
     <Grid>
+        <!-- The decorative background is hidden in the simple view and with high contrast (issue #61); the page then
+             shows its plain background. -->
         <Image Source="{Binding BackgroundFile}"
                Aspect="AspectFill"
+               IsVisible="{Binding ShowDecorations}"
                AutomationProperties.IsInAccessibleTree="False" />
 
         <ScrollView Style="{StaticResource PageScrollView}">

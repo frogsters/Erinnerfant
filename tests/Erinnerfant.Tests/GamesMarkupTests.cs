@@ -133,6 +133,19 @@ public class GamesMarkupTests
     }
 
     [Fact]
+    public void GamesPage_HidesTheDecorativeBackgroundWithoutDecorations()
+    {
+        var root = Content("GamesPage.xaml");
+        var background = root.Elements().First();
+
+        // Issue #61: the illustrated background follows ShowDecorations, so the simple view and high contrast show the plain page.
+        Assert.Equal("Image", background.Name.LocalName);
+        Assert.Equal("{Binding BackgroundFile}", (string?)background.Attribute("Source"));
+        Assert.Equal("{Binding ShowDecorations}", (string?)background.Attribute("IsVisible"));
+        Assert.Single(root.Descendants(), e => (string?)e.Attribute("Source") == "{Binding BackgroundFile}");
+    }
+
+    [Fact]
     public void GamesPage_LaysTheGameTilesOutTwoPerRow()
     {
         var elements = Content("GamesPage.xaml").DescendantsAndSelf().ToList();

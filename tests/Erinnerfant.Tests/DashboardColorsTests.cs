@@ -75,7 +75,7 @@ public class DashboardColorsTests
     {
         var keys = typeof(DashboardColorKeys).GetFields()
             .Select(f => (string)f.GetValue(null)!)
-            .Except([DashboardColorKeys.WaveOpacity, DashboardColorKeys.HeaderBrush]);
+            .Except([DashboardColorKeys.WaveOpacity, DashboardColorKeys.HeaderBrush, DashboardColorKeys.TaskBarProgress]);
 
         Assert.Equal(keys.Order(), DashboardColors.For(PaletteKind.LightNormal).ToResources().Keys.Order());
     }

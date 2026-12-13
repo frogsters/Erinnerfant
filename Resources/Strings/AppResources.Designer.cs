@@ -11865,6 +11865,24 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 1 Aufgabe.
+        /// </summary>
+        public static string DashboardTaskBarShortOne {
+            get {
+                return ResourceManager.GetString("DashboardTaskBarShortOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Aufgaben.
+        /// </summary>
+        public static string DashboardTaskBarShortFormat {
+            get {
+                return ResourceManager.GetString("DashboardTaskBarShortFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 1 Aufgabe zu erledigen.
         /// </summary>
         public static string DashboardTaskBarOne {

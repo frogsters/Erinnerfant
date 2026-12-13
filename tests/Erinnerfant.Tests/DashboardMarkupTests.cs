@@ -1,4 +1,6 @@
 using System.Xml.Linq;
+using Erinnerfant.Models;
+using Erinnerfant.Services.Theming;
 
 namespace Erinnerfant.Tests;
 
@@ -83,7 +85,7 @@ public class DashboardMarkupTests
     }
 
     [Fact]
-    public void TodayPanelStyle_HasAFixedHeightAndNoCardFrame()
+    public void TodayPanelStyle_HasAMinimumHeightAndNoCardFrame()
     {
         var styles = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Descendants().ToList();
         var key = XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Key";
@@ -91,7 +93,8 @@ public class DashboardMarkupTests
         var summary = Assert.Single(styles, e => e.Name.LocalName == "Style" && (string?)e.Attribute(key) == "TodaySummaryLabel");
         string? Setter(XElement style, string name) => style.Elements().Where(e => (string?)e.Attribute("Property") == name).Select(e => (string?)e.Attribute("Value")).SingleOrDefault();
 
-        Assert.Equal("{StaticResource TodayPanelHeight}", Setter(panel, "HeightRequest"));
+        Assert.Equal("{DynamicResource TodayPanelMinHeight}", Setter(panel, "MinimumHeightRequest"));
+        Assert.Null(Setter(panel, "HeightRequest"));
         Assert.Equal("True", Setter(panel, "IsClippedToBounds"));
         Assert.Equal("{DynamicResource Surface}", Setter(panel, "BackgroundColor"));
         Assert.Null(Setter(panel, "Margin"));
@@ -99,7 +102,7 @@ public class DashboardMarkupTests
         Assert.Null(Setter(panel, "StrokeShape"));
         Assert.Equal("2", Setter(summary, "MaxLines"));
         Assert.Equal("TailTruncation", Setter(summary, "LineBreakMode"));
-        Assert.Contains(styles, e => e.Name.LocalName == "Double" && (string?)e.Attribute(key) == "TodayPanelHeight");
+        Assert.Contains(styles, e => e.Name.LocalName == "Double" && (string?)e.Attribute(key) == "TodayPanelMinHeight");
     }
 
     [Fact]
@@ -142,11 +145,15 @@ public class DashboardMarkupTests
     public void Elephant_HasACanvasWithRoomForTheHeartAndTheTrunk()
     {
         var mascot = Named(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), "Mascot");
-        var width = double.Parse((string)mascot.Attribute("WidthRequest")!, System.Globalization.CultureInfo.InvariantCulture);
-        var height = double.Parse((string)mascot.Attribute("HeightRequest")!, System.Globalization.CultureInfo.InvariantCulture);
 
         // The canvas is drawn at the scale that fits, so the elephant keeps its size when the margins are included.
-        Assert.True(width >= 120 && height >= 108);
+        // The size follows the text size tier (issue #80) and is never smaller than the former 120 x 108 dp.
+        Assert.Equal("{DynamicResource DashboardMascotWidth}", (string?)mascot.Attribute("WidthRequest"));
+        Assert.Equal("{DynamicResource DashboardMascotHeight}", (string?)mascot.Attribute("HeightRequest"));
+        foreach (var scale in Enum.GetValues<TextScale>())
+        {
+            Assert.True(DashboardLayoutMetrics.GetMascotWidth(scale) >= 120 && DashboardLayoutMetrics.GetMascotHeight(scale) >= 108);
+        }
     }
 
     [Fact]

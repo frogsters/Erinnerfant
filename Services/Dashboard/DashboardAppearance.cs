@@ -30,6 +30,10 @@ namespace Erinnerfant.Services.Dashboard;
 /// Whether the grid of contacts shows the name beneath each round picture (issue #42): up to the text size "Normal";
 /// at "Groß" and "Sehr groß" only the pictures are shown to save space, screen readers still read the names.
 /// </param>
+/// <param name="StacksTodayActions">
+/// Whether the buttons "Notiz" and "Tagebuch" stand one beneath the other (issue #80): from "Groß" on, where
+/// "Tagebuch" would otherwise break inside the word.
+/// </param>
 public sealed record DashboardAppearance(
     bool ShowDecorations,
     HelpButtonStyle HelpButtonStyle,
@@ -37,7 +41,8 @@ public sealed record DashboardAppearance(
     bool ShowTamagotchi = false,
     bool ShowAttentionCues = false,
     bool ShowMoreButtons = true,
-    bool ShowContactNames = true)
+    bool ShowContactNames = true,
+    bool StacksTodayActions = false)
 {
     /// <summary>Gets the appearance of the given settings and system accessibility state.</summary>
     public static DashboardAppearance Resolve(AppSettings settings, SystemAccessibilityState system)
@@ -54,6 +59,7 @@ public sealed record DashboardAppearance(
             ShowTamagotchi: showDecorations && settings.ShowTamagotchi,
             ShowAttentionCues: showDecorations && !system.AreAnimationsReduced,
             ShowMoreButtons: !settings.SimpleView,
-            ShowContactNames: settings.TextScale is TextScale.ExtraSmall or TextScale.Small or TextScale.Normal);
+            ShowContactNames: settings.TextScale is TextScale.ExtraSmall or TextScale.Small or TextScale.Normal,
+            StacksTodayActions: DashboardLayoutMetrics.StacksTodayActions(settings.TextScale));
     }
 }

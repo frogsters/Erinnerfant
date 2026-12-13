@@ -3983,6 +3983,12 @@
   <data name="DashboardTaskBarFormat" xml:space="preserve">
     <value>{0} Aufgaben zu erledigen</value>
   </data>
+  <data name="DashboardTaskBarShortOne" xml:space="preserve">
+    <value>1 Aufgabe</value>
+  </data>
+  <data name="DashboardTaskBarShortFormat" xml:space="preserve">
+    <value>{0} Aufgaben</value>
+  </data>
   <data name="DashboardTaskBarHint" xml:space="preserve">
     <value>Tippen öffnet die Liste aller Aufgaben</value>
   </data>

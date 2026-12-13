@@ -13,7 +13,7 @@
         <VerticalStackLayout x:Name="HeaderLayout"
                              x:DataType="controls:SectionHeaderView"
                              BindingContext="{x:Reference Root}"
-                             Spacing="{DynamicResource SpacingM}">
+                             Spacing="{DynamicResource SpacingXS}">
             <BoxView Style="{StaticResource DashboardSectionDivider}" />
             <Grid ColumnDefinitions="*,Auto"
                   ColumnSpacing="{DynamicResource SpacingSM}">

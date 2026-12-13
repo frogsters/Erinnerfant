@@ -59,4 +59,7 @@ public static class DashboardColorKeys
 
     /// <summary>Back dune of the desert.</summary>
     public const string DesertShade = "DashboardDesertShade";
+
+    /// <summary>Lighter accent fill of the task bar progress, derived from Primary (issue #80).</summary>
+    public const string TaskBarProgress = "DashboardTaskBarProgress";
 }

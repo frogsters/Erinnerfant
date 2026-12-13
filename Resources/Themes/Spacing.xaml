@@ -33,6 +33,9 @@
         Section dividers of the start page (issue #68): they cancel the horizontal page padding (16) so the accent line
         runs edge to edge, with room above (SpacingM) and a small gap (SpacingS) down to the section title.
     -->
-    <Thickness x:Key="DashboardSectionDividerMargin">-16,16,-16,8</Thickness>
+    <Thickness x:Key="DashboardSectionDividerMargin">-16,8,-16,8</Thickness>
+
+    <!-- Content beneath the Today panel and the task bar: no top padding, so the first section line follows closely. -->
+    <Thickness x:Key="DashboardContentPadding">16,0,16,24</Thickness>
 
 </ResourceDictionary>

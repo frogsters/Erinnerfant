@@ -29,7 +29,8 @@ public sealed partial class DashboardAppearanceViewModel : ObservableObject
         nameof(IsHelpShown),
         nameof(AnimationsEnabled),
         nameof(ShowMoreButtons),
-        nameof(ShowContactNames))]
+        nameof(ShowContactNames),
+        nameof(StacksTodayActions))]
     private DashboardAppearance appearance;
 
     /// <summary>
@@ -69,6 +70,9 @@ public sealed partial class DashboardAppearanceViewModel : ObservableObject
 
     /// <summary>Gets a value indicating whether the contact grid shows the names beneath the pictures.</summary>
     public bool ShowContactNames => Appearance.ShowContactNames;
+
+    /// <summary>Gets a value indicating whether the buttons "Notiz" and "Tagebuch" stand one beneath the other.</summary>
+    public bool StacksTodayActions => Appearance.StacksTodayActions;
 
     /// <summary>Reads the appearance again and follows later changes until <see cref="Deactivate"/>.</summary>
     public void Activate()

@@ -128,8 +128,13 @@ public sealed class ThemeService : IThemeService
 
             var dictionaries = app.Resources.MergedDictionaries;
             Replace(dictionaries, ref _palette, palette);
-            Replace(dictionaries, ref _sizes, ScaledResources.CreateAppWide(fontScale, spacingScale, cardFontScale));
-            Replace(dictionaries, ref _dashboard, DashboardResources.Create(DashboardColors.For(inputs.Palette)));
+            var sizes = ScaledResources.CreateAppWide(fontScale, spacingScale, cardFontScale);
+            AddDashboardLayout(sizes, settings.TextScale);
+            Replace(dictionaries, ref _sizes, sizes);
+            var dashboard = DashboardResources.Create(DashboardColors.For(inputs.Palette));
+            var highContrast = ThemeResolver.UsesHighContrast(settings.Contrast, inputs.Accessibility.IsHighContrastEnabled);
+            dashboard[DashboardColorKeys.TaskBarProgress] = PaletteResources.ToColor(TaskBarProgressColor.Derive(colors.Primary, colors.OnPrimary, highContrast));
+            Replace(dictionaries, ref _dashboard, dashboard);
             Replace(dictionaries, ref _diary, DashboardResources.Create(DiaryColors.For(inputs.Palette)));
             _applied = inputs;
 
@@ -148,6 +153,18 @@ public sealed class ThemeService : IThemeService
         {
             _logger.LogError(ex, "Applying the theme failed");
         }
+    }
+
+    /// <summary>Adds the stepped start page sizes of the text size tier and the task bar progress color.</summary>
+    private static void AddDashboardLayout(ResourceDictionary sizes, TextScale textScale)
+    {
+        foreach (var (key, value) in DashboardLayoutMetrics.GetResources(textScale))
+        {
+            sizes[key] = value;
+        }
+
+        var visitorsRight = (double)sizes[DashboardLayoutMetrics.VisitorsRightMarginKey];
+        sizes[DashboardLayoutMetrics.VisitorsRightMarginKey] = new Thickness(0, 0, visitorsRight, -10);
     }
 
     private ThemeInputs ReadInputs(AppSettings settings, bool systemIsDark)

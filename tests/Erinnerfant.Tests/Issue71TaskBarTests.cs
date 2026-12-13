@@ -135,29 +135,32 @@ public class Issue71TaskBarTests
         Assert.Equal("{StaticResource DashboardTaskBar}", (string?)bar.Attribute("Style"));
         Assert.Equal("{Binding TaskBar.IsVisible}", (string?)bar.Attribute("IsVisible"));
         Assert.Contains(bar.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding TaskBar.OpenTasksCommand}");
-        Assert.Equal("{Binding TaskBar.Text}", (string?)MainPageElement("TaskBarText").Attribute("Text"));
+        Assert.Equal("{Binding TaskBar.BarText}", (string?)MainPageElement("TaskBarText").Attribute("Text"));
     }
 
     [Fact]
     public void TaskBar_UsesTheAccentColorWithLightTextLikeTheHelpStrip()
     {
         Assert.Equal("{DynamicResource Primary}", StyleSetter("DashboardTaskBar", "BackgroundColor"));
-        Assert.Equal("{StaticResource EmergencyButtonMinHeight}", StyleSetter("DashboardTaskBar", "MinimumHeightRequest"));
+        Assert.Equal("{DynamicResource TaskBarMinHeight}", StyleSetter("DashboardTaskBar", "MinimumHeightRequest"));
         Assert.Equal("{DynamicResource OnPrimary}", StyleSetter("DashboardTaskBarLabel", "TextColor"));
         Assert.Equal("{DynamicResource OnPrimary}", StyleSetter("DashboardTaskBarIconLabel", "TextColor"));
     }
 
     [Fact]
-    public void ProgressLine_SitsInsideTheBarAtItsBottomAndFillsWithTheProgress()
+    public void ProgressFill_CoversTheWholeBarAndGrowsFromTheLeftWithTheProgress()
     {
-        var line = MainPageElement("TaskBarProgress");
+        var bar = MainPageElement("TaskBar");
         var fill = MainPageElement("TaskBarProgressFill");
 
-        Assert.Equal("TaskBar", (string?)line.Parent!.Attribute(X + "Name"));
-        Assert.Equal("1", (string?)line.Attribute("Grid.Row"));
+        Assert.Equal("TaskBar", (string?)fill.Parent!.Attribute(X + "Name"));
+        Assert.Null(bar.Attribute("RowDefinitions"));
+        Assert.Null(fill.Attribute("Grid.Row"));
+        Assert.Null(fill.Attribute("HeightRequest"));
         Assert.Equal("{Binding TaskBar.Progress}", (string?)fill.Attribute("ScaleX"));
         Assert.Equal("0", (string?)fill.Attribute("AnchorX"));
-        Assert.Equal("{DynamicResource OnPrimary}", (string?)fill.Attribute("Color"));
+        Assert.Equal("{DynamicResource DashboardTaskBarProgress}", (string?)fill.Attribute("Color"));
+        Assert.DoesNotContain(bar.Descendants(), e => (string?)e.Attribute(X + "Name") == "TaskBarProgress");
     }
 
     [Fact]
@@ -238,7 +241,7 @@ public class Issue71TaskBarTests
     private static DashboardTaskBarViewModel CreateBar(FakeTaskCards cards, out FakeNavigation navigation)
     {
         navigation = new FakeNavigation();
-        return new DashboardTaskBarViewModel(cards, navigation, new InlineUiDispatcher(), new FixedTimeProvider(Now), NullLogger<DashboardTaskBarViewModel>.Instance);
+        return new DashboardTaskBarViewModel(cards, navigation, new InlineUiDispatcher(), new FixedTimeProvider(Now), new FakeSettingsService(), NullLogger<DashboardTaskBarViewModel>.Instance);
     }
 
     private static string? StyleSetter(string key, string property) =>

@@ -4,27 +4,38 @@
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Controls.TodayPanelView"
+             x:Name="Root"
              x:DataType="vm:DashboardTodayCardViewModel">
 
     <!--
-        Today panel of the start page (issues #53, #60): a full-width strip without card frame, like the header
-        above it, with a rough summary of today only and two short buttons in one row, "Notiz" filled and "Tagebuch"
-        outlined. The height is fixed, so a longer summary is cut off with an ellipsis instead of moving the content below.
+        Today panel of the start page (issues #53, #60, #80): a full-width strip without card frame, like the header
+        above it, with a rough summary of today only and two short buttons, "Notiz" filled and "Tagebuch" outlined.
+        Up to "Normal" the buttons share one row; from "Groß" on they stand one beneath the other, so "Tagebuch" never
+        breaks inside the word. The panel keeps a minimum height per text size and grows with its content, so a longer
+        summary is cut off with an ellipsis instead of moving the content below, and large text never hides it.
     -->
     <Grid Style="{StaticResource TodayPanel}"
-          RowDefinitions="*,Auto"
+          RowDefinitions="Auto,Auto"
           IsVisible="{Binding IsAvailable}">
         <Label Style="{StaticResource TodaySummaryLabel}"
                Text="{Binding SummaryText}" />
-        <Grid Grid.Row="1"
+        <Grid x:Name="Actions"
+              Grid.Row="1"
               ColumnDefinitions="*,*"
-              ColumnSpacing="{DynamicResource SpacingSM}">
-            <Button Text="{x:Static strings:AppResources.TodayPanelNoteButton}"
+              ColumnSpacing="{DynamicResource SpacingSM}"
+              RowSpacing="{DynamicResource SpacingS}">
+            <Button x:Name="NoteButton"
+                    MinimumHeightRequest="{DynamicResource TodayActionMinHeight}"
+                    LineBreakMode="NoWrap"
+                    Text="{x:Static strings:AppResources.TodayPanelNoteButton}"
                     Command="{Binding OpenNoteCommand}"
                     IsVisible="{Binding IsNoteAvailable}"
                     SemanticProperties.Description="{x:Static strings:AppResources.TodayPanelNoteDescription}" />
-            <Button Grid.Column="1"
+            <Button x:Name="DiaryButton"
+                    Grid.Column="1"
                     Style="{StaticResource SecondaryButton}"
+                    MinimumHeightRequest="{DynamicResource TodayActionMinHeight}"
+                    LineBreakMode="NoWrap"
                     Text="{x:Static strings:AppResources.TodayPanelDiaryButton}"
                     Command="{Binding OpenDiaryCommand}"
                     IsVisible="{Binding IsDiaryAvailable}"

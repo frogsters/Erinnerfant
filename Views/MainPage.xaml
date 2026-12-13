@@ -156,9 +156,9 @@
                     <!-- Visitor animals (issue #33) stand on the horizon just left of the elephant's canvas. -->
                     <controls:SocialVisitorsView x:Name="Visitors"
                                                  Grid.ColumnSpan="2"
-                                                 WidthRequest="76"
-                                                 HeightRequest="40"
-                                                 Margin="0,0,122,-10"
+                                                 WidthRequest="{DynamicResource DashboardVisitorsWidth}"
+                                                 HeightRequest="{DynamicResource DashboardVisitorsHeight}"
+                                                 Margin="{DynamicResource DashboardVisitorsRightMargin}"
                                                  HorizontalOptions="End"
                                                  VerticalOptions="End"
                                                  IsVisible="{Binding Tamagotchi.ShowVisitors}"
@@ -168,8 +168,8 @@
                     <!-- The elephant stands on the horizon; a tap opens its feed overview. -->
                     <controls:ElephantMascotView x:Name="Mascot"
                                                  Grid.Column="1"
-                                                 WidthRequest="120"
-                                                 HeightRequest="108"
+                                                 WidthRequest="{DynamicResource DashboardMascotWidth}"
+                                                 HeightRequest="{DynamicResource DashboardMascotHeight}"
                                                  Margin="0,0,0,-14"
                                                  VerticalOptions="End"
                                                  IsVisible="{Binding Tamagotchi.ShowMascot}"
@@ -305,15 +305,16 @@
                     Today panel (issues #53, #60): a full-width strip without card frame, flush beneath the header and the help
                     strip at the top of the content, so it scrolls away with it. Its height is fixed and the same on every day.
                 -->
-                <controls:TodayPanelView BindingContext="{Binding TodayCard}" />
+                <controls:TodayPanelView BindingContext="{Binding TodayCard}"
+                                         StackActions="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Appearance.StacksTodayActions}" />
 
                 <!--
-                    Task bar (issue #71): full width in the accent color like the help strip, only while a task is open. The thin
-                    line at its bottom fills with every task done today; a tap opens the tasks page of the bottom navigation.
+                    Task bar (issues #71, #80): full width in the accent color like the help strip, only while a task is open.
+                    The whole bar is the progress bar: a lighter accent fill grows from the left over the full height with every
+                    task done today; a tap opens the tasks page of the bottom navigation.
                 -->
                 <Grid x:Name="TaskBar"
                       Style="{StaticResource DashboardTaskBar}"
-                      RowDefinitions="*,Auto"
                       IsVisible="{Binding TaskBar.IsVisible}"
                       controls:AttentionPulse.IsActive="{Binding Engagement.PulseNotices}"
                       SemanticProperties.Description="{Binding TaskBar.AccessibleText}"
@@ -321,34 +322,29 @@
                     <Grid.GestureRecognizers>
                         <TapGestureRecognizer Command="{Binding TaskBar.OpenTasksCommand}" />
                     </Grid.GestureRecognizers>
+                    <BoxView x:Name="TaskBarProgressFill"
+                             Color="{DynamicResource DashboardTaskBarProgress}"
+                             AnchorX="0"
+                             ScaleX="{Binding TaskBar.Progress}"
+                             InputTransparent="True"
+                             AutomationProperties.IsInAccessibleTree="False" />
                     <Grid ColumnDefinitions="Auto,*,Auto"
                           ColumnSpacing="{DynamicResource SpacingSM}"
-                          Padding="20,12">
+                          Padding="20,8">
                         <Label Style="{StaticResource DashboardTaskBarIconLabel}"
                                Text="{x:Static res:Icons.Tasks}" />
                         <Label x:Name="TaskBarText"
                                Grid.Column="1"
                                Style="{StaticResource DashboardTaskBarLabel}"
-                               Text="{Binding TaskBar.Text}" />
+                               Text="{Binding TaskBar.BarText}" />
                         <Label Grid.Column="2"
                                Style="{StaticResource DashboardTaskBarIconLabel}"
                                Text="{x:Static res:Icons.ChevronRight}" />
                     </Grid>
-                    <Grid x:Name="TaskBarProgress"
-                          Grid.Row="1"
-                          HeightRequest="4"
-                          InputTransparent="True"
-                          AutomationProperties.IsInAccessibleTree="False">
-                        <BoxView Color="{DynamicResource OnPrimary}"
-                                 Opacity="0.3" />
-                        <BoxView x:Name="TaskBarProgressFill"
-                                 Color="{DynamicResource OnPrimary}"
-                                 AnchorX="0"
-                                 ScaleX="{Binding TaskBar.Progress}" />
-                    </Grid>
                 </Grid>
 
-                <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <VerticalStackLayout Style="{StaticResource PageLayout}"
+                                     Padding="{DynamicResource DashboardContentPadding}">
                     <Label Style="{StaticResource ErrorLabel}"
                            Text="{Binding ErrorMessage}"
                            IsVisible="{Binding HasError}" />

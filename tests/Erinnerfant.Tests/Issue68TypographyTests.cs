@@ -8,15 +8,17 @@ namespace Erinnerfant.Tests;
 public class Issue68TypographyTests
 {
     [Fact]
-    public void SectionTitles_AreOneStepSmallerThanBeforeAndUseTheAccentColor()
+    public void SectionTitles_AreSmallerThanBeforeInUppercaseAndUseTheAccentColor()
     {
         var style = XamlStyles.Find("DashboardSectionTitleLabel");
 
         Assert.Equal("{StaticResource SubheadlineLabel}", (string?)style.Attribute("BasedOn"));
-        Assert.Equal("{DynamicResource FontSizeBody}", Setter(style, "FontSize"));
+        Assert.Equal("{DynamicResource FontSizeCaption}", Setter(style, "FontSize"));
+        Assert.Equal("Uppercase", Setter(style, "TextTransform"));
         Assert.Equal("{DynamicResource Primary}", Setter(style, "TextColor"));
 
         var fonts = ThemeSizeResources.FontSizes();
+        Assert.True(fonts["FontSizeCaption"] < fonts["FontSizeBody"]);
         Assert.True(fonts["FontSizeBody"] < fonts["FontSizeSubheadline"]);
         Assert.True(fonts["FontSizeHeadline"] > fonts["FontSizeBody"]);
     }

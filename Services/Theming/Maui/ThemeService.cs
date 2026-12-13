@@ -134,6 +134,8 @@ public sealed class ThemeService : IThemeService
             var dashboard = DashboardResources.Create(DashboardColors.For(inputs.Palette));
             var highContrast = ThemeResolver.UsesHighContrast(settings.Contrast, inputs.Accessibility.IsHighContrastEnabled);
             dashboard[DashboardColorKeys.TaskBarProgress] = PaletteResources.ToColor(TaskBarProgressColor.Derive(colors.Primary, colors.OnPrimary, highContrast));
+            var pageBackground = DashboardColors.For(inputs.Palette).FlatBackground;
+            dashboard[DashboardColorKeys.SectionDivider] = PaletteResources.ToColor(SectionDividerColor.Derive(pageBackground, colors.TextPrimary, highContrast));
             Replace(dictionaries, ref _dashboard, dashboard);
             Replace(dictionaries, ref _diary, DashboardResources.Create(DiaryColors.For(inputs.Palette)));
             _applied = inputs;

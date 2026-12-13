@@ -24,13 +24,13 @@ public class Issue68TypographyTests
     }
 
     [Fact]
-    public void Divider_IsATwoDpAccentLineRunningEdgeToEdge()
+    public void Divider_IsAOneDpFaintLineRunningEdgeToEdge()
     {
         var style = XamlStyles.Find("DashboardSectionDivider");
 
         Assert.Equal("BoxView", (string?)style.Attribute("TargetType"));
-        Assert.Equal("2", Setter(style, "HeightRequest"));
-        Assert.Equal("{DynamicResource Primary}", Setter(style, "Color"));
+        Assert.Equal("1", Setter(style, "HeightRequest"));
+        Assert.Equal("{DynamicResource DashboardSectionDividerColor}", Setter(style, "Color"));
         Assert.Equal("Fill", Setter(style, "HorizontalOptions"));
         Assert.Equal("{DynamicResource DashboardSectionDividerMargin}", Setter(style, "Margin"));
 

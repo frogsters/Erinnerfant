@@ -62,4 +62,7 @@ public static class DashboardColorKeys
 
     /// <summary>Lighter accent fill of the task bar progress, derived from Primary (issue #80).</summary>
     public const string TaskBarProgress = "DashboardTaskBarProgress";
+
+    /// <summary>Faint line above the section titles, derived from the page background (issue #81).</summary>
+    public const string SectionDivider = "DashboardSectionDividerColor";
 }

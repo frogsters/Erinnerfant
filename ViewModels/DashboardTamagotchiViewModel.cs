@@ -19,6 +19,7 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     private readonly IDemoModeService? _demo;
     private readonly IDemoMoodOverride? _moodOverride;
     private readonly TimeProvider _timeProvider;
+    private readonly IElephantSceneState? _sceneState;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(
@@ -62,14 +63,17 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     /// <param name="demo">The demo mode, in which the visitors come and go within minutes (issue #33).</param>
     /// <param name="timeProvider">The clock of the visitors; the system clock by default.</param>
     /// <param name="moodOverride">The temporary demo mood of the demo area (issue #73), shown instead of the real one.</param>
+    /// <param name="sceneState">Receives the shown landscape, so task colors can follow it (issue #87).</param>
     public DashboardTamagotchiViewModel(
         ITamagotchiService tamagotchi,
         ILogger<DashboardTamagotchiViewModel> logger,
         IDemoModeService? demo = null,
         TimeProvider? timeProvider = null,
-        IDemoMoodOverride? moodOverride = null)
+        IDemoMoodOverride? moodOverride = null,
+        IElephantSceneState? sceneState = null)
         : base(logger)
     {
+        _sceneState = sceneState;
         _tamagotchi = tamagotchi;
         _demo = demo;
         _moodOverride = moodOverride;
@@ -167,6 +171,8 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
             {
                 Status = next;
             }
+
+            _sceneState?.SetScene(Scene);
 
             ResolveVisitors();
         }

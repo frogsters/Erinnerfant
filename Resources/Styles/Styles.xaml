@@ -35,6 +35,15 @@
     <Color x:Key="DashboardTaskBarProgress">#3E74CC</Color>
     <!-- Fallback of the faint section line before the theme service applies a palette (light normal, 7 %). -->
     <Color x:Key="DashboardSectionDividerColor">#E7E8EA</Color>
+    <!--
+        Fallbacks of the colors that follow the elephant landscape (issue #87) before the scene ground service applies them:
+        the light normal meadow, with text and progress derived like the service does.
+    -->
+    <Color x:Key="SceneGround">#5DAA55</Color>
+    <Color x:Key="OnSceneGround">#1A1F26</Color>
+    <Color x:Key="OnSceneGroundSecondary">#1A1F26</Color>
+    <Color x:Key="SceneGroundProgress">#7FC06A</Color>
+    <Color x:Key="SceneGroundDivider">#58A052</Color>
     <x:Double x:Key="GameButtonMinHeight">48</x:Double>
     <x:Double x:Key="EmergencyButtonMinHeight">72</x:Double>
     <!-- Compact "SOS" button in the title bar (issue #60): still a generous touch target, but it fits the toolbar. -->

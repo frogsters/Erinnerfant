@@ -380,6 +380,10 @@ public static class MauiProgram
 
         // Resolved by the App constructor: it and its dependencies must not create pages or controls (see issue #16).
         builder.Services.AddSingleton<IThemeService, ThemeService>();
+
+        // Landscape of the elephant shared with the task colors (issue #87); started by the pages that show them.
+        builder.Services.AddSingleton<IElephantSceneState, Erinnerfant.Services.Gamification.ElephantSceneState>();
+        builder.Services.AddSingleton<Erinnerfant.Services.Theming.Maui.SceneGroundResourceService>();
         builder.Services.AddSingleton(SpeechToText.Default);
         builder.Services.AddSingleton<ISpeechToTextService, ToolkitSpeechToTextService>();
         builder.Services.AddSingleton<IListService, ListService>();

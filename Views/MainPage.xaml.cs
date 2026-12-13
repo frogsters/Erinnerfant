@@ -2,6 +2,7 @@ using System.ComponentModel;
 using Erinnerfant.Controls;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Dashboard;
+using Erinnerfant.Services.Theming.Maui;
 using Erinnerfant.ViewModels;
 
 namespace Erinnerfant.Views;
@@ -18,14 +19,17 @@ public partial class MainPage : ContentPage
     private const double ActionMenuSlideOffset = 24;
 
     private readonly MainViewModel _viewModel;
+    private readonly SceneGroundResourceService _sceneGround;
     private double _expandedHeaderHeight;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MainPage"/> class.
     /// </summary>
-    public MainPage(MainViewModel viewModel)
+    public MainPage(MainViewModel viewModel, SceneGroundResourceService sceneGround)
     {
         InitializeComponent();
+        _sceneGround = sceneGround;
+        sceneGround.Initialize();
         _viewModel = viewModel;
         BindingContext = viewModel;
         ApplyAppearanceResources();
@@ -59,6 +63,7 @@ public partial class MainPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
+        _ = _sceneGround.RefreshSceneAsync();
         _viewModel.Activate();
         await _viewModel.LoadCommand.ExecuteAsync(null);
         await Task.WhenAll(Mascot.PlayEntranceAsync(), _viewModel.GreetAsync());

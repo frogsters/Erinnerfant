@@ -136,6 +136,36 @@ public sealed class DashboardViewModelTests
         Assert.True(appearance.ShowFlatBackground);
     }
 
+    [Theory]
+    [InlineData(HelpButtonStyle.Prominent, true, false, true)]
+    [InlineData(HelpButtonStyle.Compact, false, true, true)]
+    [InlineData(HelpButtonStyle.Hidden, false, false, false)]
+    public void Appearance_ShowsExactlyTheButtonOfTheChosenHelpStyle(HelpButtonStyle style, bool prominent, bool compact, bool shown)
+    {
+        var settings = new FakeSettingsService();
+        settings.Save(new AppSettings(HelpButtonStyle: style));
+        var appearance = new DashboardAppearanceViewModel(settings, new FakeSystemAccessibilityService(), new InlineUiDispatcher());
+
+        Assert.Equal(prominent, appearance.IsHelpProminent);
+        Assert.Equal(compact, appearance.IsHelpCompact);
+        Assert.Equal(shown, appearance.IsHelpShown);
+    }
+
+    [Fact]
+    public void Appearance_RaisesTheVisibilityOfBothHelpButtonsWhenTheStyleChanges()
+    {
+        var settings = new FakeSettingsService();
+        var appearance = new DashboardAppearanceViewModel(settings, new FakeSystemAccessibilityService(), new InlineUiDispatcher());
+        appearance.Activate();
+        var raised = new List<string?>();
+        appearance.PropertyChanged += (_, e) => raised.Add(e.PropertyName);
+
+        settings.Save(settings.Current with { HelpButtonStyle = HelpButtonStyle.Compact });
+
+        Assert.Contains(nameof(DashboardAppearanceViewModel.IsHelpProminent), raised);
+        Assert.Contains(nameof(DashboardAppearanceViewModel.IsHelpCompact), raised);
+    }
+
     [Fact]
     public void Appearance_ReadsChangesMadeWhileInactiveWhenActivatedAgain()
     {

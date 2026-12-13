@@ -36,21 +36,6 @@ public class DashboardColorsTests
 
     [Theory]
     [MemberData(nameof(Palettes))]
-    public void CompactHelpText_IsRedAndReadableOnEveryBackground(PaletteKind palette, string name, bool highContrast)
-    {
-        var colors = DashboardColors.For(palette);
-        var page = PaletteXaml.LoadPalette(name).PageBackground;
-        var minimum = PaletteContrastRules.TextMinimum(highContrast);
-
-        Assert.True(colors.HelpCompactText.R > 1.5 * Math.Max(colors.HelpCompactText.G, colors.HelpCompactText.B), "The compact help text must be red.");
-        Assert.True(ColorContrastHelper.MeetsContrast(colors.HelpCompactText, colors.FlatBackground, minimum));
-        Assert.True(ColorContrastHelper.MeetsContrast(colors.HelpCompactText, page, minimum));
-        Assert.All(colors.GetAmbientBackgrounds(), background =>
-            Assert.True(ColorContrastHelper.MeetsContrast(colors.HelpCompactText, background, minimum)));
-    }
-
-    [Theory]
-    [MemberData(nameof(Palettes))]
     public void PageTexts_StayReadableOnTheAmbientAndTheFlatBackground(PaletteKind palette, string name, bool highContrast)
     {
         var colors = DashboardColors.For(palette);

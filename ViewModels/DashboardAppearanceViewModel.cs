@@ -52,10 +52,10 @@ public sealed partial class DashboardAppearanceViewModel : ObservableObject
     /// <summary>Gets the help button style.</summary>
     public HelpButtonStyle HelpButtonStyle => Appearance.HelpButtonStyle;
 
-    /// <summary>Gets a value indicating whether the red help strip is shown.</summary>
+    /// <summary>Gets a value indicating whether the red help strip is shown beneath the header.</summary>
     public bool IsHelpProminent => HelpButtonStyle == HelpButtonStyle.Prominent;
 
-    /// <summary>Gets a value indicating whether the frameless red help text is shown.</summary>
+    /// <summary>Gets a value indicating whether the red "SOS" button is shown in the title bar.</summary>
     public bool IsHelpCompact => HelpButtonStyle == HelpButtonStyle.Compact;
 
     /// <summary>Gets a value indicating whether a help button is shown at all.</summary>

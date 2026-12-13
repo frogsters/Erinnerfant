@@ -49,17 +49,17 @@ public enum TextScale
     ExtraSmall = 4
 }
 
-/// <summary>How the red help button is shown on the start page (issue #29).</summary>
+/// <summary>How the red help button (SOS) is shown on the start page (issues #29, #60).</summary>
 /// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
 public enum HelpButtonStyle
 {
-    /// <summary>Full-width red strip directly beneath the header.</summary>
+    /// <summary>Full-width red strip directly beneath the header (default).</summary>
     Prominent = 0,
 
-    /// <summary>Frameless full-width strip with only the calm red text "Hilfe anfordern".</summary>
+    /// <summary>Red "SOS" button in the title bar next to the app name; no strip beneath the header.</summary>
     Compact = 1,
 
-    /// <summary>No help button on the start page.</summary>
+    /// <summary>No help button anywhere on the start page.</summary>
     Hidden = 2
 }
 

@@ -116,6 +116,17 @@ public class AppearanceSettingsViewModelTests
     }
 
     [Fact]
+    public void HelpButtonChoice_NamesTheThreeDisplayModesInPlainGerman()
+    {
+        var group = CreateViewModel().Groups.Single(g => g.Title == AppResources.SettingsHelpButtonTitle);
+
+        Assert.Equal(
+            ["Prominent (unter Begrüßung)", "Kompakt (oben im Titel)", "Ausgeblendet"],
+            group.Options.Select(o => o.Title));
+        Assert.True(group.HasHint);
+    }
+
+    [Fact]
     public void StoredHiddenHelpButton_IsShownAsSelected()
     {
         _settings.Save(new AppSettings(HelpButtonStyle: HelpButtonStyle.Hidden));

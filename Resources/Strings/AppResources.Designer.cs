@@ -5861,11 +5861,11 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Hilfe anfordern.
+        ///   Looks up a localized string similar to SOS.
         /// </summary>
-        public static string MainHelpCompactButton {
+        public static string MainHelpHeaderButton {
             get {
-                return ResourceManager.GetString("MainHelpCompactButton", resourceCulture);
+                return ResourceManager.GetString("MainHelpHeaderButton", resourceCulture);
             }
         }
 
@@ -5915,7 +5915,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Bestimmt, wie der Hilfe-Button direkt unter der Uhr erscheint..
+        ///   Looks up a localized string similar to Bestimmt, wo der rote Hilfe-Button (SOS) erscheint: unter der Begrüßung als breiter roter Balken, kompakt oben im Titel neben „Erinnerfant“ oder gar nicht..
         /// </summary>
         public static string SettingsHelpButtonHint {
             get {
@@ -5924,7 +5924,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Auffällig – roter Streifen.
+        ///   Looks up a localized string similar to Prominent (unter Begrüßung).
         /// </summary>
         public static string HelpButtonProminent {
             get {
@@ -5933,7 +5933,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Dezent – roter Text „Hilfe anfordern“.
+        ///   Looks up a localized string similar to Kompakt (oben im Titel).
         /// </summary>
         public static string HelpButtonCompact {
             get {
@@ -5942,7 +5942,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Aus – nicht anzeigen.
+        ///   Looks up a localized string similar to Ausgeblendet.
         /// </summary>
         public static string HelpButtonHidden {
             get {
@@ -8490,7 +8490,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Auffällig.
+        ///   Looks up a localized string similar to Prominent.
         /// </summary>
         public static string HelpButtonProminentShort {
             get {
@@ -8499,7 +8499,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Dezent.
+        ///   Looks up a localized string similar to Kompakt.
         /// </summary>
         public static string HelpButtonCompactShort {
             get {

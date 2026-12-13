@@ -12,7 +12,7 @@ public class EmergencyMarkupTests
     {
         var elements = Descendants(MainPage).ToList();
         var header = elements.FindIndex(e => (string?)e.Attribute(X + "Name") == "HeaderPanel");
-        var help = elements.FindIndex(e => (string?)e.Attribute("Command") == RequestHelp);
+        var help = elements.FindIndex(e => (string?)e.Attribute("Style") == "{StaticResource DashboardHelpStripButton}");
         var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
         var todayCard = elements.FindIndex(e => e.Name.LocalName == "TodayPanelView");
 
@@ -25,35 +25,99 @@ public class EmergencyMarkupTests
         Assert.DoesNotContain(elements[help].Ancestors(), a => a.Name.LocalName == "ScrollView");
     }
 
-    [Theory]
-    [InlineData("DashboardHelpStripButton", "MainHelpButton", "{Binding Appearance.IsHelpProminent}")]
-    [InlineData("DashboardHelpCompactButton", "MainHelpCompactButton", "{Binding Appearance.IsHelpCompact}")]
-    public void StartPage_OffersTheProminentAndTheCompactHelpStrip(string style, string text, string visibility)
+    [Fact]
+    public void StartPage_ShowsTheProminentHelpStripOnlyInTheProminentStyle()
     {
-        var button = Assert.Single(HelpButtons(), e => (string?)e.Attribute("Style") == $"{{StaticResource {style}}}");
+        var strip = Assert.Single(HelpButtons(), e => (string?)e.Attribute("Style") == "{StaticResource DashboardHelpStripButton}");
 
-        Assert.Equal($"{{x:Static strings:AppResources.{text}}}", (string?)button.Attribute("Text"));
-        Assert.Equal(visibility, (string?)button.Attribute("IsVisible"));
-        Assert.Equal("{x:Static strings:AppResources.MainHelpButtonDescription}", (string?)button.Attribute("SemanticProperties.Description"));
+        Assert.Equal("{x:Static strings:AppResources.MainHelpButton}", (string?)strip.Attribute("Text"));
+        Assert.Equal("{Binding Appearance.IsHelpProminent}", (string?)strip.Attribute("IsVisible"));
+        Assert.Equal("{x:Static strings:AppResources.MainHelpButtonDescription}", (string?)strip.Attribute("SemanticProperties.Description"));
+        Assert.Contains(strip.Ancestors(), a => (string?)a.Attribute(X + "Name") == "StickyTop");
     }
 
     [Fact]
-    public void HelpStripStyles_AreFullWidthWithoutCornersAndTheCompactOneWithoutFrame()
+    public void StartPage_ShowsTheCompactSosButtonInTheTitleBarOnTheRightAndNotBeneathTheHeader()
+    {
+        var button = Assert.Single(HelpButtons(), e => (string?)e.Attribute(X + "Name") == "HeaderHelpButton");
+        var titleBar = Assert.Single(button.Ancestors(), a => (string?)a.Attribute(X + "Name") == "TitleBar");
+        var title = Assert.Single(titleBar.Descendants(), e => (string?)e.Attribute("Text") == "{x:Static strings:AppResources.AppTitle}");
+
+        Assert.Contains(button.Ancestors(), a => a.Name.LocalName == "Shell.TitleView");
+        Assert.DoesNotContain(button.Ancestors(), a => (string?)a.Attribute(X + "Name") == "StickyTop");
+        Assert.Equal("{StaticResource DashboardHeaderHelpButton}", (string?)button.Attribute("Style"));
+        Assert.Equal("{x:Static strings:AppResources.MainHelpHeaderButton}", (string?)button.Attribute("Text"));
+        Assert.Equal("{Binding Appearance.IsHelpCompact}", (string?)button.Attribute("IsVisible"));
+        Assert.Equal("{x:Static strings:AppResources.MainHelpButtonDescription}", (string?)button.Attribute("SemanticProperties.Description"));
+        Assert.Contains(button.Descendants(), e => e.Name.LocalName == "FontImageSource"
+            && (string?)e.Attribute("Glyph") == "{x:Static res:Icons.Emergency}"
+            && (string?)e.Attribute("Color") == "{DynamicResource OnEmergency}");
+
+        // The title keeps the wider left column (about 60 %), the button the right one (about 40 %); the pin stays beside the title.
+        Assert.Equal("3*,2*", (string?)titleBar.Attribute("ColumnDefinitions"));
+        Assert.Null(title.Attribute("Grid.Column"));
+        Assert.Equal("1", (string?)button.Ancestors().First(a => a.Parent == titleBar).Attribute("Grid.Column"));
+        Assert.Contains(title.Parent!.Elements(), e => (string?)e.Attribute(X + "Name") == "TrackingIcon");
+    }
+
+    [Fact]
+    public void BothVisibleStyles_StartTheSameHelpFlow()
+    {
+        var buttons = HelpButtons().ToList();
+
+        Assert.Equal(2, buttons.Count);
+        Assert.All(buttons, button => Assert.Equal(RequestHelp, (string?)button.Attribute("Command")));
+        Assert.Equal(
+            ["{Binding Appearance.IsHelpProminent}", "{Binding Appearance.IsHelpCompact}"],
+            buttons.Select(b => (string?)b.Attribute("IsVisible")).Order().Reverse());
+    }
+
+    [Fact]
+    public void HelpStyleOff_ShowsNeitherButton()
+    {
+        // Each button is bound to exactly one visible style, so "Hidden" matches neither of them.
+        var visibilities = HelpButtons().Select(b => (string?)b.Attribute("IsVisible")).ToList();
+
+        Assert.DoesNotContain("{Binding Appearance.IsHelpShown}", visibilities);
+        Assert.All(visibilities, v => Assert.Matches(@"^\{Binding Appearance\.IsHelp(Prominent|Compact)\}$", v!));
+    }
+
+    [Fact]
+    public void HelpButtonStyles_ShareTheEmergencyColorsAndTheStripIsFullWidthWithoutCorners()
     {
         var prominent = Setters("DashboardHelpStripButton");
-        var compact = Setters("DashboardHelpCompactButton");
+        var header = Setters("DashboardHeaderHelpButton");
 
         Assert.Equal("{StaticResource EmergencyButton}", (string?)XamlStyles.Find("DashboardHelpStripButton").Attribute("BasedOn"));
+        Assert.Equal("{StaticResource EmergencyButton}", (string?)XamlStyles.Find("DashboardHeaderHelpButton").Attribute("BasedOn"));
         Assert.Equal("0", prominent["CornerRadius"]);
         Assert.Equal("0", prominent["Margin"]);
-        Assert.Equal("0", compact["CornerRadius"]);
-        Assert.Equal("0", compact["BorderWidth"]);
-        Assert.Equal("Transparent", compact["BackgroundColor"]);
-        Assert.Equal("{DynamicResource DashboardHelpCompactText}", compact["TextColor"]);
+
+        // Neither style repaints the button, so both keep Emergency (red) and OnEmergency (white) of the palette.
+        Assert.All(new[] { prominent, header }, setters =>
+        {
+            Assert.DoesNotContain("BackgroundColor", setters.Keys);
+            Assert.DoesNotContain("TextColor", setters.Keys);
+            Assert.DoesNotContain("BorderColor", setters.Keys);
+        });
     }
 
     [Fact]
-    public void StartPage_HidesTheHelpButtonWithItsFeature()
+    public void HeaderHelpButton_HasAGenerousTouchTargetAndFitsTheToolbar()
+    {
+        var header = Setters("DashboardHeaderHelpButton");
+        var constant = Assert.Single(
+            XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Descendants(),
+            e => (string?)e.Attribute(X + "Key") == "HeaderHelpButtonMinHeight");
+
+        Assert.Equal("{StaticResource HeaderHelpButtonMinHeight}", header["MinimumHeightRequest"]);
+        Assert.True(double.Parse(constant.Value, System.Globalization.CultureInfo.InvariantCulture) >= 48);
+        Assert.False(header.ContainsKey("HeightRequest"));
+        Assert.Equal("18", header["FontSize"]);
+    }
+
+    [Fact]
+    public void StartPage_HidesBothHelpButtonsWithTheirFeature()
     {
         var buttons = HelpButtons().ToList();
 

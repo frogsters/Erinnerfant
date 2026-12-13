@@ -13,28 +13,54 @@
              Shell.ForegroundColor="{DynamicResource OnDashboardHeader}"
              Shell.TitleColor="{DynamicResource OnDashboardHeader}">
 
-    <!-- The app title with a small location pin while location tracking is on (issues #14, #29). -->
+    <!--
+        The app title with a small location pin while location tracking is on (issues #14, #29). In the help button style
+        "Kompakt" (issue #60) the red "SOS" button takes the right 40 % of the bar and starts the same help flow as the strip.
+    -->
     <Shell.TitleView>
-        <HorizontalStackLayout Spacing="6"
-                               VerticalOptions="Center">
-            <Label Text="{x:Static strings:AppResources.AppTitle}"
-                   FontSize="20"
-                   VerticalOptions="Center"
-                   TextColor="{DynamicResource OnDashboardHeader}" />
-            <Label x:Name="TrackingIcon"
-                   Style="{StaticResource IconLabel}"
-                   Text="{x:Static res:Icons.Place}"
-                   FontSize="20"
-                   TextColor="{DynamicResource OnDashboardHeader}"
-                   Padding="10,6"
-                   VerticalOptions="Center"
-                   IsVisible="{Binding TrackingIndicator.IsActive}"
-                   SemanticProperties.Description="{x:Static strings:AppResources.TrackingInfoTitle}">
-                <Label.GestureRecognizers>
-                    <TapGestureRecognizer Tapped="OnTrackingIconTapped" />
-                </Label.GestureRecognizers>
-            </Label>
-        </HorizontalStackLayout>
+        <Grid x:Name="TitleBar"
+              ColumnDefinitions="3*,2*"
+              ColumnSpacing="{DynamicResource SpacingS}"
+              HorizontalOptions="Fill">
+            <HorizontalStackLayout Spacing="6"
+                                   VerticalOptions="Center">
+                <Label Text="{x:Static strings:AppResources.AppTitle}"
+                       FontSize="20"
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource OnDashboardHeader}" />
+                <Label x:Name="TrackingIcon"
+                       Style="{StaticResource IconLabel}"
+                       Text="{x:Static res:Icons.Place}"
+                       FontSize="20"
+                       TextColor="{DynamicResource OnDashboardHeader}"
+                       Padding="10,6"
+                       VerticalOptions="Center"
+                       IsVisible="{Binding TrackingIndicator.IsActive}"
+                       SemanticProperties.Description="{x:Static strings:AppResources.TrackingInfoTitle}">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnTrackingIconTapped" />
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+            <Grid Grid.Column="1"
+                  VerticalOptions="Center"
+                  IsVisible="{Binding IsEmergencyHelpAvailable}">
+                <Button x:Name="HeaderHelpButton"
+                        Style="{StaticResource DashboardHeaderHelpButton}"
+                        Text="{x:Static strings:AppResources.MainHelpHeaderButton}"
+                        ContentLayout="Left,8"
+                        Command="{Binding EmergencyHelp.RequestHelpCommand}"
+                        IsVisible="{Binding Appearance.IsHelpCompact}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                         Glyph="{x:Static res:Icons.Emergency}"
+                                         Color="{DynamicResource OnEmergency}"
+                                         Size="24" />
+                    </Button.ImageSource>
+                </Button>
+            </Grid>
+        </Grid>
     </Shell.TitleView>
 
     <ContentPage.Resources>
@@ -204,7 +230,10 @@
                 </Grid>
             </Grid>
 
-            <!-- Help strip: a tap starts a short undo countdown, then the position goes to all admin contacts. -->
+            <!--
+                Help strip of the style "Prominent": a tap starts a short undo countdown, then the position goes to all admin contacts.
+                The countdown and the confirmation also show for the "SOS" button of the title bar; "Ausgeblendet" shows neither button.
+            -->
             <VerticalStackLayout Spacing="0"
                                  IsVisible="{Binding IsEmergencyHelpAvailable}">
                 <VerticalStackLayout Spacing="0"
@@ -220,19 +249,6 @@
                                              Glyph="{x:Static res:Icons.Emergency}"
                                              Color="{DynamicResource OnEmergency}"
                                              Size="32" />
-                        </Button.ImageSource>
-                    </Button>
-                    <Button Style="{StaticResource DashboardHelpCompactButton}"
-                            Text="{x:Static strings:AppResources.MainHelpCompactButton}"
-                            ContentLayout="Left,8"
-                            Command="{Binding EmergencyHelp.RequestHelpCommand}"
-                            IsVisible="{Binding Appearance.IsHelpCompact}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
-                        <Button.ImageSource>
-                            <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
-                                             Glyph="{x:Static res:Icons.Emergency}"
-                                             Color="{DynamicResource DashboardHelpCompactText}"
-                                             Size="24" />
                         </Button.ImageSource>
                     </Button>
                 </VerticalStackLayout>

@@ -1976,8 +1976,8 @@
   <data name="MenuActionDirections" xml:space="preserve">
     <value>Weg dorthin</value>
   </data>
-  <data name="MainHelpCompactButton" xml:space="preserve">
-    <value>Hilfe anfordern</value>
+  <data name="MainHelpHeaderButton" xml:space="preserve">
+    <value>SOS</value>
   </data>
   <data name="SettingsSimpleViewTitle" xml:space="preserve">
     <value>Einfache Darstellung</value>
@@ -1995,16 +1995,16 @@
     <value>Hilfe-Button auf der Startseite</value>
   </data>
   <data name="SettingsHelpButtonHint" xml:space="preserve">
-    <value>Bestimmt, wie der Hilfe-Button direkt unter der Uhr erscheint.</value>
+    <value>Bestimmt, wo der rote Hilfe-Button (SOS) erscheint: unter der Begrüßung als breiter roter Balken, kompakt oben im Titel neben „Erinnerfant“ oder gar nicht.</value>
   </data>
   <data name="HelpButtonProminent" xml:space="preserve">
-    <value>Auffällig – roter Streifen</value>
+    <value>Prominent (unter Begrüßung)</value>
   </data>
   <data name="HelpButtonCompact" xml:space="preserve">
-    <value>Dezent – roter Text „Hilfe anfordern“</value>
+    <value>Kompakt (oben im Titel)</value>
   </data>
   <data name="HelpButtonHidden" xml:space="preserve">
-    <value>Aus – nicht anzeigen</value>
+    <value>Ausgeblendet</value>
   </data>
   <data name="DashboardContactHint" xml:space="preserve">
     <value>Tippen ruft an. Lange drücken für weitere Möglichkeiten.</value>
@@ -2853,10 +2853,10 @@
     <value>XL</value>
   </data>
   <data name="HelpButtonProminentShort" xml:space="preserve">
-    <value>Auffällig</value>
+    <value>Prominent</value>
   </data>
   <data name="HelpButtonCompactShort" xml:space="preserve">
-    <value>Dezent</value>
+    <value>Kompakt</value>
   </data>
   <data name="HelpButtonHiddenShort" xml:space="preserve">
     <value>Aus</value>

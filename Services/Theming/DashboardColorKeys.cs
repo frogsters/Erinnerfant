@@ -12,9 +12,6 @@ public static class DashboardColorKeys
     /// <summary>Date and weather text on the header.</summary>
     public const string OnHeaderSecondary = "OnDashboardHeaderSecondary";
 
-    /// <summary>Red text of the compact help button.</summary>
-    public const string HelpCompactText = "DashboardHelpCompactText";
-
     /// <summary>Flat page background of the simple view and of high contrast.</summary>
     public const string FlatBackground = "DashboardFlatBackground";
 

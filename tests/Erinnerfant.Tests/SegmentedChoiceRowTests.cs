@@ -89,7 +89,7 @@ public class SegmentedChoiceRowTests
             ["Sehr klein", "Klein", "Normal", "Groß", "Sehr groß"]);
         AssertLabels(
             groups[AppResources.SettingsHelpButtonTitle],
-            ["Auffällig", "Dezent", "Aus"],
+            ["Prominent", "Kompakt", "Aus"],
             [AppResources.HelpButtonProminent, AppResources.HelpButtonCompact, AppResources.HelpButtonHidden]);
     }
 

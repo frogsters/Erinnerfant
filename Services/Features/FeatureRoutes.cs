@@ -16,6 +16,8 @@ public static class FeatureRoutes
         [Routes.ListDetail] = FeatureNames.Lists,
         [Routes.CallNote] = FeatureNames.CallLog,
         [Routes.Places] = FeatureNames.Places,
+        [Routes.PlacesOverview] = FeatureNames.Places,
+        [Routes.PlaceAdd] = FeatureNames.Places,
         [Routes.PlaceEdit] = FeatureNames.Places,
         [Routes.VehicleEdit] = FeatureNames.Places,
         [Routes.Contacts] = FeatureNames.Contacts,

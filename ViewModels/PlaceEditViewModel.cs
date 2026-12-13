@@ -6,6 +6,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -28,6 +29,8 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
     private double _radiusMeters = Place.DefaultRadiusMeters;
     private PlaceIcon _icon;
     private bool _isLoaded;
+    private bool _isUserAdd;
+    private readonly ISettingsService? _settings;
 
     [ObservableProperty]
     private string title = AppResources.PlaceEditNewTitle;
@@ -64,9 +67,11 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
         INavigationService navigation,
         IDialogService dialogs,
         IAdminSessionService adminSession,
-        ILogger<PlaceEditViewModel> logger)
+        ILogger<PlaceEditViewModel> logger,
+        ISettingsService? settings = null)
         : base(adminSession, logger)
     {
+        _settings = settings;
         _places = places;
         _geocoder = geocoder;
         _currentLocation = currentLocation;
@@ -95,9 +100,17 @@ public partial class PlaceEditViewModel : AdminViewModelBase, IQueryAttributable
     }
 
     /// <inheritdoc />
+    /// <inheritdoc />
+    /// <remarks>A new place added by the user from the places overview is allowed while the admin permits it (issue #77).</remarks>
+    protected override bool IsActionAllowed =>
+        base.IsActionAllowed
+        || (_isUserAdd && _settings is { } settings && PlaceAddPolicy.CanUserAdd(settings.Current.PlaceAddPermission, settings.Current.SimpleView));
+
+    /// <inheritdoc />
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         _placeId = query.TryGetValue(PlaceIdParameter, out var value) && value is Guid id ? id : null;
+        _isUserAdd = _placeId is null && query.TryGetValue(PlaceAddPolicy.UserAddParameter, out var userAdd) && userAdd is true;
     }
 
     /// <summary>Loads the place to edit once; returning from a permission dialog keeps the inputs.</summary>

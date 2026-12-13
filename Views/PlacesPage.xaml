@@ -58,6 +58,20 @@
                                  BindableLayout.ItemsSource="{Binding RetentionGroup.Options}"
                                  BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
 
+            <!-- New places added by the user on the places overview (issue #77) -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 BindingContext="{Binding AddPermissionGroup}"
+                                 x:DataType="vm:ChoiceGroupViewModel">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding Hint}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Options}"
+                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+            </VerticalStackLayout>
+
             <!-- Suggested places -->
             <Label Style="{StaticResource SubheadlineLabel}"
                    SemanticProperties.HeadingLevel="Level2"

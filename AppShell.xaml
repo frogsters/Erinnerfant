@@ -68,6 +68,12 @@
         ContentTemplate="{DataTemplate views:LogEventPage}"
         Route="{x:Static services:Routes.LogEvent}" />
 
+    <!-- Places overview with map and list (issue #77); the bottom bar already holds its five tabs. -->
+    <ShellContent
+        Title="{x:Static strings:AppResources.NavPlaces}"
+        ContentTemplate="{DataTemplate views:PlacesOverviewPage}"
+        Route="{x:Static services:Routes.PlacesOverview}" />
+
     <ShellContent
         Title="{x:Static strings:AppResources.NavGames}"
         ContentTemplate="{DataTemplate views:GamesPage}"

@@ -5,6 +5,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -54,9 +55,30 @@ public partial class PlacesViewModel : AdminViewModelBase
         INavigationService navigation,
         IDialogService dialogs,
         IAdminSessionService adminSession,
-        ILogger<PlacesViewModel> logger)
+        ILogger<PlacesViewModel> logger,
+        ISettingsService? settings = null)
         : base(adminSession, logger)
     {
+        if (settings is not null)
+        {
+            AddPermissionGroup = new ChoiceGroupViewModel(
+                AppResources.PlacesAddPermissionTitle,
+                settings.Current.PlaceAddPermission,
+                [
+                    new Choice(AppResources.PlacesAddPermissionAutomatic, PlaceAddPermission.Automatic),
+                    new Choice(AppResources.PlacesAddPermissionAllowed, PlaceAddPermission.Allowed),
+                    new Choice(AppResources.PlacesAddPermissionBlocked, PlaceAddPermission.Blocked)
+                ],
+                value => _ = RunAdminAsync(
+                    () =>
+                    {
+                        settings.Save(settings.Current with { PlaceAddPermission = (PlaceAddPermission)value });
+                        return Task.CompletedTask;
+                    },
+                    nameof(PlaceAddPermission)),
+                AppResources.PlacesAddPermissionHint);
+        }
+
         _places = places;
         _tracking = tracking;
         _permissions = permissions;
@@ -66,6 +88,9 @@ public partial class PlacesViewModel : AdminViewModelBase
         Indicator.PropertyChanged += (_, _) => OnPropertyChanged(nameof(ShowPermissionButton));
         retentionGroup = CreateRetentionGroup(RawDataRetentionPolicy.Default);
     }
+
+    /// <summary>Gets whether the user may add new places on the places overview (issue #77); <c>null</c> without settings.</summary>
+    public ChoiceGroupViewModel? AddPermissionGroup { get; }
 
     /// <summary>Gets the tracking indicator shown at the top of the page.</summary>
     public TrackingIndicatorViewModel Indicator { get; }

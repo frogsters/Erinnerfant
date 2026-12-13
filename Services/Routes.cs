@@ -81,6 +81,12 @@ public static class Routes
     /// <summary>Sub-page of the settings for places, suggestions, vehicles and location tracking (admin tier).</summary>
     public const string Places = "PlacesPage";
 
+    /// <summary>Route of the places overview with map and list (issue #77), open to every user.</summary>
+    public const string PlacesOverview = "PlacesOverviewPage";
+
+    /// <summary>Route of a new place added by the user on the places overview (issue #77); the admin decides if allowed.</summary>
+    public const string PlaceAdd = "PlaceAddPage";
+
     /// <summary>Sub-page adding or editing one place (admin tier).</summary>
     public const string PlaceEdit = "PlaceEditPage";
 

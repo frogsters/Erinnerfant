@@ -50,6 +50,7 @@ using Erinnerfant.Services.Weather;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 using Microsoft.Extensions.Logging;
+using SkiaSharp.Views.Maui.Controls.Hosting;
 
 namespace Erinnerfant;
 
@@ -68,6 +69,7 @@ public static class MauiProgram
         builder
             .UseMauiApp<App>()
             .UseMauiCommunityToolkit()
+            .UseSkiaSharp()
             .ConfigureFonts(fonts => fonts.AddFont("MaterialIconsOutlined-Regular.otf", Icons.FontAlias));
 
 #if DEBUG
@@ -445,6 +447,9 @@ public static class MauiProgram
         builder.Services.AddTransient<CallNoteViewModel>();
         builder.Services.AddTransient<PlacesViewModel>();
         builder.Services.AddTransient<PlaceEditViewModel>();
+        builder.Services.AddSingleton<IPlaceOverviewService, PlaceOverviewService>();
+        builder.Services.AddTransient<PlacesOverviewViewModel>();
+        builder.Services.AddTransient<PlacesOverviewPage>();
         builder.Services.AddTransient<VehicleEditViewModel>();
         builder.Services.AddTransient<ContactsViewModel>();
         builder.Services.AddTransient<ContactEditViewModel>();

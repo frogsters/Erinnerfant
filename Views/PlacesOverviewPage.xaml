@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:mapsui="clr-namespace:Mapsui.UI.Maui;assembly=Mapsui.UI.Maui"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PlacesOverviewPage"
+             x:DataType="vm:PlacesOverviewViewModel"
+             Title="{x:Static strings:AppResources.PlacesOverviewTitle}">
+
+    <Grid RowDefinitions="Auto,*"
+          SafeAreaEdges="All">
+        <!-- Large switch between map and list (issue #77), the filter of unnamed places and the button for a new place. -->
+        <VerticalStackLayout Padding="{DynamicResource SpacingM}"
+                             Spacing="{DynamicResource SpacingSM}">
+            <Grid x:Name="ModeSwitch"
+                  ColumnDefinitions="*,*"
+                  ColumnSpacing="{DynamicResource SpacingSM}"
+                  SemanticProperties.Description="{x:Static strings:AppResources.PlacesOverviewModeDescription}">
+                <Button x:Name="MapModeButton"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumHeightRequest="56"
+                        Text="{x:Static strings:AppResources.PlacesOverviewMap}"
+                        Command="{Binding ShowMapCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsMapMode}" Value="True">
+                            <Setter Property="Style" Value="{StaticResource PrimaryButton}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button x:Name="ListModeButton"
+                        Grid.Column="1"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumHeightRequest="56"
+                        Text="{x:Static strings:AppResources.PlacesOverviewList}"
+                        Command="{Binding ShowListCommand}">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding IsListMode}" Value="True">
+                            <Setter Property="Style" Value="{StaticResource PrimaryButton}" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </Grid>
+            <Button x:Name="UnnamedFilterButton"
+                    Style="{StaticResource SecondaryButton}"
+                    MinimumHeightRequest="48"
+                    Text="{Binding UnnamedFilterText}"
+                    Command="{Binding ToggleUnnamedCommand}"
+                    IsVisible="{Binding IsMapMode}" />
+            <Button x:Name="AddPlaceButton"
+                    Style="{StaticResource SecondaryButton}"
+                    MinimumHeightRequest="56"
+                    Text="{x:Static strings:AppResources.PlacesOverviewAdd}"
+                    Command="{Binding AddPlaceCommand}"
+                    IsVisible="{Binding CanAddPlace}" />
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+        </VerticalStackLayout>
+
+        <!-- Map: OpenStreetMap with a passive tile cache; the attribution stays visible. -->
+        <Grid x:Name="MapArea"
+              Grid.Row="1"
+              IsVisible="{Binding IsMapMode}">
+            <mapsui:MapControl x:Name="Map"
+                               SemanticProperties.Description="{x:Static strings:AppResources.PlacesOverviewMapDescription}" />
+            <Label x:Name="MapAttribution"
+                   Style="{StaticResource CardDetailLabel}"
+                   Text="{x:Static strings:AppResources.PlacesOverviewAttribution}"
+                   BackgroundColor="{DynamicResource Surface}"
+                   Padding="6,2"
+                   HorizontalOptions="End"
+                   VerticalOptions="End" />
+        </Grid>
+
+        <!-- List: the fold-out row of the diary; folded in only the name, folded out the map of the place. -->
+        <ScrollView Grid.Row="1"
+                    Style="{StaticResource PageScrollView}"
+                    IsVisible="{Binding IsListMode}">
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.PlacesOverviewEmpty}"
+                       IsVisible="{Binding IsListEmpty}" />
+                <VerticalStackLayout x:Name="PlaceRows"
+                                     Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Rows}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PlaceOverviewRowViewModel">
+                            <controls:ExpandableRowView Glyph="{Binding Glyph}"
+                                                        Title="{Binding Name}"
+                                                        IsExpanded="{Binding IsExpanded}"
+                                                        ToggleCommand="{Binding ToggleCommand}"
+                                                        AccessibleName="{Binding Name}"
+                                                        AccessibleHint="{x:Static strings:AppResources.DiaryExpandHint}">
+                                <controls:ExpandableRowView.Details>
+                                    <VerticalStackLayout Style="{StaticResource ListLayout}">
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{Binding VisitsText}" />
+                                        <controls:PlaceMiniMapView HeightRequest="200"
+                                                                   Item="{Binding Item}"
+                                                                   IsActive="{Binding IsExpanded}"
+                                                                   IsVisible="{Binding HasPosition}" />
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               Text="{x:Static strings:AppResources.PlacesOverviewNoPosition}"
+                                               IsVisible="{Binding HasNoPosition}" />
+                                        <Button Style="{StaticResource PrimaryButton}"
+                                                Text="{x:Static strings:AppResources.MenuActionDirections}"
+                                                Command="{Binding NavigateCommand}"
+                                                IsVisible="{Binding HasPosition}" />
+                                        <Button Style="{StaticResource SecondaryButton}"
+                                                Text="{x:Static strings:AppResources.PlacesOverviewShowOnBigMap}"
+                                                Command="{Binding ShowOnMapCommand}"
+                                                IsVisible="{Binding HasPosition}" />
+                                    </VerticalStackLayout>
+                                </controls:ExpandableRowView.Details>
+                            </controls:ExpandableRowView>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- The action sheet of a tapped pin, as on the start page (issues #64, #77). -->
+        <Grid x:Name="ActionMenuOverlay"
+              Grid.RowSpan="2"
+              IsVisible="{Binding Menus.IsOpen}"
+              BackgroundColor="{StaticResource OverlayScrim}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding Menus.CloseCommand}" />
+            </Grid.GestureRecognizers>
+            <Border Style="{StaticResource ActionMenuSheetBorder}"
+                    SemanticProperties.Description="{Binding Menus.Title}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+                    <VerticalStackLayout>
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{Binding Menus.Title}"
+                               MaxLines="2"
+                               LineBreakMode="TailTruncation" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding Menus.Subtitle}"
+                               IsVisible="{Binding Menus.HasSubtitle}"
+                               MaxLines="2"
+                               LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                         BindableLayout.ItemsSource="{Binding Menus.Actions}"
+                                         BindableLayout.ItemTemplate="{StaticResource ActionMenuItemTemplate}" />
+                    <Button Text="{x:Static strings:AppResources.DashboardActionMenuClose}"
+                            Command="{Binding Menus.CloseCommand}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DashboardActionMenuCloseDescription}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

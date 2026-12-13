@@ -305,7 +305,8 @@
                 -->
                 <Grid x:Name="TaskBar"
                       Style="{StaticResource DashboardTaskBar}"
-                      Margin="{DynamicResource DashboardTaskBarMargin}"
+                      BackgroundColor="{DynamicResource SceneGround}"
+                      Margin="{DynamicResource DashboardTaskBarSceneMargin}"
                       IsVisible="{Binding TaskBar.IsVisible}"
                       controls:AttentionPulse.IsActive="{Binding Engagement.PulseNotices}"
                       SemanticProperties.Description="{Binding TaskBar.AccessibleText}"
@@ -314,7 +315,7 @@
                         <TapGestureRecognizer Command="{Binding TaskBar.OpenTasksCommand}" />
                     </Grid.GestureRecognizers>
                     <BoxView x:Name="TaskBarProgressFill"
-                             Color="{DynamicResource DashboardTaskBarProgress}"
+                             Color="{DynamicResource SceneGroundProgress}"
                              AnchorX="0"
                              ScaleX="{Binding TaskBar.Progress}"
                              InputTransparent="True"
@@ -323,13 +324,16 @@
                           ColumnSpacing="{DynamicResource SpacingSM}"
                           Padding="20,8">
                         <Label Style="{StaticResource DashboardTaskBarIconLabel}"
+                               TextColor="{DynamicResource OnSceneGround}"
                                Text="{x:Static res:Icons.Tasks}" />
                         <Label x:Name="TaskBarText"
                                Grid.Column="1"
                                Style="{StaticResource DashboardTaskBarLabel}"
+                               TextColor="{DynamicResource OnSceneGround}"
                                Text="{Binding TaskBar.BarText}" />
                         <Label Grid.Column="2"
                                Style="{StaticResource DashboardTaskBarIconLabel}"
+                               TextColor="{DynamicResource OnSceneGround}"
                                Text="{x:Static res:Icons.ChevronRight}" />
                     </Grid>
                 </Grid>

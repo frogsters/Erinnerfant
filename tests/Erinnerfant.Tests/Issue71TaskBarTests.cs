@@ -132,7 +132,7 @@ public class Issue71TaskBarTests
         var panel = bar.ElementsAfterSelf().First();
 
         Assert.Equal("TodayPanelView", panel.Name.LocalName);
-        Assert.Equal("{DynamicResource DashboardTaskBarMargin}", (string?)bar.Attribute("Margin"));
+        Assert.Equal("{DynamicResource DashboardTaskBarSceneMargin}", (string?)bar.Attribute("Margin"));
         Assert.Equal("{StaticResource DashboardTaskBar}", (string?)bar.Attribute("Style"));
         Assert.Equal("{Binding TaskBar.IsVisible}", (string?)bar.Attribute("IsVisible"));
         Assert.Contains(bar.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding TaskBar.OpenTasksCommand}");
@@ -160,7 +160,7 @@ public class Issue71TaskBarTests
         Assert.Null(fill.Attribute("HeightRequest"));
         Assert.Equal("{Binding TaskBar.Progress}", (string?)fill.Attribute("ScaleX"));
         Assert.Equal("0", (string?)fill.Attribute("AnchorX"));
-        Assert.Equal("{DynamicResource DashboardTaskBarProgress}", (string?)fill.Attribute("Color"));
+        Assert.Equal("{DynamicResource SceneGroundProgress}", (string?)fill.Attribute("Color"));
         Assert.DoesNotContain(bar.Descendants(), e => (string?)e.Attribute(X + "Name") == "TaskBarProgress");
     }
 

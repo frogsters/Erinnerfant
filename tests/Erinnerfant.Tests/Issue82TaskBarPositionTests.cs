@@ -50,12 +50,12 @@ public sealed class Issue82TaskBarPositionTests
         var panel = elements.First(e => e.Name.LocalName == "TodayPanelView");
 
         Assert.Equal("{Binding TaskBar.IsVisible}", (string?)bar.Attribute("IsVisible"));
-        Assert.Equal("{DynamicResource DashboardTaskBarMargin}", (string?)bar.Attribute("Margin"));
+        Assert.Equal("{DynamicResource DashboardTaskBarSceneMargin}", (string?)bar.Attribute("Margin"));
         Assert.Null(panel.Attribute("Margin"));
 
         var margin = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "Themes", "Spacing.xaml"))
-            .Descendants().Single(e => (string?)e.Attribute(X + "Key") == "DashboardTaskBarMargin").Value;
-        Assert.Equal("0,8,0,8", margin.Trim());
+            .Descendants().Single(e => (string?)e.Attribute(X + "Key") == "DashboardTaskBarSceneMargin").Value;
+        Assert.Equal("0,0,0,8", margin.Trim());
     }
 
     [Fact]

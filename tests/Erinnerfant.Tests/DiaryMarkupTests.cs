@@ -14,8 +14,8 @@ public class DiaryMarkupTests
         var elements = Descendants(MainPage).ToList();
 
         Assert.DoesNotContain(elements, e => e.Name.LocalName == "ActionCard" && (string?)e.Attribute("Command") == "{Binding GoToLogEventCommand}");
-        Assert.All(elements.Where(e => e.Name.LocalName == "TodayPromptView"), e => Assert.Equal("{Binding TodayCard}", (string?)e.Attribute("BindingContext")));
-        Assert.Contains(Descendants("Controls/TodayPromptView.xaml"), e => (string?)e.Attribute("Command") == "{Binding OpenNoteCommand}");
+        Assert.All(elements.Where(e => e.Name.LocalName == "TodayPanelView"), e => Assert.Equal("{Binding TodayCard}", (string?)e.Attribute("BindingContext")));
+        Assert.Contains(Descendants("Controls/TodayPanelView.xaml"), e => (string?)e.Attribute("Command") == "{Binding OpenNoteCommand}");
         Assert.DoesNotContain(elements, e => ((string?)e.Attribute("Command"))?.Contains("Timeline.", StringComparison.Ordinal) == true);
         Assert.DoesNotContain(elements, e => ((string?)e.Attribute("BindableLayout.ItemsSource"))?.Contains("Timeline.", StringComparison.Ordinal) == true);
     }

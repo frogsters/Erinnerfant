@@ -64,7 +64,7 @@ public partial class DiaryViewModel : ViewModelBase
             && DateOnly.TryParseExact(Convert.ToString(value, CultureInfo.InvariantCulture), DayQueryFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out day);
     }
 
-    /// <summary>Selects the day requested by the shell query, e.g. by the diary widget; the next load shows it.</summary>
+    /// <summary>Selects the day requested by the shell query, e.g. by the Today panel; the next load shows it.</summary>
     /// <param name="query">The query parameters passed by the shell.</param>
     public void ApplyQuery(IDictionary<string, object> query)
     {

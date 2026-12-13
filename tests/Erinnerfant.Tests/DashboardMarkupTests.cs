@@ -2,71 +2,104 @@ using System.Xml.Linq;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Guards the calm start page (dashboard) of issues #25 and #29 with its optional diary widget.</summary>
+/// <summary>Guards the calm start page (dashboard) of issues #25, #29 and #60 with its Today panel.</summary>
 public class DashboardMarkupTests
 {
     private const string MainPage = "Views/MainPage.xaml";
 
     [Fact]
-    public void DiaryWidget_IsHiddenWithTheDiaryFeature()
-    {
-        Assert.Equal("{Binding DiaryWidget.IsAvailable}", (string?)Widget().Attribute("IsVisible"));
-    }
-
-    [Fact]
-    public void DiaryWidget_UsesTheUnifiedInteractionPattern()
-    {
-        var widget = Widget();
-
-        Assert.Equal("{Binding DiaryWidget.OpenDiaryCommand}", (string?)widget.Attribute("PrimaryCommand"));
-        Assert.Equal("{Binding DiaryWidget.ShowActionsCommand}", (string?)widget.Attribute("SecondaryCommand"));
-        Assert.Equal("{Binding DiaryWidget.PreviousDayCommand}", (string?)widget.Attribute("PreviousCommand"));
-        Assert.Equal("{Binding DiaryWidget.NextDayCommand}", (string?)widget.Attribute("NextCommand"));
-        Assert.Equal("{Binding DiaryWidget.AccessibleText}", (string?)widget.Attribute("Description"));
-    }
-
-    [Fact]
-    public void DiaryWidget_ShowsTheSummaryInsteadOfARawList()
-    {
-        var widget = Widget();
-
-        Assert.Contains(widget.Descendants(), e => (string?)e.Attribute("Text") == "{Binding DiaryWidget.SummaryText}");
-        Assert.DoesNotContain(widget.Descendants(), e => e.Attribute("BindableLayout.ItemsSource") is not null);
-    }
-
-    [Fact]
-    public void StartPage_ShowsTheTodayCardDirectlyBeneathTheHelpStripBeforeTheOtherWidgets()
+    public void StartPage_ShowsTheTodayPanelFlushAtTheTopOfTheContentBeforeTheOtherWidgets()
     {
         var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
         var help = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding EmergencyHelp.RequestHelpCommand}");
-        var widget = elements.IndexOf(Widget(elements));
-        var standalone = elements.FindIndex(e => (string?)e.Attribute("IsVisible") == "{Binding TodayCard.IsStandalone}");
+        var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
+        var panel = elements.IndexOf(Panel(elements));
         var notices = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "NoticeStack");
         var contacts = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "ContactsSection");
 
-        Assert.True(help >= 0 && help < widget && widget < standalone && standalone < notices && notices < contacts);
+        Assert.True(help >= 0 && help < scroll && scroll < panel && panel < notices && notices < contacts);
     }
 
     [Fact]
-    public void TodayCard_CarriesTheInvitationOnlyForTodayAndOffersItAloneWithoutTheDiary()
+    public void TodayPanel_RunsEdgeToEdgeOutsideThePaddedPageLayout()
     {
-        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
-        var prompts = elements.Where(e => e.Name.LocalName == "TodayPromptView").ToList();
+        var panel = Panel();
 
-        Assert.Equal(2, prompts.Count);
-        Assert.Contains(prompts[0].Ancestors(), a => a.Name.LocalName == "InteractiveWidgetCard");
-        Assert.Equal("{Binding DiaryWidget.IsToday}", (string?)prompts[0].Parent!.Attribute("IsVisible"));
-        Assert.Contains(prompts[1].Ancestors(), a => (string?)a.Attribute("IsVisible") == "{Binding TodayCard.IsStandalone}");
+        Assert.Equal("{Binding TodayCard}", (string?)panel.Attribute("BindingContext"));
+        Assert.Null(panel.Attribute("Margin"));
+        Assert.Equal("ScrollView", panel.Parent!.Parent!.Name.LocalName);
+        Assert.Equal("0", (string?)panel.Parent.Attribute("Spacing"));
+        Assert.Null(panel.Parent.Attribute("Padding"));
+        Assert.Equal("{StaticResource PageLayout}", (string?)panel.ElementsAfterSelf().First().Attribute("Style"));
+        Assert.DoesNotContain(panel.Ancestors(), a => a.Name.LocalName is "Border" or "InteractiveWidgetCard");
     }
 
     [Fact]
-    public void TodayPromptView_UsesResourcesAndThemeStylesOnly()
+    public void TodayPanelView_IsAFramelessStripWithTheSummaryAndTwoButtonsInOneRow()
     {
-        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls/TodayPromptView.xaml")).Descendants().ToList();
+        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls/TodayPanelView.xaml")).Descendants().ToList();
+        var buttons = elements.Where(e => e.Name.LocalName == "Button").ToList();
+        var panel = Assert.Single(elements, e => (string?)e.Attribute("Style") == "{StaticResource TodayPanel}");
+        var row = buttons[0].Parent!;
 
-        Assert.Equal(2, elements.Count(e => e.Name.LocalName == "Button"));
-        Assert.All(elements.Where(e => e.Attribute("Text") is not null), e => Assert.StartsWith("{Binding ", (string?)e.Attribute("Text"), StringComparison.Ordinal));
-        Assert.DoesNotContain(elements, e => e.Attributes().Any(a => a.Name.LocalName is "TextColor" or "BackgroundColor" or "FontSize" or "HeightRequest"));
+        Assert.DoesNotContain(elements, e => e.Name.LocalName is "Border" or "Frame");
+        Assert.Contains(elements, e => (string?)e.Attribute("Text") == "{Binding SummaryText}" && (string?)e.Attribute("Style") == "{StaticResource TodaySummaryLabel}");
+        Assert.Equal("{Binding IsAvailable}", (string?)panel.Attribute("IsVisible"));
+        Assert.Equal(2, buttons.Count);
+        Assert.Same(row, buttons[1].Parent);
+        Assert.Equal("*,*", (string?)row.Attribute("ColumnDefinitions"));
+    }
+
+    [Fact]
+    public void TodayPanelView_OffersNoteAsFilledAndDiaryAsOutlinedButtonWithTheirOwnCommands()
+    {
+        var buttons = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls/TodayPanelView.xaml")).Descendants().Where(e => e.Name.LocalName == "Button").ToList();
+        var note = buttons[0];
+        var diary = buttons[1];
+
+        Assert.Null(note.Attribute("Style"));
+        Assert.Equal("{x:Static strings:AppResources.TodayPanelNoteButton}", (string?)note.Attribute("Text"));
+        Assert.Equal("{Binding OpenNoteCommand}", (string?)note.Attribute("Command"));
+        Assert.Equal("{Binding IsNoteAvailable}", (string?)note.Attribute("IsVisible"));
+        Assert.Equal("{x:Static strings:AppResources.TodayPanelNoteDescription}", (string?)note.Attribute("SemanticProperties.Description"));
+
+        Assert.Equal("{StaticResource SecondaryButton}", (string?)diary.Attribute("Style"));
+        Assert.Equal("{x:Static strings:AppResources.TodayPanelDiaryButton}", (string?)diary.Attribute("Text"));
+        Assert.Equal("{Binding OpenDiaryCommand}", (string?)diary.Attribute("Command"));
+        Assert.Equal("{Binding IsDiaryAvailable}", (string?)diary.Attribute("IsVisible"));
+        Assert.Equal("{x:Static strings:AppResources.TodayPanelDiaryDescription}", (string?)diary.Attribute("SemanticProperties.Description"));
+    }
+
+    [Fact]
+    public void TodayPanelView_ShowsNeitherADateNorYesterdayAndUsesResourcesAndThemeStylesOnly()
+    {
+        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls/TodayPanelView.xaml")).Descendants().ToList();
+        var bindings = elements.SelectMany(e => e.Attributes()).Select(a => a.Value).Where(v => v.StartsWith("{Binding ", StringComparison.Ordinal)).ToList();
+
+        Assert.DoesNotContain(bindings, v => v.Contains("Date", StringComparison.Ordinal) || v.Contains("Headline", StringComparison.Ordinal) || v.Contains("Yesterday", StringComparison.Ordinal));
+        Assert.DoesNotContain(elements, e => e.Name.LocalName is "SwipeGestureRecognizer" or "PanGestureRecognizer");
+        Assert.All(elements.Where(e => e.Attribute("Text") is not null), e => Assert.StartsWith("{", (string?)e.Attribute("Text"), StringComparison.Ordinal));
+        Assert.DoesNotContain(elements, e => e.Attributes().Any(a => a.Name.LocalName is "TextColor" or "BackgroundColor" or "FontSize" or "HeightRequest" or "Margin"));
+    }
+
+    [Fact]
+    public void TodayPanelStyle_HasAFixedHeightAndNoCardFrame()
+    {
+        var styles = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Descendants().ToList();
+        var key = XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Key";
+        var panel = Assert.Single(styles, e => e.Name.LocalName == "Style" && (string?)e.Attribute(key) == "TodayPanel");
+        var summary = Assert.Single(styles, e => e.Name.LocalName == "Style" && (string?)e.Attribute(key) == "TodaySummaryLabel");
+        string? Setter(XElement style, string name) => style.Elements().Where(e => (string?)e.Attribute("Property") == name).Select(e => (string?)e.Attribute("Value")).SingleOrDefault();
+
+        Assert.Equal("{StaticResource TodayPanelHeight}", Setter(panel, "HeightRequest"));
+        Assert.Equal("True", Setter(panel, "IsClippedToBounds"));
+        Assert.Equal("{DynamicResource Surface}", Setter(panel, "BackgroundColor"));
+        Assert.Null(Setter(panel, "Margin"));
+        Assert.Null(Setter(panel, "StrokeThickness"));
+        Assert.Null(Setter(panel, "StrokeShape"));
+        Assert.Equal("2", Setter(summary, "MaxLines"));
+        Assert.Equal("TailTruncation", Setter(summary, "LineBreakMode"));
+        Assert.Contains(styles, e => e.Name.LocalName == "Double" && (string?)e.Attribute(key) == "TodayPanelHeight");
     }
 
     [Fact]
@@ -205,8 +238,8 @@ public class DashboardMarkupTests
     private static XElement Named(IEnumerable<XElement> elements, string name) =>
         Assert.Single(elements, e => (string?)e.Attribute(XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Name") == name);
 
-    private static XElement Widget(IEnumerable<XElement>? elements = null) =>
+    private static XElement Panel(IEnumerable<XElement>? elements = null) =>
         Assert.Single(
             elements ?? XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(),
-            e => e.Name.LocalName == "InteractiveWidgetCard");
+            e => e.Name.LocalName == "TodayPanelView");
 }

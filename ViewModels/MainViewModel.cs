@@ -13,8 +13,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Start page (dashboard) view model: the header with clock and weather, the help strip beneath it, the Today card
-/// (diary widget with the invitation to log what happened, issue #53), the stacked hints, the greeting, the location
+/// Start page (dashboard) view model: the header with clock and weather, the help strip beneath it, the Today panel
+/// (summary of today with the buttons for a note and the diary, issues #53, #60), the stacked hints, the greeting, the location
 /// tracking indicator, a game left in the middle, the favorite contacts and the places (issue #29). The full diary has its own page in the
 /// bottom navigation.
 /// </summary>
@@ -47,7 +47,6 @@ public partial class MainViewModel : ViewModelBase
         IFeatureFlagService features,
         TrackingIndicatorViewModel trackingIndicator,
         EmergencyHelpViewModel emergencyHelp,
-        DiaryWidgetViewModel diaryWidget,
         DashboardTodayCardViewModel todayCard,
         OpenGameCardViewModel openGame,
         IQuizInvitationService quizInvitations,
@@ -72,7 +71,6 @@ public partial class MainViewModel : ViewModelBase
         _demoHints.Pulse += (_, _) => MainThread.BeginInvokeOnMainThread(async () => await RefreshDemoAsync());
         TrackingIndicator = trackingIndicator;
         EmergencyHelp = emergencyHelp;
-        DiaryWidget = diaryWidget;
         TodayCard = todayCard;
         OpenGame = openGame;
         Header = header;
@@ -143,10 +141,7 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the red help button with its undo countdown and confirmation.</summary>
     public EmergencyHelpViewModel EmergencyHelp { get; }
 
-    /// <summary>Gets the optional diary widget with the summary of one day.</summary>
-    public DiaryWidgetViewModel DiaryWidget { get; }
-
-    /// <summary>Gets the invitation of the Today card, which joins the diary widget beneath the help strip (issue #53).</summary>
+    /// <summary>Gets the Today panel with the summary of today and the buttons for a note and the diary (issues #53, #60).</summary>
     public DashboardTodayCardViewModel TodayCard { get; }
 
     /// <summary>Gets the card of a game left in the middle.</summary>
@@ -207,7 +202,7 @@ public partial class MainViewModel : ViewModelBase
         Appearance.Deactivate();
     }
 
-    /// <summary>Loads the greeting and the diary widget and delivers help requests kept offline.</summary>
+    /// <summary>Loads the greeting and the Today panel and delivers help requests kept offline.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
@@ -242,8 +237,8 @@ public partial class MainViewModel : ViewModelBase
             await EmergencyHelp.RetryQueuedAsync();
         }
 
-        // The widget and the open game card handle their own errors and stay hidden while their feature is off.
-        await Task.WhenAll(DiaryWidget.LoadCommand.ExecuteAsync(null), TodayCard.LoadCommand.ExecuteAsync(null));
+        // The Today panel and the open game card handle their own errors and stay hidden while their feature is off.
+        await TodayCard.LoadCommand.ExecuteAsync(null);
         await OpenGame.LoadCommand.ExecuteAsync(null);
         await Task.WhenAll(
             HeadsUp.LoadCommand.ExecuteAsync(null),
@@ -304,7 +299,6 @@ public partial class MainViewModel : ViewModelBase
     private void RefreshFeatures()
     {
         IsEmergencyHelpAvailable = _features.IsEnabled(FeatureNames.EmergencyHelp);
-        DiaryWidget.RefreshAvailability();
         TodayCard.RefreshAvailability();
     }
 }

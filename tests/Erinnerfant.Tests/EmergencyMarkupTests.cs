@@ -14,7 +14,7 @@ public class EmergencyMarkupTests
         var header = elements.FindIndex(e => (string?)e.Attribute(X + "Name") == "HeaderPanel");
         var help = elements.FindIndex(e => (string?)e.Attribute("Command") == RequestHelp);
         var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
-        var todayCard = elements.FindIndex(e => e.Name.LocalName == "InteractiveWidgetCard");
+        var todayCard = elements.FindIndex(e => e.Name.LocalName == "TodayPanelView");
 
         Assert.True(header >= 0 && header < help && help < scroll && scroll < todayCard);
 

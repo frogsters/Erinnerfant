@@ -1,4 +1,4 @@
-using Erinnerfant.Services.Dashboard;
+using Erinnerfant.Models;
 using Erinnerfant.Services.DataPool;
 
 namespace Erinnerfant.Services.Diary;
@@ -6,7 +6,7 @@ namespace Erinnerfant.Services.Diary;
 /// <summary>
 /// Pure rules for the diary messages of the gentle impulses (issue #53): how many days have passed since the last
 /// personal diary entry and when that pause is worth naming. A diary entry is a note the user typed or spoke
-/// (<see cref="TodayCardStateResolver.IsPersonalNote"/>); appointments, calls and automatic entries do not count.
+/// (<see cref="IsPersonalNote"/>); appointments, calls and automatic entries do not count.
 /// </summary>
 public static class DiaryGapPolicy
 {
@@ -24,10 +24,20 @@ public static class DiaryGapPolicy
         ArgumentNullException.ThrowIfNull(entries);
 
         var days = entries
-            .Where(e => TodayCardStateResolver.IsPersonalNote(e) && e.Day <= today)
+            .Where(e => IsPersonalNote(e) && e.Day <= today)
             .Select(e => e.Day)
             .ToList();
         return days.Count == 0 ? null : today.DayNumber - days.Max().DayNumber;
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether <paramref name="entry"/> is a personal note: a logged event the user typed or
+    /// spoke. Checked list entries, call notes and calendar imports are no personal notes.
+    /// </summary>
+    public static bool IsPersonalNote(DataPoolEntry entry)
+    {
+        ArgumentNullException.ThrowIfNull(entry);
+        return entry.Kind == DataPoolSourceKind.Event && entry.EventSource is EventSource.Manual or EventSource.Voice;
     }
 
     /// <summary>Gets a value indicating whether the pause is long enough to be named with its number of days.</summary>

@@ -54,7 +54,7 @@ public class GamesMarkupTests
     {
         var elements = Content("MainPage.xaml").DescendantsAndSelf().ToList();
         var openGame = elements.FindIndex(e => (string?)e.Attribute("IsVisible") == "{Binding OpenGame.HasOpenGame}");
-        var diary = elements.FindIndex(e => e.Name.LocalName == "InteractiveWidgetCard");
+        var diary = elements.FindIndex(e => e.Name.LocalName == "TodayPanelView");
 
         Assert.True(diary >= 0 && diary < openGame);
     }

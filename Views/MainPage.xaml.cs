@@ -7,7 +7,7 @@ namespace Erinnerfant.Views;
 
 /// <summary>
 /// Start page (dashboard) of issue #29: the header with clock and weather that collapses while scrolling, the sticky
-/// help strip, the stacked hints, contacts, places and the optional diary widget.
+/// help strip, the stacked hints, contacts, places and the Today panel.
 /// </summary>
 public partial class MainPage : ContentPage
 {

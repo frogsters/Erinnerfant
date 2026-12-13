@@ -1,8 +1,8 @@
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.DataPool;
+using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Features;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -17,97 +17,44 @@ public sealed class DashboardTodayCardViewModelTests
     private readonly FakeDataPoolService _pool = new();
     private readonly FakeFeatureFlagService _features = new();
     private readonly FakeNavigation _navigation = new();
-    private readonly TodayPromptProvider _prompts = new();
     private readonly DashboardTodayCardViewModel _card;
 
     public DashboardTodayCardViewModelTests()
     {
-        var time = new FixedTimeProvider(new DateTimeOffset(2026, 12, 12, 15, 0, 0, TimeSpan.Zero));
-        _card = new DashboardTodayCardViewModel(_pool, _features, _navigation, _prompts, time, NullLogger<DashboardTodayCardViewModel>.Instance);
+        _card = CreateCard(_navigation, new DateTimeOffset(2026, 12, 12, 15, 0, 0, TimeSpan.Zero));
     }
 
     [Fact]
-    public async Task EmptyToday_AsksWarmlyAndOffersTheQuestionButton()
+    public async Task Load_SummarizesTodayOnlyAndReadsNoOtherDay()
     {
+        _pool.Add(Create(DataPoolSourceKind.Appointment, Today, "Arzt", 10));
+        _pool.Add(Create(DataPoolSourceKind.Appointment, Today.AddDays(-1), "Friseur", 9));
+
         await _card.LoadCommand.ExecuteAsync(null);
 
         Assert.True(_card.IsAvailable);
-        Assert.Equal(TodayCardState.Empty, _card.State);
-        Assert.Equal(_prompts.GetPrompt(TodayCardState.Empty, Today), _card.PromptText);
-        Assert.False(string.IsNullOrWhiteSpace(_card.PromptText));
-        Assert.True(_card.IsInviting);
-        Assert.False(_card.HasNote);
-        Assert.Equal(AppResources.MainLogEventButton, _card.ActionText);
-        Assert.Equal(AppResources.TodayCardNoteDescription, _card.ActionDescription);
+        Assert.Equal("Termin „Arzt“ um 10:00 Uhr.", _card.SummaryText);
+        Assert.DoesNotContain("Friseur", _card.SummaryText, StringComparison.Ordinal);
         Assert.Equal(DataPoolRange.ForDay(Today), Assert.Single(_pool.Ranges));
     }
 
     [Fact]
-    public async Task AppointmentsWithoutANote_InviteShortlyToANote()
+    public async Task Load_OnAnEmptyToday_ShowsTheWarmMessage()
     {
-        _pool.Add(Create(DataPoolSourceKind.Appointment, Today, "Arzt", 10));
-
         await _card.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(TodayCardState.NoNote, _card.State);
-        Assert.Equal(_prompts.GetPrompt(TodayCardState.NoNote, Today), _card.PromptText);
-        Assert.True(_card.IsInviting);
-        Assert.Equal(AppResources.MainLogEventButton, _card.ActionText);
+        Assert.Equal(AppResources.DiarySummaryEmptyToday, _card.SummaryText);
     }
 
     [Fact]
-    public async Task APersonalNote_OnlyOffersToAddMore()
+    public async Task Load_FollowsTheDateAcrossMidnight()
     {
-        _pool.Add(Create(DataPoolSourceKind.Event, Today, "Blumen gegossen", 9) with { EventSource = EventSource.Manual });
+        _pool.Add(Create(DataPoolSourceKind.Appointment, Today.AddDays(1), "Zahnarzt", 8));
+        var tomorrow = CreateCard(_navigation, new DateTimeOffset(2026, 12, 13, 15, 0, 0, TimeSpan.Zero));
 
-        await _card.LoadCommand.ExecuteAsync(null);
-
-        Assert.Equal(TodayCardState.HasNote, _card.State);
-        Assert.Equal(string.Empty, _card.PromptText);
-        Assert.False(_card.IsInviting);
-        Assert.True(_card.HasNote);
-        Assert.Equal(AppResources.TodayCardAddMoreButton, _card.ActionText);
-        Assert.Equal(AppResources.TodayCardAddMoreDescription, _card.ActionDescription);
-    }
-
-    [Fact]
-    public async Task Load_FollowsAChangedStateAndNotifiesTheDependentProperties()
-    {
-        await _card.LoadCommand.ExecuteAsync(null);
-        var changed = new List<string?>();
-        _card.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
-
-        _pool.Add(Create(DataPoolSourceKind.Event, Today, "Spaziergang", 9) with { EventSource = EventSource.Voice });
-        await _card.LoadCommand.ExecuteAsync(null);
-
-        Assert.Equal(TodayCardState.HasNote, _card.State);
-        Assert.Contains(nameof(DashboardTodayCardViewModel.ActionText), changed);
-        Assert.Contains(nameof(DashboardTodayCardViewModel.HasNote), changed);
-        Assert.Contains(nameof(DashboardTodayCardViewModel.IsInviting), changed);
-    }
-
-    [Fact]
-    public async Task TheNextDay_ShowsAnotherQuestion()
-    {
-        var tomorrow = new DashboardTodayCardViewModel(
-            _pool, _features, _navigation, _prompts, new FixedTimeProvider(new DateTimeOffset(2026, 12, 13, 15, 0, 0, TimeSpan.Zero)), NullLogger<DashboardTodayCardViewModel>.Instance);
-
-        await _card.LoadCommand.ExecuteAsync(null);
         await tomorrow.LoadCommand.ExecuteAsync(null);
 
-        Assert.NotEqual(_card.PromptText, tomorrow.PromptText);
-    }
-
-    [Fact]
-    public async Task UnreadableToday_FallsBackToTheNeutralInvitationAndKeepsTheButton()
-    {
-        _pool.Failure = new InvalidOperationException("database");
-
-        await _card.LoadCommand.ExecuteAsync(null);
-
-        Assert.Equal(TodayCardState.NoNote, _card.State);
-        Assert.True(_card.IsInviting);
-        Assert.False(_card.HasError);
+        Assert.Equal("Termin „Zahnarzt“ um 08:00 Uhr.", tomorrow.SummaryText);
     }
 
     [Fact]
@@ -117,48 +64,77 @@ public sealed class DashboardTodayCardViewModelTests
 
         await _card.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(TodayCardState.NoNote, _card.State);
+        Assert.Equal(AppResources.DiaryIncompleteHint, _card.SummaryText);
     }
 
     [Fact]
-    public async Task AnIncompleteReadWithANote_StillShowsTheNote()
+    public async Task AnIncompleteReadWithEntries_StillSummarizesThem()
     {
         _pool.FailedSources = [DataPoolSourceKind.Call];
-        _pool.Add(Create(DataPoolSourceKind.Event, Today, "Blumen gegossen", 9) with { EventSource = EventSource.Manual });
+        _pool.Add(Create(DataPoolSourceKind.Appointment, Today, "Arzt", 10));
 
         await _card.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(TodayCardState.HasNote, _card.State);
+        Assert.Equal("Termin „Arzt“ um 10:00 Uhr.", _card.SummaryText);
     }
 
     [Fact]
-    public async Task DisabledDailyLog_HidesTheCardAndReadsNothing()
+    public async Task UnreadableToday_LeavesAnEmptySummaryAndKeepsTheButtons()
+    {
+        _pool.Failure = new InvalidOperationException("database");
+
+        await _card.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(string.Empty, _card.SummaryText);
+        Assert.True(_card.IsNoteAvailable);
+        Assert.True(_card.IsDiaryAvailable);
+        Assert.False(_card.HasError);
+    }
+
+    [Fact]
+    public async Task BothFeaturesOff_HideThePanelAndReadNothing()
     {
         _features.Disabled.Add(FeatureNames.DailyLog);
+        _features.Disabled.Add(FeatureNames.Diary);
 
         await _card.LoadCommand.ExecuteAsync(null);
 
         Assert.False(_card.IsAvailable);
-        Assert.False(_card.IsStandalone);
         Assert.Empty(_pool.Ranges);
     }
 
     [Fact]
-    public void WithTheDiary_TheCardJoinsTheSummary()
-    {
-        Assert.True(_card.IsAvailable);
-        Assert.False(_card.IsStandalone);
-    }
-
-    [Fact]
-    public void WithoutTheDiary_TheCardStandsAlone()
+    public void EachButton_FollowsItsOwnFeature()
     {
         _features.Disabled.Add(FeatureNames.Diary);
-
         _card.RefreshAvailability();
 
         Assert.True(_card.IsAvailable);
-        Assert.True(_card.IsStandalone);
+        Assert.True(_card.IsNoteAvailable);
+        Assert.False(_card.IsDiaryAvailable);
+
+        _features.Disabled.Remove(FeatureNames.Diary);
+        _features.Disabled.Add(FeatureNames.DailyLog);
+        _card.RefreshAvailability();
+
+        Assert.True(_card.IsAvailable);
+        Assert.False(_card.IsNoteAvailable);
+        Assert.True(_card.IsDiaryAvailable);
+    }
+
+    [Fact]
+    public void RefreshAvailability_NotifiesThePanelVisibility()
+    {
+        var changed = new List<string?>();
+        _features.Disabled.Add(FeatureNames.DailyLog);
+        _features.Disabled.Add(FeatureNames.Diary);
+        _card.RefreshAvailability();
+        _card.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        _features.Disabled.Clear();
+        _card.RefreshAvailability();
+
+        Assert.Contains(nameof(DashboardTodayCardViewModel.IsAvailable), changed);
     }
 
     [Fact]
@@ -171,16 +147,37 @@ public sealed class DashboardTodayCardViewModelTests
     }
 
     [Fact]
-    public async Task OpenNote_ShowsAFriendlyErrorWhenNavigationFails()
+    public async Task OpenDiary_GoesToTheDiaryOnToday()
     {
-        var card = new DashboardTodayCardViewModel(
-            _pool, _features, new ThrowingNavigation(), _prompts, new FixedTimeProvider(DateTimeOffset.UnixEpoch), NullLogger<DashboardTodayCardViewModel>.Instance);
+        await _card.OpenDiaryCommand.ExecuteAsync(null);
+
+        Assert.Equal(DiaryViewModel.CreateLocation(Today), Assert.Single(_navigation.Visited));
+        Assert.False(_card.HasError);
+    }
+
+    [Fact]
+    public async Task TheButtons_ShowAFriendlyErrorWhenNavigationFails()
+    {
+        var card = CreateCard(new ThrowingNavigation(), DateTimeOffset.UnixEpoch);
 
         await card.OpenNoteCommand.ExecuteAsync(null);
-
-        Assert.True(card.HasError);
         Assert.Equal(AppResources.ErrorGeneric, card.ErrorMessage);
+
+        await card.OpenDiaryCommand.ExecuteAsync(null);
+        Assert.True(card.HasError);
     }
+
+    [Fact]
+    public void TheLabels_AreShortGermanWordsWithClearDescriptions()
+    {
+        Assert.Equal("Notiz", AppResources.TodayPanelNoteButton);
+        Assert.Equal("Tagebuch", AppResources.TodayPanelDiaryButton);
+        Assert.False(string.IsNullOrWhiteSpace(AppResources.TodayPanelNoteDescription));
+        Assert.False(string.IsNullOrWhiteSpace(AppResources.TodayPanelDiaryDescription));
+    }
+
+    private DashboardTodayCardViewModel CreateCard(INavigationService navigation, DateTimeOffset now) =>
+        new(_pool, new DiarySummaryBuilder(), _features, navigation, new FixedTimeProvider(now), NullLogger<DashboardTodayCardViewModel>.Instance);
 
     private sealed class ThrowingNavigation : INavigationService
     {

@@ -2,7 +2,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The day shown by a diary view: never in the future, and following the date across midnight while today
-/// is shown. Shared by the diary timeline and the diary widget of the start page.
+/// is shown. Used by the diary timeline.
 /// </summary>
 public sealed class DiaryDayCursor
 {

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.TodayPanelView"
+             x:DataType="vm:DashboardTodayCardViewModel">
+
+    <!--
+        Today panel of the start page (issues #53, #60): a full-width strip without card frame, like the header
+        above it, with a rough summary of today only and two short buttons in one row, "Notiz" filled and "Tagebuch"
+        outlined. The height is fixed, so a longer summary is cut off with an ellipsis instead of moving the content below.
+    -->
+    <Grid Style="{StaticResource TodayPanel}"
+          RowDefinitions="*,Auto"
+          IsVisible="{Binding IsAvailable}">
+        <Label Style="{StaticResource TodaySummaryLabel}"
+               Text="{Binding SummaryText}" />
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="{DynamicResource SpacingSM}">
+            <Button Text="{x:Static strings:AppResources.TodayPanelNoteButton}"
+                    Command="{Binding OpenNoteCommand}"
+                    IsVisible="{Binding IsNoteAvailable}"
+                    SemanticProperties.Description="{x:Static strings:AppResources.TodayPanelNoteDescription}" />
+            <Button Grid.Column="1"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.TodayPanelDiaryButton}"
+                    Command="{Binding OpenDiaryCommand}"
+                    IsVisible="{Binding IsDiaryAvailable}"
+                    SemanticProperties.Description="{x:Static strings:AppResources.TodayPanelDiaryDescription}" />
+        </Grid>
+    </Grid>
+</ContentView>

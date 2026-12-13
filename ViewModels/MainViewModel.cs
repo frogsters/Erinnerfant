@@ -77,15 +77,11 @@ public partial class MainViewModel : ViewModelBase
         Appearance = appearance;
         TaskBar = taskBar;
         SectionLayout = sectionLayout;
-        SectionLayout.TrackVisibility(IsSectionVisible);
-        foreach (var section in new ObservableObject[] { contacts, places, lists, apps })
-        {
-            section.PropertyChanged += (_, _) => SectionLayout.Refresh();
-        }
         Contacts = contacts;
         Places = places;
         Lists = lists;
         Apps = apps;
+        TrackSectionVisibility(contacts, places, lists, apps);
         Tamagotchi = tamagotchi;
         Engagement = engagement;
         _menus = menus;
@@ -125,6 +121,16 @@ public partial class MainViewModel : ViewModelBase
             }
         };
         UpdateTamagotchiLayout();
+    }
+
+    /// <summary>Keeps the section dividers in step with which sections are shown; the sections must already be assigned.</summary>
+    private void TrackSectionVisibility(params ObservableObject[] sections)
+    {
+        SectionLayout.TrackVisibility(IsSectionVisible);
+        foreach (var section in sections)
+        {
+            section.PropertyChanged += (_, _) => SectionLayout.Refresh();
+        }
     }
 
     private bool IsSectionVisible(DashboardSection section) => section switch

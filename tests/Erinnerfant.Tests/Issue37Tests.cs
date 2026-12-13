@@ -322,13 +322,12 @@ public class Issue37Tests
     // --- Visitor invitation --------------------------------------------------------------------------------------
 
     [Fact]
-    public void AnInvitation_BringsAtLeastOneVisitor()
+    public void WithoutCalls_NoVisitorComesWhateverTheMood()
     {
-        var status = Status(TamagotchiMood.Sad);
         var now = new DateTimeOffset(2026, 12, 12, 10, 0, 0, TimeSpan.Zero);
 
-        Assert.Empty(SocialVisitorPolicy.Resolve(status, TamagotchiScene.Meadow, now, isDemoMode: false));
-        Assert.Single(SocialVisitorPolicy.Resolve(status, TamagotchiScene.Meadow, now, isDemoMode: false, hasInvitation: true));
+        Assert.Empty(SocialVisitorPolicy.Resolve(Status(TamagotchiMood.Sad), TamagotchiScene.Meadow, now, isDemoMode: false));
+        Assert.Empty(SocialVisitorPolicy.Resolve(Status(TamagotchiMood.Happy), TamagotchiScene.Meadow, now, isDemoMode: false));
     }
 
     [Fact]
@@ -343,7 +342,9 @@ public class Issue37Tests
         viewModel.SetInvitation(new EngagementInvitation(EngagementActivity.ContinueGame, "Weiterspielen?", Routes.Games));
 
         Assert.True(viewModel.ShowInvitation);
-        Assert.Single(viewModel.Visitors);
+
+        // Visitors come only with calls (issue #91); without one the elephant itself asks.
+        Assert.Empty(viewModel.Visitors);
         Assert.EndsWith("fragt: Weiterspielen?", viewModel.InvitationText);
         viewModel.AcceptInvitationCommand.Execute(null);
         Assert.Equal(Routes.Games, accepted?.Route);

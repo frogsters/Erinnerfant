@@ -340,7 +340,7 @@ public sealed class SocialVisitorTests
         Assert.Empty(SocialVisitorPolicy.Resolve(Status(TamagotchiMood.Sad, calls: 0), TamagotchiScene.Meadow, Noon, false));
         Assert.Single(SocialVisitorPolicy.Resolve(Status(TamagotchiMood.Sad, calls: 1), TamagotchiScene.Meadow, Noon, false));
         Assert.Equal(2, SocialVisitorPolicy.Resolve(Status(TamagotchiMood.Happy, calls: 3), TamagotchiScene.Meadow, Noon, false).Count);
-        Assert.Single(SocialVisitorPolicy.Resolve(Status(TamagotchiMood.Happy, calls: 0), TamagotchiScene.Meadow, Noon, false));
+        Assert.Empty(SocialVisitorPolicy.Resolve(Status(TamagotchiMood.Happy, calls: 0), TamagotchiScene.Meadow, Noon, false));
         Assert.Empty(SocialVisitorPolicy.Resolve(null, TamagotchiScene.Meadow, Noon, false));
     }
 

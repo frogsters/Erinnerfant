@@ -184,7 +184,7 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     }
 
     /// <summary>
-    /// Shows the invitation of something waiting, e.g. an open game or a check-in (issue #37); a visitor comes to bring it.
+    /// Shows the invitation of something waiting, e.g. an open game or a check-in (issue #37); no longer shown on the start page since issue #71.
     /// </summary>
     public void SetInvitation(EngagementInvitation? value)
     {
@@ -207,7 +207,7 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
 
     private void ResolveVisitors()
     {
-        var next = SocialVisitorPolicy.Resolve(Status, Scene, _timeProvider.GetUtcNow(), _demo?.IsEnabled == true, Invitation is not null);
+        var next = SocialVisitorPolicy.Resolve(Status, Scene, _timeProvider.GetUtcNow(), _demo?.IsEnabled == true);
         if (!Visitors.SequenceEqual(next))
         {
             Visitors = next;

@@ -6,8 +6,8 @@ namespace Erinnerfant.Services.Dashboard;
 
 /// <summary>
 /// Pure rules which animals visit the elephant (issue #33): conversations with known contacts bring visitors, one for
-/// the first and two from the second call; a happy elephant without calls still gets one. In the demo mode the visitors
-/// come and go every <see cref="DemoModeTimings.VisitorCycle"/>.
+/// the first and two from the second call. Since issue #91 visitors come only with such calls, whatever the mood: without
+/// a call no animal comes. In the demo mode the visitors come and go every <see cref="DemoModeTimings.VisitorCycle"/>.
 /// </summary>
 public static class SocialVisitorPolicy
 {
@@ -26,13 +26,11 @@ public static class SocialVisitorPolicy
     /// <param name="scene">The landscape.</param>
     /// <param name="nowUtc">The current time.</param>
     /// <param name="isDemoMode">Whether the visitors cycle quickly for a demonstration.</param>
-    /// <param name="hasInvitation">Whether a visitor brings an invitation (issue #37); then at least one visitor comes.</param>
     public static IReadOnlyList<SocialVisitorKind> Resolve(
         TamagotchiStatus? status,
         TamagotchiScene scene,
         DateTimeOffset nowUtc,
-        bool isDemoMode,
-        bool hasInvitation = false)
+        bool isDemoMode)
     {
         if (status is null)
         {
@@ -48,11 +46,7 @@ public static class SocialVisitorPolicy
             return Pick(species, count, phase % DemoCounts.Length == 3 ? first + 1 : first);
         }
 
-        var visitors = status.CallsCount >= 2 ? 2 : status.CallsCount == 1 ? 1 : status.Mood == TamagotchiMood.Happy ? 1 : 0;
-        if (hasInvitation)
-        {
-            visitors = Math.Max(visitors, 1);
-        }
+        var visitors = Math.Min(Math.Max(status.CallsCount, 0), MaxVisitors);
 
         // A different first visitor every other day keeps the scene lively.
         return Pick(species, visitors, nowUtc.DayOfYear % species.Count);

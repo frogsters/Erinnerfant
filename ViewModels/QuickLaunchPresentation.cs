@@ -13,4 +13,14 @@ public static class QuickLaunchPresentation
             ? "?"
             : StringInfo.GetNextTextElement(trimmed).ToUpper(CultureInfo.CurrentCulture);
     }
+
+    /// <summary>
+    /// Gets a value indicating whether the app name <paramref name="name"/> matches the typed <paramref name="search"/>: an
+    /// empty search matches every app, otherwise the name contains it, ignoring case (issue #65).
+    /// </summary>
+    public static bool MatchesName(string name, string? search) =>
+        string.IsNullOrWhiteSpace(search) || name.Contains(search.Trim(), StringComparison.CurrentCultureIgnoreCase);
+
+    /// <summary>Gets the comparer that sorts app names alphabetically (A–Z) in the current culture, ignoring case (issue #65).</summary>
+    public static StringComparer NameComparer => StringComparer.Create(CultureInfo.CurrentCulture, ignoreCase: true);
 }

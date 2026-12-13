@@ -8598,7 +8598,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Wähle die Apps, die auf der Startseite als Kacheln und unter „Apps öffnen“ erscheinen. Mit den Pfeilen legst du die Reihenfolge fest..
+        ///   Looks up a localized string similar to Wähle die Apps, die unter „Alle Apps“ erscheinen. Mit „Auf Startseite anzeigen“ legst du fest, welche davon als Favoriten direkt auf der Startseite stehen; mit den Pfeilen bestimmst du die Reihenfolge..
         /// </summary>
         public static string QuickLaunchSettingsIntro {
             get {
@@ -8607,7 +8607,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Apps öffnen“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist..
+        ///   Looks up a localized string similar to Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Alle Apps“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist..
         /// </summary>
         public static string QuickLaunchSettingsKioskHint {
             get {
@@ -8625,7 +8625,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Angezeigte Apps und Reihenfolge.
+        ///   Looks up a localized string similar to Freigegebene Apps und Reihenfolge.
         /// </summary>
         public static string QuickLaunchSettingsSelectedTitle {
             get {
@@ -8639,6 +8639,24 @@ namespace Erinnerfant.Resources.Strings {
         public static string QuickLaunchSettingsNoSelection {
             get {
                 return ResourceManager.GetString("QuickLaunchSettingsNoSelection", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf Startseite anzeigen.
+        /// </summary>
+        public static string QuickLaunchSettingsFavoriteToggle {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsFavoriteToggle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine App ist als Favorit auf der Startseite – alle freigegebenen Apps bleiben unter „Alle Apps“ erreichbar..
+        /// </summary>
+        public static string QuickLaunchSettingsNoFavorites {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsNoFavorites", resourceCulture);
             }
         }
 
@@ -8724,6 +8742,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to {0} auf der Startseite anzeigen.
+        /// </summary>
+        public static string QuickLaunchFavoriteFormat {
+            get {
+                return ResourceManager.GetString("QuickLaunchFavoriteFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Meine Apps.
         /// </summary>
         public static string DashboardAppsTitle {
@@ -8733,11 +8760,47 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Apps öffnen.
+        ///   Looks up a localized string similar to Alle Apps.
         /// </summary>
-        public static string DashboardAppsOpenDrawer {
+        public static string DashboardAppsAllApps {
             get {
-                return ResourceManager.GetString("DashboardAppsOpenDrawer", resourceCulture);
+                return ResourceManager.GetString("DashboardAppsAllApps", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zuletzt genutzt.
+        /// </summary>
+        public static string DashboardAppsRecentTitle {
+            get {
+                return ResourceManager.GetString("DashboardAppsRecentTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App suchen….
+        /// </summary>
+        public static string DashboardAppsSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("DashboardAppsSearchPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Suche löschen.
+        /// </summary>
+        public static string DashboardAppsSearchClear {
+            get {
+                return ResourceManager.GetString("DashboardAppsSearchClear", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine App passt zur Suche..
+        /// </summary>
+        public static string DashboardAppsNoMatches {
+            get {
+                return ResourceManager.GetString("DashboardAppsNoMatches", resourceCulture);
             }
         }
 

@@ -2,7 +2,7 @@ namespace Erinnerfant.Services.Apps;
 
 /// <summary>
 /// Decides whether the UI may offer other apps (issue #52): the kiosk mode keeps the senior inside Erinnerfant, so no
-/// quick-launch tile, "Apps öffnen" button or app drawer is shown while it is active. Calls, the help button, games and
+/// quick-launch tile, "Alle Apps" button or app drawer is shown while it is active. Calls, the help button, games and
 /// the other internal features are not affected. Every member is safe to call and never throws.
 /// </summary>
 public interface IExternalAppPolicy

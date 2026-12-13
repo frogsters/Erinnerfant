@@ -12,8 +12,9 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace Erinnerfant.Tests;
 
 /// <summary>
-/// Quick-launch apps of the start page (issue #38): stored order, kiosk-aware launching (issue #30), the tiles and the
-/// app drawer of the start page, and the admin settings in the fixed "Sehr klein" size (issue #23).
+/// Quick-launch apps of the start page (issue #38): stored order, kiosk-aware launching (issue #30), the favorites and the
+/// full-screen app drawer "Alle Apps" of the start page (issue #65), and the admin settings in the fixed "Sehr klein" size
+/// (issue #23).
 /// </summary>
 public sealed class QuickLaunchTests
 {
@@ -28,6 +29,7 @@ public sealed class QuickLaunchTests
     private readonly FakeSettingsService _settings = new();
     private readonly FakeInstalledAppCatalog _catalog = new(WhatsApp, Camera, Gallery, Phone, Radio);
     private readonly FakeExternalAppLauncher _launcher = new();
+    private readonly FakeAppUsageHistoryService _usageHistory = new();
     private readonly FakeKioskService _kiosk = new();
     private readonly FakeExternalAppPolicy _policy;
     private readonly FakeAdminSession _session = new();
@@ -77,6 +79,68 @@ public sealed class QuickLaunchTests
     public void Storage_ValidatesAndroidPackageNames(string? name, bool valid)
     {
         Assert.Equal(valid, QuickLaunchAppSettingsStorage.IsValidPackageName(name));
+    }
+
+    [Fact]
+    public void Favorites_NeverSaved_KeepEveryApprovedAppOnTheStartPage()
+    {
+        string[] approved = ["com.whatsapp", "de.radio.android"];
+
+        Assert.Equal(approved, QuickLaunchAppSettingsStorage.FavoritesFromStoredValue(null, approved, NullLogger.Instance));
+    }
+
+    [Fact]
+    public void Favorites_Stored_KeepOnlyApprovedAppsInTheApprovedOrder()
+    {
+        string[] approved = ["com.whatsapp", "de.radio.android", "com.sec.android.app.camera"];
+
+        var read = QuickLaunchAppSettingsStorage.FavoritesFromStoredValue("com.sec.android.app.camera,com.gone.app,com.whatsapp", approved, NullLogger.Instance);
+
+        Assert.Equal(["com.whatsapp", "com.sec.android.app.camera"], read);
+        Assert.Empty(QuickLaunchAppSettingsStorage.FavoritesFromStoredValue(string.Empty, approved, NullLogger.Instance));
+    }
+
+    [Fact]
+    public void Favorites_UseTheirOwnAdditiveKey()
+    {
+        Assert.Equal("quickLaunch.packages", QuickLaunchAppSettingsStorage.PackagesKey);
+        Assert.Equal("quickLaunch.favorites", QuickLaunchAppSettingsStorage.FavoritesKey);
+        Assert.NotEqual(QuickLaunchAppSettingsStorage.PackagesKey, AppUsageHistory.StorageKey);
+    }
+
+    // App usage history
+
+    [Fact]
+    public void UsageHistory_PutsTheLastLaunchFirstWithoutDuplicates()
+    {
+        var history = AppUsageHistory.Record([], "com.whatsapp");
+        history = AppUsageHistory.Record(history, "de.radio.android");
+        history = AppUsageHistory.Record(history, "com.whatsapp");
+
+        Assert.Equal(["com.whatsapp", "de.radio.android"], history);
+    }
+
+    [Fact]
+    public void UsageHistory_RemembersAtMostTheLimit()
+    {
+        IReadOnlyList<string> history = [];
+        for (var i = 0; i < AppUsageHistory.MaxEntries + 5; i++)
+        {
+            history = AppUsageHistory.Record(history, $"com.example.app{i}");
+        }
+
+        Assert.Equal(AppUsageHistory.MaxEntries, history.Count);
+        Assert.Equal($"com.example.app{AppUsageHistory.MaxEntries + 4}", history[0]);
+    }
+
+    [Fact]
+    public void UsageHistory_SelectsTheMostRecentApprovedAppsOnly()
+    {
+        string[] history = ["com.gone.app", "e.five", "e.four", "e.three", "e.two", "e.one"];
+
+        var recent = AppUsageHistory.SelectRecent(history, ["e.one", "e.two", "e.three", "e.four", "e.five"], 4);
+
+        Assert.Equal(["e.five", "e.four", "e.three", "e.two"], recent);
     }
 
     [Fact]
@@ -180,7 +244,7 @@ public sealed class QuickLaunchTests
 
         Assert.True(vm.IsAvailable);
         Assert.True(vm.ShowTiles);
-        Assert.False(vm.ShowDrawerButton);
+        Assert.True(vm.ShowDrawerButton);
         Assert.Equal(["Kamera", "WhatsApp"], vm.Apps.Select(a => a.Name));
         var row = Assert.Single(vm.Rows);
         Assert.Equal(["Kamera", "WhatsApp"], row.Apps.Select(a => a.Name));
@@ -191,7 +255,7 @@ public sealed class QuickLaunchTests
     }
 
     [Fact]
-    public async Task Dashboard_ShowsAtMostTwoRowsOfTilesAndOffersTheDrawerForTheRest()
+    public async Task Dashboard_ShowsEveryFavoriteInAsManyRowsAsNeeded()
     {
         _settings.Save(_settings.Current with { TextScale = TextScale.ExtraLarge });
         _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Gallery.PackageName, Phone.PackageName, Radio.PackageName]);
@@ -199,12 +263,39 @@ public sealed class QuickLaunchTests
 
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal(4, vm.MaxInlineApps);
-        Assert.Equal(4, vm.Rows.Sum(r => r.Apps.Count));
-        Assert.Equal(2, vm.Rows.Count);
+        Assert.Equal(5, vm.Rows.Sum(r => r.Apps.Count));
+        Assert.Equal(3, vm.Rows.Count);
         Assert.Equal(5, vm.DrawerRows.Sum(r => r.Apps.Count));
-        Assert.Equal(3, vm.DrawerRows.Count);
         Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Fact]
+    public async Task Dashboard_ShowsOnlyTheFavoritesButEveryApprovedAppInTheDrawerFromAToZ()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Radio.PackageName, Camera.PackageName, Gallery.PackageName], [WhatsApp.PackageName, Camera.PackageName]);
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(["WhatsApp", "Kamera"], vm.Rows.SelectMany(r => r.Apps).Select(a => a.Name));
+        Assert.Equal(["Galerie", "Kamera", "radio.de", "WhatsApp"], vm.DrawerRows.SelectMany(r => r.Apps).Select(a => a.Name));
+        Assert.DoesNotContain(vm.DrawerRows.SelectMany(r => r.Apps), a => a.PackageName == Phone.PackageName);
+        Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Fact]
+    public async Task Dashboard_WithoutFavorites_HidesTheTilesButKeepsAllApps()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName], []);
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsSectionVisible);
+        Assert.False(vm.ShowTiles);
+        Assert.Empty(vm.Rows);
+        Assert.True(vm.ShowDrawerButton);
+        Assert.Equal(2, vm.DrawerRows.Sum(r => r.Apps.Count));
     }
 
     [Theory]
@@ -223,7 +314,8 @@ public sealed class QuickLaunchTests
 
         Assert.Equal(ResponsiveGridColumns.Contacts.GetColumns(scale), columns);
         Assert.Equal(columns, ResponsiveGridColumns.Apps.GetColumns(scale));
-        Assert.All(vm.Rows.Concat(vm.DrawerRows), row => Assert.Equal(columns, row.Columns));
+        await vm.Apps[0].OpenCommand.ExecuteAsync(null);
+        Assert.All(vm.Rows.Concat(vm.DrawerRows).Concat(vm.RecentRows), row => Assert.Equal(columns, row.Columns));
         Assert.Equal(Math.Ceiling(3d / columns), vm.Rows.Count);
     }
 
@@ -317,6 +409,98 @@ public sealed class QuickLaunchTests
         Assert.True(vm.IsSectionVisible);
         Assert.True(vm.ShowTiles);
         Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Fact]
+    public async Task Drawer_SearchFiltersLiveByNameAndCanBeCleared()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Gallery.PackageName, Radio.PackageName]);
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+        await vm.Apps[0].OpenCommand.ExecuteAsync(null);
+        vm.OpenDrawerCommand.Execute(null);
+        Assert.True(vm.ShowRecentApps);
+
+        vm.DrawerSearchText = "KA";
+        Assert.Equal(["Kamera"], vm.DrawerRows.SelectMany(r => r.Apps).Select(a => a.Name));
+        Assert.True(vm.HasDrawerSearch);
+        Assert.False(vm.ShowRecentApps);
+
+        vm.DrawerSearchText = "a";
+        Assert.Equal(["Galerie", "Kamera", "radio.de", "WhatsApp"], vm.DrawerRows.SelectMany(r => r.Apps).Select(a => a.Name));
+
+        vm.DrawerSearchText = "xyz";
+        Assert.Empty(vm.DrawerRows);
+        Assert.True(vm.HasNoDrawerMatches);
+
+        vm.ClearDrawerSearchCommand.Execute(null);
+        Assert.Equal(string.Empty, vm.DrawerSearchText);
+        Assert.False(vm.HasNoDrawerMatches);
+        Assert.Equal(4, vm.DrawerRows.Sum(r => r.Apps.Count));
+        Assert.True(vm.ShowRecentApps);
+    }
+
+    [Fact]
+    public async Task Drawer_OpensWithAnEmptySearch()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName]);
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+        vm.OpenDrawerCommand.Execute(null);
+        vm.DrawerSearchText = "kam";
+
+        vm.CloseDrawerCommand.Execute(null);
+        vm.OpenDrawerCommand.Execute(null);
+
+        Assert.False(vm.HasDrawerSearch);
+        Assert.Equal(2, vm.DrawerRows.Sum(r => r.Apps.Count));
+    }
+
+    [Fact]
+    public async Task Drawer_RecentRow_ShowsTheLastFourLaunchedApprovedAppsMostRecentFirst()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Gallery.PackageName, Phone.PackageName, Radio.PackageName]);
+        _usageHistory.RecordLaunch("com.unapproved.app");
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.False(vm.ShowRecentApps);
+
+        foreach (var name in new[] { "WhatsApp", "Kamera", "Galerie", "Telefon", "radio.de", "Kamera" })
+        {
+            vm.OpenDrawerCommand.Execute(null);
+            await vm.Apps.Single(a => a.Name == name).OpenCommand.ExecuteAsync(null);
+        }
+
+        Assert.Equal(["Kamera", "radio.de", "Telefon", "Galerie"], vm.RecentRows.SelectMany(r => r.Apps).Select(a => a.Name));
+        Assert.Equal(DashboardAppsViewModel.RecentAppCount, vm.RecentRows.Sum(r => r.Apps.Count));
+        Assert.True(vm.ShowRecentApps);
+    }
+
+    [Fact]
+    public async Task Drawer_RecentRow_LeavesOutAppsNoLongerApproved()
+    {
+        _usageHistory.RecordLaunch(Radio.PackageName);
+        _usageHistory.RecordLaunch(WhatsApp.PackageName);
+        _quickLaunch.Save([Radio.PackageName]);
+        var vm = CreateDashboard();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(["radio.de"], vm.RecentRows.SelectMany(r => r.Apps).Select(a => a.Name));
+    }
+
+    [Fact]
+    public async Task Launch_ThatFails_IsNotRecordedAsRecent()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        _launcher.Result = ExternalAppLaunchResult.Failed;
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        await vm.Apps[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.Empty(_usageHistory.RecentPackageNames);
+        Assert.False(vm.ShowRecentApps);
     }
 
     [Fact]
@@ -442,6 +626,40 @@ public sealed class QuickLaunchTests
     }
 
     [Fact]
+    public async Task Settings_FavoriteSwitch_PersistsTheStartPageAppsSeparately()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName], [WhatsApp.PackageName]);
+        var vm = CreateSettings();
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.True(vm.SelectedApps[0].IsFavorite);
+        Assert.False(vm.SelectedApps[1].IsFavorite);
+        Assert.Equal(1, _quickLaunch.SaveCount);
+
+        vm.SelectedApps[1].IsFavorite = true;
+        Assert.Equal([WhatsApp.PackageName, Camera.PackageName], _quickLaunch.FavoritePackageNames);
+
+        vm.SelectedApps[0].IsFavorite = false;
+        vm.SelectedApps[1].IsFavorite = false;
+        Assert.Empty(_quickLaunch.FavoritePackageNames);
+        Assert.Equal([WhatsApp.PackageName, Camera.PackageName], _quickLaunch.PackageNames);
+        Assert.True(vm.HasNoFavorites);
+        Assert.Equal("Kamera auf der Startseite anzeigen", vm.SelectedApps[1].FavoriteDescription);
+    }
+
+    [Fact]
+    public async Task Settings_NewlyApprovedApp_StartsAsFavoriteAndKeepsTheOthers()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName], [Camera.PackageName]);
+        var vm = CreateSettings();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.Options.Single(o => o.PackageName == Radio.PackageName).IsSelected = true;
+
+        Assert.Equal([WhatsApp.PackageName, Camera.PackageName, Radio.PackageName], _quickLaunch.PackageNames);
+        Assert.Equal([Camera.PackageName, Radio.PackageName], _quickLaunch.FavoritePackageNames);
+    }
+
+    [Fact]
     public async Task Settings_MoveUpAndDownPersistTheExactOrder()
     {
         _quickLaunch.Save([WhatsApp.PackageName, Camera.PackageName, Radio.PackageName]);
@@ -561,7 +779,9 @@ public sealed class QuickLaunchTests
         var grid = Named(page, "AppsGrid");
         Assert.Equal("{Binding Apps.Rows}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
         Assert.Equal("{Binding Apps.ShowTiles}", (string?)grid.Attribute("IsVisible"));
-        var row = Assert.Single(grid.Descendants(), e => e.Name.LocalName == "UniformColumnGrid");
+        Assert.Equal("{StaticResource AppRowTemplate}", (string?)grid.Attribute("BindableLayout.ItemTemplate"));
+        var template = page.Descendants().Single(e => e.Name.LocalName == "DataTemplate" && (string?)e.Attribute(X + "Key") == "AppRowTemplate");
+        var row = Assert.Single(template.Descendants(), e => e.Name.LocalName == "UniformColumnGrid");
         Assert.Equal("{Binding Columns}", (string?)row.Attribute("ColumnCount"));
         Assert.Equal("{Binding Apps}", (string?)row.Attribute("BindableLayout.ItemsSource"));
         Assert.Single(row.Descendants(), e => e.Name.LocalName == "AppWidgetTile");
@@ -572,20 +792,78 @@ public sealed class QuickLaunchTests
         var button = Named(page, "AppsDrawerButton");
         Assert.Equal("{Binding Apps.OpenDrawerCommand}", (string?)button.Attribute("Command"));
         Assert.Equal("{Binding Apps.ShowDrawerButton}", (string?)button.Attribute("IsVisible"));
+        Assert.Same(section, button.Parent);
+        Assert.Contains(grid, button.ElementsBeforeSelf());
     }
 
     [Fact]
-    public void MainPage_HasAnAppDrawerOverlayWithACloseButton()
+    public void MainPage_AllAppsIsAPlainTextButtonWithoutSwipeOrFloatingAlternatives()
+    {
+        var page = Load("Views", "MainPage.xaml");
+
+        var button = Named(page, "AppsDrawerButton");
+        Assert.Equal("{x:Static strings:AppResources.DashboardAppsAllApps}", (string?)button.Attribute("Text"));
+        Assert.Equal("{StaticResource DashboardTextButton}", (string?)button.Attribute("Style"));
+        Assert.DoesNotContain(page.Descendants(), e => e.Name.LocalName == "SwipeGestureRecognizer");
+
+        var styles = Load("Styles", "Styles.xaml");
+        var style = styles.Elements().Single(e => (string?)e.Attribute(X + "Key") == "DashboardTextButton");
+        Assert.Equal("{StaticResource SecondaryButton}", (string?)style.Attribute("BasedOn"));
+        string? Setter(string property) => (string?)style.Elements().SingleOrDefault(s => (string?)s.Attribute("Property") == property)?.Attribute("Value");
+        Assert.Equal("0", Setter("BorderWidth"));
+        Assert.Null(Setter("BackgroundColor"));
+        Assert.Null(Setter("MinimumHeightRequest"));
+    }
+
+    [Fact]
+    public void MainPage_AppDrawerCoversTheWholePageWithSearchRecentAndAllApps()
     {
         var page = Load("Views", "MainPage.xaml");
 
         var drawer = Named(page, "AppDrawer");
         Assert.Equal("{Binding Apps.IsDrawerOpen}", (string?)drawer.Attribute("IsVisible"));
-        Assert.Equal("{StaticResource OverlayScrim}", (string?)drawer.Attribute("BackgroundColor"));
+        Assert.Equal("2", (string?)drawer.Attribute("Grid.RowSpan"));
+        Assert.Equal("{DynamicResource PageBackground}", (string?)drawer.Attribute("BackgroundColor"));
+        Assert.DoesNotContain(drawer.DescendantsAndSelf(), e => e.Attribute("MaximumHeightRequest") is not null);
+        Assert.DoesNotContain(drawer.DescendantsAndSelf(), e => (string?)e.Attribute("VerticalOptions") == "End");
+
+        var close = Named(page, "AppDrawerCloseButton");
+        Assert.Equal("{Binding Apps.CloseDrawerCommand}", (string?)close.Attribute("Command"));
+        var entry = Named(page, "AppDrawerSearchEntry");
+        Assert.Equal("{Binding Apps.DrawerSearchText}", (string?)entry.Attribute("Text"));
+        Assert.Equal("{x:Static strings:AppResources.DashboardAppsSearchPlaceholder}", (string?)entry.Attribute("Placeholder"));
+        var search = Named(page, "AppDrawerSearch");
+        Assert.Contains(search.Descendants(), e => (string?)e.Attribute("Text") == "{x:Static res:Icons.Search}");
+        Assert.Contains(search.Descendants(), e => (string?)e.Attribute("Command") == "{Binding Apps.ClearDrawerSearchCommand}");
+
+        var recent = Named(page, "AppDrawerRecent");
+        Assert.Equal("{Binding Apps.ShowRecentApps}", (string?)recent.Attribute("IsVisible"));
+        Assert.Equal("{Binding Apps.RecentRows}", (string?)Named(page, "AppDrawerRecentGrid").Attribute("BindableLayout.ItemsSource"));
         var drawerGrid = Named(page, "AppDrawerGrid");
         Assert.Equal("{Binding Apps.DrawerRows}", (string?)drawerGrid.Attribute("BindableLayout.ItemsSource"));
-        Assert.Equal("{Binding Columns}", (string?)Assert.Single(drawerGrid.Descendants(), e => e.Name.LocalName == "UniformColumnGrid").Attribute("ColumnCount"));
-        Assert.Contains(drawer.Descendants(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding Apps.CloseDrawerCommand}");
+        Assert.Equal("{StaticResource AppRowTemplate}", (string?)drawerGrid.Attribute("BindableLayout.ItemTemplate"));
+
+        // Header with the close button, then the search bar, then "Zuletzt genutzt", then every app.
+        var order = drawer.Descendants().Where(e => (string?)e.Attribute(X + "Name") is "AppDrawerCloseButton" or "AppDrawerSearch" or "AppDrawerRecent" or "AppDrawerGrid")
+            .Select(e => (string?)e.Attribute(X + "Name"));
+        Assert.Equal(["AppDrawerCloseButton", "AppDrawerSearch", "AppDrawerRecent", "AppDrawerGrid"], order);
+        Assert.Equal("{x:Static strings:AppResources.DashboardAppsAllApps}", (string?)drawer.Descendants().First(e => e.Name.LocalName == "Label").Attribute("Text"));
+    }
+
+    [Fact]
+    public void MainPage_BackClosesTheAppDrawer()
+    {
+        var code = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind/Views/MainPage.xaml.cs"));
+
+        Assert.Contains("_viewModel.Apps.CloseDrawerCommand.Execute(null)", code, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Startup_RegistersTheAppUsageHistory()
+    {
+        var code = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
+
+        Assert.Contains("AddSingleton<IAppUsageHistoryService, PreferencesAppUsageHistoryService>()", code, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -624,6 +902,9 @@ public sealed class QuickLaunchTests
             && ((string?)e.Attribute("Command") is "{Binding MoveUpCommand}" or "{Binding MoveDownCommand}")).ToList();
         Assert.Equal(2, moves.Count);
         Assert.All(moves, b => Assert.Equal("{StaticResource WidgetOverlayTouchSize}", (string?)b.Attribute("MinimumHeightRequest")));
+        var favorite = Assert.Single(page.Descendants(), e => e.Name.LocalName == "Switch" && (string?)e.Attribute("IsToggled") == "{Binding IsFavorite, Mode=TwoWay}");
+        Assert.Equal("{Binding FavoriteDescription}", (string?)favorite.Attribute("SemanticProperties.Description"));
+        Assert.Contains(favorite.Parent!.Elements(), e => (string?)e.Attribute("Text") == "{x:Static strings:AppResources.QuickLaunchSettingsFavoriteToggle}");
     }
 
     [Fact]
@@ -648,7 +929,7 @@ public sealed class QuickLaunchTests
         new(platform, kiosk, NullLogger<ExternalAppLauncher>.Instance);
 
     private DashboardAppsViewModel CreateDashboard() =>
-        new(_quickLaunch, _settings, _catalog, _launcher, _kiosk, _policy, _navigation, _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
+        new(_quickLaunch, _settings, _catalog, _launcher, _usageHistory, _kiosk, _policy, _navigation, _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
 
     private QuickLaunchSettingsViewModel CreateSettings() =>
         new(_quickLaunch, _catalog, _policy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);

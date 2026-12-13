@@ -10,8 +10,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model of the quick-launch settings (issue #38, admin tier): which installed apps appear as tiles on the start
-/// page and in the app drawer, and in which order.
+/// View model of the quick-launch settings (issue #38, admin tier): which installed apps the admin approves for the app
+/// drawer "Alle Apps", which of them appear as favorites on the start page (issue #65), and in which order.
 /// </summary>
 public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 {
@@ -35,6 +35,9 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 
     [ObservableProperty]
     private bool hasNoSelection = true;
+
+    [ObservableProperty]
+    private bool hasNoFavorites;
 
     [ObservableProperty]
     private bool hasNoMatches;
@@ -64,7 +67,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     /// <summary>Gets a value indicating whether the device cannot list or start other apps.</summary>
     public bool IsUnsupported => !IsSupported;
 
-    /// <summary>Gets the chosen apps in the order of the start page.</summary>
+    /// <summary>Gets the approved apps in the order of the start page.</summary>
     public ObservableCollection<QuickLaunchSelectedAppViewModel> SelectedApps { get; } = new();
 
     /// <summary>Gets the installed apps matching <see cref="SearchText"/>.</summary>
@@ -79,6 +82,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
         var installed = IsSupported ? await _catalog.GetLaunchableAppsAsync() : [];
         var chosen = _quickLaunch.PackageNames;
         var chosenSet = chosen.ToHashSet(StringComparer.Ordinal);
+        var favorites = _quickLaunch.FavoritePackageNames.ToHashSet(StringComparer.Ordinal);
 
         _allOptions.Clear();
         _allOptions.AddRange(installed.Select(app => new QuickLaunchAppOptionViewModel(app, chosenSet.Contains(app.PackageName), OnOptionChanged)));
@@ -86,7 +90,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
         SelectedApps.Clear();
         foreach (var entry in QuickLaunchEntry.Resolve(chosen, installed))
         {
-            SelectedApps.Add(CreateSelected(entry));
+            SelectedApps.Add(CreateSelected(entry, favorites.Contains(entry.PackageName)));
         }
 
         HasNoApps = IsSupported && _allOptions.Count == 0;
@@ -97,15 +101,17 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
 
-    private QuickLaunchSelectedAppViewModel CreateSelected(QuickLaunchEntry entry) => new(entry, Move, Remove);
+    private QuickLaunchSelectedAppViewModel CreateSelected(QuickLaunchEntry entry, bool isFavorite) =>
+        new(entry, Move, Remove, isFavorite, _ => Save());
 
     private void OnOptionChanged(QuickLaunchAppOptionViewModel option)
     {
         var existing = SelectedApps.FirstOrDefault(a => a.PackageName == option.PackageName);
         if (option.IsSelected && existing is null)
         {
-            // Newly chosen apps join at the end, so the order the admin already set stays as it is.
-            SelectedApps.Add(CreateSelected(new QuickLaunchEntry(option.PackageName, option.App)));
+            // Newly approved apps join at the end, so the order the admin already set stays as it is. Decision (issue #65): they
+            // start as favorites on the start page, like every app before the favorites existed; the admin can switch that off.
+            SelectedApps.Add(CreateSelected(new QuickLaunchEntry(option.PackageName, option.App), isFavorite: true));
         }
         else if (!option.IsSelected && existing is not null)
         {
@@ -159,6 +165,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
         }
 
         HasNoSelection = SelectedApps.Count == 0;
+        HasNoFavorites = !HasNoSelection && !SelectedApps.Any(a => a.IsFavorite);
     }
 
     private void Save()
@@ -173,7 +180,9 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
         try
         {
             ErrorMessage = null;
-            _quickLaunch.Save(SelectedApps.Select(a => a.PackageName).ToList());
+            _quickLaunch.Save(
+                SelectedApps.Select(a => a.PackageName).ToList(),
+                SelectedApps.Where(a => a.IsFavorite).Select(a => a.PackageName).ToList());
         }
         catch (Exception ex)
         {

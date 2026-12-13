@@ -2889,19 +2889,25 @@
     <value>Schnellstart-Apps</value>
   </data>
   <data name="QuickLaunchSettingsIntro" xml:space="preserve">
-    <value>Wähle die Apps, die auf der Startseite als Kacheln und unter „Apps öffnen“ erscheinen. Mit den Pfeilen legst du die Reihenfolge fest.</value>
+    <value>Wähle die Apps, die unter „Alle Apps“ erscheinen. Mit „Auf Startseite anzeigen“ legst du fest, welche davon als Favoriten direkt auf der Startseite stehen; mit den Pfeilen bestimmst du die Reihenfolge.</value>
   </data>
   <data name="QuickLaunchSettingsKioskHint" xml:space="preserve">
-    <value>Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Apps öffnen“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist.</value>
+    <value>Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Alle Apps“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist.</value>
   </data>
   <data name="QuickLaunchSettingsKioskActiveHint" xml:space="preserve">
     <value>Der Kioskmodus ist gerade aktiv – die gewählten Apps sind auf der Startseite ausgeblendet.</value>
   </data>
   <data name="QuickLaunchSettingsSelectedTitle" xml:space="preserve">
-    <value>Angezeigte Apps und Reihenfolge</value>
+    <value>Freigegebene Apps und Reihenfolge</value>
   </data>
   <data name="QuickLaunchSettingsNoSelection" xml:space="preserve">
     <value>Noch keine App gewählt – die Startseite zeigt dann keinen App-Bereich.</value>
+  </data>
+  <data name="QuickLaunchSettingsFavoriteToggle" xml:space="preserve">
+    <value>Auf Startseite anzeigen</value>
+  </data>
+  <data name="QuickLaunchSettingsNoFavorites" xml:space="preserve">
+    <value>Keine App ist als Favorit auf der Startseite – alle freigegebenen Apps bleiben unter „Alle Apps“ erreichbar.</value>
   </data>
   <data name="QuickLaunchSettingsNotInstalled" xml:space="preserve">
     <value>Nicht mehr installiert – bitte entfernen</value>
@@ -2930,11 +2936,26 @@
   <data name="QuickLaunchRemoveFormat" xml:space="preserve">
     <value>{0} entfernen</value>
   </data>
+  <data name="QuickLaunchFavoriteFormat" xml:space="preserve">
+    <value>{0} auf der Startseite anzeigen</value>
+  </data>
   <data name="DashboardAppsTitle" xml:space="preserve">
     <value>Meine Apps</value>
   </data>
-  <data name="DashboardAppsOpenDrawer" xml:space="preserve">
-    <value>Apps öffnen</value>
+  <data name="DashboardAppsAllApps" xml:space="preserve">
+    <value>Alle Apps</value>
+  </data>
+  <data name="DashboardAppsRecentTitle" xml:space="preserve">
+    <value>Zuletzt genutzt</value>
+  </data>
+  <data name="DashboardAppsSearchPlaceholder" xml:space="preserve">
+    <value>App suchen…</value>
+  </data>
+  <data name="DashboardAppsSearchClear" xml:space="preserve">
+    <value>Suche löschen</value>
+  </data>
+  <data name="DashboardAppsNoMatches" xml:space="preserve">
+    <value>Keine App passt zur Suche.</value>
   </data>
   <data name="DashboardAppsDrawerHint" xml:space="preserve">
     <value>Tippe auf eine App, um sie zu öffnen.</value>

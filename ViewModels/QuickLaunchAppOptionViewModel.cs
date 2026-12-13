@@ -51,9 +51,8 @@ public sealed partial class QuickLaunchAppOptionViewModel : ObservableObject
 
     /// <summary>Gets a value indicating whether the app matches <paramref name="search"/> by name or package.</summary>
     public bool Matches(string? search) =>
-        string.IsNullOrWhiteSpace(search)
-        || Name.Contains(search.Trim(), StringComparison.CurrentCultureIgnoreCase)
-        || PackageName.Contains(search.Trim(), StringComparison.OrdinalIgnoreCase);
+        QuickLaunchPresentation.MatchesName(Name, search)
+        || PackageName.Contains(search!.Trim(), StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Sets the choice without reporting it as a change of the admin.</summary>
     public void SetSilently(bool value)

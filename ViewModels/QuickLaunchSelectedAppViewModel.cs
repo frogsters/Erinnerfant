@@ -7,13 +7,15 @@ using Erinnerfant.Services.Apps;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// One chosen quick-launch app in the order of the start page (issue #38), moved up and down by the admin. An app
-/// uninstalled meanwhile stays listed and marked, so the admin can remove it.
+/// One approved quick-launch app in the order of the start page (issue #38), moved up and down by the admin, with the switch
+/// "Auf Startseite anzeigen" that makes it a favorite of the start page (issue #65). An app uninstalled meanwhile stays
+/// listed and marked, so the admin can remove it.
 /// </summary>
 public sealed partial class QuickLaunchSelectedAppViewModel : ObservableObject
 {
     private readonly Action<QuickLaunchSelectedAppViewModel, int> _move;
     private readonly Action<QuickLaunchSelectedAppViewModel> _remove;
+    private readonly Action<QuickLaunchSelectedAppViewModel>? _favoriteChanged;
 
     [ObservableProperty]
     private bool canMoveUp;
@@ -21,16 +23,23 @@ public sealed partial class QuickLaunchSelectedAppViewModel : ObservableObject
     [ObservableProperty]
     private bool canMoveDown;
 
+    [ObservableProperty]
+    private bool isFavorite;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="QuickLaunchSelectedAppViewModel"/> class.
     /// </summary>
     /// <param name="entry">The chosen app matched against the installed apps.</param>
     /// <param name="move">Moves the app by the given offset.</param>
     /// <param name="remove">Removes the app from the choice.</param>
+    /// <param name="isFavorite">Whether the app is shown on the start page.</param>
+    /// <param name="favoriteChanged">Called after the admin switched <see cref="IsFavorite"/>.</param>
     public QuickLaunchSelectedAppViewModel(
         QuickLaunchEntry entry,
         Action<QuickLaunchSelectedAppViewModel, int> move,
-        Action<QuickLaunchSelectedAppViewModel> remove)
+        Action<QuickLaunchSelectedAppViewModel> remove,
+        bool isFavorite,
+        Action<QuickLaunchSelectedAppViewModel> favoriteChanged)
     {
         ArgumentNullException.ThrowIfNull(entry);
         PackageName = entry.PackageName;
@@ -39,6 +48,10 @@ public sealed partial class QuickLaunchSelectedAppViewModel : ObservableObject
         IsInstalled = entry.IsInstalled;
         _move = move;
         _remove = remove;
+
+        // Set before the callback is known, so the initial state is not reported as a change of the admin.
+        IsFavorite = isFavorite;
+        _favoriteChanged = favoriteChanged;
     }
 
     /// <summary>Gets the Android package name.</summary>
@@ -73,6 +86,11 @@ public sealed partial class QuickLaunchSelectedAppViewModel : ObservableObject
 
     /// <summary>Gets the screen reader text of the remove button.</summary>
     public string RemoveDescription => string.Format(CultureInfo.CurrentCulture, AppResources.QuickLaunchRemoveFormat, Name);
+
+    /// <summary>Gets the screen reader text of the switch "Auf Startseite anzeigen".</summary>
+    public string FavoriteDescription => string.Format(CultureInfo.CurrentCulture, AppResources.QuickLaunchFavoriteFormat, Name);
+
+    partial void OnIsFavoriteChanged(bool value) => _favoriteChanged?.Invoke(this);
 
     [RelayCommand]
     private void MoveUp() => _move(this, -1);

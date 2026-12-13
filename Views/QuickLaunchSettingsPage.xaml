@@ -39,7 +39,10 @@
                    Text="{x:Static strings:AppResources.QuickLaunchSettingsUnsupported}"
                    IsVisible="{Binding IsUnsupported}" />
 
-            <!-- The chosen apps in the order of the start page; arrows move them, an uninstalled app is marked. -->
+            <!--
+                The approved apps in the order of the start page; arrows move them, an uninstalled app is marked. The switch
+                "Auf Startseite anzeigen" makes an app a favorite of the start page (issue #65); every approved app stays in "Alle Apps".
+            -->
             <VerticalStackLayout x:Name="SelectedSection"
                                  Spacing="{DynamicResource SpacingS}"
                                  IsVisible="{Binding IsSupported}">
@@ -49,12 +52,16 @@
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsNoSelection}"
                        IsVisible="{Binding HasNoSelection}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.QuickLaunchSettingsNoFavorites}"
+                       IsVisible="{Binding HasNoFavorites}" />
                 <VerticalStackLayout x:Name="SelectedApps"
                                      Style="{StaticResource ListLayout}"
                                      BindableLayout.ItemsSource="{Binding SelectedApps}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:QuickLaunchSelectedAppViewModel">
                             <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+                                  RowDefinitions="Auto,Auto"
                                   ColumnSpacing="{DynamicResource SpacingSM}"
                                   MinimumHeightRequest="{StaticResource ButtonMinHeight}">
                                 <Grid WidthRequest="40"
@@ -100,6 +107,20 @@
                                         MinimumHeightRequest="{StaticResource WidgetOverlayTouchSize}"
                                         Command="{Binding RemoveCommand}"
                                         SemanticProperties.Description="{Binding RemoveDescription}" />
+                                <Grid Grid.Row="1"
+                                      Grid.Column="1"
+                                      Grid.ColumnSpan="4"
+                                      ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="{DynamicResource SpacingSM}"
+                                      MinimumHeightRequest="{StaticResource WidgetOverlayTouchSize}"
+                                      IsVisible="{Binding IsInstalled}">
+                                    <Label VerticalOptions="Center"
+                                           Text="{x:Static strings:AppResources.QuickLaunchSettingsFavoriteToggle}" />
+                                    <Switch Grid.Column="1"
+                                            VerticalOptions="Center"
+                                            IsToggled="{Binding IsFavorite, Mode=TwoWay}"
+                                            SemanticProperties.Description="{Binding FavoriteDescription}" />
+                                </Grid>
                             </Grid>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>

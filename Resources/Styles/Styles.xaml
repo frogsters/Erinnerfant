@@ -793,6 +793,18 @@
         <Setter Property="Margin" Value="0,8,0,0" />
     </Style>
 
+    <!--
+        Calm text button of the start page, e.g. "Alle Apps" beneath "Meine Apps" (issue #65): app-colored bold text on the
+        page without a solid fill or outline, so it never competes with the help button, and still the full 56 dp touch height.
+    -->
+    <Style x:Key="DashboardTextButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="BorderColor" Value="Transparent" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="ContentLayout" Value="Left,8" />
+    </Style>
+
     <Style x:Key="DashboardAvatarBorder" TargetType="Border">
         <Setter Property="WidthRequest" Value="{StaticResource DashboardAvatarSize}" />
         <Setter Property="HeightRequest" Value="{StaticResource DashboardAvatarSize}" />

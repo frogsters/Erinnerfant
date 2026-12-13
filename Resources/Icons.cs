@@ -263,6 +263,9 @@ public static class Icons
     /// <summary>Material "apps": the quick-launch apps and their drawer (issue #38).</summary>
     public const string Apps = "\ue5c3";
 
+    /// <summary>Material "search": the search bar of the app drawer (issue #65).</summary>
+    public const string Search = "\ue8b6";
+
     /// <summary>Material "arrow_upward": move up.</summary>
     public const string ArrowUp = "\ue5d8";
 

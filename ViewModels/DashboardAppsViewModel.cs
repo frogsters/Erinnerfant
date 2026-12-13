@@ -15,27 +15,28 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The quick-launch apps of the start page (issue #38): the apps chosen by the admin as tiles in the same text-size
-/// dependent columns as the contacts (5/5/4/3/2), and an app drawer over the start page that keeps them reachable in the simple view and when Erinnerfant is the home
-/// app (issue #30). While the kiosk mode is active (<see cref="IExternalAppPolicy"/>, issue #52), no other app is offered at all.
+/// The quick-launch apps of the start page (issues #38, #65): the favorites chosen by the admin as tiles in the same
+/// text-size dependent columns as the contacts (5/5/4/3/2), as many rows as needed, and the plain button "Alle Apps" that
+/// opens the full-screen app drawer with a live search, the row "Zuletzt genutzt" and every approved app from A to Z. The
+/// drawer keeps the apps reachable in the simple view and when Erinnerfant is the home app (issue #30). While the kiosk mode
+/// is active (<see cref="IExternalAppPolicy"/>, issue #52), no other app is offered at all.
 /// </summary>
 public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewModel
 {
-    /// <summary>
-    /// Number of tile rows shown on the start page itself. Decision: two rows keep the start page calm; more apps are
-    /// always one tap away in the app drawer.
-    /// </summary>
-    public const int MaxInlineRows = 2;
+    /// <summary>Number of recently started apps in the first row of the app drawer (issue #65).</summary>
+    public const int RecentAppCount = 4;
 
     private readonly IQuickLaunchAppSettingsService _quickLaunch;
     private readonly ISettingsService _settings;
     private readonly IInstalledAppCatalog _catalog;
     private readonly IExternalAppLauncher _launcher;
+    private readonly IAppUsageHistoryService _usageHistory;
     private readonly IKioskService _kiosk;
     private readonly IExternalAppPolicy _policy;
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
     private readonly IUiDispatcher _dispatcher;
+    private HashSet<string> _favorites = new(StringComparer.Ordinal);
     private bool _isActive;
     private int _columns;
 
@@ -65,6 +66,14 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     [NotifyPropertyChangedFor(nameof(HasNotice))]
     private string? notice;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasDrawerSearch))]
+    [NotifyPropertyChangedFor(nameof(ShowRecentApps))]
+    private string drawerSearchText = string.Empty;
+
+    [ObservableProperty]
+    private bool hasNoDrawerMatches;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardAppsViewModel"/> class.
     /// </summary>
@@ -73,6 +82,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         ISettingsService settings,
         IInstalledAppCatalog catalog,
         IExternalAppLauncher launcher,
+        IAppUsageHistoryService usageHistory,
         IKioskService kiosk,
         IExternalAppPolicy policy,
         INavigationService navigation,
@@ -85,6 +95,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         _settings = settings;
         _catalog = catalog;
         _launcher = launcher;
+        _usageHistory = usageHistory;
         _kiosk = kiosk;
         _policy = policy;
         _navigation = navigation;
@@ -93,17 +104,29 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         _columns = ResponsiveGridColumns.Apps.GetColumns(settings.Current.TextScale);
     }
 
-    /// <summary>Gets every chosen app that is installed, in the order the admin set.</summary>
+    /// <summary>Gets every approved app that is installed, in the order the admin set.</summary>
     public ObservableCollection<DashboardAppTileViewModel> Apps { get; } = new();
 
-    /// <summary>Gets the first <see cref="MaxInlineRows"/> rows of apps for the start page, in the columns of the text size.</summary>
+    /// <summary>
+    /// Gets the favorites of the start page in the order the admin set, in rows of the columns of the text size; there is
+    /// no limit, the grid grows by as many rows as needed (issue #65).
+    /// </summary>
     public ObservableCollection<AppWidgetRow> Rows { get; } = new();
 
-    /// <summary>Gets all apps in rows of the same columns for the app drawer.</summary>
+    /// <summary>Gets the last started approved apps, most recent first, for the row "Zuletzt genutzt" of the app drawer.</summary>
+    public ObservableCollection<AppWidgetRow> RecentRows { get; } = new();
+
+    /// <summary>
+    /// Gets every approved app matching <see cref="DrawerSearchText"/>, sorted from A to Z, in rows of the same columns for
+    /// the app drawer "Alle Apps"; never an app the admin did not approve.
+    /// </summary>
     public ObservableCollection<AppWidgetRow> DrawerRows { get; } = new();
 
-    /// <summary>Gets the number of apps shown on the start page itself: <see cref="MaxInlineRows"/> full rows.</summary>
-    public int MaxInlineApps => _columns * MaxInlineRows;
+    /// <summary>Gets a value indicating whether the app drawer is filtered by a typed name.</summary>
+    public bool HasDrawerSearch => !string.IsNullOrWhiteSpace(DrawerSearchText);
+
+    /// <summary>Gets a value indicating whether the row "Zuletzt genutzt" is shown: with a history and while nothing is searched.</summary>
+    public bool ShowRecentApps => !HasDrawerSearch && RecentRows.Count > 0;
 
     /// <summary>
     /// Gets a value indicating whether the section is shown: with apps, or with the hint for the admin to choose some, and
@@ -151,6 +174,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
         var configured = _quickLaunch.PackageNames;
+        _favorites = _quickLaunch.FavoritePackageNames.ToHashSet(StringComparer.Ordinal);
         IsSimpleView = _settings.Current.SimpleView;
         IsHomeApp = _kiosk.IsDefaultHomeApp;
         if (!RefreshPolicy())
@@ -193,20 +217,28 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     [RelayCommand]
     private Task OpenSettingsAsync() => RunSafeAsync(() => _navigation.GoToAsync(Routes.QuickLaunchSettings));
 
-    /// <summary>Hides the app drawer, e.g. when the start page is left.</summary>
+    /// <summary>Hides the app drawer and clears its search, e.g. when the start page is left.</summary>
     public void DismissDrawer()
     {
         IsDrawerOpen = false;
         Notice = null;
+        DrawerSearchText = string.Empty;
     }
 
-    /// <summary>Opens the app drawer over the start page.</summary>
+    /// <summary>Opens the full-screen app drawer "Alle Apps" over the start page, with an empty search.</summary>
     [RelayCommand]
     private void OpenDrawer()
     {
         Notice = null;
+        DrawerSearchText = string.Empty;
         IsDrawerOpen = IsAvailable;
     }
+
+    /// <summary>Empties the search of the app drawer, so every approved app is shown again.</summary>
+    [RelayCommand]
+    private void ClearDrawerSearch() => DrawerSearchText = string.Empty;
+
+    partial void OnDrawerSearchTextChanged(string value) => FillDrawerRows();
 
     /// <summary>Closes the app drawer.</summary>
     [RelayCommand]
@@ -226,7 +258,9 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         switch (result)
         {
             case ExternalAppLaunchResult.Launched:
-                IsDrawerOpen = false;
+                _usageHistory.RecordLaunch(tile.PackageName);
+                FillRecentRows();
+                DismissDrawer();
                 break;
             case ExternalAppLaunchResult.BlockedByScreenPinning:
                 Notice = AppResources.DashboardAppPinnedNotice;
@@ -287,9 +321,31 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
     private void FillGridRows()
     {
-        FillColumnRows(Rows, Apps.Take(MaxInlineApps), _columns, (chunk, columns) => new AppWidgetRow(chunk, columns));
-        FillColumnRows(DrawerRows, Apps, _columns, (chunk, columns) => new AppWidgetRow(chunk, columns));
+        FillColumnRows(Rows, Apps.Where(a => _favorites.Contains(a.PackageName)), _columns, CreateRow);
+        FillRecentRows();
+        FillDrawerRows();
     }
+
+    private void FillRecentRows()
+    {
+        var byPackage = Apps.ToDictionary(a => a.PackageName, StringComparer.Ordinal);
+        var recent = AppUsageHistory.SelectRecent(_usageHistory.RecentPackageNames, byPackage.Keys, RecentAppCount);
+        FillColumnRows(RecentRows, recent.Select(p => byPackage[p]), _columns, CreateRow);
+        OnPropertyChanged(nameof(ShowRecentApps));
+    }
+
+    private void FillDrawerRows()
+    {
+        var comparer = QuickLaunchPresentation.NameComparer;
+        var matches = Apps
+            .Where(a => QuickLaunchPresentation.MatchesName(a.Name, DrawerSearchText))
+            .OrderBy(a => a.Name, comparer)
+            .ThenBy(a => a.PackageName, StringComparer.Ordinal);
+        FillColumnRows(DrawerRows, matches, _columns, CreateRow);
+        HasNoDrawerMatches = Apps.Count > 0 && DrawerRows.Count == 0;
+    }
+
+    private static AppWidgetRow CreateRow(DashboardAppTileViewModel[] chunk, int columns) => new(chunk, columns);
 
     private void UpdateVisibility(bool offerSetup = false)
     {
@@ -297,10 +353,10 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         ShowSetupHint = !IsAvailable && offerSetup;
         OnPropertyChanged(nameof(IsSectionVisible));
 
-        // Decision: the simple view shows one large "Apps" button instead of tiles, so the start page stays reduced; the
-        // drawer is always offered when Erinnerfant is the home app, because the system app drawer is out of reach there.
-        ShowTiles = IsAvailable && !IsSimpleView;
-        ShowDrawerButton = IsAvailable && (IsSimpleView || IsHomeApp || Apps.Count > MaxInlineApps);
+        // Decision (issue #65): the start page shows only the favorites, the simple view none of them; the plain button
+        // "Alle Apps" beneath is the only way to the drawer with every approved app and is offered whenever there is one.
+        ShowTiles = IsAvailable && !IsSimpleView && Rows.Count > 0;
+        ShowDrawerButton = IsAvailable;
         if (!IsAvailable)
         {
             IsDrawerOpen = false;

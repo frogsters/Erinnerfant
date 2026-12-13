@@ -11,14 +11,27 @@ internal sealed class FakeQuickLaunchAppSettingsService : IQuickLaunchAppSetting
 
     public IReadOnlyList<string> PackageNames { get; private set; } = [];
 
+    public IReadOnlyList<string> FavoritePackageNames { get; private set; } = [];
+
     public int SaveCount { get; private set; }
 
-    public void Save(IReadOnlyList<string> packageNames)
+    /// <summary>Approves <paramref name="packageNames"/> with every one as a favorite, like a choice from before issue #65.</summary>
+    public void Save(IReadOnlyList<string> packageNames) => Save(packageNames, packageNames.ToList());
+
+    public void Save(IReadOnlyList<string> packageNames, IReadOnlyCollection<string> favoritePackageNames)
     {
         PackageNames = QuickLaunchAppSettingsStorage.Normalize(packageNames);
+        FavoritePackageNames = QuickLaunchAppSettingsStorage.RestrictToApproved(PackageNames, favoritePackageNames);
         SaveCount++;
         Changed?.Invoke(this, PackageNames);
     }
+}
+
+internal sealed class FakeAppUsageHistoryService : IAppUsageHistoryService
+{
+    public IReadOnlyList<string> RecentPackageNames { get; private set; } = [];
+
+    public void RecordLaunch(string packageName) => RecentPackageNames = AppUsageHistory.Record(RecentPackageNames, packageName);
 }
 
 internal sealed class FakeInstalledAppCatalog(params InstalledAppInfo[] apps) : IInstalledAppCatalog

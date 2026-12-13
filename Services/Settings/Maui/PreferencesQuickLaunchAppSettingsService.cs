@@ -3,14 +3,15 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Settings.Maui;
 
 /// <summary>
-/// <see cref="IQuickLaunchAppSettingsService"/> storing the package names in the platform preferences; no database
-/// schema change is needed (issue #38).
+/// <see cref="IQuickLaunchAppSettingsService"/> storing the package names (issue #38) and the favorites (issue #65) in the
+/// platform preferences; no database schema change is needed.
 /// </summary>
 public sealed class PreferencesQuickLaunchAppSettingsService : IQuickLaunchAppSettingsService
 {
     private readonly IPreferences _preferences;
     private readonly ILogger<PreferencesQuickLaunchAppSettingsService> _logger;
     private IReadOnlyList<string> _packageNames;
+    private IReadOnlyList<string> _favoritePackageNames;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PreferencesQuickLaunchAppSettingsService"/> class.
@@ -22,6 +23,10 @@ public sealed class PreferencesQuickLaunchAppSettingsService : IQuickLaunchAppSe
         _packageNames = QuickLaunchAppSettingsStorage.FromStoredValue(
             _preferences.Get(QuickLaunchAppSettingsStorage.PackagesKey, (string?)null),
             logger);
+        var storedFavorites = _preferences.ContainsKey(QuickLaunchAppSettingsStorage.FavoritesKey)
+            ? _preferences.Get(QuickLaunchAppSettingsStorage.FavoritesKey, string.Empty)
+            : null;
+        _favoritePackageNames = QuickLaunchAppSettingsStorage.FavoritesFromStoredValue(storedFavorites, _packageNames, logger);
     }
 
     /// <inheritdoc />
@@ -31,13 +36,20 @@ public sealed class PreferencesQuickLaunchAppSettingsService : IQuickLaunchAppSe
     public IReadOnlyList<string> PackageNames => _packageNames;
 
     /// <inheritdoc />
-    public void Save(IReadOnlyList<string> packageNames)
+    public IReadOnlyList<string> FavoritePackageNames => _favoritePackageNames;
+
+    /// <inheritdoc />
+    public void Save(IReadOnlyList<string> packageNames, IReadOnlyCollection<string> favoritePackageNames)
     {
         ArgumentNullException.ThrowIfNull(packageNames);
+        ArgumentNullException.ThrowIfNull(favoritePackageNames);
         var normalized = QuickLaunchAppSettingsStorage.Normalize(packageNames, _logger);
+        var favorites = QuickLaunchAppSettingsStorage.RestrictToApproved(normalized, favoritePackageNames);
         _preferences.Set(QuickLaunchAppSettingsStorage.PackagesKey, QuickLaunchAppSettingsStorage.ToStoredValue(normalized));
+        _preferences.Set(QuickLaunchAppSettingsStorage.FavoritesKey, QuickLaunchAppSettingsStorage.ToStoredValue(favorites));
         _packageNames = normalized;
-        _logger.LogInformation("Quick-launch apps saved: {Count} chosen", normalized.Count);
+        _favoritePackageNames = favorites;
+        _logger.LogInformation("Quick-launch apps saved: {Count} approved, {Favorites} on the start page", normalized.Count, favorites.Count);
         Changed?.Invoke(this, normalized);
     }
 }

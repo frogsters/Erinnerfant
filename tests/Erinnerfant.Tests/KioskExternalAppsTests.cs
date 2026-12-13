@@ -248,7 +248,7 @@ public sealed class KioskExternalAppsTests
     }
 
     private DashboardAppsViewModel CreateDashboard() =>
-        new(_quickLaunch, _settings, _catalog, _launcher, _kiosk, _fakePolicy, new FakeNavigation(), _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
+        new(_quickLaunch, _settings, _catalog, _launcher, new FakeAppUsageHistoryService(), _kiosk, _fakePolicy, new FakeNavigation(), _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
 }
 
 internal sealed class FakeKioskStatusService : IKioskStatusService

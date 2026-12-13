@@ -14,6 +14,8 @@ namespace Erinnerfant.Services.Proactive;
 /// <remarks>
 /// The budget comes from the persisted <see cref="ProactiveDelivery"/> ledger, so it holds across app restarts. Only
 /// cards whose source key was never published count as new; a card the user dismissed or parked is never re-delivered.
+/// A candidate that renews its card (issue #86) is the exception: an existing card of its key takes the new content and
+/// is announced again, so a repeated reminder replaces the earlier one.
 /// A category with a card dismissed today is left alone for the rest of the local day.
 /// </remarks>
 public sealed class ProactiveWorkerService : IProactiveWorkerService
@@ -147,18 +149,21 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
             }
 
             var key = candidate.Card.SourceKey;
-            if (string.IsNullOrWhiteSpace(key) || await _cards.FindBySourceKeyAsync(key).ConfigureAwait(false) is not null)
+            if (string.IsNullOrWhiteSpace(key)
+                || (!candidate.RenewsExisting && await _cards.FindBySourceKeyAsync(key).ConfigureAwait(false) is not null))
             {
                 continue;
             }
 
-            var card = await _cards.PublishAsync(candidate.Card, cancellationToken).ConfigureAwait(false);
+            var card = candidate.RenewsExisting
+                ? await _cards.RenewAsync(candidate.Card, cancellationToken).ConfigureAwait(false)
+                : await _cards.PublishAsync(candidate.Card, cancellationToken).ConfigureAwait(false);
             await _deliveries.AddAsync(new ProactiveDelivery
             {
                 Id = Guid.NewGuid(),
                 CardId = card.Id,
                 CardType = card.CardType,
-                SourceKey = key,
+                SourceKey = candidate.LedgerKey ?? key,
                 SubjectId = candidate.SubjectId,
                 DeliveredAtUtc = nowUtc
             }).ConfigureAwait(false);

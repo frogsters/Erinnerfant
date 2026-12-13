@@ -48,39 +48,15 @@ public sealed class CardService : ICardService
     private DateTime UtcNow => _timeProvider.GetUtcNow().UtcDateTime;
 
     /// <inheritdoc />
-    public async Task<ProactiveCard> PublishAsync(ProactiveCard card, CancellationToken cancellationToken = default)
-    {
-        ArgumentNullException.ThrowIfNull(card);
-        ArgumentException.ThrowIfNullOrWhiteSpace(card.Title, nameof(card));
+    public Task<ProactiveCard> PublishAsync(ProactiveCard card, CancellationToken cancellationToken = default) =>
+        StoreAsync(card, renew: false, cancellationToken);
 
-        ProactiveCard stored;
-        bool isNew;
+    /// <inheritdoc />
+    public Task<ProactiveCard> RenewAsync(ProactiveCard card, CancellationToken cancellationToken = default) =>
+        StoreAsync(card, renew: true, cancellationToken);
 
-        // Serialized, so two producers publishing the same source key never create two cards.
-        await _publishLock.WaitAsync(cancellationToken).ConfigureAwait(false);
-        try
-        {
-            var existing = await FindExistingAsync(card).ConfigureAwait(false);
-            isNew = existing is null;
-            stored = existing ?? CreateNew(card);
-            CopyContent(card, stored);
-            stored.UpdatedAtUtc = UtcNow;
-            await _repository.SaveAsync(stored).ConfigureAwait(false);
-        }
-        finally
-        {
-            _publishLock.Release();
-        }
-
-        _logger.LogInformation("{Action} card {CardId} of type {CardType}", isNew ? "Published" : "Updated", stored.Id, stored.CardType);
-        CardsChanged?.Invoke(this, EventArgs.Empty);
-        if (isNew)
-        {
-            await _alerts.AnnounceAsync(stored, cancellationToken).ConfigureAwait(false);
-        }
-
-        return stored;
-    }
+    /// <inheritdoc />
+    public Task<ProactiveCard?> GetAsync(Guid cardId) => _repository.GetAsync(cardId);
 
     /// <inheritdoc />
     public Task<ProactiveCard?> FindBySourceKeyAsync(string sourceKey) => _repository.GetBySourceKeyAsync(sourceKey);
@@ -127,6 +103,49 @@ public sealed class CardService : ICardService
         }
 
         return stale.Count;
+    }
+
+    private async Task<ProactiveCard> StoreAsync(ProactiveCard card, bool renew, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        ArgumentException.ThrowIfNullOrWhiteSpace(card.Title, nameof(card));
+
+        ProactiveCard stored;
+        bool isNew;
+
+        // Serialized, so two producers publishing the same source key never create two cards.
+        await _publishLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            var existing = await FindExistingAsync(card).ConfigureAwait(false);
+            isNew = existing is null;
+            stored = existing ?? CreateNew(card);
+            CopyContent(card, stored);
+            if (renew && stored.Status == ProactiveCardStatus.Completed)
+            {
+                stored.Status = ProactiveCardStatus.Active;
+                stored.ParkedUntilUtc = null;
+            }
+
+            stored.UpdatedAtUtc = UtcNow;
+            await _repository.SaveAsync(stored).ConfigureAwait(false);
+        }
+        finally
+        {
+            _publishLock.Release();
+        }
+
+        var action = isNew ? "Published" : renew ? "Renewed" : "Updated";
+        _logger.LogInformation("{Action} card {CardId} of type {CardType}", action, stored.Id, stored.CardType);
+        CardsChanged?.Invoke(this, EventArgs.Empty);
+
+        // A renewed card is announced again, but only while the user can see it: not after a dismiss or a "Later".
+        if (isNew || (renew && stored.IsVisibleAt(UtcNow)))
+        {
+            await _alerts.AnnounceAsync(stored, cancellationToken).ConfigureAwait(false);
+        }
+
+        return stored;
     }
 
     private async Task<ProactiveCard?> FindExistingAsync(ProactiveCard card)

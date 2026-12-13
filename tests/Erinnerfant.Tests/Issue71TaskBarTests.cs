@@ -273,6 +273,10 @@ public class Issue71TaskBarTests
 
         public Task<ProactiveCard> PublishAsync(ProactiveCard card, CancellationToken cancellationToken = default) => Task.FromResult(card);
 
+        public Task<ProactiveCard> RenewAsync(ProactiveCard card, CancellationToken cancellationToken = default) => Task.FromResult(card);
+
+        public Task<ProactiveCard?> GetAsync(Guid cardId) => Task.FromResult<ProactiveCard?>(null);
+
         public Task<ProactiveCard?> FindBySourceKeyAsync(string sourceKey) => Task.FromResult<ProactiveCard?>(null);
 
         public Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc) => Task.FromResult(Cards(0, ProactiveCardStatus.Dismissed));

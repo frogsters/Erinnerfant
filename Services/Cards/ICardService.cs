@@ -21,6 +21,21 @@ public interface ICardService
     /// <returns>The stored card.</returns>
     Task<ProactiveCard> PublishAsync(ProactiveCard card, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Publishes a card like <see cref="PublishAsync"/>, but for a producer that wants an existing card of the same
+    /// <see cref="ProactiveCard.SourceKey"/> to take the new content and be announced again, so a repeated reminder
+    /// replaces the earlier one instead of adding another (issue #86). A card completed or retired meanwhile becomes
+    /// active again; a dismissed card stays dismissed and a parked card stays parked. The announcement of a renewed
+    /// card reuses the notification of the card, see <see cref="CardNotificationIds"/>.
+    /// </summary>
+    /// <param name="card">The card data; its title is required.</param>
+    /// <param name="cancellationToken">Cancels the announcement.</param>
+    /// <returns>The stored card.</returns>
+    Task<ProactiveCard> RenewAsync(ProactiveCard card, CancellationToken cancellationToken = default);
+
+    /// <summary>Gets the card with <paramref name="cardId"/> in any state, or <c>null</c>.</summary>
+    Task<ProactiveCard?> GetAsync(Guid cardId);
+
     /// <summary>Gets the card published under <paramref name="sourceKey"/> in any state, or <c>null</c>.</summary>
     Task<ProactiveCard?> FindBySourceKeyAsync(string sourceKey);
 

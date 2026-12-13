@@ -9,6 +9,7 @@
 
     <ContentView.Resources>
         <controls:AvatarImageSourceConverter x:Key="AppIconSource" />
+        <controls:TileLabelTextConverter x:Key="TileLabelText" />
     </ContentView.Resources>
 
     <!--
@@ -38,11 +39,11 @@
                        Text="{Binding Initial}"
                        IsVisible="{Binding ShowsInitial}" />
             </Grid>
-            <Label Style="{StaticResource CardTitleLabel}"
+            <Label Style="{StaticResource WidgetTileLabel}"
                    HorizontalOptions="Fill"
                    HorizontalTextAlignment="Center"
                    VerticalOptions="Start"
-                   Text="{Binding Name}"
+                   Text="{Binding Name, Converter={StaticResource TileLabelText}}"
                    MaxLines="2"
                    LineBreakMode="TailTruncation" />
         </VerticalStackLayout>

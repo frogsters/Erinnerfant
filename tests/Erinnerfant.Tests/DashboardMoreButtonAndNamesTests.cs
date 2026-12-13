@@ -52,7 +52,7 @@ public sealed class DashboardMoreButtonAndNamesTests
     {
         var tile = Load("Controls/ContactWidgetTile.xaml").Descendants().ToList();
 
-        var name = Assert.Single(tile, e => (string?)e.Attribute("Text") == "{Binding Name}");
+        var name = Assert.Single(tile, e => (string?)e.Attribute("Text") == "{Binding Name, Converter={StaticResource TileLabelText}}");
         Assert.Equal("{DynamicResource DashboardShowContactNames}", (string?)name.Attribute("IsVisible"));
 
         var pressed = Assert.Single(tile, e => e.Name.LocalName == "VerticalStackLayout" && e.Elements().Any(b => b.Name.LocalName == "VerticalStackLayout.Behaviors"));

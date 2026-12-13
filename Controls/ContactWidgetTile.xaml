@@ -10,6 +10,7 @@
 
     <ContentView.Resources>
         <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+        <controls:TileLabelTextConverter x:Key="TileLabelText" />
     </ContentView.Resources>
 
     <!--
@@ -55,11 +56,11 @@
                                                 IsVisible="{Binding HasMenu}"
                                                 Description="{Binding MoreActionsDescription}" />
                 </Grid>
-                <Label Style="{StaticResource CardTitleLabel}"
+                <Label Style="{StaticResource WidgetTileLabel}"
                        HorizontalOptions="Fill"
                        HorizontalTextAlignment="Center"
                        VerticalOptions="Start"
-                       Text="{Binding Name}"
+                       Text="{Binding Name, Converter={StaticResource TileLabelText}}"
                        IsVisible="{DynamicResource DashboardShowContactNames}"
                        MaxLines="2"
                        LineBreakMode="TailTruncation" />

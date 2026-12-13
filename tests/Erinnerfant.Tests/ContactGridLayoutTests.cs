@@ -16,7 +16,7 @@ public sealed class ContactGridLayoutTests
     [Fact]
     public void ContactTileName_IsCutWithAnEllipsisAtTheColumnWidth()
     {
-        var name = Assert.Single(Load("Controls/ContactWidgetTile.xaml").Descendants(), e => (string?)e.Attribute("Text") == "{Binding Name}");
+        var name = Assert.Single(Load("Controls/ContactWidgetTile.xaml").Descendants(), e => (string?)e.Attribute("Text") == "{Binding Name, Converter={StaticResource TileLabelText}}");
 
         Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
         Assert.Equal("2", (string?)name.Attribute("MaxLines"));

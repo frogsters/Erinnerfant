@@ -113,6 +113,17 @@
         <Setter Property="FontAttributes" Value="Bold" />
     </Style>
 
+    <!--
+        Name beneath the photo of a contact tile and the icon of an app tile on the start page and in the app drawer
+        (issue #62): one step smaller than the card title and regular instead of bold, with a tighter line spacing, so
+        names stay calm and compact in the narrow columns of four or five tiles per row.
+    -->
+    <Style x:Key="WidgetTileLabel" TargetType="Label" BasedOn="{StaticResource CardTitleLabel}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
+        <Setter Property="FontAttributes" Value="None" />
+        <Setter Property="LineHeight" Value="1.1" />
+    </Style>
+
     <Style x:Key="CardDetailLabel" TargetType="Label">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
         <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />

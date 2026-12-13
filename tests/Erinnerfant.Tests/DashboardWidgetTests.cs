@@ -605,7 +605,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var texts = tile.Where(e => e.Name.LocalName == "Label").Select(e => (string?)e.Attribute("Text")).ToList();
         Assert.DoesNotContain("{Binding RoleText}", texts);
         Assert.DoesNotContain("{Binding LastCallText}", texts);
-        var name = Assert.Single(tile, e => (string?)e.Attribute("Text") == "{Binding Name}");
+        var name = Assert.Single(tile, e => (string?)e.Attribute("Text") == "{Binding Name, Converter={StaticResource TileLabelText}}");
         Assert.Equal("Center", (string?)name.Attribute("HorizontalTextAlignment"));
         Assert.Equal("Start", (string?)name.Attribute("VerticalOptions"));
         Assert.Equal("2", (string?)name.Attribute("MaxLines"));

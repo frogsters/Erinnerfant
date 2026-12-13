@@ -876,7 +876,7 @@ public sealed class QuickLaunchTests
         Assert.Equal("{Binding AccessibleName}", (string?)stack.Attribute("SemanticProperties.Description"));
         Assert.Contains(stack.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding OpenCommand}");
         Assert.Contains(tile.Descendants(), e => e.Name.LocalName == "Image");
-        var name = Assert.Single(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Name}");
+        var name = Assert.Single(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Name, Converter={StaticResource TileLabelText}}");
         Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
         Assert.Equal("2", (string?)name.Attribute("MaxLines"));
         Assert.Equal("Fill", (string?)name.Attribute("HorizontalOptions"));

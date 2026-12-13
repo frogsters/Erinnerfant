@@ -356,7 +356,7 @@ Gamification layer of [#31](https://github.com/frogsters/Erinnerfant/issues/31) 
 - **Header** (`DashboardHeaderLayout`, `DashboardTamagotchiViewModel`): only when `ShowTamagotchi` is on and the normal view is shown (never with the simple view or high contrast). `TamagotchiHeaderBackdropView` draws the theme-aware sky with a meadow or desert horizon and a subtle mood hint, the weather moves beside the clock and `ElephantMascotView` draws the elephant on a canvas with safe margins (`ElephantGeometry`; tests prove that no animation frame of any mood leaves it) (happy with lifted trunk and heart, sad with drooping ears and "z", grumpy with comic brows and steam). It trots in from the right (800 ms, cubic out), then dances, sighs or stomps gently; with reduced motion it rests in its pose, and it stops moving while the header is collapsed or the page is left.
 - **Visitor animals** ([#33](https://github.com/frogsters/Erinnerfant/issues/33), `SocialVisitorPolicy`, `SocialVisitorGeometry`, `SocialVisitorsView`): one visitor after the first call with a known contact, two from the second; a happy elephant without calls still gets one. Meadow: bird and hedgehog, desert: meerkat and fennec. They stand on the horizon left of the elephant, hop gently, rest with reduced motion and are hidden whenever the elephant is (simple view, high contrast, collapsed header). Tests prove that no frame leaves their canvas.
 - **Feed overview**: a tap on the elephant opens a card at the top of the start page with the four sources, their progress and encouraging words.
-- **Settings** (Darstellung): show the elephant (default on), landscape Wiese/Wüste, grumpy mood allowed or capped at sad.
+- **Settings** (Darstellung): show the elephant (default on), grumpy mood allowed or capped at sad.
 
 ## Gentle Impulses
 
@@ -368,6 +368,10 @@ Calm audiovisual invitations that reach the senior even when the app is not open
 - **Breathing cards:** `AttentionPulse` lets the open game card, the open lists and the hint stack breathe very slowly (scale 1.0–1.02 over 2.6 s), only while `DashboardAppearance.ShowAttentionCues` – animations on, normal view, normal contrast.
 - **Sound with haptics:** `IGentleCueService` combines `IAppTonePlayer.PlaySoftChimeAsync` with `IGentleHapticsService` (Android `HapticFeedback` click that never throws; a no-op elsewhere). A check-in arriving while the app is open uses this cue instead of the trumpet; muted card tones still silence it.
 - **Settings (Einstellungen → Hinweise → Sanfte Impulse, fixed "Sehr klein"):** Tägliche Check-ins (on), Anzahl der Check-ins pro Tag (1–5, default 4, segmented row), Begrüßung beim Öffnen (Aus / Klang / Klang + Stimme, default Klang), Sanfte Vibration (on) and Ruhezeiten (20–8, 21–8 default, 22–7:30 Uhr), the three-option groups as segmented rows. The chosen quiet hours apply to every hint of the worker.
+
+### Landscape follows the mood
+
+The landscape behind the elephant is no longer a setting but follows the mood shown ([#79](https://github.com/frogsters/Erinnerfant/issues/79)): `TamagotchiLandscape.For(mood)` gives a green meadow with blossoms while the elephant is happy and a dry desert with dunes and cacti while it is sad or grumpy. `DashboardTamagotchiViewModel.Scene` derives from `Mood`, which already includes the demo mood (`IDemoMoodOverride`, [#73](https://github.com/frogsters/Erinnerfant/issues/73)), so switching the mood in the demo area changes the start page on the next visit and the preview elephant in the demo area at once; "Echtbetrieb" brings back the landscape of the real mood. The visitor animals belong to the landscape (birds and hedgehogs on the meadow, meerkats and fennecs in the desert). In the simple view and with high contrast the header stays plain as before (`DashboardAppearance.ShowTamagotchi`). The former setting "Landschaft des Erinnerfanten" and its stored key were removed.
 
 ## Start Tone
 

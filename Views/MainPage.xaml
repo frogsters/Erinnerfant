@@ -440,14 +440,10 @@
                     </Border>
 
                     <!-- Contact widgets as a list or a grid whose columns follow the text size (settings "Startseite"); a tap calls, a long press opens the menu. -->
-                    <BoxView Style="{StaticResource DashboardSectionDivider}"
-                             IsVisible="{Binding Contacts.IsAvailable}" />
                     <VerticalStackLayout x:Name="ContactsSection"
                                          Spacing="{DynamicResource SpacingXS}"
                                          IsVisible="{Binding Contacts.IsAvailable}">
-                        <Label Style="{StaticResource DashboardSectionTitleLabel}"
-                               SemanticProperties.HeadingLevel="Level2"
-                               Text="{x:Static strings:AppResources.DashboardContactsTitle}" />
+                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardContactsTitle}" />
                         <Label Style="{StaticResource ErrorLabel}"
                                Text="{Binding Contacts.ErrorMessage}"
                                IsVisible="{Binding Contacts.HasError}" />
@@ -524,14 +520,10 @@
                     </VerticalStackLayout>
 
                     <!-- Place widgets as a list or a grid of two (settings "Startseite"); a tap shows the place on the map. -->
-                    <BoxView Style="{StaticResource DashboardSectionDivider}"
-                             IsVisible="{Binding Places.IsAvailable}" />
                     <VerticalStackLayout x:Name="PlacesSection"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Places.IsAvailable}">
-                        <Label Style="{StaticResource DashboardSectionTitleLabel}"
-                               SemanticProperties.HeadingLevel="Level2"
-                               Text="{x:Static strings:AppResources.DashboardPlacesTitle}" />
+                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardPlacesTitle}" />
                         <Label Style="{StaticResource ErrorLabel}"
                                Text="{Binding Places.ErrorMessage}"
                                IsVisible="{Binding Places.HasError}" />
@@ -604,14 +596,10 @@
                     </VerticalStackLayout>
 
                     <!-- Open lists (issue #11): compact widgets with the first open entries; a tap opens the list in the overlay. -->
-                    <BoxView Style="{StaticResource DashboardSectionDivider}"
-                             IsVisible="{Binding Lists.IsAvailable}" />
                     <VerticalStackLayout x:Name="ListsSection"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Lists.IsAvailable}">
-                        <Label Style="{StaticResource DashboardSectionTitleLabel}"
-                               SemanticProperties.HeadingLevel="Level2"
-                               Text="{x:Static strings:AppResources.DashboardListsTitle}" />
+                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardListsTitle}" />
                         <Label Style="{StaticResource ErrorLabel}"
                                Text="{Binding Lists.ErrorMessage}"
                                IsVisible="{Binding Lists.HasError}" />
@@ -658,14 +646,10 @@
                         the button. While the kiosk mode is active the whole section stays hidden (issue #52). While no app is chosen
                         the section stays hidden, except for an unlocked admin, who gets a hint with a button to the choice.
                     -->
-                    <BoxView Style="{StaticResource DashboardSectionDivider}"
-                             IsVisible="{Binding Apps.IsSectionVisible}" />
                     <VerticalStackLayout x:Name="AppsSection"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Apps.IsSectionVisible}">
-                        <Label Style="{StaticResource DashboardSectionTitleLabel}"
-                               SemanticProperties.HeadingLevel="Level2"
-                               Text="{x:Static strings:AppResources.DashboardAppsTitle}" />
+                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppsTitle}" />
                         <Label Style="{StaticResource ErrorLabel}"
                                Text="{Binding Apps.ErrorMessage}"
                                IsVisible="{Binding Apps.HasError}" />
@@ -858,23 +842,16 @@
                    IsVisible="{Binding Apps.HasNotice}" />
             <ScrollView Grid.Row="3">
                 <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
-                    <BoxView Style="{StaticResource DashboardSectionDivider}"
-                             IsVisible="{Binding Apps.ShowRecentApps}" />
                     <VerticalStackLayout x:Name="AppDrawerRecent"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Apps.ShowRecentApps}">
-                        <Label Style="{StaticResource DashboardSectionTitleLabel}"
-                               SemanticProperties.HeadingLevel="Level2"
-                               Text="{x:Static strings:AppResources.DashboardAppsRecentTitle}" />
+                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppsRecentTitle}" />
                         <VerticalStackLayout x:Name="AppDrawerRecentGrid"
                                              Spacing="{DynamicResource SpacingSM}"
                                              BindableLayout.ItemsSource="{Binding Apps.RecentRows}"
                                              BindableLayout.ItemTemplate="{StaticResource AppRowTemplate}" />
                     </VerticalStackLayout>
-                    <BoxView Style="{StaticResource DashboardSectionDivider}" />
-                    <Label Style="{StaticResource DashboardSectionTitleLabel}"
-                           SemanticProperties.HeadingLevel="Level2"
-                           Text="{x:Static strings:AppResources.DashboardAppsAllApps}" />
+                    <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppsAllApps}" />
                     <Label Style="{StaticResource SecondaryLabel}"
                            Text="{x:Static strings:AppResources.DashboardAppsNoMatches}"
                            IsVisible="{Binding Apps.HasNoDrawerMatches}" />

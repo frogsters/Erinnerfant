@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             x:Class="Erinnerfant.Controls.SectionHeaderView"
+             x:Name="Root">
+
+    <!--
+        Calm section header of the start page and the app drawer: the accent line edge to edge, the title in the accent
+        color as a level 2 heading and an optional text action on the right, e.g. "Alle Apps".
+    -->
+    <ContentView.Content>
+        <VerticalStackLayout x:Name="HeaderLayout"
+                             x:DataType="controls:SectionHeaderView"
+                             BindingContext="{x:Reference Root}"
+                             Spacing="{DynamicResource SpacingM}">
+            <BoxView Style="{StaticResource DashboardSectionDivider}" />
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="{DynamicResource SpacingSM}">
+                <Label x:Name="TitleLabel"
+                       Style="{StaticResource DashboardSectionTitleLabel}"
+                       VerticalOptions="Center"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding Title}" />
+                <Button x:Name="ActionButton"
+                        Grid.Column="1"
+                        Style="{StaticResource DashboardTextButton}"
+                        VerticalOptions="Center"
+                        Text="{Binding ActionText}"
+                        Command="{Binding ActionCommand}"
+                        IsVisible="{Binding HasAction}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ContentView.Content>
+</ContentView>

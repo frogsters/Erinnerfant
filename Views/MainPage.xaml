@@ -438,7 +438,8 @@
                                              Grid.Row="{Binding SectionLayout.ContactsRow}"
                                              Spacing="{DynamicResource SpacingXS}"
                                              IsVisible="{Binding Contacts.IsAvailable}">
-                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardContactsTitle}" />
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardContactsTitle}"
+                                                ShowsDivider="{Binding SectionLayout.ContactsShowsDivider}" />
                             <Label Style="{StaticResource ErrorLabel}"
                                    Text="{Binding Contacts.ErrorMessage}"
                                    IsVisible="{Binding Contacts.HasError}" />
@@ -519,7 +520,8 @@
                                              Grid.Row="{Binding SectionLayout.PlacesRow}"
                                              Spacing="{DynamicResource SpacingSM}"
                                              IsVisible="{Binding Places.IsAvailable}">
-                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardPlacesTitle}" />
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardPlacesTitle}"
+                                                ShowsDivider="{Binding SectionLayout.PlacesShowsDivider}" />
                             <Label Style="{StaticResource ErrorLabel}"
                                    Text="{Binding Places.ErrorMessage}"
                                    IsVisible="{Binding Places.HasError}" />
@@ -596,7 +598,8 @@
                                              Grid.Row="{Binding SectionLayout.ListsRow}"
                                              Spacing="{DynamicResource SpacingSM}"
                                              IsVisible="{Binding Lists.IsAvailable}">
-                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardListsTitle}" />
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardListsTitle}"
+                                                ShowsDivider="{Binding SectionLayout.ListsShowsDivider}" />
                             <Label Style="{StaticResource ErrorLabel}"
                                    Text="{Binding Lists.ErrorMessage}"
                                    IsVisible="{Binding Lists.HasError}" />
@@ -647,7 +650,8 @@
                                              Grid.Row="{Binding SectionLayout.AppsRow}"
                                              Spacing="{DynamicResource SpacingSM}"
                                              IsVisible="{Binding Apps.IsSectionVisible}">
-                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppsTitle}" />
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppsTitle}"
+                                                ShowsDivider="{Binding SectionLayout.AppsShowsDivider}" />
                             <Label Style="{StaticResource ErrorLabel}"
                                    Text="{Binding Apps.ErrorMessage}"
                                    IsVisible="{Binding Apps.HasError}" />

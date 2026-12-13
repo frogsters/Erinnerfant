@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Settings;
 
 namespace Erinnerfant.ViewModels;
@@ -10,6 +11,7 @@ namespace Erinnerfant.ViewModels;
 public sealed partial class DashboardSectionLayoutViewModel : ObservableObject
 {
     private readonly IDashboardSectionOrderService _order;
+    private Func<DashboardSection, bool>? _isVisible;
 
     [ObservableProperty]
     private int contactsRow;
@@ -22,6 +24,18 @@ public sealed partial class DashboardSectionLayoutViewModel : ObservableObject
 
     [ObservableProperty]
     private int appsRow;
+
+    [ObservableProperty]
+    private bool contactsShowsDivider = true;
+
+    [ObservableProperty]
+    private bool placesShowsDivider = true;
+
+    [ObservableProperty]
+    private bool listsShowsDivider = true;
+
+    [ObservableProperty]
+    private bool appsShowsDivider = true;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardSectionLayoutViewModel"/> class.
@@ -42,10 +56,25 @@ public sealed partial class DashboardSectionLayoutViewModel : ObservableObject
         _ => throw new ArgumentOutOfRangeException(nameof(section), section, null)
     };
 
-    /// <summary>Reads the stored order again.</summary>
+    /// <summary>
+    /// Starts following which sections are shown, so the first visible one can leave out its line (issue #81).
+    /// </summary>
+    /// <param name="isVisible">Whether a section is shown.</param>
+    public void TrackVisibility(Func<DashboardSection, bool> isVisible)
+    {
+        _isVisible = isVisible;
+        Refresh();
+    }
+
+    /// <summary>Reads the stored order again and updates which section leaves out its line.</summary>
     public void Refresh()
     {
         var order = _order.Current;
+        var first = _isVisible is null ? null : DashboardSectionDividers.FirstVisible(order, _isVisible);
+        ContactsShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.Contacts, first);
+        PlacesShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.Places, first);
+        ListsShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.Lists, first);
+        AppsShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.Apps, first);
         ContactsRow = Row(order, DashboardSection.Contacts);
         PlacesRow = Row(order, DashboardSection.Places);
         ListsRow = Row(order, DashboardSection.Lists);

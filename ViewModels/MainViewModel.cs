@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
+using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Dashboard;
@@ -76,6 +77,11 @@ public partial class MainViewModel : ViewModelBase
         Appearance = appearance;
         TaskBar = taskBar;
         SectionLayout = sectionLayout;
+        SectionLayout.TrackVisibility(IsSectionVisible);
+        foreach (var section in new ObservableObject[] { contacts, places, lists, apps })
+        {
+            section.PropertyChanged += (_, _) => SectionLayout.Refresh();
+        }
         Contacts = contacts;
         Places = places;
         Lists = lists;
@@ -120,6 +126,15 @@ public partial class MainViewModel : ViewModelBase
         };
         UpdateTamagotchiLayout();
     }
+
+    private bool IsSectionVisible(DashboardSection section) => section switch
+    {
+        DashboardSection.Contacts => Contacts.IsAvailable,
+        DashboardSection.Places => Places.IsAvailable,
+        DashboardSection.Lists => Lists.IsAvailable,
+        DashboardSection.Apps => Apps.IsSectionVisible,
+        _ => false
+    };
 
     /// <summary>Gets the one action sheet of the start page, shared by contacts, places and lists (issue #64).</summary>
     public WidgetActionMenuViewModel Menus => _menus;

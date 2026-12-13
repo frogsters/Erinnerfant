@@ -14,7 +14,9 @@
                              x:DataType="controls:SectionHeaderView"
                              BindingContext="{x:Reference Root}"
                              Spacing="{DynamicResource SpacingXS}">
-            <BoxView Style="{StaticResource DashboardSectionDivider}" />
+            <!-- Invisible, not collapsed, when hidden: the line of the first section is left out (issue #81), its room stays. -->
+            <BoxView Style="{StaticResource DashboardSectionDivider}"
+                     Opacity="{Binding DividerOpacity}" />
             <Grid ColumnDefinitions="*,Auto"
                   ColumnSpacing="{DynamicResource SpacingSM}">
                 <Label x:Name="TitleLabel"

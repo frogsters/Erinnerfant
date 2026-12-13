@@ -1697,6 +1697,18 @@
   <data name="PlayerPickerHint" xml:space="preserve">
     <value>Tippe auf das passende Bild. Spiele von Gästen werden nicht gewertet.</value>
   </data>
+  <data name="PlayerLevelTitle" xml:space="preserve">
+    <value>Welche Stufe möchtest du spielen?</value>
+  </data>
+  <data name="PlayerLevelRecommendedFormat" xml:space="preserve">
+    <value>Empfohlen: Stufe {0}</value>
+  </data>
+  <data name="PlayerLevelDecreaseDescription" xml:space="preserve">
+    <value>Niedrigere Stufe</value>
+  </data>
+  <data name="PlayerLevelIncreaseDescription" xml:space="preserve">
+    <value>Höhere Stufe</value>
+  </data>
   <data name="PlayerMainUserHint" xml:space="preserve">
     <value>Wird gewertet</value>
   </data>

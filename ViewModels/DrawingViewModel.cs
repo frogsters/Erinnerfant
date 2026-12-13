@@ -136,7 +136,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         _dispatcher = dispatcher;
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
-        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
+        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.Drawing, ct), logger);
         Sketch.StrokeCompleted += OnStrokeCompleted;
     }
 
@@ -219,7 +219,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         _isLoaded = true;
         BackgroundFile = await _images.GetArtFileAsync(GameArt.DrawingStudioBackground);
         Stage = DrawingStage.ChoosingPlayer;
-        await PlayerPicker.ShowAsync(canCancel: false);
+        await PlayerPicker.ShowAsync(canCancel: false, offerLevel: _requestedLevel is null);
     });
 
     /// <summary>Starts the round after the briefing: with the look at the template on memory levels, else with drawing.</summary>
@@ -391,7 +391,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         PlayerBar.Player = player;
         if (_round is null || _roundPlayer is null)
         {
-            await StartNewRoundAsync(player, _requestedLevel);
+            await StartNewRoundAsync(player, PlayerPicker.ChosenLevel ?? _requestedLevel);
             return;
         }
 

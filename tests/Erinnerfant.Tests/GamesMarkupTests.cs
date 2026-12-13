@@ -207,6 +207,37 @@ public class GamesMarkupTests
     }
 
     [Fact]
+    public void PlayerPicker_OffersTheLevelAsLargeStepperAboveThePlayerTiles()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls", "PlayerPickerView.xaml")).Root!;
+        var stack = Assert.Single(root.Descendants(), e => e.Name.LocalName == "VerticalStackLayout" && (string?)e.Attribute("Style") == "{StaticResource PageLayout}");
+        var children = stack.Elements().ToList();
+        var selector = Assert.Single(children, e => (string?)e.Attribute(X + "Name") == "LevelSelector");
+        var buttons = selector.Descendants().Where(e => e.Name.LocalName == "Button").ToList();
+
+        Assert.Equal("{Binding IsLevelSelectorVisible}", (string?)selector.Attribute("IsVisible"));
+        Assert.True(children.IndexOf(selector) < children.FindIndex(e => (string?)e.Attribute(X + "Name") == "PlayerTiles"));
+        Assert.Equal(["{Binding DecreaseLevelCommand}", "{Binding IncreaseLevelCommand}"], buttons.Select(b => (string?)b.Attribute("Command")));
+        Assert.All(buttons, b => Assert.Equal("{StaticResource LevelStepperButton}", (string?)b.Attribute("Style")));
+        Assert.All(buttons, b => Assert.False(string.IsNullOrEmpty((string?)b.Attribute("SemanticProperties.Description"))));
+        Assert.Contains(selector.Descendants(), e => (string?)e.Attribute("Text") == "{Binding SelectedLevelText}");
+        Assert.Contains(selector.Descendants(), e => (string?)e.Attribute("Text") == "{Binding RecommendedLevelText}");
+    }
+
+    [Fact]
+    public void LevelStepperButton_IsAtLeastAsLargeAsTheMinimumTouchTarget()
+    {
+        var setters = XamlStyles.Find("LevelStepperButton").Elements()
+            .ToDictionary(e => (string)e.Attribute("Property")!, e => (string?)e.Attribute("Value"));
+
+        Assert.Equal("{StaticResource StepperButtonSize}", setters["MinimumHeightRequest"]);
+        Assert.Equal("{StaticResource StepperButtonSize}", setters["MinimumWidthRequest"]);
+        var size = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Root!.Elements()
+            .Single(e => e.Name.LocalName == "Double" && (string?)e.Attribute(X + "Key") == "StepperButtonSize");
+        Assert.True(double.Parse(size.Value, System.Globalization.CultureInfo.InvariantCulture) >= 56);
+    }
+
+    [Fact]
     public void GamesPage_PutsSurpriseMeAcrossBothColumnsAboveTheGameTiles()
     {
         var page = Assert.Single(Content("GamesPage.xaml").Descendants(), e => e.Name.LocalName == "VerticalStackLayout" && (string?)e.Attribute("Style") == "{StaticResource PageLayout}");

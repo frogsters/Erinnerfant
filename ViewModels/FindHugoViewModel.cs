@@ -152,7 +152,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         _dispatcher = dispatcher;
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
-        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
+        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.FindHugo, ct), logger);
     }
 
     /// <summary>Gets the persistent player bar.</summary>
@@ -250,7 +250,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         _isLoaded = true;
         BackgroundFile = await _images.GetArtFileAsync(GameArt.WoodTableBackground);
         Stage = FindHugoStage.ChoosingPlayer;
-        await PlayerPicker.ShowAsync(canCancel: false);
+        await PlayerPicker.ShowAsync(canCancel: false, offerLevel: _requestedLevel is null && await _sessions.GetAsync(QuizType.FindHugo) is null);
     });
 
     /// <summary>Lays the cards on the table after the briefing: face up to memorize, or face down to continue a search.</summary>
@@ -515,7 +515,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
             await _sessions.DeleteAsync(kept.Id);
         }
 
-        await StartNewRoundAsync(player, _requestedLevel);
+        await StartNewRoundAsync(player, PlayerPicker.ChosenLevel ?? _requestedLevel);
     }
 
     private async Task StartNewRoundAsync(ActivePlayer player, int? level)

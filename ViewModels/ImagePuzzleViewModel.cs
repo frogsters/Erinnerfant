@@ -160,7 +160,7 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
         _dispatcher = dispatcher;
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
-        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
+        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.ImagePuzzle, ct), logger);
     }
 
     /// <summary>Gets the persistent player bar.</summary>
@@ -272,7 +272,7 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
         _isLoaded = true;
         BackgroundFile = await _images.GetArtFileAsync(GameArt.WoodTableBackground);
         Stage = PuzzleStage.ChoosingPlayer;
-        await PlayerPicker.ShowAsync(canCancel: false);
+        await PlayerPicker.ShowAsync(canCancel: false, offerLevel: _requestedLevel is null && await _sessions.GetAsync(QuizType.ImagePuzzle) is null);
     });
 
     /// <summary>Starts playing after the briefing.</summary>
@@ -536,7 +536,7 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
             await _sessions.DeleteAsync(kept.Id);
         }
 
-        await StartNewRoundAsync(player, _requestedLevel);
+        await StartNewRoundAsync(player, PlayerPicker.ChosenLevel ?? _requestedLevel);
     }
 
     private async Task StartNewRoundAsync(ActivePlayer player, int? level)

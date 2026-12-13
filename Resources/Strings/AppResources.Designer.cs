@@ -5024,6 +5024,42 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Welche Stufe möchtest du spielen?.
+        /// </summary>
+        public static string PlayerLevelTitle {
+            get {
+                return ResourceManager.GetString("PlayerLevelTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Empfohlen: Stufe {0}.
+        /// </summary>
+        public static string PlayerLevelRecommendedFormat {
+            get {
+                return ResourceManager.GetString("PlayerLevelRecommendedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Niedrigere Stufe.
+        /// </summary>
+        public static string PlayerLevelDecreaseDescription {
+            get {
+                return ResourceManager.GetString("PlayerLevelDecreaseDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Höhere Stufe.
+        /// </summary>
+        public static string PlayerLevelIncreaseDescription {
+            get {
+                return ResourceManager.GetString("PlayerLevelIncreaseDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Wird gewertet.
         /// </summary>
         public static string PlayerMainUserHint {

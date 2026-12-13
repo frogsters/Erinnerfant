@@ -141,7 +141,7 @@ public sealed partial class SimonSaysViewModel : ViewModelBase, IDisposable
         _timeProvider = timeProvider;
         Pads = new ReadOnlyCollection<SimonSaysPadViewModel>(SimonSaysRound.Pads.Select(p => new SimonSaysPadViewModel(p)).ToList());
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
-        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
+        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.SimonSays, ct), logger);
     }
 
     /// <summary>Gets the persistent player bar.</summary>
@@ -237,7 +237,7 @@ public sealed partial class SimonSaysViewModel : ViewModelBase, IDisposable
         _isLoaded = true;
         BackgroundFile = await _images.GetArtFileAsync(GameArt.MusicGardenBackground);
         Stage = SimonSaysStage.ChoosingPlayer;
-        await PlayerPicker.ShowAsync(canCancel: false);
+        await PlayerPicker.ShowAsync(canCancel: false, offerLevel: _requestedLevel is null);
     });
 
     /// <summary>Starts the round after the briefing with the first sequence.</summary>
@@ -414,7 +414,7 @@ public sealed partial class SimonSaysViewModel : ViewModelBase, IDisposable
         PlayerBar.Player = player;
         if (_round is null || _roundPlayer is null)
         {
-            await StartNewRoundAsync(player, _requestedLevel);
+            await StartNewRoundAsync(player, PlayerPicker.ChosenLevel ?? _requestedLevel);
             return;
         }
 

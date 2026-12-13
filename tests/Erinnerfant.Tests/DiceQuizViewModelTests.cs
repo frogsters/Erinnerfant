@@ -30,9 +30,9 @@ public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
 
     public ValueTask DisposeAsync() => _db.DisposeAsync();
 
-    private DiceQuizViewModel CreateViewModel(IAudioClipPlayer? audio = null, IGameImageStore? images = null) => new(
+    private DiceQuizViewModel CreateViewModel(IAudioClipPlayer? audio = null, IGameImageStore? images = null, IAdaptiveEngine? adaptive = null) => new(
         _engine,
-        new AdaptiveStub(),
+        adaptive ?? new AdaptiveStub(),
         new ScoringStub(),
         _db.GameSessions,
         new PlayerStub(),
@@ -254,10 +254,41 @@ public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
         Assert.True(vm.IsFinished);
     }
 
-    private sealed class AdaptiveStub : IAdaptiveEngine
+    [Fact]
+    public async Task TheWerSpieltScreen_OffersTheRecommendedLevelAndStartsTheRoundOnTheChosenOne()
+    {
+        var vm = CreateViewModel(adaptive: new AdaptiveStub(level: 2, maxSelectableLevel: 5));
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        var picker = vm.PlayerPicker;
+        Assert.True(picker.IsLevelSelectorVisible);
+        Assert.Equal(2, picker.SelectedLevel);
+        Assert.Equal("Empfohlen: Stufe 2", picker.RecommendedLevelText);
+        picker.IncreaseLevelCommand.Execute(null);
+        await picker.ChooseMainUserCommand.ExecuteAsync(null);
+
+        Assert.Equal("Stufe 3", vm.LevelText);
+    }
+
+    [Fact]
+    public async Task ASwitchInTheMiddleOfTheGame_ShowsNoLevelChoice()
+    {
+        var vm = CreateViewModel(adaptive: new AdaptiveStub(level: 2, maxSelectableLevel: 5));
+        await vm.LoadCommand.ExecuteAsync(null);
+        await vm.PlayerPicker.ChooseMainUserCommand.ExecuteAsync(null);
+
+        await vm.PlayerBar.SwitchCommand.ExecuteAsync(null);
+
+        Assert.True(vm.PlayerPicker.IsVisible);
+        Assert.False(vm.PlayerPicker.IsLevelSelectorVisible);
+        Assert.Null(vm.PlayerPicker.ChosenLevel);
+    }
+
+    private sealed class AdaptiveStub(int level = 1, int maxSelectableLevel = 1) : IAdaptiveEngine
     {
         public Task<QuizRecommendation> RecommendAsync(QuizType quizType, CancellationToken cancellationToken = default) =>
-            Task.FromResult(new QuizRecommendation(quizType, 1, 1, false, default));
+            Task.FromResult(new QuizRecommendation(quizType, level, maxSelectableLevel, false, default));
 
         public Task<IReadOnlyDictionary<CognitiveDimension, double>> GetDimensionScoresAsync(CancellationToken cancellationToken = default) =>
             Task.FromResult<IReadOnlyDictionary<CognitiveDimension, double>>(new Dictionary<CognitiveDimension, double>());

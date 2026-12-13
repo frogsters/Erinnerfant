@@ -328,6 +328,37 @@ public sealed class DrawingViewModelTests : IAsyncDisposable
         await vm.FinishCommand.ExecuteAsync(null);
     }
 
+    [Fact]
+    public async Task TheWerSpieltScreen_OffersTheRecommendedLevelAndStartsTheRoundOnTheChosenOne()
+    {
+        var vm = CreateViewModel();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        var picker = vm.PlayerPicker;
+        Assert.True(picker.IsLevelSelectorVisible);
+        Assert.Equal(1, picker.SelectedLevel);
+        Assert.Equal("Empfohlen: Stufe 1", picker.RecommendedLevelText);
+        picker.IncreaseLevelCommand.Execute(null);
+        picker.IncreaseLevelCommand.Execute(null);
+        await picker.ChooseMainUserCommand.ExecuteAsync(null);
+
+        Assert.Equal("Stufe 3", vm.LevelText);
+    }
+
+    [Fact]
+    public async Task ASwitchInTheMiddleOfTheGame_ShowsNoLevelChoice()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+
+        await vm.PlayerBar.SwitchCommand.ExecuteAsync(null);
+
+        Assert.True(vm.PlayerPicker.IsVisible);
+        Assert.False(vm.PlayerPicker.IsLevelSelectorVisible);
+        Assert.Null(vm.PlayerPicker.ChosenLevel);
+    }
+
     private static async Task StartAsMainUserAsync(DrawingViewModel vm)
     {
         await vm.LoadCommand.ExecuteAsync(null);

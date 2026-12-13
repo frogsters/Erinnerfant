@@ -159,7 +159,7 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
         _dispatcher = dispatcher;
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
-        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
+        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.ReactionTest, ct), logger);
     }
 
     /// <summary>Gets the persistent player bar.</summary>
@@ -254,7 +254,7 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
         BackgroundFile = await _images.GetArtFileAsync(GameArt.MeadowBackground);
         _toneFile = await GetToneFileAsync();
         Stage = ReactionTestStage.ChoosingPlayer;
-        await PlayerPicker.ShowAsync(canCancel: false);
+        await PlayerPicker.ShowAsync(canCancel: false, offerLevel: _requestedLevel is null);
     });
 
     /// <summary>Starts the round after the briefing with the wait of the first trial.</summary>
@@ -438,7 +438,7 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
         PlayerBar.Player = player;
         if (_round is null || _roundPlayer is null)
         {
-            await StartNewRoundAsync(player, _requestedLevel);
+            await StartNewRoundAsync(player, PlayerPicker.ChosenLevel ?? _requestedLevel);
             return;
         }
 

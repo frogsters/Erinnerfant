@@ -446,6 +446,70 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
         Assert.Equal(2, _navigation.BackCount);
     }
 
+    [Fact]
+    public async Task TheWerSpieltScreen_OffersTheRecommendedLevelAndStartsTheRoundOnTheChosenOne()
+    {
+        var vm = CreateViewModel();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        var picker = vm.PlayerPicker;
+        Assert.True(picker.IsLevelSelectorVisible);
+        Assert.Equal(1, picker.SelectedLevel);
+        Assert.Equal("Empfohlen: Stufe 1", picker.RecommendedLevelText);
+        picker.IncreaseLevelCommand.Execute(null);
+        picker.IncreaseLevelCommand.Execute(null);
+        await picker.ChooseMainUserCommand.ExecuteAsync(null);
+
+        Assert.Equal("Stufe 3", vm.LevelText);
+    }
+
+    [Fact]
+    public async Task ASwitchInTheMiddleOfTheGame_ShowsNoLevelChoice()
+    {
+        var vm = CreateViewModel();
+        await StartAsMainUserAsync(vm);
+
+        await vm.PlayerBar.SwitchCommand.ExecuteAsync(null);
+
+        Assert.True(vm.PlayerPicker.IsVisible);
+        Assert.False(vm.PlayerPicker.IsLevelSelectorVisible);
+        Assert.Null(vm.PlayerPicker.ChosenLevel);
+    }
+
+    [Fact]
+    public async Task AKeptGame_IsContinuedWithoutALevelChoice()
+    {
+        var first = CreateViewModel();
+        await StartAsMainUserAsync(first);
+        var keptId = (await _db.GameSessions.GetAsync(QuizType.ImagePuzzle))?.Id;
+        Assert.NotNull(keptId);
+
+        var vm = CreateViewModel();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.PlayerPicker.IsVisible);
+        Assert.False(vm.PlayerPicker.IsLevelSelectorVisible);
+        await vm.PlayerPicker.ChooseMainUserCommand.ExecuteAsync(null);
+        Assert.Equal(keptId, (await _db.GameSessions.GetAsync(QuizType.ImagePuzzle))?.Id);
+        Assert.Equal(PuzzleStage.Briefing, vm.Stage);
+    }
+
+    [Fact]
+    public async Task AGuest_StartsOnTheChosenLevelWithoutWritingTheMainUsersScores()
+    {
+        var vm = CreateViewModel();
+        await vm.LoadCommand.ExecuteAsync(null);
+        vm.PlayerPicker.IncreaseLevelCommand.Execute(null);
+
+        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+
+        Assert.Equal("Stufe 2", vm.LevelText);
+        Assert.Equal("Gast", vm.PlayerBar.Name);
+        Assert.Empty(await _db.Scores.GetScoresAsync(DateTime.MinValue, includeExcluded: true));
+        Assert.Empty(await _db.Scores.GetAbortsAsync(DateTime.MinValue, includeExcluded: true));
+    }
+
     private static async Task StartAsMainUserAsync(ImagePuzzleViewModel vm)
     {
         await vm.LoadCommand.ExecuteAsync(null);

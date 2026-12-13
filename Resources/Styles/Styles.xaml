@@ -22,6 +22,7 @@
     <x:Double x:Key="GameButtonMinHeight">48</x:Double>
     <x:Double x:Key="EmergencyButtonMinHeight">72</x:Double>
     <x:Double x:Key="SettingsTileMinHeight">96</x:Double>
+    <x:Double x:Key="StepperButtonSize">64</x:Double>
     <x:Double x:Key="InputMinHeight">52</x:Double>
     <x:Double x:Key="CardCornerRadius">20</x:Double>
     <x:Double x:Key="CheckMarkSize">44</x:Double>
@@ -286,6 +287,16 @@
         <Setter Property="MinimumWidthRequest" Value="{StaticResource ButtonMinHeight}" />
         <Setter Property="Padding" Value="8" />
         <Setter Property="CornerRadius" Value="28" />
+    </Style>
+
+    <!-- Large round "-" / "+" button of a level stepper; needs SemanticProperties.Description. -->
+    <Style x:Key="LevelStepperButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource StepperButtonSize}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource StepperButtonSize}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="32" />
+        <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
     <!-- Semi-transparent edge arrow of a widget with horizontal navigation, shown only while it is used. -->

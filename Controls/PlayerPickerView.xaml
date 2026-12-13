@@ -23,6 +23,38 @@
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.PlayerPickerHint}" />
 
+            <!-- Level of the round (issue #56): the recommended level is preselected; only shown when a game with levels starts. -->
+            <Border x:Name="LevelSelector"
+                    Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding IsLevelSelectorVisible}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.PlayerLevelTitle}"
+                           HorizontalTextAlignment="Center"
+                           SemanticProperties.HeadingLevel="Level2" />
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Button Style="{StaticResource LevelStepperButton}"
+                                Text="&#x2212;"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PlayerLevelDecreaseDescription}"
+                                Command="{Binding DecreaseLevelCommand}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource SubheadlineLabel}"
+                               Text="{Binding SelectedLevelText}"
+                               HorizontalTextAlignment="Center"
+                               VerticalOptions="Center" />
+                        <Button Grid.Column="2"
+                                Style="{StaticResource LevelStepperButton}"
+                                Text="+"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PlayerLevelIncreaseDescription}"
+                                Command="{Binding IncreaseLevelCommand}" />
+                    </Grid>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{Binding RecommendedLevelText}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Two compact player tiles side by side: photo or initials, the name and whether the round counts. -->
             <Grid x:Name="PlayerTiles"
                   Style="{StaticResource TwoColumnTileGrid}">

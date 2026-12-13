@@ -145,7 +145,7 @@ public sealed partial class StroopViewModel : ViewModelBase, IDisposable
         _dispatcher = dispatcher;
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
-        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
+        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.Stroop, ct), logger);
     }
 
     /// <summary>Gets the persistent player bar.</summary>
@@ -234,7 +234,7 @@ public sealed partial class StroopViewModel : ViewModelBase, IDisposable
         _isLoaded = true;
         BackgroundFile = await _images.GetArtFileAsync(GameArt.RacetrackBackground);
         Stage = StroopStage.ChoosingPlayer;
-        await PlayerPicker.ShowAsync(canCancel: false);
+        await PlayerPicker.ShowAsync(canCancel: false, offerLevel: _requestedLevel is null);
     });
 
     /// <summary>Starts the round after the briefing with the starting lights of the first task.</summary>
@@ -391,7 +391,7 @@ public sealed partial class StroopViewModel : ViewModelBase, IDisposable
         PlayerBar.Player = player;
         if (_round is null || _roundPlayer is null)
         {
-            await StartNewRoundAsync(player, _requestedLevel);
+            await StartNewRoundAsync(player, PlayerPicker.ChosenLevel ?? _requestedLevel);
             return;
         }
 

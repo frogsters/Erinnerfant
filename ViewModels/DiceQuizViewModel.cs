@@ -187,7 +187,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         _timeProvider = timeProvider;
         Voice = voice;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
-        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync);
+        PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.DiceQuiz, ct), logger);
     }
 
     /// <summary>Gets the player bar.</summary>
@@ -336,7 +336,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         _isLoaded = true;
         BackgroundFile = await _images.GetArtFileAsync(GameArt.WoodTableBackground);
         Stage = DiceQuizStage.ChoosingPlayer;
-        await PlayerPicker.ShowAsync(canCancel: false);
+        await PlayerPicker.ShowAsync(canCancel: false, offerLevel: _requestedLevel is null && await _sessions.GetAsync(QuizType.DiceQuiz) is null);
     });
 
     [RelayCommand]
@@ -649,7 +649,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
             await _sessions.DeleteAsync(kept.Id);
         }
 
-        await StartNewRoundAsync(player, _requestedLevel);
+        await StartNewRoundAsync(player, PlayerPicker.ChosenLevel ?? _requestedLevel);
     }
 
     private async Task StartNewRoundAsync(ActivePlayer player, int? level)

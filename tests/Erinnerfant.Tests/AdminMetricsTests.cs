@@ -163,6 +163,11 @@ public class AdminMetricsTests
 
         public IReadOnlyList<GameRelativePerformance> Relative { get; init; } = [];
 
+        public AgeComparisonReport Ages { get; set; } = AgeComparisonReport.Summarize([]);
+
+        public Task<AgeComparisonReport> GetAgeComparisonAsync(MetricRange range, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Ages);
+
         public Task<IReadOnlyList<GameRelativePerformance>> GetRelativePerformanceAsync(MetricRange range, CancellationToken cancellationToken = default) =>
             Task.FromResult(Relative);
     }

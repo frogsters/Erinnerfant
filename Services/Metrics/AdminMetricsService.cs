@@ -109,6 +109,16 @@ public sealed class AdminMetricsService : IAdminMetricsService
         return GameRelativePerformance.Summarize(scores);
     }
 
+    /// <inheritdoc />
+    public async Task<AgeComparisonReport> GetAgeComparisonAsync(MetricRange range, CancellationToken cancellationToken = default)
+    {
+        var today = DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime);
+        var start = MetricAggregator.CreateBuckets(range, today)[0].Start.ToDateTime(TimeOnly.MinValue);
+        var startUtc = TimeZoneInfo.ConvertTimeToUtc(start, _timeProvider.LocalTimeZone);
+        var scores = await _scores.GetScoresAsync(startUtc).ConfigureAwait(false);
+        return AgeComparisonReport.Summarize(scores.Where(s => s.SourceType == ScoreSourceType.Quiz));
+    }
+
     private static DateOnly LocalDay(DateTime utc, TimeZoneInfo zone) =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), zone));
 

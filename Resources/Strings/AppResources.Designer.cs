@@ -13528,5 +13528,104 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Vergleich mit der Altersgruppe.
+        /// </summary>
+        public static string AdminAgeTitle {
+            get {
+                return ResourceManager.GetString("AdminAgeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Score, Genauigkeit und Zeit des Hauptnutzers im Zeitraum, verglichen mit der Altersgruppe zur Zeit der Runde. Die Erwartungswerte sind vorläufige Schätzungen ohne Quelle und keine geprüften Normwerte. Runden ohne bekanntes Alter zählen nicht mit..
+        /// </summary>
+        public static string AdminAgeHint {
+            get {
+                return ResourceManager.GetString("AdminAgeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Runden mit bekanntem Alter im Zeitraum..
+        /// </summary>
+        public static string AdminAgeEmpty {
+            get {
+                return ResourceManager.GetString("AdminAgeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Score: Ø {0} · erwartet (Schätzung) {1}–{2} · {3}.
+        /// </summary>
+        public static string AdminAgeScoreFormat {
+            get {
+                return ResourceManager.GetString("AdminAgeScoreFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Genauigkeit: Ø {0} % · erwartet (Schätzung) {1}–{2} % · {3}.
+        /// </summary>
+        public static string AdminAgeAccuracyFormat {
+            get {
+                return ResourceManager.GetString("AdminAgeAccuracyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeit, Vielfaches der Referenzzeit: Ø {0} · erwartet (Schätzung) {1}–{2} · {3}.
+        /// </summary>
+        public static string AdminAgeTimeFormat {
+            get {
+                return ResourceManager.GetString("AdminAgeTimeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to unter dem Vergleichsbereich.
+        /// </summary>
+        public static string AdminAgeBelowBand {
+            get {
+                return ResourceManager.GetString("AdminAgeBelowBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to im Vergleichsbereich.
+        /// </summary>
+        public static string AdminAgeInsideBand {
+            get {
+                return ResourceManager.GetString("AdminAgeInsideBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to über dem Vergleichsbereich.
+        /// </summary>
+        public static string AdminAgeAboveBand {
+            get {
+                return ResourceManager.GetString("AdminAgeAboveBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to schneller als erwartet.
+        /// </summary>
+        public static string AdminAgeFasterThanBand {
+            get {
+                return ResourceManager.GetString("AdminAgeFasterThanBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to langsamer als erwartet.
+        /// </summary>
+        public static string AdminAgeSlowerThanBand {
+            get {
+                return ResourceManager.GetString("AdminAgeSlowerThanBand", resourceCulture);
+            }
+        }
+        
     }
 }

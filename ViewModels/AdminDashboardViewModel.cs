@@ -34,6 +34,11 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
     [NotifyPropertyChangedFor(nameof(HasRelativePerformance), nameof(IsRelativePerformanceEmpty))]
     private IReadOnlyList<AdminRelativePerformanceItemViewModel> relativePerformance = [];
 
+    /// <summary>The comparison with the expected values of the age groups (issue #94); games section only.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(AgeGroups), nameof(HasAgeData), nameof(IsAgeDataEmpty))]
+    private AgeComparisonReport? ages;
+
     [ObservableProperty]
     private ChoiceGroupViewModel dimensionGroup = new(string.Empty, AllDimensions, [], _ => { });
 
@@ -307,6 +312,22 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
             GetRangeTitle(_range),
             Format(SeriesOf(Metric).Points.Where(p => p.HasValue).Select(p => p.Value).DefaultIfEmpty(0).Max()),
             Format(SeriesOf(Metric).Average));
+    /// <summary>Gets one entry per age group with rounds: score, accuracy and time next to the provisional expected ranges.</summary>
+    public IReadOnlyList<AdminDashboardAgeGroupItem> AgeGroups => Ages?.Groups.Select(g => new AdminDashboardAgeGroupItem(
+        AgeGroupPresentation.GetTitle(g.Band.Group),
+        new[]
+        {
+            g.Score is { } score ? AgeLine(AppResources.AdminAgeScoreFormat, score, false) : null,
+            g.Accuracy is { } accuracy ? AgeLine(AppResources.AdminAgeAccuracyFormat, accuracy, false) : null,
+            g.Time is { } time ? AgeLine(AppResources.AdminAgeTimeFormat, time, true) : null
+        }.OfType<string>().ToList())).ToList() ?? [];
+
+    /// <summary>Gets a value indicating whether any round with a known age is compared.</summary>
+    public bool HasAgeData => Ages?.HasData == true;
+
+    /// <summary>Gets a value indicating whether the comparison is loaded but has no round with a known age.</summary>
+    public bool IsAgeDataEmpty => Ages is not null && !Ages.HasData;
+
     /// <summary>Gets a value indicating whether at least one game's relative values are shown.</summary>
     public bool HasRelativePerformance => ShowsRelativePerformance && RelativePerformance.Count > 0;
 
@@ -376,6 +397,19 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         _ => AppResources.MetricBucketMonth
     };
 
+    private static string AgeLine(string format, AgeValueComparison value, bool lowerIsBetter) => string.Format(
+        CultureInfo.CurrentCulture,
+        format,
+        Format(value.Actual),
+        Format(value.Expected.Low),
+        Format(value.Expected.High),
+        value.Position switch
+        {
+            < 0 => lowerIsBetter ? AppResources.AdminAgeFasterThanBand : AppResources.AdminAgeBelowBand,
+            > 0 => lowerIsBetter ? AppResources.AdminAgeSlowerThanBand : AppResources.AdminAgeAboveBand,
+            _ => AppResources.AdminAgeInsideBand
+        });
+
     private static string Format(double value) => value.ToString(Math.Abs(value % 1) < 0.05 ? "0" : "0.0", CultureInfo.CurrentCulture);
 
     /// <summary>Reads the curves of the chosen period.</summary>
@@ -386,6 +420,10 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         RebuildDimensionGroup();
         var relative = await _metrics.GetRelativePerformanceAsync(_range);
         RelativePerformance = relative.Select(p => new AdminRelativePerformanceItemViewModel(p)).ToList();
+        if (ShowsRelativePerformance)
+        {
+            Ages = await _metrics.GetAgeComparisonAsync(_range);
+        }
     });
 
     /// <summary>Offers the dimensions the report has curves for; a dimension that is no longer played resets the choice to all.</summary>

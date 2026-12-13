@@ -80,6 +80,39 @@
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.AdminDashboardHint}" />
 
+            <!-- The main user's score, accuracy and time next to the provisional expected values of the age group (issue #94). -->
+            <VerticalStackLayout x:Name="AgeSection"
+                                 IsVisible="{Binding ShowsRelativePerformance}"
+                                 Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.AdminAgeTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.AdminAgeHint}" />
+                <Label Text="{x:Static strings:AppResources.AdminAgeEmpty}"
+                       IsVisible="{Binding IsAgeDataEmpty}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding AgeGroups}"
+                                     IsVisible="{Binding HasAgeData}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AdminDashboardAgeGroupItem">
+                            <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                                <Label FontAttributes="Bold"
+                                       Text="{Binding Title}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Lines}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   Text="{Binding .}" />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
             <!-- The games' mean values relative to the reference values of the levels played (issue #57). -->
             <VerticalStackLayout x:Name="RelativePerformanceSection"
                                  IsVisible="{Binding ShowsRelativePerformance}"

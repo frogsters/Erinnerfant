@@ -58,12 +58,13 @@ public class AdminDashboardMarkupTests
     [Fact]
     public void TheAgeDistributionOfTheRounds_IsNotShownAnymore()
     {
-        // Issue #94: the rounds per age group are not needed, only the main user is rated.
+        // Issue #94: the rounds per age group are not shown, only the comparison with the expectation of the age group.
         var markup = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath(Page));
 
-        Assert.DoesNotContain("AgeGroups", markup, StringComparison.Ordinal);
-        Assert.DoesNotContain("AgeSection", markup, StringComparison.Ordinal);
-        Assert.DoesNotContain(typeof(Erinnerfant.Services.Metrics.IAdminMetricsService).GetMethods(), m => m.Name.Contains("Age", StringComparison.Ordinal));
+        Assert.DoesNotContain("Distribution", markup, StringComparison.Ordinal);
+        Assert.DoesNotContain("Unknown", markup, StringComparison.Ordinal);
+        Assert.DoesNotContain(typeof(Erinnerfant.Services.Metrics.IAdminMetricsService).GetMethods(), m => m.Name.Contains("Distribution", StringComparison.Ordinal));
+        Assert.DoesNotContain(typeof(Erinnerfant.ViewModels.AdminDashboardAgeGroupItem).GetProperties(), p => p.Name.Contains("Count", StringComparison.Ordinal) || p.Name.Contains("Rounds", StringComparison.Ordinal));
     }
 
     [Fact]

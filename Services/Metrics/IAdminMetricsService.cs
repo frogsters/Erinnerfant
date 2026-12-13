@@ -13,4 +13,9 @@ public interface IAdminMetricsService
     /// <param name="range">The period.</param>
     /// <param name="cancellationToken">Token to cancel the operation.</param>
     Task<IReadOnlyList<GameRelativePerformance>> GetRelativePerformanceAsync(MetricRange range, CancellationToken cancellationToken = default);
+
+    /// <summary>Compares the rounds of a period with the provisional expected values of the age groups (issue #94).</summary>
+    /// <param name="range">The period.</param>
+    /// <param name="cancellationToken">Token to cancel the operation.</param>
+    Task<AgeComparisonReport> GetAgeComparisonAsync(MetricRange range, CancellationToken cancellationToken = default);
 }

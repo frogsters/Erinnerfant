@@ -4532,4 +4532,37 @@
   <data name="MetricChipUnavailableHint" xml:space="preserve">
     <value>nicht wählbar, höchstens zwei Einheiten</value>
   </data>
+  <data name="AdminAgeTitle" xml:space="preserve">
+    <value>Vergleich mit der Altersgruppe</value>
+  </data>
+  <data name="AdminAgeHint" xml:space="preserve">
+    <value>Score, Genauigkeit und Zeit des Hauptnutzers im Zeitraum, verglichen mit der Altersgruppe zur Zeit der Runde. Die Erwartungswerte sind vorläufige Schätzungen ohne Quelle und keine geprüften Normwerte. Runden ohne bekanntes Alter zählen nicht mit.</value>
+  </data>
+  <data name="AdminAgeEmpty" xml:space="preserve">
+    <value>Noch keine Runden mit bekanntem Alter im Zeitraum.</value>
+  </data>
+  <data name="AdminAgeScoreFormat" xml:space="preserve">
+    <value>Score: Ø {0} · erwartet (Schätzung) {1}–{2} · {3}</value>
+  </data>
+  <data name="AdminAgeAccuracyFormat" xml:space="preserve">
+    <value>Genauigkeit: Ø {0} % · erwartet (Schätzung) {1}–{2} % · {3}</value>
+  </data>
+  <data name="AdminAgeTimeFormat" xml:space="preserve">
+    <value>Zeit, Vielfaches der Referenzzeit: Ø {0} · erwartet (Schätzung) {1}–{2} · {3}</value>
+  </data>
+  <data name="AdminAgeBelowBand" xml:space="preserve">
+    <value>unter dem Vergleichsbereich</value>
+  </data>
+  <data name="AdminAgeInsideBand" xml:space="preserve">
+    <value>im Vergleichsbereich</value>
+  </data>
+  <data name="AdminAgeAboveBand" xml:space="preserve">
+    <value>über dem Vergleichsbereich</value>
+  </data>
+  <data name="AdminAgeFasterThanBand" xml:space="preserve">
+    <value>schneller als erwartet</value>
+  </data>
+  <data name="AdminAgeSlowerThanBand" xml:space="preserve">
+    <value>langsamer als erwartet</value>
+  </data>
 </root>

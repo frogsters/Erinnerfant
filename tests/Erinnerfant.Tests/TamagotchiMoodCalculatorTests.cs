@@ -8,7 +8,7 @@ public class TamagotchiMoodCalculatorTests
     private static readonly HashSet<TamagotchiCategory> All = [.. Enum.GetValues<TamagotchiCategory>()];
 
     [Theory]
-    [InlineData(2, 2, 2, 20, TamagotchiMood.Happy)]
+    [InlineData(2, 2, 2, 20, TamagotchiMood.Overjoyed)]
     [InlineData(2, 1, 1, 15, TamagotchiMood.Happy)]
     [InlineData(2, 1, 1, 10, TamagotchiMood.Sad)]
     [InlineData(1, 1, 0, 0, TamagotchiMood.Sad)]
@@ -56,7 +56,9 @@ public class TamagotchiMoodCalculatorTests
         var status = TamagotchiMoodCalculator.Calculate(new TamagotchiActivity(2, 0, 0, 0), callsOnly, Options, allowGrumpyMood: true);
 
         Assert.Equal(1, status.FulfillmentRatio);
-        Assert.Equal(TamagotchiMood.Happy, status.Mood);
+
+        // The only available activity is fully fed, so the elephant is overjoyed (issue #91).
+        Assert.Equal(TamagotchiMood.Overjoyed, status.Mood);
         Assert.False(status.For(TamagotchiCategory.Games).IsAvailable);
     }
 

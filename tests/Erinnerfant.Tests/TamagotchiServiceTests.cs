@@ -33,7 +33,7 @@ public class TamagotchiServiceTests
 
         var status = await CreateService().GetStatusAsync();
 
-        Assert.Equal(TamagotchiMood.Happy, status.Mood);
+        Assert.Equal(TamagotchiMood.Overjoyed, status.Mood);
         Assert.Equal((2, 2, 2), (status.CallsCount, status.PlacesCount, status.DiaryCount));
         Assert.Equal(25, status.GameMinutes, 3);
         Assert.Equal(1, status.FulfillmentRatio, 3);
@@ -111,7 +111,7 @@ public class TamagotchiServiceTests
 
         var status = await CreateService().GetStatusAsync();
 
-        Assert.Equal(TamagotchiMood.Happy, status.Mood);
+        Assert.Equal(TamagotchiMood.Overjoyed, status.Mood);
         Assert.Equal([TamagotchiCategory.Calls], status.Categories.Where(c => c.IsAvailable).Select(c => c.Category));
     }
 

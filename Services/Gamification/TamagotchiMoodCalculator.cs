@@ -32,8 +32,32 @@ public static class TamagotchiMoodCalculator
         var ratio = available.Count == 0 ? 1 : available.Average(c => c.Fill);
         var calls = categories.Single(c => c.Category == TamagotchiCategory.Calls);
         var callsGateOpen = !calls.IsAvailable || calls.Fill >= options.HappyCallsFill;
-        var mood = ResolveMood(ratio, available.Count(c => c.IsFed), options, allowGrumpyMood, callsGateOpen);
+        var fed = available.Count(c => c.IsFed);
+        var mood = IsOverjoyed(ratio, fed, available.Count, calls, options)
+            ? TamagotchiMood.Overjoyed
+            : ResolveMood(ratio, fed, options, allowGrumpyMood, callsGateOpen);
         return new TamagotchiStatus(mood, ratio, activity, categories, options.Window);
+    }
+
+    /// <summary>
+    /// Gets whether the elephant is overjoyed (issue #91): the calls activity is fully fed (skipped while it is
+    /// unavailable) and either the fulfillment reaches <see cref="TamagotchiOptions.OverjoyedThreshold"/> or enough
+    /// activities are fully fed. With fewer available activities than <see cref="TamagotchiOptions.OverjoyedFedCategories"/>
+    /// all of them must be fully fed. Without any available activity the elephant stays happy, not overjoyed.
+    /// </summary>
+    private static bool IsOverjoyed(double ratio, int fed, int availableCount, TamagotchiCategoryStatus calls, TamagotchiOptions options)
+    {
+        if (availableCount == 0 || (calls.IsAvailable && !calls.IsFed))
+        {
+            return false;
+        }
+
+        if (availableCount < options.OverjoyedFedCategories)
+        {
+            return fed == availableCount;
+        }
+
+        return ratio >= options.OverjoyedThreshold || fed >= options.OverjoyedFedCategories;
     }
 
     /// <summary>Gets the mood of a fulfillment and the number of fully fed activities.</summary>

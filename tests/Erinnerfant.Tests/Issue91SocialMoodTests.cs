@@ -4,6 +4,7 @@ using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Gamification;
+using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
@@ -74,7 +75,7 @@ public class Issue91SocialMoodTests
 
         Assert.Equal(TamagotchiMood.Happy, Calculate(busy).Mood);
         Assert.Equal(TamagotchiMood.Sad, Calculate(busy, strict).Mood);
-        Assert.Equal(TamagotchiMood.Happy, Calculate(busy with { CallsCount = 2 }, strict).Mood);
+        Assert.Equal(TamagotchiMood.Overjoyed, Calculate(busy with { CallsCount = 2 }, strict).Mood);
     }
 
     [Fact]
@@ -84,7 +85,8 @@ public class Issue91SocialMoodTests
 
         var status = Calculate(new TamagotchiActivity(0, 2, 2, 20), available: withoutCalls);
 
-        Assert.Equal(TamagotchiMood.Happy, status.Mood);
+        // All three available activities are fully fed and the calls gate is skipped: overjoyed.
+        Assert.Equal(TamagotchiMood.Overjoyed, status.Mood);
     }
 
     [Fact]
@@ -94,7 +96,7 @@ public class Issue91SocialMoodTests
 
         Assert.Equal(1, demo.CallsTarget);
         Assert.Equal(TamagotchiMood.Sad, Calculate(new TamagotchiActivity(0, 1, 1, 1), demo).Mood);
-        Assert.Equal(TamagotchiMood.Happy, Calculate(new TamagotchiActivity(1, 1, 1, 1), demo).Mood);
+        Assert.Equal(TamagotchiMood.Overjoyed, Calculate(new TamagotchiActivity(1, 1, 1, 1), demo).Mood);
     }
 
     [Fact]
@@ -132,7 +134,7 @@ public class Issue91SocialMoodTests
 
         Assert.Equal(TamagotchiMood.Sad, (await service.GetStatusAsync()).Mood);
         AddCall(pool, 90);
-        Assert.Equal(TamagotchiMood.Happy, (await service.GetStatusAsync()).Mood);
+        Assert.Equal(TamagotchiMood.Overjoyed, (await service.GetStatusAsync()).Mood);
     }
 
     private static void AddCall(FakeDataPoolService pool, int seconds, bool knownContact = true) =>
@@ -183,4 +185,83 @@ public class Issue91SocialMoodTests
 
         public Task<bool> SetScoreExcludedAsync(Guid id, bool isExcluded) => throw new NotSupportedException();
     }
+    // --- Overjoyed ------------------------------------------------------------------------------------------------
+
+    [Fact]
+    public void OverjoyedOptions_AreEightyPercentAndThreeCategories()
+    {
+        Assert.Equal(0.8, Options.OverjoyedThreshold);
+        Assert.Equal(3, Options.OverjoyedFedCategories);
+    }
+
+    [Fact]
+    public void EightyPercentWithFullCalls_IsOverjoyed()
+    {
+        // 2 calls, 2 places, 1 diary, 12 min: (1 + 1 + 0.5 + 0.6) / 4 = 0.775 -> happy; raise diary to reach 0.8.
+        var happy = Calculate(new TamagotchiActivity(2, 2, 1, 12));
+        Assert.Equal(TamagotchiMood.Happy, happy.Mood);
+
+        var overjoyed = Calculate(new TamagotchiActivity(2, 2, 2, 9));
+        Assert.True(overjoyed.FulfillmentRatio >= 0.8);
+        Assert.Equal(TamagotchiMood.Overjoyed, overjoyed.Mood);
+    }
+
+    [Fact]
+    public void EightyPercentWithoutFullCalls_IsOnlyHappy()
+    {
+        // Calls 1 of 2 = 50 %: gate for happy open, but calls not fully fed.
+        var status = Calculate(new TamagotchiActivity(1, 2, 2, 20));
+
+        Assert.True(status.FulfillmentRatio >= 0.8);
+        Assert.Equal(TamagotchiMood.Happy, status.Mood);
+    }
+
+    [Fact]
+    public void ThreeFullCategoriesIncludingCalls_AreOverjoyedBelowEightyPercent()
+    {
+        var status = Calculate(new TamagotchiActivity(2, 2, 2, 0));
+
+        Assert.Equal(0.75, status.FulfillmentRatio, 3);
+        Assert.Equal(TamagotchiMood.Overjoyed, status.Mood);
+    }
+
+    [Fact]
+    public void ThreeFullCategoriesWithoutCalls_AreNotOverjoyed()
+    {
+        var status = Calculate(new TamagotchiActivity(0, 2, 2, 20));
+
+        Assert.NotEqual(TamagotchiMood.Overjoyed, status.Mood);
+    }
+
+    [Fact]
+    public void WithTwoEnabledCategories_BothMustBeFull()
+    {
+        HashSet<TamagotchiCategory> callsAndPlaces = [TamagotchiCategory.Calls, TamagotchiCategory.Places];
+
+        Assert.Equal(TamagotchiMood.Overjoyed, Calculate(new TamagotchiActivity(2, 2, 0, 0), available: callsAndPlaces).Mood);
+        Assert.Equal(TamagotchiMood.Happy, Calculate(new TamagotchiActivity(2, 1, 0, 0), available: callsAndPlaces).Mood);
+    }
+
+    [Fact]
+    public void WithTheCallsFeatureDisabled_OverjoyedNeedsNoCalls()
+    {
+        HashSet<TamagotchiCategory> withoutCalls = [TamagotchiCategory.Places, TamagotchiCategory.Diary, TamagotchiCategory.Games];
+
+        Assert.Equal(TamagotchiMood.Overjoyed, Calculate(new TamagotchiActivity(0, 2, 2, 10), available: withoutCalls).Mood);
+    }
+
+    [Fact]
+    public void WithoutAnyAvailableActivity_TheElephantStaysHappyNotOverjoyed()
+    {
+        Assert.Equal(TamagotchiMood.Happy, Calculate(TamagotchiActivity.None, available: []).Mood);
+    }
+
+    [Fact]
+    public void Overjoyed_IsCheerfulAndStandsOnTheMeadow()
+    {
+        Assert.True(TamagotchiMood.Overjoyed.IsCheerful());
+        Assert.Equal(TamagotchiScene.Meadow, TamagotchiLandscape.For(TamagotchiMood.Overjoyed));
+        Assert.Equal("Überglücklich", DashboardTamagotchiPresentation.GetMoodTitle(TamagotchiMood.Overjoyed));
+    }
+
 }

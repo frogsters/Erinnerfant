@@ -24,6 +24,12 @@ public sealed record TamagotchiOptions
     /// <summary>Gets the number of fully fed categories that make the elephant happy on their own.</summary>
     public int HappyFedCategories { get; init; } = 2;
 
+    /// <summary>Gets the share of fulfillment from which the elephant can be overjoyed (issue #91).</summary>
+    public double OverjoyedThreshold { get; init; } = 0.8;
+
+    /// <summary>Gets the number of fully fed categories from which the elephant can be overjoyed (issue #91).</summary>
+    public int OverjoyedFedCategories { get; init; } = 3;
+
     /// <summary>
     /// Gets the fill of the calls activity the elephant needs to be happy (issue #91): it never becomes happy alone,
     /// without conversations with known contacts. A disabled calls activity skips this gate.

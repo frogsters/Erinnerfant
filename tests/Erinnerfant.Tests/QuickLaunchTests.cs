@@ -3,6 +3,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Apps;
 using Erinnerfant.Services.Kiosk;
+using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Theming;
@@ -409,6 +410,36 @@ public sealed class QuickLaunchTests
         Assert.True(vm.IsSectionVisible);
         Assert.True(vm.ShowTiles);
         Assert.True(vm.ShowDrawerButton);
+    }
+
+    [Fact]
+    public async Task Swipe_ToTheLeftOpensTheDrawerAndToTheRightClosesIt()
+    {
+        _quickLaunch.Save([WhatsApp.PackageName]);
+        var vm = CreateDashboard();
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        vm.HandleSwipe(HorizontalSwipeDirection.Right);
+        Assert.False(vm.IsDrawerOpen);
+
+        vm.HandleSwipe(HorizontalSwipeDirection.Left);
+        Assert.True(vm.IsDrawerOpen);
+
+        vm.HandleSwipe(HorizontalSwipeDirection.Left);
+        Assert.True(vm.IsDrawerOpen);
+
+        vm.HandleSwipe(HorizontalSwipeDirection.Right);
+        Assert.False(vm.IsDrawerOpen);
+    }
+
+    [Fact]
+    public void Swipe_ToTheLeftOpensNothingWhenNoAppIsOffered()
+    {
+        var vm = CreateDashboard();
+
+        vm.HandleSwipe(HorizontalSwipeDirection.Left);
+
+        Assert.False(vm.IsDrawerOpen);
     }
 
     [Fact]

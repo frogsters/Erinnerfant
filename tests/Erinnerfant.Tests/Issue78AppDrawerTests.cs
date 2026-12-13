@@ -8,35 +8,34 @@ public class Issue78AppDrawerTests
     private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
 
     [Fact]
-    public void StartPage_OpensTheDrawerWithASwipeToTheLeftOnTheScrollingContentOnly()
+    public void StartPage_RecognizesTheSwipeForTheWholeWindowNotWithAGestureRecognizerInsideTheScrollView()
     {
-        var swipe = Assert.Single(Page().Descendants(), e => e.Name.LocalName == "SwipeGestureRecognizer" && (string?)e.Attribute("Direction") == "Left");
-        var layout = swipe.Parent!.Parent!;
+        // A SwipeGestureRecognizer inside a ScrollView is not reliably triggered on Android; the window observes the touches.
+        Assert.DoesNotContain(Page().Descendants(), e => e.Name.LocalName is "SwipeGestureRecognizer" or "PanGestureRecognizer");
 
-        Assert.Equal("{Binding OpenAppDrawerBySwipeCommand}", (string?)swipe.Attribute("Command"));
-        Assert.Equal("VerticalStackLayout", layout.Name.LocalName);
-        Assert.Equal("ScrollView", layout.Parent!.Name.LocalName);
-        Assert.Equal("Transparent", (string?)layout.Attribute("BackgroundColor"));
-        Assert.DoesNotContain(Page().Descendants(), e => e.Name.LocalName == "PanGestureRecognizer");
+        var activity = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MainActivity.cs"));
+        Assert.Contains("override bool DispatchTouchEvent", activity, StringComparison.Ordinal);
+        Assert.Contains("AndroidTouchSwipeObserver.Observe(", activity, StringComparison.Ordinal);
+        Assert.Contains("base.DispatchTouchEvent(e)", activity, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Swipe_IsIgnoredWhileAnOverlayOrTheDrawerIsOpen()
+    public void Swipe_IsIgnoredWhileAnOverlayIsOpen_AndOnlyHeardWhileTheStartPageIsShown()
     {
         var code = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Navigation", "MainViewModel.cs"));
 
-        Assert.Contains("_menus.IsOpen || Lists.IsOverlayOpen || Apps.IsDrawerOpen", code, StringComparison.Ordinal);
-        Assert.Contains("Apps.OpenDrawerCommand.Execute(null)", code, StringComparison.Ordinal);
+        Assert.Contains("_menus.IsOpen || Lists.IsOverlayOpen", code, StringComparison.Ordinal);
+        Assert.Contains("Apps.HandleSwipe(direction)", code, StringComparison.Ordinal);
+        Assert.Contains("_swipes.Swiped += OnSwiped", code, StringComparison.Ordinal);
+        Assert.Contains("_swipes.Swiped -= OnSwiped", code, StringComparison.Ordinal);
     }
 
     [Fact]
-    public void Overlays_SitAboveTheSwipeableContentInTheSamePageGrid()
+    public void Overlays_SitAboveTheScrollingContentInTheSamePageGrid()
     {
         var page = Page();
-        var swipeable = Assert.Single(page.Descendants(), e => e.Name.LocalName == "SwipeGestureRecognizer" && (string?)e.Attribute("Direction") == "Left").Parent!.Parent!;
-        var scroll = swipeable.Parent!;
-        var grid = scroll.Parent!;
-        var siblings = grid.Elements().ToList();
+        var scroll = Assert.Single(page.Descendants(), e => (string?)e.Attribute(X + "Name") == "ContentScroll");
+        var siblings = scroll.Parent!.Elements().ToList();
 
         foreach (var overlay in new[] { "ListOverlay", "AppDrawer", "ActionMenuOverlay" })
         {
@@ -58,19 +57,16 @@ public class Issue78AppDrawerTests
     }
 
     [Fact]
-    public void Drawer_HasALargeBackButtonWithIconAndTextAndClosesWithASwipeToTheRight()
+    public void Drawer_HasALargeBackButtonWithIconAndText()
     {
         var drawer = Assert.Single(Page().Descendants(), e => (string?)e.Attribute(X + "Name") == "AppDrawer");
         var back = Assert.Single(drawer.Descendants(), e => (string?)e.Attribute(X + "Name") == "AppDrawerBackButton");
-        var swipe = Assert.Single(drawer.Elements().First().Elements(), e => e.Name.LocalName == "SwipeGestureRecognizer");
 
         Assert.Equal("{Binding Apps.CloseDrawerCommand}", (string?)back.Attribute("Command"));
         Assert.Equal("{x:Static strings:AppResources.DashboardAppsDrawerBack}", (string?)back.Attribute("Text"));
         Assert.Equal("{StaticResource ButtonMinHeight}", (string?)back.Attribute("MinimumHeightRequest"));
         Assert.Equal("{x:Static strings:AppResources.DashboardAppsDrawerBackDescription}", (string?)back.Attribute("SemanticProperties.Description"));
         Assert.Contains(back.Descendants(), e => (string?)e.Attribute("Glyph") == "{x:Static res:Icons.ChevronLeft}");
-        Assert.Equal("Right", (string?)swipe.Attribute("Direction"));
-        Assert.Equal("{Binding Apps.CloseDrawerCommand}", (string?)swipe.Attribute("Command"));
     }
 
     [Fact]

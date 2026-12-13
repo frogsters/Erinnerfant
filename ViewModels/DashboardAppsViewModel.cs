@@ -6,6 +6,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Apps;
 using Erinnerfant.Services.Kiosk;
+using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Theming;
@@ -229,6 +230,22 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         Notice = null;
         DrawerSearchText = string.Empty;
         IsDrawerOpen = IsAvailable;
+    }
+
+    /// <summary>
+    /// Follows a swipe on the start page (issue #78): to the left opens the app drawer, to the right closes it. Nothing happens
+    /// where the other direction would be needed, or while no app is offered, e.g. in the kiosk mode.
+    /// </summary>
+    public void HandleSwipe(HorizontalSwipeDirection direction)
+    {
+        if (direction == HorizontalSwipeDirection.Left && !IsDrawerOpen && IsAvailable)
+        {
+            OpenDrawer();
+        }
+        else if (direction == HorizontalSwipeDirection.Right && IsDrawerOpen)
+        {
+            DismissDrawer();
+        }
     }
 
     /// <summary>Empties the search of the app drawer, so every approved app is shown again.</summary>

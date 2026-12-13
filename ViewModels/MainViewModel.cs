@@ -6,6 +6,7 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
@@ -27,6 +28,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly IQuizInvitationService _quizInvitations;
     private readonly WidgetActionMenuViewModel _menus;
     private readonly IDemoHintCycler _demoHints;
+    private readonly IHorizontalSwipeSource _swipes;
     private bool _setupOffered;
 
     [ObservableProperty]
@@ -57,10 +59,12 @@ public partial class MainViewModel : ViewModelBase
         DashboardEngagementViewModel engagement,
         WidgetActionMenuViewModel menus,
         IDemoHintCycler demoHints,
+        IHorizontalSwipeSource swipes,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
         _demoHints = demoHints;
+        _swipes = swipes;
 
         // The start page lives as long as the shell, so the subscription does not outlive it.
         _demoHints.Pulse += (_, _) => MainThread.BeginInvokeOnMainThread(async () => await RefreshDemoAsync());
@@ -167,6 +171,8 @@ public partial class MainViewModel : ViewModelBase
     {
         SectionLayout.Refresh();
         Appearance.Activate();
+        _swipes.Swiped -= OnSwiped;
+        _swipes.Swiped += OnSwiped;
         Contacts.Activate();
         Places.Activate();
         Lists.Activate();
@@ -180,6 +186,7 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Stops the clock, closes open menus and stops following changes when the start page is left.</summary>
     public void Deactivate()
     {
+        _swipes.Swiped -= OnSwiped;
         _menus.CloseAll();
         _demoHints.Stop();
         Tamagotchi.CloseFeedCommand.Execute(null);
@@ -244,18 +251,17 @@ public partial class MainViewModel : ViewModelBase
     });
 
     /// <summary>
-    /// Opens the app drawer after a swipe to the left on the start page (issue #78). Does nothing while the action sheet, a
-    /// list overlay or the drawer itself is open, or while no app is offered, e.g. in the kiosk mode.
+    /// Follows a swipe of the window while the start page is shown (issue #78): to the left opens the app drawer, to the right
+    /// closes it. Does nothing while the action sheet or a list overlay is open.
     /// </summary>
-    [RelayCommand]
-    private void OpenAppDrawerBySwipe()
+    private void OnSwiped(object? sender, HorizontalSwipeDirection direction)
     {
-        if (_menus.IsOpen || Lists.IsOverlayOpen || Apps.IsDrawerOpen)
+        if (_menus.IsOpen || Lists.IsOverlayOpen)
         {
             return;
         }
 
-        Apps.OpenDrawerCommand.Execute(null);
+        Apps.HandleSwipe(direction);
     }
 
     /// <summary>Greets softly after a longer pause (issue #37); call once the page is loaded.</summary>

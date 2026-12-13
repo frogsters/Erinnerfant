@@ -392,6 +392,9 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<ISecurityService, SecurityService>();
         builder.Services.AddSingleton<IAdminSessionService, AdminSessionService>();
+        builder.Services.AddSingleton<HorizontalSwipeService>();
+        builder.Services.AddSingleton<IHorizontalSwipeSource>(services => services.GetRequiredService<HorizontalSwipeService>());
+        builder.Services.AddSingleton<IHorizontalSwipeInput>(services => services.GetRequiredService<HorizontalSwipeService>());
         builder.Services.AddSingleton<IUserLockService, UserLockService>();
         builder.Services.AddSingleton(Connectivity.Current);
         builder.Services.AddSingleton<IConnectivityChecker, MauiConnectivityChecker>();

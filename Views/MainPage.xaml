@@ -291,16 +291,11 @@
                     Grid.Row="1"
                     Scrolled="OnContentScrolled">
             <!--
-                A swipe to the left opens the app drawer (issue #78), the same way the diary pages through days. The layout is
-                transparent but hit-testable, so the gesture works between the widgets; vertical scrolling stays with the
-                ScrollView because only a mainly horizontal fling counts as a swipe. The "Alle Apps" button remains the fallback.
+                A swipe to the left opens the app drawer, one to the right closes it (issue #78). It is recognized for the whole
+                window by IHorizontalSwipeSource: a swipe recognizer in here is not reliably triggered inside a ScrollView on
+                Android. The "Alle Apps" button remains the fallback.
             -->
-            <VerticalStackLayout Spacing="0"
-                                 BackgroundColor="Transparent">
-                <VerticalStackLayout.GestureRecognizers>
-                    <SwipeGestureRecognizer Direction="Left"
-                                            Command="{Binding OpenAppDrawerBySwipeCommand}" />
-                </VerticalStackLayout.GestureRecognizers>
+            <VerticalStackLayout Spacing="0">
                 <!--
                     Today panel (issues #53, #60): a full-width strip without card frame, flush beneath the header and the help
                     strip at the top of the content, so it scrolls away with it. Its height is fixed and the same on every day.
@@ -801,10 +796,6 @@
               Padding="{DynamicResource SpacingM}"
               RowDefinitions="Auto,Auto,Auto,*"
               RowSpacing="{DynamicResource SpacingSM}">
-            <Grid.GestureRecognizers>
-                <SwipeGestureRecognizer Direction="Right"
-                                        Command="{Binding Apps.CloseDrawerCommand}" />
-            </Grid.GestureRecognizers>
             <Grid x:Name="AppDrawerHeader"
                   ColumnDefinitions="Auto,*"
                   ColumnSpacing="{DynamicResource SpacingSM}">

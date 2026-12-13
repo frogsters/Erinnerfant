@@ -3,11 +3,15 @@ using Android.Content;
 using Android.Content.PM;
 using Android.Content.Res;
 using Android.OS;
+using Android.Views;
 using AndroidX.Activity;
+using Erinnerfant.Platforms.Android.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Kiosk;
+using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Theming;
+using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant;
 
@@ -107,6 +111,24 @@ public class MainActivity : MauiAppCompatActivity
         base.OnNewIntent(intent);
         ForwardCallNoteRequest(intent);
         ForwardHomeButton(intent);
+    }
+
+    /// <inheritdoc />
+    public override bool DispatchTouchEvent(MotionEvent? e)
+    {
+        // The window sees every touch before the views do. The swipe into the app drawer is recognized here, because a swipe
+        // recognizer inside a scroll view is not reliably triggered on Android (issue #78); the views still get all touches.
+        var handled = base.DispatchTouchEvent(e);
+        try
+        {
+            AndroidTouchSwipeObserver.Observe(e, GetService<IHorizontalSwipeInput>(), Resources?.DisplayMetrics?.Density ?? 0);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            GetService<ILoggerFactory>()?.CreateLogger<MainActivity>().LogError(ex, "Observing the touch for swipes failed");
+        }
+
+        return handled;
     }
 
     private static T? GetService<T>()

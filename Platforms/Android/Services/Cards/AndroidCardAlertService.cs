@@ -105,9 +105,10 @@ public sealed class AndroidCardAlertService : ICardAlertService
             .SetAction(Intent.ActionMain)!
             .AddCategory(Intent.CategoryLauncher)!
             .AddFlags(ActivityFlags.NewTask | ActivityFlags.SingleTop);
+        var notificationId = CardNotificationIds.For(card);
         var open = PendingIntent.GetActivity(
             AppContext,
-            GetNotificationId(card.Id),
+            notificationId,
             intent,
             PendingIntentFlags.Immutable | PendingIntentFlags.UpdateCurrent);
 
@@ -126,15 +127,19 @@ public sealed class AndroidCardAlertService : ICardAlertService
             .SetContentIntent(open)!
             .Build()!;
 
-        Manager.Notify(GetNotificationId(card.Id), notification);
+        Manager.Notify(notificationId, notification);
         return Task.CompletedTask;
     }
 
     /// <inheritdoc />
-    public void CancelNotification(Guid cardId) => Manager.Cancel(GetNotificationId(cardId));
-
-    // Stable across processes, so the app can remove a notification posted by a background worker.
-    private static int GetNotificationId(Guid cardId) => BitConverter.ToInt32(cardId.ToByteArray(), 0);
+    public void CancelNotification(ProactiveCard card)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        foreach (var id in CardNotificationIds.AllFor(card))
+        {
+            Manager.Cancel(id);
+        }
+    }
 
     private static void EnsureGentleChannels()
     {

@@ -20,5 +20,5 @@ public interface ICardAlertCoordinator
     Task SetFeedScrollingAsync(bool isScrolling);
 
     /// <summary>Removes the notification of a card that is no longer shown. Never throws.</summary>
-    void Withdraw(Guid cardId);
+    void Withdraw(ProactiveCard card);
 }

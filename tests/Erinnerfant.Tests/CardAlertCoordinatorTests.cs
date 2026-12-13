@@ -117,11 +117,11 @@ public sealed class CardAlertCoordinatorTests
     [Fact]
     public void Withdraw_CancelsTheNotification()
     {
-        var id = Guid.NewGuid();
+        var card = Card();
 
-        _coordinator.Withdraw(id);
+        _coordinator.Withdraw(card);
 
-        Assert.Equal(id, Assert.Single(_platform.Cancelled));
+        Assert.Equal(card.Id, Assert.Single(_platform.Cancelled));
     }
 
     private static ProactiveCard Card() => new() { Id = Guid.NewGuid(), Title = "Anna", ShortText = "Ruf doch Anna an." };

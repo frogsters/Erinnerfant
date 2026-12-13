@@ -125,15 +125,16 @@ public sealed class CardAlertCoordinator : ICardAlertCoordinator
     }
 
     /// <inheritdoc />
-    public void Withdraw(Guid cardId)
+    public void Withdraw(ProactiveCard card)
     {
+        ArgumentNullException.ThrowIfNull(card);
         try
         {
-            _alerts.CancelNotification(cardId);
+            _alerts.CancelNotification(card);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Removing the notification of card {CardId} failed", cardId);
+            _logger.LogError(ex, "Removing the notification of card {CardId} failed", card.Id);
         }
     }
 

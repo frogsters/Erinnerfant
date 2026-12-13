@@ -18,6 +18,9 @@ public interface ICardAlertService
     /// <summary>Shows <paramref name="card"/> as a system notification with sound and vibration.</summary>
     Task ShowNotificationAsync(ProactiveCard card);
 
-    /// <summary>Removes the notification of a card, e.g. once it was dismissed; unknown ids are ignored.</summary>
-    void CancelNotification(Guid cardId);
+    /// <summary>
+    /// Removes the notification of <paramref name="card"/>, e.g. once it was dismissed or retired; a card without a
+    /// notification is ignored. The notification is found by <see cref="CardNotificationIds"/>.
+    /// </summary>
+    void CancelNotification(ProactiveCard card);
 }

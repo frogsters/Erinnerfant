@@ -17,7 +17,7 @@ public sealed class UnsupportedCardAlertService : ICardAlertService
     public Task ShowNotificationAsync(ProactiveCard card) => Task.CompletedTask;
 
     /// <inheritdoc />
-    public void CancelNotification(Guid cardId)
+    public void CancelNotification(ProactiveCard card)
     {
     }
 }

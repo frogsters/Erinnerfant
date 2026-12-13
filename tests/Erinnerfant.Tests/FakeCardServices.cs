@@ -41,7 +41,7 @@ internal sealed class FakeCardAlertService : ICardAlertService
         return Task.CompletedTask;
     }
 
-    public void CancelNotification(Guid cardId) => Cancelled.Add(cardId);
+    public void CancelNotification(ProactiveCard card) => Cancelled.Add(card.Id);
 }
 
 internal sealed class FakeCardAlertCoordinator : ICardAlertCoordinator
@@ -67,7 +67,7 @@ internal sealed class FakeCardAlertCoordinator : ICardAlertCoordinator
         return Task.CompletedTask;
     }
 
-    public void Withdraw(Guid cardId) => Withdrawn.Add(cardId);
+    public void Withdraw(ProactiveCard card) => Withdrawn.Add(card.Id);
 }
 
 internal sealed class FakePhoneCallLauncher : IPhoneCallLauncher

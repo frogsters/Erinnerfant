@@ -182,6 +182,6 @@ public sealed class CardService : ICardService
         card.ParkedUntilUtc = parkedUntilUtc;
         card.UpdatedAtUtc = UtcNow;
         await _repository.SaveAsync(card).ConfigureAwait(false);
-        _alerts.Withdraw(card.Id);
+        _alerts.Withdraw(card);
     }
 }

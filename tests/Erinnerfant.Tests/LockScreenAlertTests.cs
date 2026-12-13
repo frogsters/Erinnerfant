@@ -25,11 +25,19 @@ public class LockScreenAlertTests
     }
 
     [Fact]
-    public void ManifestDeclaresWakeLockAndBatteryOptimizationPermissions()
+    public void ManifestDeclaresWakeLockButNoBatteryExemptionRequest()
     {
         var manifest = Read("Platforms", "Android", "AndroidManifest.xml");
         Assert.Contains("android.permission.WAKE_LOCK", manifest);
-        Assert.Contains("android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", manifest);
+        Assert.DoesNotContain("REQUEST_IGNORE_BATTERY_OPTIMIZATIONS", manifest);
+    }
+
+    [Fact]
+    public void BatteryButtonOpensTheSettingsListWithoutPermission()
+    {
+        var source = Read("Platforms", "Android", "Services", "Power", "AndroidBatteryOptimizationService.cs");
+        Assert.Contains("ActionIgnoreBatteryOptimizationSettings", source);
+        Assert.DoesNotContain("ActionRequestIgnoreBatteryOptimizations", source);
     }
 
     [Fact]
@@ -53,7 +61,7 @@ public class LockScreenAlertTests
         var service = new UnsupportedBatteryOptimizationService();
         Assert.False(service.IsSupported);
         Assert.True(service.IsIgnoringBatteryOptimizations());
-        await service.RequestExemptionAsync();
+        await service.OpenOptimizationSettingsAsync();
     }
 
     [Fact]

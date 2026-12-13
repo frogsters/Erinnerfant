@@ -45,7 +45,7 @@ public sealed class AndroidBatteryOptimizationService : IBatteryOptimizationServ
     }
 
     /// <inheritdoc />
-    public Task RequestExemptionAsync()
+    public Task OpenOptimizationSettingsAsync()
     {
         if (!IsSupported)
         {
@@ -54,24 +54,13 @@ public sealed class AndroidBatteryOptimizationService : IBatteryOptimizationServ
 
         try
         {
-            var intent = new Intent(global::Android.Provider.Settings.ActionRequestIgnoreBatteryOptimizations)
-                .SetData(global::Android.Net.Uri.Parse($"package:{AppContext.PackageName}"))!
+            var intent = new Intent(global::Android.Provider.Settings.ActionIgnoreBatteryOptimizationSettings)
                 .AddFlags(ActivityFlags.NewTask);
             AppContext.StartActivity(intent);
         }
         catch (Exception ex) when (ex is Java.Lang.Exception or InvalidOperationException)
         {
-            _logger.LogWarning(ex, "Opening the battery optimization request failed; opening the list instead");
-            try
-            {
-                var list = new Intent(global::Android.Provider.Settings.ActionIgnoreBatteryOptimizationSettings)
-                    .AddFlags(ActivityFlags.NewTask);
-                AppContext.StartActivity(list);
-            }
-            catch (Exception fallback) when (fallback is Java.Lang.Exception or InvalidOperationException)
-            {
-                _logger.LogError(fallback, "Opening the battery optimization settings failed");
-            }
+            _logger.LogError(ex, "Opening the battery optimization settings failed");
         }
 
         return Task.CompletedTask;

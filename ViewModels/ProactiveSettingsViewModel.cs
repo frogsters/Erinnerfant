@@ -271,7 +271,7 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         OnPropertyChanged(nameof(CanRequestBatteryExemption));
     }
 
-    /// <summary>Opens the system dialog to exempt Erinnerfant from battery optimization.</summary>
+    /// <summary>Opens the system list of battery optimization, where Erinnerfant can be set to "Nicht eingeschränkt".</summary>
     [RelayCommand]
     private Task RequestBatteryExemptionAsync() => RunAdminAsync(async () =>
     {
@@ -282,11 +282,11 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
 
         try
         {
-            await _battery.RequestExemptionAsync();
+            await _battery.OpenOptimizationSettingsAsync();
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Requesting the battery optimization exemption failed");
+            Logger.LogError(ex, "Opening the battery optimization settings failed");
         }
 
         RefreshBatteryStatus();

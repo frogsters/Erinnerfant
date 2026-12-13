@@ -27,6 +27,7 @@
 	<!-- Optional gallery access of the photo pool (issue #34); picking photos with the system photo picker needs no permission. -->
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 	<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+	<!-- Required by the persisted periodic job of the proactive worker (JobInfo.SetPersisted), which survives a reboot. -->
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<uses-permission android:name="android.permission.RECORD_AUDIO" />
 	<uses-permission android:name="android.permission.SEND_SMS" />
@@ -34,8 +35,6 @@
 	<uses-permission android:name="android.permission.VIBRATE" />
 	<!-- Keeps a short proactive check awake in Doze (issue #33). -->
 	<uses-permission android:name="android.permission.WAKE_LOCK" />
-	<!-- Lets the user exempt Erinnerfant from battery optimization, so background checks keep running (issue #33). -->
-	<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 	<queries>
 		<intent>
 			<action android:name="android.intent.action.MAIN" />

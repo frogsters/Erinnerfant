@@ -12,8 +12,11 @@ public interface IBatteryOptimizationService
     /// <summary>Gets whether the app is exempt from battery optimization ("Nicht eingeschränkt").</summary>
     bool IsIgnoringBatteryOptimizations();
 
-    /// <summary>Opens the system dialog asking to exempt the app, or the battery optimization list as a fallback.</summary>
-    Task RequestExemptionAsync();
+    /// <summary>
+    /// Opens the system list of battery optimization, where the user sets Erinnerfant to "Nicht eingeschränkt". The list needs
+    /// no permission, unlike the direct exemption request Google Play rejects for apps like this one (issue #69).
+    /// </summary>
+    Task OpenOptimizationSettingsAsync();
 }
 
 /// <summary>The <see cref="IBatteryOptimizationService"/> of platforms without battery optimization.</summary>
@@ -26,5 +29,5 @@ public sealed class UnsupportedBatteryOptimizationService : IBatteryOptimization
     public bool IsIgnoringBatteryOptimizations() => true;
 
     /// <inheritdoc />
-    public Task RequestExemptionAsync() => Task.CompletedTask;
+    public Task OpenOptimizationSettingsAsync() => Task.CompletedTask;
 }

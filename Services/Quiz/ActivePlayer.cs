@@ -12,10 +12,10 @@ namespace Erinnerfant.Services.Quiz;
 public sealed record ActivePlayer(PlayerKind Kind, string DisplayName, string? PhotoPath)
 {
     /// <summary>
-    /// Gets the age in years (issue #85): from the year of birth for the main user, as asked for a guest; <c>null</c>
-    /// when unknown.
+    /// Gets the age group a guest picked before playing (issues #85, #94); <c>null</c> when the guest skipped the question or
+    /// for the main user, whose age follows from the date of birth. Guest rounds are not stored.
     /// </summary>
-    public int? AgeYears { get; init; }
+    public AgeGroup? AgeGroup { get; init; }
 
     /// <summary>Gets a value indicating whether the main user plays.</summary>
     public bool IsMainUser => Kind == PlayerKind.MainUser;

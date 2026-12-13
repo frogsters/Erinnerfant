@@ -125,26 +125,23 @@
                 </Border>
             </Grid>
 
-            <!-- The guest's age (issue #85), asked before a guest plays. -->
+            <!-- The guest's age range (issues #85, #94), asked before a guest plays; it can be skipped. -->
             <VerticalStackLayout x:Name="GuestAgeStep"
                                  Style="{StaticResource TextGroupLayout}"
                                  IsVisible="{Binding IsAskingGuestAge}">
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"
                        Text="{x:Static strings:AppResources.PlayerGuestAgeQuestion}" />
-                <Border Style="{StaticResource InputBorder}">
-                    <Entry Text="{Binding GuestAge}"
-                           Keyboard="Numeric"
-                           MaxLength="3"
-                           Placeholder="{x:Static strings:AppResources.PlayerGuestAgePlaceholder}"
-                           SemanticProperties.Description="{x:Static strings:AppResources.PlayerGuestAgeQuestion}"
-                           ReturnCommand="{Binding ConfirmGuestAgeCommand}" />
-                </Border>
-                <Label Style="{StaticResource ErrorLabel}"
-                       Text="{Binding GuestAgeError}"
-                       IsVisible="{Binding HasGuestAgeError}" />
-                <Button Text="{x:Static strings:AppResources.PlayerGuestAgeConfirm}"
-                        Command="{Binding ConfirmGuestAgeCommand}" />
+                <VerticalStackLayout x:Name="GuestAgeGroupList"
+                                     Spacing="{DynamicResource SpacingS}"
+                                     BindableLayout.ItemsSource="{Binding GuestAgeGroups}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GuestAgeGroupOption">
+                            <Button Text="{Binding Title}"
+                                    Command="{Binding ChooseCommand}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
                 <Button Style="{StaticResource SecondaryButton}"
                         Text="{x:Static strings:AppResources.PlayerGuestAgeSkip}"
                         Command="{Binding SkipGuestAgeCommand}" />

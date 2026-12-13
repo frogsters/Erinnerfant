@@ -38,13 +38,6 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
     private bool isAskingGuestAge;
 
     [ObservableProperty]
-    private string guestAge = string.Empty;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasGuestAgeError))]
-    private string guestAgeError = string.Empty;
-
-    [ObservableProperty]
     private bool canCancel;
 
     [ObservableProperty]
@@ -84,6 +77,7 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
         _cancel = cancel;
         _recommend = recommend;
         _logger = logger ?? NullLogger.Instance;
+        GuestAgeGroups = AgeGroups.All.Select(g => new GuestAgeGroupOption(g, ChooseGuestAgeGroupAsync)).ToList();
     }
 
     /// <summary>Gets the name on the main user's tile.</summary>
@@ -127,8 +121,8 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
     /// <summary>Gets a value indicating whether the player tiles are shown, i.e. the guest age is not being asked.</summary>
     public bool IsChoosingPlayer => !IsAskingGuestAge;
 
-    /// <summary>Gets a value indicating whether the entered guest age is invalid.</summary>
-    public bool HasGuestAgeError => !string.IsNullOrEmpty(GuestAgeError);
+    /// <summary>Gets the age ranges a guest can pick instead of an exact age (issue #94).</summary>
+    public IReadOnlyList<GuestAgeGroupOption> GuestAgeGroups { get; }
 
     /// <summary>Loads the tiles and shows the screen.</summary>
     /// <param name="canCancel">Whether the screen can be closed without a choice, e.g. in the middle of a session.</param>
@@ -161,7 +155,7 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
     [RelayCommand]
     private Task ChooseMainUserAsync() => MainUser is null ? Task.CompletedTask : ChooseAsync(MainUser);
 
-    /// <summary>A guest plays: asks the guest's age first (issue #85).</summary>
+    /// <summary>A guest plays: asks the guest's age range first (issues #85, #94).</summary>
     [RelayCommand]
     private void ChooseGuest()
     {
@@ -170,32 +164,10 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
             return;
         }
 
-        GuestAge = string.Empty;
-        GuestAgeError = string.Empty;
         IsAskingGuestAge = true;
     }
 
-    /// <summary>Starts the guest's game with the entered age.</summary>
-    [RelayCommand]
-    private Task ConfirmGuestAgeAsync()
-    {
-        if (!IsAskingGuestAge || Guest is null)
-        {
-            return Task.CompletedTask;
-        }
-
-        if (!int.TryParse(GuestAge.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var age)
-            || age is < PlayerAge.MinimumAge or > PlayerAge.MaximumAge)
-        {
-            GuestAgeError = AppResources.PlayerGuestAgeInvalid;
-            return Task.CompletedTask;
-        }
-
-        IsAskingGuestAge = false;
-        return ChooseAsync(Guest with { AgeYears = age });
-    }
-
-    /// <summary>Starts the guest's game without an age; the age stays unknown.</summary>
+    /// <summary>Starts the guest's game without an age range; the age stays unknown.</summary>
     [RelayCommand]
     private Task SkipGuestAgeAsync()
     {
@@ -206,6 +178,17 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
 
         IsAskingGuestAge = false;
         return ChooseAsync(Guest);
+    }
+
+    private Task ChooseGuestAgeGroupAsync(AgeGroup group)
+    {
+        if (!IsAskingGuestAge || Guest is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        IsAskingGuestAge = false;
+        return ChooseAsync(Guest with { AgeGroup = group });
     }
 
     /// <summary>Closes the screen without a change.</summary>

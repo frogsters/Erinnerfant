@@ -12872,29 +12872,11 @@ namespace Erinnerfant.Resources.Strings {
         }
         
             /// <summary>
-        ///   Looks up a localized string similar to Wie alt ist der Gast?.
+        ///   Looks up a localized string similar to In welcher Altersgruppe ist der Gast?.
         /// </summary>
         public static string PlayerGuestAgeQuestion {
             get {
                 return ResourceManager.GetString("PlayerGuestAgeQuestion", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Alter in Jahren.
-        /// </summary>
-        public static string PlayerGuestAgePlaceholder {
-            get {
-                return ResourceManager.GetString("PlayerGuestAgePlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Weiter.
-        /// </summary>
-        public static string PlayerGuestAgeConfirm {
-            get {
-                return ResourceManager.GetString("PlayerGuestAgeConfirm", resourceCulture);
             }
         }
         
@@ -12904,15 +12886,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string PlayerGuestAgeSkip {
             get {
                 return ResourceManager.GetString("PlayerGuestAgeSkip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bitte ein Alter zwischen 5 und 120 eingeben..
-        /// </summary>
-        public static string PlayerGuestAgeInvalid {
-            get {
-                return ResourceManager.GetString("PlayerGuestAgeInvalid", resourceCulture);
             }
         }
         
@@ -13318,6 +13291,33 @@ namespace Erinnerfant.Resources.Strings {
         public static string SetupBirthDateRequired {
             get {
                 return ResourceManager.GetString("SetupBirthDateRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unter {0} Jahre.
+        /// </summary>
+        public static string AgeGroupUnderFormat {
+            get {
+                return ResourceManager.GetString("AgeGroupUnderFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} bis {1} Jahre.
+        /// </summary>
+        public static string AgeGroupBetweenFormat {
+            get {
+                return ResourceManager.GetString("AgeGroupBetweenFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Jahre und älter.
+        /// </summary>
+        public static string AgeGroupOpenFormat {
+            get {
+                return ResourceManager.GetString("AgeGroupOpenFormat", resourceCulture);
             }
         }
         

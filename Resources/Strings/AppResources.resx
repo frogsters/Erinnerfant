@@ -4314,19 +4314,10 @@
     <value>Kennzahlen mit verschiedenen Einheiten: Jede Kurve ist auf ihren eigenen Höchstwert (100) bezogen.</value>
   </data>
   <data name="PlayerGuestAgeQuestion" xml:space="preserve">
-    <value>Wie alt ist der Gast?</value>
-  </data>
-  <data name="PlayerGuestAgePlaceholder" xml:space="preserve">
-    <value>Alter in Jahren</value>
-  </data>
-  <data name="PlayerGuestAgeConfirm" xml:space="preserve">
-    <value>Weiter</value>
+    <value>In welcher Altersgruppe ist der Gast?</value>
   </data>
   <data name="PlayerGuestAgeSkip" xml:space="preserve">
     <value>Ohne Altersangabe spielen</value>
-  </data>
-  <data name="PlayerGuestAgeInvalid" xml:space="preserve">
-    <value>Bitte ein Alter zwischen 5 und 120 eingeben.</value>
   </data>
   <data name="MoodHintSadTitle" xml:space="preserve">
     <value>Der Erinnerfant ist traurig</value>
@@ -4462,5 +4453,14 @@
   </data>
   <data name="SetupBirthDateRequired" xml:space="preserve">
     <value>Bitte das Geburtsdatum auswählen.</value>
+  </data>
+  <data name="AgeGroupUnderFormat" xml:space="preserve">
+    <value>Unter {0} Jahre</value>
+  </data>
+  <data name="AgeGroupBetweenFormat" xml:space="preserve">
+    <value>{0} bis {1} Jahre</value>
+  </data>
+  <data name="AgeGroupOpenFormat" xml:space="preserve">
+    <value>{0} Jahre und älter</value>
   </data>
 </root>

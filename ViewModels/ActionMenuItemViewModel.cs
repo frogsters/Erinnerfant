@@ -45,8 +45,8 @@ public abstract partial class ActionMenuItemViewModel : ObservableObject
     public string MoreActionsDescription =>
         string.Format(CultureInfo.CurrentCulture, AppResources.DashboardMoreActionsFormat, AccessibleName);
 
-    /// <summary>Opens the menu, e.g. after a long press; does nothing without actions.</summary>
-    [RelayCommand]
+    /// <summary>Opens the menu, e.g. after a long press; does nothing without actions, and screen readers only offer it with them.</summary>
+    [RelayCommand(CanExecute = nameof(HasMenu))]
     public void OpenMenu()
     {
         if (!HasMenu)
@@ -99,6 +99,7 @@ public abstract partial class ActionMenuItemViewModel : ObservableObject
             .ToList();
         OnPropertyChanged(nameof(MenuActions));
         OnPropertyChanged(nameof(HasMenu));
+        OpenMenuCommand.NotifyCanExecuteChanged();
         if (IsMenuOpen && !HasMenu)
         {
             CloseMenu();

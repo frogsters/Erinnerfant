@@ -1,11 +1,14 @@
 using System.Windows.Input;
+using Erinnerfant.Models;
+using Erinnerfant.Services.Dashboard;
 
 namespace Erinnerfant.Controls;
 
 /// <summary>
 /// The shared three-dot button that opens the secondary actions of a start page widget, contact or place. It looks
-/// like the button of the interactive widget cards everywhere and is hidden in the simple view through the
-/// <c>DashboardShowMoreButtons</c> resource of the start page.
+/// like the button of the interactive widget cards everywhere. Whether it is shown follows the
+/// <see cref="DashboardResourceKeys.InteractionMode"/> resource of the start page (issue #76): hidden in the
+/// long-press-only mode; in the button-only mode a button with <see cref="IsSeparate"/> replaces the one on the content.
 /// </summary>
 public partial class MoreActionsButton : ContentView
 {
@@ -17,6 +20,16 @@ public partial class MoreActionsButton : ContentView
     public static readonly BindableProperty DescriptionProperty =
         BindableProperty.Create(nameof(Description), typeof(string), typeof(MoreActionsButton), propertyChanged: OnDescriptionChanged);
 
+    /// <summary>Identifies the <see cref="InteractionMode"/> property.</summary>
+    public static readonly BindableProperty InteractionModeProperty =
+        BindableProperty.Create(nameof(InteractionMode), typeof(InteractionMode), typeof(MoreActionsButton), InteractionMode.Both,
+            propertyChanged: (bindable, _, _) => ((MoreActionsButton)bindable).UpdateTouchAreaVisibility());
+
+    /// <summary>Identifies the <see cref="IsSeparate"/> property.</summary>
+    public static readonly BindableProperty IsSeparateProperty =
+        BindableProperty.Create(nameof(IsSeparate), typeof(bool), typeof(MoreActionsButton), false,
+            propertyChanged: (bindable, _, _) => ((MoreActionsButton)bindable).UpdateTouchAreaVisibility());
+
     /// <summary>
     /// Initializes a new instance of the <see cref="MoreActionsButton"/> class.
     /// </summary>
@@ -26,6 +39,7 @@ public partial class MoreActionsButton : ContentView
         var tap = new TapGestureRecognizer();
         tap.Tapped += OnTapped;
         TouchArea.GestureRecognizers.Add(tap);
+        SetDynamicResource(InteractionModeProperty, DashboardResourceKeys.InteractionMode);
     }
 
     /// <summary>Occurs when the button is tapped.</summary>
@@ -45,8 +59,29 @@ public partial class MoreActionsButton : ContentView
         set => SetValue(DescriptionProperty, value);
     }
 
+    /// <summary>Gets or sets how the actions are opened; follows the start page unless set.</summary>
+    public InteractionMode InteractionMode
+    {
+        get => (InteractionMode)GetValue(InteractionModeProperty);
+        set => SetValue(InteractionModeProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether this is the button that sits apart from the content (e.g. beneath the name of a
+    /// contact) instead of the one on the content; exactly one of the two is shown, and only the apart one in the button-only mode.
+    /// </summary>
+    public bool IsSeparate
+    {
+        get => (bool)GetValue(IsSeparateProperty);
+        set => SetValue(IsSeparateProperty, value);
+    }
+
     private static void OnDescriptionChanged(BindableObject bindable, object? oldValue, object? newValue) =>
         SemanticProperties.SetDescription(((MoreActionsButton)bindable).TouchArea, (string?)newValue);
+
+    private void UpdateTouchAreaVisibility() =>
+        TouchArea.IsVisible = InteractionModePolicy.ShowsMoreButton(InteractionMode)
+            && IsSeparate == InteractionModePolicy.SeparatesMoreButton(InteractionMode);
 
     private void OnTapped(object? sender, TappedEventArgs e)
     {

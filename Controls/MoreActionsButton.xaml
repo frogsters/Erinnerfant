@@ -6,14 +6,14 @@
 
     <!--
         The one three-dot button of the app: the round dark button of the start page widgets (32 dp visible in a 48 dp
-        touch area) that opens the secondary actions of a card, contact or place. It disappears in the simple view.
+        touch area) that opens the secondary actions of a card, contact or place. Whether it is shown follows the interaction
+        mode of the start page (issue #76), see the code-behind.
     -->
     <ContentView.Content>
         <Grid x:Name="TouchArea"
               WidthRequest="{StaticResource WidgetOverlayTouchSize}"
               HeightRequest="{StaticResource WidgetOverlayTouchSize}"
-              BackgroundColor="Transparent"
-              IsVisible="{DynamicResource DashboardShowMoreButtons}">
+              BackgroundColor="Transparent">
             <Border Style="{StaticResource WidgetOverlayButtonBorder}">
                 <Label Style="{StaticResource WidgetOverlayIconLabel}"
                        Text="{x:Static res:Icons.MoreVert}" />

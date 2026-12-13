@@ -18,13 +18,14 @@
         centered name beneath on one line in a smaller size (issue #71), cut with an ellipsis at the column width (left out at the text sizes "Groß" and "Sehr groß",
         screen readers still read it); a tap calls, the three-dot button (or a long press) opens the action sheet of the start page,
         never a menu inside the narrow column (issues #63, #64). Avatar and badge
-        shrink in the narrow columns of four or five contacts per row (see ContactTileMetrics).
+        shrink in the narrow columns of four or five contacts per row (see ContactTileMetrics). In the button-only mode (issue #76) the
+        three-dot button is the only way to the menu: it sits apart beneath the name at its full 48 dp touch area instead of on the picture.
     -->
     <ContentView.Content>
             <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
                                  Padding="0,4"
                                  SemanticProperties.Description="{Binding AccessibleName}"
-                                 SemanticProperties.Hint="{x:Static strings:AppResources.DashboardContactHint}">
+                                 SemanticProperties.Hint="{DynamicResource DashboardContactHintText}">
                 <VerticalStackLayout.Behaviors>
                     <controls:PressBehavior Command="{Binding CallCommand}"
                                             LongPressCommand="{Binding OpenMenuCommand}" />
@@ -64,6 +65,11 @@
                        IsVisible="{DynamicResource DashboardShowContactNames}"
                        MaxLines="1"
                        LineBreakMode="TailTruncation" />
+                <controls:MoreActionsButton HorizontalOptions="Center"
+                                            IsSeparate="True"
+                                            Command="{Binding ToggleMenuCommand}"
+                                            IsVisible="{Binding HasMenu}"
+                                            Description="{Binding MoreActionsDescription}" />
             </VerticalStackLayout>
     </ContentView.Content>
 </ContentView>

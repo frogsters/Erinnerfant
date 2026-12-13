@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Windows.Input;
+using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.ViewModels;
 
@@ -9,7 +10,8 @@ namespace Erinnerfant.Controls;
 /// Card of every interactive widget and tile, following the unified interaction pattern of issues #24 and #25:
 /// a tap runs <see cref="PrimaryCommand"/>, a long press or the small round three-dot button bottom right runs
 /// <see cref="SecondaryCommand"/>, and with <see cref="PreviousCommand"/> or <see cref="NextCommand"/> swipes
-/// navigate, while semi-transparent edge arrows appear only during the interaction.
+/// navigate, while semi-transparent edge arrows appear only during the interaction. The interaction mode of the start page
+/// (issue #76) decides whether the three-dot button is shown and whether a long press opens the menu or counts as a tap.
 /// </summary>
 /// <remarks>The rules live in the MAUI-free <see cref="WidgetInteractionState"/>.</remarks>
 [ContentProperty(nameof(CardContent))]
@@ -35,6 +37,11 @@ public partial class InteractiveWidgetCard : ContentView
     public static readonly BindableProperty NextCommandProperty =
         BindableProperty.Create(nameof(NextCommand), typeof(ICommand), typeof(InteractiveWidgetCard), propertyChanged: OnCommandsChanged);
 
+    /// <summary>Identifies the <see cref="InteractionMode"/> property.</summary>
+    public static readonly BindableProperty InteractionModeProperty =
+        BindableProperty.Create(nameof(InteractionMode), typeof(InteractionMode), typeof(InteractiveWidgetCard), InteractionMode.Both,
+            propertyChanged: (bindable, _, value) => ((InteractiveWidgetCard)bindable)._state.Mode = (InteractionMode)value);
+
     /// <summary>Identifies the <see cref="Description"/> property.</summary>
     public static readonly BindableProperty DescriptionProperty =
         BindableProperty.Create(nameof(Description), typeof(string), typeof(InteractiveWidgetCard), AppResources.WidgetDefaultDescription,
@@ -56,6 +63,7 @@ public partial class InteractiveWidgetCard : ContentView
             propertyChanged: (bindable, _, value) => SemanticProperties.SetDescription(((InteractiveWidgetCard)bindable).NextArrow, (string?)value));
 
     private readonly WidgetInteractionState _state;
+    private AccessibilityActionBinding? _menuAction;
     private ICommand? _observedPrevious;
     private ICommand? _observedNext;
 
@@ -67,7 +75,13 @@ public partial class InteractiveWidgetCard : ContentView
         InitializeComponent();
         _state = new WidgetInteractionState(TimeProvider.System, action => Dispatcher.Dispatch(action));
         _state.PropertyChanged += OnStateChanged;
-        _state.LongPressed += (_, _) => Execute(SecondaryCommand);
+        _state.LongPressed += (_, _) => Execute(_state.LongPressTarget(PrimaryCommand, SecondaryCommand));
+        SetDynamicResource(InteractionModeProperty, DashboardResourceKeys.InteractionMode);
+        _menuAction = new AccessibilityActionBinding(
+            Card,
+            AppResources.WidgetOpenActionsAction,
+            () => SecondaryCommand?.CanExecute(null) == true,
+            () => Execute(SecondaryCommand));
         Unloaded += (_, _) => _state.Dispose();
     }
 
@@ -76,6 +90,13 @@ public partial class InteractiveWidgetCard : ContentView
     {
         get => (View?)GetValue(CardContentProperty);
         set => SetValue(CardContentProperty, value);
+    }
+
+    /// <summary>Gets or sets how the secondary actions are opened; follows the start page unless set.</summary>
+    public InteractionMode InteractionMode
+    {
+        get => (InteractionMode)GetValue(InteractionModeProperty);
+        set => SetValue(InteractionModeProperty, value);
     }
 
     /// <summary>Gets or sets the main action, run on tap.</summary>
@@ -166,6 +187,7 @@ public partial class InteractiveWidgetCard : ContentView
     private void UpdateCommands()
     {
         _state.HasSecondaryActions = SecondaryCommand is not null;
+        _menuAction?.Refresh();
         _state.SupportsNavigation = PreviousCommand is not null || NextCommand is not null;
 
         Observe(ref _observedPrevious, PreviousCommand);
@@ -253,11 +275,14 @@ public partial class InteractiveWidgetCard : ContentView
         Execute(command);
     }
 
-    private static void Execute(ICommand? command)
+    private static bool Execute(ICommand? command)
     {
-        if (command?.CanExecute(null) == true)
+        if (command?.CanExecute(null) != true)
         {
-            command.Execute(null);
+            return false;
         }
+
+        command.Execute(null);
+        return true;
     }
 }

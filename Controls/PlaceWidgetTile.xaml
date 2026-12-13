@@ -12,7 +12,7 @@
     <ContentView.Content>
             <Border Style="{StaticResource DashboardTileBorder}"
                     SemanticProperties.Description="{Binding AccessibleName}"
-                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardPlaceHint}">
+                    SemanticProperties.Hint="{DynamicResource DashboardPlaceHintText}">
                 <Border.Behaviors>
                     <controls:PressBehavior Command="{Binding OpenCommand}"
                                             LongPressCommand="{Binding OpenMenuCommand}" />

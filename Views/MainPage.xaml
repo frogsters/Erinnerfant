@@ -459,7 +459,7 @@
                                                   ColumnSpacing="{DynamicResource SpacingM}"
                                                   MinimumHeightRequest="{StaticResource ButtonMinHeight}"
                                                   SemanticProperties.Description="{Binding AccessibleName}"
-                                                  SemanticProperties.Hint="{x:Static strings:AppResources.DashboardContactHint}">
+                                                  SemanticProperties.Hint="{DynamicResource DashboardContactHintText}">
                                                 <Grid.Behaviors>
                                                     <controls:PressBehavior Command="{Binding CallCommand}"
                                                                             LongPressCommand="{Binding OpenMenuCommand}" />
@@ -538,7 +538,7 @@
                                         <VerticalStackLayout Spacing="0">
                                             <Border Style="{StaticResource DashboardTileBorder}"
                                                     SemanticProperties.Description="{Binding AccessibleName}"
-                                                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardPlaceHint}">
+                                                    SemanticProperties.Hint="{DynamicResource DashboardPlaceHintText}">
                                                 <Border.Behaviors>
                                                     <controls:PressBehavior Command="{Binding OpenCommand}"
                                                                             LongPressCommand="{Binding OpenMenuCommand}" />

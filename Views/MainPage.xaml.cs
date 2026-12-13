@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Erinnerfant.Controls;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Dashboard;
 using Erinnerfant.ViewModels;
@@ -11,15 +12,6 @@ namespace Erinnerfant.Views;
 /// </summary>
 public partial class MainPage : ContentPage
 {
-    /// <summary>Resource key telling item templates whether pictures and gradients are drawn.</summary>
-    private const string ShowDecorationsKey = "DashboardShowDecorations";
-
-    /// <summary>Resource key telling the three-dot buttons whether they are shown (issue #42).</summary>
-    private const string ShowMoreButtonsKey = "DashboardShowMoreButtons";
-
-    /// <summary>Resource key telling the contact grid whether the names are shown beneath the pictures (issue #42).</summary>
-    private const string ShowContactNamesKey = "DashboardShowContactNames";
-
     private const string HeaderAnimationName = "DashboardHeader";
     private const uint HeaderAnimationMilliseconds = 220;
     private const uint ActionMenuAnimationMilliseconds = 180;
@@ -152,9 +144,12 @@ public partial class MainPage : ContentPage
 
     private void ApplyAppearanceResources()
     {
-        Resources[ShowDecorationsKey] = _viewModel.Appearance.ShowDecorations;
-        Resources[ShowMoreButtonsKey] = _viewModel.Appearance.ShowMoreButtons;
-        Resources[ShowContactNamesKey] = _viewModel.Appearance.ShowContactNames;
+        var mode = _viewModel.Appearance.InteractionMode;
+        Resources[DashboardResourceKeys.ShowDecorations] = _viewModel.Appearance.ShowDecorations;
+        Resources[DashboardResourceKeys.ShowContactNames] = _viewModel.Appearance.ShowContactNames;
+        Resources[DashboardResourceKeys.InteractionMode] = mode;
+        Resources[DashboardResourceKeys.ContactHint] = InteractionHints.Contact(mode);
+        Resources[DashboardResourceKeys.PlaceHint] = InteractionHints.Place(mode);
     }
 
     private void OnHeaderSizeChanged(object? sender, EventArgs e)

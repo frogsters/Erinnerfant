@@ -364,7 +364,7 @@ public sealed class QuickLaunchTests
         _quickLaunch.Save([WhatsApp.PackageName]);
         await vm.LoadCommand.ExecuteAsync(null);
 
-        Assert.Equal([Routes.QuickLaunchSettings], _navigation.Visited);
+        Assert.Equal([Routes.SettingsQuickLaunch], _navigation.Visited);
         Assert.False(vm.ShowSetupHint);
         Assert.True(vm.IsSectionVisible);
         Assert.True(vm.ShowTiles);

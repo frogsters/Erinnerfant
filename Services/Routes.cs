@@ -38,6 +38,9 @@ public static class Routes
     /// <summary>Sub-page choosing and ordering the quick-launch apps of the start page (admin tier, issue #38).</summary>
     public const string QuickLaunchSettings = "QuickLaunchSettingsPage";
 
+    /// <summary>Location of the quick-launch settings below the settings start page, for <see cref="INavigationService.GoToAsync"/>.</summary>
+    public const string SettingsQuickLaunch = Settings + "/" + QuickLaunchSettings;
+
     /// <summary>Sub-page with the curves of the key figures (admin tier, issue #32).</summary>
     public const string AdminDashboard = "AdminDashboardPage";
 

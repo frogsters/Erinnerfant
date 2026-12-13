@@ -212,7 +212,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
     /// <summary>Opens the admin settings where the quick-launch apps are chosen.</summary>
     [RelayCommand]
-    private Task OpenSettingsAsync() => RunSafeAsync(() => _navigation.GoToAsync(Routes.QuickLaunchSettings));
+    private Task OpenSettingsAsync() => RunSafeAsync(() => _navigation.GoToAsync(Routes.SettingsQuickLaunch));
 
     /// <summary>Hides the app drawer and clears its search, e.g. when the start page is left.</summary>
     public void DismissDrawer()

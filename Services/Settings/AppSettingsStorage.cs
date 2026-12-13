@@ -1,5 +1,6 @@
 using Erinnerfant.Models;
 using Erinnerfant.Models.Photos;
+using Erinnerfant.Services.Dashboard;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Settings;
@@ -89,6 +90,9 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.PlaceAddPermission"/> (added with the places overview of issue #77).</summary>
     public const string PlaceAddPermissionKey = "settings.placeAddPermission";
 
+    /// <summary>Key of <see cref="AppSettings.InteractionMode"/> (added with the interaction levels of issue #76).</summary>
+    public const string InteractionModeKey = "settings.interactionMode";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -122,7 +126,8 @@ public static class AppSettingsStorage
             [MorningRoutineKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutine),
             [MorningRoutineMinutesKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutineMinutes),
             [CheckInsPerDayKey] = SettingsValueParser.ToStoredValue(settings.CheckInsPerDay),
-            [PlaceAddPermissionKey] = SettingsValueParser.ToStoredValue(settings.PlaceAddPermission)
+            [PlaceAddPermissionKey] = SettingsValueParser.ToStoredValue(settings.PlaceAddPermission),
+            [InteractionModeKey] = SettingsValueParser.ToStoredValue(settings.InteractionMode)
         };
     }
 
@@ -134,6 +139,11 @@ public static class AppSettingsStorage
         ArgumentNullException.ThrowIfNull(read);
         ArgumentNullException.ThrowIfNull(logger);
 
+        var simpleView = Read(read, SimpleViewKey, Defaults.SimpleView, SettingsValueParser.TryParseFlag, logger);
+
+        // Settings of versions before issue #76 have no mode yet: the simple view used to hide the three-dot buttons.
+        var interactionFallback = InteractionModePolicy.MigrateFromSimpleView(simpleView);
+
         return new AppSettings(
             Read(read, ThemeKey, Defaults.Theme, SettingsValueParser.TryParse, logger),
             Read(read, ContrastKey, Defaults.Contrast, SettingsValueParser.TryParse, logger),
@@ -143,7 +153,7 @@ public static class AppSettingsStorage
             Read(read, MinimumCallSecondsKey, Defaults.MinimumCallSeconds, InRange(EvaluationLimits.IsValidMinimumCallSeconds), logger),
             Read(read, MinimumTripMinutesKey, Defaults.MinimumTripMinutes, InRange(EvaluationLimits.IsValidMinimumTripMinutes), logger),
             Read(read, MinimumTripMetersKey, Defaults.MinimumTripMeters, InRange(EvaluationLimits.IsValidMinimumTripMeters), logger),
-            Read(read, SimpleViewKey, Defaults.SimpleView, SettingsValueParser.TryParseFlag, logger),
+            simpleView,
             Read(read, HelpButtonStyleKey, Defaults.HelpButtonStyle, SettingsValueParser.TryParse, logger),
             Read(read, StartInKioskModeKey, Defaults.StartInKioskMode, SettingsValueParser.TryParseFlag, logger),
             Read(read, EnableHomeLauncherKey, Defaults.EnableHomeLauncher, SettingsValueParser.TryParseFlag, logger),
@@ -160,7 +170,8 @@ public static class AppSettingsStorage
             Read(read, MorningRoutineKey, Defaults.MorningRoutine, SettingsValueParser.TryParseFlag, logger),
             Read(read, MorningRoutineMinutesKey, Defaults.MorningRoutineMinutes, InRange(AppSettings.IsValidMorningRoutineMinutes), logger),
             Read(read, CheckInsPerDayKey, Defaults.CheckInsPerDay, InRange(AppSettings.IsValidCheckInsPerDay), logger),
-            Read(read, PlaceAddPermissionKey, Defaults.PlaceAddPermission, SettingsValueParser.TryParse, logger));
+            Read(read, PlaceAddPermissionKey, Defaults.PlaceAddPermission, SettingsValueParser.TryParse, logger),
+            Read(read, InteractionModeKey, interactionFallback, SettingsValueParser.TryParse, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

@@ -63,6 +63,23 @@ public enum HelpButtonStyle
     Hidden = 2
 }
 
+/// <summary>How the secondary actions of the start page tiles (contacts, places, lists, hint cards) are opened (issue #76).</summary>
+/// <remarks>
+/// A separate axis from the purely visual <see cref="AppSettings.SimpleView"/> and from the text size. Values are fixed
+/// explicitly: new options are appended, so stored settings never change meaning.
+/// </remarks>
+public enum InteractionMode
+{
+    /// <summary>Only a long press opens the actions; the three-dot button is hidden ("Normal").</summary>
+    LongPressOnly = 0,
+
+    /// <summary>A long press and the three-dot button both open the actions ("Beides", the default).</summary>
+    Both = 1,
+
+    /// <summary>Only the three-dot button opens the actions; a long press counts as a normal tap ("Einfach").</summary>
+    ButtonOnly = 2
+}
+
 /// <summary>Whether the user may add new places on the places overview (issue #77).</summary>
 /// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
 public enum PlaceAddPermission
@@ -140,6 +157,10 @@ public enum CallNoteReminderChannel
 /// Whether the elephant may become grumpy when neglected; off, its lowest mood is sad (issue #31).
 /// </param>
 /// <param name="PlaceAddPermission">Whether the user may add new places on the places overview (issue #77).</param>
+/// <param name="InteractionMode">
+/// How the actions menus of the start page tiles are opened: long press, three-dot button or both (issue #76). Independent
+/// of <paramref name="SimpleView"/> and <paramref name="TextScale"/>.
+/// </param>
 /// <param name="CallNoteReminderChannel">How the reminder to note a finished phone call is delivered (issue #33).</param>
 /// <param name="DemoMode">
 /// Whether the demo mode accelerates the elephant, its visitors and the start page hints to minutes and seconds, only
@@ -189,7 +210,8 @@ public sealed record AppSettings(
     bool MorningRoutine = true,
     int MorningRoutineMinutes = AppSettings.DefaultMorningRoutineMinutes,
     int CheckInsPerDay = AppSettings.DefaultCheckInsPerDay,
-    PlaceAddPermission PlaceAddPermission = PlaceAddPermission.Automatic)
+    PlaceAddPermission PlaceAddPermission = PlaceAddPermission.Automatic,
+    InteractionMode InteractionMode = InteractionMode.Both)
 {
     /// <summary>The fewest check-ins per day.</summary>
     public const int MinCheckInsPerDay = 1;

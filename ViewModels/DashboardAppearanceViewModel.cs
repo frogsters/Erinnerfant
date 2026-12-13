@@ -28,7 +28,7 @@ public sealed partial class DashboardAppearanceViewModel : ObservableObject
         nameof(IsHelpCompact),
         nameof(IsHelpShown),
         nameof(AnimationsEnabled),
-        nameof(ShowMoreButtons),
+        nameof(InteractionMode),
         nameof(ShowContactNames),
         nameof(StacksTodayActions))]
     private DashboardAppearance appearance;
@@ -65,8 +65,8 @@ public sealed partial class DashboardAppearanceViewModel : ObservableObject
     /// <summary>Gets a value indicating whether header, hints and menus are animated.</summary>
     public bool AnimationsEnabled => Appearance.AnimationsEnabled;
 
-    /// <summary>Gets a value indicating whether the three-dot buttons are shown (never in the simple view).</summary>
-    public bool ShowMoreButtons => Appearance.ShowMoreButtons;
+    /// <summary>Gets how the actions menus of the tiles are opened (issue #76), independent of the simple view.</summary>
+    public InteractionMode InteractionMode => Appearance.InteractionMode;
 
     /// <summary>Gets a value indicating whether the contact grid shows the names beneath the pictures.</summary>
     public bool ShowContactNames => Appearance.ShowContactNames;

@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model for the appearance settings (theme, contrast, simple view, colors, text size, the alert tone of the proactive
+/// View model for the appearance settings (theme, contrast, simple view, interaction level, colors, text size, the alert tone of the proactive
 /// cards, the help button style and the elephant of the start page).
 /// Changes are saved immediately and applied live by the theme service.
 /// </summary>
@@ -68,7 +68,18 @@ public class AppearanceSettingsViewModel : ViewModelBase
                     new(AppResources.SimpleViewOn, true)
                 },
                 value => Save(s => s with { SimpleView = (bool)value }),
-                AppResources.SettingsSimpleViewHint)
+                AppResources.SettingsSimpleViewHint),
+            new(
+                AppResources.SettingsInteractionModeTitle,
+                current.InteractionMode,
+                new Choice[]
+                {
+                    new(AppResources.InteractionModeLongPressOnly, InteractionMode.LongPressOnly),
+                    new(AppResources.InteractionModeBoth, InteractionMode.Both),
+                    new(AppResources.InteractionModeButtonOnly, InteractionMode.ButtonOnly)
+                },
+                value => Save(s => s with { InteractionMode = (InteractionMode)value }),
+                AppResources.SettingsInteractionModeHint)
         };
 
         // The color choice only exists where Material You does (Android 12+).

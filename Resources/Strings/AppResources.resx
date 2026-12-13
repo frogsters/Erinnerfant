@@ -4199,4 +4199,34 @@
   <data name="PlacesAddPermissionBlocked" xml:space="preserve">
     <value>Nicht erlaubt</value>
   </data>
+  <data name="DashboardContactHintBoth" xml:space="preserve">
+    <value>Tippen ruft an. Lange drücken oder der Knopf mit den drei Punkten öffnet weitere Möglichkeiten.</value>
+  </data>
+  <data name="DashboardContactHintButton" xml:space="preserve">
+    <value>Tippen ruft an. Der Knopf mit den drei Punkten öffnet weitere Möglichkeiten.</value>
+  </data>
+  <data name="DashboardPlaceHintBoth" xml:space="preserve">
+    <value>Tippen zeigt den Ort auf der Karte. Lange drücken oder der Knopf mit den drei Punkten öffnet weitere Möglichkeiten.</value>
+  </data>
+  <data name="DashboardPlaceHintButton" xml:space="preserve">
+    <value>Tippen zeigt den Ort auf der Karte. Der Knopf mit den drei Punkten öffnet weitere Möglichkeiten.</value>
+  </data>
+  <data name="WidgetOpenActionsAction" xml:space="preserve">
+    <value>Aktionen öffnen</value>
+  </data>
+  <data name="SettingsInteractionModeTitle" xml:space="preserve">
+    <value>Bedienungsebene</value>
+  </data>
+  <data name="SettingsInteractionModeHint" xml:space="preserve">
+    <value>Bestimmt, wie auf der Startseite das Menü mit weiteren Möglichkeiten für Kontakte, Orte, Listen und Hinweise geöffnet wird. Unabhängig von der einfachen Darstellung und von der Textgröße. Mit der Sprachausgabe (TalkBack) ist das Menü in jeder Stufe als Aktion erreichbar.</value>
+  </data>
+  <data name="InteractionModeLongPressOnly" xml:space="preserve">
+    <value>Normal – nur langes Drücken, ohne Knopf mit drei Punkten</value>
+  </data>
+  <data name="InteractionModeBoth" xml:space="preserve">
+    <value>Beides – langes Drücken und Knopf mit drei Punkten</value>
+  </data>
+  <data name="InteractionModeButtonOnly" xml:space="preserve">
+    <value>Einfach – nur der Knopf mit drei Punkten, langes Drücken zählt als Tippen</value>
+  </data>
 </root>

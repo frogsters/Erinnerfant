@@ -22,9 +22,9 @@ namespace Erinnerfant.Services.Dashboard;
 /// Whether cards waiting for the senior breathe gently (issue #37): only with animations, in the normal view and with
 /// normal contrast.
 /// </param>
-/// <param name="ShowMoreButtons">
-/// Whether the three-dot buttons of cards, contacts and places are shown (issue #42): never in the simple view, where
-/// a long press still opens the actions.
+/// <param name="InteractionMode">
+/// How the actions of cards, contacts, places and lists are opened (issues #42, #76): by a long press, the three-dot button
+/// or both; chosen in the settings and independent of the simple view.
 /// </param>
 /// <param name="ShowContactNames">
 /// Whether the grid of contacts shows the name beneath each round picture (issue #42): up to the text size "Normal";
@@ -40,10 +40,13 @@ public sealed record DashboardAppearance(
     bool AnimationsEnabled,
     bool ShowTamagotchi = false,
     bool ShowAttentionCues = false,
-    bool ShowMoreButtons = true,
+    InteractionMode InteractionMode = InteractionMode.Both,
     bool ShowContactNames = true,
     bool StacksTodayActions = false)
 {
+    /// <summary>Gets a value indicating whether the three-dot buttons are shown.</summary>
+    public bool ShowMoreButtons => InteractionModePolicy.ShowsMoreButton(InteractionMode);
+
     /// <summary>Gets the appearance of the given settings and system accessibility state.</summary>
     public static DashboardAppearance Resolve(AppSettings settings, SystemAccessibilityState system)
     {
@@ -58,7 +61,7 @@ public sealed record DashboardAppearance(
             AnimationsEnabled: !system.AreAnimationsReduced,
             ShowTamagotchi: showDecorations && settings.ShowTamagotchi,
             ShowAttentionCues: showDecorations && !system.AreAnimationsReduced,
-            ShowMoreButtons: !settings.SimpleView,
+            InteractionMode: settings.InteractionMode,
             ShowContactNames: settings.TextScale is TextScale.ExtraSmall or TextScale.Small or TextScale.Normal,
             StacksTodayActions: DashboardLayoutMetrics.StacksTodayActions(settings.TextScale));
     }

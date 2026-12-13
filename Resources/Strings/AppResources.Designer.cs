@@ -12529,5 +12529,95 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PlacesAddPermissionBlocked", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen ruft an. Lange drücken oder der Knopf mit den drei Punkten öffnet weitere Möglichkeiten..
+        /// </summary>
+        public static string DashboardContactHintBoth {
+            get {
+                return ResourceManager.GetString("DashboardContactHintBoth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen ruft an. Der Knopf mit den drei Punkten öffnet weitere Möglichkeiten..
+        /// </summary>
+        public static string DashboardContactHintButton {
+            get {
+                return ResourceManager.GetString("DashboardContactHintButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen zeigt den Ort auf der Karte. Lange drücken oder der Knopf mit den drei Punkten öffnet weitere[rest of string was truncated].
+        /// </summary>
+        public static string DashboardPlaceHintBoth {
+            get {
+                return ResourceManager.GetString("DashboardPlaceHintBoth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen zeigt den Ort auf der Karte. Der Knopf mit den drei Punkten öffnet weitere Möglichkeiten..
+        /// </summary>
+        public static string DashboardPlaceHintButton {
+            get {
+                return ResourceManager.GetString("DashboardPlaceHintButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktionen öffnen.
+        /// </summary>
+        public static string WidgetOpenActionsAction {
+            get {
+                return ResourceManager.GetString("WidgetOpenActionsAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bedienungsebene.
+        /// </summary>
+        public static string SettingsInteractionModeTitle {
+            get {
+                return ResourceManager.GetString("SettingsInteractionModeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bestimmt, wie auf der Startseite das Menü mit weiteren Möglichkeiten für Kontakte, Orte, Listen und [rest of string was truncated].
+        /// </summary>
+        public static string SettingsInteractionModeHint {
+            get {
+                return ResourceManager.GetString("SettingsInteractionModeHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Normal – nur langes Drücken, ohne Knopf mit drei Punkten.
+        /// </summary>
+        public static string InteractionModeLongPressOnly {
+            get {
+                return ResourceManager.GetString("InteractionModeLongPressOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beides – langes Drücken und Knopf mit drei Punkten.
+        /// </summary>
+        public static string InteractionModeBoth {
+            get {
+                return ResourceManager.GetString("InteractionModeBoth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einfach – nur der Knopf mit drei Punkten, langes Drücken zählt als Tippen.
+        /// </summary>
+        public static string InteractionModeButtonOnly {
+            get {
+                return ResourceManager.GetString("InteractionModeButtonOnly", resourceCulture);
+            }
+        }
     }
 }

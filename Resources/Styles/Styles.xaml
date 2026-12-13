@@ -367,13 +367,6 @@
         <Setter Property="CornerRadius" Value="14" />
     </Style>
 
-    <Style x:Key="CompactTileSecondaryButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
-        <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
-        <Setter Property="MinimumHeightRequest" Value="{StaticResource GameButtonMinHeight}" />
-        <Setter Property="Padding" Value="8,4" />
-        <Setter Property="CornerRadius" Value="14" />
-    </Style>
-
     <Style x:Key="GamePageGrid" TargetType="Grid">
         <Setter Property="Padding" Value="{DynamicResource GamePagePadding}" />
         <Setter Property="RowSpacing" Value="{DynamicResource SpacingS}" />

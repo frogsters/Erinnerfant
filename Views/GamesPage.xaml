@@ -62,7 +62,7 @@
                                     StrokeThickness="3"
                                     Stroke="#F9A825">
                                 <Grid>
-                                    <!-- Two tiles per row: picture on top, details and stacked buttons beneath. -->
+                                    <!-- Two tiles per row: picture on top, details and the start button beneath. -->
                                     <Grid RowDefinitions="Auto,*,Auto"
                                           IsVisible="{Binding IsCompact}">
                                         <Image Source="{Binding ImageFile}"
@@ -98,10 +98,6 @@
                                             <Button Style="{StaticResource CompactTileButton}"
                                                     Text="{x:Static strings:AppResources.PuzzleStartButton}"
                                                     Command="{Binding PlayCommand}" />
-                                            <Button Style="{StaticResource CompactTileSecondaryButton}"
-                                                    Text="{x:Static strings:AppResources.GamesChooseLevelButton}"
-                                                    SemanticProperties.Description="{x:Static strings:AppResources.GamesChooseLevelDescription}"
-                                                    Command="{Binding ChooseLevelCommand}" />
                                         </VerticalStackLayout>
                                     </Grid>
 
@@ -136,18 +132,10 @@
                                             <Label Style="{StaticResource CardDetailLabel}"
                                                    Text="{Binding PersonalBestText}"
                                                    AutomationProperties.IsInAccessibleTree="False" />
-                                            <Grid ColumnDefinitions="*,*"
-                                                  ColumnSpacing="{DynamicResource SpacingXS}"
-                                                  Padding="0,4,0,0">
-                                                <Button Style="{StaticResource CompactTileButton}"
-                                                        Text="{x:Static strings:AppResources.PuzzleStartButton}"
-                                                        Command="{Binding PlayCommand}" />
-                                                <Button Grid.Column="1"
-                                                        Style="{StaticResource CompactTileSecondaryButton}"
-                                                        Text="{x:Static strings:AppResources.GamesChooseLevelButton}"
-                                                        SemanticProperties.Description="{x:Static strings:AppResources.GamesChooseLevelDescription}"
-                                                        Command="{Binding ChooseLevelCommand}" />
-                                            </Grid>
+                                            <Button Style="{StaticResource CompactTileButton}"
+                                                    Margin="0,4,0,0"
+                                                    Text="{x:Static strings:AppResources.PuzzleStartButton}"
+                                                    Command="{Binding PlayCommand}" />
                                         </VerticalStackLayout>
                                     </Grid>
                                 </Grid>

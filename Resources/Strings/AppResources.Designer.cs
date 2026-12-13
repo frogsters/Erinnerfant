@@ -5249,42 +5249,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Stufe wählen.
-        /// </summary>
-        public static string GamesChooseLevelButton {
-            get {
-                return ResourceManager.GetString("GamesChooseLevelButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Schwierigkeitsstufe selbst wählen.
-        /// </summary>
-        public static string GamesChooseLevelDescription {
-            get {
-                return ResourceManager.GetString("GamesChooseLevelDescription", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Welche Stufe möchtest du spielen?.
-        /// </summary>
-        public static string GamesChooseLevelTitle {
-            get {
-                return ResourceManager.GetString("GamesChooseLevelTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Stufe {0}.
-        /// </summary>
-        public static string GamesLevelOptionFormat {
-            get {
-                return ResourceManager.GetString("GamesLevelOptionFormat", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Du hast noch ein offenes Spiel. Möchtest du es weiterspielen oder neu beginnen?.
         /// </summary>
         public static string GamesOpenGameTitle {

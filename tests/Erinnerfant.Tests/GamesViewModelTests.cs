@@ -63,18 +63,30 @@ public sealed class GamesViewModelTests : IAsyncDisposable
     }
 
     [Fact]
-    public async Task ChooseLevel_OffersTheUnlockedLevelsAndOpensTheChosenOne()
+    public void Tile_OffersNoSeparateLevelChoice()
+    {
+        var vm = CreateGames();
+
+        // The level is chosen on the "Wer spielt?" screen after "Los geht's" (issue #56), not on the tile.
+        Assert.All(vm.Tiles, tile => Assert.Null(typeof(GameTileViewModel).GetProperty("ChooseLevelCommand")));
+        Assert.Equal(["PlayCommand"], typeof(GameTileViewModel).GetProperties().Where(p => p.Name.EndsWith("Command", StringComparison.Ordinal)).Select(p => p.Name));
+        Assert.Null(typeof(GamesViewModel).GetProperty("ChooseLevelCommand"));
+    }
+
+    [Fact]
+    public async Task Play_NeverPassesALevelBecauseThePlayerPickerAsks()
     {
         var vm = CreateGames();
         await vm.LoadCommand.ExecuteAsync(null);
-        _dialogs.Choice = "Stufe 3";
 
-        await vm.Tiles[0].ChooseLevelCommand.ExecuteAsync(null);
+        foreach (var tile in vm.Tiles)
+        {
+            await tile.PlayCommand.ExecuteAsync(null);
+        }
 
-        Assert.Equal(ImagePuzzleLevelCatalog.StandardLevelCount, _dialogs.LastOptions.Count);
-        var (route, parameters) = Assert.Single(_navigation.Pushed);
-        Assert.Equal(Routes.ImagePuzzle, route);
-        Assert.Equal(3, parameters![ImagePuzzleViewModel.LevelParameter]);
+        Assert.Equal(vm.Tiles.Count, _navigation.Pushed.Count);
+        Assert.All(_navigation.Pushed, pushed => Assert.Empty(pushed.Parameters!));
+        Assert.Empty(_dialogs.LastOptions);
     }
 
     [Fact]

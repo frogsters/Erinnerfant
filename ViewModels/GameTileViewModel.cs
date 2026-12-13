@@ -7,13 +7,12 @@ using Erinnerfant.Resources.Strings;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// One illustrated, colorful tile of the games menu (issues #26, #27): a tap plays at the adaptive level, "Stufe wählen"
-/// lets the player choose the level by hand.
+/// One illustrated, colorful tile of the games menu (issues #26, #27, #56): a tap opens the game, the level is chosen
+/// afterwards on the "Wer spielt?" screen.
 /// </summary>
 public sealed partial class GameTileViewModel : ObservableObject
 {
     private readonly Func<GameTileViewModel, Task> _play;
-    private readonly Func<GameTileViewModel, Task> _chooseLevel;
 
     [ObservableProperty]
     private string? imageFile;
@@ -43,15 +42,13 @@ public sealed partial class GameTileViewModel : ObservableObject
     /// <param name="quizType">The game.</param>
     /// <param name="title">The name of the game.</param>
     /// <param name="subtitle">One short line on what the game is about.</param>
-    /// <param name="play">Starts the game at the adaptive level.</param>
-    /// <param name="chooseLevel">Lets the player choose the level.</param>
-    public GameTileViewModel(QuizType quizType, string title, string subtitle, Func<GameTileViewModel, Task> play, Func<GameTileViewModel, Task> chooseLevel)
+    /// <param name="play">Opens the game.</param>
+    public GameTileViewModel(QuizType quizType, string title, string subtitle, Func<GameTileViewModel, Task> play)
     {
         QuizType = quizType;
         Title = title;
         Subtitle = subtitle;
         _play = play;
-        _chooseLevel = chooseLevel;
     }
 
     /// <summary>Gets the game.</summary>
@@ -100,11 +97,7 @@ public sealed partial class GameTileViewModel : ObservableObject
         GridColumns = columns;
     }
 
-    /// <summary>Plays at the adaptive level.</summary>
+    /// <summary>Opens the game.</summary>
     [RelayCommand]
     private Task PlayAsync() => _play(this);
-
-    /// <summary>Chooses the level by hand.</summary>
-    [RelayCommand]
-    private Task ChooseLevelAsync() => _chooseLevel(this);
 }

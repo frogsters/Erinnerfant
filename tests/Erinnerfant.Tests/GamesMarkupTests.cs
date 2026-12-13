@@ -154,7 +154,7 @@ public class GamesMarkupTests
             Assert.Contains(layout.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Title}");
             Assert.Contains(layout.Descendants(), e => (string?)e.Attribute("Text") == "{Binding LevelText}");
             Assert.Equal(1, layout.Descendants().Count(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding PlayCommand}"));
-            Assert.Equal(1, layout.Descendants().Count(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding ChooseLevelCommand}"));
+            Assert.Equal(1, layout.Descendants().Count(e => e.Name.LocalName == "Button"));
         }
     }
 
@@ -180,15 +180,12 @@ public class GamesMarkupTests
     }
 
     [Fact]
-    public void CompactTileButtons_KeepTheMinimumTouchTarget()
+    public void CompactTileButton_KeepsTheMinimumTouchTarget()
     {
-        foreach (var key in new[] { "CompactTileButton", "CompactTileSecondaryButton" })
-        {
-            var setters = XamlStyles.Find(key).Elements()
-                .ToDictionary(e => (string)e.Attribute("Property")!, e => (string?)e.Attribute("Value"));
+        var setters = XamlStyles.Find("CompactTileButton").Elements()
+            .ToDictionary(e => (string)e.Attribute("Property")!, e => (string?)e.Attribute("Value"));
 
-            Assert.Equal("{StaticResource GameButtonMinHeight}", setters["MinimumHeightRequest"]);
-        }
+        Assert.Equal("{StaticResource GameButtonMinHeight}", setters["MinimumHeightRequest"]);
     }
 
     [Fact]

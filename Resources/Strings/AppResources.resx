@@ -1772,18 +1772,6 @@
   <data name="GamesNoPersonalBest" xml:space="preserve">
     <value>Noch keine Bestleistung – leg los!</value>
   </data>
-  <data name="GamesChooseLevelButton" xml:space="preserve">
-    <value>Stufe wählen</value>
-  </data>
-  <data name="GamesChooseLevelDescription" xml:space="preserve">
-    <value>Schwierigkeitsstufe selbst wählen</value>
-  </data>
-  <data name="GamesChooseLevelTitle" xml:space="preserve">
-    <value>Welche Stufe möchtest du spielen?</value>
-  </data>
-  <data name="GamesLevelOptionFormat" xml:space="preserve">
-    <value>Stufe {0}</value>
-  </data>
   <data name="GamesOpenGameTitle" xml:space="preserve">
     <value>Du hast noch ein offenes Spiel. Möchtest du es weiterspielen oder neu beginnen?</value>
   </data>

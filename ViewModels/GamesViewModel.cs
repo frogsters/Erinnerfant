@@ -1,5 +1,4 @@
 using System.Collections.ObjectModel;
-using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
@@ -147,13 +146,13 @@ public sealed partial class GamesViewModel : ViewModelBase
 
     private GameTileViewModel CreateTile(QuizType quizType) => quizType switch
     {
-        QuizType.ImagePuzzle => new GameTileViewModel(quizType, AppResources.GamesImagePuzzleTitle, AppResources.GamesImagePuzzleSubtitle, PlayAsync, ChooseLevelAsync),
-        QuizType.FindHugo => new GameTileViewModel(quizType, AppResources.GamesFindHugoTitle, AppResources.GamesFindHugoSubtitle, PlayAsync, ChooseLevelAsync),
-        QuizType.DiceQuiz => new GameTileViewModel(quizType, AppResources.GamesDiceQuizTitle, AppResources.GamesDiceQuizSubtitle, PlayAsync, ChooseLevelAsync),
-        QuizType.Stroop => new GameTileViewModel(quizType, AppResources.GamesStroopTitle, AppResources.GamesStroopSubtitle, PlayAsync, ChooseLevelAsync),
-        QuizType.SimonSays => new GameTileViewModel(quizType, AppResources.GamesSimonSaysTitle, AppResources.GamesSimonSaysSubtitle, PlayAsync, ChooseLevelAsync),
-        QuizType.ReactionTest => new GameTileViewModel(quizType, AppResources.GamesReactionTestTitle, AppResources.GamesReactionTestSubtitle, PlayAsync, ChooseLevelAsync),
-        QuizType.Drawing => new GameTileViewModel(quizType, AppResources.GamesDrawingTitle, AppResources.GamesDrawingSubtitle, PlayAsync, ChooseLevelAsync),
+        QuizType.ImagePuzzle => new GameTileViewModel(quizType, AppResources.GamesImagePuzzleTitle, AppResources.GamesImagePuzzleSubtitle, PlayAsync),
+        QuizType.FindHugo => new GameTileViewModel(quizType, AppResources.GamesFindHugoTitle, AppResources.GamesFindHugoSubtitle, PlayAsync),
+        QuizType.DiceQuiz => new GameTileViewModel(quizType, AppResources.GamesDiceQuizTitle, AppResources.GamesDiceQuizSubtitle, PlayAsync),
+        QuizType.Stroop => new GameTileViewModel(quizType, AppResources.GamesStroopTitle, AppResources.GamesStroopSubtitle, PlayAsync),
+        QuizType.SimonSays => new GameTileViewModel(quizType, AppResources.GamesSimonSaysTitle, AppResources.GamesSimonSaysSubtitle, PlayAsync),
+        QuizType.ReactionTest => new GameTileViewModel(quizType, AppResources.GamesReactionTestTitle, AppResources.GamesReactionTestSubtitle, PlayAsync),
+        QuizType.Drawing => new GameTileViewModel(quizType, AppResources.GamesDrawingTitle, AppResources.GamesDrawingSubtitle, PlayAsync),
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no tile.")
     };
 
@@ -182,20 +181,6 @@ public sealed partial class GamesViewModel : ViewModelBase
     };
 
     private Task PlayAsync(GameTileViewModel tile) => RunSafeAsync(() => StartAsync(tile.QuizType, level: null));
-
-    private Task ChooseLevelAsync(GameTileViewModel tile) => RunSafeAsync(async () =>
-    {
-        var culture = CultureInfo.CurrentCulture;
-        var options = Enumerable.Range(1, Math.Max(1, tile.MaxSelectableLevel))
-            .Select(level => string.Format(culture, AppResources.GamesLevelOptionFormat, level))
-            .ToList();
-        var choice = await _dialogs.ChooseAsync(AppResources.GamesChooseLevelTitle, AppResources.CommonCancel, options);
-        var index = choice is null ? -1 : options.IndexOf(choice);
-        if (index >= 0)
-        {
-            await StartAsync(tile.QuizType, index + 1);
-        }
-    });
 
     /// <summary>
     /// Opens a game. A kept game of the same kind is offered to continue first; starting a new one ends it, which counts

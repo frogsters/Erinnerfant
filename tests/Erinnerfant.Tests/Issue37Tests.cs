@@ -457,8 +457,8 @@ public class Issue37Tests
         Assert.Contains("controls:AttentionPulse.IsActive=\"{Binding Engagement.PulseOpenGame}\"", main);
         Assert.Contains("controls:AttentionPulse.IsActive=\"{Binding Engagement.PulseOpenLists}\"", main);
         Assert.Contains("controls:AttentionPulse.IsActive=\"{Binding Engagement.PulseNotices}\"", main);
-        Assert.Contains("{Binding Tamagotchi.AcceptInvitationCommand}", main);
-        Assert.Contains("IsVisible=\"{Binding Tamagotchi.ShowInvitation}\"", main);
+        Assert.DoesNotContain("Tamagotchi.AcceptInvitationCommand", main);
+        Assert.DoesNotContain("Tamagotchi.ShowInvitation", main);
         Assert.Contains("BindableLayout.ItemsSource=\"{Binding EngagementGroups}\"", settingsPage);
         Assert.Contains("<themes:SettingsSizes />", settingsPage);
     }

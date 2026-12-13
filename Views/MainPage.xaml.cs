@@ -7,7 +7,7 @@ namespace Erinnerfant.Views;
 
 /// <summary>
 /// Start page (dashboard) of issue #29: the header with clock and weather that collapses while scrolling, the sticky
-/// help strip, the stacked hints, contacts, places and the Today panel.
+/// help strip, the Today panel with the task bar, contacts, places, lists and apps.
 /// </summary>
 public partial class MainPage : ContentPage
 {
@@ -22,8 +22,6 @@ public partial class MainPage : ContentPage
 
     private const string HeaderAnimationName = "DashboardHeader";
     private const uint HeaderAnimationMilliseconds = 220;
-    private const uint NoticeAnimationMilliseconds = 260;
-    private const double NoticeSlideOffset = -16;
     private const uint ActionMenuAnimationMilliseconds = 180;
     private const double ActionMenuSlideOffset = 24;
 
@@ -47,7 +45,6 @@ public partial class MainPage : ContentPage
         viewModel.Tamagotchi.PropertyChanged += OnTamagotchiChanged;
         viewModel.Menus.PropertyChanged += OnMenusChanged;
         HeaderPanel.SizeChanged += OnHeaderSizeChanged;
-        NoticeStack.ChildAdded += OnNoticeAdded;
     }
 
     private async void OnTrackingIconTapped(object? sender, TappedEventArgs e)
@@ -207,20 +204,6 @@ public partial class MainPage : ContentPage
         HeaderPanel.HeightRequest = expanded || compactHeight <= 0 ? -1 : compactHeight;
         ExpandedHeader.Opacity = expanded ? 1 : 0;
         CompactHeader.Opacity = expanded ? 0 : 1;
-    }
-
-    private async void OnNoticeAdded(object? sender, ElementEventArgs e)
-    {
-        if (e.Element is not View notice || !_viewModel.Appearance.AnimationsEnabled)
-        {
-            return;
-        }
-
-        notice.Opacity = 0;
-        notice.TranslationY = NoticeSlideOffset;
-        await Task.WhenAll(
-            notice.FadeToAsync(1, NoticeAnimationMilliseconds, Easing.CubicOut),
-            notice.TranslateToAsync(0, 0, NoticeAnimationMilliseconds, Easing.CubicOut));
     }
 
     /// <summary>Reads the countdown start and the confirmation aloud, as they appear without the senior moving focus.</summary>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.TasksPage"
+             x:DataType="vm:TasksViewModel"
+             Title="{x:Static strings:AppResources.NavTasks}">
+
+    <!--
+        Tasks page of the bottom navigation (issue #71): how many tasks are open with the progress of today, then every
+        open hint card, oldest first. A tap on a card does it; long press or the three dots offer "Später" and "Weglegen".
+    -->
+    <Grid SafeAreaEdges="All">
+        <ScrollView Style="{StaticResource PageScrollView}"
+                    Scrolled="OnScrolled">
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <VerticalStackLayout x:Name="TasksSummary"
+                                     Style="{StaticResource TextGroupLayout}"
+                                     SemanticProperties.Description="{Binding Summary.AccessibleText}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level1"
+                           Text="{Binding Summary.Text}"
+                           IsVisible="{Binding Summary.IsVisible}" />
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level1"
+                           Text="{x:Static strings:AppResources.TasksEmpty}"
+                           IsVisible="{Binding Summary.HasNoOpenTasks}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Summary.ProgressText}" />
+                    <ProgressBar x:Name="TasksProgress"
+                                 Progress="{Binding Summary.Progress}"
+                                 ProgressColor="{DynamicResource Primary}" />
+                </VerticalStackLayout>
+
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.TasksIntro}"
+                       IsVisible="{Binding Summary.IsVisible}" />
+
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding Feed.ErrorMessage}"
+                       IsVisible="{Binding Feed.HasError}" />
+
+                <VerticalStackLayout x:Name="TaskCards"
+                                     Style="{StaticResource ListLayout}"
+                                     IsVisible="{Binding Feed.HasCards}"
+                                     BindableLayout.ItemsSource="{Binding Feed.Cards}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ProactiveCardViewModel">
+                            <controls:ProactiveCardView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

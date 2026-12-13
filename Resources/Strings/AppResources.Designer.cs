@@ -5888,15 +5888,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to SOS.
-        /// </summary>
-        public static string MainHelpHeaderButton {
-            get {
-                return ResourceManager.GetString("MainHelpHeaderButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Einfache Darstellung.
         /// </summary>
         public static string SettingsSimpleViewTitle {
@@ -11951,6 +11942,78 @@ namespace Erinnerfant.Resources.Strings {
         public static string AdminRelativeRoundsFormat {
             get {
                 return ResourceManager.GetString("AdminRelativeRoundsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aufgaben.
+        /// </summary>
+        public static string NavTasks {
+            get {
+                return ResourceManager.GetString("NavTasks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Aufgabe zu erledigen.
+        /// </summary>
+        public static string DashboardTaskBarOne {
+            get {
+                return ResourceManager.GetString("DashboardTaskBarOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Aufgaben zu erledigen.
+        /// </summary>
+        public static string DashboardTaskBarFormat {
+            get {
+                return ResourceManager.GetString("DashboardTaskBarFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen öffnet die Liste aller Aufgaben.
+        /// </summary>
+        public static string DashboardTaskBarHint {
+            get {
+                return ResourceManager.GetString("DashboardTaskBarHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} heute erledigt.
+        /// </summary>
+        public static string TasksProgressFormat {
+            get {
+                return ResourceManager.GetString("TasksProgressFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, {1}.
+        /// </summary>
+        public static string TasksAccessibleFormat {
+            get {
+                return ResourceManager.GetString("TasksAccessibleFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gerade ist nichts zu erledigen – alles erledigt..
+        /// </summary>
+        public static string TasksEmpty {
+            get {
+                return ResourceManager.GetString("TasksEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hier stehen alle Aufgaben, die gerade anstehen. Tippe auf eine Aufgabe, um sie zu erledigen..
+        /// </summary>
+        public static string TasksIntro {
+            get {
+                return ResourceManager.GetString("TasksIntro", resourceCulture);
             }
         }
     }

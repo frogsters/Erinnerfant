@@ -37,7 +37,7 @@ public class EmergencyMarkupTests
     }
 
     [Fact]
-    public void StartPage_ShowsTheCompactSosButtonInTheTitleBarOnTheRightAndNotBeneathTheHeader()
+    public void StartPage_ShowsTheCompactSosIconButtonInTheTitleBarOnTheRightAndNotBeneathTheHeader()
     {
         var button = Assert.Single(HelpButtons(), e => (string?)e.Attribute(X + "Name") == "HeaderHelpButton");
         var titleBar = Assert.Single(button.Ancestors(), a => (string?)a.Attribute(X + "Name") == "TitleBar");
@@ -46,15 +46,15 @@ public class EmergencyMarkupTests
         Assert.Contains(button.Ancestors(), a => a.Name.LocalName == "Shell.TitleView");
         Assert.DoesNotContain(button.Ancestors(), a => (string?)a.Attribute(X + "Name") == "StickyTop");
         Assert.Equal("{StaticResource DashboardHeaderHelpButton}", (string?)button.Attribute("Style"));
-        Assert.Equal("{x:Static strings:AppResources.MainHelpHeaderButton}", (string?)button.Attribute("Text"));
+        Assert.Null(button.Attribute("Text"));
         Assert.Equal("{Binding Appearance.IsHelpCompact}", (string?)button.Attribute("IsVisible"));
         Assert.Equal("{x:Static strings:AppResources.MainHelpButtonDescription}", (string?)button.Attribute("SemanticProperties.Description"));
         Assert.Contains(button.Descendants(), e => e.Name.LocalName == "FontImageSource"
             && (string?)e.Attribute("Glyph") == "{x:Static res:Icons.Emergency}"
             && (string?)e.Attribute("Color") == "{DynamicResource OnEmergency}");
 
-        // The title keeps the wider left column (about 60 %), the button the right one (about 40 %); the pin stays beside the title.
-        Assert.Equal("3*,2*", (string?)titleBar.Attribute("ColumnDefinitions"));
+        // The title takes the free width; the icon-only button (issue #71) sits on the right; the pin stays beside the title.
+        Assert.Equal("*,Auto", (string?)titleBar.Attribute("ColumnDefinitions"));
         Assert.Null(title.Attribute("Grid.Column"));
         Assert.Equal("1", (string?)button.Ancestors().First(a => a.Parent == titleBar).Attribute("Grid.Column"));
         Assert.Contains(title.Parent!.Elements(), e => (string?)e.Attribute(X + "Name") == "TrackingIcon");

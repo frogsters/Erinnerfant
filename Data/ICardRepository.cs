@@ -27,4 +27,7 @@ public interface ICardRepository
 
     /// <summary>Gets the cards the user dismissed since <paramref name="fromUtc"/>, e.g. for the same-day category cooldown.</summary>
     Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc);
+
+    /// <summary>Gets the cards completed since <paramref name="fromUtc"/>, e.g. the tasks done today (issue #71).</summary>
+    Task<IReadOnlyList<ProactiveCard>> GetCompletedSinceAsync(DateTime fromUtc);
 }

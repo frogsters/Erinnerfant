@@ -8,6 +8,7 @@
     <!-- Base font sizes at "Normal" text size; ThemeService scales every double in this dictionary. -->
     <x:Double x:Key="FontSizeBody">22</x:Double>
     <x:Double x:Key="FontSizeSecondary">20</x:Double>
+    <x:Double x:Key="FontSizeCaption">19</x:Double>
     <x:Double x:Key="FontSizeSubheadline">26</x:Double>
     <x:Double x:Key="FontSizeHeadline">32</x:Double>
     <x:Double x:Key="FontSizeButton">24</x:Double>

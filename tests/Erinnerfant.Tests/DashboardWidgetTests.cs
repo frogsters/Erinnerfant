@@ -608,7 +608,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var name = Assert.Single(tile, e => (string?)e.Attribute("Text") == "{Binding Name, Converter={StaticResource TileLabelText}}");
         Assert.Equal("Center", (string?)name.Attribute("HorizontalTextAlignment"));
         Assert.Equal("Start", (string?)name.Attribute("VerticalOptions"));
-        Assert.Equal("2", (string?)name.Attribute("MaxLines"));
+        Assert.Equal("1", (string?)name.Attribute("MaxLines"));
         Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
 
         var press = Assert.Single(tile, e => e.Name.LocalName == "PressBehavior");

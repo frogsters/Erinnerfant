@@ -76,4 +76,14 @@ public sealed class CardRepository : ICardRepository
             .ToListAsync()
             .ConfigureAwait(false);
     }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<ProactiveCard>> GetCompletedSinceAsync(DateTime fromUtc)
+    {
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<ProactiveCard>()
+            .Where(c => c.Status == ProactiveCardStatus.Completed && c.UpdatedAtUtc >= fromUtc)
+            .ToListAsync()
+            .ConfigureAwait(false);
+    }
 }

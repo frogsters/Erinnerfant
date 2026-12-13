@@ -1985,9 +1985,6 @@
   <data name="MenuActionDirections" xml:space="preserve">
     <value>Weg dorthin</value>
   </data>
-  <data name="MainHelpHeaderButton" xml:space="preserve">
-    <value>SOS</value>
-  </data>
   <data name="SettingsSimpleViewTitle" xml:space="preserve">
     <value>Einfache Darstellung</value>
   </data>
@@ -4006,5 +4003,29 @@
   </data>
   <data name="AdminRelativeRoundsFormat" xml:space="preserve">
     <value>{0} Runden</value>
+  </data>
+  <data name="NavTasks" xml:space="preserve">
+    <value>Aufgaben</value>
+  </data>
+  <data name="DashboardTaskBarOne" xml:space="preserve">
+    <value>1 Aufgabe zu erledigen</value>
+  </data>
+  <data name="DashboardTaskBarFormat" xml:space="preserve">
+    <value>{0} Aufgaben zu erledigen</value>
+  </data>
+  <data name="DashboardTaskBarHint" xml:space="preserve">
+    <value>Tippen öffnet die Liste aller Aufgaben</value>
+  </data>
+  <data name="TasksProgressFormat" xml:space="preserve">
+    <value>{0} von {1} heute erledigt</value>
+  </data>
+  <data name="TasksAccessibleFormat" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="TasksEmpty" xml:space="preserve">
+    <value>Gerade ist nichts zu erledigen – alles erledigt.</value>
+  </data>
+  <data name="TasksIntro" xml:space="preserve">
+    <value>Hier stehen alle Aufgaben, die gerade anstehen. Tippe auf eine Aufgabe, um sie zu erledigen.</value>
   </data>
 </root>

@@ -47,6 +47,7 @@ public partial class FlyoutViewModel : ObservableObject
         _userItems = new[]
         {
             new NavigationItemViewModel(Routes.Main, AppResources.NavStart, Icons.Home, _ => home.GoHomeAsync()),
+            new NavigationItemViewModel(Routes.Tasks, AppResources.NavTasks, Icons.Tasks, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Diary, AppResources.NavDiary, Icons.Diary, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.LogEvent, AppResources.NavLogEvent, Icons.LogEvent, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Appointments, AppResources.NavAppointments, Icons.Appointments, navigation.GoToAsync),

@@ -19,7 +19,7 @@ public sealed class ContactGridLayoutTests
         var name = Assert.Single(Load("Controls/ContactWidgetTile.xaml").Descendants(), e => (string?)e.Attribute("Text") == "{Binding Name, Converter={StaticResource TileLabelText}}");
 
         Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
-        Assert.Equal("2", (string?)name.Attribute("MaxLines"));
+        Assert.Equal("1", (string?)name.Attribute("MaxLines"));
         Assert.Equal("Fill", (string?)name.Attribute("HorizontalOptions"));
         Assert.Equal("Center", (string?)name.Attribute("HorizontalTextAlignment"));
     }

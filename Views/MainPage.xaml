@@ -15,11 +15,12 @@
 
     <!--
         The app title with a small location pin while location tracking is on (issues #14, #29). In the help button style
-        "Kompakt" (issue #60) the red "SOS" button takes the right 40 % of the bar and starts the same help flow as the strip.
+        "Kompakt" (issue #60) the red button on the right shows only the SOS icon (issue #71, never "SOS SOS") and starts the
+        same help flow as the strip.
     -->
     <Shell.TitleView>
         <Grid x:Name="TitleBar"
-              ColumnDefinitions="3*,2*"
+              ColumnDefinitions="*,Auto"
               ColumnSpacing="{DynamicResource SpacingS}"
               HorizontalOptions="Fill">
             <HorizontalStackLayout Spacing="6"
@@ -47,8 +48,6 @@
                   IsVisible="{Binding IsEmergencyHelpAvailable}">
                 <Button x:Name="HeaderHelpButton"
                         Style="{StaticResource DashboardHeaderHelpButton}"
-                        Text="{x:Static strings:AppResources.MainHelpHeaderButton}"
-                        ContentLayout="Left,8"
                         Command="{Binding EmergencyHelp.RequestHelpCommand}"
                         IsVisible="{Binding Appearance.IsHelpCompact}"
                         SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
@@ -56,7 +55,7 @@
                         <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
                                          Glyph="{x:Static res:Icons.Emergency}"
                                          Color="{DynamicResource OnEmergency}"
-                                         Size="24" />
+                                         Size="32" />
                     </Button.ImageSource>
                 </Button>
             </Grid>
@@ -121,15 +120,7 @@
                                                            MeadowShadeColor="{DynamicResource DashboardMeadowShade}"
                                                            DesertColor="{DynamicResource DashboardDesert}"
                                                            DesertShadeColor="{DynamicResource DashboardDesertShade}" />
-                    <Grid RowDefinitions="Auto,Auto"
-                          VerticalOptions="Start">
-                        <!-- Room beneath a visitor invitation, so its two lines stay above the grass and the animals (issue #37). -->
-                        <BoxView x:Name="InvitationClearance"
-                                 Grid.Row="1"
-                                 HeightRequest="{StaticResource InvitationClearanceHeight}"
-                                 IsVisible="{Binding Tamagotchi.ShowInvitation}"
-                                 InputTransparent="True"
-                                 AutomationProperties.IsInAccessibleTree="False" />
+                    <Grid VerticalOptions="Start">
                         <VerticalStackLayout VerticalOptions="Start">
                             <HorizontalStackLayout Spacing="{DynamicResource SpacingM}">
                             <Label Style="{StaticResource DashboardClockLabel}"
@@ -146,19 +137,6 @@
                         </HorizontalStackLayout>
                         <Label Style="{StaticResource DashboardHeaderDateLabel}"
                                Text="{Binding Header.DateText}" />
-                        <!-- A visitor brings a gentle invitation to something waiting (issue #37); a tap opens it. -->
-                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
-                               Text="{Binding Tamagotchi.InvitationText}"
-                               TextDecorations="Underline"
-                               MaxLines="2"
-                               LineBreakMode="WordWrap"
-                               Margin="0,4,0,0"
-                               IsVisible="{Binding Tamagotchi.ShowInvitation}"
-                               SemanticProperties.Hint="{x:Static strings:AppResources.TamagotchiInvitationHint}">
-                            <Label.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding Tamagotchi.AcceptInvitationCommand}" />
-                            </Label.GestureRecognizers>
-                        </Label>
                         </VerticalStackLayout>
                     </Grid>
                     <VerticalStackLayout Grid.Column="1"
@@ -319,6 +297,47 @@
                 -->
                 <controls:TodayPanelView BindingContext="{Binding TodayCard}" />
 
+                <!--
+                    Task bar (issue #71): full width in the accent color like the help strip, only while a task is open. The thin
+                    line at its bottom fills with every task done today; a tap opens the tasks page of the bottom navigation.
+                -->
+                <Grid x:Name="TaskBar"
+                      Style="{StaticResource DashboardTaskBar}"
+                      RowDefinitions="*,Auto"
+                      IsVisible="{Binding TaskBar.IsVisible}"
+                      controls:AttentionPulse.IsActive="{Binding Engagement.PulseNotices}"
+                      SemanticProperties.Description="{Binding TaskBar.AccessibleText}"
+                      SemanticProperties.Hint="{x:Static strings:AppResources.DashboardTaskBarHint}">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding TaskBar.OpenTasksCommand}" />
+                    </Grid.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          Padding="20,12">
+                        <Label Style="{StaticResource DashboardTaskBarIconLabel}"
+                               Text="{x:Static res:Icons.Tasks}" />
+                        <Label x:Name="TaskBarText"
+                               Grid.Column="1"
+                               Style="{StaticResource DashboardTaskBarLabel}"
+                               Text="{Binding TaskBar.Text}" />
+                        <Label Grid.Column="2"
+                               Style="{StaticResource DashboardTaskBarIconLabel}"
+                               Text="{x:Static res:Icons.ChevronRight}" />
+                    </Grid>
+                    <Grid x:Name="TaskBarProgress"
+                          Grid.Row="1"
+                          HeightRequest="4"
+                          InputTransparent="True"
+                          AutomationProperties.IsInAccessibleTree="False">
+                        <BoxView Color="{DynamicResource OnPrimary}"
+                                 Opacity="0.3" />
+                        <BoxView x:Name="TaskBarProgressFill"
+                                 Color="{DynamicResource OnPrimary}"
+                                 AnchorX="0"
+                                 ScaleX="{Binding TaskBar.Progress}" />
+                    </Grid>
+                </Grid>
+
                 <VerticalStackLayout Style="{StaticResource PageLayout}">
                     <Label Style="{StaticResource ErrorLabel}"
                            Text="{Binding ErrorMessage}"
@@ -380,35 +399,6 @@
                                     SemanticProperties.Description="{x:Static strings:AppResources.TamagotchiFeedCloseDescription}" />
                         </VerticalStackLayout>
                     </Border>
-
-                    <!-- Stacked hints (variant B): newest first, each with only its own arrival time. -->
-                    <VerticalStackLayout x:Name="NoticeStack"
-                                         Spacing="{DynamicResource SpacingSM}"
-                                         controls:AttentionPulse.IsActive="{Binding Engagement.PulseNotices}"
-                                         IsVisible="{Binding HeadsUp.HasNotices}"
-                                         BindableLayout.ItemsSource="{Binding HeadsUp.Notices}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:HeadsUpNoticeViewModel">
-                                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
-                                    <controls:ProactiveCardView BindingContext="{Binding Card}" />
-                                    <Label Style="{StaticResource DashboardArrivalLabel}"
-                                           Margin="4,0"
-                                           Text="{Binding ArrivalText}" />
-                                    <Label Margin="4,0"
-                                           Text="{Binding DetailText}"
-                                           IsVisible="{Binding IsDetailVisible}" />
-                                </VerticalStackLayout>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                    <Button Style="{StaticResource SecondaryButton}"
-                            Text="{Binding HeadsUp.MoreText}"
-                            Command="{Binding HeadsUp.OpenAllCommand}"
-                            IsVisible="{Binding HeadsUp.HasMore}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.HeadsUpMoreDescription}" />
-
-                    <Label Style="{StaticResource DashboardGreetingLabel}"
-                           Text="{Binding Greeting}" />
 
                     <!-- A game left in the middle (issue #27): kept and offered to continue -->
                     <!-- It breathes gently while attention cues are allowed (issue #37). -->

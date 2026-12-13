@@ -14,10 +14,10 @@ public class DashboardMarkupTests
         var help = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding EmergencyHelp.RequestHelpCommand}");
         var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
         var panel = elements.IndexOf(Panel(elements));
-        var notices = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "NoticeStack");
+        var tasks = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "TaskBar");
         var contacts = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "ContactsSection");
 
-        Assert.True(help >= 0 && help < scroll && scroll < panel && panel < notices && notices < contacts);
+        Assert.True(help >= 0 && help < scroll && scroll < panel && panel < tasks && tasks < contacts);
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public class DashboardMarkupTests
         Assert.Equal("ScrollView", panel.Parent!.Parent!.Name.LocalName);
         Assert.Equal("0", (string?)panel.Parent.Attribute("Spacing"));
         Assert.Null(panel.Parent.Attribute("Padding"));
-        Assert.Equal("{StaticResource PageLayout}", (string?)panel.ElementsAfterSelf().First().Attribute("Style"));
+        Assert.Equal("{StaticResource PageLayout}", (string?)panel.ElementsAfterSelf().First(e => e.Name.LocalName == "VerticalStackLayout").Attribute("Style"));
         Assert.DoesNotContain(panel.Ancestors(), a => a.Name.LocalName is "Border" or "InteractiveWidgetCard");
     }
 
@@ -150,30 +150,6 @@ public class DashboardMarkupTests
     }
 
     [Fact]
-    public void VisitorInvitation_GetsClearanceAboveTheGrassAndAnimalsOnlyWhileVisible()
-    {
-        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
-        var clearance = Named(elements, "InvitationClearance");
-        var invitation = Assert.Single(elements, e => (string?)e.Attribute("Text") == "{Binding Tamagotchi.InvitationText}");
-        var visitors = Named(elements, "Visitors");
-        var textArea = clearance.Parent!;
-
-        // The invitation sits in the upper row, the clearance in the row beneath it, and both stay left of the elephant.
-        Assert.Equal("Auto,Auto", (string?)textArea.Attribute("RowDefinitions"));
-        Assert.Equal("1", (string?)clearance.Attribute("Grid.Row"));
-        Assert.Null(invitation.Attribute("Grid.Row"));
-        Assert.Same(textArea, invitation.Parent!.Parent);
-        Assert.Equal("Start", (string?)invitation.Parent!.Attribute("VerticalOptions"));
-        Assert.Null(textArea.Attribute("Grid.ColumnSpan"));
-        Assert.Equal("{StaticResource InvitationClearanceHeight}", (string?)clearance.Attribute("HeightRequest"));
-        Assert.Equal("{Binding Tamagotchi.ShowInvitation}", (string?)clearance.Attribute("IsVisible"));
-
-        // The animals stay anchored to the bottom of the header, which grows with the clearance.
-        Assert.Equal("End", (string?)visitors.Attribute("VerticalOptions"));
-        Assert.True(elements.IndexOf(clearance) < elements.IndexOf(visitors));
-    }
-
-    [Fact]
     public void AmbientBackground_IsOnlyDrawnInTheNormalView()
     {
         var ambient = Assert.Single(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), e => e.Name.LocalName == "AmbientBackgroundView");
@@ -215,19 +191,6 @@ public class DashboardMarkupTests
 
         Assert.Equal("{Binding Art}", (string?)art.Attribute("Art"));
         Assert.Equal("{DynamicResource DashboardShowDecorations}", (string?)art.Attribute("IsVisible"));
-    }
-
-    [Fact]
-    public void Notices_StackBeneathTheHeaderWithTheirOwnArrivalTime()
-    {
-        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
-        var stack = Named(elements, "NoticeStack");
-        var greeting = elements.FindIndex(e => (string?)e.Attribute("Text") == "{Binding Greeting}");
-
-        Assert.Equal("{Binding HeadsUp.Notices}", (string?)stack.Attribute("BindableLayout.ItemsSource"));
-        Assert.Contains(stack.Descendants(), e => (string?)e.Attribute("Text") == "{Binding ArrivalText}");
-        Assert.DoesNotContain(stack.Descendants(), e => e.Name.LocalName == "AnchoredMenuPanel");
-        Assert.InRange(elements.IndexOf(stack), 0, greeting - 1);
     }
 
     private static XElement Named(IEnumerable<XElement> elements, string name) =>

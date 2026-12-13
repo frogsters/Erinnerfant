@@ -400,7 +400,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<WidgetActionMenuViewModel>();
         builder.Services.AddTransient<DashboardHeaderViewModel>();
         builder.Services.AddTransient<DashboardAppearanceViewModel>();
-        builder.Services.AddTransient<HeadsUpStackViewModel>();
+        builder.Services.AddTransient<DashboardTaskBarViewModel>();
+        builder.Services.AddTransient<TasksViewModel>();
         builder.Services.AddTransient<DashboardContactsViewModel>();
         builder.Services.AddTransient<DashboardPlacesViewModel>();
         builder.Services.AddTransient<DashboardListsViewModel>();
@@ -458,6 +459,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<AppAccessCoordinator>();
         builder.Services.AddTransient<MainPage>();
         builder.Services.AddTransient<DiaryPage>();
+        builder.Services.AddTransient<TasksPage>();
         builder.Services.AddTransient<LogEventPage>();
         builder.Services.AddTransient<AppointmentPage>();
         builder.Services.AddTransient<SetupPage>();

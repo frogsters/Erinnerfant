@@ -89,6 +89,9 @@ public sealed class CardService : ICardService
     public Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc) => _repository.GetDismissedSinceAsync(fromUtc);
 
     /// <inheritdoc />
+    public Task<IReadOnlyList<ProactiveCard>> GetCompletedSinceAsync(DateTime fromUtc) => _repository.GetCompletedSinceAsync(fromUtc);
+
+    /// <inheritdoc />
     public Task<IReadOnlyList<ProactiveCard>> GetVisibleCardsAsync() => _repository.GetVisibleAsync(UtcNow);
 
     /// <inheritdoc />

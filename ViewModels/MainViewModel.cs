@@ -14,9 +14,9 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// Start page (dashboard) view model: the header with clock and weather, the help strip beneath it, the Today panel
-/// (summary of today with the buttons for a note and the diary, issues #53, #60), the stacked hints, the greeting, the location
-/// tracking indicator, a game left in the middle, the favorite contacts and the places (issue #29). The full diary has its own page in the
-/// bottom navigation.
+/// (summary of today with the buttons for a note and the diary, issues #53, #60), the task bar (issue #71), the location
+/// tracking indicator, a game left in the middle, the favorite contacts and the places (issue #29). The full diary and the
+/// open tasks have their own pages in the bottom navigation.
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
@@ -27,15 +27,10 @@ public partial class MainViewModel : ViewModelBase
     private readonly IQuizInvitationService _quizInvitations;
     private readonly WidgetActionMenuViewModel _menus;
     private readonly IDemoHintCycler _demoHints;
-    private readonly TimeProvider _timeProvider;
-    private string? _greetingName;
     private bool _setupOffered;
 
     [ObservableProperty]
     private bool isEmergencyHelpAvailable;
-
-    [ObservableProperty]
-    private string greeting = DashboardGreeting.For(DateTime.Now, null);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="MainViewModel"/> class.
@@ -52,7 +47,7 @@ public partial class MainViewModel : ViewModelBase
         IQuizInvitationService quizInvitations,
         DashboardHeaderViewModel header,
         DashboardAppearanceViewModel appearance,
-        HeadsUpStackViewModel headsUp,
+        DashboardTaskBarViewModel taskBar,
         DashboardContactsViewModel contacts,
         DashboardPlacesViewModel places,
         DashboardListsViewModel lists,
@@ -61,7 +56,6 @@ public partial class MainViewModel : ViewModelBase
         DashboardEngagementViewModel engagement,
         WidgetActionMenuViewModel menus,
         IDemoHintCycler demoHints,
-        TimeProvider timeProvider,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
@@ -75,7 +69,7 @@ public partial class MainViewModel : ViewModelBase
         OpenGame = openGame;
         Header = header;
         Appearance = appearance;
-        HeadsUp = headsUp;
+        TaskBar = taskBar;
         Contacts = contacts;
         Places = places;
         Lists = lists;
@@ -88,17 +82,12 @@ public partial class MainViewModel : ViewModelBase
         _navigation = navigation;
         _adminSession = adminSession;
         _features = features;
-        _timeProvider = timeProvider;
 
         // The start page lives as long as the shell, so the subscription does not outlive it.
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(RefreshFeatures);
         RefreshFeatures();
 
-        HeadsUp.HasNoticesChanged += (_, hasNotices) =>
-        {
-            Header.UpdateNotices(hasNotices);
-            UpdateEngagementCues();
-        };
+        TaskBar.VisibilityChanged += (_, _) => UpdateEngagementCues();
         OpenGame.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(OpenGameCardViewModel.HasOpenGame))
@@ -113,17 +102,8 @@ public partial class MainViewModel : ViewModelBase
                 UpdateEngagementCues();
             }
         };
-        Tamagotchi.InvitationAccepted += async (_, invitation) => await Engagement.AcceptAsync(invitation);
         Header.ModeChanged += (_, _) => UpdateTamagotchiLayout();
 
-        // The header clock ticks every minute, so the greeting follows the time of day while the page stays open.
-        Header.PropertyChanged += (_, e) =>
-        {
-            if (e.PropertyName == nameof(DashboardHeaderViewModel.TimeText))
-            {
-                UpdateGreeting();
-            }
-        };
         Appearance.PropertyChanged += (_, e) =>
         {
             if (e.PropertyName == nameof(DashboardAppearanceViewModel.Appearance))
@@ -135,7 +115,7 @@ public partial class MainViewModel : ViewModelBase
         UpdateTamagotchiLayout();
     }
 
-    /// <summary>Gets the one action sheet of the start page, shared by hints, contacts, places and lists (issue #64).</summary>
+    /// <summary>Gets the one action sheet of the start page, shared by contacts, places and lists (issue #64).</summary>
     public WidgetActionMenuViewModel Menus => _menus;
 
     /// <summary>Gets the location tracking indicator, shown while positions are recorded.</summary>
@@ -156,8 +136,8 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the decorations, the help strip style and whether animations run.</summary>
     public DashboardAppearanceViewModel Appearance { get; }
 
-    /// <summary>Gets the stacked hints beneath the header.</summary>
-    public HeadsUpStackViewModel HeadsUp { get; }
+    /// <summary>Gets the task bar beneath the Today panel with the open tasks and the progress of today (issue #71).</summary>
+    public DashboardTaskBarViewModel TaskBar { get; }
 
     /// <summary>Gets the favorite contacts as round avatars.</summary>
     public DashboardContactsViewModel Contacts { get; }
@@ -186,7 +166,7 @@ public partial class MainViewModel : ViewModelBase
         Lists.Activate();
         Apps.Activate();
         UpdateTamagotchiLayout();
-        HeadsUp.Activate();
+        TaskBar.Activate();
         Header.Start();
         _demoHints.Start();
     }
@@ -198,7 +178,7 @@ public partial class MainViewModel : ViewModelBase
         _demoHints.Stop();
         Tamagotchi.CloseFeedCommand.Execute(null);
         Header.Stop();
-        HeadsUp.Deactivate();
+        TaskBar.Deactivate();
         Lists.DismissOverlay();
         Apps.DismissDrawer();
         Engagement.Deactivate();
@@ -209,13 +189,11 @@ public partial class MainViewModel : ViewModelBase
         Appearance.Deactivate();
     }
 
-    /// <summary>Loads the greeting and the Today panel and delivers help requests kept offline.</summary>
+    /// <summary>Loads the sections, the Today panel and the task bar and delivers help requests kept offline.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
         var person = await _people.GetPrimaryPersonAsync();
-        _greetingName = person?.Name;
-        UpdateGreeting();
 
         if (person is null && !_setupOffered)
         {
@@ -248,7 +226,7 @@ public partial class MainViewModel : ViewModelBase
         await TodayCard.LoadCommand.ExecuteAsync(null);
         await OpenGame.LoadCommand.ExecuteAsync(null);
         await Task.WhenAll(
-            HeadsUp.LoadCommand.ExecuteAsync(null),
+            TaskBar.LoadCommand.ExecuteAsync(null),
             Contacts.LoadCommand.ExecuteAsync(null),
             Places.LoadCommand.ExecuteAsync(null),
             Lists.LoadCommand.ExecuteAsync(null),
@@ -256,7 +234,6 @@ public partial class MainViewModel : ViewModelBase
             Tamagotchi.LoadCommand.ExecuteAsync(null),
             weather);
         await RefreshQuizInvitationAsync();
-        Tamagotchi.SetInvitation(await Engagement.GetInvitationAsync());
         UpdateEngagementCues();
     });
 
@@ -267,9 +244,7 @@ public partial class MainViewModel : ViewModelBase
         Appearance.Appearance.ShowAttentionCues,
         OpenGame.HasOpenGame,
         Lists.IsAvailable && Lists.Lists.Count > 0,
-        HeadsUp.HasNotices);
-
-    private void UpdateGreeting() => Greeting = DashboardGreeting.For(_timeProvider.GetLocalNow().DateTime, _greetingName);
+        TaskBar.IsVisible);
 
     private async Task RefreshQuizInvitationAsync()
     {
@@ -284,12 +259,12 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Reads the elephant, its visitors and the hints again on a pulse of the demo mode (issue #33).</summary>
+    /// <summary>Reads the elephant, its visitors and the task bar again on a pulse of the demo mode (issue #33).</summary>
     private async Task RefreshDemoAsync()
     {
         try
         {
-            await Task.WhenAll(Tamagotchi.LoadCommand.ExecuteAsync(null), HeadsUp.LoadCommand.ExecuteAsync(null));
+            await Task.WhenAll(Tamagotchi.LoadCommand.ExecuteAsync(null), TaskBar.LoadCommand.ExecuteAsync(null));
         }
         catch (Exception ex)
         {

@@ -11,6 +11,9 @@ public static class Routes
     /// <summary>Standalone diary: the flat timeline of one day at a time, a main entry of the bottom navigation.</summary>
     public const string Diary = "DiaryPage";
 
+    /// <summary>Open tasks (hint cards) with the progress of today, a main entry of the bottom navigation (issue #71).</summary>
+    public const string Tasks = "TasksPage";
+
     /// <summary>Daily event log.</summary>
     public const string LogEvent = "LogEventPage";
 

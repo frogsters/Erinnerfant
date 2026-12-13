@@ -77,6 +77,9 @@ public static class Icons
     /// <summary>Luggage, used for <c>ListType.Packing</c>.</summary>
     public const string ListPacking = "\uf235";
 
+    /// <summary>Circled check mark, used for the tasks of the bottom navigation and the task bar (issue #71).</summary>
+    public const string Tasks = "";
+
     /// <summary>Circled check mark, used for <c>ListType.Tasks</c>.</summary>
     public const string ListTasks = "\ue2e6";
 

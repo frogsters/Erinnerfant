@@ -14,7 +14,7 @@
 
     <!--
         Quick-launch app tile of the start page and the app drawer (issue #38), laid out like the contact tiles (issue #41):
-        the app icon, or its first letter, directly on the page background with the name beneath, cut with an ellipsis
+        the app icon, or its first letter, directly on the page background with the name beneath on one line in a smaller size (issue #71), cut with an ellipsis
         at the column width; a tap starts the app. The icon shrinks in the narrow columns of four or five tiles per row
         (see ContactTileMetrics).
     -->
@@ -44,7 +44,7 @@
                    HorizontalTextAlignment="Center"
                    VerticalOptions="Start"
                    Text="{Binding Name, Converter={StaticResource TileLabelText}}"
-                   MaxLines="2"
+                   MaxLines="1"
                    LineBreakMode="TailTruncation" />
         </VerticalStackLayout>
     </ContentView.Content>

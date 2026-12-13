@@ -878,7 +878,7 @@ public sealed class QuickLaunchTests
         Assert.Contains(tile.Descendants(), e => e.Name.LocalName == "Image");
         var name = Assert.Single(tile.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Name, Converter={StaticResource TileLabelText}}");
         Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
-        Assert.Equal("2", (string?)name.Attribute("MaxLines"));
+        Assert.Equal("1", (string?)name.Attribute("MaxLines"));
         Assert.Equal("Fill", (string?)name.Attribute("HorizontalOptions"));
     }
 

@@ -30,6 +30,9 @@ public interface ICardService
     /// </summary>
     Task<IReadOnlyList<ProactiveCard>> GetDismissedSinceAsync(DateTime fromUtc);
 
+    /// <summary>Gets the cards completed since <paramref name="fromUtc"/>, e.g. the tasks done today (issue #71).</summary>
+    Task<IReadOnlyList<ProactiveCard>> GetCompletedSinceAsync(DateTime fromUtc);
+
     /// <summary>Gets the visible cards, oldest first, see <see cref="ProactiveCard.IsVisibleAt"/>.</summary>
     Task<IReadOnlyList<ProactiveCard>> GetVisibleCardsAsync();
 

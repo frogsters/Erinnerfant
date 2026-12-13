@@ -9,13 +9,13 @@ public class Issue62TileLabelTypographyTests
     private const string NameBinding = "{Binding Name, Converter={StaticResource TileLabelText}}";
 
     [Fact]
-    public void WidgetTileLabel_IsOneStepSmallerRegularAndTightlySpaced()
+    public void WidgetTileLabel_IsTheSmallCaptionSizeRegularAndTightlySpaced()
     {
         var style = XamlStyles.Find("WidgetTileLabel");
 
         Assert.Equal("{StaticResource CardTitleLabel}", (string?)style.Attribute("BasedOn"));
         Assert.Equal("{DynamicResource FontSizeBody}", Setter(XamlStyles.Find("CardTitleLabel"), "FontSize"));
-        Assert.Equal("{DynamicResource FontSizeSecondary}", Setter(style, "FontSize"));
+        Assert.Equal("{DynamicResource FontSizeCaption}", Setter(style, "FontSize"));
         Assert.Equal("None", Setter(style, "FontAttributes"));
 
         var lineHeight = double.Parse(Setter(style, "LineHeight")!, System.Globalization.CultureInfo.InvariantCulture);
@@ -23,19 +23,19 @@ public class Issue62TileLabelTypographyTests
         Assert.True(lineHeight < 1.2, "The tile label must be tighter than the default label line height of 1.2.");
 
         var fonts = ThemeSizeResources.FontSizes();
-        Assert.True(fonts["FontSizeSecondary"] < fonts["FontSizeBody"]);
+        Assert.True(fonts["FontSizeCaption"] < fonts["FontSizeSecondary"]);
     }
 
     [Theory]
     [InlineData("Controls/ContactWidgetTile.xaml")]
     [InlineData("Controls/AppWidgetTile.xaml")]
-    public void TileName_UsesTheWidgetTileLabelAndWrapsAtMostTwoLinesWithAnEllipsis(string file)
+    public void TileName_UsesTheWidgetTileLabelOnOneLineWithAnEllipsis(string file)
     {
         var tile = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(file));
         var name = Assert.Single(tile.Descendants(), e => (string?)e.Attribute("Text") == NameBinding);
 
         Assert.Equal("{StaticResource WidgetTileLabel}", (string?)name.Attribute("Style"));
-        Assert.Equal("2", (string?)name.Attribute("MaxLines"));
+        Assert.Equal("1", (string?)name.Attribute("MaxLines"));
         Assert.Equal("TailTruncation", (string?)name.Attribute("LineBreakMode"));
         Assert.Equal("Center", (string?)name.Attribute("HorizontalTextAlignment"));
         Assert.Contains(tile.Descendants(), e => e.Name.LocalName == "TileLabelTextConverter" && (string?)e.Attribute(XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Key") == "TileLabelText");

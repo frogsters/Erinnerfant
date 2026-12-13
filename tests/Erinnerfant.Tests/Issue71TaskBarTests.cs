@@ -126,12 +126,13 @@ public class Issue71TaskBarTests
     }
 
     [Fact]
-    public void StartPage_ShowsTheTaskBarDirectlyBeneathTheTodayPanel()
+    public void StartPage_ShowsTheTaskBarDirectlyAboveTheTodayPanel()
     {
         var bar = MainPageElement("TaskBar");
-        var panel = bar.ElementsBeforeSelf().Last();
+        var panel = bar.ElementsAfterSelf().First();
 
         Assert.Equal("TodayPanelView", panel.Name.LocalName);
+        Assert.Equal("{DynamicResource DashboardTaskBarMargin}", (string?)bar.Attribute("Margin"));
         Assert.Equal("{StaticResource DashboardTaskBar}", (string?)bar.Attribute("Style"));
         Assert.Equal("{Binding TaskBar.IsVisible}", (string?)bar.Attribute("IsVisible"));
         Assert.Contains(bar.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer" && (string?)e.Attribute("Command") == "{Binding TaskBar.OpenTasksCommand}");

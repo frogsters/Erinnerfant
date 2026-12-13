@@ -84,7 +84,7 @@ public partial class LogEventViewModel : ViewModelBase
 
         await Task.Delay(SavedConfirmationDelay);
         StatusMessage = AppResources.LogEventQuestion;
-        await _navigation.GoToAsync(Routes.Main);
+        await _navigation.GoBackAsync();
     });
 
     /// <summary>Starts listening, or stops it when already listening.</summary>

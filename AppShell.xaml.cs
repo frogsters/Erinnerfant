@@ -2,6 +2,7 @@ using Erinnerfant.Controls;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Home;
+using Erinnerfant.Services.Navigation;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 
@@ -13,14 +14,16 @@ namespace Erinnerfant;
 public partial class AppShell : Shell
 {
     private readonly IFeatureFlagService _features;
+    private readonly IBackNavigationCoordinator _back;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AppShell"/> class.
     /// </summary>
-    public AppShell(FlyoutViewModel flyout, IFeatureFlagService features, IHomeNavigationService home)
+    public AppShell(FlyoutViewModel flyout, IFeatureFlagService features, IHomeNavigationService home, IBackNavigationCoordinator back)
     {
         InitializeComponent();
         _features = features;
+        _back = back;
 
         // Every settings area is a sub-page of the settings start page, so the back button leads to its tiles.
         Routing.RegisterRoute(Routes.AppearanceSettings, typeof(AppearanceSettingsPage));
@@ -60,6 +63,7 @@ public partial class AppShell : Shell
         Navigated += (_, e) =>
         {
             flyout.UpdateSelection(CurrentState?.Location?.OriginalString);
+            _back.OnNavigated(e.Current?.Location?.OriginalString);
 
             // Issue #52: choosing the "Start" tab always shows the start page itself, not a sub-page left open earlier.
             if (IsTabSwitch(e.Source) && HomeRoute.IsInStartTab(e.Current?.Location?.OriginalString))
@@ -71,6 +75,19 @@ public partial class AppShell : Shell
         // The shell lives as long as the app, so the subscription does not outlive it.
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(UpdateTabVisibility);
         UpdateTabVisibility();
+    }
+
+    /// <inheritdoc />
+    protected override bool OnBackButtonPressed()
+    {
+        // The visible page closes its overlays first and the shell pops a sub-page; only on a top-level page does the
+        // back button return to the page the user came from instead of leaving the app (issue #59).
+        if (base.OnBackButtonPressed())
+        {
+            return true;
+        }
+
+        return Navigation.ModalStack.Count == 0 && _back.TryHandleBack(CurrentState?.Location?.OriginalString);
     }
 
     private static bool IsTabSwitch(ShellNavigationSource source) =>

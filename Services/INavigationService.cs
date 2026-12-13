@@ -21,6 +21,8 @@ public interface INavigationService
     /// <param name="parameters">Query parameters passed to the page's view model.</param>
     Task ReplaceAsync(string route, IDictionary<string, object>? parameters = null);
 
-    /// <summary>Closes the current sub-page.</summary>
+    /// <summary>
+    /// Closes the current sub-page; on a top-level page it returns to the top-level page visited before, or the start page.
+    /// </summary>
     Task GoBackAsync();
 }

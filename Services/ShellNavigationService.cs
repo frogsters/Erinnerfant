@@ -1,3 +1,4 @@
+using Erinnerfant.Services.Navigation;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services;
@@ -7,13 +8,15 @@ namespace Erinnerfant.Services;
 /// </summary>
 public sealed class ShellNavigationService : INavigationService
 {
+    private readonly INavigationHistory _history;
     private readonly ILogger<ShellNavigationService> _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ShellNavigationService"/> class.
     /// </summary>
-    public ShellNavigationService(ILogger<ShellNavigationService> logger)
+    public ShellNavigationService(INavigationHistory history, ILogger<ShellNavigationService> logger)
     {
+        _history = history;
         _logger = logger;
     }
 
@@ -39,7 +42,19 @@ public sealed class ShellNavigationService : INavigationService
     }
 
     /// <inheritdoc />
-    public Task GoBackAsync() => NavigateAsync("..", parameters: null);
+    public Task GoBackAsync()
+    {
+        // On a top-level page there is no sub-page to close, so it returns to the page the user came from (issue #59).
+        if (Shell.Current is { } shell
+            && shell.Navigation.ModalStack.Count == 0
+            && shell.Navigation.NavigationStack.Count <= 1
+            && _history.TakeBackTarget(shell.CurrentState?.Location?.OriginalString) is { } target)
+        {
+            return NavigateAsync($"//{target}", parameters: null);
+        }
+
+        return NavigateAsync("..", parameters: null);
+    }
 
     private async Task NavigateAsync(string location, IDictionary<string, object>? parameters)
     {

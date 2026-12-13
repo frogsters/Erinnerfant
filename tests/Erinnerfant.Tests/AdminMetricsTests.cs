@@ -160,11 +160,6 @@ public class AdminMetricsTests
 
         public Task<IReadOnlyList<GameRelativePerformance>> GetRelativePerformanceAsync(MetricRange range, CancellationToken cancellationToken = default) =>
             Task.FromResult(Relative);
-
-        public AgeComparisonReport Ages { get; set; } = AgeComparisonReport.Summarize([]);
-
-        public Task<AgeComparisonReport> GetAgeComparisonAsync(MetricRange range, CancellationToken cancellationToken = default) =>
-            Task.FromResult(Ages);
     }
 
     private sealed class ScoreStub(params ScoreEntry[] scores) : Erinnerfant.Data.IScoreRepository

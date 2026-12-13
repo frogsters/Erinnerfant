@@ -4328,27 +4328,6 @@
   <data name="PlayerGuestAgeInvalid" xml:space="preserve">
     <value>Bitte ein Alter zwischen 5 und 120 eingeben.</value>
   </data>
-  <data name="AdminAgeTitle" xml:space="preserve">
-    <value>Alter und Vergleichsbereich</value>
-  </data>
-  <data name="AdminAgeHint" xml:space="preserve">
-    <value>Runden nach Alter beim Spielen. Die Vergleichsbereiche sind vorläufig und keine geprüften Normwerte.</value>
-  </data>
-  <data name="AdminAgeGroupFormat" xml:space="preserve">
-    <value>{0} Runden · Ø {1} · erwartet {2}–{3}</value>
-  </data>
-  <data name="AdminAgeBelowBand" xml:space="preserve">
-    <value>Unter dem Vergleichsbereich</value>
-  </data>
-  <data name="AdminAgeInsideBand" xml:space="preserve">
-    <value>Im Vergleichsbereich</value>
-  </data>
-  <data name="AdminAgeAboveBand" xml:space="preserve">
-    <value>Über dem Vergleichsbereich</value>
-  </data>
-  <data name="AdminAgeUnknownFormat" xml:space="preserve">
-    <value>Runden ohne bekanntes Alter: {0}</value>
-  </data>
   <data name="MoodHintSadTitle" xml:space="preserve">
     <value>Der Erinnerfant ist traurig</value>
   </data>

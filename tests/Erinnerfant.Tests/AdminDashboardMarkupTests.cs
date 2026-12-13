@@ -54,4 +54,15 @@ public class AdminDashboardMarkupTests
         Assert.Equal("{Binding AccessibleName}", (string?)segment.Attribute("SemanticProperties.Description"));
         Assert.Contains(segment.Descendants(), e => (string?)e.Attribute("Text") == "{Binding ShortTitle}");
     }
+
+    [Fact]
+    public void TheAgeDistributionOfTheRounds_IsNotShownAnymore()
+    {
+        // Issue #94: the rounds per age group are not needed, only the main user is rated.
+        var markup = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath(Page));
+
+        Assert.DoesNotContain("AgeGroups", markup, StringComparison.Ordinal);
+        Assert.DoesNotContain("AgeSection", markup, StringComparison.Ordinal);
+        Assert.DoesNotContain(typeof(Erinnerfant.Services.Metrics.IAdminMetricsService).GetMethods(), m => m.Name.Contains("Age", StringComparison.Ordinal));
+    }
 }

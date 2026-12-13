@@ -29,11 +29,6 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
     [NotifyPropertyChangedFor(nameof(HasRelativePerformance), nameof(IsRelativePerformanceEmpty))]
     private IReadOnlyList<AdminRelativePerformanceItemViewModel> relativePerformance = [];
 
-    /// <summary>The age distribution of the rounds next to the provisional bands (issue #85); games section only.</summary>
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(AgeGroups), nameof(HasAgeData), nameof(AgeUnknownText))]
-    private AgeComparisonReport? ages;
-
     [ObservableProperty]
     [NotifyPropertyChangedFor(
         nameof(HasData),
@@ -224,21 +219,6 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
             GetRangeTitle(_range),
             Format(Report.For(_metric).Points.Where(p => p.HasValue).Select(p => p.Value).DefaultIfEmpty(0).Max()),
             Format(Report.For(_metric).Average));
-
-    /// <summary>Gets one line per age group: rounds, actual mean and the expected band.</summary>
-    public IReadOnlyList<AdminAgeGroupItem> AgeGroups => Ages?.Groups.Select(g => new AdminAgeGroupItem(
-        g.Band.Label,
-        string.Format(CultureInfo.CurrentCulture, AppResources.AdminAgeGroupFormat, g.Rounds, g.AverageScore is { } average ? Format(average) : "–", Format(g.Band.ExpectedLow), Format(g.Band.ExpectedHigh)),
-        g.Position switch { -1 => AppResources.AdminAgeBelowBand, 1 => AppResources.AdminAgeAboveBand, 0 => AppResources.AdminAgeInsideBand, _ => string.Empty },
-        g.Rounds)).ToList() ?? [];
-
-    /// <summary>Gets a value indicating whether any round has a known age.</summary>
-    public bool HasAgeData => Ages?.HasData == true;
-
-    /// <summary>Gets the note on rounds without a known age.</summary>
-    public string AgeUnknownText => Ages is null ? string.Empty
-        : string.Format(CultureInfo.CurrentCulture, AppResources.AdminAgeUnknownFormat, Ages.UnknownRounds);
-
     /// <summary>Gets a value indicating whether at least one game's relative values are shown.</summary>
     public bool HasRelativePerformance => ShowsRelativePerformance && RelativePerformance.Count > 0;
 
@@ -315,10 +295,6 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         Report = await _metrics.GetReportAsync(_range);
         var relative = await _metrics.GetRelativePerformanceAsync(_range);
         RelativePerformance = relative.Select(p => new AdminRelativePerformanceItemViewModel(p)).ToList();
-        if (ShowsRelativePerformance)
-        {
-            Ages = await _metrics.GetAgeComparisonAsync(_range);
-        }
     });
 
     private void NotifySelectionChanged()

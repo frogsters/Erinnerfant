@@ -12,9 +12,4 @@ public interface IAdminMetricsService
     /// <param name="range">The period.</param>
     /// <param name="cancellationToken">Token to cancel the operation.</param>
     Task<IReadOnlyList<GameRelativePerformance>> GetRelativePerformanceAsync(MetricRange range, CancellationToken cancellationToken = default);
-
-    /// <summary>Groups the rounds of a period by the player's age next to the provisional age bands (issue #85).</summary>
-    /// <param name="range">The period.</param>
-    /// <param name="cancellationToken">Token to cancel the operation.</param>
-    Task<AgeComparisonReport> GetAgeComparisonAsync(MetricRange range, CancellationToken cancellationToken = default);
 }

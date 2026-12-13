@@ -74,22 +74,6 @@ public sealed class Issue85PlayerAgeTests : IAsyncLifetime
     [InlineData(101, "90+")]
     public void AgeNormCatalog_FindsTheGroup(int age, string label) => Assert.Equal(label, AgeNormCatalog.Find(age).Label);
 
-    [Fact]
-    public void AgeComparison_GroupsCountedRoundsAndKeepsUnknownAgesApart()
-    {
-        ScoreEntry Round(int? age, double score, bool completed = true) => new() { Id = Guid.NewGuid(), PlayerAgeYears = age, ScoreValue = score, IsCompleted = completed };
-
-        var report = AgeComparisonReport.Summarize([Round(78, 50), Round(78, 70), Round(82, 90), Round(null, 40), Round(78, 10, completed: false)]);
-
-        var seventies = report.Groups.Single(g => g.Band.MinAge == 70);
-        Assert.Equal(2, seventies.Rounds);
-        Assert.Equal(60, seventies.AverageScore);
-        Assert.Equal(0, seventies.Position);
-        Assert.Equal(1, report.Groups.Single(g => g.Band.MinAge == 80).Position);
-        Assert.Null(report.Groups.Single(g => g.Band.MinAge == 60).Position);
-        Assert.Equal(1, report.UnknownRounds);
-    }
-
     private ScoringEngine Engine(IPlayerAgeProvider ages) => new(
         _db.Scores, _db.HighScores, new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time), _time, NullLogger<ScoringEngine>.Instance, ages);
 

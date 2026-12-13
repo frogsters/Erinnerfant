@@ -12916,5 +12916,68 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+            /// <summary>
+        ///   Looks up a localized string similar to Alter und Vergleichsbereich.
+        /// </summary>
+        public static string AdminAgeTitle {
+            get {
+                return ResourceManager.GetString("AdminAgeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runden nach Alter beim Spielen. Die Vergleichsbereiche sind vorläufig und keine geprüften Normwerte..
+        /// </summary>
+        public static string AdminAgeHint {
+            get {
+                return ResourceManager.GetString("AdminAgeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Runden · Ø {1} · erwartet {2}–{3}.
+        /// </summary>
+        public static string AdminAgeGroupFormat {
+            get {
+                return ResourceManager.GetString("AdminAgeGroupFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unter dem Vergleichsbereich.
+        /// </summary>
+        public static string AdminAgeBelowBand {
+            get {
+                return ResourceManager.GetString("AdminAgeBelowBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Im Vergleichsbereich.
+        /// </summary>
+        public static string AdminAgeInsideBand {
+            get {
+                return ResourceManager.GetString("AdminAgeInsideBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Über dem Vergleichsbereich.
+        /// </summary>
+        public static string AdminAgeAboveBand {
+            get {
+                return ResourceManager.GetString("AdminAgeAboveBand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runden ohne bekanntes Alter: {0}.
+        /// </summary>
+        public static string AdminAgeUnknownFormat {
+            get {
+                return ResourceManager.GetString("AdminAgeUnknownFormat", resourceCulture);
+            }
+        }
+        
     }
 }

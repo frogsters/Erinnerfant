@@ -1,5 +1,6 @@
 using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
+using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -64,6 +65,29 @@ public sealed class Issue85PlayerAgeTests : IAsyncLifetime
         await picker.ConfirmGuestAgeCommand.ExecuteAsync(null);
         Assert.Equal(72, chosen!.AgeYears);
         Assert.Equal(PlayerKind.Guest, chosen.Kind);
+    }
+
+    [Theory]
+    [InlineData(45, "0–59")]
+    [InlineData(70, "70–79")]
+    [InlineData(89, "80–89")]
+    [InlineData(101, "90+")]
+    public void AgeNormCatalog_FindsTheGroup(int age, string label) => Assert.Equal(label, AgeNormCatalog.Find(age).Label);
+
+    [Fact]
+    public void AgeComparison_GroupsCountedRoundsAndKeepsUnknownAgesApart()
+    {
+        ScoreEntry Round(int? age, double score, bool completed = true) => new() { Id = Guid.NewGuid(), PlayerAgeYears = age, ScoreValue = score, IsCompleted = completed };
+
+        var report = AgeComparisonReport.Summarize([Round(78, 50), Round(78, 70), Round(82, 90), Round(null, 40), Round(78, 10, completed: false)]);
+
+        var seventies = report.Groups.Single(g => g.Band.MinAge == 70);
+        Assert.Equal(2, seventies.Rounds);
+        Assert.Equal(60, seventies.AverageScore);
+        Assert.Equal(0, seventies.Position);
+        Assert.Equal(1, report.Groups.Single(g => g.Band.MinAge == 80).Position);
+        Assert.Null(report.Groups.Single(g => g.Band.MinAge == 60).Position);
+        Assert.Equal(1, report.UnknownRounds);
     }
 
     private ScoringEngine Engine(IPlayerAgeProvider ages) => new(

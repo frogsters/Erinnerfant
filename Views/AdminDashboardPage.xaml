@@ -79,6 +79,34 @@
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.AdminDashboardHint}" />
 
+            <!-- Age distribution of the rounds next to the provisional age bands (issue #85). -->
+            <VerticalStackLayout x:Name="AgeSection"
+                                 IsVisible="{Binding ShowsRelativePerformance}"
+                                 Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.AdminAgeTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.AdminAgeHint}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding AgeGroups}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AdminAgeGroupItem">
+                            <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                                <Label FontAttributes="Bold"
+                                       Text="{Binding Title}" />
+                                <Label Style="{StaticResource SecondaryLabel}"
+                                       Text="{Binding Detail}" />
+                                <Label Style="{StaticResource SecondaryLabel}"
+                                       Text="{Binding Verdict}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding AgeUnknownText}" />
+            </VerticalStackLayout>
+
             <!-- The games' mean values relative to the reference values of the levels played (issue #57). -->
             <VerticalStackLayout x:Name="RelativePerformanceSection"
                                  IsVisible="{Binding ShowsRelativePerformance}"

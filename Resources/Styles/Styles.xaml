@@ -1047,4 +1047,28 @@
             </Label>
         </Border>
     </DataTemplate>
+    <!-- A key figure chip of the admin chart (issue #84): the color mark of its curve and its short name; several can be selected. -->
+    <DataTemplate x:Key="MetricToggleChipTemplate" x:DataType="vm:MetricToggleViewModel">
+        <Border Style="{StaticResource MetricChipBorder}"
+                SemanticProperties.Description="{Binding AccessibleName}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
+            </Border.GestureRecognizers>
+            <Border.Triggers>
+                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                    <Setter Property="StrokeThickness" Value="2" />
+                    <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
+                </DataTrigger>
+            </Border.Triggers>
+            <HorizontalStackLayout Spacing="6">
+                <controls:MetricColorDot ColorKey="{Binding ColorKey}" />
+                <Label Style="{StaticResource MetricChipLabel}"
+                       VerticalOptions="Center"
+                       LineBreakMode="NoWrap"
+                       Text="{Binding ShortTitle}" />
+            </HorizontalStackLayout>
+        </Border>
+    </DataTemplate>
+
 </ResourceDictionary>

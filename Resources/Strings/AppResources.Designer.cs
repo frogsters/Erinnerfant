@@ -12835,5 +12835,14 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+            /// <summary>
+        ///   Looks up a localized string similar to Kennzahlen mit verschiedenen Einheiten: Jede Kurve ist auf ihren eigenen Höchstwert (100) bezogen..
+        /// </summary>
+        public static string AdminDashboardRelativeScaleHint {
+            get {
+                return ResourceManager.GetString("AdminDashboardRelativeScaleHint", resourceCulture);
+            }
+        }
+        
     }
 }

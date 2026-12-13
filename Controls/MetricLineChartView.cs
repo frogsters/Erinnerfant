@@ -4,14 +4,24 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Controls;
 
 /// <summary>
-/// A light line chart of the admin dashboard (issue #32): a smooth curve with a soft area, a value axis with three
-/// guides and the labels of the first, middle and last point. Colors come from the theme, including high contrast.
+/// A light line chart of the admin dashboard (issue #32): smooth curves, a value axis with three guides and the labels of
+/// the first, middle and last point. Since issue #84 several curves can be overlaid, each in the theme color named by its
+/// <see cref="MetricChartSeries.ColorKey"/>, and a point without data leaves a gap in its curve. A single curve keeps its
+/// soft area.
 /// </summary>
 public sealed class MetricLineChartView : GraphicsView
 {
     /// <summary>Identifies the <see cref="Points"/> property.</summary>
     public static readonly BindableProperty PointsProperty =
         BindableProperty.Create(nameof(Points), typeof(IReadOnlyList<AdminDashboardChartPoint>), typeof(MetricLineChartView), null, propertyChanged: Redraw);
+
+    /// <summary>Identifies the <see cref="Series"/> property.</summary>
+    public static readonly BindableProperty SeriesProperty =
+        BindableProperty.Create(nameof(Series), typeof(IReadOnlyList<MetricChartSeries>), typeof(MetricLineChartView), null, propertyChanged: Redraw);
+
+    /// <summary>Identifies the <see cref="Maximum"/> property.</summary>
+    public static readonly BindableProperty MaximumProperty =
+        BindableProperty.Create(nameof(Maximum), typeof(double?), typeof(MetricLineChartView), null, propertyChanged: Redraw);
 
     /// <summary>Identifies the <see cref="LineColor"/> property.</summary>
     public static readonly BindableProperty LineColorProperty = ColorProperty(nameof(LineColor));
@@ -30,7 +40,21 @@ public sealed class MetricLineChartView : GraphicsView
         Drawable = new ChartDrawable(this);
     }
 
-    /// <summary>Gets or sets the points, oldest first.</summary>
+    /// <summary>Gets or sets the curves to overlay; when set, <see cref="Points"/> only supplies the labels.</summary>
+    public IReadOnlyList<MetricChartSeries>? Series
+    {
+        get => (IReadOnlyList<MetricChartSeries>?)GetValue(SeriesProperty);
+        set => SetValue(SeriesProperty, value);
+    }
+
+    /// <summary>Gets or sets the top of the value axis, or <c>null</c> to round the largest value up.</summary>
+    public double? Maximum
+    {
+        get => (double?)GetValue(MaximumProperty);
+        set => SetValue(MaximumProperty, value);
+    }
+
+    /// <summary>Gets or sets the points, oldest first: the labels, and the curve when no <see cref="Series"/> is set.</summary>
     public IReadOnlyList<AdminDashboardChartPoint>? Points
     {
         get => (IReadOnlyList<AdminDashboardChartPoint>?)GetValue(PointsProperty);
@@ -78,8 +102,12 @@ public sealed class MetricLineChartView : GraphicsView
                 return;
             }
 
+            var series = view.Series is { Count: > 0 } overlaid
+                ? overlaid.Select(c => (Color: Resolve(c.ColorKey), c.Values)).ToList()
+                : [(view.LineColor, (IReadOnlyList<double?>)points.Select(p => p.Value).ToList())];
             var plot = new RectF(bounds.Left + LeftAxis, bounds.Top + TopPadding, bounds.Width - LeftAxis - 8, bounds.Height - TopPadding - BottomAxis);
-            var max = NiceMaximum(points.Max(p => p.Value));
+            var known = series.SelectMany(c => c.Values).OfType<double>().ToList();
+            var max = view.Maximum ?? NiceMaximum(known.Count == 0 ? 0 : known.Max());
 
             canvas.FontColor = view.TextColor;
             canvas.FontSize = FontSize;
@@ -92,32 +120,37 @@ public sealed class MetricLineChartView : GraphicsView
                 canvas.DrawString((max * share).ToString("0.#", CultureInfo.CurrentCulture), bounds.Left, y - 8, LeftAxis - 6, 16, HorizontalAlignment.Right, VerticalAlignment.Center);
             }
 
-            var positions = points
-                .Select((p, i) => new PointF(
-                    points.Count == 1 ? plot.Center.X : plot.Left + (plot.Width * i / (points.Count - 1)),
-                    plot.Bottom - (float)(plot.Height * (p.Value / max))))
-                .ToList();
-
-            var line = Smooth(positions);
-            var area = Smooth(positions);
-            area.LineTo(positions[^1].X, plot.Bottom);
-            area.LineTo(positions[0].X, plot.Bottom);
-            area.Close();
-            canvas.FillColor = view.LineColor.WithAlpha(0.15f);
-            canvas.FillPath(area);
-
-            canvas.StrokeColor = view.LineColor;
-            canvas.StrokeSize = 3;
-            canvas.StrokeLineCap = LineCap.Round;
-            canvas.StrokeLineJoin = LineJoin.Round;
-            canvas.DrawPath(line);
-
-            if (points.Count <= 31)
+            float X(int index) => points.Count == 1 ? plot.Center.X : plot.Left + (plot.Width * index / (points.Count - 1));
+            foreach (var (color, values) in series)
             {
-                canvas.FillColor = view.LineColor;
-                foreach (var position in positions)
+                var positions = values
+                    .Select((v, i) => v is { } value && i < points.Count ? new PointF(X(i), plot.Bottom - (float)(plot.Height * Math.Min(value, max) / max)) : (PointF?)null)
+                    .ToList();
+                foreach (var segment in Segments(positions))
                 {
-                    canvas.FillCircle(position, 3);
+                    if (series.Count == 1 && segment.Count > 1)
+                    {
+                        var area = Smooth(segment);
+                        area.LineTo(segment[^1].X, plot.Bottom);
+                        area.LineTo(segment[0].X, plot.Bottom);
+                        area.Close();
+                        canvas.FillColor = color.WithAlpha(0.15f);
+                        canvas.FillPath(area);
+                    }
+
+                    canvas.StrokeColor = color;
+                    canvas.StrokeSize = 3;
+                    canvas.StrokeLineCap = LineCap.Round;
+                    canvas.StrokeLineJoin = LineJoin.Round;
+                    canvas.DrawPath(Smooth(segment));
+                    if (points.Count <= 31 || segment.Count == 1)
+                    {
+                        canvas.FillColor = color;
+                        foreach (var position in segment)
+                        {
+                            canvas.FillCircle(position, 3);
+                        }
+                    }
                 }
             }
 
@@ -126,13 +159,41 @@ public sealed class MetricLineChartView : GraphicsView
                 var alignment = index == 0 ? HorizontalAlignment.Left : index == points.Count - 1 ? HorizontalAlignment.Right : HorizontalAlignment.Center;
                 var x = alignment switch
                 {
-                    HorizontalAlignment.Left => positions[index].X - 4,
-                    HorizontalAlignment.Right => positions[index].X - 76,
-                    _ => positions[index].X - 40
+                    HorizontalAlignment.Left => X(index) - 4,
+                    HorizontalAlignment.Right => X(index) - 76,
+                    _ => X(index) - 40
                 };
                 canvas.DrawString(points[index].Label, x, plot.Bottom + 4, 80, BottomAxis - 4, alignment, VerticalAlignment.Top);
             }
         }
+
+        /// <summary>Splits a curve at its gaps into runs of consecutive points with data.</summary>
+        private static IEnumerable<List<PointF>> Segments(IEnumerable<PointF?> positions)
+        {
+            var run = new List<PointF>();
+            foreach (var position in positions)
+            {
+                if (position is { } point)
+                {
+                    run.Add(point);
+                    continue;
+                }
+
+                if (run.Count > 0)
+                {
+                    yield return run;
+                    run = new List<PointF>();
+                }
+            }
+
+            if (run.Count > 0)
+            {
+                yield return run;
+            }
+        }
+
+        private Color Resolve(string key) =>
+            Application.Current?.Resources.TryGetValue(key, out var value) == true && value is Color color ? color : view.LineColor;
 
         /// <summary>Rounds the largest value up to 1, 2 or 5 times a power of ten, so the guides get even labels.</summary>
         private static double NiceMaximum(double value)

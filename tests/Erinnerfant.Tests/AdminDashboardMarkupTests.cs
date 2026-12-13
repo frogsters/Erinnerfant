@@ -11,7 +11,7 @@ public class AdminDashboardMarkupTests
     public void PeriodSelector_SitsAsCompactChipsDirectlyAboveTheCurve()
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Page)).Root!;
-        var selector = Assert.Single(root.Descendants(), e => e.Name.LocalName == "FlexLayout");
+        var selector = Assert.Single(root.Descendants(), e => e.Name.LocalName == "FlexLayout" && e.Attribute("BindableLayout.ItemsSource")?.Value == "{Binding RangeGroup.Options}");
         var chart = Assert.Single(root.Descendants(), e => e.Name.LocalName == "MetricLineChartView");
 
         Assert.Equal("Row", (string?)selector.Attribute("Direction"));
@@ -20,6 +20,18 @@ public class AdminDashboardMarkupTests
         Assert.Equal("{StaticResource MetricChipTemplate}", (string?)selector.Attribute("BindableLayout.ItemTemplate"));
         Assert.Same(chart.Parent, selector.Parent);
         Assert.Same(chart, selector.ElementsAfterSelf().First());
+    }
+
+    [Fact]
+    public void KeyFigures_AreMultiSelectColorChipsWithALegendBelowTheCurve()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Page)).Root!;
+        var metrics = Assert.Single(root.Descendants(), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Metrics}");
+        var chart = Assert.Single(root.Descendants(), e => e.Name.LocalName == "MetricLineChartView");
+
+        Assert.Equal("{StaticResource MetricToggleChipTemplate}", (string?)metrics.Attribute("BindableLayout.ItemTemplate"));
+        Assert.Equal("{Binding ChartSeries}", (string?)chart.Attribute("Series"));
+        Assert.Contains(root.Descendants(), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Legend}");
     }
 
     [Fact]

@@ -136,7 +136,8 @@ public class AdminMetricsTests
         var viewModel = new AdminDashboardViewModel(new MetricsStub([new(Today, MetricKind.Calls, 3)]), admin, NullLogger<AdminDashboardViewModel>.Instance);
         await viewModel.LoadCommand.ExecuteAsync(null);
 
-        viewModel.MetricGroup.Options.Single(o => (MetricKind)o.Value == MetricKind.Calls).SelectCommand.Execute(null);
+        viewModel.Metrics.Single(o => o.Kind == MetricKind.Calls).ToggleCommand.Execute(null);
+        viewModel.Metrics.Single(o => o.Kind == MetricKind.Activity).ToggleCommand.Execute(null);
 
         Assert.True(viewModel.HasData);
         Assert.Equal(string.Format(AppResources.AdminDashboardTotalFormat, "3"), viewModel.TotalText);

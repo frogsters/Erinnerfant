@@ -136,6 +136,11 @@ public sealed class ThemeService : IThemeService
             dashboard[DashboardColorKeys.TaskBarProgress] = PaletteResources.ToColor(TaskBarProgressColor.Derive(colors.Primary, colors.OnPrimary, highContrast));
             var pageBackground = DashboardColors.For(inputs.Palette).FlatBackground;
             dashboard[DashboardColorKeys.SectionDivider] = PaletteResources.ToColor(SectionDividerColor.Derive(pageBackground, colors.TextPrimary, highContrast));
+            foreach (var (kind, color) in MetricColors.For(inputs.Palette))
+            {
+                dashboard[MetricColors.Key(kind)] = PaletteResources.ToColor(color);
+            }
+
             Replace(dictionaries, ref _dashboard, dashboard);
             Replace(dictionaries, ref _diary, DashboardResources.Create(DiaryColors.For(inputs.Palette)));
             _applied = inputs;

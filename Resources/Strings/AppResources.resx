@@ -4301,4 +4301,7 @@
   <data name="MetricActivityShort" xml:space="preserve">
     <value>Aktivität</value>
   </data>
+  <data name="AdminDashboardRelativeScaleHint" xml:space="preserve">
+    <value>Kennzahlen mit verschiedenen Einheiten: Jede Kurve ist auf ihren eigenen Höchstwert (100) bezogen.</value>
+  </data>
 </root>

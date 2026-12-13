@@ -91,7 +91,7 @@ public sealed class Issue83AdminMetricsSplitTests
 
         Assert.Equal(AppResources.AdminGameMetricsTitle, viewModel.Title);
         Assert.Equal(MetricKind.GameMinutes, viewModel.Metric);
-        Assert.Equal(AppResources.MetricGameMinutes, viewModel.MetricGroup.Options[0].Title);
+        Assert.Equal(AppResources.MetricGameMinutes, viewModel.Metrics[0].Title);
         Assert.True(viewModel.ShowsMetricChoice);
         Assert.True(viewModel.ShowsRelativePerformance);
     }
@@ -106,7 +106,7 @@ public sealed class Issue83AdminMetricsSplitTests
         Assert.Equal(MetricKind.Activity, viewModel.Metric);
         Assert.Equal(
             [AppResources.MetricActivity, AppResources.MetricCalls, AppResources.MetricPlaces, AppResources.MetricDiary],
-            viewModel.MetricGroup.Options.Select(o => o.Title));
+            viewModel.Metrics.Select(o => o.Title));
         Assert.True(viewModel.ShowsMetricChoice);
         Assert.False(viewModel.ShowsRelativePerformance);
         Assert.False(viewModel.HasRelativePerformance);
@@ -119,7 +119,7 @@ public sealed class Issue83AdminMetricsSplitTests
         var viewModel = Dashboard();
 
         Assert.Equal(AppResources.AdminDashboardTitle, viewModel.Title);
-        Assert.Equal(Enum.GetValues<MetricKind>().Length, viewModel.MetricGroup.Options.Count);
+        Assert.Equal(Enum.GetValues<MetricKind>().Length, viewModel.Metrics.Count);
     }
 
     [Fact]

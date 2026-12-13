@@ -41,11 +41,33 @@
                                 BindableLayout.ItemTemplate="{StaticResource MetricChipTemplate}" />
                     <controls:MetricLineChartView HeightRequest="220"
                                                   Points="{Binding Points}"
+                                                  Series="{Binding ChartSeries}"
+                                                  Maximum="{Binding ChartMaximum}"
                                                   LineColor="{DynamicResource Primary}"
                                                   AxisColor="{DynamicResource SurfaceStroke}"
                                                   TextColor="{DynamicResource TextSecondary}"
                                                   IsVisible="{Binding HasData}"
                                                   SemanticProperties.Description="{Binding ChartDescription}" />
+                    <!-- Legend of the overlaid curves (issue #84). -->
+                    <VerticalStackLayout x:Name="ChartLegend"
+                                         Spacing="{DynamicResource SpacingXS}"
+                                         BindableLayout.ItemsSource="{Binding Legend}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:MetricLegendItem">
+                                <HorizontalStackLayout Spacing="{DynamicResource SpacingS}">
+                                    <controls:MetricColorDot ColorKey="{Binding ColorKey}" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           FontAttributes="Bold"
+                                           Text="{Binding Title}" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding Summary}" />
+                                </HorizontalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.AdminDashboardRelativeScaleHint}"
+                           IsVisible="{Binding IsChartRelative}" />
                     <Label Text="{x:Static strings:AppResources.AdminDashboardEmpty}"
                            IsVisible="{Binding IsEmpty}" />
                     <ActivityIndicator IsRunning="{Binding IsBusy}"
@@ -93,10 +115,12 @@
                                  IsVisible="{Binding ShowsMetricChoice}">
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"
-                       Text="{Binding MetricGroup.Title}" />
-                <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                     BindableLayout.ItemsSource="{Binding MetricGroup.Options}"
-                                     BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+                       Text="{Binding MetricTitle}" />
+                <FlexLayout x:Name="MetricSelector"
+                            Direction="Row"
+                            Wrap="Wrap"
+                            BindableLayout.ItemsSource="{Binding Metrics}"
+                            BindableLayout.ItemTemplate="{StaticResource MetricToggleChipTemplate}" />
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

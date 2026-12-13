@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -6,6 +7,7 @@ using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -32,6 +34,9 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         nameof(HasData),
         nameof(IsEmpty),
         nameof(Points),
+        nameof(ChartSeries),
+        nameof(ChartMaximum),
+        nameof(Legend),
         nameof(TotalText),
         nameof(AverageText),
         nameof(ChartDescription))]
@@ -56,24 +61,94 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
                 _range = (MetricRange)value;
                 LoadCommand.Execute(null);
             });
-        MetricGroup = CreateMetricGroup(AdminMetricsSections.MetricsOf(null));
+        CreateMetrics(AdminMetricsSections.MetricsOf(null));
     }
-
-    private ChoiceGroupViewModel CreateMetricGroup(IReadOnlyList<MetricKind> metrics) => new(
-        AppResources.AdminDashboardMetricTitle,
-        _metric,
-        metrics.Select(k => new Choice(GetMetricTitle(k), k)),
-        value =>
-        {
-            _metric = (MetricKind)value;
-            NotifySelectionChanged();
-        });
 
     /// <summary>Gets the choice of the period.</summary>
     public ChoiceGroupViewModel RangeGroup { get; }
 
-    /// <summary>Gets the choice of the key figure.</summary>
-    public ChoiceGroupViewModel MetricGroup { get; private set; }
+    /// <summary>Gets the title above the key figure chips.</summary>
+    public string MetricTitle => AppResources.AdminDashboardMetricTitle;
+
+    /// <summary>Gets the key figure chips of the section; several can be selected and are overlaid (issue #84).</summary>
+    public ObservableCollection<MetricToggleViewModel> Metrics { get; } = new();
+
+    /// <summary>Gets the selected key figures in chip order.</summary>
+    public IReadOnlyList<MetricKind> SelectedMetrics => Metrics.Where(m => m.IsSelected).Select(m => m.Kind).ToList();
+
+    /// <summary>Gets the curves of the selected key figures, each in its own color, on one common scale.</summary>
+    public IReadOnlyList<MetricChartSeries> ChartSeries
+    {
+        get
+        {
+            if (Report is null)
+            {
+                return [];
+            }
+
+            var selected = SelectedMetrics;
+            var relative = UsesRelativeScale(selected);
+            return selected.Select(kind =>
+            {
+                var values = Report.For(kind).Points.Select(p => p.ValueOrGap).ToList();
+                var top = values.OfType<double>().DefaultIfEmpty(0).Max();
+                return new MetricChartSeries(
+                    MetricColors.Key(kind),
+                    relative ? values.Select(v => v is { } value && top > 0 ? Math.Round(100 * value / top, 1) : v).ToList() : values);
+            }).ToList();
+        }
+    }
+
+    /// <summary>
+    /// Gets the top of the value axis: 100 when every selected figure is a percentage or score, or when figures of
+    /// different units are overlaid and each curve is scaled to its own highest point; otherwise <c>null</c>.
+    /// </summary>
+    public double? ChartMaximum => UsesRelativeScale(SelectedMetrics) || SelectedMetrics.All(IsBounded) ? 100 : null;
+
+    /// <summary>Gets a value indicating whether overlaid curves are each scaled to their own highest point.</summary>
+    public bool IsChartRelative => UsesRelativeScale(SelectedMetrics);
+
+    /// <summary>Gets the legend: color, name and summary of every selected key figure.</summary>
+    public IReadOnlyList<MetricLegendItem> Legend => Report is null ? []
+        : SelectedMetrics.Select(kind => new MetricLegendItem(MetricColors.Key(kind), GetMetricTitle(kind), Summary(kind))).ToList();
+
+    /// <summary>Gets a value indicating whether a key figure is a percentage or a score from 0 to 100.</summary>
+    public static bool IsBounded(MetricKind kind) => kind == MetricKind.Activity || CognitiveMetricCalculator.Kinds.Contains(kind);
+
+    private static bool UsesRelativeScale(IReadOnlyList<MetricKind> selected) =>
+        selected.Count > 1 && !selected.All(IsBounded) && selected.Select(Unit).Distinct().Count() > 1;
+
+    private static int Unit(MetricKind kind) => IsBounded(kind) ? 0 : kind == MetricKind.GameMinutes ? 1 : 2;
+
+    private string Summary(MetricKind kind)
+    {
+        var series = Report!.For(kind);
+        return IsBounded(kind)
+            ? string.Format(CultureInfo.CurrentCulture, AppResources.AdminDashboardActivityFormat, Format(series.Average))
+            : string.Format(CultureInfo.CurrentCulture, AppResources.AdminDashboardTotalFormat, Format(series.Total));
+    }
+
+    private void CreateMetrics(IReadOnlyList<MetricKind> kinds)
+    {
+        Metrics.Clear();
+        foreach (var kind in kinds)
+        {
+            Metrics.Add(new MetricToggleViewModel(kind, GetMetricTitle(kind), GetMetricShortTitle(kind), Toggle) { IsSelected = kind == _metric });
+        }
+    }
+
+    /// <summary>Switches a chip; the last selected chip stays selected, so the chart never goes blank.</summary>
+    private void Toggle(MetricToggleViewModel chip)
+    {
+        if (chip.IsSelected && Metrics.Count(m => m.IsSelected) == 1)
+        {
+            return;
+        }
+
+        chip.IsSelected = !chip.IsSelected;
+        _metric = Metrics.First(m => m.IsSelected).Kind;
+        NotifySelectionChanged();
+    }
 
     /// <summary>Gets the title of the page, which names the shown section.</summary>
     public string Title => _section switch
@@ -103,8 +178,7 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         _section = section;
         var metrics = AdminMetricsSections.MetricsOf(_section);
         _metric = metrics[0];
-        MetricGroup = CreateMetricGroup(metrics);
-        OnPropertyChanged(nameof(MetricGroup));
+        CreateMetrics(metrics);
         OnPropertyChanged(nameof(Title));
         OnPropertyChanged(nameof(ShowsMetricChoice));
         OnPropertyChanged(nameof(ShowsRelativePerformance));
@@ -127,16 +201,13 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
 
     /// <summary>Gets the points of the chosen curve, oldest first.</summary>
     public IReadOnlyList<AdminDashboardChartPoint> Points =>
-        Report is null ? [] : Report.For(_metric).Points.Select(p => new AdminDashboardChartPoint(GetLabel(p.Start, Report.BucketSize), p.Value)).ToList();
+        Report is null ? [] : Report.For(_metric).Points.Select(p => new AdminDashboardChartPoint(GetLabel(p.Start, Report.BucketSize), p.ValueOrGap)).ToList();
 
     /// <summary>Gets the sum of the period, or the average fulfillment for the overall activity.</summary>
-    public string TotalText => Report is null ? string.Empty
-        : _metric == MetricKind.Activity
-            ? string.Format(CultureInfo.CurrentCulture, AppResources.AdminDashboardActivityFormat, Format(Report.For(_metric).Average))
-            : string.Format(CultureInfo.CurrentCulture, AppResources.AdminDashboardTotalFormat, Format(Report.For(_metric).Total));
+    public string TotalText => Report is null ? string.Empty : Summary(_metric);
 
     /// <summary>Gets the average per point of the period.</summary>
-    public string AverageText => Report is null || _metric == MetricKind.Activity ? string.Empty
+    public string AverageText => Report is null || IsBounded(_metric) ? string.Empty
         : string.Format(CultureInfo.CurrentCulture, AppResources.AdminDashboardAverageFormat, Format(Report.For(_metric).Average), GetBucketTitle(Report.BucketSize));
 
     /// <summary>Gets the text read by screen readers for the curve.</summary>
@@ -146,7 +217,7 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
             AppResources.AdminDashboardChartDescriptionFormat,
             GetMetricTitle(_metric),
             GetRangeTitle(_range),
-            Format(Report.For(_metric).Points.Select(p => p.Value).DefaultIfEmpty(0).Max()),
+            Format(Report.For(_metric).Points.Where(p => p.HasValue).Select(p => p.Value).DefaultIfEmpty(0).Max()),
             Format(Report.For(_metric).Average));
 
     /// <summary>Gets a value indicating whether at least one game's relative values are shown.</summary>
@@ -189,6 +260,20 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         _ => AppResources.MetricActivity
     };
 
+    /// <summary>Gets the short German name of a key figure for its chip.</summary>
+    public static string GetMetricShortTitle(MetricKind kind) => kind switch
+    {
+        MetricKind.Calls => AppResources.MetricCallsShort,
+        MetricKind.Places => AppResources.MetricPlacesShort,
+        MetricKind.Diary => AppResources.MetricDiaryShort,
+        MetricKind.GameMinutes => AppResources.MetricGameMinutesShort,
+        MetricKind.CognitiveScore => AppResources.MetricCognitiveScoreShort,
+        MetricKind.ProfileStability => AppResources.MetricProfileStabilityShort,
+        MetricKind.DistractionResistance => AppResources.MetricDistractionResistanceShort,
+        MetricKind.PersonalBest => AppResources.MetricPersonalBestShort,
+        _ => AppResources.MetricActivityShort
+    };
+
     /// <summary>Gets the short label of a point starting on <paramref name="start"/>.</summary>
     public static string GetLabel(DateOnly start, MetricBucketSize size) =>
         size == MetricBucketSize.Month
@@ -217,6 +302,11 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
     {
         OnPropertyChanged(nameof(Metric));
         OnPropertyChanged(nameof(Points));
+        OnPropertyChanged(nameof(SelectedMetrics));
+        OnPropertyChanged(nameof(ChartSeries));
+        OnPropertyChanged(nameof(ChartMaximum));
+        OnPropertyChanged(nameof(IsChartRelative));
+        OnPropertyChanged(nameof(Legend));
         OnPropertyChanged(nameof(TotalText));
         OnPropertyChanged(nameof(AverageText));
         OnPropertyChanged(nameof(ChartDescription));

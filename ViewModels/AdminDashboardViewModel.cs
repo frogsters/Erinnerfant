@@ -1,11 +1,11 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Erinnerfant.Data;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -13,18 +13,15 @@ namespace Erinnerfant.ViewModels;
 /// <summary>
 /// The key figure dashboard of the admin tier (issue #32): one curve per key figure over 7 days, 1 month, 3 months,
 /// 1 year or 3 years, with the sum and average of the chosen period, the games' mean values relative to their level
-/// references (issue #57) and the collected profile answers of the "Durchgerüttelt" (issue #35).
+/// references (issue #57). Since issue #83 it shows either the games section or the training section, and the
+/// collected profile answers have their own page (<see cref="AdminProfileViewModel"/>).
 /// </summary>
 public partial class AdminDashboardViewModel : AdminViewModelBase
 {
     private readonly IAdminMetricsService _metrics;
-    private readonly IProfileAnswerRepository _profileAnswers;
     private MetricRange _range = MetricRange.SevenDays;
     private MetricKind _metric = MetricKind.Activity;
-
-    [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasProfileAnswers), nameof(IsProfileEmpty), nameof(ProfileCountText))]
-    private IReadOnlyList<AdminProfileAnswerItemViewModel> profileAnswers = [];
+    private string? _section;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasRelativePerformance), nameof(IsRelativePerformanceEmpty))]
@@ -45,13 +42,11 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
     /// </summary>
     public AdminDashboardViewModel(
         IAdminMetricsService metrics,
-        IProfileAnswerRepository profileAnswers,
         IAdminSessionService adminSession,
         ILogger<AdminDashboardViewModel> logger)
         : base(adminSession, logger)
     {
         _metrics = metrics;
-        _profileAnswers = profileAnswers;
         RangeGroup = new(
             AppResources.AdminDashboardRangeTitle,
             _range,
@@ -61,22 +56,62 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
                 _range = (MetricRange)value;
                 LoadCommand.Execute(null);
             });
-        MetricGroup = new(
-            AppResources.AdminDashboardMetricTitle,
-            _metric,
-            Enum.GetValues<MetricKind>().Select(k => new Choice(GetMetricTitle(k), k)),
-            value =>
-            {
-                _metric = (MetricKind)value;
-                NotifySelectionChanged();
-            });
+        MetricGroup = CreateMetricGroup(AdminMetricsSections.MetricsOf(null));
     }
+
+    private ChoiceGroupViewModel CreateMetricGroup(IReadOnlyList<MetricKind> metrics) => new(
+        AppResources.AdminDashboardMetricTitle,
+        _metric,
+        metrics.Select(k => new Choice(GetMetricTitle(k), k)),
+        value =>
+        {
+            _metric = (MetricKind)value;
+            NotifySelectionChanged();
+        });
 
     /// <summary>Gets the choice of the period.</summary>
     public ChoiceGroupViewModel RangeGroup { get; }
 
     /// <summary>Gets the choice of the key figure.</summary>
-    public ChoiceGroupViewModel MetricGroup { get; }
+    public ChoiceGroupViewModel MetricGroup { get; private set; }
+
+    /// <summary>Gets the title of the page, which names the shown section.</summary>
+    public string Title => _section switch
+    {
+        AdminMetricsSections.Games => AppResources.AdminGameMetricsTitle,
+        AdminMetricsSections.Training => AppResources.AdminTrainingMetricsTitle,
+        _ => AppResources.AdminDashboardTitle,
+    };
+
+    /// <summary>Gets a value indicating whether the section offers a choice between several key figures.</summary>
+    public bool ShowsMetricChoice => AdminMetricsSections.MetricsOf(_section).Count > 1;
+
+    /// <summary>Gets a value indicating whether the games' relative performance belongs to the section.</summary>
+    public bool ShowsRelativePerformance => AdminMetricsSections.ShowsRelativePerformance(_section);
+
+    /// <summary>Chooses the section from the navigation query; without a known section every key figure is offered.</summary>
+    /// <param name="query">The navigation query.</param>
+    public void ApplyQuery(IDictionary<string, object> query)
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        var section = query.TryGetValue(AdminMetricsSections.QueryKey, out var value) ? value?.ToString() : null;
+        if (section == _section)
+        {
+            return;
+        }
+
+        _section = section;
+        var metrics = AdminMetricsSections.MetricsOf(_section);
+        _metric = metrics[0];
+        MetricGroup = CreateMetricGroup(metrics);
+        OnPropertyChanged(nameof(MetricGroup));
+        OnPropertyChanged(nameof(Title));
+        OnPropertyChanged(nameof(ShowsMetricChoice));
+        OnPropertyChanged(nameof(ShowsRelativePerformance));
+        OnPropertyChanged(nameof(HasRelativePerformance));
+        OnPropertyChanged(nameof(IsRelativePerformanceEmpty));
+        NotifySelectionChanged();
+    }
 
     /// <summary>Gets the chosen period.</summary>
     public MetricRange Range => _range;
@@ -115,21 +150,10 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
             Format(Report.For(_metric).Average));
 
     /// <summary>Gets a value indicating whether at least one game's relative values are shown.</summary>
-    public bool HasRelativePerformance => RelativePerformance.Count > 0;
+    public bool HasRelativePerformance => ShowsRelativePerformance && RelativePerformance.Count > 0;
 
     /// <summary>Gets a value indicating whether the empty state of the relative values is shown.</summary>
-    public bool IsRelativePerformanceEmpty => RelativePerformance.Count == 0;
-
-    /// <summary>Gets a value indicating whether at least one profile answer is shown.</summary>
-    public bool HasProfileAnswers => ProfileAnswers.Count > 0;
-
-    /// <summary>Gets a value indicating whether the empty profile state is shown.</summary>
-    public bool IsProfileEmpty => ProfileAnswers.Count == 0;
-
-    /// <summary>Gets how many questions have a real answer.</summary>
-    public string ProfileCountText => ProfileAnswers.Count == 1
-        ? AppResources.AdminDashboardProfileCountOne
-        : string.Format(CultureInfo.CurrentCulture, AppResources.AdminDashboardProfileCountFormat, ProfileAnswers.Count);
+    public bool IsRelativePerformanceEmpty => ShowsRelativePerformance && RelativePerformance.Count == 0;
 
     /// <summary>Gets the German name of a period.</summary>
     public static string GetRangeTitle(MetricRange range) => range switch
@@ -183,8 +207,6 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         Report = await _metrics.GetReportAsync(_range);
         var relative = await _metrics.GetRelativePerformanceAsync(_range);
         RelativePerformance = relative.Select(p => new AdminRelativePerformanceItemViewModel(p)).ToList();
-        var records = await _profileAnswers.GetAllAsync();
-        ProfileAnswers = ProfileAnswerOverview.Build(records).Select(s => new AdminProfileAnswerItemViewModel(s)).ToList();
     });
 
     private void NotifySelectionChanged()

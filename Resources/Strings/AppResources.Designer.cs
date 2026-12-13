@@ -11901,7 +11901,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Spiele &amp; Training.
+        ///   Looks up a localized string similar to Spiele.
         /// </summary>
         public static string SettingsGroupGames {
             get {
@@ -12619,5 +12619,104 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("InteractionModeButtonOnly", resourceCulture);
             }
         }
+            /// <summary>
+        ///   Looks up a localized string similar to Training.
+        /// </summary>
+        public static string SettingsGroupTraining {
+            get {
+                return ResourceManager.GetString("SettingsGroupTraining", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profilinformationen.
+        /// </summary>
+        public static string SettingsGroupProfile {
+            get {
+                return ResourceManager.GetString("SettingsGroupProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele-Kennzahlen.
+        /// </summary>
+        public static string SettingsTileGameMetrics {
+            get {
+                return ResourceManager.GetString("SettingsTileGameMetrics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spielzeit und Spielleistung im Verhältnis zur Stufe.
+        /// </summary>
+        public static string SettingsTileGameMetricsHint {
+            get {
+                return ResourceManager.GetString("SettingsTileGameMetricsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trainings-Kennzahlen.
+        /// </summary>
+        public static string SettingsTileTrainingMetrics {
+            get {
+                return ResourceManager.GetString("SettingsTileTrainingMetrics", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aktivität, Anrufe, Wege und Tagebuch als Verlaufskurve.
+        /// </summary>
+        public static string SettingsTileTrainingMetricsHint {
+            get {
+                return ResourceManager.GetString("SettingsTileTrainingMetricsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profilangaben.
+        /// </summary>
+        public static string SettingsTileProfile {
+            get {
+                return ResourceManager.GetString("SettingsTileProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gesammelte Angaben aus „Durchgerüttelt“.
+        /// </summary>
+        public static string SettingsTileProfileHint {
+            get {
+                return ResourceManager.GetString("SettingsTileProfileHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profilinformationen.
+        /// </summary>
+        public static string AdminProfileTitle {
+            get {
+                return ResourceManager.GetString("AdminProfileTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele-Kennzahlen.
+        /// </summary>
+        public static string AdminGameMetricsTitle {
+            get {
+                return ResourceManager.GetString("AdminGameMetricsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trainings-Kennzahlen.
+        /// </summary>
+        public static string AdminTrainingMetricsTitle {
+            get {
+                return ResourceManager.GetString("AdminTrainingMetricsTitle", resourceCulture);
+            }
+        }
+        
     }
 }

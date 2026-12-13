@@ -50,6 +50,9 @@ public static class Routes
     /// <summary>Sub-page with the curves of the key figures (admin tier, issue #32).</summary>
     public const string AdminDashboard = "AdminDashboardPage";
 
+    /// <summary>Sub-page with the collected profile answers of the "Durchgerüttelt" (admin tier, issue #83).</summary>
+    public const string AdminProfile = "AdminProfilePage";
+
     /// <summary>Location of the initial setup below the settings start page, for <see cref="INavigationService.GoToAsync"/>.</summary>
     public const string SettingsSetup = Settings + "/" + Setup;
 

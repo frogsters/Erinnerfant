@@ -11,8 +11,14 @@ public static class SettingsGroups
     /// <summary>Contents and everyday life.</summary>
     public const string Contents = "contents";
 
-    /// <summary>Games and training.</summary>
+    /// <summary>Profile information, shown as the first group like the profile card of One UI (issue #83).</summary>
+    public const string Profile = "profile";
+
+    /// <summary>Game metrics.</summary>
     public const string Games = "games";
+
+    /// <summary>Training metrics.</summary>
+    public const string Training = "training";
 
     /// <summary>Security and system.</summary>
     public const string Security = "security";
@@ -29,7 +35,13 @@ public static class SettingsGroups
 /// <param name="TitleKey">Resource name of the area title.</param>
 /// <param name="DescriptionKey">Resource name of the short description.</param>
 /// <param name="Glyph">Icon glyph from <see cref="Icons"/>.</param>
-public sealed record SettingsAreaDefinition(string Route, string TitleKey, string DescriptionKey, string Glyph);
+/// <param name="Query">Optional navigation parameters handed to the page, e.g. the metrics section (issue #83).</param>
+public sealed record SettingsAreaDefinition(
+    string Route,
+    string TitleKey,
+    string DescriptionKey,
+    string Glyph,
+    IReadOnlyDictionary<string, object>? Query = null);
 
 /// <summary>One group of the admin settings overview.</summary>
 /// <param name="Id">Group identifier, see <see cref="SettingsGroups"/>.</param>
@@ -40,13 +52,19 @@ public sealed record SettingsGroupDefinition(string Id, string TitleKey, string 
 
 /// <summary>
 /// The groups of the admin settings in the One UI style (issue #74): every existing settings area belongs to exactly
-/// one group, and a group opens its areas on its own page.
+/// one group, and a group opens its areas on its own page. Since issue #83 the profile information forms the first
+/// group and the metrics are split into a games group and a training group, both opening the key figure page with
+/// their section.
 /// </summary>
 public static class SettingsGroupCatalog
 {
     /// <summary>Gets all groups in display order.</summary>
     public static IReadOnlyList<SettingsGroupDefinition> Groups { get; } =
     [
+        new(SettingsGroups.Profile, "SettingsGroupProfile", Icons.Person,
+        [
+            new(Routes.AdminProfile, "SettingsTileProfile", "SettingsTileProfileHint", Icons.Person),
+        ]),
         new(SettingsGroups.StartAndAppearance, "SettingsGroupStart", Icons.Home,
         [
             new(Routes.AppearanceSettings, "SettingsTileAppearance", "SettingsTileAppearanceHint", Icons.Settings),
@@ -61,9 +79,23 @@ public static class SettingsGroupCatalog
             new(Routes.ProactiveSettings, "SettingsTileProactive", "SettingsTileProactiveHint", Icons.Notifications),
             new(Routes.FeatureSettings, "SettingsTileFeatures", "SettingsTileFeaturesHint", Icons.Features),
         ]),
-        new(SettingsGroups.Games, "SettingsGroupGames", Icons.Metrics,
+        new(SettingsGroups.Games, "SettingsGroupGames", Icons.Games,
         [
-            new(Routes.AdminDashboard, "SettingsTileMetrics", "SettingsTileMetricsHint", Icons.Metrics),
+            new(
+                Routes.AdminDashboard,
+                "SettingsTileGameMetrics",
+                "SettingsTileGameMetricsHint",
+                Icons.Games,
+                AdminMetricsSections.Query(AdminMetricsSections.Games)),
+        ]),
+        new(SettingsGroups.Training, "SettingsGroupTraining", Icons.Metrics,
+        [
+            new(
+                Routes.AdminDashboard,
+                "SettingsTileTrainingMetrics",
+                "SettingsTileTrainingMetricsHint",
+                Icons.Metrics,
+                AdminMetricsSections.Query(AdminMetricsSections.Training)),
         ]),
         new(SettingsGroups.Security, "SettingsGroupSecurity", Icons.Security,
         [

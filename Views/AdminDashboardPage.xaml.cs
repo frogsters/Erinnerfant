@@ -4,9 +4,9 @@ namespace Erinnerfant.Views;
 
 /// <summary>
 /// Key figure dashboard of the admin tier: curves of calls, places, diary entries, play time and overall activity
-/// (issue #32).
+/// (issue #32), shown as the games section or the training section (issue #83).
 /// </summary>
-public partial class AdminDashboardPage : ContentPage
+public partial class AdminDashboardPage : ContentPage, IQueryAttributable
 {
     private readonly AdminDashboardViewModel _viewModel;
 
@@ -19,6 +19,9 @@ public partial class AdminDashboardPage : ContentPage
         _viewModel = viewModel;
         BindingContext = viewModel;
     }
+
+    /// <inheritdoc />
+    public void ApplyQueryAttributes(IDictionary<string, object> query) => _viewModel.ApplyQuery(query);
 
     /// <inheritdoc />
     protected override async void OnAppearing()

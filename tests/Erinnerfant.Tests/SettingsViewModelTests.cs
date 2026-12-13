@@ -45,7 +45,7 @@ public partial class SettingsViewModelTests
         _viewModel.LoadCommand.Execute(null);
 
         Assert.Equal(
-            ["Startseite & Darstellung", "Inhalte & Alltag", "Spiele & Training", "Sicherheit & System", "Entwickler & Demo"],
+            ["Profilinformationen", "Startseite & Darstellung", "Inhalte & Alltag", "Spiele", "Training", "Sicherheit & System", "Entwickler & Demo"],
             _viewModel.Groups.Select(g => g.Title));
         Assert.False(_viewModel.HasError);
     }
@@ -56,8 +56,10 @@ public partial class SettingsViewModelTests
         var areas = AdminRoutes.All.Except(DetailPages).Order(StringComparer.Ordinal);
         var grouped = SettingsGroupCatalog.Groups.SelectMany(g => g.Areas).Select(a => a.Route).ToList();
 
-        Assert.Equal(grouped.Count, grouped.Distinct().Count());
-        Assert.Equal(areas, grouped.Order(StringComparer.Ordinal));
+        // The key figure page is shared by the games and the training group, each opening it on its own section (issue #83).
+        Assert.Equal(grouped.Distinct().Count() + 1, grouped.Count);
+        Assert.Equal(2, grouped.Count(r => r == Routes.AdminDashboard));
+        Assert.Equal(areas, grouped.Distinct().Order(StringComparer.Ordinal));
     }
 
     [Fact]
@@ -65,8 +67,9 @@ public partial class SettingsViewModelTests
     {
         _viewModel.LoadCommand.Execute(null);
 
-        Assert.Equal("Darstellung • Startseite", _viewModel.Groups[0].Subtitle);
-        Assert.Equal("Kontakte • Orte • Schnellstart • Fotos • Hinweise • Funktionen", _viewModel.Groups[1].Subtitle);
+        Assert.Equal("Profilangaben", _viewModel.Groups[0].Subtitle);
+        Assert.Equal("Darstellung • Startseite", _viewModel.Groups[1].Subtitle);
+        Assert.Equal("Kontakte • Orte • Schnellstart • Fotos • Hinweise • Funktionen", _viewModel.Groups[2].Subtitle);
         Assert.All(_viewModel.Groups, group =>
         {
             Assert.False(string.IsNullOrWhiteSpace(group.Glyph));
@@ -82,7 +85,7 @@ public partial class SettingsViewModelTests
         _viewModel.LoadCommand.Execute(null);
         _viewModel.LoadCommand.Execute(null);
 
-        Assert.Equal(5, _viewModel.Groups.Count);
+        Assert.Equal(7, _viewModel.Groups.Count);
     }
 
     [Fact]

@@ -1,0 +1,144 @@
+using System.Xml.Linq;
+using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services;
+using Erinnerfant.Services.Metrics;
+using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
+using Erinnerfant.ViewModels;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>
+/// The admin overview starts with the profile information, the former "Spiele &amp; Training" group is split into a games
+/// group and a training group, the profile answers have their own page and the period filter sits as compact chips
+/// directly above the curve (issue #83).
+/// </summary>
+public sealed class Issue83AdminMetricsSplitTests
+{
+    private readonly FakeAdminSession _session = new() { IsAdminUnlocked = true };
+    private readonly FakeNavigation _navigation = new();
+
+    private SettingsGroupViewModel Group(string id)
+    {
+        var group = new SettingsGroupViewModel(_session, new FakeFeatureFlagService(), _navigation, NullLogger<SettingsGroupViewModel>.Instance);
+        group.ApplyQuery(new Dictionary<string, object> { [SettingsGroups.QueryKey] = id });
+        group.LoadCommand.Execute(null);
+        return group;
+    }
+
+    private static AdminDashboardViewModel Dashboard(string? section = null)
+    {
+        var viewModel = new AdminDashboardViewModel(new AdminMetricsTests.MetricsStub(), new FakeAdminSession { IsAdminUnlocked = true }, NullLogger<AdminDashboardViewModel>.Instance);
+        if (section is not null)
+        {
+            viewModel.ApplyQuery(new Dictionary<string, object> { [AdminMetricsSections.QueryKey] = section });
+        }
+
+        return viewModel;
+    }
+
+    [Fact]
+    public void Catalog_StartsWithTheProfileAndSplitsGamesAndTraining()
+    {
+        Assert.Equal(
+            [SettingsGroups.Profile, SettingsGroups.StartAndAppearance, SettingsGroups.Contents, SettingsGroups.Games, SettingsGroups.Training, SettingsGroups.Security, SettingsGroups.Demo],
+            SettingsGroupCatalog.Groups.Select(g => g.Id));
+        Assert.Equal(SettingsGroupCatalog.Groups.Count, SettingsGroupCatalog.Groups.Select(g => g.Id).Distinct().Count());
+
+        Assert.Equal([Routes.AdminProfile], SettingsGroupCatalog.Find(SettingsGroups.Profile)!.Areas.Select(a => a.Route));
+        Assert.Equal(["Spiele-Kennzahlen"], Group(SettingsGroups.Games).Entries.Select(e => e.Title));
+        Assert.Equal(["Trainings-Kennzahlen"], Group(SettingsGroups.Training).Entries.Select(e => e.Title));
+        Assert.Equal(["Profilangaben"], Group(SettingsGroups.Profile).Entries.Select(e => e.Title));
+        Assert.Equal("Spiele", AppResources.SettingsGroupGames);
+    }
+
+    [Fact]
+    public async Task GamesAndTrainingEntries_OpenTheKeyFigurePageOnTheirOwnSection()
+    {
+        await Group(SettingsGroups.Games).Entries[0].OpenCommand.ExecuteAsync(null);
+        await Group(SettingsGroups.Training).Entries[0].OpenCommand.ExecuteAsync(null);
+        await Group(SettingsGroups.Profile).Entries[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.Equal(3, _navigation.Pushed.Count);
+        Assert.Equal(Routes.AdminDashboard, _navigation.Pushed[0].Route);
+        Assert.Equal(AdminMetricsSections.Games, _navigation.Pushed[0].Parameters![AdminMetricsSections.QueryKey]);
+        Assert.Equal(Routes.AdminDashboard, _navigation.Pushed[1].Route);
+        Assert.Equal(AdminMetricsSections.Training, _navigation.Pushed[1].Parameters![AdminMetricsSections.QueryKey]);
+        Assert.Equal(Routes.AdminProfile, _navigation.Pushed[2].Route);
+        Assert.True(AdminRoutes.Contains(Routes.AdminProfile));
+    }
+
+    [Fact]
+    public void Sections_ShareTheKeyFiguresWithoutOverlapAndTogetherHoldAllOfThem()
+    {
+        var games = AdminMetricsSections.MetricsOf(AdminMetricsSections.Games);
+        var training = AdminMetricsSections.MetricsOf(AdminMetricsSections.Training);
+
+        Assert.Empty(games.Intersect(training));
+        Assert.Equal(Enum.GetValues<MetricKind>().Order(), games.Concat(training).Order());
+        Assert.Equal(Enum.GetValues<MetricKind>().Order(), AdminMetricsSections.MetricsOf(null).Order());
+        Assert.Equal([MetricKind.GameMinutes], games);
+        Assert.DoesNotContain(MetricKind.GameMinutes, training);
+    }
+
+    [Fact]
+    public void GamesSection_ShowsPlayTimeAndTheRelativePerformanceWithoutAMetricChoice()
+    {
+        var viewModel = Dashboard(AdminMetricsSections.Games);
+
+        Assert.Equal(AppResources.AdminGameMetricsTitle, viewModel.Title);
+        Assert.Equal(MetricKind.GameMinutes, viewModel.Metric);
+        Assert.Equal([AppResources.MetricGameMinutes], viewModel.MetricGroup.Options.Select(o => o.Title));
+        Assert.False(viewModel.ShowsMetricChoice);
+        Assert.True(viewModel.ShowsRelativePerformance);
+    }
+
+    [Fact]
+    public async Task TrainingSection_ShowsTheEverydayFiguresWithoutTheGamesPerformance()
+    {
+        var viewModel = Dashboard(AdminMetricsSections.Training);
+        await viewModel.LoadCommand.ExecuteAsync(null);
+
+        Assert.Equal(AppResources.AdminTrainingMetricsTitle, viewModel.Title);
+        Assert.Equal(MetricKind.Activity, viewModel.Metric);
+        Assert.Equal(
+            [AppResources.MetricActivity, AppResources.MetricCalls, AppResources.MetricPlaces, AppResources.MetricDiary],
+            viewModel.MetricGroup.Options.Select(o => o.Title));
+        Assert.True(viewModel.ShowsMetricChoice);
+        Assert.False(viewModel.ShowsRelativePerformance);
+        Assert.False(viewModel.HasRelativePerformance);
+        Assert.False(viewModel.IsRelativePerformanceEmpty);
+    }
+
+    [Fact]
+    public void WithoutASection_TheKeyFigurePageKeepsItsOriginalTitleAndAllFigures()
+    {
+        var viewModel = Dashboard();
+
+        Assert.Equal(AppResources.AdminDashboardTitle, viewModel.Title);
+        Assert.Equal(Enum.GetValues<MetricKind>().Length, viewModel.MetricGroup.Options.Count);
+    }
+
+    [Fact]
+    public void KeyFigurePage_NoLongerShowsTheProfileAnswers()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views/AdminDashboardPage.xaml")).Root!;
+
+        Assert.DoesNotContain(root.Descendants(), e => (string?)e.Attribute(XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Name") == "ProfileAnswersSection");
+        Assert.DoesNotContain("ProfileAnswers", root.ToString(), StringComparison.Ordinal);
+        Assert.Contains(root.Descendants(), e => (string?)e.Attribute("IsVisible") == "{Binding ShowsRelativePerformance}");
+    }
+
+    [Fact]
+    public void ProfilePage_ShowsTheCollectedProfileAnswersInAOneUiCard()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views/AdminProfilePage.xaml")).Root!;
+
+        Assert.Equal("{x:Static strings:AppResources.AdminProfileTitle}", (string?)root.Attribute("Title"));
+        Assert.Contains(root.Descendants(), e => (string?)e.Attribute("Style") == "{StaticResource SettingsGroupCard}");
+        Assert.Contains(root.Descendants(), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding ProfileAnswers}");
+        Assert.Contains(root.Descendants(), e => e.Name.LocalName == "SettingsSizes");
+    }
+}

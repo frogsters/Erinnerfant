@@ -95,7 +95,7 @@ public sealed class AdminProfileAnswersTests : IAsyncDisposable
     }
 
     [Fact]
-    public async Task Dashboard_ListsTheAnsweredProfileQuestionsWithCategoryQuestionAnswerAndTime()
+    public async Task ProfilePage_ListsTheAnsweredProfileQuestionsWithCategoryQuestionAnswerAndTime()
     {
         var admin = new FakeAdminSession { IsAdminUnlocked = true };
         var repository = new ProfileAnswerRepositoryStub(
@@ -103,7 +103,7 @@ public sealed class AdminProfileAnswersTests : IAsyncDisposable
             Answer("P006", "Graz", 10),
             Answer("P003", "unbekannt", 5),
             Answer("P004", "", 5));
-        var viewModel = new AdminDashboardViewModel(new AdminMetricsTests.MetricsStub(), repository, admin, NullLogger<AdminDashboardViewModel>.Instance);
+        var viewModel = new AdminProfileViewModel(repository, admin, NullLogger<AdminProfileViewModel>.Instance);
 
         Assert.True(viewModel.IsProfileEmpty);
         await viewModel.LoadCommand.ExecuteAsync(null);
@@ -122,14 +122,13 @@ public sealed class AdminProfileAnswersTests : IAsyncDisposable
     }
 
     [Fact]
-    public async Task Dashboard_StaysEmptyWithoutRealProfileAnswers()
+    public async Task ProfilePage_StaysEmptyWithoutRealProfileAnswers()
     {
         var admin = new FakeAdminSession { IsAdminUnlocked = true };
-        var viewModel = new AdminDashboardViewModel(
-            new AdminMetricsTests.MetricsStub(),
+        var viewModel = new AdminProfileViewModel(
             new ProfileAnswerRepositoryStub(Answer("P001", "unbekannt", 3), Answer("P002", " ", 2)),
             admin,
-            NullLogger<AdminDashboardViewModel>.Instance);
+            NullLogger<AdminProfileViewModel>.Instance);
 
         await viewModel.LoadCommand.ExecuteAsync(null);
 

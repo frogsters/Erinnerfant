@@ -3996,7 +3996,7 @@
     <value>Inhalte &amp; Alltag</value>
   </data>
   <data name="SettingsGroupGames" xml:space="preserve">
-    <value>Spiele &amp; Training</value>
+    <value>Spiele</value>
   </data>
   <data name="SettingsGroupSecurity" xml:space="preserve">
     <value>Sicherheit &amp; System</value>
@@ -4228,5 +4228,38 @@
   </data>
   <data name="InteractionModeButtonOnly" xml:space="preserve">
     <value>Einfach – nur der Knopf mit drei Punkten, langes Drücken zählt als Tippen</value>
+  </data>
+  <data name="SettingsGroupTraining" xml:space="preserve">
+    <value>Training</value>
+  </data>
+  <data name="SettingsGroupProfile" xml:space="preserve">
+    <value>Profilinformationen</value>
+  </data>
+  <data name="SettingsTileGameMetrics" xml:space="preserve">
+    <value>Spiele-Kennzahlen</value>
+  </data>
+  <data name="SettingsTileGameMetricsHint" xml:space="preserve">
+    <value>Spielzeit und Spielleistung im Verhältnis zur Stufe</value>
+  </data>
+  <data name="SettingsTileTrainingMetrics" xml:space="preserve">
+    <value>Trainings-Kennzahlen</value>
+  </data>
+  <data name="SettingsTileTrainingMetricsHint" xml:space="preserve">
+    <value>Aktivität, Anrufe, Wege und Tagebuch als Verlaufskurve</value>
+  </data>
+  <data name="SettingsTileProfile" xml:space="preserve">
+    <value>Profilangaben</value>
+  </data>
+  <data name="SettingsTileProfileHint" xml:space="preserve">
+    <value>Gesammelte Angaben aus „Durchgerüttelt“</value>
+  </data>
+  <data name="AdminProfileTitle" xml:space="preserve">
+    <value>Profilinformationen</value>
+  </data>
+  <data name="AdminGameMetricsTitle" xml:space="preserve">
+    <value>Spiele-Kennzahlen</value>
+  </data>
+  <data name="AdminTrainingMetricsTitle" xml:space="preserve">
+    <value>Trainings-Kennzahlen</value>
   </data>
 </root>

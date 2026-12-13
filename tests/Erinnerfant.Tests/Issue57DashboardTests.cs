@@ -36,7 +36,7 @@ public sealed class Issue57DashboardTests
     public async Task AdminDashboard_ShowsTheRelativeValuesPerGame()
     {
         var metrics = new AdminMetricsTests.MetricsStub { Relative = [new GameRelativePerformance(QuizType.ImagePuzzle, 3, 1.4, 1.25, null)] };
-        var viewModel = new AdminDashboardViewModel(metrics, new ProfileAnswerRepositoryStub(), new FakeAdminSession { IsAdminUnlocked = true }, NullLogger<AdminDashboardViewModel>.Instance);
+        var viewModel = new AdminDashboardViewModel(metrics, new FakeAdminSession { IsAdminUnlocked = true }, NullLogger<AdminDashboardViewModel>.Instance);
         Assert.True(viewModel.IsRelativePerformanceEmpty);
 
         await viewModel.LoadCommand.ExecuteAsync(null);

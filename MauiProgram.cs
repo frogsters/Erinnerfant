@@ -440,6 +440,7 @@ public static class MauiProgram
         builder.Services.AddTransient<QuickLaunchSettingsViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
+        builder.Services.AddTransient<AdminProfileViewModel>();
         builder.Services.AddTransient<ListsViewModel>();
         builder.Services.AddTransient<CreateListViewModel>();
         builder.Services.AddTransient<ListDetailViewModel>();
@@ -491,6 +492,7 @@ public static class MauiProgram
         builder.Services.AddTransient<QuickLaunchSettingsPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<AdminDashboardPage>();
+        builder.Services.AddTransient<AdminProfilePage>();
         builder.Services.AddTransient<ListsPage>();
         builder.Services.AddTransient<CreateListPage>();
         builder.Services.AddTransient<ListDetailPage>();

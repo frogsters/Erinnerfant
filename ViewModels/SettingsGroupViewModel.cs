@@ -75,7 +75,7 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
                     SettingsTexts.Get(area.TitleKey),
                     SettingsTexts.Get(area.DescriptionKey),
                     area.Glyph,
-                    () => OpenAsync(area.Route),
+                    () => OpenAsync(area),
                     showsDivider: i < areas.Count - 1));
             }
         }
@@ -86,5 +86,9 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
         }
     }
 
-    private Task OpenAsync(string route) => RunAdminAsync(() => _navigation.PushAsync(route), nameof(OpenAsync));
+    private Task OpenAsync(SettingsAreaDefinition area) => RunAdminAsync(
+        () => area.Query is null
+            ? _navigation.PushAsync(area.Route)
+            : _navigation.PushAsync(area.Route, new Dictionary<string, object>(area.Query)),
+        nameof(OpenAsync));
 }

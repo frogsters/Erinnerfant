@@ -2,6 +2,7 @@ using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Models;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Gamification;
 using Erinnerfant.Services.Notifications;
@@ -35,7 +36,7 @@ public sealed partial class DemoSettingsViewModel : AdminViewModelBase
     private string? soundStatusText;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasMoodOverride), nameof(PreviewMood), nameof(MoodStatusText), nameof(PreviewDescription))]
+    [NotifyPropertyChangedFor(nameof(HasMoodOverride), nameof(PreviewMood), nameof(PreviewScene), nameof(MoodStatusText), nameof(PreviewDescription))]
     private TamagotchiMood? demoMood;
 
     /// <summary>
@@ -105,6 +106,9 @@ public sealed partial class DemoSettingsViewModel : AdminViewModelBase
 
     /// <summary>Gets the mood of the preview elephant.</summary>
     public TamagotchiMood PreviewMood => DemoMood ?? TamagotchiMood.Happy;
+
+    /// <summary>Gets the landscape behind the preview elephant, following the shown mood like on the start page (issue #79).</summary>
+    public TamagotchiScene PreviewScene => TamagotchiLandscape.For(PreviewMood);
 
     /// <summary>Gets the text read by screen readers for the preview elephant.</summary>
     public string PreviewDescription =>

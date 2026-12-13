@@ -90,15 +90,29 @@
                 </VerticalStackLayout>
                 <Label Style="{StaticResource CardTitleLabel}"
                        Text="{Binding MoodStatusText}" />
-                <controls:ElephantMascotView x:Name="MoodPreview"
-                                             WidthRequest="120"
-                                             HeightRequest="108"
-                                             HorizontalOptions="Start"
-                                             IsVisible="{Binding HasMoodOverride}"
-                                             IsActive="{Binding HasMoodOverride}"
-                                             IsAnimated="True"
-                                             Mood="{Binding PreviewMood}"
-                                             SemanticProperties.Description="{Binding PreviewDescription}" />
+                <!-- Preview with the landscape that belongs to the mood (issue #79): meadow when happy, desert otherwise. -->
+                <Grid x:Name="MoodPreviewFrame"
+                      HeightRequest="140"
+                      IsClippedToBounds="True"
+                      IsVisible="{Binding HasMoodOverride}">
+                    <controls:TamagotchiHeaderBackdropView Scene="{Binding PreviewScene}"
+                                                           Mood="{Binding PreviewMood}"
+                                                           SkyTopColor="{DynamicResource DashboardSkyTop}"
+                                                           SkyBottomColor="{DynamicResource DashboardSkyBottom}"
+                                                           MeadowColor="{DynamicResource DashboardMeadow}"
+                                                           MeadowShadeColor="{DynamicResource DashboardMeadowShade}"
+                                                           DesertColor="{DynamicResource DashboardDesert}"
+                                                           DesertShadeColor="{DynamicResource DashboardDesertShade}" />
+                    <controls:ElephantMascotView x:Name="MoodPreview"
+                                                 WidthRequest="120"
+                                                 HeightRequest="108"
+                                                 HorizontalOptions="Center"
+                                                 VerticalOptions="End"
+                                                 IsActive="{Binding HasMoodOverride}"
+                                                 IsAnimated="True"
+                                                 Mood="{Binding PreviewMood}"
+                                                 SemanticProperties.Description="{Binding PreviewDescription}" />
+                </Grid>
             </VerticalStackLayout>
 
             <!-- Demo mode (issue #33): accelerated feeding, visitors and hints. -->

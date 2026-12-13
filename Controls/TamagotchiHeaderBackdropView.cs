@@ -134,6 +134,7 @@ public sealed class TamagotchiHeaderBackdropView : GraphicsView
             if (!isDesert)
             {
                 DrawGrass(canvas, bounds, back);
+                DrawFlowers(canvas, bounds);
             }
             else
             {
@@ -215,6 +216,18 @@ public sealed class TamagotchiHeaderBackdropView : GraphicsView
                 canvas.DrawLine(x - 4, y - 6, x - 4, y - 10);
                 canvas.DrawLine(x, y - 8, x + 4, y - 8);
                 canvas.DrawLine(x + 4, y - 8, x + 4, y - 11);
+            }
+        }
+
+        /// <summary>A few small blossoms in the front meadow, so the friendly landscape reads at a glance.</summary>
+        private static void DrawFlowers(ICanvas canvas, RectF bounds)
+        {
+            var colors = new[] { Color.FromRgba(255, 255, 255, 200), Color.FromRgba(255, 214, 102, 220), Color.FromRgba(255, 170, 190, 210) };
+            var index = 0;
+            for (var x = bounds.Left + 40; x < bounds.Right; x += 92)
+            {
+                canvas.FillColor = colors[index++ % colors.Length];
+                canvas.FillCircle(x, bounds.Bottom - 12, 2.5f);
             }
         }
 

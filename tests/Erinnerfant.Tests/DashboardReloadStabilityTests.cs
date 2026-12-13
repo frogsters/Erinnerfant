@@ -245,7 +245,7 @@ public sealed class DashboardReloadStabilityTests
 
         all[2].Name = "Volksschule";
         await section.LoadCommand.ExecuteAsync(null);
-        Assert.Equal("Volksschule", section.Rows[1].Left.Name);
+        Assert.Equal("Volksschule", section.Rows[1].Places[0].Name);
         Assert.NotSame(secondRow, section.Rows[1]);
         Assert.Same(firstRow, section.Rows[0]);
 
@@ -429,7 +429,7 @@ public sealed class DashboardReloadStabilityTests
     }
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places) =>
-        new(new DashboardViewModelTests.StubPlaceService(places), _features, new DashboardViewModelTests.StubMapLauncher(), _menus, new FakeDashboardWidgetSettingsService(), NullLogger<DashboardPlacesViewModel>.Instance);
+        new(new DashboardViewModelTests.StubPlaceService(places), _features, new DashboardViewModelTests.StubMapLauncher(), _menus, new FakeDashboardWidgetSettingsService(), new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardPlacesViewModel>.Instance);
 
     private (DashboardAppsViewModel Section, FakeQuickLaunchAppSettingsService QuickLaunch) CreateApps(params string[] chosen)
     {

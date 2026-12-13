@@ -591,21 +591,22 @@
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
-                        <!-- Grid layout: two compact widgets side by side in plain rows. -->
+                        <!-- Grid layout: compact widgets in plain rows of equal-width columns; one widget, or a short last row, fills the full width (issue #66). -->
                         <VerticalStackLayout x:Name="PlacesGrid"
                                              Spacing="{DynamicResource SpacingSM}"
                                              IsVisible="{Binding Places.IsGrid}"
                                              BindableLayout.ItemsSource="{Binding Places.Rows}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:PlaceWidgetRow">
-                                    <Grid ColumnDefinitions="*,*"
-                                          ColumnSpacing="{DynamicResource SpacingSM}">
-                                        <controls:PlaceWidgetTile BindingContext="{Binding Left}" />
-                                        <ContentView Grid.Column="1"
-                                                     IsVisible="{Binding HasRight}">
-                                            <controls:PlaceWidgetTile BindingContext="{Binding Right}" />
-                                        </ContentView>
-                                    </Grid>
+                                    <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                                ColumnSpacing="{DynamicResource SpacingSM}"
+                                                                BindableLayout.ItemsSource="{Binding Places}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:PlaceTileViewModel">
+                                                <controls:PlaceWidgetTile />
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </controls:UniformColumnGrid>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
@@ -635,7 +636,7 @@
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
-                        <!-- Grid layout: two compact widgets side by side in plain rows. -->
+                        <!-- Grid layout: compact widgets in plain rows of equal-width columns; one widget, or a short last row, fills the full width (issue #66). -->
                         <VerticalStackLayout x:Name="ListsGrid"
                                              Spacing="{DynamicResource SpacingSM}"
                                              controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenLists}"
@@ -643,14 +644,15 @@
                                              BindableLayout.ItemsSource="{Binding Lists.Rows}">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:ListWidgetRow">
-                                    <Grid ColumnDefinitions="*,*"
-                                          ColumnSpacing="{DynamicResource SpacingSM}">
-                                        <controls:ListWidgetTile BindingContext="{Binding Left}" />
-                                        <ContentView Grid.Column="1"
-                                                     IsVisible="{Binding HasRight}">
-                                            <controls:ListWidgetTile BindingContext="{Binding Right}" />
-                                        </ContentView>
-                                    </Grid>
+                                    <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                                ColumnSpacing="{DynamicResource SpacingSM}"
+                                                                BindableLayout.ItemsSource="{Binding Lists}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:DashboardListWidgetViewModel">
+                                                <controls:ListWidgetTile />
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </controls:UniformColumnGrid>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>

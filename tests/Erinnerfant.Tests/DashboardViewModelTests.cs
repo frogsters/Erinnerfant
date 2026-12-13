@@ -426,7 +426,7 @@ public sealed class DashboardViewModelTests
         new(contacts, new PassThroughContactCache(contacts), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places, IMapLauncher maps) =>
-        new(new StubPlaceService(places), _features, maps, _menus, new FakeDashboardWidgetSettingsService(), NullLogger<DashboardPlacesViewModel>.Instance);
+        new(new StubPlaceService(places), _features, maps, _menus, new FakeDashboardWidgetSettingsService(), new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardPlacesViewModel>.Instance);
 
     private sealed class StubWeatherService(WeatherSnapshot? weather, bool fail) : IWeatherService
     {

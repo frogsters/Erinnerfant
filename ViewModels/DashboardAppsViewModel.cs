@@ -37,8 +37,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     private readonly IAdminSessionService _adminSession;
     private readonly IUiDispatcher _dispatcher;
     private HashSet<string> _favorites = new(StringComparer.Ordinal);
-    private bool _isActive;
-    private int _columns;
+    private bool _followsPolicy;
 
     [ObservableProperty]
     private bool isSimpleView;
@@ -89,7 +88,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         IAdminSessionService adminSession,
         IUiDispatcher dispatcher,
         ILogger<DashboardAppsViewModel> logger)
-        : base(logger)
+        : base(logger, settings, dispatcher, ResponsiveGridColumns.Apps)
     {
         _quickLaunch = quickLaunch;
         _settings = settings;
@@ -101,7 +100,6 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         _navigation = navigation;
         _adminSession = adminSession;
         _dispatcher = dispatcher;
-        _columns = ResponsiveGridColumns.Apps.GetColumns(settings.Current.TextScale);
     }
 
     /// <summary>Gets every approved app that is installed, in the order the admin set.</summary>
@@ -138,29 +136,28 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     public bool HasNotice => !string.IsNullOrEmpty(Notice);
 
     /// <summary>Reads the text size again and follows later changes of the text size and the kiosk mode until <see cref="Deactivate"/>.</summary>
-    public void Activate()
+    public override void Activate()
     {
-        RefreshColumns();
-        if (_isActive)
+        base.Activate();
+        if (_followsPolicy)
         {
             return;
         }
 
-        _isActive = true;
-        _settings.Changed += OnSettingsChanged;
+        _followsPolicy = true;
         _policy.Changed += OnPolicyChanged;
     }
 
     /// <summary>Stops following changes of the text size and the kiosk mode.</summary>
-    public void Deactivate()
+    public override void Deactivate()
     {
-        if (!_isActive)
+        base.Deactivate();
+        if (!_followsPolicy)
         {
             return;
         }
 
-        _isActive = false;
-        _settings.Changed -= OnSettingsChanged;
+        _followsPolicy = false;
         _policy.Changed -= OnPolicyChanged;
     }
 
@@ -275,8 +272,6 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         }
     }
 
-    private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(RefreshColumns);
-
     private void OnPolicyChanged(object? sender, EventArgs e) => _dispatcher.Post(() =>
     {
         if (RefreshPolicy())
@@ -300,15 +295,9 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         return false;
     }
 
-    private void RefreshColumns()
+    /// <inheritdoc />
+    protected override void ArrangeRows()
     {
-        var columns = ResponsiveGridColumns.Apps.GetColumns(_settings.Current.TextScale);
-        if (columns == _columns)
-        {
-            return;
-        }
-
-        _columns = columns;
         FillGridRows();
         UpdateVisibility(ShowSetupHint);
     }
@@ -321,7 +310,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
     private void FillGridRows()
     {
-        FillColumnRows(Rows, Apps.Where(a => _favorites.Contains(a.PackageName)), _columns, CreateRow);
+        FillColumnRows(Rows, Apps.Where(a => _favorites.Contains(a.PackageName)), GridColumnCount, CreateRow);
         FillRecentRows();
         FillDrawerRows();
     }
@@ -330,7 +319,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     {
         var byPackage = Apps.ToDictionary(a => a.PackageName, StringComparer.Ordinal);
         var recent = AppUsageHistory.SelectRecent(_usageHistory.RecentPackageNames, byPackage.Keys, RecentAppCount);
-        FillColumnRows(RecentRows, recent.Select(p => byPackage[p]), _columns, CreateRow);
+        FillColumnRows(RecentRows, recent.Select(p => byPackage[p]), GridColumnCount, CreateRow);
         OnPropertyChanged(nameof(ShowRecentApps));
     }
 
@@ -341,7 +330,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
             .Where(a => QuickLaunchPresentation.MatchesName(a.Name, DrawerSearchText))
             .OrderBy(a => a.Name, comparer)
             .ThenBy(a => a.PackageName, StringComparer.Ordinal);
-        FillColumnRows(DrawerRows, matches, _columns, CreateRow);
+        FillColumnRows(DrawerRows, matches, GridColumnCount, CreateRow);
         HasNoDrawerMatches = Apps.Count > 0 && DrawerRows.Count == 0;
     }
 

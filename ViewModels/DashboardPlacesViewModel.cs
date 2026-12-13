@@ -6,6 +6,8 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
+using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -34,8 +36,10 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
         IMapLauncher maps,
         AnchoredMenuCoordinator menus,
         IDashboardWidgetSettingsService widgets,
+        ISettingsService settings,
+        IUiDispatcher dispatcher,
         ILogger<DashboardPlacesViewModel> logger)
-        : base(logger)
+        : base(logger, settings, dispatcher, ResponsiveGridColumns.Widgets)
     {
         _places = places;
         _features = features;
@@ -47,7 +51,7 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
     /// <summary>Gets the place widgets shown.</summary>
     public ObservableCollection<PlaceTileViewModel> Places { get; } = new();
 
-    /// <summary>Gets the <see cref="Places"/> in rows of two for the grid layout.</summary>
+    /// <summary>Gets the <see cref="Places"/> in rows that share the full width, up to two for the text size, for the grid layout.</summary>
     public ObservableCollection<PlaceWidgetRow> Rows { get; } = new();
 
     /// <summary>Gets a value indicating whether <paramref name="place"/> can appear on the start page: it has a position and is no vehicle.</summary>
@@ -116,8 +120,12 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
     private void Show(IReadOnlyList<PlaceTileViewModel> places)
     {
         DashboardCollectionReconciler.Reconcile(Places, places);
-        FillRows(Rows, Places, (left, right) => new PlaceWidgetRow(left, right));
+        ArrangeRows();
     }
+
+    /// <inheritdoc />
+    protected override void ArrangeRows() =>
+        FillWidgetRows(Rows, Places, (chunk, columns) => new PlaceWidgetRow(chunk, columns));
 
     private Task ShowAsync(GeoCoordinate position, string name) => OpenMapAsync(() => _maps.ShowAsync(position, name));
 

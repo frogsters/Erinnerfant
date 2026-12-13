@@ -7,6 +7,8 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
+using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -47,8 +49,10 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         IFeatureFlagService features,
         INavigationService navigation,
         IDashboardWidgetSettingsService widgets,
+        ISettingsService settings,
+        IUiDispatcher dispatcher,
         ILogger<DashboardListsViewModel> logger)
-        : base(logger)
+        : base(logger, settings, dispatcher, ResponsiveGridColumns.Widgets)
     {
         _lists = lists;
         _features = features;
@@ -59,7 +63,7 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
     /// <summary>Gets the open lists shown.</summary>
     public ObservableCollection<DashboardListWidgetViewModel> Lists { get; } = new();
 
-    /// <summary>Gets the <see cref="Lists"/> in rows of two for the grid layout.</summary>
+    /// <summary>Gets the <see cref="Lists"/> in rows that share the full width, up to two for the text size, for the grid layout.</summary>
     public ObservableCollection<ListWidgetRow> Rows { get; } = new();
 
     /// <summary>Gets the entries of the list opened in the overlay.</summary>
@@ -109,8 +113,12 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
     private void Show(IReadOnlyList<DashboardListWidgetViewModel> lists)
     {
         DashboardCollectionReconciler.Reconcile(Lists, lists);
-        FillRows(Rows, Lists, (left, right) => new ListWidgetRow(left, right));
+        ArrangeRows();
     }
+
+    /// <inheritdoc />
+    protected override void ArrangeRows() =>
+        FillWidgetRows(Rows, Lists, (chunk, columns) => new ListWidgetRow(chunk, columns));
 
     /// <summary>Hides the overlay without reloading, e.g. when the start page is left.</summary>
     public void DismissOverlay()
@@ -219,6 +227,6 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         }
 
         Lists[index] = fresh;
-        FillRows(Rows, Lists, (left, right) => new ListWidgetRow(left, right));
+        ArrangeRows();
     }
 }

@@ -1,29 +1,10 @@
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// One row of a widget section in the grid layout of the start page: two widgets side by side, the last row may hold
-/// only one. Plain rows are used because a wrapping FlexLayout in a scrolling page can swallow taps on Android.
-/// </summary>
-/// <typeparam name="T">The widget view model.</typeparam>
-public class DashboardWidgetRow<T>(T left, T? right)
-    where T : class
-{
-    /// <summary>Gets the widget in the left column.</summary>
-    public T Left { get; } = left;
-
-    /// <summary>Gets the widget in the right column, or <c>null</c> in a last row with a single widget.</summary>
-    public T? Right { get; } = right;
-
-    /// <summary>Gets a value indicating whether the right column holds a widget.</summary>
-    public bool HasRight => Right is not null;
-
-    /// <summary>Gets a value indicating whether the row holds exactly these widget instances (issue #54).</summary>
-    public bool Holds(T left, T? right) => ReferenceEquals(Left, left) && ReferenceEquals(Right, right);
-}
-
-/// <summary>
-/// A grid row of equal-width tiles: up to <see cref="Columns"/> tiles side by side. The last row may hold fewer tiles;
-/// it keeps the column count so that its tiles have the same width as the rows above.
+/// A grid row of equal-width tiles side by side. Plain rows are used because a wrapping FlexLayout in a scrolling page
+/// can swallow taps on Android. Contact and app rows keep the column count of the grid in a short last row, so their
+/// tiles have the same width as the rows above; widget rows (<see cref="PlaceWidgetRow"/>, <see cref="ListWidgetRow"/>)
+/// set <see cref="Columns"/> to the number of their tiles, so a short row fills the full width.
 /// </summary>
 /// <typeparam name="T">The tile view model.</typeparam>
 public abstract class DashboardColumnRow<T>(IReadOnlyList<T> items, int columns)
@@ -48,13 +29,21 @@ public sealed class ContactWidgetRow(IReadOnlyList<ContactAvatarViewModel> conta
     public IReadOnlyList<ContactAvatarViewModel> Contacts => Items;
 }
 
-/// <summary>A grid row of place widgets.</summary>
-public sealed class PlaceWidgetRow(PlaceTileViewModel left, PlaceTileViewModel? right)
-    : DashboardWidgetRow<PlaceTileViewModel>(left, right);
+/// <summary>A grid row of place widgets that share the full width equally (issue #66).</summary>
+public sealed class PlaceWidgetRow(IReadOnlyList<PlaceTileViewModel> places, int columns)
+    : DashboardColumnRow<PlaceTileViewModel>(places, columns)
+{
+    /// <summary>Gets the place widgets of the row from left to right.</summary>
+    public IReadOnlyList<PlaceTileViewModel> Places => Items;
+}
 
-/// <summary>A grid row of open list widgets.</summary>
-public sealed class ListWidgetRow(DashboardListWidgetViewModel left, DashboardListWidgetViewModel? right)
-    : DashboardWidgetRow<DashboardListWidgetViewModel>(left, right);
+/// <summary>A grid row of open list widgets that share the full width equally (issue #66).</summary>
+public sealed class ListWidgetRow(IReadOnlyList<DashboardListWidgetViewModel> lists, int columns)
+    : DashboardColumnRow<DashboardListWidgetViewModel>(lists, columns)
+{
+    /// <summary>Gets the list widgets of the row from left to right.</summary>
+    public IReadOnlyList<DashboardListWidgetViewModel> Lists => Items;
+}
 
 /// <summary>A grid row of quick-launch app tiles (issue #38); the last row may hold fewer tiles but keeps the column count.</summary>
 public sealed class AppWidgetRow(IReadOnlyList<DashboardAppTileViewModel> apps, int columns)

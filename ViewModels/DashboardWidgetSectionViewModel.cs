@@ -1,6 +1,9 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Settings;
+using Erinnerfant.Services.Theming;
+using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -11,8 +14,11 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public abstract partial class DashboardWidgetSectionViewModel : ViewModelBase
 {
-    /// <summary>Number of widgets side by side in the grid layout.</summary>
-    public const int GridColumns = 2;
+    private readonly ISettingsService _settings;
+    private readonly IUiDispatcher _dispatcher;
+    private readonly GridColumnProfile _columnProfile;
+    private bool _isActive;
+    private int _gridColumns;
 
     [ObservableProperty]
     private bool isAvailable;
@@ -24,10 +30,45 @@ public abstract partial class DashboardWidgetSectionViewModel : ViewModelBase
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardWidgetSectionViewModel"/> class.
     /// </summary>
-    protected DashboardWidgetSectionViewModel(ILogger logger)
+    protected DashboardWidgetSectionViewModel(ILogger logger, ISettingsService settings, IUiDispatcher dispatcher, GridColumnProfile columnProfile)
         : base(logger)
     {
+        _settings = settings;
+        _dispatcher = dispatcher;
+        _columnProfile = columnProfile;
+        _gridColumns = columnProfile.GetColumns(settings.Current.TextScale);
     }
+
+    /// <summary>Gets the most columns of the grid layout for the current text size (issue #41).</summary>
+    public int GridColumnCount => _gridColumns;
+
+    /// <summary>Reads the text size again and follows later changes until <see cref="Deactivate"/>.</summary>
+    public virtual void Activate()
+    {
+        RefreshColumns();
+        if (_isActive)
+        {
+            return;
+        }
+
+        _isActive = true;
+        _settings.Changed += OnSettingsChanged;
+    }
+
+    /// <summary>Stops following changes of the text size.</summary>
+    public virtual void Deactivate()
+    {
+        if (!_isActive)
+        {
+            return;
+        }
+
+        _isActive = false;
+        _settings.Changed -= OnSettingsChanged;
+    }
+
+    /// <summary>Arranges the rows of the grid layout again after <see cref="GridColumnCount"/> changed.</summary>
+    protected abstract void ArrangeRows();
 
     /// <summary>Gets a value indicating whether the widgets are shown two side by side.</summary>
     public bool IsGrid => Layout == DashboardWidgetLayout.Grid;
@@ -36,19 +77,19 @@ public abstract partial class DashboardWidgetSectionViewModel : ViewModelBase
     public bool IsList => !IsGrid;
 
     /// <summary>
-    /// Arranges <paramref name="items"/> in rows of <see cref="GridColumns"/> for the grid layout. Rows that still hold the
-    /// same widgets are kept, so their tiles are not rebuilt (issue #54).
+    /// Arranges <paramref name="items"/> in rows of up to <see cref="GridColumnCount"/> widgets that share the full width:
+    /// a row never has more columns than widgets, so a single widget, or a short last row, fills the whole width
+    /// instead of leaving an empty half (issue #66). Rows that still hold the same widgets in the same columns are kept,
+    /// so their tiles are not rebuilt (issue #54).
     /// </summary>
-    protected static void FillRows<TItem, TRow>(ObservableCollection<TRow> rows, IEnumerable<TItem> items, Func<TItem, TItem?, TRow> createRow)
+    protected void FillWidgetRows<TItem, TRow>(ObservableCollection<TRow> rows, IEnumerable<TItem> items, Func<TItem[], int, TRow> createRow)
         where TItem : class
-        where TRow : DashboardWidgetRow<TItem>
+        where TRow : DashboardColumnRow<TItem>
     {
         var desired = new List<TRow>();
-        foreach (var pair in items.Chunk(GridColumns))
+        foreach (var chunk in items.Chunk(Math.Max(1, _gridColumns)))
         {
-            var left = pair[0];
-            var right = pair.Length > 1 ? pair[1] : null;
-            desired.Add(rows.FirstOrDefault(r => r.Holds(left, right)) ?? createRow(left, right));
+            desired.Add(rows.FirstOrDefault(r => r.Holds(chunk, chunk.Length)) ?? createRow(chunk, chunk.Length));
         }
 
         DashboardCollectionReconciler.Reconcile(rows, desired);
@@ -71,4 +112,17 @@ public abstract partial class DashboardWidgetSectionViewModel : ViewModelBase
         DashboardCollectionReconciler.Reconcile(rows, desired);
     }
 
+    private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(RefreshColumns);
+
+    private void RefreshColumns()
+    {
+        var columns = _columnProfile.GetColumns(_settings.Current.TextScale);
+        if (columns == _gridColumns)
+        {
+            return;
+        }
+
+        _gridColumns = columns;
+        ArrangeRows();
+    }
 }

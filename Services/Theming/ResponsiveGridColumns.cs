@@ -34,6 +34,12 @@ public static class ResponsiveGridColumns
     public static GridColumnProfile Games { get; } = new(ExtraSmall: 2, Small: 2, Normal: 2, Large: 1, ExtraLarge: 1);
 
     /// <summary>
+    /// Open list and place widgets on the start page (issue #66): two side by side, one per row for very large text. The
+    /// section never uses more columns than it has widgets, so a single widget fills the full width.
+    /// </summary>
+    public static GridColumnProfile Widgets { get; } = new(ExtraSmall: 2, Small: 2, Normal: 2, Large: 2, ExtraLarge: 1);
+
+    /// <summary>
     /// Round contact avatars on the start page: five per row for very small and small text, four for normal, three for
     /// large and two for very large text. Smaller text never gets fewer columns than larger text.
     /// </summary>

@@ -221,7 +221,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     {
         var places = new[] { Place("Daheim", PlaceIcon.Home), Place("Apotheke", PlaceIcon.Pharmacy), Place("Schule", PlaceIcon.School) };
         var widgets = new FakeDashboardWidgetSettingsService(new DashboardWidgetSettings { PlacesLayout = DashboardWidgetLayout.List });
-        var section = new DashboardPlacesViewModel(new DashboardViewModelTests.StubPlaceService(places), _features, new DashboardViewModelTests.StubMapLauncher(), _menus, widgets, NullLogger<DashboardPlacesViewModel>.Instance);
+        var section = new DashboardPlacesViewModel(new DashboardViewModelTests.StubPlaceService(places), _features, new DashboardViewModelTests.StubMapLauncher(), _menus, widgets, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardPlacesViewModel>.Instance);
 
         await section.LoadCommand.ExecuteAsync(null);
         Assert.True(section.IsList);
@@ -361,7 +361,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         Assert.True(stored!.Items.Single(i => i.Text == "Milch").IsChecked);
         Assert.Equal(["Brot", "Eier"], section.Lists[0].PreviewItems);
         Assert.False(section.Lists[0].HasRemaining);
-        Assert.Same(section.Lists[0], section.Rows[0].Left);
+        Assert.Same(section.Lists[0], section.Rows[0].Lists[0]);
     }
 
     [Fact]
@@ -577,9 +577,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         Assert.Equal($"{{Binding {section}.IsList}}", (string?)list.Attribute("IsVisible"));
         Assert.Equal($"{{Binding {section}.IsGrid}}", (string?)grid.Attribute("IsVisible"));
         Assert.Equal($"{{Binding {section}.Rows}}", (string?)grid.Attribute("BindableLayout.ItemsSource"));
-        Assert.Contains(grid.Descendants(), e => section == "Contacts"
-            ? e.Name.LocalName == "UniformColumnGrid" && (string?)e.Attribute("ColumnCount") == "{Binding Columns}"
-            : (string?)e.Attribute("ColumnDefinitions") == "*,*");
+        Assert.Contains(grid.Descendants(), e => e.Name.LocalName == "UniformColumnGrid" && (string?)e.Attribute("ColumnCount") == "{Binding Columns}");
     }
 
     [Fact]
@@ -757,7 +755,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     private DashboardListsViewModel CreateLists(FakeDashboardWidgetSettingsService widgets) =>
-        new(_listService, _features, _navigation, widgets, NullLogger<DashboardListsViewModel>.Instance);
+        new(_listService, _features, _navigation, widgets, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardListsViewModel>.Instance);
 
     private static SocialContact Contact(
         string name,

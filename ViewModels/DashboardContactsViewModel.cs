@@ -35,10 +35,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     private readonly AnchoredMenuCoordinator _menus;
     private readonly IDashboardWidgetSettingsService _widgets;
     private readonly TimeProvider _time;
-    private readonly ISettingsService _settings;
     private readonly IUiDispatcher _dispatcher;
-    private bool _isActive;
-    private int _gridColumns = DefaultContactGridColumns;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardContactsViewModel"/> class.
@@ -55,7 +52,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         ISettingsService settings,
         IUiDispatcher dispatcher,
         ILogger<DashboardContactsViewModel> logger)
-        : base(logger)
+        : base(logger, settings, dispatcher, ResponsiveGridColumns.Contacts)
     {
         _contacts = contacts;
         _contactCache = contactCache;
@@ -65,9 +62,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         _menus = menus;
         _widgets = widgets;
         _time = time;
-        _settings = settings;
         _dispatcher = dispatcher;
-        _gridColumns = ResponsiveGridColumns.Contacts.GetColumns(settings.Current.TextScale);
     }
 
     /// <summary>Gets the contacts shown.</summary>
@@ -103,46 +98,10 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             .ThenBy(c => c.DisplayName, StringComparer.CurrentCultureIgnoreCase);
 
     /// <summary>Gets the columns of the grid layout for the current text size.</summary>
-    public int ContactGridColumns => _gridColumns;
+    public int ContactGridColumns => GridColumnCount;
 
-    /// <summary>Reads the text size again and follows later changes until <see cref="Deactivate"/>.</summary>
-    public void Activate()
-    {
-        RefreshColumns();
-        if (_isActive)
-        {
-            return;
-        }
-
-        _isActive = true;
-        _settings.Changed += OnSettingsChanged;
-    }
-
-    /// <summary>Stops following changes of the text size.</summary>
-    public void Deactivate()
-    {
-        if (!_isActive)
-        {
-            return;
-        }
-
-        _isActive = false;
-        _settings.Changed -= OnSettingsChanged;
-    }
-
-    private void OnSettingsChanged(object? sender, AppSettings e) => _dispatcher.Post(RefreshColumns);
-
-    private void RefreshColumns()
-    {
-        var columns = ResponsiveGridColumns.Contacts.GetColumns(_settings.Current.TextScale);
-        if (columns == _gridColumns)
-        {
-            return;
-        }
-
-        _gridColumns = columns;
-        FillGridRows();
-    }
+    /// <inheritdoc />
+    protected override void ArrangeRows() => FillGridRows();
 
     /// <summary>
     /// Loads the contacts; the section stays hidden while the contacts feature is off or no contact exists. The page reloads
@@ -222,7 +181,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     }
 
     private void FillGridRows() =>
-        FillColumnRows(Rows, Contacts, _gridColumns, (chunk, columns) => new ContactWidgetRow(chunk, columns));
+        FillColumnRows(Rows, Contacts, GridColumnCount, (chunk, columns) => new ContactWidgetRow(chunk, columns));
 
     private Task CallContactAsync(Guid id) => RunSafeAsync(async () =>
     {

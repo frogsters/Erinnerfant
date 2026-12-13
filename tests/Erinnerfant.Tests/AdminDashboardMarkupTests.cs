@@ -8,16 +8,16 @@ public class AdminDashboardMarkupTests
     private const string Page = "Views/AdminDashboardPage.xaml";
 
     [Fact]
-    public void PeriodSelector_SitsInOneRowDirectlyAboveTheCurve()
+    public void PeriodSelector_SitsAsCompactChipsDirectlyAboveTheCurve()
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Page)).Root!;
         var selector = Assert.Single(root.Descendants(), e => e.Name.LocalName == "FlexLayout");
         var chart = Assert.Single(root.Descendants(), e => e.Name.LocalName == "MetricLineChartView");
 
         Assert.Equal("Row", (string?)selector.Attribute("Direction"));
-        Assert.Equal("NoWrap", (string?)selector.Attribute("Wrap"));
+        Assert.Equal("Wrap", (string?)selector.Attribute("Wrap"));
         Assert.Equal("{Binding RangeGroup.Options}", (string?)selector.Attribute("BindableLayout.ItemsSource"));
-        Assert.Equal("{StaticResource ChoiceSegmentTemplate}", (string?)selector.Attribute("BindableLayout.ItemTemplate"));
+        Assert.Equal("{StaticResource MetricChipTemplate}", (string?)selector.Attribute("BindableLayout.ItemTemplate"));
         Assert.Same(chart.Parent, selector.Parent);
         Assert.Same(chart, selector.ElementsAfterSelf().First());
     }
@@ -34,7 +34,8 @@ public class AdminDashboardMarkupTests
     public void PeriodSegments_ShareTheRowEquallyAndKeepATapTargetAndTheFullNameForScreenReaders()
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Root!;
-        var segment = Assert.Single(root.Descendants(), e => e.Name.LocalName == "Border" && (string?)e.Attribute("FlexLayout.Grow") is not null);
+        var template = Assert.Single(root.Descendants(), e => e.Name.LocalName == "DataTemplate" && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "ChoiceSegmentTemplate"));
+        var segment = Assert.Single(template.Elements(), e => e.Name.LocalName == "Border");
 
         Assert.Equal("1", (string?)segment.Attribute("FlexLayout.Grow"));
         Assert.Equal("0", (string?)segment.Attribute("FlexLayout.Basis"));

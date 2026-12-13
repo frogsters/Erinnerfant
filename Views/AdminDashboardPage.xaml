@@ -36,9 +36,9 @@
                     <!-- The periods side by side directly above the curve. -->
                     <FlexLayout x:Name="RangeSelector"
                                 Direction="Row"
-                                Wrap="NoWrap"
+                                Wrap="Wrap"
                                 BindableLayout.ItemsSource="{Binding RangeGroup.Options}"
-                                BindableLayout.ItemTemplate="{StaticResource ChoiceSegmentTemplate}" />
+                                BindableLayout.ItemTemplate="{StaticResource MetricChipTemplate}" />
                     <controls:MetricLineChartView HeightRequest="220"
                                                   Points="{Binding Points}"
                                                   LineColor="{DynamicResource Primary}"

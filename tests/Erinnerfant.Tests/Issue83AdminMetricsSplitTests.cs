@@ -141,4 +141,23 @@ public sealed class Issue83AdminMetricsSplitTests
         Assert.Contains(root.Descendants(), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding ProfileAnswers}");
         Assert.Contains(root.Descendants(), e => e.Name.LocalName == "SettingsSizes");
     }
+
+    [Fact]
+    public void PeriodChips_AreCompactPillsWithAHighlightedSelectionAndAReasonableTapTarget()
+    {
+        XNamespace x = "http://schemas.microsoft.com/winfx/2009/xaml";
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Root!;
+        var style = Assert.Single(root.Elements(), e => (string?)e.Attribute(x + "Key") == "MetricChipBorder");
+        var setters = style.Elements().ToDictionary(e => (string)e.Attribute("Property")!, e => (string)e.Attribute("Value")!);
+        var template = Assert.Single(root.Elements(), e => (string?)e.Attribute(x + "Key") == "MetricChipTemplate");
+        var chip = Assert.Single(template.Elements(), e => e.Name.LocalName == "Border");
+
+        Assert.Equal("48", setters["MinimumHeightRequest"]);
+        Assert.StartsWith("RoundRectangle", setters["StrokeShape"], StringComparison.Ordinal);
+        Assert.True(int.Parse(setters["StrokeShape"].Split(' ')[1]) >= 20, "The chips are pill-shaped.");
+        Assert.Null(chip.Attribute("FlexLayout.Grow"));
+        Assert.Equal("{StaticResource MetricChipBorder}", (string?)chip.Attribute("Style"));
+        Assert.Contains(chip.Descendants(), e => e.Name.LocalName == "DataTrigger" && (string?)e.Attribute("Value") == "True"
+            && e.Elements().Any(s => (string?)s.Attribute("Value") == "{DynamicResource Primary}"));
+    }
 }

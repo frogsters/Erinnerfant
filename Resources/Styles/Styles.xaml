@@ -1001,4 +1001,50 @@
         <Setter Property="Margin" Value="72,0,16,0" />
         <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
     </Style>
+    <!--
+        Compact pill-shaped filter chips (issue #83), e.g. the period filter directly above the key figure curve.
+        Smaller than the option buttons, with a tap target of 48 dp; the selected chip is filled with the primary color.
+    -->
+    <Style x:Key="MetricChipBorder" TargetType="Border">
+        <Setter Property="Stroke" Value="{DynamicResource InputStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="MinimumHeightRequest" Value="48" />
+        <Setter Property="MinimumWidthRequest" Value="48" />
+        <Setter Property="Padding" Value="14,4" />
+        <Setter Property="Margin" Value="0,0,8,0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 24" />
+    </Style>
+
+    <Style x:Key="MetricChipLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+    </Style>
+
+    <DataTemplate x:Key="MetricChipTemplate" x:DataType="vm:ChoiceOptionViewModel">
+        <Border Style="{StaticResource MetricChipBorder}"
+                SemanticProperties.Description="{Binding AccessibleName}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding SelectCommand}" />
+            </Border.GestureRecognizers>
+            <Border.Triggers>
+                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                    <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                </DataTrigger>
+            </Border.Triggers>
+            <Label Style="{StaticResource MetricChipLabel}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   LineBreakMode="NoWrap"
+                   Text="{Binding ShortTitle}">
+                <Label.Triggers>
+                    <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                    </DataTrigger>
+                </Label.Triggers>
+            </Label>
+        </Border>
+    </DataTemplate>
 </ResourceDictionary>

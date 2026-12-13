@@ -2,7 +2,7 @@ using Erinnerfant.Models;
 
 namespace Erinnerfant.Services.Dashboard;
 
-/// <summary>Subtle picture drawn behind a place tile on the start page (issue #29).</summary>
+/// <summary>Subtle picture drawn on a place tile on the start page (issue #29).</summary>
 public enum PlaceTileArt
 {
     /// <summary>Soft hills with a location pin, for places without a fitting picture.</summary>

@@ -5,7 +5,7 @@ using Erinnerfant.Services.Dashboard;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// One place tile on the start page (issue #29) with a subtle picture behind it, e.g. a house or a pharmacy cross.
+/// One place tile on the start page (issue #29) with a subtle picture, e.g. a house or a pharmacy cross.
 /// A tap shows the place on the map, the three-dot button or a long press opens the menu beneath it.
 /// </summary>
 public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
@@ -53,7 +53,7 @@ public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
     /// <summary>Gets the place symbol.</summary>
     public string Glyph { get; }
 
-    /// <summary>Gets the picture drawn behind the tile.</summary>
+    /// <summary>Gets the picture drawn on the tile.</summary>
     public PlaceTileArt Art { get; }
 
     /// <inheritdoc />

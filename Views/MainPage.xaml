@@ -558,12 +558,10 @@
                                                 <controls:PressBehavior Command="{Binding OpenCommand}"
                                                                         LongPressCommand="{Binding OpenMenuCommand}" />
                                             </Border.Behaviors>
-                                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                            <!-- The picture has its own column right of the text, so name and address
+                                                 always stay on the plain card background (issue #67). -->
+                                            <Grid ColumnDefinitions="Auto,*,Auto,Auto"
                                                   ColumnSpacing="{DynamicResource SpacingSM}">
-                                                <controls:PlaceTileArtView Grid.ColumnSpan="3"
-                                                                           Art="{Binding Art}"
-                                                                           ArtColor="{DynamicResource DashboardPlaceArt}"
-                                                                           IsVisible="{DynamicResource DashboardShowDecorations}" />
                                                 <Label Style="{StaticResource IconLabel}"
                                                        Text="{Binding Glyph}" />
                                                 <VerticalStackLayout Grid.Column="1"
@@ -574,7 +572,14 @@
                                                            Text="{Binding Detail}"
                                                            IsVisible="{Binding HasDetail}" />
                                                 </VerticalStackLayout>
-                                                <controls:MoreActionsButton Grid.Column="2"
+                                                <controls:PlaceTileArtView Grid.Column="2"
+                                                                           WidthRequest="40"
+                                                                           HeightRequest="40"
+                                                                           VerticalOptions="Center"
+                                                                           Art="{Binding Art}"
+                                                                           ArtColor="{DynamicResource DashboardPlaceArt}"
+                                                                           IsVisible="{DynamicResource DashboardShowDecorations}" />
+                                                <controls:MoreActionsButton Grid.Column="3"
                                                                             VerticalOptions="Center"
                                                                             Command="{Binding ToggleMenuCommand}"
                                                                             IsVisible="{Binding HasMenu}"

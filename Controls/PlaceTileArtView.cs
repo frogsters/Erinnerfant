@@ -3,8 +3,9 @@ using Erinnerfant.Services.Dashboard;
 namespace Erinnerfant.Controls;
 
 /// <summary>
-/// The subtle picture behind a place tile on the start page (issue #29): a house, a pharmacy cross, a school or soft
-/// hills with a pin, drawn as light vector shapes on the right side so no image file or network is needed.
+/// The subtle picture of a place tile on the start page (issue #29): a house, a pharmacy cross, a school or soft
+/// hills with a pin, drawn as light vector shapes that fill this view, so no image file or network is needed. The
+/// view gets its own layout cell beside or above the text, never behind it (issue #67).
 /// </summary>
 public sealed class PlaceTileArtView : GraphicsView
 {
@@ -49,9 +50,9 @@ public sealed class PlaceTileArtView : GraphicsView
     {
         public void Draw(ICanvas canvas, RectF dirtyRect)
         {
-            // A square on the right, as high as the tile, keeps the text on the left clear.
-            var size = Math.Min(dirtyRect.Height * 0.9f, dirtyRect.Width * 0.45f);
-            var area = new RectF(dirtyRect.Right - size - (dirtyRect.Height * 0.08f), dirtyRect.Bottom - size, size, size);
+            // The picture fills this view, which the tile places in its own cell away from the text.
+            var size = Math.Min(dirtyRect.Width, dirtyRect.Height);
+            var area = new RectF(dirtyRect.Center.X - (size / 2f), dirtyRect.Center.Y - (size / 2f), size, size);
 
             canvas.FillColor = view.ArtColor.WithAlpha(ArtOpacity);
             canvas.StrokeColor = view.ArtColor.WithAlpha(ArtOpacity * 1.6f);

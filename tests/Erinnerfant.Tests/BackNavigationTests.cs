@@ -142,7 +142,7 @@ public sealed class BackNavigationTests
         _history.Record("//" + second);
         var third = _history.TakeBackTarget("//" + second);
 
-        Assert.Equal([Routes.Lists, Routes.Games, Routes.Main], new[] { first, second, third });
+        Assert.Equal(new[] { Routes.Lists, Routes.Games, Routes.Main }, new[] { first, second, third });
     }
 
     [Fact]

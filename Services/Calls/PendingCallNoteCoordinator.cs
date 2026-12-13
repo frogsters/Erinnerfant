@@ -1,3 +1,5 @@
+using Erinnerfant.Services.Navigation;
+
 namespace Erinnerfant.Services.Calls;
 
 /// <summary>
@@ -5,48 +7,21 @@ namespace Erinnerfant.Services.Calls;
 /// </summary>
 public sealed class PendingCallNoteCoordinator : IPendingCallNoteCoordinator
 {
-    private readonly object _gate = new();
-    private Guid? _pending;
+    private readonly PendingLaunchSlot _pending = new();
 
     /// <inheritdoc />
     public event EventHandler? CallNoteRequested;
 
     /// <inheritdoc />
-    public bool HasPending
-    {
-        get
-        {
-            lock (_gate)
-            {
-                return _pending is not null;
-            }
-        }
-    }
+    public bool HasPending => _pending.HasPending;
 
     /// <inheritdoc />
     public void Request(Guid callRecordId)
     {
-        if (callRecordId == Guid.Empty)
-        {
-            throw new ArgumentException("A call record id is required.", nameof(callRecordId));
-        }
-
-        lock (_gate)
-        {
-            _pending = callRecordId;
-        }
-
+        _pending.Set(callRecordId);
         CallNoteRequested?.Invoke(this, EventArgs.Empty);
     }
 
     /// <inheritdoc />
-    public bool TryTake(out Guid callRecordId)
-    {
-        lock (_gate)
-        {
-            callRecordId = _pending ?? Guid.Empty;
-            _pending = null;
-            return callRecordId != Guid.Empty;
-        }
-    }
+    public bool TryTake(out Guid callRecordId) => _pending.TryTake(out callRecordId);
 }

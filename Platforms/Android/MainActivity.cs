@@ -7,6 +7,7 @@ using Android.Views;
 using AndroidX.Activity;
 using Erinnerfant.Platforms.Android.Services;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Navigation;
@@ -47,6 +48,7 @@ public class MainActivity : MauiAppCompatActivity
         if (savedInstanceState is null)
         {
             ForwardCallNoteRequest(Intent);
+            ForwardCardLaunchRequest(Intent);
             ForwardHomeButton(Intent);
         }
     }
@@ -110,6 +112,7 @@ public class MainActivity : MauiAppCompatActivity
     {
         base.OnNewIntent(intent);
         ForwardCallNoteRequest(intent);
+        ForwardCardLaunchRequest(intent);
         ForwardHomeButton(intent);
     }
 
@@ -164,5 +167,21 @@ public class MainActivity : MauiAppCompatActivity
         }
 
         GetService<IPendingCallNoteCoordinator>()?.Request(callRecordId);
+    }
+
+    /// <summary>
+    /// Hands a tap on the notification of a proactive card to the <see cref="IPendingCardLaunchCoordinator"/>; the UI
+    /// opens the target of that card once the shell is shown (issue #86).
+    /// </summary>
+    private static void ForwardCardLaunchRequest(Intent? intent)
+    {
+        if (intent is null
+            || intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory)
+            || !CardLaunch.TryParse(intent.Action, intent.GetStringExtra(CardLaunch.CardIdExtra), out var cardId))
+        {
+            return;
+        }
+
+        GetService<IPendingCardLaunchCoordinator>()?.Request(cardId);
     }
 }

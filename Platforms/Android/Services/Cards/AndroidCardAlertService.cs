@@ -101,10 +101,12 @@ public sealed class AndroidCardAlertService : ICardAlertService
             EnsureChannel();
         }
 
+        // The tap carries the card, so the app opens its target instead of wherever it was left (issue #86). The request
+        // code is the stable notification id: unique per card, and a renewed card keeps both.
         var intent = new Intent(AppContext, typeof(MainActivity))
-            .SetAction(Intent.ActionMain)!
-            .AddCategory(Intent.CategoryLauncher)!
-            .AddFlags(ActivityFlags.NewTask | ActivityFlags.SingleTop);
+            .SetAction(CardLaunch.Action)!
+            .PutExtra(CardLaunch.CardIdExtra, card.Id.ToString())!
+            .AddFlags(ActivityFlags.NewTask | ActivityFlags.SingleTop | ActivityFlags.ClearTop);
         var notificationId = CardNotificationIds.For(card);
         var open = PendingIntent.GetActivity(
             AppContext,

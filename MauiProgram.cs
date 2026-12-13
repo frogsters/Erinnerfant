@@ -254,6 +254,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IGentleCueService, GentleCueService>();
         builder.Services.AddSingleton<ICardAlertCoordinator, CardAlertCoordinator>();
         builder.Services.AddSingleton<ICardService, CardService>();
+        builder.Services.AddSingleton<IPendingCardLaunchCoordinator, PendingCardLaunchCoordinator>();
+        builder.Services.AddSingleton<ICardLaunchService, CardLaunchService>();
 
         // Demo mode (#33): one switch accelerating the elephant, its visitors and the start page hints.
         builder.Services.AddSingleton<IDemoModeService, DemoModeService>();

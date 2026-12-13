@@ -1,5 +1,6 @@
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
+using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Proactive;
@@ -15,9 +16,9 @@ namespace Erinnerfant;
 /// the admin tier is locked and pages of disabled features, leaves such pages when they become
 /// unavailable, locks the admin tier when the app goes to the background and shows the optional
 /// user-tier lock screen on start and on return from the background. It also opens the call note page
-/// requested by the "Worum ging es?" notification once the shell is shown and unlocked, and keeps the
-/// location tracking in line with the feature, the switch and the permissions. It schedules the periodic worker for
-/// proactive hints and runs it on start and on return from the background.
+/// requested by the "Worum ging es?" notification and the target of a tapped card notification once the shell is shown
+/// and unlocked, and keeps the location tracking in line with the feature, the switch and the permissions. It
+/// schedules the periodic worker for proactive hints and runs it on start and on return from the background.
 /// </summary>
 public sealed class AppAccessCoordinator
 {
@@ -26,6 +27,7 @@ public sealed class AppAccessCoordinator
     private readonly IFeatureFlagService _features;
     private readonly ICallLogService _callLog;
     private readonly IPendingCallNoteCoordinator _pendingCallNotes;
+    private readonly IPendingCardLaunchCoordinator _pendingCardLaunches;
     private readonly IPlaceTrackingService _placeTracking;
     private readonly IProactiveWorkerScheduler _proactiveScheduler;
     private readonly IServiceProvider _services;
@@ -49,6 +51,7 @@ public sealed class AppAccessCoordinator
         IFeatureFlagService features,
         ICallLogService callLog,
         IPendingCallNoteCoordinator pendingCallNotes,
+        IPendingCardLaunchCoordinator pendingCardLaunches,
         IPlaceTrackingService placeTracking,
         IProactiveWorkerScheduler proactiveScheduler,
         IServiceProvider services,
@@ -59,6 +62,7 @@ public sealed class AppAccessCoordinator
         _features = features;
         _callLog = callLog;
         _pendingCallNotes = pendingCallNotes;
+        _pendingCardLaunches = pendingCardLaunches;
         _placeTracking = placeTracking;
         _proactiveScheduler = proactiveScheduler;
         _services = services;
@@ -68,6 +72,7 @@ public sealed class AppAccessCoordinator
         _userLock.StateChanged += OnUserLockChanged;
         _features.FlagsChanged += OnFlagsChanged;
         _pendingCallNotes.CallNoteRequested += OnCallNoteRequested;
+        _pendingCardLaunches.CardLaunchRequested += OnCardLaunchRequested;
     }
 
     /// <summary>
@@ -129,7 +134,7 @@ public sealed class AppAccessCoordinator
         await MainThread.InvokeOnMainThreadAsync(async () =>
         {
             await SyncLockScreenAsync();
-            await OpenPendingCallNoteAsync();
+            await OpenPendingAsync();
         });
     }
 
@@ -226,31 +231,72 @@ public sealed class AppAccessCoordinator
         MainThread.BeginInvokeOnMainThread(async () =>
         {
             await SyncLockScreenAsync();
-            await OpenPendingCallNoteAsync();
+            await OpenPendingAsync();
         });
 
     private void OnCallNoteRequested(object? sender, EventArgs e) =>
-        MainThread.BeginInvokeOnMainThread(async () => await OpenPendingCallNoteAsync());
+        MainThread.BeginInvokeOnMainThread(async () => await OpenPendingAsync());
+
+    private void OnCardLaunchRequested(object? sender, EventArgs e) =>
+        MainThread.BeginInvokeOnMainThread(async () => await OpenPendingAsync());
+
+    /// <summary>Opens what a tapped notification asked for; see <see cref="CanOpenPending"/>.</summary>
+    private async Task OpenPendingAsync()
+    {
+        await OpenPendingCallNoteAsync();
+        await OpenPendingCardLaunchAsync();
+    }
 
     /// <summary>
-    /// Opens the call note page requested by the notification, with voice input ready. The request
-    /// stays pending while the shell is not shown yet or the user tier is locked.
+    /// Gets a value indicating whether a waiting request can be opened now. It stays pending while the shell is not
+    /// shown or loaded yet, or while the user tier is locked, and is opened once that changes.
     /// </summary>
-    private async Task OpenPendingCallNoteAsync()
+    private bool CanOpenPending(bool hasPending)
     {
-        if (_window is null || _shell is null || _window.Page != _shell || _userLock.IsLocked || !_pendingCallNotes.HasPending)
+        if (_window is null || _shell is null || _window.Page != _shell || _userLock.IsLocked || !hasPending)
         {
-            return;
+            return false;
         }
 
         if (!_shell.IsLoaded)
         {
             _shell.Loaded -= OnShellLoaded;
             _shell.Loaded += OnShellLoaded;
+            return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// Opens the target of the tapped card notification: the list of a list hint, otherwise the card's own target or the
+    /// tasks. The launch service is resolved only now, so the card system is not created while the <see cref="App"/>
+    /// constructor runs (see issue #16).
+    /// </summary>
+    private async Task OpenPendingCardLaunchAsync()
+    {
+        if (!CanOpenPending(_pendingCardLaunches.HasPending) || !_pendingCardLaunches.TryTake(out var cardId))
+        {
             return;
         }
 
-        if (!_pendingCallNotes.TryTake(out var callRecordId))
+        try
+        {
+            await _services.GetRequiredService<ICardLaunchService>().OpenAsync(cardId);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Opening the target of card {CardId} failed", cardId);
+        }
+    }
+
+    /// <summary>
+    /// Opens the call note page requested by the notification, with voice input ready.
+    /// </summary>
+    private async Task OpenPendingCallNoteAsync()
+    {
+        var shell = _shell;
+        if (shell is null || !CanOpenPending(_pendingCallNotes.HasPending) || !_pendingCallNotes.TryTake(out var callRecordId))
         {
             return;
         }
@@ -263,7 +309,7 @@ public sealed class AppAccessCoordinator
 
         try
         {
-            await _shell.GoToAsync(
+            await shell.GoToAsync(
                 $"//{Routes.Diary}/{Routes.CallNote}",
                 CallNoteViewModel.CreateParameters(callRecordId, startVoiceInput: true));
         }
@@ -280,7 +326,7 @@ public sealed class AppAccessCoordinator
             _shell.Loaded -= OnShellLoaded;
         }
 
-        await OpenPendingCallNoteAsync();
+        await OpenPendingAsync();
     }
 
     /// <summary>Shows or hides the lock screen to match <see cref="IUserLockService.IsLocked"/>; idempotent.</summary>

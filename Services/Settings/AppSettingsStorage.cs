@@ -49,8 +49,6 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.ShowTamagotchi"/> (added with the elephant of issue #31).</summary>
     public const string ShowTamagotchiKey = "settings.showTamagotchi";
 
-    /// <summary>Key of <see cref="AppSettings.TamagotchiScene"/> (added with the elephant of issue #31).</summary>
-    public const string TamagotchiSceneKey = "settings.tamagotchiScene";
 
     /// <summary>Key of <see cref="AppSettings.TamagotchiAllowGrumpyMood"/> (added with the elephant of issue #31).</summary>
     public const string TamagotchiAllowGrumpyMoodKey = "settings.tamagotchiAllowGrumpyMood";
@@ -109,7 +107,6 @@ public static class AppSettingsStorage
             [StartInKioskModeKey] = SettingsValueParser.ToStoredValue(settings.StartInKioskMode),
             [EnableHomeLauncherKey] = SettingsValueParser.ToStoredValue(settings.EnableHomeLauncher),
             [ShowTamagotchiKey] = SettingsValueParser.ToStoredValue(settings.ShowTamagotchi),
-            [TamagotchiSceneKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiScene),
             [TamagotchiAllowGrumpyMoodKey] = SettingsValueParser.ToStoredValue(settings.TamagotchiAllowGrumpyMood),
             [CallNoteReminderChannelKey] = SettingsValueParser.ToStoredValue(settings.CallNoteReminderChannel),
             [DemoModeKey] = SettingsValueParser.ToStoredValue(settings.DemoMode),
@@ -147,7 +144,6 @@ public static class AppSettingsStorage
             Read(read, StartInKioskModeKey, Defaults.StartInKioskMode, SettingsValueParser.TryParseFlag, logger),
             Read(read, EnableHomeLauncherKey, Defaults.EnableHomeLauncher, SettingsValueParser.TryParseFlag, logger),
             Read(read, ShowTamagotchiKey, Defaults.ShowTamagotchi, SettingsValueParser.TryParseFlag, logger),
-            Read(read, TamagotchiSceneKey, Defaults.TamagotchiScene, SettingsValueParser.TryParse, logger),
             Read(read, TamagotchiAllowGrumpyMoodKey, Defaults.TamagotchiAllowGrumpyMood, SettingsValueParser.TryParseFlag, logger),
             Read(read, CallNoteReminderChannelKey, Defaults.CallNoteReminderChannel, SettingsValueParser.TryParse, logger),
             Read(read, DemoModeKey, Defaults.DemoMode, SettingsValueParser.TryParseFlag, logger),

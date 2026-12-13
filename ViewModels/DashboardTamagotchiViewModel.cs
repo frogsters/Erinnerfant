@@ -26,6 +26,7 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
         nameof(ShowMascot),
         nameof(ShowVisitors),
         nameof(Mood),
+        nameof(Scene),
         nameof(MoodTitle),
         nameof(StatusText),
         nameof(EncouragementText),
@@ -46,9 +47,6 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ShowInvitation), nameof(InvitationText))]
     private EngagementInvitation? invitation;
-
-    [ObservableProperty]
-    private TamagotchiScene scene;
 
     [ObservableProperty]
     private bool animationsEnabled = true;
@@ -110,6 +108,9 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     /// <summary>Gets the mood; happy until the first status is known.</summary>
     public TamagotchiMood Mood => Status?.Mood ?? TamagotchiMood.Happy;
 
+    /// <summary>Gets the landscape behind the elephant: a meadow while it is happy, a desert otherwise (issue #79).</summary>
+    public TamagotchiScene Scene => TamagotchiLandscape.For(Mood);
+
     /// <summary>Gets the short name of the mood.</summary>
     public string MoodTitle => DashboardTamagotchiPresentation.GetMoodTitle(Mood);
 
@@ -134,7 +135,6 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     {
         ArgumentNullException.ThrowIfNull(appearance);
         Layout = DashboardHeaderLayout.Resolve(appearance, mode);
-        Scene = appearance.TamagotchiScene;
         AnimationsEnabled = appearance.AnimationsEnabled;
         if (!Layout.ShowScene)
         {

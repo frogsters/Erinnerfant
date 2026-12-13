@@ -136,17 +136,6 @@ public class AppearanceSettingsViewModel : ViewModelBase
             AppResources.SettingsTamagotchiHint));
 
         groups.Add(new(
-            AppResources.SettingsTamagotchiSceneTitle,
-            current.TamagotchiScene,
-            new Choice[]
-            {
-                new(AppResources.TamagotchiSceneMeadow, TamagotchiScene.Meadow),
-                new(AppResources.TamagotchiSceneDesert, TamagotchiScene.Desert)
-            },
-            value => Save(s => s with { TamagotchiScene = (TamagotchiScene)value }),
-            AppResources.SettingsTamagotchiSceneHint));
-
-        groups.Add(new(
             AppResources.SettingsTamagotchiGrumpyTitle,
             current.TamagotchiAllowGrumpyMood,
             new Choice[]

@@ -6429,42 +6429,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Landschaft des Erinnerfanten.
-        /// </summary>
-        public static string SettingsTamagotchiSceneTitle {
-            get {
-                return ResourceManager.GetString("SettingsTamagotchiSceneTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Gilt, wenn der Erinnerfant angezeigt wird..
-        /// </summary>
-        public static string SettingsTamagotchiSceneHint {
-            get {
-                return ResourceManager.GetString("SettingsTamagotchiSceneHint", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Wiese.
-        /// </summary>
-        public static string TamagotchiSceneMeadow {
-            get {
-                return ResourceManager.GetString("TamagotchiSceneMeadow", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Wüste.
-        /// </summary>
-        public static string TamagotchiSceneDesert {
-            get {
-                return ResourceManager.GetString("TamagotchiSceneDesert", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Stimmung „Sauer“.
         /// </summary>
         public static string SettingsTamagotchiGrumpyTitle {

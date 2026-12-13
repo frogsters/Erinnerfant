@@ -13,9 +13,7 @@ public class AppearanceSettingsViewModelTests
         var viewModel = CreateViewModel();
 
         Assert.True((bool)Selected(viewModel, AppResources.SettingsTamagotchiTitle));
-        Assert.Equal(TamagotchiScene.Meadow, (TamagotchiScene)Selected(viewModel, AppResources.SettingsTamagotchiSceneTitle));
         Assert.True((bool)Selected(viewModel, AppResources.SettingsTamagotchiGrumpyTitle));
-        Assert.Equal(["Wiese", "Wüste"], viewModel.Groups.Single(g => g.Title == AppResources.SettingsTamagotchiSceneTitle).Options.Select(o => o.Title));
     }
 
     [Fact]
@@ -23,11 +21,9 @@ public class AppearanceSettingsViewModelTests
     {
         var viewModel = CreateViewModel();
 
-        Choose(viewModel, AppResources.SettingsTamagotchiSceneTitle, TamagotchiScene.Desert);
         Choose(viewModel, AppResources.SettingsTamagotchiGrumpyTitle, false);
         Choose(viewModel, AppResources.SettingsTamagotchiTitle, false);
 
-        Assert.Equal(TamagotchiScene.Desert, _settings.Current.TamagotchiScene);
         Assert.False(_settings.Current.TamagotchiAllowGrumpyMood);
         Assert.False(_settings.Current.ShowTamagotchi);
     }

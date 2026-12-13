@@ -47,14 +47,6 @@ public class DashboardTamagotchiTests
     }
 
     [Fact]
-    public void Appearance_CarriesTheChosenLandscape()
-    {
-        var appearance = DashboardAppearance.Resolve(new AppSettings(Contrast: ContrastMode.Normal, TamagotchiScene: TamagotchiScene.Desert), Default);
-
-        Assert.Equal(TamagotchiScene.Desert, appearance.TamagotchiScene);
-    }
-
-    [Fact]
     public async Task ViewModel_LoadsTheMoodAndShowsTheElephantOnlyWhileExpanded()
     {
         var service = new FakeTamagotchiService(TamagotchiMood.Sad);

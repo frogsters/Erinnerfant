@@ -2165,18 +2165,6 @@
   <data name="TamagotchiHide" xml:space="preserve">
     <value>Aus</value>
   </data>
-  <data name="SettingsTamagotchiSceneTitle" xml:space="preserve">
-    <value>Landschaft des Erinnerfanten</value>
-  </data>
-  <data name="SettingsTamagotchiSceneHint" xml:space="preserve">
-    <value>Gilt, wenn der Erinnerfant angezeigt wird.</value>
-  </data>
-  <data name="TamagotchiSceneMeadow" xml:space="preserve">
-    <value>Wiese</value>
-  </data>
-  <data name="TamagotchiSceneDesert" xml:space="preserve">
-    <value>Wüste</value>
-  </data>
   <data name="SettingsTamagotchiGrumpyTitle" xml:space="preserve">
     <value>Stimmung „Sauer“</value>
   </data>

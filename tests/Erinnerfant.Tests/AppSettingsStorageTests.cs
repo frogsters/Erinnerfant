@@ -250,34 +250,29 @@ public class AppSettingsStorageTests
             key => key == AppSettingsStorage.HelpButtonStyleKey ? "Compact" : null, NullLogger.Instance);
 
         Assert.True(settings.ShowTamagotchi);
-        Assert.Equal(TamagotchiScene.Meadow, settings.TamagotchiScene);
         Assert.True(settings.TamagotchiAllowGrumpyMood);
         Assert.Equal(settings with { HelpButtonStyle = HelpButtonStyle.Prominent }, new AppSettings());
     }
 
     [Theory]
-    [InlineData(false, TamagotchiScene.Desert, false, "false", "Desert")]
-    [InlineData(true, TamagotchiScene.Meadow, false, "true", "Meadow")]
-    [InlineData(false, TamagotchiScene.Meadow, true, "false", "Meadow")]
+    [InlineData(false, false, "false")]
+    [InlineData(true, false, "true")]
+    [InlineData(false, true, "false")]
     public void TamagotchiSettings_RoundTripThroughTheirOwnKeys(
-        bool show, TamagotchiScene scene, bool allowGrumpy, string storedShow, string storedScene)
+        bool show, bool allowGrumpy, string storedShow)
     {
         var stored = AppSettingsStorage.ToStoredValues(
-            new AppSettings(ShowTamagotchi: show, TamagotchiScene: scene, TamagotchiAllowGrumpyMood: allowGrumpy));
+            new AppSettings(ShowTamagotchi: show, TamagotchiAllowGrumpyMood: allowGrumpy));
 
         Assert.Equal(storedShow, stored["settings.showTamagotchi"]);
-        Assert.Equal(storedScene, stored["settings.tamagotchiScene"]);
         Assert.Equal(allowGrumpy ? "true" : "false", stored["settings.tamagotchiAllowGrumpyMood"]);
         var loaded = AppSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
         Assert.Equal(show, loaded.ShowTamagotchi);
-        Assert.Equal(scene, loaded.TamagotchiScene);
         Assert.Equal(allowGrumpy, loaded.TamagotchiAllowGrumpyMood);
     }
 
     [Theory]
     [InlineData(AppSettingsStorage.ShowTamagotchiKey, "maybe")]
-    [InlineData(AppSettingsStorage.TamagotchiSceneKey, "Jungle")]
-    [InlineData(AppSettingsStorage.TamagotchiSceneKey, "7")]
     [InlineData(AppSettingsStorage.TamagotchiAllowGrumpyMoodKey, "")]
     public void InvalidTamagotchiValues_FallBackToTheDefaults(string key, string value)
     {

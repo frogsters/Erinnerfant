@@ -6,7 +6,7 @@ using Erinnerfant.Services.Lists;
 
 namespace Erinnerfant.ViewModels;
 
-/// <summary>Runs the main action of a proactive card, shared by the diary feed and the start page hints.</summary>
+/// <summary>Runs the main action of a proactive card, used by the tasks tab.</summary>
 public static class ProactiveCardPrimaryAction
 {
     /// <summary>

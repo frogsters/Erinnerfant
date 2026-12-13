@@ -26,29 +26,13 @@
     </ContentPage.Resources>
 
     <Grid SafeAreaEdges="All">
-        <ScrollView Style="{StaticResource PageScrollView}"
-                    Scrolled="OnScrolled">
+        <ScrollView Style="{StaticResource PageScrollView}">
             <VerticalStackLayout Style="{StaticResource PageLayout}">
-                <!-- Proactive cards (#24), oldest first; new cards are held back while the page is scrolled -->
-                <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                     IsVisible="{Binding Cards.HasCards}"
-                                     BindableLayout.ItemsSource="{Binding Cards.Cards}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:ProactiveCardViewModel">
-                            <controls:ProactiveCardView />
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-
                 <!-- Morning routine (issue #49): the review of yesterday and the last week with the recall quiz, at any time. -->
                 <Button x:Name="MorningRoutineButton"
                         Style="{StaticResource SecondaryButton}"
                         Text="{x:Static strings:AppResources.MorningRoutineOpenButton}"
                         Command="{Binding OpenMorningRoutineCommand}" />
-
-                <Label Style="{StaticResource ErrorLabel}"
-                       Text="{Binding Cards.ErrorMessage}"
-                       IsVisible="{Binding Cards.HasError}" />
 
                 <!-- Filter chips (issue #55): one row that scrolls sideways and never wraps; the height is fixed per text size. -->
                 <ScrollView x:Name="FilterChipRow"

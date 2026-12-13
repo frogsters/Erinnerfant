@@ -3,7 +3,7 @@ using Erinnerfant.Models;
 namespace Erinnerfant.Services.Cards;
 
 /// <summary>
-/// The central card system (issue #24): producers only publish <see cref="ProactiveCard"/> data here, the diary shows
+/// The central card system (issue #24): producers only publish <see cref="ProactiveCard"/> data here, the tasks tab shows
 /// the visible cards in chronological order and the user dismisses, parks or completes them.
 /// </summary>
 public interface ICardService

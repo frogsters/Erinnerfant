@@ -21,29 +21,19 @@ public class DiaryMarkupTests
     }
 
     [Fact]
-    public void DiaryPage_ShowsTheCardFeedAboveTheTimeline()
+    public void DiaryPage_NoLongerShowsTheTaskCards()
     {
         var elements = Descendants(DiaryPage).ToList();
-        var feed = elements.FindIndex(e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Cards.Cards}");
-        var card = elements.FindIndex(e => e.Name.LocalName == "ProactiveCardView");
-        var timeline = elements.FindIndex(e => e.Name.LocalName == "SwipeGestureRecognizer");
 
-        Assert.InRange(feed, 0, timeline);
-        Assert.InRange(card, feed, timeline);
+        Assert.DoesNotContain(elements, e => e.Name.LocalName == "ProactiveCardView");
+        Assert.DoesNotContain(elements, e => e.Attributes().Any(a => a.Value.Contains("Cards.", StringComparison.Ordinal)));
+        Assert.Contains(Descendants("Views/TasksPage.xaml"), e => e.Name.LocalName == "ProactiveCardView");
     }
 
     [Fact]
     public void DiaryPage_NoLongerHasTheSingleReminderCard()
     {
         Assert.DoesNotContain(Descendants(DiaryPage), e => e.Attributes().Any(a => a.Value.Contains("ContactReminder", StringComparison.Ordinal)));
-    }
-
-    [Fact]
-    public void DiaryPage_ReportsScrollingToTheCardFeed()
-    {
-        var scrollView = Assert.Single(Descendants(DiaryPage), e => e.Name.LocalName == "ScrollView" && e.Attribute("Orientation") is null);
-
-        Assert.Equal("OnScrolled", (string?)scrollView.Attribute("Scrolled"));
     }
 
     [Fact]

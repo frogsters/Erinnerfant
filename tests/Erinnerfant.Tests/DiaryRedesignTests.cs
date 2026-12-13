@@ -377,10 +377,7 @@ public sealed class DiaryRedesignTests
 
     private DiaryViewModel CreateDiary()
     {
-        var feed = new CardFeedViewModel(
-            new CardService(new InMemoryCardRepository(), new FakeCardAlertCoordinator(), _time, NullLogger<CardService>.Instance),
-            new FakeCardAlertCoordinator(), _phone, new FakeNavigation(), new FakeDialogService(), new InlineUiDispatcher(), _time, NullLogger<CardFeedViewModel>.Instance);
-        return new DiaryViewModel(_timeline, feed, new NoOpWorker(), new FakeNavigation(), NullLogger<DiaryViewModel>.Instance);
+        return new DiaryViewModel(_timeline, new NoOpWorker(), new FakeNavigation(), NullLogger<DiaryViewModel>.Instance);
     }
 
     private sealed class NoOpWorker : IProactiveWorkerService

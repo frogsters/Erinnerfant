@@ -55,11 +55,11 @@ public class ContactsMarkupTests
     }
 
     [Fact]
-    public void DiaryPage_ShowsTheCardFeedOnlyWhenCardsAreDue()
+    public void TasksPage_ShowsTheCardFeedOnlyWhenCardsAreDue()
     {
-        var feed = Assert.Single(Elements("Views/DiaryPage.xaml", "VerticalStackLayout"), l => (string?)l.Attribute("BindableLayout.ItemsSource") == "{Binding Cards.Cards}");
+        var feed = Assert.Single(Elements("Views/TasksPage.xaml", "VerticalStackLayout"), l => (string?)l.Attribute("BindableLayout.ItemsSource") == "{Binding Feed.Cards}");
 
-        Assert.Equal("{Binding Cards.HasCards}", (string?)feed.Attribute("IsVisible"));
+        Assert.Equal("{Binding Feed.HasCards}", (string?)feed.Attribute("IsVisible"));
     }
 
     [Theory]

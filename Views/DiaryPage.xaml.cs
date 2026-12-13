@@ -3,8 +3,7 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Standalone diary of the bottom navigation: the proactive card feed (issue #24) above the flat timeline of one day
-/// at a time.
+/// Standalone diary of the bottom navigation: the flat timeline of one day at a time.
 /// </summary>
 public partial class DiaryPage : ContentPage, IQueryAttributable
 {
@@ -26,15 +25,7 @@ public partial class DiaryPage : ContentPage, IQueryAttributable
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        _viewModel.Activate();
         await _viewModel.LoadCommand.ExecuteAsync(null);
-    }
-
-    /// <inheritdoc />
-    protected override void OnDisappearing()
-    {
-        _viewModel.Deactivate();
-        base.OnDisappearing();
     }
 
     /// <inheritdoc />
@@ -49,6 +40,4 @@ public partial class DiaryPage : ContentPage, IQueryAttributable
 
         return base.OnBackButtonPressed();
     }
-
-    private void OnScrolled(object? sender, ScrolledEventArgs e) => _viewModel.Cards.NotifyScrolled();
 }

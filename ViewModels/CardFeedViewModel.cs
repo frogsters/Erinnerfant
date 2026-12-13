@@ -11,7 +11,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The proactive card feed on top of the diary (issue #24): the visible cards in chronological order, refreshed when
+/// The proactive card feed of the tasks tab (issues #24, #71): the visible cards in chronological order, refreshed when
 /// cards change but never while the user scrolls (<see cref="CardFeedBuffer"/>).
 /// </summary>
 /// <remarks>
@@ -61,7 +61,7 @@ public sealed partial class CardFeedViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether any card is shown.</summary>
     public bool HasCards => Cards.Count > 0;
 
-    /// <summary>Starts following card changes, e.g. while the diary is shown.</summary>
+    /// <summary>Starts following card changes, e.g. while the tasks tab is shown.</summary>
     public void Activate()
     {
         if (_isActive)

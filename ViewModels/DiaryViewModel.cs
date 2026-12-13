@@ -8,8 +8,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model of the standalone diary page of the bottom navigation: the proactive card feed (issue #24) on top of
-/// the flat timeline of one day at a time.
+/// View model of the standalone diary page of the bottom navigation: the flat timeline of one day at a time.
 /// </summary>
 public partial class DiaryViewModel : ViewModelBase
 {
@@ -26,7 +25,6 @@ public partial class DiaryViewModel : ViewModelBase
     /// </summary>
     public DiaryViewModel(
         DiaryTimelineViewModel timeline,
-        CardFeedViewModel cards,
         IProactiveWorkerService proactiveWorker,
         INavigationService navigation,
         ILogger<DiaryViewModel> logger,
@@ -35,7 +33,6 @@ public partial class DiaryViewModel : ViewModelBase
     {
         CallAccess = callAccess;
         Timeline = timeline;
-        Cards = cards;
         _proactiveWorker = proactiveWorker;
         _navigation = navigation;
     }
@@ -45,9 +42,6 @@ public partial class DiaryViewModel : ViewModelBase
 
     /// <summary>Gets the call log access and manual entry of the filter "Telefonate", or <c>null</c> where not offered.</summary>
     public DiaryCallAccessViewModel? CallAccess { get; }
-
-    /// <summary>Gets the proactive card feed above the timeline.</summary>
-    public CardFeedViewModel Cards { get; }
 
     /// <summary>Gets the shell location opening the diary page on <paramref name="day"/>.</summary>
     public static string CreateLocation(DateOnly day) =>
@@ -80,21 +74,14 @@ public partial class DiaryViewModel : ViewModelBase
         }
     }
 
-    /// <summary>Starts following card changes while the page is shown.</summary>
-    public void Activate() => Cards.Activate();
-
-    /// <summary>Stops following card changes when the page is left.</summary>
-    public void Deactivate() => Cards.Deactivate();
-
     /// <summary>
-    /// Lets the periodic worker deliver due hints within its budget, then loads the card feed and the shown day of the timeline.
+    /// Lets the periodic worker deliver due hints within its budget, then loads the shown day of the timeline.
     /// </summary>
     [RelayCommand]
     private async Task LoadAsync()
     {
-        // The worker never throws, and feed and timeline handle their own errors, so a failing part never hides the others.
+        // The worker never throws, and the timeline handles its own errors, so a failing part never hides the other.
         await _proactiveWorker.RunAsync();
-        await Cards.LoadCommand.ExecuteAsync(null);
         await Timeline.LoadCommand.ExecuteAsync(null);
         CallAccess?.Refresh();
     }

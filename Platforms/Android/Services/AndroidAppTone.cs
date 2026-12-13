@@ -66,6 +66,10 @@ public sealed class AndroidAppTonePlayer : IAppTonePlayer
     public Task<AppTonePlayResult> PlaySoftChimeAsync(CancellationToken cancellationToken = default) =>
         PlayAsync(Resource.Raw.soft_chime, cancellationToken);
 
+    /// <inheritdoc />
+    public Task<AppTonePlayResult> PlaySadToneAsync(CancellationToken cancellationToken = default) =>
+        PlayAsync(Resource.Raw.elephant_sad, cancellationToken);
+
     private Task<AppTonePlayResult> PlayAsync(int resourceId, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();

@@ -570,4 +570,6 @@ internal sealed class FakeTonePlayer : IAppTonePlayer
         Chimes++;
         return Task.FromResult(AppTonePlayResult.Played);
     }
+
+    public Task<AppTonePlayResult> PlaySadToneAsync(CancellationToken cancellationToken = default) => Task.FromResult(AppTonePlayResult.Played);
 }

@@ -27,4 +27,7 @@ public interface IAppTonePlayer
 
     /// <summary>Plays the soft chime of the gentle impulses once (issue #37), much calmer than the trumpet.</summary>
     Task<AppTonePlayResult> PlaySoftChimeAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Plays the slow, descending trumpet of the sad elephant once (issue #73).</summary>
+    Task<AppTonePlayResult> PlaySadToneAsync(CancellationToken cancellationToken = default);
 }

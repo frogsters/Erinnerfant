@@ -413,7 +413,7 @@
                             IsVisible="{Binding HeadsUp.HasMore}"
                             SemanticProperties.Description="{x:Static strings:AppResources.HeadsUpMoreDescription}" />
 
-                    <Label Style="{StaticResource SubheadlineLabel}"
+                    <Label Style="{StaticResource DashboardGreetingLabel}"
                            Text="{Binding Greeting}" />
 
                     <!-- A game left in the middle (issue #27): kept and offered to continue -->
@@ -446,6 +446,8 @@
                     </Border>
 
                     <!-- Contact widgets as a list or a grid whose columns follow the text size (settings "Startseite"); a tap calls, a long press opens the menu. -->
+                    <BoxView Style="{StaticResource DashboardSectionDivider}"
+                             IsVisible="{Binding Contacts.IsAvailable}" />
                     <VerticalStackLayout x:Name="ContactsSection"
                                          Spacing="{DynamicResource SpacingXS}"
                                          IsVisible="{Binding Contacts.IsAvailable}">
@@ -534,6 +536,8 @@
                     </VerticalStackLayout>
 
                     <!-- Place widgets as a list or a grid of two (settings "Startseite"); a tap shows the place on the map. -->
+                    <BoxView Style="{StaticResource DashboardSectionDivider}"
+                             IsVisible="{Binding Places.IsAvailable}" />
                     <VerticalStackLayout x:Name="PlacesSection"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Places.IsAvailable}">
@@ -618,6 +622,8 @@
                     </VerticalStackLayout>
 
                     <!-- Open lists (issue #11): compact widgets with the first open entries; a tap opens the list in the overlay. -->
+                    <BoxView Style="{StaticResource DashboardSectionDivider}"
+                             IsVisible="{Binding Lists.IsAvailable}" />
                     <VerticalStackLayout x:Name="ListsSection"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Lists.IsAvailable}">
@@ -670,6 +676,8 @@
                         the button. While the kiosk mode is active the whole section stays hidden (issue #52). While no app is chosen
                         the section stays hidden, except for an unlocked admin, who gets a hint with a button to the choice.
                     -->
+                    <BoxView Style="{StaticResource DashboardSectionDivider}"
+                             IsVisible="{Binding Apps.IsSectionVisible}" />
                     <VerticalStackLayout x:Name="AppsSection"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Apps.IsSectionVisible}">
@@ -868,6 +876,8 @@
                    IsVisible="{Binding Apps.HasNotice}" />
             <ScrollView Grid.Row="3">
                 <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+                    <BoxView Style="{StaticResource DashboardSectionDivider}"
+                             IsVisible="{Binding Apps.ShowRecentApps}" />
                     <VerticalStackLayout x:Name="AppDrawerRecent"
                                          Spacing="{DynamicResource SpacingSM}"
                                          IsVisible="{Binding Apps.ShowRecentApps}">
@@ -879,6 +889,7 @@
                                              BindableLayout.ItemsSource="{Binding Apps.RecentRows}"
                                              BindableLayout.ItemTemplate="{StaticResource AppRowTemplate}" />
                     </VerticalStackLayout>
+                    <BoxView Style="{StaticResource DashboardSectionDivider}" />
                     <Label Style="{StaticResource DashboardSectionTitleLabel}"
                            SemanticProperties.HeadingLevel="Level2"
                            Text="{x:Static strings:AppResources.DashboardAppsAllApps}" />

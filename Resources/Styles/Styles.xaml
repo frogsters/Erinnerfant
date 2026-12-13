@@ -793,8 +793,27 @@
         <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 
+    <!-- Personal greeting of the start page (issue #68): one step larger than the former subheadline, in the normal text color. -->
+    <Style x:Key="DashboardGreetingLabel" TargetType="Label" BasedOn="{StaticResource HeadlineLabel}">
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+    </Style>
+
+    <!--
+        Section marker of the start page (issue #68): one step smaller than the greeting's former size and in the accent
+        color, so the greeting stays the calm anchor and the sections read as subordinate markers.
+    -->
     <Style x:Key="DashboardSectionTitleLabel" TargetType="Label" BasedOn="{StaticResource SubheadlineLabel}">
-        <Setter Property="Margin" Value="0,8,0,0" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+    </Style>
+
+    <!-- Accent line above every section marker of the start page (issue #68), edge to edge across the screen. -->
+    <Style x:Key="DashboardSectionDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="2" />
+        <Setter Property="Color" Value="{DynamicResource Primary}" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="Margin" Value="{DynamicResource DashboardSectionDividerMargin}" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
     </Style>
 
     <!--

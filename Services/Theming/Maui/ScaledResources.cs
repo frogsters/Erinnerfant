@@ -48,12 +48,19 @@ internal static class ScaledResources
             {
                 double spacing => SizeScaler.ScaleSpacing(spacing, spacingScale),
                 Thickness thickness => new Thickness(
-                    SizeScaler.ScaleSpacing(thickness.Left, spacingScale),
-                    SizeScaler.ScaleSpacing(thickness.Top, spacingScale),
-                    SizeScaler.ScaleSpacing(thickness.Right, spacingScale),
-                    SizeScaler.ScaleSpacing(thickness.Bottom, spacingScale)),
+                    ScaleThicknessPart(thickness.Left, spacingScale),
+                    ScaleThicknessPart(thickness.Top, spacingScale),
+                    ScaleThicknessPart(thickness.Right, spacingScale),
+                    ScaleThicknessPart(thickness.Bottom, spacingScale)),
                 _ => value
             };
         }
     }
+
+    /// <summary>
+    /// Scales one part of a thickness. A negative part (e.g. a margin that cancels the page padding) keeps its sign and
+    /// scales with the same magnitude, so it still matches the padding at every text size.
+    /// </summary>
+    private static double ScaleThicknessPart(double value, double scale) =>
+        value < 0 ? -SizeScaler.ScaleSpacing(-value, scale) : SizeScaler.ScaleSpacing(value, scale);
 }

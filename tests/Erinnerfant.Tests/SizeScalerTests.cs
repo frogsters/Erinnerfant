@@ -63,7 +63,7 @@ public partial class SizeScalerTests
         var factor = SizeScaler.GetSpacingScale(TextScale.ExtraSmall);
 
         Assert.All(ThemeSizeResources.Spacing(), entry => Assert.All(entry.Value, value => Assert.True(
-            value == 0 || SizeScaler.ScaleSpacing(value, factor) < value,
+            value == 0 || Math.Abs(SizeScaler.ScaleSpacing(Math.Abs(value), factor)) < Math.Abs(value),
             $"{entry.Key} ({value}) does not shrink at text size ExtraSmall.")));
     }
 

@@ -29,4 +29,10 @@
     <!-- Half the gap between two tiles; every tile is surrounded by it. -->
     <Thickness x:Key="TileGutter">4</Thickness>
 
+    <!--
+        Section dividers of the start page (issue #68): they cancel the horizontal page padding (16) so the accent line
+        runs edge to edge, with room above (SpacingM) and a small gap (SpacingS) down to the section title.
+    -->
+    <Thickness x:Key="DashboardSectionDividerMargin">-16,16,-16,8</Thickness>
+
 </ResourceDictionary>

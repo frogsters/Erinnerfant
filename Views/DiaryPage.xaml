@@ -173,111 +173,72 @@
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:DiaryEntryViewModel">
                                 <Grid>
-                                    <!-- Line entry: large icon, one-line summary, inline accordion on tap -->
-                                    <Border Style="{StaticResource DiaryEntryBorder}"
-                                            IsVisible="{Binding IsLine}"
-                                            SemanticProperties.Description="{Binding AccessibleText}"
-                                            SemanticProperties.Hint="{x:Static strings:AppResources.DiaryExpandHint}">
-                                        <Border.Triggers>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsCall}" Value="True">
-                                                <Setter Property="BackgroundColor" Value="{DynamicResource DiaryCallTint}" />
-                                                <Setter Property="StrokeThickness" Value="0" />
+                                    <!-- Line entry: the shared fold-out row (issue #77) with a large icon, one-line summary and details on tap -->
+                                    <controls:ExpandableRowView IsVisible="{Binding IsLine}"
+                                                                Glyph="{Binding Glyph}"
+                                                                Caption="{Binding TimeText}"
+                                                                Title="{Binding Summary}"
+                                                                IsExpanded="{Binding IsExpanded}"
+                                                                CanExpand="{Binding CanExpand}"
+                                                                ToggleCommand="{Binding ToggleCommand}"
+                                                                AccessibleName="{Binding AccessibleText}"
+                                                                AccessibleHint="{x:Static strings:AppResources.DiaryExpandHint}">
+                                        <controls:ExpandableRowView.Triggers>
+                                            <DataTrigger TargetType="controls:ExpandableRowView" Binding="{Binding IsCall}" Value="True">
+                                                <Setter Property="Tint" Value="{DynamicResource DiaryCallTint}" />
+                                                <Setter Property="GlyphColor" Value="{DynamicResource DiaryCallIcon}" />
                                             </DataTrigger>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsTrip}" Value="True">
-                                                <Setter Property="BackgroundColor" Value="{DynamicResource DiaryTripTint}" />
-                                                <Setter Property="StrokeThickness" Value="0" />
+                                            <DataTrigger TargetType="controls:ExpandableRowView" Binding="{Binding IsTrip}" Value="True">
+                                                <Setter Property="Tint" Value="{DynamicResource DiaryTripTint}" />
+                                                <Setter Property="GlyphColor" Value="{DynamicResource DiaryTripIcon}" />
                                             </DataTrigger>
-                                            <DataTrigger TargetType="Border" Binding="{Binding IsNote}" Value="True">
-                                                <Setter Property="BackgroundColor" Value="{DynamicResource DiaryNoteTint}" />
-                                                <Setter Property="StrokeThickness" Value="0" />
+                                            <DataTrigger TargetType="controls:ExpandableRowView" Binding="{Binding IsNote}" Value="True">
+                                                <Setter Property="Tint" Value="{DynamicResource DiaryNoteTint}" />
+                                                <Setter Property="GlyphColor" Value="{DynamicResource DiaryNoteIcon}" />
                                             </DataTrigger>
-                                        </Border.Triggers>
-                                        <Border.GestureRecognizers>
-                                            <TapGestureRecognizer Command="{Binding ToggleCommand}" />
-                                        </Border.GestureRecognizers>
-                                        <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
-                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
-                                                <Label Style="{StaticResource DiaryEntryIconLabel}"
-                                                       Text="{Binding Glyph}">
-                                                    <Label.Triggers>
-                                                        <DataTrigger TargetType="Label" Binding="{Binding IsCall}" Value="True">
-                                                            <Setter Property="TextColor" Value="{DynamicResource DiaryCallIcon}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger TargetType="Label" Binding="{Binding IsTrip}" Value="True">
-                                                            <Setter Property="TextColor" Value="{DynamicResource DiaryTripIcon}" />
-                                                        </DataTrigger>
-                                                        <DataTrigger TargetType="Label" Binding="{Binding IsNote}" Value="True">
-                                                            <Setter Property="TextColor" Value="{DynamicResource DiaryNoteIcon}" />
-                                                        </DataTrigger>
-                                                    </Label.Triggers>
-                                                </Label>
-                                                <VerticalStackLayout Grid.Column="1"
-                                                                     Style="{StaticResource TextGroupLayout}"
-                                                                     VerticalOptions="Center">
-                                                    <Label Style="{StaticResource CardDetailLabel}"
-                                                           Text="{Binding TimeText}"
-                                                           IsVisible="{Binding HasTime}" />
-                                                    <Label Text="{Binding Summary}"
-                                                           FontAttributes="Bold"
-                                                           MaxLines="1"
-                                                           LineBreakMode="TailTruncation" />
-                                                </VerticalStackLayout>
-                                                <HorizontalStackLayout Grid.Column="2"
-                                                                       Spacing="{DynamicResource SpacingXS}"
-                                                                       VerticalOptions="Center">
-                                                    <Label Style="{StaticResource IconLabel}"
-                                                           FontSize="{DynamicResource FontSizeSecondary}"
-                                                           TextColor="{DynamicResource TextSecondary}"
-                                                           Text="{x:Static res:Icons.NoteAttached}"
-                                                           IsVisible="{Binding ShowsNoteIndicator}"
-                                                           SemanticProperties.Description="{x:Static strings:AppResources.DiaryNoteAttachedDescription}" />
-                                                    <Label Style="{StaticResource IconLabel}"
-                                                           TextColor="{DynamicResource TextSecondary}"
-                                                           Text="{x:Static res:Icons.ExpandMore}"
-                                                           IsVisible="{Binding CanExpand}">
-                                                        <Label.Triggers>
-                                                            <DataTrigger TargetType="Label" Binding="{Binding IsExpanded}" Value="True">
-                                                                <Setter Property="Rotation" Value="180" />
-                                                            </DataTrigger>
-                                                        </Label.Triggers>
-                                                    </Label>
-                                                </HorizontalStackLayout>
-                                            </Grid>
-
-                                            <!-- Expanded details: start, destination, time, the full note, a preview photo and the callback -->
-                                            <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                                                 IsVisible="{Binding IsExpanded}">
-                                                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                                                     BindableLayout.ItemsSource="{Binding Details.Lines}">
-                                                    <BindableLayout.ItemTemplate>
-                                                        <DataTemplate x:DataType="vm:DiaryDetailLine">
-                                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
-                                                                <Label Style="{StaticResource CardDetailLabel}"
-                                                                       Text="{Binding Label}" />
-                                                                <Label Grid.Column="1"
-                                                                       Text="{Binding Value}" />
-                                                            </Grid>
-                                                        </DataTemplate>
-                                                    </BindableLayout.ItemTemplate>
-                                                </VerticalStackLayout>
-                                                <Label Text="{Binding Details.Note}"
-                                                       IsVisible="{Binding HasNote}" />
-                                                <Border Style="{StaticResource DiaryPhotoTileBorder}"
-                                                        IsVisible="{Binding HasPhoto}">
-                                                    <CarouselView ItemsSource="{Binding Details.Photo.Photos}"
-                                                                  Loop="False"
-                                                                  HorizontalScrollBarVisibility="Never"
-                                                                  ItemTemplate="{StaticResource DiaryTilePhotoTemplate}" />
-                                                </Border>
-                                                <Button Style="{StaticResource PrimaryButton}"
-                                                        ImageSource="{FontImageSource FontFamily={x:Static res:Icons.FontAlias}, Glyph={x:Static res:Icons.Call}, Color={DynamicResource OnPrimary}, Size=28}"
-                                                        ContentLayout="Left,12"
-                                                        Text="{x:Static strings:AppResources.DiaryCallBackButton}"
-                                                        Command="{Binding CallBackCommand}"
-                                                        IsVisible="{Binding CanCallBack}" />
+                                        </controls:ExpandableRowView.Triggers>
+                                        <controls:ExpandableRowView.Indicator>
+                                            <Label Style="{StaticResource IconLabel}"
+                                                   FontSize="{DynamicResource FontSizeSecondary}"
+                                                   TextColor="{DynamicResource TextSecondary}"
+                                                   Text="{x:Static res:Icons.NoteAttached}"
+                                                   IsVisible="{Binding ShowsNoteIndicator}"
+                                                   SemanticProperties.Description="{x:Static strings:AppResources.DiaryNoteAttachedDescription}" />
+                                        </controls:ExpandableRowView.Indicator>
+                                        <controls:ExpandableRowView.Details>
+                                        <!-- Expanded details: start, destination, time, the full note, a preview photo and the callback -->
+                                        <VerticalStackLayout Style="{StaticResource ListLayout}">
+                                            <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                                                 BindableLayout.ItemsSource="{Binding Details.Lines}">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="vm:DiaryDetailLine">
+                                                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                                                            <Label Style="{StaticResource CardDetailLabel}"
+                                                                   Text="{Binding Label}" />
+                                                            <Label Grid.Column="1"
+                                                                   Text="{Binding Value}" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
                                             </VerticalStackLayout>
+                                            <Label Text="{Binding Details.Note}"
+                                                   IsVisible="{Binding HasNote}" />
+                                            <Border Style="{StaticResource DiaryPhotoTileBorder}"
+                                                    IsVisible="{Binding HasPhoto}">
+                                                <CarouselView ItemsSource="{Binding Details.Photo.Photos}"
+                                                              Loop="False"
+                                                              HorizontalScrollBarVisibility="Never"
+                                                              ItemTemplate="{StaticResource DiaryTilePhotoTemplate}" />
+                                            </Border>
+                                            <Button Style="{StaticResource PrimaryButton}"
+                                                    ImageSource="{FontImageSource FontFamily={x:Static res:Icons.FontAlias}, Glyph={x:Static res:Icons.Call}, Color={DynamicResource OnPrimary}, Size=28}"
+                                                    ContentLayout="Left,12"
+                                                    Text="{x:Static strings:AppResources.DiaryCallBackButton}"
+                                                    Command="{Binding CallBackCommand}"
+                                                    IsVisible="{Binding CanCallBack}" />
                                         </VerticalStackLayout>
-                                    </Border>
+                                        </controls:ExpandableRowView.Details>
+                                    </controls:ExpandableRowView>
 
                                     <!-- Period photo tile: frameless, full-bleed and swipeable -->
                                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"

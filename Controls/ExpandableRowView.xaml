@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    The fold-out row of the diary (issue #77 made it reusable for the places list): a large icon, an optional caption,
+    a one-line title and a chevron; a tap folds out the details beneath.
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             x:Class="Erinnerfant.Controls.ExpandableRowView"
+             x:Name="Root">
+    <ContentView.Content>
+        <Border x:Name="RowBorder"
+                Style="{StaticResource DiaryEntryBorder}"
+                SemanticProperties.Description="{Binding AccessibleName, Source={x:Reference Root}, x:DataType=controls:ExpandableRowView}"
+                SemanticProperties.Hint="{Binding AccessibleHint, Source={x:Reference Root}, x:DataType=controls:ExpandableRowView}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer x:Name="RowTap" />
+            </Border.GestureRecognizers>
+            <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
+                    <Label x:Name="GlyphLabel"
+                           Style="{StaticResource DiaryEntryIconLabel}" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Style="{StaticResource TextGroupLayout}"
+                                         VerticalOptions="Center">
+                        <Label x:Name="CaptionLabel"
+                               Style="{StaticResource CardDetailLabel}"
+                               IsVisible="False" />
+                        <Label x:Name="TitleLabel"
+                               FontAttributes="Bold"
+                               MaxLines="1"
+                               LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                    <HorizontalStackLayout Grid.Column="2"
+                                           Spacing="{DynamicResource SpacingXS}"
+                                           VerticalOptions="Center">
+                        <ContentView x:Name="IndicatorHost" />
+                        <Label x:Name="ChevronLabel"
+                               Style="{StaticResource IconLabel}"
+                               TextColor="{DynamicResource TextSecondary}"
+                               Text="{x:Static res:Icons.ExpandMore}" />
+                    </HorizontalStackLayout>
+                </Grid>
+                <ContentView x:Name="DetailsHost"
+                             IsVisible="False" />
+            </VerticalStackLayout>
+        </Border>
+    </ContentView.Content>
+</ContentView>

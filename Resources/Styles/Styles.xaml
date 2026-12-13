@@ -1069,7 +1069,7 @@
             </Label>
         </Border>
     </DataTemplate>
-    <!-- A key figure chip of the admin chart (issue #84): the color mark of its curve and its short name; several can be selected. -->
+    <!-- A key figure chip of the admin chart (issue #84): the color mark of its curve and its short name; several can be selected, a disabled one is dimmed. -->
     <DataTemplate x:Key="MetricToggleChipTemplate" x:DataType="vm:MetricToggleViewModel">
         <Border Style="{StaticResource MetricChipBorder}"
                 SemanticProperties.Description="{Binding AccessibleName}">
@@ -1081,6 +1081,10 @@
                     <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
                     <Setter Property="StrokeThickness" Value="2" />
                     <Setter Property="BackgroundColor" Value="{DynamicResource InputBackground}" />
+                </DataTrigger>
+                <!-- A figure of a third unit cannot be added next to two units (issue #94). -->
+                <DataTrigger TargetType="Border" Binding="{Binding IsEnabled}" Value="False">
+                    <Setter Property="Opacity" Value="0.4" />
                 </DataTrigger>
             </Border.Triggers>
             <HorizontalStackLayout Spacing="6">

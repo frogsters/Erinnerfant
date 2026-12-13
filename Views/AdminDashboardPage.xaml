@@ -42,7 +42,8 @@
                     <controls:MetricLineChartView HeightRequest="220"
                                                   Points="{Binding Points}"
                                                   Series="{Binding ChartSeries}"
-                                                  Maximum="{Binding ChartMaximum}"
+                                                  LeftAxis="{Binding LeftAxis}"
+                                                  RightAxis="{Binding RightAxis}"
                                                   LineColor="{DynamicResource Primary}"
                                                   AxisColor="{DynamicResource SurfaceStroke}"
                                                   TextColor="{DynamicResource TextSecondary}"
@@ -65,9 +66,9 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
+                    <!-- Unit of each value axis (issue #94). -->
                     <Label Style="{StaticResource SecondaryLabel}"
-                           Text="{x:Static strings:AppResources.AdminDashboardRelativeScaleHint}"
-                           IsVisible="{Binding IsChartRelative}" />
+                           Text="{Binding AxisHint}" />
                     <Label Text="{x:Static strings:AppResources.AdminDashboardEmpty}"
                            IsVisible="{Binding IsEmpty}" />
                     <ActivityIndicator IsRunning="{Binding IsBusy}"
@@ -121,6 +122,37 @@
                             Wrap="Wrap"
                             BindableLayout.ItemsSource="{Binding Metrics}"
                             BindableLayout.ItemTemplate="{StaticResource MetricToggleChipTemplate}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.AdminDashboardUnitLimitHint}"
+                       IsVisible="{Binding HasDisabledMetrics}" />
+            </VerticalStackLayout>
+
+            <!-- Window of the score per dimension and of the profile stability: 30, 90 or 365 days, one chip active (issue #94). -->
+            <VerticalStackLayout x:Name="WindowSection"
+                                 Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding ShowsWindowChoice}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding WindowGroup.Title}" />
+                <FlexLayout x:Name="WindowSelector"
+                            Direction="Row"
+                            Wrap="Wrap"
+                            BindableLayout.ItemsSource="{Binding WindowGroup.Options}"
+                            BindableLayout.ItemTemplate="{StaticResource MetricChipTemplate}" />
+            </VerticalStackLayout>
+
+            <!-- The cognitive dimension the score curve shows: all of them or one (issue #94). -->
+            <VerticalStackLayout x:Name="DimensionSection"
+                                 Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding ShowsDimensionChoice}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding DimensionGroup.Title}" />
+                <FlexLayout x:Name="DimensionSelector"
+                            Direction="Row"
+                            Wrap="Wrap"
+                            BindableLayout.ItemsSource="{Binding DimensionGroup.Options}"
+                            BindableLayout.ItemTemplate="{StaticResource MetricChipTemplate}" />
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

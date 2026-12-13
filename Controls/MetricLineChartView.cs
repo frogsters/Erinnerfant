@@ -7,7 +7,8 @@ namespace Erinnerfant.Controls;
 /// A light line chart of the admin dashboard (issue #32): smooth curves, a value axis with three guides and the labels of
 /// the first, middle and last point. Since issue #84 several curves can be overlaid, each in the theme color named by its
 /// <see cref="MetricChartSeries.ColorKey"/>, and a point without data leaves a gap in its curve. A single curve keeps its
-/// soft area.
+/// soft area. Since issue #94 the diagram has two value axes: the left one for the curves of the first unit and the right
+/// one for the curves of the second unit (<see cref="MetricChartSeries.UsesRightAxis"/>), each with its unit written above.
 /// </summary>
 public sealed class MetricLineChartView : GraphicsView
 {
@@ -19,9 +20,13 @@ public sealed class MetricLineChartView : GraphicsView
     public static readonly BindableProperty SeriesProperty =
         BindableProperty.Create(nameof(Series), typeof(IReadOnlyList<MetricChartSeries>), typeof(MetricLineChartView), null, propertyChanged: Redraw);
 
-    /// <summary>Identifies the <see cref="Maximum"/> property.</summary>
-    public static readonly BindableProperty MaximumProperty =
-        BindableProperty.Create(nameof(Maximum), typeof(double?), typeof(MetricLineChartView), null, propertyChanged: Redraw);
+    /// <summary>Identifies the <see cref="LeftAxis"/> property.</summary>
+    public static readonly BindableProperty LeftAxisProperty =
+        BindableProperty.Create(nameof(LeftAxis), typeof(MetricChartAxis), typeof(MetricLineChartView), null, propertyChanged: Redraw);
+
+    /// <summary>Identifies the <see cref="RightAxis"/> property.</summary>
+    public static readonly BindableProperty RightAxisProperty =
+        BindableProperty.Create(nameof(RightAxis), typeof(MetricChartAxis), typeof(MetricLineChartView), null, propertyChanged: Redraw);
 
     /// <summary>Identifies the <see cref="LineColor"/> property.</summary>
     public static readonly BindableProperty LineColorProperty = ColorProperty(nameof(LineColor));
@@ -47,11 +52,18 @@ public sealed class MetricLineChartView : GraphicsView
         set => SetValue(SeriesProperty, value);
     }
 
-    /// <summary>Gets or sets the top of the value axis, or <c>null</c> to round the largest value up.</summary>
-    public double? Maximum
+    /// <summary>Gets or sets the left axis with its unit and top, or <c>null</c> for an axis without a unit that rounds the largest value up.</summary>
+    public MetricChartAxis? LeftAxis
     {
-        get => (double?)GetValue(MaximumProperty);
-        set => SetValue(MaximumProperty, value);
+        get => (MetricChartAxis?)GetValue(LeftAxisProperty);
+        set => SetValue(LeftAxisProperty, value);
+    }
+
+    /// <summary>Gets or sets the right axis for the curves with <see cref="MetricChartSeries.UsesRightAxis"/>, or <c>null</c> for none.</summary>
+    public MetricChartAxis? RightAxis
+    {
+        get => (MetricChartAxis?)GetValue(RightAxisProperty);
+        set => SetValue(RightAxisProperty, value);
     }
 
     /// <summary>Gets or sets the points, oldest first: the labels, and the curve when no <see cref="Series"/> is set.</summary>
@@ -89,9 +101,10 @@ public sealed class MetricLineChartView : GraphicsView
 
     private sealed class ChartDrawable(MetricLineChartView view) : IDrawable
     {
-        private const float LeftAxis = 40;
+        private const float AxisWidth = 40;
         private const float BottomAxis = 24;
         private const float TopPadding = 10;
+        private const float UnitHeight = 16;
         private const float FontSize = 12;
 
         public void Draw(ICanvas canvas, RectF bounds)
@@ -103,11 +116,14 @@ public sealed class MetricLineChartView : GraphicsView
             }
 
             var series = view.Series is { Count: > 0 } overlaid
-                ? overlaid.Select(c => (Color: Resolve(c.ColorKey), c.Values)).ToList()
-                : [(view.LineColor, (IReadOnlyList<double?>)points.Select(p => p.Value).ToList())];
-            var plot = new RectF(bounds.Left + LeftAxis, bounds.Top + TopPadding, bounds.Width - LeftAxis - 8, bounds.Height - TopPadding - BottomAxis);
-            var known = series.SelectMany(c => c.Values).OfType<double>().ToList();
-            var max = view.Maximum ?? NiceMaximum(known.Count == 0 ? 0 : known.Max());
+                ? overlaid.Select(c => (Color: Resolve(c.ColorKey), c.Values, c.UsesRightAxis)).ToList()
+                : [(view.LineColor, (IReadOnlyList<double?>)points.Select(p => p.Value).ToList(), false)];
+            var hasUnits = view.LeftAxis is not null;
+            var hasRightAxis = view.RightAxis is not null && series.Any(c => c.UsesRightAxis);
+            var top = TopPadding + (hasUnits ? UnitHeight : 0);
+            var plot = new RectF(bounds.Left + AxisWidth, bounds.Top + top, bounds.Width - AxisWidth - (hasRightAxis ? AxisWidth : 8), bounds.Height - top - BottomAxis);
+            var leftMax = ResolveMaximum(view.LeftAxis, series.Where(c => !c.UsesRightAxis).SelectMany(c => c.Values));
+            var rightMax = ResolveMaximum(view.RightAxis, series.Where(c => c.UsesRightAxis).SelectMany(c => c.Values));
 
             canvas.FontColor = view.TextColor;
             canvas.FontSize = FontSize;
@@ -117,12 +133,27 @@ public sealed class MetricLineChartView : GraphicsView
             {
                 var y = plot.Bottom - (plot.Height * share);
                 canvas.DrawLine(plot.Left, y, plot.Right, y);
-                canvas.DrawString((max * share).ToString("0.#", CultureInfo.CurrentCulture), bounds.Left, y - 8, LeftAxis - 6, 16, HorizontalAlignment.Right, VerticalAlignment.Center);
+                canvas.DrawString((leftMax * share).ToString("0.#", CultureInfo.CurrentCulture), bounds.Left, y - 8, AxisWidth - 6, 16, HorizontalAlignment.Right, VerticalAlignment.Center);
+                if (hasRightAxis)
+                {
+                    canvas.DrawString((rightMax * share).ToString("0.#", CultureInfo.CurrentCulture), plot.Right + 6, y - 8, AxisWidth - 6, 16, HorizontalAlignment.Left, VerticalAlignment.Center);
+                }
+            }
+
+            if (view.LeftAxis is { } left)
+            {
+                canvas.DrawString(left.Unit, bounds.Left, bounds.Top, AxisWidth + 60, UnitHeight, HorizontalAlignment.Left, VerticalAlignment.Top);
+            }
+
+            if (hasRightAxis && view.RightAxis is { } right)
+            {
+                canvas.DrawString(right.Unit, bounds.Right - AxisWidth - 60, bounds.Top, AxisWidth + 60, UnitHeight, HorizontalAlignment.Right, VerticalAlignment.Top);
             }
 
             float X(int index) => points.Count == 1 ? plot.Center.X : plot.Left + (plot.Width * index / (points.Count - 1));
-            foreach (var (color, values) in series)
+            foreach (var (color, values, usesRightAxis) in series)
             {
+                var max = usesRightAxis ? rightMax : leftMax;
                 var positions = values
                     .Select((v, i) => v is { } value && i < points.Count ? new PointF(X(i), plot.Bottom - (float)(plot.Height * Math.Min(value, max) / max)) : (PointF?)null)
                     .ToList();
@@ -165,6 +196,18 @@ public sealed class MetricLineChartView : GraphicsView
                 };
                 canvas.DrawString(points[index].Label, x, plot.Bottom + 4, 80, BottomAxis - 4, alignment, VerticalAlignment.Top);
             }
+        }
+
+        /// <summary>Gets the top of an axis: its own maximum, or the largest value of its curves rounded up.</summary>
+        private static double ResolveMaximum(MetricChartAxis? axis, IEnumerable<double?> values)
+        {
+            if (axis?.Maximum is { } maximum)
+            {
+                return maximum;
+            }
+
+            var known = values.OfType<double>().ToList();
+            return NiceMaximum(known.Count == 0 ? 0 : known.Max());
         }
 
         /// <summary>Splits a curve at its gaps into runs of consecutive points with data.</summary>

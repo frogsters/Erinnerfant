@@ -24,7 +24,7 @@ public static class AdminMetricsSections
     /// <param name="section">A section identifier; unknown values give every key figure.</param>
     public static IReadOnlyList<MetricKind> MetricsOf(string? section) => section switch
     {
-        Games => [MetricKind.GameMinutes, MetricKind.CognitiveScore, MetricKind.PersonalBest, MetricKind.ProfileStability, MetricKind.DistractionResistance],
+        Games => [MetricKind.GameMinutes, MetricKind.CognitiveScore, MetricKind.PersonalBest, MetricKind.PersonalBestAverage, MetricKind.ProfileStability, MetricKind.DistractionResistance],
         Training => [MetricKind.Activity, MetricKind.Calls, MetricKind.Places, MetricKind.Diary],
         _ => [.. MetricsOf(Training), .. MetricsOf(Games)],
     };

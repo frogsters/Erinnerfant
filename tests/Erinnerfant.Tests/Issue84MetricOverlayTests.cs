@@ -50,27 +50,32 @@ public sealed class Issue84MetricOverlayTests
     }
 
     [Fact]
-    public async Task FiguresOfDifferentUnits_AreEachScaledToTheirOwnPeak()
+    public async Task FiguresOfTwoUnits_UseTwoAxesWithTheirOwnValues()
     {
         var viewModel = await LoadedAsync(new(Today, MetricKind.Calls, 4), new(Today.AddDays(-1), MetricKind.Calls, 2));
         viewModel.Metrics.Single(m => m.Kind == MetricKind.Calls).ToggleCommand.Execute(null);
 
-        Assert.True(viewModel.IsChartRelative);
-        Assert.Equal(100, viewModel.ChartMaximum);
-        var calls = viewModel.ChartSeries.Single(s => s.ColorKey == MetricColors.Key(MetricKind.Calls)).Values;
-        Assert.Equal(100, calls[^1]);
-        Assert.Equal(50, calls[^2]);
+        Assert.Equal(AppResources.MetricUnitPercent, viewModel.LeftAxis.Unit);
+        Assert.Equal(100, viewModel.LeftAxis.Maximum);
+        Assert.Equal(AppResources.MetricUnitCount, viewModel.RightAxis!.Unit);
+        Assert.Null(viewModel.RightAxis.Maximum);
+        var calls = viewModel.ChartSeries.Single(s => s.ColorKey == MetricColors.Key(MetricKind.Calls));
+        Assert.True(calls.UsesRightAxis);
+        Assert.Equal(4, calls.Values[^1]);
+        Assert.Equal(2, calls.Values[^2]);
     }
 
     [Fact]
-    public async Task ASingleCountFigure_KeepsItsAbsoluteScale()
+    public async Task ASingleCountFigure_HasOnlyALeftAxisWithItsOwnScale()
     {
         var viewModel = await LoadedAsync(new MetricSample(Today, MetricKind.Calls, 4));
         viewModel.Metrics.Single(m => m.Kind == MetricKind.Calls).ToggleCommand.Execute(null);
         viewModel.Metrics.Single(m => m.Kind == MetricKind.Activity).ToggleCommand.Execute(null);
 
-        Assert.False(viewModel.IsChartRelative);
-        Assert.Null(viewModel.ChartMaximum);
+        Assert.Equal(AppResources.MetricUnitCount, viewModel.LeftAxis.Unit);
+        Assert.Null(viewModel.LeftAxis.Maximum);
+        Assert.Null(viewModel.RightAxis);
+        Assert.False(viewModel.ChartSeries.Single().UsesRightAxis);
         Assert.Equal(4, viewModel.ChartSeries.Single().Values[^1]);
     }
 

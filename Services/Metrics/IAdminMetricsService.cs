@@ -5,8 +5,9 @@ public interface IAdminMetricsService
 {
     /// <summary>Gets the curves of <paramref name="range"/> ending today.</summary>
     /// <param name="range">The period.</param>
+    /// <param name="window">The window of the score per dimension and the profile stability (issue #94).</param>
     /// <param name="cancellationToken">Token to cancel the operation.</param>
-    Task<AdminMetricsReport> GetReportAsync(MetricRange range, CancellationToken cancellationToken = default);
+    Task<AdminMetricsReport> GetReportAsync(MetricRange range, MetricWindow window = MetricWindow.Days30, CancellationToken cancellationToken = default);
 
     /// <summary>Gets the mean relative values of every game played in <paramref name="range"/> (issue #57).</summary>
     /// <param name="range">The period.</param>

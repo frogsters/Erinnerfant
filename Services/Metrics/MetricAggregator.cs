@@ -48,12 +48,14 @@ public static class MetricAggregator
     /// <param name="samples">The counted samples.</param>
     /// <param name="options">The targets of the elephant.</param>
     /// <param name="cognitive">The records of the derived cognitive figures (issue #84), or <c>null</c> for none.</param>
+    /// <param name="window">The window of the score per dimension and the profile stability (issue #94).</param>
     public static AdminMetricsReport Aggregate(
         MetricRange range,
         DateOnly today,
         IEnumerable<MetricSample> samples,
         TamagotchiOptions options,
-        CognitiveMetricInputs? cognitive = null)
+        CognitiveMetricInputs? cognitive = null,
+        MetricWindow window = MetricWindow.Days30)
     {
         ArgumentNullException.ThrowIfNull(samples);
         ArgumentNullException.ThrowIfNull(options);
@@ -85,7 +87,7 @@ public static class MetricAggregator
         var activity = buckets.Select((b, i) => b with { Value = Math.Round(GetActivityPercent(sums[i], b.Days, options), 1) }).ToList();
         var activityAverage = activity.Count == 0 ? 0 : activity.Average(p => p.Value);
         series.Add(new MetricSeries(MetricKind.Activity, activity, activityAverage, activityAverage));
-        var (derived, dimensions) = CognitiveMetricCalculator.Build(buckets, cognitive ?? CognitiveMetricInputs.Empty);
+        var (derived, dimensions) = CognitiveMetricCalculator.Build(buckets, cognitive ?? CognitiveMetricInputs.Empty, window);
         series.AddRange(derived);
         return new AdminMetricsReport(range, GetBucketSize(range), series) { Dimensions = dimensions };
     }

@@ -65,4 +65,27 @@ public class AdminDashboardMarkupTests
         Assert.DoesNotContain("AgeSection", markup, StringComparison.Ordinal);
         Assert.DoesNotContain(typeof(Erinnerfant.Services.Metrics.IAdminMetricsService).GetMethods(), m => m.Name.Contains("Age", StringComparison.Ordinal));
     }
+
+    [Fact]
+    public void TheWindowChips_UseTheSingleSelectMetricChipStyleAndTheChartHasTwoAxes()
+    {
+        // Issue #94: 30 / 90 / 365 days as one chip each, and one axis per unit.
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Page)).Root!;
+        var window = Assert.Single(root.Descendants(), e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding WindowGroup.Options}");
+        var chart = Assert.Single(root.Descendants(), e => e.Name.LocalName == "MetricLineChartView");
+
+        Assert.Equal("{StaticResource MetricChipTemplate}", (string?)window.Attribute("BindableLayout.ItemTemplate"));
+        Assert.Equal("{Binding LeftAxis}", (string?)chart.Attribute("LeftAxis"));
+        Assert.Equal("{Binding RightAxis}", (string?)chart.Attribute("RightAxis"));
+        Assert.Null(chart.Attribute("Maximum"));
+    }
+
+    [Fact]
+    public void ADisabledFigureChip_IsDimmed()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Root!;
+        var template = Assert.Single(root.Descendants(), e => e.Name.LocalName == "DataTemplate" && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "MetricToggleChipTemplate"));
+
+        Assert.Contains(template.Descendants(), e => e.Name.LocalName == "DataTrigger" && (string?)e.Attribute("Binding") == "{Binding IsEnabled}" && (string?)e.Attribute("Value") == "False");
+    }
 }

@@ -150,11 +150,16 @@ public class AdminMetricsTests
     {
         public List<MetricRange> Requested { get; } = new();
 
-        public Task<AdminMetricsReport> GetReportAsync(MetricRange range, CancellationToken cancellationToken = default)
+        public List<MetricWindow> Windows { get; } = new();
+
+        public Task<AdminMetricsReport> GetReportAsync(MetricRange range, MetricWindow window = MetricWindow.Days30, CancellationToken cancellationToken = default)
         {
             Requested.Add(range);
-            return Task.FromResult(MetricAggregator.Aggregate(range, Today, samples, new TamagotchiOptions()));
+            Windows.Add(window);
+            return Task.FromResult(MetricAggregator.Aggregate(range, Today, samples, new TamagotchiOptions(), Cognitive, window));
         }
+
+        public CognitiveMetricInputs? Cognitive { get; init; }
 
         public IReadOnlyList<GameRelativePerformance> Relative { get; init; } = [];
 

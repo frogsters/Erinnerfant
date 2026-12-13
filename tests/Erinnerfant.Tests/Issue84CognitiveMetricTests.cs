@@ -50,16 +50,16 @@ public sealed class Issue84CognitiveMetricTests
     }
 
     [Fact]
-    public void ProfileStability_IsTheShareOfAgreeingRepeatedAnswersPerPoint()
+    public void ProfileStability_IsTheShareOfAgreeingRepeatedAnswersInTheWindowOfThePoint()
     {
         var inputs = new CognitiveMetricInputs([], [(Today, true), (Today, true), (Today, false), (Today.AddDays(-2), false)], []);
 
         var series = CognitiveMetricCalculator.ProfileStability(Week, inputs);
 
-        Assert.Equal(66.7, series.Points[^1].Value);
+        Assert.Equal(50, series.Points[^1].Value);
         Assert.Equal(0, series.Points[^3].Value);
-        Assert.True(series.Points[^3].HasValue);
-        Assert.False(series.Points[^2].HasValue);
+        Assert.Equal(0, series.Points[^2].Value);
+        Assert.False(series.Points[0].HasValue);
     }
 
     [Fact]
@@ -69,7 +69,7 @@ public sealed class Issue84CognitiveMetricTests
 
         var series = CognitiveMetricCalculator.DistractionResistance(Week, inputs);
 
-        Assert.Equal(60, series.Points[^1].Value);
+        Assert.Equal(55, series.Points[^1].Value);
         Assert.False(series.Points[^2].HasValue);
     }
 

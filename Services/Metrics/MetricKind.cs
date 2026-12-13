@@ -28,5 +28,8 @@ public enum MetricKind
     DistractionResistance,
 
     /// <summary>How close the best round of each game came to the personal best so far, in percent (issue #84).</summary>
-    PersonalBest
+    PersonalBest,
+
+    /// <summary>How close the average round of each game came to the personal best so far, in percent (issue #94).</summary>
+    PersonalBestAverage
 }

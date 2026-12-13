@@ -12746,7 +12746,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
             /// <summary>
-        ///   Looks up a localized string similar to Score je Denkbereich (0–100).
+        ///   Looks up a localized string similar to Score je Denkbereich (Punkte).
         /// </summary>
         public static string MetricCognitiveScore {
             get {
@@ -12773,7 +12773,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Nähe zur Bestleistung in Prozent.
+        ///   Looks up a localized string similar to Nähe zur Bestleistung (beste Runde).
         /// </summary>
         public static string MetricPersonalBest {
             get {
@@ -12809,7 +12809,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Bestleistung.
+        ///   Looks up a localized string similar to Bestleistung Runde.
         /// </summary>
         public static string MetricPersonalBestShort {
             get {
@@ -12859,15 +12859,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string MetricActivityShort {
             get {
                 return ResourceManager.GetString("MetricActivityShort", resourceCulture);
-            }
-        }
-        
-            /// <summary>
-        ///   Looks up a localized string similar to Kennzahlen mit verschiedenen Einheiten: Jede Kurve ist auf ihren eigenen Höchstwert (100) bezogen..
-        /// </summary>
-        public static string AdminDashboardRelativeScaleHint {
-            get {
-                return ResourceManager.GetString("AdminDashboardRelativeScaleHint", resourceCulture);
             }
         }
         
@@ -13318,6 +13309,222 @@ namespace Erinnerfant.Resources.Strings {
         public static string AgeGroupOpenFormat {
             get {
                 return ResourceManager.GetString("AgeGroupOpenFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nähe zur Bestleistung (Durchschnitt).
+        /// </summary>
+        public static string MetricPersonalBestAverage {
+            get {
+                return ResourceManager.GetString("MetricPersonalBestAverage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bestleistung Ø.
+        /// </summary>
+        public static string MetricPersonalBestAverageShort {
+            get {
+                return ResourceManager.GetString("MetricPersonalBestAverageShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeitfenster für Score und Profilstabilität.
+        /// </summary>
+        public static string MetricWindowTitle {
+            get {
+                return ResourceManager.GetString("MetricWindowTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 30 Tage.
+        /// </summary>
+        public static string MetricWindow30 {
+            get {
+                return ResourceManager.GetString("MetricWindow30", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 90 Tage.
+        /// </summary>
+        public static string MetricWindow90 {
+            get {
+                return ResourceManager.GetString("MetricWindow90", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 365 Tage.
+        /// </summary>
+        public static string MetricWindow365 {
+            get {
+                return ResourceManager.GetString("MetricWindow365", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Denkbereich für den Score.
+        /// </summary>
+        public static string MetricDimensionTitle {
+            get {
+                return ResourceManager.GetString("MetricDimensionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alle.
+        /// </summary>
+        public static string MetricDimensionAll {
+            get {
+                return ResourceManager.GetString("MetricDimensionAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reaktion.
+        /// </summary>
+        public static string DimensionReaction {
+            get {
+                return ResourceManager.GetString("DimensionReaction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kurzzeitgedächtnis.
+        /// </summary>
+        public static string DimensionShortTermMemory {
+            get {
+                return ResourceManager.GetString("DimensionShortTermMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Langzeitgedächtnis.
+        /// </summary>
+        public static string DimensionLongTermMemory {
+            get {
+                return ResourceManager.GetString("DimensionLongTermMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Räumliche Orientierung.
+        /// </summary>
+        public static string DimensionSpatialOrientation {
+            get {
+                return ResourceManager.GetString("DimensionSpatialOrientation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Handlungssteuerung.
+        /// </summary>
+        public static string DimensionExecutiveControl {
+            get {
+                return ResourceManager.GetString("DimensionExecutiveControl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hörgedächtnis.
+        /// </summary>
+        public static string DimensionAuditoryWorkingMemory {
+            get {
+                return ResourceManager.GetString("DimensionAuditoryWorkingMemory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Feinmotorik.
+        /// </summary>
+        public static string DimensionFineMotor {
+            get {
+                return ResourceManager.GetString("DimensionFineMotor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Punkte.
+        /// </summary>
+        public static string MetricUnitPoints {
+            get {
+                return ResourceManager.GetString("MetricUnitPoints", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to %.
+        /// </summary>
+        public static string MetricUnitPercent {
+            get {
+                return ResourceManager.GetString("MetricUnitPercent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anzahl.
+        /// </summary>
+        public static string MetricUnitCount {
+            get {
+                return ResourceManager.GetString("MetricUnitCount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minuten.
+        /// </summary>
+        public static string MetricUnitMinutes {
+            get {
+                return ResourceManager.GetString("MetricUnitMinutes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Linke Achse: {0} · Rechte Achse: {1}.
+        /// </summary>
+        public static string AdminDashboardAxesFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardAxesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Achse: {0}.
+        /// </summary>
+        public static string AdminDashboardAxisFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardAxisFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Durchschnitt im Zeitraum: {0} {1}.
+        /// </summary>
+        public static string AdminDashboardAverageValueFormat {
+            get {
+                return ResourceManager.GetString("AdminDashboardAverageValueFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Das Diagramm zeigt höchstens zwei Einheiten, je eine pro Achse. Kennzahlen einer dritten Einheit sind ausgegraut; wähle zuerst eine Kurve ab..
+        /// </summary>
+        public static string AdminDashboardUnitLimitHint {
+            get {
+                return ResourceManager.GetString("AdminDashboardUnitLimitHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to nicht wählbar, höchstens zwei Einheiten.
+        /// </summary>
+        public static string MetricChipUnavailableHint {
+            get {
+                return ResourceManager.GetString("MetricChipUnavailableHint", resourceCulture);
             }
         }
         

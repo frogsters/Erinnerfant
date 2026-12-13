@@ -49,7 +49,7 @@ public sealed class AdminMetricsService : IAdminMetricsService
     }
 
     /// <inheritdoc />
-    public async Task<AdminMetricsReport> GetReportAsync(MetricRange range, CancellationToken cancellationToken = default)
+    public async Task<AdminMetricsReport> GetReportAsync(MetricRange range, MetricWindow window = MetricWindow.Days30, CancellationToken cancellationToken = default)
     {
         var zone = _timeProvider.LocalTimeZone;
         var today = DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime);
@@ -79,7 +79,7 @@ public sealed class AdminMetricsService : IAdminMetricsService
         var cognitive = CognitiveMetricInputs.Empty;
         try
         {
-            // The whole history: the personal best and the 30-day running score look back beyond the period.
+            // The whole history: the personal best and the running score look back beyond the period.
             var rounds = await _scores.GetScoresAsync(DateTime.MinValue).ConfigureAwait(false);
             samples.AddRange(rounds
                 .Where(r => r.SourceType != ScoreSourceType.DiaryInteraction && r.DurationSeconds > 0)
@@ -96,7 +96,7 @@ public sealed class AdminMetricsService : IAdminMetricsService
         }
 
         cognitive = await ReadDiceQuizAsync(cognitive, zone).ConfigureAwait(false);
-        return MetricAggregator.Aggregate(range, today, samples, _options, cognitive);
+        return MetricAggregator.Aggregate(range, today, samples, _options, cognitive, window);
     }
 
     /// <inheritdoc />

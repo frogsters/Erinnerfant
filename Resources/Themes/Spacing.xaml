@@ -35,7 +35,10 @@
     -->
     <Thickness x:Key="DashboardSectionDividerMargin">-16,8,-16,8</Thickness>
 
-    <!-- Content beneath the Today panel and the task bar: no top padding, so the first section line follows closely. -->
+    <!-- Content beneath the Today panel: no top padding, so the first section follows closely. -->
     <Thickness x:Key="DashboardContentPadding">16,0,16,24</Thickness>
+
+    <!-- Task bar directly beneath the header (issue #82): a small gap above, so it does not look like part of the landscape, and the same gap beneath to the Today panel. -->
+    <Thickness x:Key="DashboardTaskBarMargin">0,8,0,8</Thickness>
 
 </ResourceDictionary>

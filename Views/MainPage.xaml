@@ -297,19 +297,15 @@
             -->
             <VerticalStackLayout Spacing="0">
                 <!--
-                    Today panel (issues #53, #60): a full-width strip without card frame, flush beneath the header and the help
-                    strip at the top of the content, so it scrolls away with it. Its height is fixed and the same on every day.
-                -->
-                <controls:TodayPanelView BindingContext="{Binding TodayCard}"
-                                         StackActions="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=Appearance.StacksTodayActions}" />
-
-                <!--
-                    Task bar (issues #71, #80): full width in the accent color like the help strip, only while a task is open.
+                    Task bar (issues #71, #80, #82): full width in the accent color like the help strip, only while a task is open. It stands directly beneath
+                    the header and the help strip, before the Today panel, with a small gap above and beneath so it does not look like part of the landscape;
+                    the margins belong to the bar, so without open tasks it takes no room and nothing leaves an empty gap.
                     The whole bar is the progress bar: a lighter accent fill grows from the left over the full height with every
                     task done today; a tap opens the tasks page of the bottom navigation.
                 -->
                 <Grid x:Name="TaskBar"
                       Style="{StaticResource DashboardTaskBar}"
+                      Margin="{DynamicResource DashboardTaskBarMargin}"
                       IsVisible="{Binding TaskBar.IsVisible}"
                       controls:AttentionPulse.IsActive="{Binding Engagement.PulseNotices}"
                       SemanticProperties.Description="{Binding TaskBar.AccessibleText}"
@@ -337,6 +333,14 @@
                                Text="{x:Static res:Icons.ChevronRight}" />
                     </Grid>
                 </Grid>
+
+                <!--
+                    Today panel (issues #53, #60): a full-width strip without card frame, beneath the task bar (issue #82) or, without open tasks,
+                    beneath the header and the help strip, so it scrolls away with them. Its height is fixed and the same on every day.
+                -->
+                <controls:TodayPanelView BindingContext="{Binding TodayCard}"
+                                         StackActions="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=Appearance.StacksTodayActions}" />
+
 
                 <VerticalStackLayout Style="{StaticResource PageLayout}"
                                      Padding="{DynamicResource DashboardContentPadding}">

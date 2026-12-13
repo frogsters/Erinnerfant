@@ -3,15 +3,15 @@ namespace Erinnerfant.ViewModels;
 /// <summary>
 /// Keeps at most one anchored context menu of the start page open (issue #29): opening a menu closes the previous one.
 /// </summary>
-public sealed class AnchoredMenuCoordinator
+public sealed class WidgetActionMenuViewModel
 {
-    private AnchoredMenuItemViewModel? _open;
+    private ActionMenuItemViewModel? _open;
 
     /// <summary>Gets the item whose menu is open, or <c>null</c>.</summary>
-    public AnchoredMenuItemViewModel? OpenItem => _open;
+    public ActionMenuItemViewModel? OpenItem => _open;
 
     /// <summary>Closes the menu that is open and remembers <paramref name="item"/> as the open one.</summary>
-    public void NotifyOpened(AnchoredMenuItemViewModel item)
+    public void NotifyOpened(ActionMenuItemViewModel item)
     {
         ArgumentNullException.ThrowIfNull(item);
         if (!ReferenceEquals(_open, item))
@@ -23,7 +23,7 @@ public sealed class AnchoredMenuCoordinator
     }
 
     /// <summary>Forgets <paramref name="item"/> after its menu closed.</summary>
-    public void NotifyClosed(AnchoredMenuItemViewModel item)
+    public void NotifyClosed(ActionMenuItemViewModel item)
     {
         if (ReferenceEquals(_open, item))
         {

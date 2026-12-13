@@ -28,7 +28,7 @@ public sealed partial class HeadsUpStackViewModel : ViewModelBase
     private readonly INavigationService _navigation;
     private readonly IUiDispatcher _dispatcher;
     private readonly TimeProvider _timeProvider;
-    private readonly AnchoredMenuCoordinator _menus;
+    private readonly WidgetActionMenuViewModel _menus;
     private int _refreshVersion;
     private bool _isActive;
 
@@ -45,7 +45,7 @@ public sealed partial class HeadsUpStackViewModel : ViewModelBase
         INavigationService navigation,
         IUiDispatcher dispatcher,
         TimeProvider timeProvider,
-        AnchoredMenuCoordinator menus,
+        WidgetActionMenuViewModel menus,
         ILogger<HeadsUpStackViewModel> logger)
         : base(logger)
     {

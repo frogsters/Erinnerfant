@@ -20,7 +20,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2009/xaml";
 
     private readonly ManualTimeProvider _time = new(Now);
-    private readonly AnchoredMenuCoordinator _menus = new();
+    private readonly WidgetActionMenuViewModel _menus = new();
     private readonly FakePhoneCallLauncher _phone = new();
     private readonly FakeNavigation _navigation = new();
     private readonly FakeFeatureFlagService _features = new();

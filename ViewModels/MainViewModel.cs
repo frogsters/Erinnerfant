@@ -25,7 +25,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
     private readonly IQuizInvitationService _quizInvitations;
-    private readonly AnchoredMenuCoordinator _menus;
+    private readonly WidgetActionMenuViewModel _menus;
     private readonly IDemoHintCycler _demoHints;
     private readonly TimeProvider _timeProvider;
     private string? _greetingName;
@@ -59,7 +59,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardAppsViewModel apps,
         DashboardTamagotchiViewModel tamagotchi,
         DashboardEngagementViewModel engagement,
-        AnchoredMenuCoordinator menus,
+        WidgetActionMenuViewModel menus,
         IDemoHintCycler demoHints,
         TimeProvider timeProvider,
         ILogger<MainViewModel> logger)

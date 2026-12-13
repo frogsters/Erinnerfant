@@ -22,7 +22,7 @@ public sealed class DashboardReloadStabilityTests
     private static readonly DateTimeOffset Now = new(2026, 12, 12, 17, 0, 0, TimeSpan.Zero);
 
     private readonly ManualTimeProvider _time = new(Now);
-    private readonly AnchoredMenuCoordinator _menus = new();
+    private readonly WidgetActionMenuViewModel _menus = new();
     private readonly FakePhoneCallLauncher _phone = new();
     private readonly FakeNavigation _navigation = new();
     private readonly FakeFeatureFlagService _features = new();

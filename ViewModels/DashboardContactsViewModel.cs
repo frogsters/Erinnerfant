@@ -32,7 +32,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     private readonly IFeatureFlagService _features;
     private readonly IPhoneCallLauncher _phone;
     private readonly INavigationService _navigation;
-    private readonly AnchoredMenuCoordinator _menus;
+    private readonly WidgetActionMenuViewModel _menus;
     private readonly IDashboardWidgetSettingsService _widgets;
     private readonly TimeProvider _time;
     private readonly IUiDispatcher _dispatcher;
@@ -46,7 +46,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         IFeatureFlagService features,
         IPhoneCallLauncher phone,
         INavigationService navigation,
-        AnchoredMenuCoordinator menus,
+        WidgetActionMenuViewModel menus,
         IDashboardWidgetSettingsService widgets,
         TimeProvider time,
         ISettingsService settings,

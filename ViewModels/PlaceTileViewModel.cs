@@ -8,7 +8,7 @@ namespace Erinnerfant.ViewModels;
 /// One place tile on the start page (issue #29) with a subtle picture, e.g. a house or a pharmacy cross.
 /// A tap shows the place on the map, the three-dot button or a long press opens the menu beneath it.
 /// </summary>
-public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
+public sealed partial class PlaceTileViewModel : ActionMenuItemViewModel
 {
     private readonly Func<Task> _open;
     private readonly (double? Latitude, double? Longitude) _position;
@@ -24,7 +24,7 @@ public sealed partial class PlaceTileViewModel : AnchoredMenuItemViewModel
         Place place,
         Func<Task> open,
         IEnumerable<(string Title, string Glyph, Func<Task> Run)> actions,
-        AnchoredMenuCoordinator coordinator)
+        WidgetActionMenuViewModel coordinator)
         : base(coordinator)
     {
         ArgumentNullException.ThrowIfNull(place);

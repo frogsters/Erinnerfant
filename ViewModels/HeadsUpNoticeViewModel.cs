@@ -9,7 +9,7 @@ namespace Erinnerfant.ViewModels;
 /// One stacked hint on the start page (issue #29, variant B): the proactive card with only its own arrival time and the
 /// secondary actions in a menu anchored beneath it.
 /// </summary>
-public sealed partial class HeadsUpNoticeViewModel : AnchoredMenuItemViewModel
+public sealed partial class HeadsUpNoticeViewModel : ActionMenuItemViewModel
 {
     [ObservableProperty]
     private bool isDetailVisible;
@@ -29,7 +29,7 @@ public sealed partial class HeadsUpNoticeViewModel : AnchoredMenuItemViewModel
         Func<ProactiveCardViewModel, Task> runPrimary,
         Func<Guid, Task> park,
         Func<Guid, Task> dismiss,
-        AnchoredMenuCoordinator coordinator)
+        WidgetActionMenuViewModel coordinator)
         : base(coordinator)
     {
         ArgumentNullException.ThrowIfNull(card);

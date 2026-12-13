@@ -7,7 +7,7 @@ namespace Erinnerfant.ViewModels;
 /// One contact widget on the start page (issue #29): a round photo or initials, the name, the group and the last call, on the page
 /// background without a surrounding box. A tap calls, the three-dot button or a long press opens the menu beneath it.
 /// </summary>
-public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
+public sealed partial class ContactAvatarViewModel : ActionMenuItemViewModel
 {
     private readonly Func<Task> _call;
 
@@ -24,7 +24,7 @@ public sealed partial class ContactAvatarViewModel : AnchoredMenuItemViewModel
         string lastCallText,
         Func<Task> call,
         IEnumerable<(string Title, string Glyph, Func<Task> Run)> actions,
-        AnchoredMenuCoordinator coordinator)
+        WidgetActionMenuViewModel coordinator)
         : base(coordinator)
     {
         ArgumentNullException.ThrowIfNull(contact);

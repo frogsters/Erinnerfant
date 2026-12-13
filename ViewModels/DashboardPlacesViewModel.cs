@@ -24,7 +24,7 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
     private readonly IPlaceService _places;
     private readonly IFeatureFlagService _features;
     private readonly IMapLauncher _maps;
-    private readonly AnchoredMenuCoordinator _menus;
+    private readonly WidgetActionMenuViewModel _menus;
     private readonly IDashboardWidgetSettingsService _widgets;
 
     /// <summary>
@@ -34,7 +34,7 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
         IPlaceService places,
         IFeatureFlagService features,
         IMapLauncher maps,
-        AnchoredMenuCoordinator menus,
+        WidgetActionMenuViewModel menus,
         IDashboardWidgetSettingsService widgets,
         ISettingsService settings,
         IUiDispatcher dispatcher,

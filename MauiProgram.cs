@@ -391,7 +391,7 @@ public static class MauiProgram
         // ViewModels
         builder.Services.AddTransient<VoiceInputViewModel>();
         builder.Services.AddTransient<MainViewModel>();
-        builder.Services.AddSingleton<AnchoredMenuCoordinator>();
+        builder.Services.AddSingleton<WidgetActionMenuViewModel>();
         builder.Services.AddTransient<DashboardHeaderViewModel>();
         builder.Services.AddTransient<DashboardAppearanceViewModel>();
         builder.Services.AddTransient<HeadsUpStackViewModel>();

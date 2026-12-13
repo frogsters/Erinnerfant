@@ -9,18 +9,18 @@ namespace Erinnerfant.ViewModels;
 /// Base of start page items with secondary actions (issue #29): the three-dot button or a long press opens a menu
 /// anchored directly beneath the item, never a sheet at the bottom of the screen.
 /// </summary>
-public abstract partial class AnchoredMenuItemViewModel : ObservableObject
+public abstract partial class ActionMenuItemViewModel : ObservableObject
 {
-    private readonly AnchoredMenuCoordinator _coordinator;
+    private readonly WidgetActionMenuViewModel _coordinator;
     private IReadOnlyList<MenuActionViewModel> _menuActions = [];
 
     [ObservableProperty]
     private bool isMenuOpen;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="AnchoredMenuItemViewModel"/> class.
+    /// Initializes a new instance of the <see cref="ActionMenuItemViewModel"/> class.
     /// </summary>
-    protected AnchoredMenuItemViewModel(AnchoredMenuCoordinator coordinator)
+    protected ActionMenuItemViewModel(WidgetActionMenuViewModel coordinator)
     {
         ArgumentNullException.ThrowIfNull(coordinator);
         _coordinator = coordinator;
@@ -75,7 +75,7 @@ public abstract partial class AnchoredMenuItemViewModel : ObservableObject
     }
 
     /// <summary>Gets a value indicating whether <paramref name="other"/> offers the same menu entries in the same order (issue #54).</summary>
-    protected bool HasSameMenuAs(AnchoredMenuItemViewModel other)
+    protected bool HasSameMenuAs(ActionMenuItemViewModel other)
     {
         ArgumentNullException.ThrowIfNull(other);
         return MenuActions.Select(a => (a.Title, a.Glyph)).SequenceEqual(other.MenuActions.Select(a => (a.Title, a.Glyph)));

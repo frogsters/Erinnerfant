@@ -64,7 +64,7 @@ public sealed class DashboardMoreButtonAndNamesTests
     public void ContactAvatar_AccessibleNameStartsWithTheFullName()
     {
         var contact = new SocialContact { Id = Guid.NewGuid(), DisplayName = "Anna Huber" };
-        var avatar = new ContactAvatarViewModel(contact, string.Empty, () => Task.CompletedTask, [], new AnchoredMenuCoordinator());
+        var avatar = new ContactAvatarViewModel(contact, string.Empty, () => Task.CompletedTask, [], new WidgetActionMenuViewModel());
 
         Assert.Contains("Anna Huber", avatar.AccessibleName, StringComparison.Ordinal);
     }

@@ -3,9 +3,9 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Tests;
 
 /// <summary>The context menus anchored beneath start page items (issue #29).</summary>
-public class AnchoredMenuTests
+public class ActionMenuTests
 {
-    private readonly AnchoredMenuCoordinator _coordinator = new();
+    private readonly WidgetActionMenuViewModel _coordinator = new();
 
     [Fact]
     public void OpeningAMenu_ClosesThePreviousOne()
@@ -76,11 +76,11 @@ public class AnchoredMenuTests
         Assert.Equal("Weitere Aktionen für Anna", new TestItem(_coordinator, "Anna").MoreActionsDescription);
     }
 
-    private sealed class TestItem : AnchoredMenuItemViewModel
+    private sealed class TestItem : ActionMenuItemViewModel
     {
         private readonly string _name;
 
-        public TestItem(AnchoredMenuCoordinator coordinator, string name, bool withActions = true)
+        public TestItem(WidgetActionMenuViewModel coordinator, string name, bool withActions = true)
             : base(coordinator)
         {
             _name = name;

@@ -4,21 +4,24 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Page for the start page widgets: which contacts and places are shown (issues #29, #11, #42). Contacts are chosen in
+/// Page for the start page widgets: the order of the sections (issue #72) and which contacts and places are shown (issues #29, #11, #42). Contacts are chosen in
 /// a search overlay; the arrangement of the widgets follows the text size and is not set here.
 /// </summary>
 public partial class DashboardWidgetSettingsPage : ContentPage
 {
     private readonly DashboardWidgetSettingsViewModel _viewModel;
+    private readonly DashboardSectionOrderEditorViewModel _sectionOrder;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardWidgetSettingsPage"/> class.
     /// </summary>
-    public DashboardWidgetSettingsPage(DashboardWidgetSettingsViewModel viewModel)
+    public DashboardWidgetSettingsPage(DashboardWidgetSettingsViewModel viewModel, DashboardSectionOrderEditorViewModel sectionOrder)
     {
         InitializeComponent();
         _viewModel = viewModel;
+        _sectionOrder = sectionOrder;
         BindingContext = viewModel;
+        SectionOrderPanel.BindingContext = sectionOrder;
         viewModel.ContactPicker.PropertyChanged += OnContactPickerChanged;
     }
 
@@ -26,6 +29,7 @@ public partial class DashboardWidgetSettingsPage : ContentPage
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        _sectionOrder.Load();
         _viewModel.LoadCommand.Execute(null);
     }
 

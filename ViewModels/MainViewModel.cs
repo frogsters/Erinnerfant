@@ -48,6 +48,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardHeaderViewModel header,
         DashboardAppearanceViewModel appearance,
         DashboardTaskBarViewModel taskBar,
+        DashboardSectionLayoutViewModel sectionLayout,
         DashboardContactsViewModel contacts,
         DashboardPlacesViewModel places,
         DashboardListsViewModel lists,
@@ -70,6 +71,7 @@ public partial class MainViewModel : ViewModelBase
         Header = header;
         Appearance = appearance;
         TaskBar = taskBar;
+        SectionLayout = sectionLayout;
         Contacts = contacts;
         Places = places;
         Lists = lists;
@@ -139,6 +141,9 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the task bar beneath the Today panel with the open tasks and the progress of today (issue #71).</summary>
     public DashboardTaskBarViewModel TaskBar { get; }
 
+    /// <summary>Gets the rows of the sections in the order chosen by the admin (issue #72).</summary>
+    public DashboardSectionLayoutViewModel SectionLayout { get; }
+
     /// <summary>Gets the favorite contacts as round avatars.</summary>
     public DashboardContactsViewModel Contacts { get; }
 
@@ -160,6 +165,7 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Starts the clock and follows settings and hints while the start page is shown.</summary>
     public void Activate()
     {
+        SectionLayout.Refresh();
         Appearance.Activate();
         Contacts.Activate();
         Places.Activate();

@@ -4028,4 +4028,19 @@
   <data name="TasksIntro" xml:space="preserve">
     <value>Hier stehen alle Aufgaben, die gerade anstehen. Tippe auf eine Aufgabe, um sie zu erledigen.</value>
   </data>
+  <data name="DashboardSectionOrderTitle" xml:space="preserve">
+    <value>Reihenfolge der Bereiche</value>
+  </data>
+  <data name="DashboardSectionOrderHint" xml:space="preserve">
+    <value>Lege fest, in welcher Reihenfolge die Bereiche auf der Startseite erscheinen. Die Änderung gilt sofort.</value>
+  </data>
+  <data name="DashboardSectionOrderReset" xml:space="preserve">
+    <value>Standard-Reihenfolge</value>
+  </data>
+  <data name="DashboardSectionMoveUpFormat" xml:space="preserve">
+    <value>{0} nach oben verschieben</value>
+  </data>
+  <data name="DashboardSectionMoveDownFormat" xml:space="preserve">
+    <value>{0} nach unten verschieben</value>
+  </data>
 </root>

@@ -429,251 +429,259 @@
                         </VerticalStackLayout>
                     </Border>
 
-                    <!-- Contact widgets as a list or a grid whose columns follow the text size (settings "Startseite"); a tap calls, a long press opens the menu. -->
-                    <VerticalStackLayout x:Name="ContactsSection"
-                                         Spacing="{DynamicResource SpacingXS}"
-                                         IsVisible="{Binding Contacts.IsAvailable}">
-                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardContactsTitle}" />
-                        <Label Style="{StaticResource ErrorLabel}"
-                               Text="{Binding Contacts.ErrorMessage}"
-                               IsVisible="{Binding Contacts.HasError}" />
-                        <!-- List layout: one contact per row. -->
-                        <VerticalStackLayout x:Name="ContactsList"
-                                             IsVisible="{Binding Contacts.IsList}"
-                                             BindableLayout.ItemsSource="{Binding Contacts.Contacts}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:ContactAvatarViewModel">
-                                    <VerticalStackLayout Spacing="0"
-                                                         Padding="0,0,0,8">
-                                        <Grid ColumnDefinitions="Auto,*,Auto"
-                                              ColumnSpacing="{DynamicResource SpacingM}"
-                                              MinimumHeightRequest="{StaticResource ButtonMinHeight}"
-                                              SemanticProperties.Description="{Binding AccessibleName}"
-                                              SemanticProperties.Hint="{x:Static strings:AppResources.DashboardContactHint}">
-                                            <Grid.Behaviors>
-                                                <controls:PressBehavior Command="{Binding CallCommand}"
-                                                                        LongPressCommand="{Binding OpenMenuCommand}" />
-                                            </Grid.Behaviors>
-                                            <Border Style="{StaticResource DashboardAvatarBorder}">
-                                                <Grid>
-                                                    <Label Style="{StaticResource DashboardInitialsLabel}"
-                                                           Text="{Binding Initials}"
-                                                           IsVisible="{Binding ShowsInitials}" />
-                                                    <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
-                                                           Aspect="AspectFill"
-                                                           IsVisible="{Binding HasPhoto}"
-                                                           AutomationProperties.IsInAccessibleTree="False" />
-                                                </Grid>
-                                            </Border>
-                                            <VerticalStackLayout Grid.Column="1"
-                                                                 VerticalOptions="Center">
-                                                <Label Style="{StaticResource CardTitleLabel}"
-                                                       Text="{Binding Name}"
-                                                       MaxLines="1"
-                                                       LineBreakMode="TailTruncation" />
-                                                <Label Style="{StaticResource CardDetailLabel}"
-                                                       Text="{Binding RoleText}"
-                                                       IsVisible="{Binding HasRole}" />
-                                                <Label Style="{StaticResource CardDetailLabel}"
-                                                       Text="{Binding LastCallText}"
-                                                       IsVisible="{Binding HasLastCall}" />
-                                            </VerticalStackLayout>
-                                            <controls:MoreActionsButton Grid.Column="2"
-                                                                        VerticalOptions="Center"
-                                                                        Command="{Binding ToggleMenuCommand}"
-                                                                        IsVisible="{Binding HasMenu}"
-                                                                        Description="{Binding MoreActionsDescription}" />
-                                        </Grid>
-                                    </VerticalStackLayout>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </VerticalStackLayout>
-                        <!-- Grid layout: round avatars side by side in plain rows of equal-width columns, 5 / 5 / 4 / 3 / 2 by text size (issue #41). -->
-                        <VerticalStackLayout x:Name="ContactsGrid"
-                                             Spacing="{DynamicResource SpacingSM}"
-                                             IsVisible="{Binding Contacts.IsGrid}"
-                                             BindableLayout.ItemsSource="{Binding Contacts.Rows}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:ContactWidgetRow">
-                                    <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
-                                                                ColumnSpacing="{DynamicResource SpacingS}"
-                                                                BindableLayout.ItemsSource="{Binding Contacts}">
-                                        <BindableLayout.ItemTemplate>
-                                            <DataTemplate x:DataType="vm:ContactAvatarViewModel">
-                                                <controls:ContactWidgetTile />
-                                            </DataTemplate>
-                                        </BindableLayout.ItemTemplate>
-                                    </controls:UniformColumnGrid>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </VerticalStackLayout>
-                    </VerticalStackLayout>
-
-                    <!-- Place widgets as a list or a grid of two (settings "Startseite"); a tap shows the place on the map. -->
-                    <VerticalStackLayout x:Name="PlacesSection"
-                                         Spacing="{DynamicResource SpacingSM}"
-                                         IsVisible="{Binding Places.IsAvailable}">
-                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardPlacesTitle}" />
-                        <Label Style="{StaticResource ErrorLabel}"
-                               Text="{Binding Places.ErrorMessage}"
-                               IsVisible="{Binding Places.HasError}" />
-                        <!-- List layout: one place per row. -->
-                        <VerticalStackLayout x:Name="PlacesList"
-                                             Spacing="{DynamicResource SpacingSM}"
-                                             IsVisible="{Binding Places.IsList}"
-                                             BindableLayout.ItemsSource="{Binding Places.Places}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:PlaceTileViewModel">
-                                    <VerticalStackLayout Spacing="0">
-                                        <Border Style="{StaticResource DashboardTileBorder}"
-                                                SemanticProperties.Description="{Binding AccessibleName}"
-                                                SemanticProperties.Hint="{x:Static strings:AppResources.DashboardPlaceHint}">
-                                            <Border.Behaviors>
-                                                <controls:PressBehavior Command="{Binding OpenCommand}"
-                                                                        LongPressCommand="{Binding OpenMenuCommand}" />
-                                            </Border.Behaviors>
-                                            <!-- The picture has its own column right of the text, so name and address
-                                                 always stay on the plain card background (issue #67). -->
-                                            <Grid ColumnDefinitions="Auto,*,Auto,Auto"
-                                                  ColumnSpacing="{DynamicResource SpacingSM}">
-                                                <Label Style="{StaticResource IconLabel}"
-                                                       Text="{Binding Glyph}" />
+                    <!-- The sections in the order chosen by the admin (issue #72); hidden sections take no room. -->
+                    <Grid x:Name="DashboardSections"
+                          RowDefinitions="Auto,Auto,Auto,Auto">
+                        <!-- Contact widgets as a list or a grid whose columns follow the text size (settings "Startseite"); a tap calls, a long press opens the menu. -->
+                        <VerticalStackLayout x:Name="ContactsSection"
+                                             Grid.Row="{Binding SectionLayout.ContactsRow}"
+                                             Spacing="{DynamicResource SpacingXS}"
+                                             IsVisible="{Binding Contacts.IsAvailable}">
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardContactsTitle}" />
+                            <Label Style="{StaticResource ErrorLabel}"
+                                   Text="{Binding Contacts.ErrorMessage}"
+                                   IsVisible="{Binding Contacts.HasError}" />
+                            <!-- List layout: one contact per row. -->
+                            <VerticalStackLayout x:Name="ContactsList"
+                                                 IsVisible="{Binding Contacts.IsList}"
+                                                 BindableLayout.ItemsSource="{Binding Contacts.Contacts}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ContactAvatarViewModel">
+                                        <VerticalStackLayout Spacing="0"
+                                                             Padding="0,0,0,8">
+                                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                                  ColumnSpacing="{DynamicResource SpacingM}"
+                                                  MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                                  SemanticProperties.Description="{Binding AccessibleName}"
+                                                  SemanticProperties.Hint="{x:Static strings:AppResources.DashboardContactHint}">
+                                                <Grid.Behaviors>
+                                                    <controls:PressBehavior Command="{Binding CallCommand}"
+                                                                            LongPressCommand="{Binding OpenMenuCommand}" />
+                                                </Grid.Behaviors>
+                                                <Border Style="{StaticResource DashboardAvatarBorder}">
+                                                    <Grid>
+                                                        <Label Style="{StaticResource DashboardInitialsLabel}"
+                                                               Text="{Binding Initials}"
+                                                               IsVisible="{Binding ShowsInitials}" />
+                                                        <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
+                                                               Aspect="AspectFill"
+                                                               IsVisible="{Binding HasPhoto}"
+                                                               AutomationProperties.IsInAccessibleTree="False" />
+                                                    </Grid>
+                                                </Border>
                                                 <VerticalStackLayout Grid.Column="1"
                                                                      VerticalOptions="Center">
                                                     <Label Style="{StaticResource CardTitleLabel}"
-                                                           Text="{Binding Name}" />
+                                                           Text="{Binding Name}"
+                                                           MaxLines="1"
+                                                           LineBreakMode="TailTruncation" />
                                                     <Label Style="{StaticResource CardDetailLabel}"
-                                                           Text="{Binding Detail}"
-                                                           IsVisible="{Binding HasDetail}" />
+                                                           Text="{Binding RoleText}"
+                                                           IsVisible="{Binding HasRole}" />
+                                                    <Label Style="{StaticResource CardDetailLabel}"
+                                                           Text="{Binding LastCallText}"
+                                                           IsVisible="{Binding HasLastCall}" />
                                                 </VerticalStackLayout>
-                                                <controls:PlaceTileArtView Grid.Column="2"
-                                                                           WidthRequest="40"
-                                                                           HeightRequest="40"
-                                                                           VerticalOptions="Center"
-                                                                           Art="{Binding Art}"
-                                                                           ArtColor="{DynamicResource DashboardPlaceArt}"
-                                                                           IsVisible="{DynamicResource DashboardShowDecorations}" />
-                                                <controls:MoreActionsButton Grid.Column="3"
+                                                <controls:MoreActionsButton Grid.Column="2"
                                                                             VerticalOptions="Center"
                                                                             Command="{Binding ToggleMenuCommand}"
                                                                             IsVisible="{Binding HasMenu}"
                                                                             Description="{Binding MoreActionsDescription}" />
                                             </Grid>
-                                        </Border>
-                                    </VerticalStackLayout>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <!-- Grid layout: round avatars side by side in plain rows of equal-width columns, 5 / 5 / 4 / 3 / 2 by text size (issue #41). -->
+                            <VerticalStackLayout x:Name="ContactsGrid"
+                                                 Spacing="{DynamicResource SpacingSM}"
+                                                 IsVisible="{Binding Contacts.IsGrid}"
+                                                 BindableLayout.ItemsSource="{Binding Contacts.Rows}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ContactWidgetRow">
+                                        <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                                    ColumnSpacing="{DynamicResource SpacingS}"
+                                                                    BindableLayout.ItemsSource="{Binding Contacts}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:ContactAvatarViewModel">
+                                                    <controls:ContactWidgetTile />
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </controls:UniformColumnGrid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
                         </VerticalStackLayout>
-                        <!-- Grid layout: compact widgets in plain rows of equal-width columns; one widget, or a short last row, fills the full width (issue #66). -->
-                        <VerticalStackLayout x:Name="PlacesGrid"
-                                             Spacing="{DynamicResource SpacingSM}"
-                                             IsVisible="{Binding Places.IsGrid}"
-                                             BindableLayout.ItemsSource="{Binding Places.Rows}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:PlaceWidgetRow">
-                                    <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
-                                                                ColumnSpacing="{DynamicResource SpacingSM}"
-                                                                BindableLayout.ItemsSource="{Binding Places}">
-                                        <BindableLayout.ItemTemplate>
-                                            <DataTemplate x:DataType="vm:PlaceTileViewModel">
-                                                <controls:PlaceWidgetTile />
-                                            </DataTemplate>
-                                        </BindableLayout.ItemTemplate>
-                                    </controls:UniformColumnGrid>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </VerticalStackLayout>
-                    </VerticalStackLayout>
 
-                    <!-- Open lists (issue #11): compact widgets with the first open entries; a tap opens the list in the overlay. -->
-                    <VerticalStackLayout x:Name="ListsSection"
-                                         Spacing="{DynamicResource SpacingSM}"
-                                         IsVisible="{Binding Lists.IsAvailable}">
-                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardListsTitle}" />
-                        <Label Style="{StaticResource ErrorLabel}"
-                               Text="{Binding Lists.ErrorMessage}"
-                               IsVisible="{Binding Lists.HasError}" />
-                        <Label Style="{StaticResource SecondaryLabel}"
-                               Text="{x:Static strings:AppResources.DashboardListsEmpty}"
-                               IsVisible="{Binding Lists.HasNoOpenLists}" />
-                        <VerticalStackLayout x:Name="ListsList"
+                        <!-- Place widgets as a list or a grid of two (settings "Startseite"); a tap shows the place on the map. -->
+                        <VerticalStackLayout x:Name="PlacesSection"
+                                             Grid.Row="{Binding SectionLayout.PlacesRow}"
                                              Spacing="{DynamicResource SpacingSM}"
-                                             controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenLists}"
-                                             IsVisible="{Binding Lists.IsList}"
-                                             BindableLayout.ItemsSource="{Binding Lists.Lists}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:DashboardListWidgetViewModel">
-                                    <controls:ListWidgetTile />
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
+                                             IsVisible="{Binding Places.IsAvailable}">
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardPlacesTitle}" />
+                            <Label Style="{StaticResource ErrorLabel}"
+                                   Text="{Binding Places.ErrorMessage}"
+                                   IsVisible="{Binding Places.HasError}" />
+                            <!-- List layout: one place per row. -->
+                            <VerticalStackLayout x:Name="PlacesList"
+                                                 Spacing="{DynamicResource SpacingSM}"
+                                                 IsVisible="{Binding Places.IsList}"
+                                                 BindableLayout.ItemsSource="{Binding Places.Places}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:PlaceTileViewModel">
+                                        <VerticalStackLayout Spacing="0">
+                                            <Border Style="{StaticResource DashboardTileBorder}"
+                                                    SemanticProperties.Description="{Binding AccessibleName}"
+                                                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardPlaceHint}">
+                                                <Border.Behaviors>
+                                                    <controls:PressBehavior Command="{Binding OpenCommand}"
+                                                                            LongPressCommand="{Binding OpenMenuCommand}" />
+                                                </Border.Behaviors>
+                                                <!-- The picture has its own column right of the text, so name and address
+                                                     always stay on the plain card background (issue #67). -->
+                                                <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                                      ColumnSpacing="{DynamicResource SpacingSM}">
+                                                    <Label Style="{StaticResource IconLabel}"
+                                                           Text="{Binding Glyph}" />
+                                                    <VerticalStackLayout Grid.Column="1"
+                                                                         VerticalOptions="Center">
+                                                        <Label Style="{StaticResource CardTitleLabel}"
+                                                               Text="{Binding Name}" />
+                                                        <Label Style="{StaticResource CardDetailLabel}"
+                                                               Text="{Binding Detail}"
+                                                               IsVisible="{Binding HasDetail}" />
+                                                    </VerticalStackLayout>
+                                                    <controls:PlaceTileArtView Grid.Column="2"
+                                                                               WidthRequest="40"
+                                                                               HeightRequest="40"
+                                                                               VerticalOptions="Center"
+                                                                               Art="{Binding Art}"
+                                                                               ArtColor="{DynamicResource DashboardPlaceArt}"
+                                                                               IsVisible="{DynamicResource DashboardShowDecorations}" />
+                                                    <controls:MoreActionsButton Grid.Column="3"
+                                                                                VerticalOptions="Center"
+                                                                                Command="{Binding ToggleMenuCommand}"
+                                                                                IsVisible="{Binding HasMenu}"
+                                                                                Description="{Binding MoreActionsDescription}" />
+                                                </Grid>
+                                            </Border>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <!-- Grid layout: compact widgets in plain rows of equal-width columns; one widget, or a short last row, fills the full width (issue #66). -->
+                            <VerticalStackLayout x:Name="PlacesGrid"
+                                                 Spacing="{DynamicResource SpacingSM}"
+                                                 IsVisible="{Binding Places.IsGrid}"
+                                                 BindableLayout.ItemsSource="{Binding Places.Rows}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:PlaceWidgetRow">
+                                        <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                                    ColumnSpacing="{DynamicResource SpacingSM}"
+                                                                    BindableLayout.ItemsSource="{Binding Places}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:PlaceTileViewModel">
+                                                    <controls:PlaceWidgetTile />
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </controls:UniformColumnGrid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
                         </VerticalStackLayout>
-                        <!-- Grid layout: compact widgets in plain rows of equal-width columns; one widget, or a short last row, fills the full width (issue #66). -->
-                        <VerticalStackLayout x:Name="ListsGrid"
-                                             Spacing="{DynamicResource SpacingSM}"
-                                             controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenLists}"
-                                             IsVisible="{Binding Lists.IsGrid}"
-                                             BindableLayout.ItemsSource="{Binding Lists.Rows}">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:ListWidgetRow">
-                                    <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
-                                                                ColumnSpacing="{DynamicResource SpacingSM}"
-                                                                BindableLayout.ItemsSource="{Binding Lists}">
-                                        <BindableLayout.ItemTemplate>
-                                            <DataTemplate x:DataType="vm:DashboardListWidgetViewModel">
-                                                <controls:ListWidgetTile />
-                                            </DataTemplate>
-                                        </BindableLayout.ItemTemplate>
-                                    </controls:UniformColumnGrid>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </VerticalStackLayout>
-                    </VerticalStackLayout>
 
-                    <!--
-                        Quick-launch apps (issues #38, #65): the favorites chosen by the admin as tiles in the columns of the text
-                        size, exactly like the contacts (issue #41), in as many rows as needed. Beneath them the calm text button
-                        "Alle Apps" is the only way to the full-screen app drawer with every approved app; the simple view shows only
-                        the button. While the kiosk mode is active the whole section stays hidden (issue #52). While no app is chosen
-                        the section stays hidden, except for an unlocked admin, who gets a hint with a button to the choice.
-                    -->
-                    <VerticalStackLayout x:Name="AppsSection"
-                                         Spacing="{DynamicResource SpacingSM}"
-                                         IsVisible="{Binding Apps.IsSectionVisible}">
-                        <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppsTitle}" />
-                        <Label Style="{StaticResource ErrorLabel}"
-                               Text="{Binding Apps.ErrorMessage}"
-                               IsVisible="{Binding Apps.HasError}" />
-                        <Label x:Name="AppsNotice"
-                               Style="{StaticResource SecondaryLabel}"
-                               Text="{Binding Apps.Notice}"
-                               IsVisible="{Binding Apps.HasNotice}" />
-                        <VerticalStackLayout x:Name="AppsSetupHint"
+                        <!-- Open lists (issue #11): compact widgets with the first open entries; a tap opens the list in the overlay. -->
+                        <VerticalStackLayout x:Name="ListsSection"
+                                             Grid.Row="{Binding SectionLayout.ListsRow}"
                                              Spacing="{DynamicResource SpacingSM}"
-                                             IsVisible="{Binding Apps.ShowSetupHint}">
+                                             IsVisible="{Binding Lists.IsAvailable}">
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardListsTitle}" />
+                            <Label Style="{StaticResource ErrorLabel}"
+                                   Text="{Binding Lists.ErrorMessage}"
+                                   IsVisible="{Binding Lists.HasError}" />
                             <Label Style="{StaticResource SecondaryLabel}"
-                                   Text="{x:Static strings:AppResources.DashboardAppsSetupHint}" />
-                            <Button Text="{x:Static strings:AppResources.DashboardAppsSetupButton}"
-                                    MinimumHeightRequest="{StaticResource ButtonMinHeight}"
-                                    Command="{Binding Apps.OpenSettingsCommand}" />
+                                   Text="{x:Static strings:AppResources.DashboardListsEmpty}"
+                                   IsVisible="{Binding Lists.HasNoOpenLists}" />
+                            <VerticalStackLayout x:Name="ListsList"
+                                                 Spacing="{DynamicResource SpacingSM}"
+                                                 controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenLists}"
+                                                 IsVisible="{Binding Lists.IsList}"
+                                                 BindableLayout.ItemsSource="{Binding Lists.Lists}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:DashboardListWidgetViewModel">
+                                        <controls:ListWidgetTile />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <!-- Grid layout: compact widgets in plain rows of equal-width columns; one widget, or a short last row, fills the full width (issue #66). -->
+                            <VerticalStackLayout x:Name="ListsGrid"
+                                                 Spacing="{DynamicResource SpacingSM}"
+                                                 controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenLists}"
+                                                 IsVisible="{Binding Lists.IsGrid}"
+                                                 BindableLayout.ItemsSource="{Binding Lists.Rows}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:ListWidgetRow">
+                                        <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                                    ColumnSpacing="{DynamicResource SpacingSM}"
+                                                                    BindableLayout.ItemsSource="{Binding Lists}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:DashboardListWidgetViewModel">
+                                                    <controls:ListWidgetTile />
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </controls:UniformColumnGrid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
                         </VerticalStackLayout>
-                        <VerticalStackLayout x:Name="AppsGrid"
+
+                        <!--
+                            Quick-launch apps (issues #38, #65): the favorites chosen by the admin as tiles in the columns of the text
+                            size, exactly like the contacts (issue #41), in as many rows as needed. Beneath them the calm text button
+                            "Alle Apps" is the only way to the full-screen app drawer with every approved app; the simple view shows only
+                            the button. While the kiosk mode is active the whole section stays hidden (issue #52). While no app is chosen
+                            the section stays hidden, except for an unlocked admin, who gets a hint with a button to the choice.
+                        -->
+                        <VerticalStackLayout x:Name="AppsSection"
+                                             Grid.Row="{Binding SectionLayout.AppsRow}"
                                              Spacing="{DynamicResource SpacingSM}"
-                                             IsVisible="{Binding Apps.ShowTiles}"
-                                             BindableLayout.ItemsSource="{Binding Apps.Rows}"
-                                             BindableLayout.ItemTemplate="{StaticResource AppRowTemplate}" />
-                        <Button x:Name="AppsDrawerButton"
-                                Style="{StaticResource DashboardTextButton}"
-                                Text="{x:Static strings:AppResources.DashboardAppsAllApps}"
-                                Command="{Binding Apps.OpenDrawerCommand}"
-                                IsVisible="{Binding Apps.ShowDrawerButton}">
-                            <Button.ImageSource>
-                                <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
-                                                 Glyph="{x:Static res:Icons.Apps}"
-                                                 Color="{DynamicResource Primary}"
-                                                 Size="28" />
-                            </Button.ImageSource>
-                        </Button>
-                    </VerticalStackLayout>
+                                             IsVisible="{Binding Apps.IsSectionVisible}">
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppsTitle}" />
+                            <Label Style="{StaticResource ErrorLabel}"
+                                   Text="{Binding Apps.ErrorMessage}"
+                                   IsVisible="{Binding Apps.HasError}" />
+                            <Label x:Name="AppsNotice"
+                                   Style="{StaticResource SecondaryLabel}"
+                                   Text="{Binding Apps.Notice}"
+                                   IsVisible="{Binding Apps.HasNotice}" />
+                            <VerticalStackLayout x:Name="AppsSetupHint"
+                                                 Spacing="{DynamicResource SpacingSM}"
+                                                 IsVisible="{Binding Apps.ShowSetupHint}">
+                                <Label Style="{StaticResource SecondaryLabel}"
+                                       Text="{x:Static strings:AppResources.DashboardAppsSetupHint}" />
+                                <Button Text="{x:Static strings:AppResources.DashboardAppsSetupButton}"
+                                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                        Command="{Binding Apps.OpenSettingsCommand}" />
+                            </VerticalStackLayout>
+                            <VerticalStackLayout x:Name="AppsGrid"
+                                                 Spacing="{DynamicResource SpacingSM}"
+                                                 IsVisible="{Binding Apps.ShowTiles}"
+                                                 BindableLayout.ItemsSource="{Binding Apps.Rows}"
+                                                 BindableLayout.ItemTemplate="{StaticResource AppRowTemplate}" />
+                            <Button x:Name="AppsDrawerButton"
+                                    Style="{StaticResource DashboardTextButton}"
+                                    Text="{x:Static strings:AppResources.DashboardAppsAllApps}"
+                                    Command="{Binding Apps.OpenDrawerCommand}"
+                                    IsVisible="{Binding Apps.ShowDrawerButton}">
+                                <Button.ImageSource>
+                                    <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                                     Glyph="{x:Static res:Icons.Apps}"
+                                                     Color="{DynamicResource Primary}"
+                                                     Size="28" />
+                                </Button.ImageSource>
+                            </Button>
+                        </VerticalStackLayout>
+                    </Grid>
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>

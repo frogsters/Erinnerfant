@@ -12016,5 +12016,50 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("TasksIntro", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reihenfolge der Bereiche.
+        /// </summary>
+        public static string DashboardSectionOrderTitle {
+            get {
+                return ResourceManager.GetString("DashboardSectionOrderTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lege fest, in welcher Reihenfolge die Bereiche auf der Startseite erscheinen. Die Änderung gilt sofort..
+        /// </summary>
+        public static string DashboardSectionOrderHint {
+            get {
+                return ResourceManager.GetString("DashboardSectionOrderHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard-Reihenfolge.
+        /// </summary>
+        public static string DashboardSectionOrderReset {
+            get {
+                return ResourceManager.GetString("DashboardSectionOrderReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} nach oben verschieben.
+        /// </summary>
+        public static string DashboardSectionMoveUpFormat {
+            get {
+                return ResourceManager.GetString("DashboardSectionMoveUpFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} nach unten verschieben.
+        /// </summary>
+        public static string DashboardSectionMoveDownFormat {
+            get {
+                return ResourceManager.GetString("DashboardSectionMoveDownFormat", resourceCulture);
+            }
+        }
     }
 }

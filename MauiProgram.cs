@@ -353,6 +353,7 @@ public static class MauiProgram
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
         builder.Services.AddSingleton<IDashboardWidgetSettingsService, PreferencesDashboardWidgetSettingsService>();
+        builder.Services.AddSingleton<IDashboardSectionOrderService, PreferencesDashboardSectionOrderService>();
         builder.Services.AddSingleton<IQuickLaunchAppSettingsService, PreferencesQuickLaunchAppSettingsService>();
         builder.Services.AddSingleton<IAppUsageHistoryService, PreferencesAppUsageHistoryService>();
 #if ANDROID
@@ -402,6 +403,8 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardAppearanceViewModel>();
         builder.Services.AddTransient<DashboardTaskBarViewModel>();
         builder.Services.AddTransient<TasksViewModel>();
+        builder.Services.AddTransient<DashboardSectionLayoutViewModel>();
+        builder.Services.AddTransient<DashboardSectionOrderEditorViewModel>();
         builder.Services.AddTransient<DashboardContactsViewModel>();
         builder.Services.AddTransient<DashboardPlacesViewModel>();
         builder.Services.AddTransient<DashboardListsViewModel>();

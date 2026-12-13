@@ -614,7 +614,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var press = Assert.Single(tile, e => e.Name.LocalName == "PressBehavior");
         Assert.Equal("{Binding CallCommand}", (string?)press.Attribute("Command"));
         Assert.Equal("{Binding OpenMenuCommand}", (string?)press.Attribute("LongPressCommand"));
-        var badge = Assert.Single(tile, e => (string?)e.Attribute("Command") == "{Binding ToggleMenuCommand}");
+        var badge = Assert.Single(tile, e => (string?)e.Attribute("Command") == "{Binding ToggleMenuCommand}" && e.Attribute("IsSeparate") is null);
         Assert.Equal("End", (string?)badge.Attribute("HorizontalOptions"));
         Assert.Equal("End", (string?)badge.Attribute("VerticalOptions"));
         Assert.Equal("{Binding MoreActionsDescription}", (string?)badge.Attribute("Description"));

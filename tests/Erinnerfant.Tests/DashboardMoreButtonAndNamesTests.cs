@@ -7,8 +7,8 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Tests;
 
 /// <summary>
-/// The shared three-dot button, its absence in the simple view, and the names of the contact grid that depend on the
-/// text size (issue #42).
+/// The shared three-dot button, its dependence on the interaction mode instead of the simple view (issue #76), and the names
+/// of the contact grid that depend on the text size (issue #42).
 /// </summary>
 public sealed class DashboardMoreButtonAndNamesTests
 {
@@ -70,21 +70,22 @@ public sealed class DashboardMoreButtonAndNamesTests
     }
 
     [Fact]
-    public void MainPage_PublishesTheNameAndMoreButtonSwitchesAsResources()
+    public void MainPage_PublishesTheNameAndInteractionModeSwitchesAsResources()
     {
         var code = Text("CodeBehind/Views/MainPage.xaml.cs");
+        var keys = Text("CodeBehind/Controls/DashboardResourceKeys.cs");
 
-        Assert.Contains("\"DashboardShowContactNames\"", code, StringComparison.Ordinal);
-        Assert.Contains("\"DashboardShowMoreButtons\"", code, StringComparison.Ordinal);
+        Assert.Contains("\"DashboardShowContactNames\"", keys, StringComparison.Ordinal);
+        Assert.Contains("\"DashboardInteractionMode\"", keys, StringComparison.Ordinal);
         Assert.Contains("Appearance.ShowContactNames", code, StringComparison.Ordinal);
-        Assert.Contains("Appearance.ShowMoreButtons", code, StringComparison.Ordinal);
+        Assert.Contains("Appearance.InteractionMode", code, StringComparison.Ordinal);
     }
 
     // The three-dot button
 
     [Theory]
     [InlineData("Views/MainPage.xaml", 2)]
-    [InlineData("Controls/ContactWidgetTile.xaml", 1)]
+    [InlineData("Controls/ContactWidgetTile.xaml", 2)]
     [InlineData("Controls/PlaceWidgetTile.xaml", 1)]
     [InlineData("Controls/ListWidgetTile.xaml", 1)]
     [InlineData("Controls/InteractiveWidgetCard.xaml", 1)]
@@ -106,7 +107,7 @@ public sealed class DashboardMoreButtonAndNamesTests
         var area = Assert.Single(button, e => (string?)e.Attribute(X + "Name") == "TouchArea");
         Assert.Equal("{StaticResource WidgetOverlayTouchSize}", (string?)area.Attribute("WidthRequest"));
         Assert.Equal("{StaticResource WidgetOverlayTouchSize}", (string?)area.Attribute("HeightRequest"));
-        Assert.Equal("{DynamicResource DashboardShowMoreButtons}", (string?)area.Attribute("IsVisible"));
+        Assert.Null(area.Attribute("IsVisible"));
         Assert.Contains(button, e => e.Name.LocalName == "Border" && (string?)e.Attribute("Style") == "{StaticResource WidgetOverlayButtonBorder}");
         Assert.Contains(button, e => e.Name.LocalName == "Label" && (string?)e.Attribute("Style") == "{StaticResource WidgetOverlayIconLabel}");
         Assert.DoesNotContain(button, e => e.Name.LocalName == "Button");
@@ -123,27 +124,29 @@ public sealed class DashboardMoreButtonAndNamesTests
     }
 
     [Theory]
-    [InlineData(false, true)]
-    [InlineData(true, false)]
-    public void ThreeDotButtons_AreHiddenInTheSimpleViewAndShownOtherwise(bool simpleView, bool shown)
+    [InlineData(false, InteractionMode.Both, true)]
+    [InlineData(true, InteractionMode.Both, true)]
+    [InlineData(false, InteractionMode.LongPressOnly, false)]
+    [InlineData(true, InteractionMode.ButtonOnly, true)]
+    public void ThreeDotButtons_FollowTheInteractionModeNotTheSimpleView(bool simpleView, InteractionMode mode, bool shown)
     {
-        var appearance = DashboardAppearance.Resolve(new AppSettings(SimpleView: simpleView), SystemAccessibilityState.Default);
+        var appearance = DashboardAppearance.Resolve(new AppSettings(SimpleView: simpleView, InteractionMode: mode), SystemAccessibilityState.Default);
 
         Assert.Equal(shown, appearance.ShowMoreButtons);
     }
 
     [Fact]
-    public void ThreeDotButtons_FollowTheSimpleViewLive()
+    public void ThreeDotButtons_FollowTheInteractionModeLive()
     {
         var settings = new FakeSettingsService();
         var appearance = new DashboardAppearanceViewModel(settings, new FakeSystemAccessibilityService(), new InlineUiDispatcher());
         appearance.Activate();
-        Assert.True(appearance.ShowMoreButtons);
+        Assert.Equal(InteractionMode.Both, appearance.InteractionMode);
 
-        settings.Save(settings.Current with { SimpleView = true });
-        Assert.False(appearance.ShowMoreButtons);
+        settings.Save(settings.Current with { InteractionMode = InteractionMode.LongPressOnly });
+        Assert.Equal(InteractionMode.LongPressOnly, appearance.InteractionMode);
 
-        settings.Save(settings.Current with { SimpleView = false });
-        Assert.True(appearance.ShowMoreButtons);
+        settings.Save(settings.Current with { SimpleView = true, InteractionMode = InteractionMode.ButtonOnly });
+        Assert.Equal(InteractionMode.ButtonOnly, appearance.InteractionMode);
     }
 }

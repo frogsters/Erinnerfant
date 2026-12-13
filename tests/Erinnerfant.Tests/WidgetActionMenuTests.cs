@@ -179,7 +179,8 @@ public class WidgetActionMenuTests
     {
         var elements = Load(file).Descendants().ToList();
 
-        var more = Assert.Single(elements, e => e.Name.LocalName == "MoreActionsButton");
+        // The contact tile has a second, separate button for the button-only mode (issue #76).
+        var more = Assert.Single(elements, e => e.Name.LocalName == "MoreActionsButton" && e.Attribute("IsSeparate") is null);
         Assert.Equal("{Binding ToggleMenuCommand}", (string?)more.Attribute("Command"));
         Assert.Equal("{Binding HasMenu}", (string?)more.Attribute("IsVisible"));
         Assert.Equal("{Binding MoreActionsDescription}", (string?)more.Attribute("Description"));

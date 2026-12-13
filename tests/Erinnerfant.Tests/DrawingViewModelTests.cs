@@ -288,7 +288,8 @@ public sealed class DrawingViewModelTests : IAsyncDisposable
     {
         var vm = CreateViewModel();
         await vm.LoadCommand.ExecuteAsync(null);
-        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
 
         await DrawAndFinishAsync(vm, jitter: 0);
 

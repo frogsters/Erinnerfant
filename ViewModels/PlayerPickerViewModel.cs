@@ -34,6 +34,17 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
     private bool isVisible;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsChoosingPlayer))]
+    private bool isAskingGuestAge;
+
+    [ObservableProperty]
+    private string guestAge = string.Empty;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasGuestAgeError))]
+    private string guestAgeError = string.Empty;
+
+    [ObservableProperty]
     private bool canCancel;
 
     [ObservableProperty]
@@ -113,6 +124,12 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
     /// </summary>
     public int? ChosenLevel => IsLevelSelectorVisible ? SelectedLevel : null;
 
+    /// <summary>Gets a value indicating whether the player tiles are shown, i.e. the guest age is not being asked.</summary>
+    public bool IsChoosingPlayer => !IsAskingGuestAge;
+
+    /// <summary>Gets a value indicating whether the entered guest age is invalid.</summary>
+    public bool HasGuestAgeError => !string.IsNullOrEmpty(GuestAgeError);
+
     /// <summary>Loads the tiles and shows the screen.</summary>
     /// <param name="canCancel">Whether the screen can be closed without a choice, e.g. in the middle of a session.</param>
     /// <param name="offerLevel">Whether the level can be chosen as well; only when a round of a game with levels starts.</param>
@@ -124,6 +141,7 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
         MainUser = choices.MainUser;
         Guest = choices.Guest;
         CanCancel = canCancel && _cancel is not null;
+        IsAskingGuestAge = false;
         IsVisible = true;
     }
 
@@ -143,9 +161,52 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
     [RelayCommand]
     private Task ChooseMainUserAsync() => MainUser is null ? Task.CompletedTask : ChooseAsync(MainUser);
 
-    /// <summary>A guest plays.</summary>
+    /// <summary>A guest plays: asks the guest's age first (issue #85).</summary>
     [RelayCommand]
-    private Task ChooseGuestAsync() => Guest is null ? Task.CompletedTask : ChooseAsync(Guest);
+    private void ChooseGuest()
+    {
+        if (Guest is null)
+        {
+            return;
+        }
+
+        GuestAge = string.Empty;
+        GuestAgeError = string.Empty;
+        IsAskingGuestAge = true;
+    }
+
+    /// <summary>Starts the guest's game with the entered age.</summary>
+    [RelayCommand]
+    private Task ConfirmGuestAgeAsync()
+    {
+        if (!IsAskingGuestAge || Guest is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        if (!int.TryParse(GuestAge.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out var age)
+            || age is < PlayerAge.MinimumAge or > PlayerAge.MaximumAge)
+        {
+            GuestAgeError = AppResources.PlayerGuestAgeInvalid;
+            return Task.CompletedTask;
+        }
+
+        IsAskingGuestAge = false;
+        return ChooseAsync(Guest with { AgeYears = age });
+    }
+
+    /// <summary>Starts the guest's game without an age; the age stays unknown.</summary>
+    [RelayCommand]
+    private Task SkipGuestAgeAsync()
+    {
+        if (!IsAskingGuestAge || Guest is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        IsAskingGuestAge = false;
+        return ChooseAsync(Guest);
+    }
 
     /// <summary>Closes the screen without a change.</summary>
     [RelayCommand]

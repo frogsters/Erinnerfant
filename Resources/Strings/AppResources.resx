@@ -4313,4 +4313,19 @@
   <data name="SetupBirthYearRequired" xml:space="preserve">
     <value>Bitte das Geburtsjahr vierstellig eingeben, z. B. 1948.</value>
   </data>
+  <data name="PlayerGuestAgeQuestion" xml:space="preserve">
+    <value>Wie alt ist der Gast?</value>
+  </data>
+  <data name="PlayerGuestAgePlaceholder" xml:space="preserve">
+    <value>Alter in Jahren</value>
+  </data>
+  <data name="PlayerGuestAgeConfirm" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="PlayerGuestAgeSkip" xml:space="preserve">
+    <value>Ohne Altersangabe spielen</value>
+  </data>
+  <data name="PlayerGuestAgeInvalid" xml:space="preserve">
+    <value>Bitte ein Alter zwischen 5 und 120 eingeben.</value>
+  </data>
 </root>

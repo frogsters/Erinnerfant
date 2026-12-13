@@ -158,7 +158,8 @@ public sealed class FindHugoViewModelTests : IAsyncDisposable
     {
         var vm = CreateViewModel();
         await vm.LoadCommand.ExecuteAsync(null);
-        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
 
         _time.Advance(TimeSpan.FromSeconds(10));
         await StartAndFinishAsync(vm);

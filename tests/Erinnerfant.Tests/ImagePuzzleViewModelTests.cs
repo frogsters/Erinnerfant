@@ -141,7 +141,8 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
     {
         var vm = CreateViewModel();
         await vm.LoadCommand.ExecuteAsync(null);
-        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
         vm.StartCommand.Execute(null);
 
         _time.Advance(TimeSpan.FromSeconds(40));
@@ -166,7 +167,8 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
         await vm.PlayerBar.SwitchCommand.ExecuteAsync(null);
         Assert.True(vm.PlayerPicker.IsVisible);
         Assert.True(vm.PlayerPicker.CanCancel);
-        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
 
         var abort = Assert.Single(await _db.Scores.GetAbortsAsync(DateTime.MinValue));
         Assert.Equal(GameAbortTrigger.ProfileSwitched, abort.Trigger);
@@ -502,7 +504,8 @@ public sealed class ImagePuzzleViewModelTests : IAsyncDisposable
         await vm.LoadCommand.ExecuteAsync(null);
         vm.PlayerPicker.IncreaseLevelCommand.Execute(null);
 
-        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
 
         Assert.Equal("Stufe 2", vm.LevelText);
         Assert.Equal("Gast", vm.PlayerBar.Name);

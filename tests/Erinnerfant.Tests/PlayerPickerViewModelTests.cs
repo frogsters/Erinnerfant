@@ -74,7 +74,8 @@ public sealed class PlayerPickerViewModelTests
         picker.DecreaseLevelCommand.Execute(null);
         picker.DecreaseLevelCommand.Execute(null);
 
-        await picker.ChooseGuestCommand.ExecuteAsync(null);
+        picker.ChooseGuestCommand.Execute(null);
+        await picker.SkipGuestAgeCommand.ExecuteAsync(null);
 
         Assert.Equal([Guest], _chosen);
         Assert.Equal(PlayerKind.Guest, _players.Current?.Kind);
@@ -94,7 +95,8 @@ public sealed class PlayerPickerViewModelTests
         Assert.True(picker.CanCancel);
         Assert.False(picker.IsLevelSelectorVisible);
         Assert.Null(picker.ChosenLevel);
-        await picker.ChooseGuestCommand.ExecuteAsync(null);
+        picker.ChooseGuestCommand.Execute(null);
+        await picker.SkipGuestAgeCommand.ExecuteAsync(null);
         Assert.Equal([Guest], _chosen);
         Assert.Null(picker.ChosenLevel);
     }

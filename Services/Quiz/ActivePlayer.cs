@@ -11,6 +11,12 @@ namespace Erinnerfant.Services.Quiz;
 /// <param name="PhotoPath">The path of the player's photo, or <c>null</c> to show the initials.</param>
 public sealed record ActivePlayer(PlayerKind Kind, string DisplayName, string? PhotoPath)
 {
+    /// <summary>
+    /// Gets the age in years (issue #85): from the year of birth for the main user, as asked for a guest; <c>null</c>
+    /// when unknown.
+    /// </summary>
+    public int? AgeYears { get; init; }
+
     /// <summary>Gets a value indicating whether the main user plays.</summary>
     public bool IsMainUser => Kind == PlayerKind.MainUser;
 

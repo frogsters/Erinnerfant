@@ -53,7 +53,15 @@ public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
         var vm = CreateViewModel(audio, images);
         vm.Initialize(level);
         await vm.LoadCommand.ExecuteAsync(null);
-        await (mainUser ? vm.PlayerPicker.ChooseMainUserCommand : vm.PlayerPicker.ChooseGuestCommand).ExecuteAsync(null);
+        if (mainUser)
+        {
+            await vm.PlayerPicker.ChooseMainUserCommand.ExecuteAsync(null);
+        }
+        else
+        {
+            vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+            await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
+        }
         Assert.True(vm.IsBriefing);
         await vm.StartCommand.ExecuteAsync(null);
         await vm.ContinueCommand.ExecuteAsync(null);
@@ -108,7 +116,8 @@ public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
         var vm = CreateViewModel();
         vm.Initialize(1);
         await vm.LoadCommand.ExecuteAsync(null);
-        await vm.PlayerPicker.ChooseGuestCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
         Assert.True(vm.IsBriefing);
 
         await vm.LeaveCommand.ExecuteAsync(null);

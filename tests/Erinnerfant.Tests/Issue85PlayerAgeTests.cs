@@ -1,6 +1,7 @@
 using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
 using Erinnerfant.Services.Quiz;
+using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
@@ -42,6 +43,27 @@ public sealed class Issue85PlayerAgeTests : IAsyncLifetime
         await Engine(new PlayerAgeProvider(_db.People, _time)).RecordRoundAsync(Round());
 
         Assert.Null(Assert.Single(await _db.Scores.GetScoresAsync(DateTime.MinValue)).PlayerAgeYears);
+    }
+
+    [Fact]
+    public async Task AGuest_IsAskedForTheAgeBeforePlaying()
+    {
+        ActivePlayer? chosen = null;
+        var picker = new PlayerPickerViewModel(new PlayerService(_db.People, NullLogger<PlayerService>.Instance), p => { chosen = p; return Task.CompletedTask; });
+        await picker.ShowAsync(canCancel: false);
+
+        picker.ChooseGuestCommand.Execute(null);
+        Assert.True(picker.IsAskingGuestAge);
+        Assert.Null(chosen);
+
+        picker.GuestAge = "200";
+        await picker.ConfirmGuestAgeCommand.ExecuteAsync(null);
+        Assert.True(picker.HasGuestAgeError);
+
+        picker.GuestAge = "72";
+        await picker.ConfirmGuestAgeCommand.ExecuteAsync(null);
+        Assert.Equal(72, chosen!.AgeYears);
+        Assert.Equal(PlayerKind.Guest, chosen.Kind);
     }
 
     private ScoringEngine Engine(IPlayerAgeProvider ages) => new(

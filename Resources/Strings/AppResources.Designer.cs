@@ -12871,5 +12871,50 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+            /// <summary>
+        ///   Looks up a localized string similar to Wie alt ist der Gast?.
+        /// </summary>
+        public static string PlayerGuestAgeQuestion {
+            get {
+                return ResourceManager.GetString("PlayerGuestAgeQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alter in Jahren.
+        /// </summary>
+        public static string PlayerGuestAgePlaceholder {
+            get {
+                return ResourceManager.GetString("PlayerGuestAgePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weiter.
+        /// </summary>
+        public static string PlayerGuestAgeConfirm {
+            get {
+                return ResourceManager.GetString("PlayerGuestAgeConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Altersangabe spielen.
+        /// </summary>
+        public static string PlayerGuestAgeSkip {
+            get {
+                return ResourceManager.GetString("PlayerGuestAgeSkip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte ein Alter zwischen 5 und 120 eingeben..
+        /// </summary>
+        public static string PlayerGuestAgeInvalid {
+            get {
+                return ResourceManager.GetString("PlayerGuestAgeInvalid", resourceCulture);
+            }
+        }
+        
     }
 }

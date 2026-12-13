@@ -57,7 +57,8 @@
 
             <!-- Two compact player tiles side by side: photo or initials, the name and whether the round counts. -->
             <Grid x:Name="PlayerTiles"
-                  Style="{StaticResource TwoColumnTileGrid}">
+                  Style="{StaticResource TwoColumnTileGrid}"
+                  IsVisible="{Binding IsChoosingPlayer}">
                 <Border Style="{StaticResource CardBorder}"
                         Padding="{DynamicResource SpacingSM}"
                         MinimumHeightRequest="{StaticResource SettingsTileMinHeight}"
@@ -123,6 +124,31 @@
                     </VerticalStackLayout>
                 </Border>
             </Grid>
+
+            <!-- The guest's age (issue #85), asked before a guest plays. -->
+            <VerticalStackLayout x:Name="GuestAgeStep"
+                                 Style="{StaticResource TextGroupLayout}"
+                                 IsVisible="{Binding IsAskingGuestAge}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.PlayerGuestAgeQuestion}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding GuestAge}"
+                           Keyboard="Numeric"
+                           MaxLength="3"
+                           Placeholder="{x:Static strings:AppResources.PlayerGuestAgePlaceholder}"
+                           SemanticProperties.Description="{x:Static strings:AppResources.PlayerGuestAgeQuestion}"
+                           ReturnCommand="{Binding ConfirmGuestAgeCommand}" />
+                </Border>
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding GuestAgeError}"
+                       IsVisible="{Binding HasGuestAgeError}" />
+                <Button Text="{x:Static strings:AppResources.PlayerGuestAgeConfirm}"
+                        Command="{Binding ConfirmGuestAgeCommand}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.PlayerGuestAgeSkip}"
+                        Command="{Binding SkipGuestAgeCommand}" />
+            </VerticalStackLayout>
 
             <Button Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.PlayerSwitchCancelButton}"

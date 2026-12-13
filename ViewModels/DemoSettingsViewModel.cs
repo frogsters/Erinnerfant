@@ -1,8 +1,8 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Erinnerfant.Resources.Strings;
 using Erinnerfant.Models;
+using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Gamification;
 using Erinnerfant.Services.Notifications;

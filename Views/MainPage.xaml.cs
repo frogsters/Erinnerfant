@@ -14,9 +14,6 @@ public partial class MainPage : ContentPage
     /// <summary>Resource key telling item templates whether pictures and gradients are drawn.</summary>
     private const string ShowDecorationsKey = "DashboardShowDecorations";
 
-    /// <summary>Resource key telling item templates whether menus are revealed with a short animation.</summary>
-    private const string AnimationsEnabledKey = "DashboardAnimationsEnabled";
-
     /// <summary>Resource key telling the three-dot buttons whether they are shown (issue #42).</summary>
     private const string ShowMoreButtonsKey = "DashboardShowMoreButtons";
 
@@ -27,6 +24,8 @@ public partial class MainPage : ContentPage
     private const uint HeaderAnimationMilliseconds = 220;
     private const uint NoticeAnimationMilliseconds = 260;
     private const double NoticeSlideOffset = -16;
+    private const uint ActionMenuAnimationMilliseconds = 180;
+    private const double ActionMenuSlideOffset = 24;
 
     private readonly MainViewModel _viewModel;
     private double _expandedHeaderHeight;
@@ -46,6 +45,7 @@ public partial class MainPage : ContentPage
         viewModel.Appearance.PropertyChanged += OnAppearanceChanged;
         viewModel.Header.ModeChanged += OnHeaderModeChanged;
         viewModel.Tamagotchi.PropertyChanged += OnTamagotchiChanged;
+        viewModel.Menus.PropertyChanged += OnMenusChanged;
         HeaderPanel.SizeChanged += OnHeaderSizeChanged;
         NoticeStack.ChildAdded += OnNoticeAdded;
     }
@@ -78,7 +78,14 @@ public partial class MainPage : ContentPage
     /// <inheritdoc />
     protected override bool OnBackButtonPressed()
     {
-        // The back button first closes a list opened in the overlay or the app drawer, as users expect from a pop-up.
+        // The back button first closes the action sheet, a list opened in the overlay or the app drawer, as users expect
+        // from a pop-up.
+        if (_viewModel.Menus.IsOpen)
+        {
+            _viewModel.Menus.CloseCommand.Execute(null);
+            return true;
+        }
+
         if (_viewModel.Lists.IsOverlayOpen)
         {
             _viewModel.Lists.CloseOverlayCommand.Execute(null);
@@ -112,6 +119,30 @@ public partial class MainPage : ContentPage
         }
     }
 
+    private async void OnMenusChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        // The action sheet rises gently from the bottom unless the device or the simple view removes animations.
+        if (e.PropertyName != nameof(WidgetActionMenuViewModel.IsOpen) || !_viewModel.Menus.IsOpen)
+        {
+            return;
+        }
+
+        ActionMenuSheet.AbortAnimation("FadeTo");
+        ActionMenuSheet.AbortAnimation("TranslateTo");
+        if (!_viewModel.Appearance.AnimationsEnabled)
+        {
+            ActionMenuSheet.Opacity = 1;
+            ActionMenuSheet.TranslationY = 0;
+            return;
+        }
+
+        ActionMenuSheet.Opacity = 0;
+        ActionMenuSheet.TranslationY = ActionMenuSlideOffset;
+        await Task.WhenAll(
+            ActionMenuSheet.FadeToAsync(1, ActionMenuAnimationMilliseconds, Easing.CubicOut),
+            ActionMenuSheet.TranslateToAsync(0, 0, ActionMenuAnimationMilliseconds, Easing.CubicOut));
+    }
+
     private void OnContentScrolled(object? sender, ScrolledEventArgs e) => _viewModel.Header.UpdateScroll(e.ScrollY);
 
     private void OnAppearanceChanged(object? sender, PropertyChangedEventArgs e)
@@ -125,7 +156,6 @@ public partial class MainPage : ContentPage
     private void ApplyAppearanceResources()
     {
         Resources[ShowDecorationsKey] = _viewModel.Appearance.ShowDecorations;
-        Resources[AnimationsEnabledKey] = _viewModel.Appearance.AnimationsEnabled;
         Resources[ShowMoreButtonsKey] = _viewModel.Appearance.ShowMoreButtons;
         Resources[ShowContactNamesKey] = _viewModel.Appearance.ShowContactNames;
     }

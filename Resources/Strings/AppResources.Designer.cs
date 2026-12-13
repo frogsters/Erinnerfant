@@ -8391,6 +8391,42 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Abhaken.
+        /// </summary>
+        public static string DashboardListMenuCheckOff {
+            get {
+                return ResourceManager.GetString("DashboardListMenuCheckOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string DashboardActionMenuClose {
+            get {
+                return ResourceManager.GetString("DashboardActionMenuClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktionsmenü schließen.
+        /// </summary>
+        public static string DashboardActionMenuCloseDescription {
+            get {
+                return ResourceManager.GetString("DashboardActionMenuCloseDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktionen für {0}.
+        /// </summary>
+        public static string DashboardActionMenuDescriptionFormat {
+            get {
+                return ResourceManager.GetString("DashboardActionMenuDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Diese Liste hat noch keine Einträge..
         /// </summary>
         public static string DashboardListOverlayEmpty {

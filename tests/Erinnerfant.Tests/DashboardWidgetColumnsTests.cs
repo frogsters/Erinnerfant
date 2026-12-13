@@ -285,7 +285,7 @@ public sealed class DashboardWidgetColumnsTests : IAsyncLifetime
     }
 
     private DashboardListsViewModel CreateLists(FakeSettingsService settings) =>
-        new(_listService, _features, new FakeNavigation(), new FakeDashboardWidgetSettingsService(), settings, new InlineUiDispatcher(), NullLogger<DashboardListsViewModel>.Instance);
+        new(_listService, _features, new FakeNavigation(), new FakeDashboardWidgetSettingsService(), new WidgetActionMenuViewModel(), settings, new InlineUiDispatcher(), NullLogger<DashboardListsViewModel>.Instance);
 
     private async Task<DashboardListsViewModel> CreateListsAsync(int count, FakeSettingsService settings)
     {

@@ -7,7 +7,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// One stacked hint on the start page (issue #29, variant B): the proactive card with only its own arrival time and the
-/// secondary actions in a menu anchored beneath it.
+/// secondary actions in the shared action sheet of the start page (issue #64).
 /// </summary>
 public sealed partial class HeadsUpNoticeViewModel : ActionMenuItemViewModel
 {

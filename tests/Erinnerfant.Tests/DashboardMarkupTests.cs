@@ -184,21 +184,16 @@ public class DashboardMarkupTests
     [Theory]
     [InlineData("ContactsSection")]
     [InlineData("PlacesSection")]
-    public void Sections_OpenTheirMenuAnchoredBeneathTheItem(string section)
+    public void Sections_OpenTheSharedActionSheetInsteadOfAMenuBeneathTheItem(string section)
     {
         var items = Named(XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants(), section).Descendants().ToList();
         var press = Assert.Single(items, e => e.Name.LocalName == "PressBehavior");
         var more = Assert.Single(items, e => (string?)e.Attribute("Command") == "{Binding ToggleMenuCommand}");
-        var menu = Assert.Single(items, e => e.Name.LocalName == "AnchoredMenuPanel");
 
         Assert.Equal("{Binding OpenMenuCommand}", (string?)press.Attribute("LongPressCommand"));
         Assert.Equal("{Binding MoreActionsDescription}", (string?)more.Attribute("Description"));
-        Assert.Equal("{Binding IsMenuOpen}", (string?)menu.Attribute("IsOpen"));
-
-        // The menu follows the tapped item directly in the same item template.
-        var item = press.Parent!.Parent!;
-        Assert.Same(item.Parent, menu.Parent);
-        Assert.Same(menu, item.ElementsAfterSelf().First());
+        Assert.DoesNotContain(items, e => e.Name.LocalName == "AnchoredMenuPanel");
+        Assert.DoesNotContain(items, e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding MenuActions}");
     }
 
     [Fact]
@@ -231,7 +226,7 @@ public class DashboardMarkupTests
 
         Assert.Equal("{Binding HeadsUp.Notices}", (string?)stack.Attribute("BindableLayout.ItemsSource"));
         Assert.Contains(stack.Descendants(), e => (string?)e.Attribute("Text") == "{Binding ArrivalText}");
-        Assert.Contains(stack.Descendants(), e => e.Name.LocalName == "AnchoredMenuPanel");
+        Assert.DoesNotContain(stack.Descendants(), e => e.Name.LocalName == "AnchoredMenuPanel");
         Assert.InRange(elements.IndexOf(stack), 0, greeting - 1);
     }
 

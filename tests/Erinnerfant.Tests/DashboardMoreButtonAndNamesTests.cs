@@ -86,6 +86,7 @@ public sealed class DashboardMoreButtonAndNamesTests
     [InlineData("Views/MainPage.xaml", 2)]
     [InlineData("Controls/ContactWidgetTile.xaml", 1)]
     [InlineData("Controls/PlaceWidgetTile.xaml", 1)]
+    [InlineData("Controls/ListWidgetTile.xaml", 1)]
     [InlineData("Controls/InteractiveWidgetCard.xaml", 1)]
     public void Contacts_Places_AndTodayShareTheSameThreeDotButton(string file, int expected)
     {

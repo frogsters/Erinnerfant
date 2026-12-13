@@ -315,11 +315,11 @@ public sealed class DashboardReloadStabilityTests
         var list = new List { Id = Guid.NewGuid(), Title = "Einkauf", Type = ListType.Shopping };
         ListDetails Details(params string[] open) => new(list, open.Select((t, i) => new ListItem { Id = Guid.NewGuid(), ListId = list.Id, Text = t, SortOrder = i }).ToList());
 
-        var shown = new DashboardListWidgetViewModel(Details("Milch", "Brot"), _ => Task.CompletedTask);
+        var shown = new DashboardListWidgetViewModel(Details("Milch", "Brot"), _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel());
 
-        Assert.True(shown.ShowsSameAs(new DashboardListWidgetViewModel(Details("Milch", "Brot"), _ => Task.CompletedTask)));
-        Assert.False(shown.ShowsSameAs(new DashboardListWidgetViewModel(Details("Milch", "Butter"), _ => Task.CompletedTask)));
-        Assert.False(shown.ShowsSameAs(new DashboardListWidgetViewModel(Details("Milch", "Brot", "Eier"), _ => Task.CompletedTask)));
+        Assert.True(shown.ShowsSameAs(new DashboardListWidgetViewModel(Details("Milch", "Brot"), _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel())));
+        Assert.False(shown.ShowsSameAs(new DashboardListWidgetViewModel(Details("Milch", "Butter"), _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel())));
+        Assert.False(shown.ShowsSameAs(new DashboardListWidgetViewModel(Details("Milch", "Brot", "Eier"), _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel())));
     }
 
     // Hints

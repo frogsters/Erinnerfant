@@ -866,34 +866,41 @@
         <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
     </Style>
 
-    <Style x:Key="AnchoredMenuBorder" TargetType="Border">
-        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+    <!-- The action sheet of the start page (issue #64): one generous card over the full width, never bound to a tile column. -->
+    <Style x:Key="ActionMenuSheetBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="VerticalOptions" Value="End" />
+        <Setter Property="Margin" Value="{DynamicResource SpacingM}" />
+        <Setter Property="Padding" Value="{DynamicResource SpacingM}" />
+    </Style>
+
+    <!-- One action of the sheet: icon and caption on a single full-width line, at least 56 dp high. -->
+    <Style x:Key="ActionMenuItemBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
         <Setter Property="StrokeThickness" Value="1" />
         <Setter Property="StrokeShape" Value="RoundRectangle 14" />
-        <Setter Property="Padding" Value="8,4" />
-        <Setter Property="Margin" Value="0,6,0,0" />
-        <Setter Property="Shadow">
-            <Shadow Brush="#000000" Opacity="0.14" Radius="14" Offset="0,4" />
-        </Setter>
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
     </Style>
 
-    <!-- One entry of an anchored context menu: icon and caption, a full-width touch target. -->
-    <DataTemplate x:Key="MenuActionTemplate" x:DataType="vm:MenuActionViewModel">
-        <Grid ColumnDefinitions="Auto,*"
-              ColumnSpacing="{DynamicResource SpacingSM}"
-              Padding="8,0"
-              MinimumHeightRequest="{StaticResource ButtonMinHeight}"
-              SemanticProperties.Description="{Binding Title}">
-            <Grid.GestureRecognizers>
+    <DataTemplate x:Key="ActionMenuItemTemplate" x:DataType="vm:MenuActionViewModel">
+        <Border Style="{StaticResource ActionMenuItemBorder}"
+                SemanticProperties.Description="{Binding Title}">
+            <Border.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding Command}" />
-            </Grid.GestureRecognizers>
-            <Label Style="{StaticResource IconLabel}"
-                   Text="{Binding Glyph}" />
-            <Label Grid.Column="1"
-                   VerticalOptions="Center"
-                   Text="{Binding Title}" />
-        </Grid>
+            </Border.GestureRecognizers>
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="{DynamicResource SpacingSM}">
+                <Label Style="{StaticResource IconLabel}"
+                       VerticalOptions="Center"
+                       Text="{Binding Glyph}" />
+                <Label Grid.Column="1"
+                       VerticalOptions="Center"
+                       Text="{Binding Title}"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation" />
+            </Grid>
+        </Border>
     </DataTemplate>
 
 </ResourceDictionary>

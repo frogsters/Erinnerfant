@@ -2819,6 +2819,18 @@
   <data name="DashboardListOverlayOpenFull" xml:space="preserve">
     <value>Ganze Liste öffnen</value>
   </data>
+  <data name="DashboardListMenuCheckOff" xml:space="preserve">
+    <value>Abhaken</value>
+  </data>
+  <data name="DashboardActionMenuClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="DashboardActionMenuCloseDescription" xml:space="preserve">
+    <value>Aktionsmenü schließen</value>
+  </data>
+  <data name="DashboardActionMenuDescriptionFormat" xml:space="preserve">
+    <value>Aktionen für {0}</value>
+  </data>
   <data name="DashboardListOverlayEmpty" xml:space="preserve">
     <value>Diese Liste hat noch keine Einträge.</value>
   </data>

@@ -1,15 +1,17 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
+using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// One open list on the start page (issue #11): type, name, a preview of the first open entries and how many are
-/// still open. Long lists such as a packing list stay compact; a tap opens the whole list in an overlay.
+/// still open. Long lists such as a packing list stay compact; a tap opens the whole list in an overlay. The three-dot
+/// button or a long press opens the shared action sheet with "Abhaken" and "Ganze Liste öffnen" (issue #64).
 /// </summary>
-public sealed partial class DashboardListWidgetViewModel
+public sealed partial class DashboardListWidgetViewModel : ActionMenuItemViewModel
 {
     /// <summary>Most open entries previewed on the widget.</summary>
     public const int MaxPreviewItems = 2;
@@ -25,9 +27,18 @@ public sealed partial class DashboardListWidgetViewModel
     /// Initializes a new instance of the <see cref="DashboardListWidgetViewModel"/> class.
     /// </summary>
     /// <param name="details">The list with its entries.</param>
-    /// <param name="open">Called with the list id when the widget is tapped.</param>
-    public DashboardListWidgetViewModel(ListDetails details, Func<Guid, Task> open)
+    /// <param name="open">Called with the list id when the widget is tapped; opens the list in the overlay.</param>
+    /// <param name="openFullList">Called with the list id to open the full list page.</param>
+    /// <param name="coordinator">Shows the action sheet of the start page.</param>
+    public DashboardListWidgetViewModel(
+        ListDetails details,
+        Func<Guid, Task> open,
+        Func<Guid, Task> openFullList,
+        WidgetActionMenuViewModel coordinator)
+        : base(coordinator)
     {
+        ArgumentNullException.ThrowIfNull(open);
+        ArgumentNullException.ThrowIfNull(openFullList);
         ArgumentNullException.ThrowIfNull(details);
         Id = details.List.Id;
         Title = details.List.Title;
@@ -46,6 +57,12 @@ public sealed partial class DashboardListWidgetViewModel
             ? AppResources.DashboardListEmptyItems
             : string.Format(CultureInfo.CurrentCulture, AppResources.DashboardListOpenCountFormat, OpenCount);
         _open = open;
+        var id = Id;
+        SetMenuActions(
+        [
+            (AppResources.DashboardListMenuCheckOff, Icons.CheckCircle, () => open(id)),
+            (AppResources.DashboardListOverlayOpenFull, Icons.Lists, () => openFullList(id))
+        ]);
     }
 
     /// <summary>Gets the list id.</summary>
@@ -81,8 +98,14 @@ public sealed partial class DashboardListWidgetViewModel
     /// <summary>Gets a value indicating whether <see cref="RemainingText"/> is shown.</summary>
     public bool HasRemaining => RemainingText.Length > 0;
 
+    /// <inheritdoc />
+    public override string MenuTitle => Title;
+
+    /// <inheritdoc />
+    public override string MenuSubtitle => SummaryText;
+
     /// <summary>Gets the text announced by screen readers.</summary>
-    public string AccessibleName => $"{Title}, {TypeName}, {OpenCountText}";
+    public override string AccessibleName => $"{Title}, {TypeName}, {OpenCountText}";
 
     /// <summary>Shortens <paramref name="text"/> to <see cref="MaxPreviewLength"/> characters and ends it with an ellipsis when it is cut or more entries follow.</summary>
     public static string Shorten(string text, bool moreFollow)

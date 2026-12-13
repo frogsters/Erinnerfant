@@ -10,17 +10,19 @@
 
     <!--
         Open list widget of the start page (issue #11), used by the list and the grid layout: type and name, the first
-        open entries ending with an ellipsis and how many more are open; a tap opens the list in the overlay.
+        open entries ending with an ellipsis and how many more are open; a tap opens the list in the overlay, the three-dot
+        button (or a long press) opens the action sheet of the start page (issue #64).
     -->
     <ContentView.Content>
             <Border Style="{StaticResource DashboardTileBorder}"
                     SemanticProperties.Description="{Binding AccessibleName}"
                     SemanticProperties.Hint="{x:Static strings:AppResources.DashboardListHint}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer Command="{Binding OpenCommand}" />
-                </Border.GestureRecognizers>
+                <Border.Behaviors>
+                    <controls:PressBehavior Command="{Binding OpenCommand}"
+                                            LongPressCommand="{Binding OpenMenuCommand}" />
+                </Border.Behaviors>
                 <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
-                    <Grid ColumnDefinitions="Auto,*"
+                    <Grid ColumnDefinitions="Auto,*,Auto"
                           ColumnSpacing="{DynamicResource SpacingSM}">
                         <Label Style="{StaticResource IconLabel}"
                                Text="{Binding Glyph}" />
@@ -35,6 +37,11 @@
                                    MaxLines="1"
                                    LineBreakMode="TailTruncation" />
                         </VerticalStackLayout>
+                        <controls:MoreActionsButton Grid.Column="2"
+                                                    VerticalOptions="Start"
+                                                    Command="{Binding ToggleMenuCommand}"
+                                                    IsVisible="{Binding HasMenu}"
+                                                    Description="{Binding MoreActionsDescription}" />
                     </Grid>
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding PreviewItems}"
                                          IsVisible="{Binding HasPreview}">

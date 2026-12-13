@@ -8,9 +8,8 @@
              x:Class="Erinnerfant.Controls.PlaceWidgetTile"
              x:DataType="vm:PlaceTileViewModel">
 
-    <!-- Compact place widget of the grid layout (issue #29): symbol, name and address; a tap shows the place on the map. -->
+    <!-- Compact place widget of the grid layout (issue #29): symbol, name and address; a tap shows the place on the map, the three-dot button (or a long press) opens the action sheet of the start page (issue #64). -->
     <ContentView.Content>
-        <VerticalStackLayout Spacing="0">
             <Border Style="{StaticResource DashboardTileBorder}"
                     SemanticProperties.Description="{Binding AccessibleName}"
                     SemanticProperties.Hint="{x:Static strings:AppResources.DashboardPlaceHint}">
@@ -62,12 +61,5 @@
                            IsVisible="{Binding HasDetail}" />
                 </Grid>
             </Border>
-            <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
-                                        IsOpen="{Binding IsMenuOpen}"
-                                        IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
-                <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
-                                     BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
-            </controls:AnchoredMenuPanel>
-        </VerticalStackLayout>
     </ContentView.Content>
 </ContentView>

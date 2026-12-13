@@ -2,7 +2,7 @@ using Erinnerfant.ViewModels;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>The context menus anchored beneath start page items (issue #29).</summary>
+/// <summary>Opening, toggling and closing the menus of start page items (issues #29, #64).</summary>
 public class ActionMenuTests
 {
     private readonly WidgetActionMenuViewModel _coordinator = new();

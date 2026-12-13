@@ -5,7 +5,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// One contact widget on the start page (issue #29): a round photo or initials, the name, the group and the last call, on the page
-/// background without a surrounding box. A tap calls, the three-dot button or a long press opens the menu beneath it.
+/// background without a surrounding box. A tap calls, the three-dot button or a long press opens the shared action sheet (issue #64).
 /// </summary>
 public sealed partial class ContactAvatarViewModel : ActionMenuItemViewModel
 {
@@ -67,6 +67,12 @@ public sealed partial class ContactAvatarViewModel : ActionMenuItemViewModel
 
     /// <summary>Gets a value indicating whether the last call is shown.</summary>
     public bool HasLastCall => LastCallText.Length > 0;
+
+    /// <inheritdoc />
+    public override string MenuTitle => Name;
+
+    /// <inheritdoc />
+    public override string MenuSubtitle => RoleText;
 
     /// <inheritdoc />
     public override string AccessibleName => string.Join(", ", new[] { Name, RoleText, LastCallText }.Where(t => t.Length > 0));

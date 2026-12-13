@@ -6,8 +6,8 @@ using Erinnerfant.Resources.Strings;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Base of start page items with secondary actions (issue #29): the three-dot button or a long press opens a menu
-/// anchored directly beneath the item, never a sheet at the bottom of the screen.
+/// Base of start page items with secondary actions (issues #29, #64): the visible three-dot button, or a long press as a
+/// silent alias, opens the shared full-width action sheet of the start page (<see cref="WidgetActionMenuViewModel"/>).
 /// </summary>
 public abstract partial class ActionMenuItemViewModel : ObservableObject
 {
@@ -28,6 +28,12 @@ public abstract partial class ActionMenuItemViewModel : ObservableObject
 
     /// <summary>Gets the name read by screen readers, e.g. the contact's name.</summary>
     public abstract string AccessibleName { get; }
+
+    /// <summary>Gets the title of the action sheet; the accessible name unless an item has a shorter one.</summary>
+    public virtual string MenuTitle => AccessibleName;
+
+    /// <summary>Gets the line shown beneath the name in the action sheet, e.g. the address of a place; empty by default.</summary>
+    public virtual string MenuSubtitle => string.Empty;
 
     /// <summary>Gets the actions of the menu.</summary>
     public IReadOnlyList<MenuActionViewModel> MenuActions => _menuActions;
@@ -93,5 +99,9 @@ public abstract partial class ActionMenuItemViewModel : ObservableObject
             .ToList();
         OnPropertyChanged(nameof(MenuActions));
         OnPropertyChanged(nameof(HasMenu));
+        if (IsMenuOpen && !HasMenu)
+        {
+            CloseMenu();
+        }
     }
 }

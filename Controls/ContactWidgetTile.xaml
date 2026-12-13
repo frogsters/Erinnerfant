@@ -15,11 +15,11 @@
     <!--
         Compact contact of the grid layout: a round photo or initials avatar directly on the page background with the
         centered name beneath, cut with an ellipsis at the column width (left out at the text sizes "Groß" and "Sehr groß",
-        screen readers still read it); a tap calls, a long press or the three-dot button opens the menu. Avatar and badge
+        screen readers still read it); a tap calls, the three-dot button (or a long press) opens the action sheet of the start page,
+        never a menu inside the narrow column (issues #63, #64). Avatar and badge
         shrink in the narrow columns of four or five contacts per row (see ContactTileMetrics).
     -->
     <ContentView.Content>
-        <VerticalStackLayout Spacing="0">
             <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
                                  Padding="0,4"
                                  SemanticProperties.Description="{Binding AccessibleName}"
@@ -64,12 +64,5 @@
                        MaxLines="2"
                        LineBreakMode="TailTruncation" />
             </VerticalStackLayout>
-            <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
-                                        IsOpen="{Binding IsMenuOpen}"
-                                        IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
-                <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
-                                     BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
-            </controls:AnchoredMenuPanel>
-        </VerticalStackLayout>
     </ContentView.Content>
 </ContentView>

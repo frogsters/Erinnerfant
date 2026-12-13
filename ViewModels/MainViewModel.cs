@@ -135,6 +135,9 @@ public partial class MainViewModel : ViewModelBase
         UpdateTamagotchiLayout();
     }
 
+    /// <summary>Gets the one action sheet of the start page, shared by hints, contacts, places and lists (issue #64).</summary>
+    public WidgetActionMenuViewModel Menus => _menus;
+
     /// <summary>Gets the location tracking indicator, shown while positions are recorded.</summary>
     public TrackingIndicatorViewModel TrackingIndicator { get; }
 

@@ -397,12 +397,6 @@
                                     <Label Margin="4,0"
                                            Text="{Binding DetailText}"
                                            IsVisible="{Binding IsDetailVisible}" />
-                                    <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
-                                                                IsOpen="{Binding IsMenuOpen}"
-                                                                IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
-                                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
-                                                             BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
-                                    </controls:AnchoredMenuPanel>
                                 </VerticalStackLayout>
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
@@ -504,12 +498,6 @@
                                                                         IsVisible="{Binding HasMenu}"
                                                                         Description="{Binding MoreActionsDescription}" />
                                         </Grid>
-                                        <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
-                                                                    IsOpen="{Binding IsMenuOpen}"
-                                                                    IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
-                                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
-                                                                 BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
-                                        </controls:AnchoredMenuPanel>
                                     </VerticalStackLayout>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
@@ -590,12 +578,6 @@
                                                                             Description="{Binding MoreActionsDescription}" />
                                             </Grid>
                                         </Border>
-                                        <controls:AnchoredMenuPanel Style="{StaticResource AnchoredMenuBorder}"
-                                                                    IsOpen="{Binding IsMenuOpen}"
-                                                                    IsAnimated="{DynamicResource DashboardAnimationsEnabled}">
-                                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuActions}"
-                                                                 BindableLayout.ItemTemplate="{StaticResource MenuActionTemplate}" />
-                                        </controls:AnchoredMenuPanel>
                                     </VerticalStackLayout>
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
@@ -902,6 +884,51 @@
                                          BindableLayout.ItemTemplate="{StaticResource AppRowTemplate}" />
                 </VerticalStackLayout>
             </ScrollView>
+        </Grid>
+
+        <!--
+            The one action menu of the start page (issues #64, #63): the three-dot button or a long press on a hint, contact,
+            place or list opens this sheet over the full width, so a narrow grid column never squeezes it. A dimmed backdrop,
+            the item's name as title, one large button per action and "Schließen"; a tap on the backdrop or the back button
+            close it too.
+        -->
+        <Grid x:Name="ActionMenuOverlay"
+              Grid.RowSpan="2"
+              IsVisible="{Binding Menus.IsOpen}"
+              BackgroundColor="{StaticResource OverlayScrim}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding Menus.CloseCommand}" />
+            </Grid.GestureRecognizers>
+            <Border x:Name="ActionMenuSheet"
+                    Style="{StaticResource ActionMenuSheetBorder}"
+                    SemanticProperties.Description="{Binding Menus.Title}">
+                <Border.GestureRecognizers>
+                    <!-- Taps on the sheet itself never close it. -->
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+                    <VerticalStackLayout>
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{Binding Menus.Title}"
+                               MaxLines="2"
+                               LineBreakMode="TailTruncation" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding Menus.Subtitle}"
+                               IsVisible="{Binding Menus.HasSubtitle}"
+                               MaxLines="2"
+                               LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout x:Name="ActionMenuItems"
+                                         Spacing="{DynamicResource SpacingSM}"
+                                         BindableLayout.ItemsSource="{Binding Menus.Actions}"
+                                         BindableLayout.ItemTemplate="{StaticResource ActionMenuItemTemplate}" />
+                    <Button x:Name="ActionMenuCloseButton"
+                            Text="{x:Static strings:AppResources.DashboardActionMenuClose}"
+                            Command="{Binding Menus.CloseCommand}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DashboardActionMenuCloseDescription}" />
+                </VerticalStackLayout>
+            </Border>
         </Grid>
     </Grid>
 </ContentPage>

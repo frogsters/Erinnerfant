@@ -250,7 +250,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     {
         var details = Details("Urlaub", ListType.Packing, Enumerable.Range(1, 20).Select(i => ($"Teil {i}", i == 1)).ToArray());
 
-        var widget = new DashboardListWidgetViewModel(details, _ => Task.CompletedTask);
+        var widget = new DashboardListWidgetViewModel(details, _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel());
 
         Assert.Equal(["Teil 2", "Teil 3…"], widget.PreviewItems);
         Assert.Equal("+ 17 weitere offen", widget.RemainingText);
@@ -261,7 +261,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     [Fact]
     public void ListWidget_WithFewEntries_ShowsThemWithoutEllipsisOrRemainingCount()
     {
-        var widget = new DashboardListWidgetViewModel(Details("Einkauf", ListType.Shopping, ("Milch", false), ("Brot", false)), _ => Task.CompletedTask);
+        var widget = new DashboardListWidgetViewModel(Details("Einkauf", ListType.Shopping, ("Milch", false), ("Brot", false)), _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel());
 
         Assert.Equal(["Milch", "Brot"], widget.PreviewItems);
         Assert.False(widget.HasRemaining);
@@ -280,7 +280,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     [Fact]
     public void ListWidget_WithoutEntries_SaysItIsEmpty()
     {
-        var widget = new DashboardListWidgetViewModel(Details("Neu", ListType.Other), _ => Task.CompletedTask);
+        var widget = new DashboardListWidgetViewModel(Details("Neu", ListType.Other), _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel());
 
         Assert.False(widget.HasPreview);
         Assert.Equal("Sonstiges · Noch leer", widget.SummaryText);
@@ -755,7 +755,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     private DashboardListsViewModel CreateLists(FakeDashboardWidgetSettingsService widgets) =>
-        new(_listService, _features, _navigation, widgets, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardListsViewModel>.Instance);
+        new(_listService, _features, _navigation, widgets, _menus, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardListsViewModel>.Instance);
 
     private static SocialContact Contact(
         string name,

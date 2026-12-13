@@ -6,7 +6,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// One place tile on the start page (issue #29) with a subtle picture, e.g. a house or a pharmacy cross.
-/// A tap shows the place on the map, the three-dot button or a long press opens the menu beneath it.
+/// A tap shows the place on the map, the three-dot button or a long press opens the shared action sheet (issue #64).
 /// </summary>
 public sealed partial class PlaceTileViewModel : ActionMenuItemViewModel
 {
@@ -58,6 +58,9 @@ public sealed partial class PlaceTileViewModel : ActionMenuItemViewModel
 
     /// <inheritdoc />
     public override string AccessibleName => Name;
+
+    /// <inheritdoc />
+    public override string MenuSubtitle => Detail;
 
     /// <summary>
     /// Gets a value indicating whether <paramref name="other"/> shows the same on the start page: the same place, name,

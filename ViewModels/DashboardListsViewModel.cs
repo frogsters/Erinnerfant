@@ -23,6 +23,7 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
     private readonly IDashboardWidgetSettingsService _widgets;
+    private readonly WidgetActionMenuViewModel _menus;
 
     [ObservableProperty]
     private bool hasNoOpenLists;
@@ -49,6 +50,7 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         IFeatureFlagService features,
         INavigationService navigation,
         IDashboardWidgetSettingsService widgets,
+        WidgetActionMenuViewModel menus,
         ISettingsService settings,
         IUiDispatcher dispatcher,
         ILogger<DashboardListsViewModel> logger)
@@ -58,6 +60,7 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         _features = features;
         _navigation = navigation;
         _widgets = widgets;
+        _menus = menus;
     }
 
     /// <summary>Gets the open lists shown.</summary>
@@ -100,7 +103,7 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
             var details = await _lists.GetListAsync(summary.List.Id);
             if (details is not null)
             {
-                candidates.Add(new DashboardListWidgetViewModel(details, OpenOverlayAsync));
+                candidates.Add(CreateWidget(details));
             }
         }
 
@@ -147,8 +150,16 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
         }
 
         DismissOverlay();
-        await _navigation.PushAsync(Routes.ListDetail, ListNavigation.CreateDetailParameters(listId));
+        await PushListDetailAsync(listId);
     });
+
+    private DashboardListWidgetViewModel CreateWidget(ListDetails details) =>
+        new(details, OpenOverlayAsync, OpenFullListPageAsync, _menus);
+
+    private Task OpenFullListPageAsync(Guid listId) => RunSafeAsync(() => PushListDetailAsync(listId));
+
+    private Task PushListDetailAsync(Guid listId) =>
+        _navigation.PushAsync(Routes.ListDetail, ListNavigation.CreateDetailParameters(listId));
 
     /// <summary>
     /// Adds <see cref="NewItemText"/> to the list shown in the overlay. Decision: entries can be jotted down right in
@@ -220,7 +231,7 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
             return;
         }
 
-        var fresh = new DashboardListWidgetViewModel(details, OpenOverlayAsync);
+        var fresh = CreateWidget(details);
         if (Lists[index].ShowsSameAs(fresh))
         {
             return;

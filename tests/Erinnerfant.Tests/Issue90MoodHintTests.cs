@@ -64,7 +64,7 @@ public sealed class Issue90MoodHintTests : IAsyncLifetime
     public async Task AHappyElephant_GetsNoCard()
     {
         _tamagotchi.Status = Status(new TamagotchiActivity(2, 2, 2, 20), 2, allowGrumpy: true);
-        Assert.Equal(TamagotchiMood.Happy, _tamagotchi.Status.Mood);
+        Assert.True(_tamagotchi.Status.Mood.IsCheerful());
 
         await _worker.RunAsync();
 

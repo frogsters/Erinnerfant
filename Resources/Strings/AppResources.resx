@@ -2072,6 +2072,9 @@
   <data name="KioskHomeIsNotDefault" xml:space="preserve">
     <value>Erinnerfant ist noch nicht der Standard-Startbildschirm.</value>
   </data>
+  <data name="TamagotchiMoodOverjoyed" xml:space="preserve">
+    <value>Überglücklich</value>
+  </data>
   <data name="TamagotchiMoodHappy" xml:space="preserve">
     <value>Glücklich</value>
   </data>
@@ -2081,6 +2084,9 @@
   <data name="TamagotchiMoodAngry" xml:space="preserve">
     <value>Sauer</value>
   </data>
+  <data name="TamagotchiStatusOverjoyed" xml:space="preserve">
+    <value>Der Erinnerfant ist überglücklich und strahlt vor Freude.</value>
+  </data>
   <data name="TamagotchiStatusHappy" xml:space="preserve">
     <value>Der Erinnerfant ist satt und tänzelt vor Freude.</value>
   </data>
@@ -2089,6 +2095,9 @@
   </data>
   <data name="TamagotchiStatusAngry" xml:space="preserve">
     <value>Der Erinnerfant grummelt – er hat schon länger nichts zu futtern bekommen.</value>
+  </data>
+  <data name="TamagotchiEncouragementOverjoyed" xml:space="preserve">
+    <value>Wunderbar! So viel gemeinsames Erleben macht ihn überglücklich.</value>
   </data>
   <data name="TamagotchiEncouragementHappy" xml:space="preserve">
     <value>Weiter so! Jedes Telefonat, jeder Weg und jedes Spiel macht ihm Freude.</value>

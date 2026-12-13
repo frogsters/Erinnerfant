@@ -10,5 +10,5 @@ public static class TamagotchiLandscape
 {
     /// <summary>Gets the landscape that belongs to <paramref name="mood"/>.</summary>
     /// <param name="mood">The mood shown, real or demo.</param>
-    public static TamagotchiScene For(TamagotchiMood mood) => mood == TamagotchiMood.Happy ? TamagotchiScene.Meadow : TamagotchiScene.Desert;
+    public static TamagotchiScene For(TamagotchiMood mood) => mood.IsCheerful() ? TamagotchiScene.Meadow : TamagotchiScene.Desert;
 }

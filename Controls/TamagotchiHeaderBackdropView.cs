@@ -147,7 +147,7 @@ public sealed class TamagotchiHeaderBackdropView : GraphicsView
         {
             var radius = bounds.Height * 0.16f;
             var center = new PointF(bounds.Right - (bounds.Width * 0.42f), bounds.Top + (bounds.Height * 0.24f));
-            switch (mood)
+            switch (mood.PoseOf())
             {
                 case TamagotchiMood.Happy:
                     canvas.FillColor = Color.FromRgba(255, 214, 102, 46);

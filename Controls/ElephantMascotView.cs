@@ -172,6 +172,7 @@ public sealed class ElephantMascotView : GraphicsView
         private static readonly Color AngryCheek = Color.FromRgba(230, 90, 80, 150);
         private static readonly Color Heart = Color.FromArgb("#F06A8A");
         private static readonly Color Steam = Color.FromRgba(255, 255, 255, 210);
+        private static readonly Color Sparkle = Color.FromArgb("#FFD166");
 
         public void Draw(ICanvas canvas, RectF bounds)
         {
@@ -198,11 +199,16 @@ public sealed class ElephantMascotView : GraphicsView
             DrawTail(canvas);
             DrawLegs(canvas, motion.FrontLegLift);
             DrawFilled(canvas, Body, c => c.FillEllipse(30, 30, 60, 44), c => c.DrawEllipse(30, 30, 60, 44));
-            DrawTrunk(canvas, view.Mood, motion.TrunkSwing);
+            var pose = view.Mood.PoseOf();
+            DrawTrunk(canvas, pose, motion.TrunkSwing);
             DrawFilled(canvas, Body, c => c.FillCircle(34, 38, 20), c => c.DrawCircle(34, 38, 20));
-            DrawEar(canvas, view.Mood);
-            DrawFace(canvas, view.Mood);
-            DrawAccent(canvas, view.Mood, motion.AccentPhase);
+            DrawEar(canvas, pose);
+            DrawFace(canvas, pose);
+            DrawAccent(canvas, pose, motion.AccentPhase);
+            if (view.Mood == TamagotchiMood.Overjoyed)
+            {
+                DrawSparkles(canvas, motion.AccentPhase);
+            }
 
             canvas.RestoreState();
         }
@@ -320,6 +326,35 @@ public sealed class ElephantMascotView : GraphicsView
 
                     break;
             }
+        }
+
+        /// <summary>
+        /// A few small sparkles around the overjoyed elephant (issue #91); they twinkle gently with the accent phase and
+        /// stand still at rest, so reduced motion shows them calmly.
+        /// </summary>
+        private static void DrawSparkles(ICanvas canvas, float phase)
+        {
+            var twinkle = 0.55f + (0.45f * Math.Abs((phase * 2) - 1));
+            canvas.FillColor = Sparkle.WithAlpha((float)twinkle);
+            foreach (var (x, y, size) in ElephantGeometry.Sparkles)
+            {
+                DrawSparkle(canvas, x, y, size);
+            }
+        }
+
+        private static void DrawSparkle(ICanvas canvas, float x, float y, float size)
+        {
+            var path = new PathF();
+            path.MoveTo(x, y - size);
+            path.LineTo(x + (size * 0.3f), y - (size * 0.3f));
+            path.LineTo(x + size, y);
+            path.LineTo(x + (size * 0.3f), y + (size * 0.3f));
+            path.LineTo(x, y + size);
+            path.LineTo(x - (size * 0.3f), y + (size * 0.3f));
+            path.LineTo(x - size, y);
+            path.LineTo(x - (size * 0.3f), y - (size * 0.3f));
+            path.Close();
+            canvas.FillPath(path);
         }
 
         private static void DrawHeart(ICanvas canvas, float x, float y, float size)

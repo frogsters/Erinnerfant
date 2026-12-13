@@ -74,6 +74,7 @@ public sealed partial class DemoSettingsViewModel : AdminViewModelBase
             (object?)demoMood ?? RealMood,
             [
                 new Choice(AppResources.DemoMoodReal, RealMood, ShortTitle: AppResources.DemoMoodRealShort),
+                new Choice(AppResources.TamagotchiMoodOverjoyed, TamagotchiMood.Overjoyed),
                 new Choice(AppResources.TamagotchiMoodHappy, TamagotchiMood.Happy),
                 new Choice(AppResources.TamagotchiMoodSad, TamagotchiMood.Sad),
                 new Choice(AppResources.TamagotchiMoodAngry, TamagotchiMood.Angry)

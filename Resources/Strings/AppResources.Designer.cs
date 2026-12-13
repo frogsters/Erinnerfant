@@ -6150,6 +6150,15 @@ namespace Erinnerfant.Resources.Strings {
     
 
         /// <summary>
+        ///   Looks up a localized string similar to Überglücklich.
+        /// </summary>
+        public static string TamagotchiMoodOverjoyed {
+            get {
+                return ResourceManager.GetString("TamagotchiMoodOverjoyed", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Glücklich.
         /// </summary>
         public static string TamagotchiMoodHappy {
@@ -6177,6 +6186,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist überglücklich und strahlt vor Freude..
+        /// </summary>
+        public static string TamagotchiStatusOverjoyed {
+            get {
+                return ResourceManager.GetString("TamagotchiStatusOverjoyed", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Der Erinnerfant ist satt und tänzelt vor Freude..
         /// </summary>
         public static string TamagotchiStatusHappy {
@@ -6200,6 +6218,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string TamagotchiStatusAngry {
             get {
                 return ResourceManager.GetString("TamagotchiStatusAngry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wunderbar! So viel gemeinsames Erleben macht ihn überglücklich..
+        /// </summary>
+        public static string TamagotchiEncouragementOverjoyed {
+            get {
+                return ResourceManager.GetString("TamagotchiEncouragementOverjoyed", resourceCulture);
             }
         }
 

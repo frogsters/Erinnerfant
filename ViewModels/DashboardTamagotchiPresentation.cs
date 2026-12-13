@@ -12,6 +12,7 @@ public static class DashboardTamagotchiPresentation
     /// <summary>Gets the short name of a mood, e.g. "Glücklich".</summary>
     public static string GetMoodTitle(TamagotchiMood mood) => mood switch
     {
+        TamagotchiMood.Overjoyed => AppResources.TamagotchiMoodOverjoyed,
         TamagotchiMood.Happy => AppResources.TamagotchiMoodHappy,
         TamagotchiMood.Sad => AppResources.TamagotchiMoodSad,
         _ => AppResources.TamagotchiMoodAngry
@@ -20,6 +21,7 @@ public static class DashboardTamagotchiPresentation
     /// <summary>Gets the status line of a mood.</summary>
     public static string GetStatusText(TamagotchiMood mood) => mood switch
     {
+        TamagotchiMood.Overjoyed => AppResources.TamagotchiStatusOverjoyed,
         TamagotchiMood.Happy => AppResources.TamagotchiStatusHappy,
         TamagotchiMood.Sad => AppResources.TamagotchiStatusSad,
         _ => AppResources.TamagotchiStatusAngry
@@ -28,6 +30,7 @@ public static class DashboardTamagotchiPresentation
     /// <summary>Gets the encouraging line of a mood.</summary>
     public static string GetEncouragement(TamagotchiMood mood) => mood switch
     {
+        TamagotchiMood.Overjoyed => AppResources.TamagotchiEncouragementOverjoyed,
         TamagotchiMood.Happy => AppResources.TamagotchiEncouragementHappy,
         TamagotchiMood.Sad => AppResources.TamagotchiEncouragementSad,
         _ => AppResources.TamagotchiEncouragementAngry

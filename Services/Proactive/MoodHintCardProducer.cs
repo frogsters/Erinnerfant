@@ -69,7 +69,7 @@ public sealed class MoodHintCardProducer : IProactiveCardProducer
         ArgumentNullException.ThrowIfNull(context);
         await CommitDeliveredVariantsAsync(context.Today).ConfigureAwait(false);
         var status = await _tamagotchi.GetStatusAsync(cancellationToken).ConfigureAwait(false);
-        var weakest = status.Mood == TamagotchiMood.Happy ? null : FindWeakest(status);
+        var weakest = status.Mood.IsCheerful() ? null : FindWeakest(status);
         if (weakest is null)
         {
             return ProactiveProduction.Empty;

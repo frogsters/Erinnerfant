@@ -8,7 +8,7 @@ public class ElephantGeometryTests
     /// <summary>Design units that must stay free between the elephant and the canvas edge at any moment.</summary>
     private const float Clearance = 1;
 
-    public static TheoryData<TamagotchiMood> Moods => new() { TamagotchiMood.Happy, TamagotchiMood.Sad, TamagotchiMood.Angry };
+    public static TheoryData<TamagotchiMood> Moods => new() { TamagotchiMood.Happy, TamagotchiMood.Overjoyed, TamagotchiMood.Sad, TamagotchiMood.Angry };
 
     [Theory]
     [MemberData(nameof(Moods))]

@@ -23,6 +23,8 @@ public readonly record struct ElephantMotion(float ShiftX, float Lift, float Til
     /// <param name="isEntering">Whether the elephant is trotting in.</param>
     public static ElephantMotion For(TamagotchiMood mood, double seconds, bool isEntering)
     {
+        var sparkles = mood == TamagotchiMood.Overjoyed;
+        mood = mood.PoseOf();
         if (isEntering)
         {
             // A light trot while arriving.
@@ -113,6 +115,9 @@ public static class ElephantGeometry
     /// <summary>Free space right of the art box for the tail.</summary>
     public const float MarginRight = 4;
 
+    /// <summary>The sparkles of the overjoyed elephant (issue #91): center and radius in art units.</summary>
+    public static IReadOnlyList<(float X, float Y, float Size)> Sparkles { get; } = [(66, 8, 3.2f), (80, 16, 2.4f), (58, 20, 2f)];
+
     /// <summary>Width of the whole canvas including the safe margins.</summary>
     public const float CanvasWidth = MarginLeft + ArtWidth + MarginRight;
 
@@ -143,7 +148,7 @@ public static class ElephantGeometry
         [new(new Vector2(50, 16 - (phase * 2)), 4), new(new Vector2(56, 13 - (phase * 3)), 3), new(new Vector2(61, 9 - (phase * 4)), 2.2f)];
 
     /// <summary>Gets the curves of the trunk, which starts at <see cref="TrunkStart"/>.</summary>
-    public static IReadOnlyList<ElephantTrunkCurve> TrunkCurves(TamagotchiMood mood, float swing) => mood switch
+    public static IReadOnlyList<ElephantTrunkCurve> TrunkCurves(TamagotchiMood mood, float swing) => mood.PoseOf() switch
     {
         // Lifted, curling trunk.
         TamagotchiMood.Happy =>
@@ -161,9 +166,19 @@ public static class ElephantGeometry
     /// </summary>
     public static ElephantExtents GetExtents(TamagotchiMood mood, ElephantMotion motion)
     {
+        var sparkles = mood == TamagotchiMood.Overjoyed;
+        mood = mood.PoseOf();
 
 
         var shapes = new List<Area>();
+        if (sparkles)
+        {
+            foreach (var (x, y, size) in Sparkles)
+            {
+                shapes.Add(Box(x - size, y - size, x + size, y + size));
+            }
+        }
+
 
         // Tail, legs, body and head with half of their outline.
         shapes.Add(Box(88.2f, 49.2f, 97.3f, 62.8f));

@@ -7048,42 +7048,6 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("BatteryOptimizationButton", resourceCulture);
             }
         }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Startton (Elefantentröten).
-        /// </summary>
-        public static string ToneTestTitle {
-            get {
-                return ResourceManager.GetString("ToneTestTitle", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Jede Nachricht von Erinnerfant beginnt mit einem kurzen, warmen Elefantentröten. Stumm- und Nicht-stören-Modus des Geräts werden beachtet..
-        /// </summary>
-        public static string ToneTestHint {
-            get {
-                return ResourceManager.GetString("ToneTestHint", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Ton testen.
-        /// </summary>
-        public static string ToneTestButton {
-            get {
-                return ResourceManager.GetString("ToneTestButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Das Elefantentröten wurde abgespielt..
-        /// </summary>
-        public static string ToneTestPlayed {
-            get {
-                return ResourceManager.GetString("ToneTestPlayed", resourceCulture);
-            }
-        }
 
         /// <summary>
         ///   Looks up a localized string similar to Das Gerät ist stumm oder im Nicht-stören-Modus – der Ton bleibt still..
@@ -7091,15 +7055,6 @@ namespace Erinnerfant.Resources.Strings {
         public static string ToneTestSilenced {
             get {
                 return ResourceManager.GetString("ToneTestSilenced", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Auf diesem Gerät gibt es keinen Startton..
-        /// </summary>
-        public static string ToneTestUnsupported {
-            get {
-                return ResourceManager.GetString("ToneTestUnsupported", resourceCulture);
             }
         }
 
@@ -12068,6 +12023,294 @@ namespace Erinnerfant.Resources.Strings {
         public static string DashboardAppsDrawerBackDescription {
             get {
                 return ResourceManager.GetString("DashboardAppsDrawerBackDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo.
+        /// </summary>
+        public static string SettingsTileDemo {
+            get {
+                return ResourceManager.GetString("SettingsTileDemo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweise, Töne und Elefant vorführen.
+        /// </summary>
+        public static string SettingsTileDemoHint {
+            get {
+                return ResourceManager.GetString("SettingsTileDemoHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo.
+        /// </summary>
+        public static string DemoSettingsTitle {
+            get {
+                return ResourceManager.GetString("DemoSettingsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zum Testen und Vorführen. Alles hier verwendet Beispielinhalte und verändert keine echten Aufgaben, Termine, Aktivitäten oder Statistiken..
+        /// </summary>
+        public static string DemoSettingsIntro {
+            get {
+                return ResourceManager.GetString("DemoSettingsIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo-Benachrichtigung.
+        /// </summary>
+        public static string DemoNotificationSectionTitle {
+            get {
+                return ResourceManager.GetString("DemoNotificationSectionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Für den Sperrbildschirm eine Verzögerung wählen, die Benachrichtigung auslösen und das Handy gleich sperren..
+        /// </summary>
+        public static string DemoNotificationSectionHint {
+            get {
+                return ResourceManager.GetString("DemoNotificationSectionHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Verzögerung.
+        /// </summary>
+        public static string DemoNotificationDelayTitle {
+            get {
+                return ResourceManager.GetString("DemoNotificationDelayTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sofort.
+        /// </summary>
+        public static string DemoNotificationDelayNow {
+            get {
+                return ResourceManager.GetString("DemoNotificationDelayNow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Sekunden.
+        /// </summary>
+        public static string DemoNotificationDelaySeconds {
+            get {
+                return ResourceManager.GetString("DemoNotificationDelaySeconds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} s.
+        /// </summary>
+        public static string DemoNotificationDelaySecondsShort {
+            get {
+                return ResourceManager.GetString("DemoNotificationDelaySecondsShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hinweis mit Trompete senden.
+        /// </summary>
+        public static string DemoNotificationReminderButton {
+            get {
+                return ResourceManager.GetString("DemoNotificationReminderButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sanften Impuls senden.
+        /// </summary>
+        public static string DemoNotificationGentleButton {
+            get {
+                return ResourceManager.GetString("DemoNotificationGentleButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Demo-Benachrichtigung wurde gesendet..
+        /// </summary>
+        public static string DemoNotificationShown {
+            get {
+                return ResourceManager.GetString("DemoNotificationShown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Demo-Benachrichtigung kommt in etwa {0} Sekunden. Jetzt das Handy sperren..
+        /// </summary>
+        public static string DemoNotificationScheduled {
+            get {
+                return ResourceManager.GetString("DemoNotificationScheduled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo: Hinweis.
+        /// </summary>
+        public static string DemoNotificationReminderTitle {
+            get {
+                return ResourceManager.GetString("DemoNotificationReminderTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Das ist ein Beispiel-Hinweis zum Vorführen. Es gibt keine echte Aufgabe..
+        /// </summary>
+        public static string DemoNotificationReminderText {
+            get {
+                return ResourceManager.GetString("DemoNotificationReminderText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo: Sanfter Impuls.
+        /// </summary>
+        public static string DemoNotificationGentleTitle {
+            get {
+                return ResourceManager.GetString("DemoNotificationGentleTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Das ist ein Beispiel-Impuls zum Vorführen. Es gibt nichts zu tun..
+        /// </summary>
+        public static string DemoNotificationGentleText {
+            get {
+                return ResourceManager.GetString("DemoNotificationGentleText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Töne.
+        /// </summary>
+        public static string DemoSoundsTitle {
+            get {
+                return ResourceManager.GetString("DemoSoundsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spielt die echten Töne der App einmal ab. Stumm- und Nicht-stören-Modus des Geräts werden beachtet..
+        /// </summary>
+        public static string DemoSoundsHint {
+            get {
+                return ResourceManager.GetString("DemoSoundsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Elefantentrompete.
+        /// </summary>
+        public static string DemoSoundTrumpet {
+            get {
+                return ResourceManager.GetString("DemoSoundTrumpet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sanftes Glockenspiel.
+        /// </summary>
+        public static string DemoSoundChime {
+            get {
+                return ResourceManager.GetString("DemoSoundChime", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trauriger Elefant.
+        /// </summary>
+        public static string DemoSoundSad {
+            get {
+                return ResourceManager.GetString("DemoSoundSad", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Ton wurde abgespielt..
+        /// </summary>
+        public static string DemoSoundPlayed {
+            get {
+                return ResourceManager.GetString("DemoSoundPlayed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auf diesem Gerät können keine Töne abgespielt werden..
+        /// </summary>
+        public static string DemoSoundUnsupported {
+            get {
+                return ResourceManager.GetString("DemoSoundUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stimmung des Elefanten.
+        /// </summary>
+        public static string DemoMoodTitle {
+            get {
+                return ResourceManager.GetString("DemoMoodTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Startseite zeigt die gewählte Stimmung, nur vorübergehend und ohne echte Daten zu ändern. „Echtbetrieb“ stellt den echten Zustand wieder her..
+        /// </summary>
+        public static string DemoMoodHint {
+            get {
+                return ResourceManager.GetString("DemoMoodHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Echtbetrieb.
+        /// </summary>
+        public static string DemoMoodReal {
+            get {
+                return ResourceManager.GetString("DemoMoodReal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Echt.
+        /// </summary>
+        public static string DemoMoodRealShort {
+            get {
+                return ResourceManager.GetString("DemoMoodRealShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Demo-Stimmung aktiv: {0}. Auf der Startseite zu sehen..
+        /// </summary>
+        public static string DemoMoodActive {
+            get {
+                return ResourceManager.GetString("DemoMoodActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Echtbetrieb: Die Startseite zeigt die echte Stimmung..
+        /// </summary>
+        public static string DemoMoodInactive {
+            get {
+                return ResourceManager.GetString("DemoMoodInactive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vorschau des Elefanten: {0}.
+        /// </summary>
+        public static string DemoMoodPreviewDescription {
+            get {
+                return ResourceManager.GetString("DemoMoodPreviewDescription", resourceCulture);
             }
         }
     }

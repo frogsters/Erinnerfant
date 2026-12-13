@@ -48,6 +48,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.VehicleEdit, typeof(VehicleEditPage));
         Routing.RegisterRoute(Routes.ContactEdit, typeof(ContactEditPage));
         Routing.RegisterRoute(Routes.ProactiveSettings, typeof(ProactiveSettingsPage));
+        Routing.RegisterRoute(Routes.DemoSettings, typeof(DemoSettingsPage));
         Routing.RegisterRoute(Routes.ScoringRecords, typeof(ScoringRecordsPage));
         Routing.RegisterRoute(Routes.ImagePuzzle, typeof(ImagePuzzlePage));
         Routing.RegisterRoute(Routes.FindHugo, typeof(FindHugoPage));

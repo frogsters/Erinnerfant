@@ -93,6 +93,9 @@ public static class Routes
     /// <summary>Sub-page of the settings for the proactive hints: minimum call duration and trip thresholds (admin tier).</summary>
     public const string ProactiveSettings = "ProactiveSettingsPage";
 
+    /// <summary>Route of the demo area of the settings (issue #73).</summary>
+    public const string DemoSettings = "DemoSettingsPage";
+
     /// <summary>Sub-page listing the recorded entries of the last days to exclude single ones from evaluation (admin tier).</summary>
     public const string ScoringRecords = "ScoringRecordsPage";
 

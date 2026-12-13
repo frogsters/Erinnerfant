@@ -257,6 +257,13 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDemoModeService, DemoModeService>();
         builder.Services.AddSingleton<IDemoHintCycler, DemoHintCycler>();
 
+        // Demo area (#73): demo notifications through the real pipeline and a temporary, in-memory elephant mood.
+        builder.Services.AddSingleton<IDemoMoodOverride, DemoMoodOverride>();
+#if ANDROID
+        builder.Services.AddSingleton<IDemoNotificationScheduler, Platforms.Android.Services.Demo.AndroidDemoNotificationScheduler>();
+#endif
+        builder.Services.AddSingleton<IDemoNotificationService, DemoNotificationService>();
+
         // Periodic worker for proactive hints (#22): producers in priority order, delivered only through the card system.
         builder.Services.AddSingleton(new ProactiveWorkerOptions());
         builder.Services.AddSingleton<IRandomProvider, SystemRandomProvider>();
@@ -442,6 +449,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ContactsViewModel>();
         builder.Services.AddTransient<ContactEditViewModel>();
         builder.Services.AddTransient<ProactiveSettingsViewModel>();
+        builder.Services.AddTransient<DemoSettingsViewModel>();
         builder.Services.AddTransient<ScoringRecordsViewModel>();
         builder.Services.AddTransient<OpenGameCardViewModel>();
         builder.Services.AddTransient<GamesViewModel>();
@@ -488,6 +496,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ContactsPage>();
         builder.Services.AddTransient<ContactEditPage>();
         builder.Services.AddTransient<ProactiveSettingsPage>();
+        builder.Services.AddTransient<DemoSettingsPage>();
         builder.Services.AddTransient<ScoringRecordsPage>();
         builder.Services.AddTransient<GamesPage>();
         builder.Services.AddTransient<ImagePuzzlePage>();

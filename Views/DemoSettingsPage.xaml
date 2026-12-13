@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.DemoSettingsPage"
+             x:DataType="vm:DemoSettingsViewModel"
+             Title="{x:Static strings:AppResources.DemoSettingsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.DemoSettingsIntro}" />
+
+            <!-- Demo notifications (issue #73): the real channels, optionally delayed for the lock screen. -->
+            <VerticalStackLayout x:Name="NotificationSection"
+                                 Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.DemoNotificationSectionTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DemoNotificationSectionHint}" />
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding DelayGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           Text="{Binding Title}" />
+                    <controls:ChoiceOptionsView />
+                </VerticalStackLayout>
+                <Button Style="{StaticResource PrimaryButton}"
+                        Text="{x:Static strings:AppResources.DemoNotificationReminderButton}"
+                        Command="{Binding SendReminderCommand}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.DemoNotificationGentleButton}"
+                        Command="{Binding SendGentleImpulseCommand}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding NotificationStatusText}"
+                       IsVisible="{Binding HasNotificationStatus}" />
+            </VerticalStackLayout>
+
+            <!-- The real sounds of the app (issues #33, #37, #73). -->
+            <VerticalStackLayout x:Name="SoundSection"
+                                 Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.DemoSoundsTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.DemoSoundsHint}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.DemoSoundTrumpet}"
+                        Command="{Binding PlayTrumpetCommand}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.DemoSoundChime}"
+                        Command="{Binding PlayChimeCommand}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.DemoSoundSad}"
+                        Command="{Binding PlaySadToneCommand}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding SoundStatusText}"
+                       IsVisible="{Binding HasSoundStatus}" />
+            </VerticalStackLayout>
+
+            <!-- Temporary elephant mood (issue #73): shown on the start page, never stored. -->
+            <VerticalStackLayout x:Name="MoodSection"
+                                 Spacing="{DynamicResource SpacingS}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding MoodGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{Binding Title}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Hint}" />
+                    <controls:ChoiceOptionsView />
+                </VerticalStackLayout>
+                <Label Style="{StaticResource CardTitleLabel}"
+                       Text="{Binding MoodStatusText}" />
+                <controls:ElephantMascotView x:Name="MoodPreview"
+                                             WidthRequest="120"
+                                             HeightRequest="108"
+                                             HorizontalOptions="Start"
+                                             IsVisible="{Binding HasMoodOverride}"
+                                             IsActive="{Binding HasMoodOverride}"
+                                             IsAnimated="True"
+                                             Mood="{Binding PreviewMood}"
+                                             SemanticProperties.Description="{Binding PreviewDescription}" />
+            </VerticalStackLayout>
+
+            <!-- Demo mode (issue #33): accelerated feeding, visitors and hints. -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 BindingContext="{Binding DemoGroup}"
+                                 x:DataType="vm:ChoiceGroupViewModel">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{Binding Title}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding Hint}" />
+                <controls:ChoiceOptionsView />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

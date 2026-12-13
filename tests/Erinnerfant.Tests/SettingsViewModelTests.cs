@@ -34,7 +34,7 @@ public partial class SettingsViewModelTests
             [
                 Routes.AppearanceSettings, Routes.DashboardWidgetSettings, Routes.SecuritySettings, Routes.EmergencySettings, Routes.Contacts,
                 Routes.Places, Routes.ProactiveSettings, Routes.FeatureSettings, Routes.PhotoSettings, Routes.KioskSettings, Routes.QuickLaunchSettings,
-                Routes.AdminDashboard, Routes.Setup
+                Routes.DemoSettings, Routes.AdminDashboard, Routes.Setup
             ],
             _viewModel.Tiles.Select(t => t.Route));
         Assert.False(_viewModel.HasError);
@@ -79,7 +79,6 @@ public partial class SettingsViewModelTests
     [Fact]
     public void Load_ArrangesTheTilesInRowsOfTwoInTheSameOrder()
     {
-        _features.Disabled.Add(FeatureNames.Places);
 
         _viewModel.LoadCommand.Execute(null);
 
@@ -91,6 +90,7 @@ public partial class SettingsViewModelTests
     [Fact]
     public void Load_LeavesTheRightColumnOfTheLastRowEmptyForAnOddNumberOfTiles()
     {
+        _features.Disabled.Add(FeatureNames.Places);
         _viewModel.LoadCommand.Execute(null);
 
         var last = _viewModel.TileRows[^1];

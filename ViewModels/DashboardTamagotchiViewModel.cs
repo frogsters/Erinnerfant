@@ -17,6 +17,7 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
 {
     private readonly ITamagotchiService _tamagotchi;
     private readonly IDemoModeService? _demo;
+    private readonly IDemoMoodOverride? _moodOverride;
     private readonly TimeProvider _timeProvider;
 
     [ObservableProperty]
@@ -62,15 +63,18 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
     /// <param name="logger">The logger.</param>
     /// <param name="demo">The demo mode, in which the visitors come and go within minutes (issue #33).</param>
     /// <param name="timeProvider">The clock of the visitors; the system clock by default.</param>
+    /// <param name="moodOverride">The temporary demo mood of the demo area (issue #73), shown instead of the real one.</param>
     public DashboardTamagotchiViewModel(
         ITamagotchiService tamagotchi,
         ILogger<DashboardTamagotchiViewModel> logger,
         IDemoModeService? demo = null,
-        TimeProvider? timeProvider = null)
+        TimeProvider? timeProvider = null,
+        IDemoMoodOverride? moodOverride = null)
         : base(logger)
     {
         _tamagotchi = tamagotchi;
         _demo = demo;
+        _moodOverride = moodOverride;
         _timeProvider = timeProvider ?? TimeProvider.System;
     }
 
@@ -150,6 +154,12 @@ public sealed partial class DashboardTamagotchiViewModel : ViewModelBase
         try
         {
             var next = await _tamagotchi.GetStatusAsync();
+
+            // The demo mood only replaces what is shown; the real activity and its data stay untouched (issue #73).
+            if (_moodOverride is not null)
+            {
+                next = _moodOverride.Apply(next);
+            }
 
             // A status read again holds a new list of categories, so it is compared by content: the same mood must not
             // notify every bound property and rebuild the feed overview on each appearance of the start page (issue #54).

@@ -2372,23 +2372,8 @@
   <data name="BatteryOptimizationButton" xml:space="preserve">
     <value>Akku-Optimierung aufheben</value>
   </data>
-  <data name="ToneTestTitle" xml:space="preserve">
-    <value>Startton (Elefantentröten)</value>
-  </data>
-  <data name="ToneTestHint" xml:space="preserve">
-    <value>Jede Nachricht von Erinnerfant beginnt mit einem kurzen, warmen Elefantentröten. Stumm- und Nicht-stören-Modus des Geräts werden beachtet.</value>
-  </data>
-  <data name="ToneTestButton" xml:space="preserve">
-    <value>Ton testen</value>
-  </data>
-  <data name="ToneTestPlayed" xml:space="preserve">
-    <value>Das Elefantentröten wurde abgespielt.</value>
-  </data>
   <data name="ToneTestSilenced" xml:space="preserve">
     <value>Das Gerät ist stumm oder im Nicht-stören-Modus – der Ton bleibt still.</value>
-  </data>
-  <data name="ToneTestUnsupported" xml:space="preserve">
-    <value>Auf diesem Gerät gibt es keinen Startton.</value>
   </data>
   <data name="DemoModeTitle" xml:space="preserve">
     <value>Demo-Modus</value>
@@ -4045,5 +4030,101 @@
   </data>
   <data name="DashboardAppsDrawerBackDescription" xml:space="preserve">
     <value>Zurück zur Startseite</value>
+  </data>
+  <data name="SettingsTileDemo" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="SettingsTileDemoHint" xml:space="preserve">
+    <value>Hinweise, Töne und Elefant vorführen</value>
+  </data>
+  <data name="DemoSettingsTitle" xml:space="preserve">
+    <value>Demo</value>
+  </data>
+  <data name="DemoSettingsIntro" xml:space="preserve">
+    <value>Zum Testen und Vorführen. Alles hier verwendet Beispielinhalte und verändert keine echten Aufgaben, Termine, Aktivitäten oder Statistiken.</value>
+  </data>
+  <data name="DemoNotificationSectionTitle" xml:space="preserve">
+    <value>Demo-Benachrichtigung</value>
+  </data>
+  <data name="DemoNotificationSectionHint" xml:space="preserve">
+    <value>Für den Sperrbildschirm eine Verzögerung wählen, die Benachrichtigung auslösen und das Handy gleich sperren.</value>
+  </data>
+  <data name="DemoNotificationDelayTitle" xml:space="preserve">
+    <value>Verzögerung</value>
+  </data>
+  <data name="DemoNotificationDelayNow" xml:space="preserve">
+    <value>Sofort</value>
+  </data>
+  <data name="DemoNotificationDelaySeconds" xml:space="preserve">
+    <value>{0} Sekunden</value>
+  </data>
+  <data name="DemoNotificationDelaySecondsShort" xml:space="preserve">
+    <value>{0} s</value>
+  </data>
+  <data name="DemoNotificationReminderButton" xml:space="preserve">
+    <value>Hinweis mit Trompete senden</value>
+  </data>
+  <data name="DemoNotificationGentleButton" xml:space="preserve">
+    <value>Sanften Impuls senden</value>
+  </data>
+  <data name="DemoNotificationShown" xml:space="preserve">
+    <value>Die Demo-Benachrichtigung wurde gesendet.</value>
+  </data>
+  <data name="DemoNotificationScheduled" xml:space="preserve">
+    <value>Die Demo-Benachrichtigung kommt in etwa {0} Sekunden. Jetzt das Handy sperren.</value>
+  </data>
+  <data name="DemoNotificationReminderTitle" xml:space="preserve">
+    <value>Demo: Hinweis</value>
+  </data>
+  <data name="DemoNotificationReminderText" xml:space="preserve">
+    <value>Das ist ein Beispiel-Hinweis zum Vorführen. Es gibt keine echte Aufgabe.</value>
+  </data>
+  <data name="DemoNotificationGentleTitle" xml:space="preserve">
+    <value>Demo: Sanfter Impuls</value>
+  </data>
+  <data name="DemoNotificationGentleText" xml:space="preserve">
+    <value>Das ist ein Beispiel-Impuls zum Vorführen. Es gibt nichts zu tun.</value>
+  </data>
+  <data name="DemoSoundsTitle" xml:space="preserve">
+    <value>Töne</value>
+  </data>
+  <data name="DemoSoundsHint" xml:space="preserve">
+    <value>Spielt die echten Töne der App einmal ab. Stumm- und Nicht-stören-Modus des Geräts werden beachtet.</value>
+  </data>
+  <data name="DemoSoundTrumpet" xml:space="preserve">
+    <value>Elefantentrompete</value>
+  </data>
+  <data name="DemoSoundChime" xml:space="preserve">
+    <value>Sanftes Glockenspiel</value>
+  </data>
+  <data name="DemoSoundSad" xml:space="preserve">
+    <value>Trauriger Elefant</value>
+  </data>
+  <data name="DemoSoundPlayed" xml:space="preserve">
+    <value>Der Ton wurde abgespielt.</value>
+  </data>
+  <data name="DemoSoundUnsupported" xml:space="preserve">
+    <value>Auf diesem Gerät können keine Töne abgespielt werden.</value>
+  </data>
+  <data name="DemoMoodTitle" xml:space="preserve">
+    <value>Stimmung des Elefanten</value>
+  </data>
+  <data name="DemoMoodHint" xml:space="preserve">
+    <value>Die Startseite zeigt die gewählte Stimmung, nur vorübergehend und ohne echte Daten zu ändern. „Echtbetrieb“ stellt den echten Zustand wieder her.</value>
+  </data>
+  <data name="DemoMoodReal" xml:space="preserve">
+    <value>Echtbetrieb</value>
+  </data>
+  <data name="DemoMoodRealShort" xml:space="preserve">
+    <value>Echt</value>
+  </data>
+  <data name="DemoMoodActive" xml:space="preserve">
+    <value>Demo-Stimmung aktiv: {0}. Auf der Startseite zu sehen.</value>
+  </data>
+  <data name="DemoMoodInactive" xml:space="preserve">
+    <value>Echtbetrieb: Die Startseite zeigt die echte Stimmung.</value>
+  </data>
+  <data name="DemoMoodPreviewDescription" xml:space="preserve">
+    <value>Vorschau des Elefanten: {0}</value>
   </data>
 </root>

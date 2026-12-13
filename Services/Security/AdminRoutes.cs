@@ -25,6 +25,7 @@ public static class AdminRoutes
         Routes.Contacts,
         Routes.ContactEdit,
         Routes.ProactiveSettings,
+        Routes.DemoSettings,
         Routes.ScoringRecords
     };
 

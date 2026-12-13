@@ -3,7 +3,6 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Notifications;
 using Erinnerfant.Services.Power;
 using Erinnerfant.Services.Proactive;
 using Erinnerfant.Services.Security;
@@ -28,10 +27,8 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     private readonly ProactiveWorkerOptions _options;
     private string _rulesText = string.Empty;
     private readonly INavigationService _navigation;
-    private readonly IAppTonePlayer? _tones;
     private readonly IBatteryOptimizationService? _battery;
     private bool _batteryExempt;
-    private string? _toneStatusText;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ProactiveSettingsViewModel"/> class.
@@ -42,14 +39,12 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         ProactiveWorkerOptions options,
         IAdminSessionService adminSession,
         ILogger<ProactiveSettingsViewModel> logger,
-        IAppTonePlayer? tones = null,
         IBatteryOptimizationService? battery = null)
         : base(adminSession, logger)
     {
         _settings = settings;
         _options = options;
         _navigation = navigation;
-        _tones = tones;
         _battery = battery;
         _batteryExempt = battery?.IsIgnoringBatteryOptimizations() ?? false;
         var current = settings.Current;
@@ -65,12 +60,6 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
             value => Save(s => s with { CallNoteReminderChannel = (CallNoteReminderChannel)value }),
             AppResources.CallReminderChannelHint,
             preferSegmentedRow: true);
-        DemoGroup = new ChoiceGroupViewModel(
-            AppResources.DemoModeTitle,
-            current.DemoMode,
-            [new Choice(AppResources.KioskOff, false), new Choice(AppResources.KioskOn, true)],
-            value => Save(s => s with { DemoMode = (bool)value }),
-            AppResources.DemoModeHint);
 
         UpdateRulesText();
 
@@ -186,25 +175,6 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     /// <summary>Gets how the reminder to note a finished call is delivered (issue #33).</summary>
     public ChoiceGroupViewModel ReminderGroup { get; }
 
-    /// <summary>Gets the switch of the demo mode (issue #33).</summary>
-    public ChoiceGroupViewModel DemoGroup { get; }
-
-    /// <summary>Gets the outcome of the last start tone preview, or <c>null</c>.</summary>
-    public string? ToneStatusText
-    {
-        get => _toneStatusText;
-        private set
-        {
-            if (SetProperty(ref _toneStatusText, value))
-            {
-                OnPropertyChanged(nameof(HasToneStatus));
-            }
-        }
-    }
-
-    /// <summary>Gets a value indicating whether <see cref="ToneStatusText"/> is shown.</summary>
-    public bool HasToneStatus => !string.IsNullOrEmpty(ToneStatusText);
-
     /// <summary>Gets the settings groups shown on the page.</summary>
     public IReadOnlyList<ChoiceGroupViewModel> Groups { get; }
 
@@ -215,28 +185,6 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     /// <summary>Opens the morning routine right away, e.g. to try it without waiting for the morning (issue #49).</summary>
     [RelayCommand]
     private Task TryMorningRoutineAsync() => RunAdminAsync(() => _navigation.PushAsync(Routes.MorningRoutine));
-
-    /// <summary>Plays the elephant trumpet once, the start tone of all app messages (issue #33).</summary>
-    [RelayCommand]
-    private async Task TestToneAsync()
-    {
-        try
-        {
-            var result = _tones is null ? AppTonePlayResult.Unsupported : await _tones.PlayStartToneAsync();
-            ToneStatusText = result switch
-            {
-                AppTonePlayResult.Played => AppResources.ToneTestPlayed,
-                AppTonePlayResult.Silenced => AppResources.ToneTestSilenced,
-                AppTonePlayResult.Unsupported => AppResources.ToneTestUnsupported,
-                _ => AppResources.ErrorGeneric
-            };
-        }
-        catch (Exception ex)
-        {
-            Logger.LogError(ex, "Playing the start tone failed");
-            ToneStatusText = AppResources.ErrorGeneric;
-        }
-    }
 
     /// <summary>Gets a value indicating whether the battery optimization row is shown (issue #33).</summary>
     public bool IsBatteryOptimizationSupported => _battery?.IsSupported == true;

@@ -122,12 +122,6 @@ public class SegmentedChoiceRowTests
     }
 
     [Fact]
-    public void ProactivePage_KeepsTheTwoOptionDemoModeVertical()
-    {
-        Assert.True(CreateProactive().DemoGroup.UsesVerticalList);
-    }
-
-    [Fact]
     public void ProactiveThreshold_WithAnOddStoredValue_FallsBackToTheListBecauseItHasSixOptions()
     {
         _settings.Save(new AppSettings(MinimumCallSeconds: 75));
@@ -153,7 +147,8 @@ public class SegmentedChoiceRowTests
         var adminPages = new[]
         {
             "AppearanceSettingsPage.xaml", "ProactiveSettingsPage.xaml", "PhotoSettingsPage.xaml",
-            "KioskSettingsPage.xaml", "DashboardWidgetSettingsPage.xaml", "AdminDashboardPage.xaml"
+            "KioskSettingsPage.xaml", "DashboardWidgetSettingsPage.xaml", "AdminDashboardPage.xaml",
+            "DemoSettingsPage.xaml"
         };
         var seniorPages = Directory.GetFiles(EdgeToEdgeConfigurationTests.MarkupPath("Views"), "*.xaml")
             .Where(file => !adminPages.Contains(Path.GetFileName(file)))

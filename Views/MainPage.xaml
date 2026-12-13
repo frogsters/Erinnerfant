@@ -306,7 +306,7 @@
                     strip at the top of the content, so it scrolls away with it. Its height is fixed and the same on every day.
                 -->
                 <controls:TodayPanelView BindingContext="{Binding TodayCard}"
-                                         StackActions="{Binding Source={RelativeSource AncestorType={x:Type ContentPage}}, Path=BindingContext.Appearance.StacksTodayActions}" />
+                                         StackActions="{Binding Source={RelativeSource AncestorType={x:Type vm:MainViewModel}}, Path=Appearance.StacksTodayActions}" />
 
                 <!--
                     Task bar (issues #71, #80): full width in the accent color like the help strip, only while a task is open.

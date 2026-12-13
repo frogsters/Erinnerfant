@@ -15,5 +15,8 @@ public enum ProactiveCardAction
     Navigate = 2,
 
     /// <summary>Opens the list whose id is in <see cref="ProactiveCard.PrimaryActionPayload"/> (issue #86).</summary>
-    OpenList = 3
+    OpenList = 3,
+
+    /// <summary>Opens the registered page whose route is in <see cref="ProactiveCard.PrimaryActionPayload"/> (issue #90).</summary>
+    OpenPage = 4
 }

@@ -34,5 +34,8 @@ public enum ProactiveCardType
     CheckIn = 8,
 
     /// <summary>The morning invitation to look back on yesterday and the last week, followed by a recall quiz (issue #49).</summary>
-    MorningRoutine = 9
+    MorningRoutine = 9,
+
+    /// <summary>A nudge while the elephant is sad or grumpy, naming the weakest activity (issue #90).</summary>
+    MoodHint = 10
 }

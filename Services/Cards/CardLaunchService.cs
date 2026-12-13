@@ -39,6 +39,9 @@ public sealed class CardLaunchService : ICardLaunchService
                 await _navigation.GoToAsync(Routes.Tasks);
                 await _navigation.PushAsync(Routes.ListDetail, ListNavigation.CreateDetailParameters(listId));
                 break;
+            case ProactiveCardAction.OpenPage when !string.IsNullOrWhiteSpace(payload):
+                await _navigation.PushAsync(payload);
+                break;
             case ProactiveCardAction.Navigate when !string.IsNullOrWhiteSpace(payload):
                 await _navigation.GoToAsync(payload);
                 break;

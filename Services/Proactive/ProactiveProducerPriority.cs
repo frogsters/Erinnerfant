@@ -18,6 +18,9 @@ public enum ProactiveProducerPriority
     /// <summary>The morning routine (issue #49): one calm invitation after getting up.</summary>
     MorningRoutine = 3,
 
+    /// <summary>The nudge while the elephant is sad or grumpy (issue #90).</summary>
+    MoodHint = 4,
+
     /// <summary>The gentle daily check-ins (issue #37); they only fill what the budget leaves.</summary>
-    CheckIns = 4
+    CheckIns = 5
 }

@@ -35,6 +35,9 @@ public static class ProactiveCardPrimaryAction
             case ProactiveCardAction.Navigate when !string.IsNullOrWhiteSpace(payload):
                 await navigation.GoToAsync(payload);
                 break;
+            case ProactiveCardAction.OpenPage when !string.IsNullOrWhiteSpace(payload):
+                await navigation.PushAsync(payload);
+                break;
             case ProactiveCardAction.OpenList when Guid.TryParse(payload, out var listId):
                 await navigation.PushAsync(Routes.ListDetail, ListNavigation.CreateDetailParameters(listId));
                 break;

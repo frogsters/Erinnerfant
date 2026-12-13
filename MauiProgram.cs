@@ -279,6 +279,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IProactiveCardProducer, CheckInCardProducer>();
         builder.Services.AddSingleton<IMorningRoutineStateStore, PreferencesMorningRoutineStateStore>();
         builder.Services.AddSingleton<IProactiveCardProducer, MorningRoutineCardProducer>();
+        builder.Services.AddSingleton<IMoodHintStateStore, PreferencesMoodHintStateStore>();
+        builder.Services.AddSingleton<IProactiveCardProducer, MoodHintCardProducer>();
         builder.Services.AddSingleton<IProactiveWorkerService, ProactiveWorkerService>();
 #if ANDROID
         builder.Services.AddSingleton<IProactiveWorkerScheduler, Platforms.Android.Services.Proactive.AndroidProactiveWorkerScheduler>();

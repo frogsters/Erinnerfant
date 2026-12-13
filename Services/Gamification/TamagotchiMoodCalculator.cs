@@ -3,7 +3,8 @@ namespace Erinnerfant.Services.Gamification;
 /// <summary>
 /// Pure rules of the elephant's mood (issue #31): every available activity is filled up to its target, the average is
 /// the fulfillment. The elephant is happy from <see cref="TamagotchiOptions.HappyThreshold"/> or with enough fully fed
-/// activities, grumpy below <see cref="TamagotchiOptions.SadThreshold"/> and sad in between.
+/// activities, grumpy below <see cref="TamagotchiOptions.SadThreshold"/> and sad in between. Since issue #91 the elephant
+/// is only happy with enough conversations: the calls activity must reach <see cref="TamagotchiOptions.HappyCallsFill"/>.
 /// </summary>
 public static class TamagotchiMoodCalculator
 {
@@ -29,16 +30,25 @@ public static class TamagotchiMoodCalculator
 
         // Without any activity to count there is nothing to miss.
         var ratio = available.Count == 0 ? 1 : available.Average(c => c.Fill);
-        var mood = ResolveMood(ratio, available.Count(c => c.IsFed), options, allowGrumpyMood);
+        var calls = categories.Single(c => c.Category == TamagotchiCategory.Calls);
+        var callsGateOpen = !calls.IsAvailable || calls.Fill >= options.HappyCallsFill;
+        var mood = ResolveMood(ratio, available.Count(c => c.IsFed), options, allowGrumpyMood, callsGateOpen);
         return new TamagotchiStatus(mood, ratio, activity, categories, options.Window);
     }
 
     /// <summary>Gets the mood of a fulfillment and the number of fully fed activities.</summary>
-    public static TamagotchiMood ResolveMood(double ratio, int fedCategories, TamagotchiOptions options, bool allowGrumpyMood)
+    /// <param name="ratio">The average fill of the available activities.</param>
+    /// <param name="fedCategories">The number of fully fed activities.</param>
+    /// <param name="options">Targets and thresholds.</param>
+    /// <param name="allowGrumpyMood">Whether the elephant may become grumpy.</param>
+    /// <param name="callsGateOpen">
+    /// Whether the conversations suffice for happiness (issue #91); otherwise the lower moods apply as usual.
+    /// </param>
+    public static TamagotchiMood ResolveMood(double ratio, int fedCategories, TamagotchiOptions options, bool allowGrumpyMood, bool callsGateOpen = true)
     {
         ArgumentNullException.ThrowIfNull(options);
 
-        if (ratio >= options.HappyThreshold || fedCategories >= options.HappyFedCategories)
+        if (callsGateOpen && (ratio >= options.HappyThreshold || fedCategories >= options.HappyFedCategories))
         {
             return TamagotchiMood.Happy;
         }

@@ -243,6 +243,21 @@ public partial class MainViewModel : ViewModelBase
         UpdateEngagementCues();
     });
 
+    /// <summary>
+    /// Opens the app drawer after a swipe to the left on the start page (issue #78). Does nothing while the action sheet, a
+    /// list overlay or the drawer itself is open, or while no app is offered, e.g. in the kiosk mode.
+    /// </summary>
+    [RelayCommand]
+    private void OpenAppDrawerBySwipe()
+    {
+        if (_menus.IsOpen || Lists.IsOverlayOpen || Apps.IsDrawerOpen)
+        {
+            return;
+        }
+
+        Apps.OpenDrawerCommand.Execute(null);
+    }
+
     /// <summary>Greets softly after a longer pause (issue #37); call once the page is loaded.</summary>
     public Task GreetAsync() => Engagement.GreetAsync();
 

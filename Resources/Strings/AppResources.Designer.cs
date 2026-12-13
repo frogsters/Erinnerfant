@@ -8868,15 +8868,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Schließen.
-        /// </summary>
-        public static string DashboardAppsDrawerClose {
-            get {
-                return ResourceManager.GetString("DashboardAppsDrawerClose", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Noch keine Apps gewählt. Wähle die Apps aus, die hier zum Öffnen erscheinen sollen..
         /// </summary>
         public static string DashboardAppsSetupHint {
@@ -12059,6 +12050,24 @@ namespace Erinnerfant.Resources.Strings {
         public static string DashboardSectionMoveDownFormat {
             get {
                 return ResourceManager.GetString("DashboardSectionMoveDownFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück.
+        /// </summary>
+        public static string DashboardAppsDrawerBack {
+            get {
+                return ResourceManager.GetString("DashboardAppsDrawerBack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zur Startseite.
+        /// </summary>
+        public static string DashboardAppsDrawerBackDescription {
+            get {
+                return ResourceManager.GetString("DashboardAppsDrawerBackDescription", resourceCulture);
             }
         }
     }

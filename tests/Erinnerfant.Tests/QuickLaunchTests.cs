@@ -797,14 +797,14 @@ public sealed class QuickLaunchTests
     }
 
     [Fact]
-    public void MainPage_AllAppsIsAPlainTextButtonWithoutSwipeOrFloatingAlternatives()
+    public void MainPage_AllAppsIsAPlainTextButtonAsTheFallbackToTheSwipe()
     {
         var page = Load("Views", "MainPage.xaml");
 
         var button = Named(page, "AppsDrawerButton");
         Assert.Equal("{x:Static strings:AppResources.DashboardAppsAllApps}", (string?)button.Attribute("Text"));
         Assert.Equal("{StaticResource DashboardTextButton}", (string?)button.Attribute("Style"));
-        Assert.DoesNotContain(page.Descendants(), e => e.Name.LocalName == "SwipeGestureRecognizer");
+        Assert.DoesNotContain(page.Descendants(), e => e.Name.LocalName == "FloatingActionButton");
 
         var styles = Load("Styles", "Styles.xaml");
         var style = styles.Elements().Single(e => (string?)e.Attribute(X + "Key") == "DashboardTextButton");
@@ -827,7 +827,7 @@ public sealed class QuickLaunchTests
         Assert.DoesNotContain(drawer.DescendantsAndSelf(), e => e.Attribute("MaximumHeightRequest") is not null);
         Assert.DoesNotContain(drawer.DescendantsAndSelf(), e => (string?)e.Attribute("VerticalOptions") == "End");
 
-        var close = Named(page, "AppDrawerCloseButton");
+        var close = Named(page, "AppDrawerBackButton");
         Assert.Equal("{Binding Apps.CloseDrawerCommand}", (string?)close.Attribute("Command"));
         var entry = Named(page, "AppDrawerSearchEntry");
         Assert.Equal("{Binding Apps.DrawerSearchText}", (string?)entry.Attribute("Text"));
@@ -843,10 +843,10 @@ public sealed class QuickLaunchTests
         Assert.Equal("{Binding Apps.DrawerRows}", (string?)drawerGrid.Attribute("BindableLayout.ItemsSource"));
         Assert.Equal("{StaticResource AppRowTemplate}", (string?)drawerGrid.Attribute("BindableLayout.ItemTemplate"));
 
-        // Header with the close button, then the search bar, then "Zuletzt genutzt", then every app.
-        var order = drawer.Descendants().Where(e => (string?)e.Attribute(X + "Name") is "AppDrawerCloseButton" or "AppDrawerSearch" or "AppDrawerRecent" or "AppDrawerGrid")
+        // Header with the back button, then the search bar, then "Zuletzt genutzt", then every app.
+        var order = drawer.Descendants().Where(e => (string?)e.Attribute(X + "Name") is "AppDrawerBackButton" or "AppDrawerSearch" or "AppDrawerRecent" or "AppDrawerGrid")
             .Select(e => (string?)e.Attribute(X + "Name"));
-        Assert.Equal(["AppDrawerCloseButton", "AppDrawerSearch", "AppDrawerRecent", "AppDrawerGrid"], order);
+        Assert.Equal(["AppDrawerBackButton", "AppDrawerSearch", "AppDrawerRecent", "AppDrawerGrid"], order);
         Assert.Equal("{x:Static strings:AppResources.DashboardAppsAllApps}", (string?)drawer.Descendants().First(e => e.Name.LocalName == "Label").Attribute("Text"));
     }
 

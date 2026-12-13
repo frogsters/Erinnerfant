@@ -75,7 +75,7 @@
     <None Include="..\..\Controls\MicrophoneIconButton.cs" Link="Markup\CodeBehind\Controls\MicrophoneIconButton.cs" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Platforms\Android\AndroidManifest.xml" Link="Markup\Android\AndroidManifest.xml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Platforms\Android\Resources\values\styles.xml" Link="Markup\Android\styles.xml" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\ViewModels\GamesViewModel.cs;..\..\ViewModels\LogEventViewModel.cs" Link="Markup\Navigation\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\ViewModels\GamesViewModel.cs;..\..\ViewModels\LogEventViewModel.cs;..\..\ViewModels\MainViewModel.cs" Link="Markup\Navigation\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\AppShell.xaml;..\..\AppShell.xaml.cs" Link="Markup\Shell\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\App.xaml.cs;..\..\MauiProgram.cs;..\..\AppAccessCoordinator.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Services\Proactive\ProactiveWorkerService.cs;..\..\Services\Proactive\ContactReminderCardProducer.cs;..\..\Platforms\Android\Services\Proactive\Android*.cs" Link="Markup\Startup\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

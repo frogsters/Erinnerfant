@@ -2978,9 +2978,6 @@
   <data name="DashboardAppsDrawerHint" xml:space="preserve">
     <value>Tippe auf eine App, um sie zu öffnen.</value>
   </data>
-  <data name="DashboardAppsDrawerClose" xml:space="preserve">
-    <value>Schließen</value>
-  </data>
   <data name="DashboardAppsSetupHint" xml:space="preserve">
     <value>Noch keine Apps gewählt. Wähle die Apps aus, die hier zum Öffnen erscheinen sollen.</value>
   </data>
@@ -4042,5 +4039,11 @@
   </data>
   <data name="DashboardSectionMoveDownFormat" xml:space="preserve">
     <value>{0} nach unten verschieben</value>
+  </data>
+  <data name="DashboardAppsDrawerBack" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="DashboardAppsDrawerBackDescription" xml:space="preserve">
+    <value>Zurück zur Startseite</value>
   </data>
 </root>

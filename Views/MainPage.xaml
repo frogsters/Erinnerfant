@@ -290,7 +290,17 @@
         <ScrollView x:Name="ContentScroll"
                     Grid.Row="1"
                     Scrolled="OnContentScrolled">
-            <VerticalStackLayout Spacing="0">
+            <!--
+                A swipe to the left opens the app drawer (issue #78), the same way the diary pages through days. The layout is
+                transparent but hit-testable, so the gesture works between the widgets; vertical scrolling stays with the
+                ScrollView because only a mainly horizontal fling counts as a swipe. The "Alle Apps" button remains the fallback.
+            -->
+            <VerticalStackLayout Spacing="0"
+                                 BackgroundColor="Transparent">
+                <VerticalStackLayout.GestureRecognizers>
+                    <SwipeGestureRecognizer Direction="Left"
+                                            Command="{Binding OpenAppDrawerBySwipeCommand}" />
+                </VerticalStackLayout.GestureRecognizers>
                 <!--
                     Today panel (issues #53, #60): a full-width strip without card frame, flush beneath the header and the help
                     strip at the top of the content, so it scrolls away with it. Its height is fixed and the same on every day.
@@ -784,8 +794,8 @@
         </Grid>
 
         <!--
-            Full-screen app drawer "Alle Apps" (issues #38, #65) over the whole page, not a panel: a header with "Schließen" (back
-            closes it too), the live search bar, the row "Zuletzt genutzt" and every approved app from A to Z, all in the
+            Full-screen app drawer "Alle Apps" (issues #38, #65, #78) over the whole page, not a panel: a header with the large
+            "Zurück" button (the system back button and a swipe to the right close it too), the live search bar, the row "Zuletzt genutzt" and every approved app from A to Z, all in the
             columns of the text size. Only apps the admin approved are offered. It is closed whenever the kiosk mode starts (issue #52).
         -->
         <Grid x:Name="AppDrawer"
@@ -795,18 +805,32 @@
               Padding="{DynamicResource SpacingM}"
               RowDefinitions="Auto,Auto,Auto,*"
               RowSpacing="{DynamicResource SpacingSM}">
+            <Grid.GestureRecognizers>
+                <SwipeGestureRecognizer Direction="Right"
+                                        Command="{Binding Apps.CloseDrawerCommand}" />
+            </Grid.GestureRecognizers>
             <Grid x:Name="AppDrawerHeader"
-                  ColumnDefinitions="*,Auto"
+                  ColumnDefinitions="Auto,*"
                   ColumnSpacing="{DynamicResource SpacingSM}">
-                <Label Style="{StaticResource SubheadlineLabel}"
+                <Button x:Name="AppDrawerBackButton"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.DashboardAppsDrawerBack}"
+                        ContentLayout="Left,8"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        Command="{Binding Apps.CloseDrawerCommand}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.DashboardAppsDrawerBackDescription}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                         Glyph="{x:Static res:Icons.ChevronLeft}"
+                                         Color="{DynamicResource Primary}"
+                                         Size="28" />
+                    </Button.ImageSource>
+                </Button>
+                <Label Grid.Column="1"
+                       Style="{StaticResource SubheadlineLabel}"
                        VerticalOptions="Center"
                        SemanticProperties.HeadingLevel="Level1"
                        Text="{x:Static strings:AppResources.DashboardAppsAllApps}" />
-                <Button x:Name="AppDrawerCloseButton"
-                        Grid.Column="1"
-                        Style="{StaticResource SecondaryButton}"
-                        Text="{x:Static strings:AppResources.DashboardAppsDrawerClose}"
-                        Command="{Binding Apps.CloseDrawerCommand}" />
             </Grid>
             <Border x:Name="AppDrawerSearch"
                     Grid.Row="1"

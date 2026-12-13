@@ -86,6 +86,9 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.CheckInsPerDay"/> (added with the configurable check-ins of issue #53).</summary>
     public const string CheckInsPerDayKey = "settings.checkInsPerDay";
 
+    /// <summary>Key of <see cref="AppSettings.PlaceAddPermission"/> (added with the places overview of issue #77).</summary>
+    public const string PlaceAddPermissionKey = "settings.placeAddPermission";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -118,7 +121,8 @@ public static class AppSettingsStorage
             [QuietHoursKey] = SettingsValueParser.ToStoredValue(settings.QuietHours),
             [MorningRoutineKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutine),
             [MorningRoutineMinutesKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutineMinutes),
-            [CheckInsPerDayKey] = SettingsValueParser.ToStoredValue(settings.CheckInsPerDay)
+            [CheckInsPerDayKey] = SettingsValueParser.ToStoredValue(settings.CheckInsPerDay),
+            [PlaceAddPermissionKey] = SettingsValueParser.ToStoredValue(settings.PlaceAddPermission)
         };
     }
 
@@ -155,7 +159,8 @@ public static class AppSettingsStorage
             Read(read, QuietHoursKey, Defaults.QuietHours, SettingsValueParser.TryParse, logger),
             Read(read, MorningRoutineKey, Defaults.MorningRoutine, SettingsValueParser.TryParseFlag, logger),
             Read(read, MorningRoutineMinutesKey, Defaults.MorningRoutineMinutes, InRange(AppSettings.IsValidMorningRoutineMinutes), logger),
-            Read(read, CheckInsPerDayKey, Defaults.CheckInsPerDay, InRange(AppSettings.IsValidCheckInsPerDay), logger));
+            Read(read, CheckInsPerDayKey, Defaults.CheckInsPerDay, InRange(AppSettings.IsValidCheckInsPerDay), logger),
+            Read(read, PlaceAddPermissionKey, Defaults.PlaceAddPermission, SettingsValueParser.TryParse, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

@@ -12277,5 +12277,194 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DemoMoodPreviewDescription", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Orte.
+        /// </summary>
+        public static string NavPlaces {
+            get {
+                return ResourceManager.GetString("NavPlaces", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Orte.
+        /// </summary>
+        public static string PlacesOverviewTitle {
+            get {
+                return ResourceManager.GetString("PlacesOverviewTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Karte.
+        /// </summary>
+        public static string PlacesOverviewMap {
+            get {
+                return ResourceManager.GetString("PlacesOverviewMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Liste.
+        /// </summary>
+        public static string PlacesOverviewList {
+            get {
+                return ResourceManager.GetString("PlacesOverviewList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zwischen Karte und Liste wechseln.
+        /// </summary>
+        public static string PlacesOverviewModeDescription {
+            get {
+                return ResourceManager.GetString("PlacesOverviewModeDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unbenannter Ort.
+        /// </summary>
+        public static string PlacesOverviewUnnamed {
+            get {
+                return ResourceManager.GetString("PlacesOverviewUnnamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unbenannte Orte zeigen.
+        /// </summary>
+        public static string PlacesOverviewShowUnnamed {
+            get {
+                return ResourceManager.GetString("PlacesOverviewShowUnnamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unbenannte Orte ausblenden.
+        /// </summary>
+        public static string PlacesOverviewHideUnnamed {
+            get {
+                return ResourceManager.GetString("PlacesOverviewHideUnnamed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to © OpenStreetMap contributors.
+        /// </summary>
+        public static string PlacesOverviewAttribution {
+            get {
+                return ResourceManager.GetString("PlacesOverviewAttribution", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Orte gespeichert..
+        /// </summary>
+        public static string PlacesOverviewEmpty {
+            get {
+                return ResourceManager.GetString("PlacesOverviewEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Für diesen Eintrag gibt es keinen Standort auf der Karte..
+        /// </summary>
+        public static string PlacesOverviewNoPosition {
+            get {
+                return ResourceManager.GetString("PlacesOverviewNoPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auf großer Karte zeigen.
+        /// </summary>
+        public static string PlacesOverviewShowOnBigMap {
+            get {
+                return ResourceManager.GetString("PlacesOverviewShowOnBigMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neuen Ort hinzufügen.
+        /// </summary>
+        public static string PlacesOverviewAdd {
+            get {
+                return ResourceManager.GetString("PlacesOverviewAdd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Besuche · zuletzt {1}.
+        /// </summary>
+        public static string PlacesOverviewVisitsFormat {
+            get {
+                return ResourceManager.GetString("PlacesOverviewVisitsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Besuche.
+        /// </summary>
+        public static string PlacesOverviewVisitsNone {
+            get {
+                return ResourceManager.GetString("PlacesOverviewVisitsNone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Karte mit den gespeicherten Orten.
+        /// </summary>
+        public static string PlacesOverviewMapDescription {
+            get {
+                return ResourceManager.GetString("PlacesOverviewMapDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neue Orte durch den Nutzer.
+        /// </summary>
+        public static string PlacesAddPermissionTitle {
+            get {
+                return ResourceManager.GetString("PlacesAddPermissionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Legt fest, ob in der Orte-Ansicht „Neuen Ort hinzufügen“ angeboten wird. „Automatisch“ erlaubt es in der normalen Darstellung und blendet es in der einfachen Darstellung aus..
+        /// </summary>
+        public static string PlacesAddPermissionHint {
+            get {
+                return ResourceManager.GetString("PlacesAddPermissionHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatisch.
+        /// </summary>
+        public static string PlacesAddPermissionAutomatic {
+            get {
+                return ResourceManager.GetString("PlacesAddPermissionAutomatic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erlaubt.
+        /// </summary>
+        public static string PlacesAddPermissionAllowed {
+            get {
+                return ResourceManager.GetString("PlacesAddPermissionAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nicht erlaubt.
+        /// </summary>
+        public static string PlacesAddPermissionBlocked {
+            get {
+                return ResourceManager.GetString("PlacesAddPermissionBlocked", resourceCulture);
+            }
+        }
     }
 }

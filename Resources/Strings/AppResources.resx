@@ -4115,4 +4115,67 @@
   <data name="DemoMoodPreviewDescription" xml:space="preserve">
     <value>Vorschau des Elefanten: {0}</value>
   </data>
+  <data name="NavPlaces" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="PlacesOverviewTitle" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="PlacesOverviewMap" xml:space="preserve">
+    <value>Karte</value>
+  </data>
+  <data name="PlacesOverviewList" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="PlacesOverviewModeDescription" xml:space="preserve">
+    <value>Zwischen Karte und Liste wechseln</value>
+  </data>
+  <data name="PlacesOverviewUnnamed" xml:space="preserve">
+    <value>Unbenannter Ort</value>
+  </data>
+  <data name="PlacesOverviewShowUnnamed" xml:space="preserve">
+    <value>Unbenannte Orte zeigen</value>
+  </data>
+  <data name="PlacesOverviewHideUnnamed" xml:space="preserve">
+    <value>Unbenannte Orte ausblenden</value>
+  </data>
+  <data name="PlacesOverviewAttribution" xml:space="preserve">
+    <value>© OpenStreetMap contributors</value>
+  </data>
+  <data name="PlacesOverviewEmpty" xml:space="preserve">
+    <value>Noch keine Orte gespeichert.</value>
+  </data>
+  <data name="PlacesOverviewNoPosition" xml:space="preserve">
+    <value>Für diesen Eintrag gibt es keinen Standort auf der Karte.</value>
+  </data>
+  <data name="PlacesOverviewShowOnBigMap" xml:space="preserve">
+    <value>Auf großer Karte zeigen</value>
+  </data>
+  <data name="PlacesOverviewAdd" xml:space="preserve">
+    <value>Neuen Ort hinzufügen</value>
+  </data>
+  <data name="PlacesOverviewVisitsFormat" xml:space="preserve">
+    <value>{0} Besuche · zuletzt {1}</value>
+  </data>
+  <data name="PlacesOverviewVisitsNone" xml:space="preserve">
+    <value>Noch keine Besuche</value>
+  </data>
+  <data name="PlacesOverviewMapDescription" xml:space="preserve">
+    <value>Karte mit den gespeicherten Orten</value>
+  </data>
+  <data name="PlacesAddPermissionTitle" xml:space="preserve">
+    <value>Neue Orte durch den Nutzer</value>
+  </data>
+  <data name="PlacesAddPermissionHint" xml:space="preserve">
+    <value>Legt fest, ob in der Orte-Ansicht „Neuen Ort hinzufügen“ angeboten wird. „Automatisch“ erlaubt es in der normalen Darstellung und blendet es in der einfachen Darstellung aus.</value>
+  </data>
+  <data name="PlacesAddPermissionAutomatic" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="PlacesAddPermissionAllowed" xml:space="preserve">
+    <value>Erlaubt</value>
+  </data>
+  <data name="PlacesAddPermissionBlocked" xml:space="preserve">
+    <value>Nicht erlaubt</value>
+  </data>
 </root>

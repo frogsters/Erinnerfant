@@ -63,6 +63,20 @@ public enum HelpButtonStyle
     Hidden = 2
 }
 
+/// <summary>Whether the user may add new places on the places overview (issue #77).</summary>
+/// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
+public enum PlaceAddPermission
+{
+    /// <summary>Allowed in the normal view, hidden in the simple view.</summary>
+    Automatic = 0,
+
+    /// <summary>Allowed in both views.</summary>
+    Allowed = 1,
+
+    /// <summary>Never offered.</summary>
+    Blocked = 2
+}
+
 /// <summary>Landscape the elephant of the start page header stands in (issue #31); it follows the elephant's mood (issue #79).</summary>
 /// <remarks>Values are fixed explicitly: new options are appended.</remarks>
 public enum TamagotchiScene
@@ -125,6 +139,7 @@ public enum CallNoteReminderChannel
 /// <param name="TamagotchiAllowGrumpyMood">
 /// Whether the elephant may become grumpy when neglected; off, its lowest mood is sad (issue #31).
 /// </param>
+/// <param name="PlaceAddPermission">Whether the user may add new places on the places overview (issue #77).</param>
 /// <param name="CallNoteReminderChannel">How the reminder to note a finished phone call is delivered (issue #33).</param>
 /// <param name="DemoMode">
 /// Whether the demo mode accelerates the elephant, its visitors and the start page hints to minutes and seconds, only
@@ -173,7 +188,8 @@ public sealed record AppSettings(
     QuietHoursPreset QuietHours = QuietHoursPreset.Standard,
     bool MorningRoutine = true,
     int MorningRoutineMinutes = AppSettings.DefaultMorningRoutineMinutes,
-    int CheckInsPerDay = AppSettings.DefaultCheckInsPerDay)
+    int CheckInsPerDay = AppSettings.DefaultCheckInsPerDay,
+    PlaceAddPermission PlaceAddPermission = PlaceAddPermission.Automatic)
 {
     /// <summary>The fewest check-ins per day.</summary>
     public const int MinCheckInsPerDay = 1;

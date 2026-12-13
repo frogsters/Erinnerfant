@@ -23,8 +23,11 @@ public static class Routes
     /// <summary>Sub-page of the settings for the initial setup (admin tier).</summary>
     public const string Setup = "SetupPage";
 
-    /// <summary>Settings start page with one tile per settings area (admin tier).</summary>
+    /// <summary>Settings start page with one entry per settings group (admin tier, issue #74).</summary>
     public const string Settings = "SettingsPage";
+
+    /// <summary>Page of one settings group listing its settings areas (admin tier, issue #74).</summary>
+    public const string SettingsGroup = "SettingsGroupPage";
 
     /// <summary>Sub-page for theme, contrast, colors and text size (admin tier).</summary>
     public const string AppearanceSettings = "AppearanceSettingsPage";

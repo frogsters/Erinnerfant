@@ -3989,6 +3989,21 @@
   <data name="DashboardTaskBarShortFormat" xml:space="preserve">
     <value>{0} Aufgaben</value>
   </data>
+  <data name="SettingsGroupStart" xml:space="preserve">
+    <value>Startseite &amp; Darstellung</value>
+  </data>
+  <data name="SettingsGroupContents" xml:space="preserve">
+    <value>Inhalte &amp; Alltag</value>
+  </data>
+  <data name="SettingsGroupGames" xml:space="preserve">
+    <value>Spiele &amp; Training</value>
+  </data>
+  <data name="SettingsGroupSecurity" xml:space="preserve">
+    <value>Sicherheit &amp; System</value>
+  </data>
+  <data name="SettingsGroupDemo" xml:space="preserve">
+    <value>Entwickler &amp; Demo</value>
+  </data>
   <data name="DashboardTaskBarHint" xml:space="preserve">
     <value>Tippen öffnet die Liste aller Aufgaben</value>
   </data>

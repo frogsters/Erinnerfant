@@ -430,6 +430,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppointmentViewModel>();
         builder.Services.AddTransient<SetupViewModel>();
         builder.Services.AddTransient<SettingsViewModel>();
+        builder.Services.AddTransient<SettingsGroupViewModel>();
         builder.Services.AddTransient<AppearanceSettingsViewModel>();
         builder.Services.AddTransient<DashboardWidgetSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
@@ -480,6 +481,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppointmentPage>();
         builder.Services.AddTransient<SetupPage>();
         builder.Services.AddTransient<SettingsPage>();
+        builder.Services.AddTransient<SettingsGroupPage>();
         builder.Services.AddTransient<AppearanceSettingsPage>();
         builder.Services.AddTransient<DashboardWidgetSettingsPage>();
         builder.Services.AddTransient<KioskSettingsPage>();

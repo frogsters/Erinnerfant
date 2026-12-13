@@ -11883,6 +11883,51 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Startseite &amp; Darstellung.
+        /// </summary>
+        public static string SettingsGroupStart {
+            get {
+                return ResourceManager.GetString("SettingsGroupStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inhalte &amp; Alltag.
+        /// </summary>
+        public static string SettingsGroupContents {
+            get {
+                return ResourceManager.GetString("SettingsGroupContents", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele &amp; Training.
+        /// </summary>
+        public static string SettingsGroupGames {
+            get {
+                return ResourceManager.GetString("SettingsGroupGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sicherheit &amp; System.
+        /// </summary>
+        public static string SettingsGroupSecurity {
+            get {
+                return ResourceManager.GetString("SettingsGroupSecurity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entwickler &amp; Demo.
+        /// </summary>
+        public static string SettingsGroupDemo {
+            get {
+                return ResourceManager.GetString("SettingsGroupDemo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 1 Aufgabe zu erledigen.
         /// </summary>
         public static string DashboardTaskBarOne {

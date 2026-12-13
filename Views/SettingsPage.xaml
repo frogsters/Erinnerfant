@@ -31,24 +31,17 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <!--
-                Two tiles per row in a plain Grid: a FlexLayout in a scrolling stack can measure shorter than its
-                tiles on Android, and taps outside the measured bounds never reach the tiles.
-            -->
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding TileRows}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="vm:SettingsTileRowViewModel">
-                        <Grid ColumnDefinitions="*,*">
-                            <controls:SettingsTileView Margin="{DynamicResource TileGutter}"
-                                                       BindingContext="{Binding Left}" />
-                            <controls:SettingsTileView Grid.Column="1"
-                                                       Margin="{DynamicResource TileGutter}"
-                                                       BindingContext="{Binding Right}"
-                                                       IsVisible="{Binding HasRight}" />
-                        </Grid>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
+            <!-- One UI style overview (issue #74): one rounded card with one row per settings group. -->
+            <Border Style="{StaticResource SettingsGroupCard}">
+                <VerticalStackLayout Spacing="0"
+                                     BindableLayout.ItemsSource="{Binding Groups}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SettingsEntryViewModel">
+                            <controls:SettingsEntryView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

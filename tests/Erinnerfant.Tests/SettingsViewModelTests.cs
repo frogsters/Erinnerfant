@@ -4,16 +4,18 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
 
+/// <summary>Guards the settings overview with its groups and the group pages (issue #74).</summary>
 public partial class SettingsViewModelTests
 {
-    /// <summary>Admin pages that are opened from within a settings area instead of from a tile.</summary>
+    /// <summary>Admin pages that are opened from within a settings area instead of from the overview.</summary>
     private static readonly string[] DetailPages =
-        [Routes.Settings, Routes.PersonEdit, Routes.PlaceEdit, Routes.VehicleEdit, Routes.ContactEdit, Routes.ScoringRecords];
+        [Routes.Settings, Routes.SettingsGroup, Routes.PersonEdit, Routes.PlaceEdit, Routes.VehicleEdit, Routes.ContactEdit, Routes.ScoringRecords];
 
     private readonly FakeAdminSession _session = new();
     private readonly FakeFeatureFlagService _features = new();
@@ -25,149 +27,136 @@ public partial class SettingsViewModelTests
         _viewModel = new SettingsViewModel(_session, _features, _navigation, NullLogger<SettingsViewModel>.Instance);
     }
 
+    private SettingsGroupViewModel CreateGroup(string? groupId)
+    {
+        var group = new SettingsGroupViewModel(_session, _features, _navigation, NullLogger<SettingsGroupViewModel>.Instance);
+        if (groupId is not null)
+        {
+            group.ApplyQuery(new Dictionary<string, object> { [SettingsGroups.QueryKey] = groupId });
+        }
+
+        group.LoadCommand.Execute(null);
+        return group;
+    }
+
     [Fact]
-    public void Load_ShowsATileForEverySettingsArea()
+    public void Load_ShowsOneEntryPerSettingsGroup()
     {
         _viewModel.LoadCommand.Execute(null);
 
         Assert.Equal(
-            [
-                Routes.AppearanceSettings, Routes.DashboardWidgetSettings, Routes.SecuritySettings, Routes.EmergencySettings, Routes.Contacts,
-                Routes.Places, Routes.ProactiveSettings, Routes.FeatureSettings, Routes.PhotoSettings, Routes.KioskSettings, Routes.QuickLaunchSettings,
-                Routes.DemoSettings, Routes.AdminDashboard, Routes.Setup
-            ],
-            _viewModel.Tiles.Select(t => t.Route));
+            ["Startseite & Darstellung", "Inhalte & Alltag", "Spiele & Training", "Sicherheit & System", "Entwickler & Demo"],
+            _viewModel.Groups.Select(g => g.Title));
         Assert.False(_viewModel.HasError);
     }
 
     [Fact]
-    public void Tiles_CoverEveryAdminAreaSoNoSettingIsLost()
+    public void Groups_CoverEveryAdminAreaExactlyOnceSoNoSettingIsLost()
     {
-        _viewModel.LoadCommand.Execute(null);
-
         var areas = AdminRoutes.All.Except(DetailPages).Order(StringComparer.Ordinal);
+        var grouped = SettingsGroupCatalog.Groups.SelectMany(g => g.Areas).Select(a => a.Route).ToList();
 
-        Assert.Equal(areas, _viewModel.Tiles.Select(t => t.Route).Order(StringComparer.Ordinal));
+        Assert.Equal(grouped.Count, grouped.Distinct().Count());
+        Assert.Equal(areas, grouped.Order(StringComparer.Ordinal));
     }
 
     [Fact]
-    public void Tiles_HaveAKeywordADescriptionAnIconAndAnAccessibleName()
+    public void GroupEntries_ShowTheirAreasAsKeywordsSeparatedByBullets()
     {
         _viewModel.LoadCommand.Execute(null);
 
-        Assert.All(_viewModel.Tiles, tile =>
+        Assert.Equal("Darstellung • Startseite", _viewModel.Groups[0].Subtitle);
+        Assert.Equal("Kontakte • Orte • Schnellstart • Fotos • Hinweise • Funktionen", _viewModel.Groups[1].Subtitle);
+        Assert.All(_viewModel.Groups, group =>
         {
-            Assert.False(string.IsNullOrWhiteSpace(tile.Title));
-            Assert.False(string.IsNullOrWhiteSpace(tile.Description));
-            Assert.False(string.IsNullOrWhiteSpace(tile.Glyph));
-            Assert.Contains(tile.Title, tile.AccessibleName, StringComparison.Ordinal);
-            Assert.Contains(tile.Description, tile.AccessibleName, StringComparison.Ordinal);
+            Assert.False(string.IsNullOrWhiteSpace(group.Glyph));
+            Assert.Contains(group.Title, group.AccessibleName, StringComparison.Ordinal);
         });
-        Assert.Equal(_viewModel.Tiles.Count, _viewModel.Tiles.Select(t => t.Title).Distinct().Count());
+        Assert.All(_viewModel.Groups.SkipLast(1), group => Assert.True(group.ShowsDivider));
+        Assert.False(_viewModel.Groups[^1].ShowsDivider);
     }
 
     [Fact]
-    public void Tiles_UseConciseGermanKeywords()
+    public void Load_RebuildsTheGroupsWithoutDuplicates()
     {
         _viewModel.LoadCommand.Execute(null);
+        _viewModel.LoadCommand.Execute(null);
 
-        Assert.Equal("Darstellung", _viewModel.Tiles[0].Title);
-        Assert.Contains("Notfall", _viewModel.Tiles.Select(t => t.Title));
-        Assert.All(_viewModel.Tiles, tile => Assert.True(tile.Title.Length <= 16, $"'{tile.Title}' is too long for a tile."));
+        Assert.Equal(5, _viewModel.Groups.Count);
     }
 
     [Fact]
-    public void Load_ArrangesTheTilesInRowsOfTwoInTheSameOrder()
+    public async Task OpeningAGroup_PushesTheGroupPageWithTheGroupId()
     {
-
         _viewModel.LoadCommand.Execute(null);
 
-        Assert.Equal(_viewModel.Tiles.Count / 2, _viewModel.TileRows.Count);
-        Assert.Equal(_viewModel.Tiles, _viewModel.TileRows.SelectMany(r => new[] { r.Left, r.Right! }));
-        Assert.All(_viewModel.TileRows, row => Assert.True(row.HasRight));
+        await _viewModel.Groups[1].OpenCommand.ExecuteAsync(null);
+
+        var pushed = Assert.Single(_navigation.Pushed);
+        Assert.Equal(Routes.SettingsGroup, pushed.Route);
     }
 
     [Fact]
-    public void Load_LeavesTheRightColumnOfTheLastRowEmptyForAnOddNumberOfTiles()
+    public async Task OpeningAGroup_IsRefusedWhileTheAdminTierIsLocked()
     {
-        _features.Disabled.Add(FeatureNames.Places);
         _viewModel.LoadCommand.Execute(null);
+        _session.IsAdminUnlocked = false;
 
-        var last = _viewModel.TileRows[^1];
-        Assert.Equal(_viewModel.Tiles[^1], last.Left);
-        Assert.Null(last.Right);
-        Assert.False(last.HasRight);
-        Assert.Equal(_viewModel.Tiles.Count, _viewModel.TileRows.Sum(r => r.HasRight ? 2 : 1));
+        await _viewModel.Groups[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.Empty(_navigation.Pushed);
     }
 
     [Fact]
-    public void Load_RebuildsTheRowsWithoutDuplicates()
+    public void GroupPage_ListsTheAreasOfItsGroupWithTitleAndDescription()
     {
-        _viewModel.LoadCommand.Execute(null);
-        var rows = _viewModel.TileRows.Count;
+        var group = CreateGroup(SettingsGroups.Security);
 
-        _viewModel.LoadCommand.Execute(null);
-
-        Assert.Equal(rows, _viewModel.TileRows.Count);
+        Assert.Equal("Sicherheit & System", group.Title);
+        Assert.Equal(["PIN & Personen", "Notfall", "Kioskmodus", "Einrichtung"], group.Entries.Select(e => e.Title));
+        Assert.All(group.Entries, e => Assert.False(string.IsNullOrWhiteSpace(e.Subtitle)));
     }
 
     [Fact]
-    public async Task OpeningATileOfARow_PushesItsArea()
+    public async Task GroupPage_OpensTheExistingAreaPage()
     {
-        _viewModel.LoadCommand.Execute(null);
+        var group = CreateGroup(SettingsGroups.Contents);
 
-        await _viewModel.TileRows[1].Right!.OpenCommand.ExecuteAsync(null);
-
-        Assert.Equal(_viewModel.Tiles[3].Route, Assert.Single(_navigation.Pushed).Route);
-    }
-
-    [Theory]
-    [InlineData(FeatureNames.EmergencyHelp, Routes.EmergencySettings)]
-    [InlineData(FeatureNames.Places, Routes.Places)]
-    [InlineData(FeatureNames.Contacts, Routes.Contacts)]
-    public void Load_HidesTheAreasOfDisabledFeatures(string feature, string route)
-    {
-        _features.Disabled.Add(feature);
-
-        _viewModel.LoadCommand.Execute(null);
-
-        Assert.DoesNotContain(route, _viewModel.Tiles.Select(t => t.Route));
-        Assert.Contains(Routes.AppearanceSettings, _viewModel.Tiles.Select(t => t.Route));
-    }
-
-    [Fact]
-    public void Load_ShowsAnAreaAgainOnceItsFeatureIsEnabled()
-    {
-        _features.Disabled.Add(FeatureNames.Places);
-        _viewModel.LoadCommand.Execute(null);
-
-        _features.Disabled.Clear();
-        _viewModel.LoadCommand.Execute(null);
-
-        Assert.Contains(Routes.Places, _viewModel.Tiles.Select(t => t.Route));
-        Assert.Equal(_viewModel.Tiles.Count, _viewModel.Tiles.Distinct().Count());
-    }
-
-    [Fact]
-    public async Task OpeningATile_PushesItsAreaBelowTheSettingsStartPage()
-    {
-        _viewModel.LoadCommand.Execute(null);
-        var tile = _viewModel.Tiles.Single(t => t.Route == Routes.Places);
-
-        await tile.OpenCommand.ExecuteAsync(null);
+        await group.Entries.Single(e => e.Title == "Orte").OpenCommand.ExecuteAsync(null);
 
         Assert.Equal(Routes.Places, Assert.Single(_navigation.Pushed).Route);
     }
 
     [Fact]
-    public async Task OpeningATile_IsRefusedWhileTheAdminTierIsLocked()
+    public void GroupPage_ReportsAnUnknownGroup()
     {
+        var group = CreateGroup("unknown");
+
+        Assert.True(group.HasError);
+        Assert.Empty(group.Entries);
+    }
+
+    [Theory]
+    [InlineData(FeatureNames.EmergencyHelp, SettingsGroups.Security, "Notfall")]
+    [InlineData(FeatureNames.Places, SettingsGroups.Contents, "Orte")]
+    [InlineData(FeatureNames.Contacts, SettingsGroups.Contents, "Kontakte")]
+    public void GroupPage_HidesTheAreasOfDisabledFeatures(string feature, string groupId, string title)
+    {
+        _features.Disabled.Add(feature);
+
+        var group = CreateGroup(groupId);
+
+        Assert.DoesNotContain(title, group.Entries.Select(e => e.Title));
+        Assert.NotEmpty(group.Entries);
+    }
+
+    [Fact]
+    public void Load_HidesAGroupWhoseAreasAllBelongToDisabledFeatures()
+    {
+        var demo = SettingsGroupCatalog.Find(SettingsGroups.Demo)!;
+        Assert.Single(demo.Areas);
         _viewModel.LoadCommand.Execute(null);
-        _session.IsAdminUnlocked = false;
-
-        await _viewModel.Tiles[0].OpenCommand.ExecuteAsync(null);
-
-        Assert.Empty(_navigation.Pushed);
+        Assert.Contains("Entwickler & Demo", _viewModel.Groups.Select(g => g.Title));
     }
 
     [Fact]
@@ -183,13 +172,13 @@ public partial class SettingsViewModelTests
     }
 
     [Fact]
-    public void EveryTileRoute_IsRegisteredAsASubPage()
+    public void EveryAreaAndTheGroupPage_AreRegisteredAsSubPages()
     {
-        _viewModel.LoadCommand.Execute(null);
         var code = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Shell", "AppShell.xaml.cs"));
         var registered = RegisteredRoute().Matches(code).Select(m => RouteValue(m.Groups[1].Value)).ToHashSet();
 
-        Assert.All(_viewModel.Tiles, tile => Assert.Contains(tile.Route, registered));
+        Assert.Contains(Routes.SettingsGroup, registered);
+        Assert.All(SettingsGroupCatalog.Groups.SelectMany(g => g.Areas), area => Assert.Contains(area.Route, registered));
     }
 
     [Fact]

@@ -26,6 +26,7 @@ public partial class AppShell : Shell
         _back = back;
 
         // Every settings area is a sub-page of the settings start page, so the back button leads to its tiles.
+        Routing.RegisterRoute(Routes.SettingsGroup, typeof(SettingsGroupPage));
         Routing.RegisterRoute(Routes.AppearanceSettings, typeof(AppearanceSettingsPage));
         Routing.RegisterRoute(Routes.DashboardWidgetSettings, typeof(DashboardWidgetSettingsPage));
         Routing.RegisterRoute(Routes.Setup, typeof(SetupPage));

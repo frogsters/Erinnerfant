@@ -8,6 +8,7 @@ public static class AdminRoutes
     private static readonly HashSet<string> Protected = new(StringComparer.Ordinal)
     {
         Routes.Settings,
+        Routes.SettingsGroup,
         Routes.AppearanceSettings,
         Routes.DashboardWidgetSettings,
         Routes.KioskSettings,

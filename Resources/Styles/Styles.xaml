@@ -947,4 +947,53 @@
         </Border>
     </DataTemplate>
 
+
+    <!--
+        One UI style settings (issue #74): rounded group cards whose rows have a colored round icon, a bold title and a
+        gray subtitle, separated by thin dividers inside the card only. All colors come from the active palette.
+    -->
+    <Style x:Key="SettingsGroupCard" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 26" />
+        <Setter Property="Padding" Value="0,6" />
+    </Style>
+
+    <Style x:Key="SettingsEntryRow" TargetType="Grid">
+        <Setter Property="Padding" Value="16,10" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+    </Style>
+
+    <Style x:Key="SettingsEntryIconCircle" TargetType="Border">
+        <Setter Property="WidthRequest" Value="40" />
+        <Setter Property="HeightRequest" Value="40" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="Ellipse" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="InputTransparent" Value="True" />
+    </Style>
+
+    <Style x:Key="SettingsEntryIconLabel" TargetType="Label" BasedOn="{StaticResource IconLabel}">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeButton}" />
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+    </Style>
+
+    <Style x:Key="SettingsEntryTitleLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+    </Style>
+
+    <Style x:Key="SettingsEntrySubtitleLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+    </Style>
+
+    <Style x:Key="SettingsEntryDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{DynamicResource SurfaceStroke}" />
+        <Setter Property="Margin" Value="72,0,16,0" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
 </ResourceDictionary>

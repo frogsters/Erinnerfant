@@ -12,7 +12,7 @@ public sealed class ContactSyncServiceTests : IAsyncLifetime
     private readonly TestDatabase _db = new();
     private readonly FixedTimeProvider _time = new(Now);
     private readonly FakeDeviceContactReader _reader = new();
-    private readonly FakeCallLogReader _callLog = new();
+    private readonly FakeCallHistory _callLog = new();
     private readonly FeatureFlagService _features;
     private readonly ContactSyncService _service;
 

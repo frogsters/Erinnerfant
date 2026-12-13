@@ -1,17 +1,17 @@
 namespace Erinnerfant.Models;
 
 /// <summary>
-/// One entry of the device call log as read by the platform; not stored by the app.
+/// One finished call Erinnerfant detected itself (issue #69), without access to the device call log.
 /// </summary>
 public sealed record CallLogEntry
 {
-    /// <summary>Gets the id of the entry in the device call log, stable for the entry's lifetime.</summary>
+    /// <summary>Gets the stable id of the call, e.g. <c>tracked:&lt;ticks&gt;</c>; unique per call.</summary>
     public required string ExternalCallId { get; init; }
 
     /// <summary>Gets the phone number, or <c>null</c> for withheld numbers.</summary>
     public string? PhoneNumber { get; init; }
 
-    /// <summary>Gets the contact name cached by the call log, or <c>null</c> for unknown numbers.</summary>
+    /// <summary>Gets the name of the matching contact, or <c>null</c> for unknown numbers.</summary>
     public string? ContactName { get; init; }
 
     /// <summary>Gets the talk time in seconds; <c>0</c> for calls that did not connect.</summary>

@@ -8,8 +8,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Calls;
 
 /// <summary>
-/// Default <see cref="ICallLogService"/> on top of the platform's <see cref="ICallLogReader"/>,
-/// <see cref="ICallNotificationService"/> and <see cref="ICallMonitorScheduler"/>.
+/// Default <see cref="ICallLogService"/> on top of the <see cref="ICallHistory"/> of detected calls and the
+/// <see cref="ICallNotificationService"/>.
 /// </summary>
 /// <remarks>
 /// Only answered or made calls with talk time get a notification, and only if they ended within
@@ -21,15 +21,14 @@ public sealed class CallLogService : ICallLogService
     /// <summary>Calls that ended longer ago than this get no notification.</summary>
     public static readonly TimeSpan NotificationWindow = TimeSpan.FromHours(2);
 
-    /// <summary>Number of call log entries the background check looks at.</summary>
+    /// <summary>Number of detected calls the check looks at.</summary>
     public const int CheckedEntryCount = 5;
 
-    /// <summary>Number of call log entries read for the list of recent calls.</summary>
+    /// <summary>Number of detected calls read for the list of recent calls.</summary>
     public const int RecentEntryCount = 30;
 
-    private readonly ICallLogReader _reader;
+    private readonly ICallHistory _reader;
     private readonly ICallNotificationService _notifications;
-    private readonly ICallMonitorScheduler _scheduler;
     private readonly ICallRecordRepository _calls;
     private readonly IDatabaseService _database;
     private readonly IPersonRepository _people;
@@ -42,9 +41,8 @@ public sealed class CallLogService : ICallLogService
     /// Initializes a new instance of the <see cref="CallLogService"/> class.
     /// </summary>
     public CallLogService(
-        ICallLogReader reader,
+        ICallHistory reader,
         ICallNotificationService notifications,
-        ICallMonitorScheduler scheduler,
         ICallRecordRepository calls,
         IDatabaseService database,
         IPersonRepository people,
@@ -55,7 +53,6 @@ public sealed class CallLogService : ICallLogService
     {
         _reader = reader;
         _notifications = notifications;
-        _scheduler = scheduler;
         _calls = calls;
         _database = database;
         _people = people;
@@ -90,7 +87,7 @@ public sealed class CallLogService : ICallLogService
 
         if (!_reader.HasAccess)
         {
-            _logger.LogDebug("Call log check skipped: permission not granted");
+            _logger.LogDebug("Call check skipped: call detection not allowed");
             return new CallCheckResult(CallCheckStatus.NoAccess);
         }
 
@@ -299,25 +296,16 @@ public sealed class CallLogService : ICallLogService
     }
 
     /// <inheritdoc />
-    public async Task SyncMonitoringAsync()
+    public async Task CheckPendingCallAsync()
     {
         try
         {
-            await _features.InitializeAsync();
-            if (_features.IsEnabled(FeatureNames.CallLog) && HasCallLogAccess)
-            {
-                _scheduler.Schedule();
-                _logger.LogDebug("Call log monitoring scheduled");
-            }
-            else
-            {
-                _scheduler.Cancel();
-                _logger.LogDebug("Call log monitoring cancelled");
-            }
+            var result = await CheckForNewCallAsync();
+            _logger.LogDebug("Pending call check: {Status}", result.Status);
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Updating the call log monitoring failed");
+            _logger.LogError(ex, "Checking for a pending call failed");
         }
     }
 

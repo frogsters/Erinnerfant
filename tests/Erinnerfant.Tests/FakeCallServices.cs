@@ -3,8 +3,8 @@ using Erinnerfant.Services.Calls;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Call log with settable entries and access.</summary>
-internal sealed class FakeCallLogReader : ICallLogReader
+/// <summary>Call history with settable entries and access.</summary>
+internal sealed class FakeCallHistory : ICallHistory
 {
     public bool IsSupported { get; set; } = true;
 
@@ -47,12 +47,45 @@ internal sealed class FakeCallNotificationService : ICallNotificationService
     public void Cancel(Guid callRecordId) => Cancelled.Add(callRecordId);
 }
 
-/// <summary>Records whether the background check is scheduled.</summary>
-internal sealed class FakeCallMonitorScheduler : ICallMonitorScheduler
+/// <summary>Call tracking state in memory.</summary>
+internal sealed class FakeCallTrackingStore : ICallTrackingStore
 {
-    public bool? IsScheduled { get; private set; }
+    public CallSession? Session { get; set; }
 
-    public void Schedule() => IsScheduled = true;
+    public List<CallLogEntry> History { get; } = new();
 
-    public void Cancel() => IsScheduled = false;
+    public CallSession? LoadSession() => Session is null ? null : Session with { };
+
+    public void SaveSession(CallSession? session) => Session = session is null ? null : session with { };
+
+    public IReadOnlyList<CallLogEntry> LoadHistory() => History.ToList();
+
+    public void SaveHistory(IReadOnlyList<CallLogEntry> calls)
+    {
+        History.Clear();
+        History.AddRange(calls);
+    }
+}
+
+/// <summary>Call detection access with settable state.</summary>
+internal sealed class FakeCallDetectionAccess : ICallDetectionAccess
+{
+    public bool IsSupported { get; set; } = true;
+
+    public bool CanTrackCallState { get; set; } = true;
+
+    public bool IsCallScreeningRoleHeld { get; set; }
+
+    public bool GrantRoleOnRequest { get; set; } = true;
+
+    public int RoleRequests { get; private set; }
+
+    public Task<bool> RequestCallStateAccessAsync() => Task.FromResult(CanTrackCallState);
+
+    public Task<bool> RequestCallScreeningRoleAsync()
+    {
+        RoleRequests++;
+        IsCallScreeningRoleHeld |= GrantRoleOnRequest;
+        return Task.FromResult(IsCallScreeningRoleHeld);
+    }
 }

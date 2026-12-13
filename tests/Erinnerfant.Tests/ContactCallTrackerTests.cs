@@ -9,7 +9,7 @@ public sealed class ContactCallTrackerTests : IAsyncLifetime
     private static readonly DateTimeOffset Now = new(2026, 12, 11, 10, 0, 0, TimeSpan.Zero);
 
     private readonly TestDatabase _db = new();
-    private readonly FakeCallLogReader _callLog = new();
+    private readonly FakeCallHistory _callLog = new();
     private readonly FixedTimeProvider _time = new(Now);
     private readonly FakeSettingsService _settings = new();
     private readonly ContactCallTracker _tracker;

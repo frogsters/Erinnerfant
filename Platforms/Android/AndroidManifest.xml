@@ -21,12 +21,13 @@
 	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-	<uses-permission android:name="android.permission.READ_CALL_LOG" />
 	<uses-permission android:name="android.permission.READ_CALENDAR" />
 	<uses-permission android:name="android.permission.READ_CONTACTS" />
 	<!-- Optional gallery access of the photo pool (issue #34); picking photos with the system photo picker needs no permission. -->
 	<uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
 	<uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+	<!-- Answered, missed and the approximate length of calls for the diary (issue #69); replaces READ_CALL_LOG. -->
+	<uses-permission android:name="android.permission.READ_PHONE_STATE" />
 	<!-- Required by the persisted periodic job of the proactive worker (JobInfo.SetPersisted), which survives a reboot. -->
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<uses-permission android:name="android.permission.RECORD_AUDIO" />

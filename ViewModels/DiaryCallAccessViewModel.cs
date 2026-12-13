@@ -8,13 +8,13 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The call section of the diary filter "Telefonate" (issue #55), which replaced the separate calls page: access to
-/// the Android call log and its notifications, and the manual entry that is the only way on iOS.
+/// The call section of the diary filter "Telefonate" (issue #55), which replaced the separate calls page: the call detection
+/// setup (phone state and notifications, then the call screening role, issue #69) and the manual entry that is the only way on iOS.
 /// </summary>
 public partial class DiaryCallAccessViewModel : ViewModelBase
 {
     private readonly ICallLogService _callLog;
-    private readonly ICallPermissionService _permissions;
+    private readonly ICallDetectionAccess _access;
     private readonly ICallNotificationService _notifications;
     private readonly INavigationService _navigation;
 
@@ -25,6 +25,9 @@ public partial class DiaryCallAccessViewModel : ViewModelBase
     private bool needsNotificationPermission;
 
     [ObservableProperty]
+    private bool needsCallScreening;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasPermissionMessage))]
     private string? permissionMessage;
 
@@ -33,19 +36,19 @@ public partial class DiaryCallAccessViewModel : ViewModelBase
     /// </summary>
     public DiaryCallAccessViewModel(
         ICallLogService callLog,
-        ICallPermissionService permissions,
+        ICallDetectionAccess access,
         ICallNotificationService notifications,
         INavigationService navigation,
         ILogger<DiaryCallAccessViewModel> logger)
         : base(logger)
     {
         _callLog = callLog;
-        _permissions = permissions;
+        _access = access;
         _notifications = notifications;
         _navigation = navigation;
     }
 
-    /// <summary>Gets a value indicating whether only manual entry is possible because the platform locks the call log.</summary>
+    /// <summary>Gets a value indicating whether only manual entry is possible because the platform reports no calls.</summary>
     public bool IsManualOnly => !_callLog.IsCallLogSupported;
 
     /// <summary>Gets a value indicating whether <see cref="PermissionMessage"/> is shown.</summary>
@@ -57,15 +60,31 @@ public partial class DiaryCallAccessViewModel : ViewModelBase
         var hasAccess = _callLog.HasCallLogAccess;
         NeedsPermission = _callLog.IsCallLogSupported && !hasAccess;
         NeedsNotificationPermission = hasAccess && !_notifications.CanNotify;
+        NeedsCallScreening = hasAccess && !_access.IsCallScreeningRoleHeld;
     }
 
-    /// <summary>Asks for call log and notification access, then starts the background check.</summary>
+    /// <summary>
+    /// Sets up call detection with one tap: the phone state and notifications first, then the call screening role so calls
+    /// outside Erinnerfant are noted too. Calls from the contact tiles are noted with the phone state alone.
+    /// </summary>
     [RelayCommand]
     private Task RequestAccessAsync() => RunSafeAsync(async () =>
     {
-        var granted = await _permissions.RequestAccessAsync();
+        var granted = await _access.RequestCallStateAccessAsync();
         PermissionMessage = granted ? null : AppResources.CallLogPermissionDenied;
-        await _callLog.SyncMonitoringAsync();
+        if (granted && !_access.IsCallScreeningRoleHeld)
+        {
+            await _access.RequestCallScreeningRoleAsync();
+        }
+
+        Refresh();
+    });
+
+    /// <summary>Asks for the call screening role, so calls made or received outside Erinnerfant are noted too.</summary>
+    [RelayCommand]
+    private Task RequestCallScreeningAsync() => RunSafeAsync(async () =>
+    {
+        await _access.RequestCallScreeningRoleAsync();
         Refresh();
     });
 

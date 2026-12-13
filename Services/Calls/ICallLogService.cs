@@ -8,22 +8,22 @@ namespace Erinnerfant.Services.Calls;
 /// </summary>
 public interface ICallLogService
 {
-    /// <summary>Gets a value indicating whether the platform allows reading the call log (Android only).</summary>
+    /// <summary>Gets a value indicating whether the platform detects calls (Android only).</summary>
     bool IsCallLogSupported { get; }
 
-    /// <summary>Gets a value indicating whether the call log may be read now.</summary>
+    /// <summary>Gets a value indicating whether calls are detected now.</summary>
     bool HasCallLogAccess { get; }
 
     /// <summary>
-    /// Looks for the newest completed conversation in the call log and shows the "Worum ging es?"
+    /// Looks for the newest completed conversation among the detected calls and shows the "Worum ging es?"
     /// notification if it is recent and has not been processed before. Never notifies twice for a call.
     /// </summary>
     Task<CallCheckResult> CheckForNewCallAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Gets the recent completed conversations from the call log, newest first; empty without access.</summary>
+    /// <summary>Gets the recent completed conversations among the detected calls, newest first; empty without access.</summary>
     Task<IReadOnlyList<RecentCall>> GetRecentCallsAsync(CancellationToken cancellationToken = default);
 
-    /// <summary>Gets the record of a call log entry, creating it if the call was not processed before.</summary>
+    /// <summary>Gets the record of a detected call, creating it if the call was not processed before.</summary>
     Task<CallRecord> TrackCallAsync(CallLogEntry entry);
 
     /// <summary>Gets a call with its person and existing note, or <c>null</c> if it does not exist.</summary>
@@ -46,8 +46,8 @@ public interface ICallLogService
     Task<Event> SaveManualCallNoteAsync(ManualCallNote note);
 
     /// <summary>
-    /// Schedules the background check while the feature is on and the call log can be read, and cancels
-    /// it otherwise. Never throws.
+    /// Runs <see cref="CheckForNewCallAsync"/> for a detected call that could not be announced yet, e.g. while notifications
+    /// were off; called on app start. Never throws.
     /// </summary>
-    Task SyncMonitoringAsync();
+    Task CheckPendingCallAsync();
 }

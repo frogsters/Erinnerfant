@@ -12,9 +12,8 @@ public sealed class CallLogServiceTests : IAsyncLifetime
 
     private readonly TestDatabase _db = new();
     private readonly FixedTimeProvider _time = new(Now, TimeZoneInfo.CreateCustomTimeZone("UTC+1", TimeSpan.FromHours(1), "UTC+1", "UTC+1"));
-    private readonly FakeCallLogReader _reader = new();
+    private readonly FakeCallHistory _reader = new();
     private readonly FakeCallNotificationService _notifications = new();
-    private readonly FakeCallMonitorScheduler _scheduler = new();
     private readonly FeatureFlagService _features;
     private readonly CallLogService _service;
 
@@ -22,7 +21,7 @@ public sealed class CallLogServiceTests : IAsyncLifetime
     {
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
         _service = new CallLogService(
-            _reader, _notifications, _scheduler, _db.Calls, _db.Database, _db.People, _features,
+            _reader, _notifications, _db.Calls, _db.Database, _db.People, _features,
             new ContactCallTracker(_db.Contacts, _db.Calls, _reader, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance),
             _time, NullLogger<CallLogService>.Instance);
     }
@@ -328,19 +327,17 @@ public sealed class CallLogServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task SyncMonitoring_FollowsFeatureAndAccess()
+    public async Task CheckPendingCall_AnnouncesACallThatWaitedForNotifications()
     {
-        await _service.SyncMonitoringAsync();
-        Assert.True(_scheduler.IsScheduled);
+        _reader.Entries.Add(Call("1", minutesAgo: 10, contact: "Anna"));
+        _notifications.CanNotify = false;
+        await _service.CheckPendingCallAsync();
+        Assert.Empty(_notifications.Shown);
 
-        await _features.SetFeatureEnabledAsync(FeatureNames.CallLog, false);
-        await _service.SyncMonitoringAsync();
-        Assert.False(_scheduler.IsScheduled);
+        _notifications.CanNotify = true;
+        await _service.CheckPendingCallAsync();
 
-        await _features.SetFeatureEnabledAsync(FeatureNames.CallLog, true);
-        _reader.HasAccess = false;
-        await _service.SyncMonitoringAsync();
-        Assert.False(_scheduler.IsScheduled);
+        Assert.Single(_notifications.Shown);
     }
 
     [Fact]

@@ -753,13 +753,13 @@
     <value>Telefonate automatisch erkennen</value>
   </data>
   <data name="CallLogPermissionText" xml:space="preserve">
-    <value>Erinnerfant kann nach einem Telefonat nachfragen, worum es ging. Dafür braucht die App Zugriff auf die Anrufliste und auf Benachrichtigungen.</value>
+    <value>Erinnerfant kann nach einem Telefonat nachfragen, worum es ging. Dafür braucht die App Zugriff auf den Telefonstatus und auf Benachrichtigungen. Die Anrufliste wird dabei nicht gelesen.</value>
   </data>
   <data name="CallLogPermissionButton" xml:space="preserve">
-    <value>Zugriff erlauben</value>
+    <value>Einrichten</value>
   </data>
   <data name="CallLogPermissionDenied" xml:space="preserve">
-    <value>Kein Zugriff auf die Anrufliste. Du kannst Telefonate trotzdem jederzeit selbst festhalten.</value>
+    <value>Kein Zugriff auf den Telefonstatus. Du kannst Telefonate trotzdem jederzeit selbst festhalten.</value>
   </data>
   <data name="CallLogNotificationsOff" xml:space="preserve">
     <value>Benachrichtigungen sind ausgeschaltet. Erinnerfant kann deshalb nach einem Telefonat nicht nachfragen.</value>
@@ -768,7 +768,7 @@
     <value>Benachrichtigungen erlauben</value>
   </data>
   <data name="CallLogManualOnlyHint" xml:space="preserve">
-    <value>Auf diesem Gerät kann Erinnerfant die Anrufliste nicht lesen. Halte deine Telefonate einfach selbst fest.</value>
+    <value>Auf diesem Gerät kann Erinnerfant Telefonate nicht erkennen. Halte deine Telefonate einfach selbst fest.</value>
   </data>
   <data name="CallLogManualButton" xml:space="preserve">
     <value>Telefonat selbst festhalten</value>
@@ -777,7 +777,16 @@
     <value>Letzte Telefonate</value>
   </data>
   <data name="CallLogEmpty" xml:space="preserve">
-    <value>Noch keine Telefonate in der Anrufliste.</value>
+    <value>Noch keine Telefonate erkannt.</value>
+  </data>
+  <data name="CallScreeningTitle" xml:space="preserve">
+    <value>Auch andere Telefonate erkennen</value>
+  </data>
+  <data name="CallScreeningText" xml:space="preserve">
+    <value>Anrufe über die Kontakte in Erinnerfant werden schon erkannt. Damit auch Anrufe aus der Telefon-App dazukommen, wähle Erinnerfant einmalig als App für Anruferkennung. Erinnerfant blockiert dabei keine Anrufe.</value>
+  </data>
+  <data name="CallScreeningButton" xml:space="preserve">
+    <value>Als Anruferkennung wählen</value>
   </data>
   <data name="CallCardNoted" xml:space="preserve">
     <value>Schon notiert</value>

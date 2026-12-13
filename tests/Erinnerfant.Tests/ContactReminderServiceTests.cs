@@ -11,7 +11,7 @@ public sealed class ContactReminderServiceTests : IAsyncLifetime
 
     private readonly TestDatabase _db = new();
     private readonly FixedTimeProvider _time = new(Now);
-    private readonly FakeCallLogReader _callLog = new();
+    private readonly FakeCallHistory _callLog = new();
     private readonly FeatureFlagService _features;
     private readonly ContactReminderService _service;
 

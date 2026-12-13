@@ -92,6 +92,16 @@ public class MainActivity : MauiAppCompatActivity
     }
 
     /// <inheritdoc />
+    protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
+    {
+        base.OnActivityResult(requestCode, resultCode, data);
+        if (requestCode == Platforms.Android.Services.AndroidCallDetectionAccess.RoleRequestCode)
+        {
+            GetService<Platforms.Android.Services.AndroidCallDetectionAccess>()?.OnRoleRequestResult(resultCode);
+        }
+    }
+
+    /// <inheritdoc />
     protected override void OnNewIntent(Intent? intent)
     {
         base.OnNewIntent(intent);

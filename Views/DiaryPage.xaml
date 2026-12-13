@@ -107,7 +107,7 @@
                                Text="{Binding Timeline.DateText}" />
                     </VerticalStackLayout>
 
-                    <!-- Filter "Telefonate": call log access and manual entry, formerly on the separate calls page -->
+                    <!-- Filter "Telefonate": call detection setup and manual entry, formerly on the separate calls page -->
                     <VerticalStackLayout Style="{StaticResource ListLayout}"
                                          IsVisible="{Binding Timeline.IsCallsFilter}">
                         <Label Style="{StaticResource SecondaryLabel}"
@@ -126,6 +126,19 @@
                                 <Label Style="{StaticResource CardDetailLabel}"
                                        Text="{Binding CallAccess.PermissionMessage}"
                                        IsVisible="{Binding CallAccess.HasPermissionMessage}" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Style="{StaticResource CardBorder}"
+                                IsVisible="{Binding CallAccess.NeedsCallScreening}">
+                            <VerticalStackLayout Style="{StaticResource ListLayout}">
+                                <Label Style="{StaticResource CardTitleLabel}"
+                                       SemanticProperties.HeadingLevel="Level2"
+                                       Text="{x:Static strings:AppResources.CallScreeningTitle}" />
+                                <Label Style="{StaticResource CardDetailLabel}"
+                                       Text="{x:Static strings:AppResources.CallScreeningText}" />
+                                <Button Style="{StaticResource SecondaryButton}"
+                                        Text="{x:Static strings:AppResources.CallScreeningButton}"
+                                        Command="{Binding CallAccess.RequestCallScreeningCommand}" />
                             </VerticalStackLayout>
                         </Border>
                         <Border Style="{StaticResource CardBorder}"

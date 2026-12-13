@@ -2180,6 +2180,33 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Auch andere Telefonate erkennen.
+        /// </summary>
+        public static string CallScreeningTitle {
+            get {
+                return ResourceManager.GetString("CallScreeningTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe über die Kontakte in Erinnerfant werden schon erkannt ....
+        /// </summary>
+        public static string CallScreeningText {
+            get {
+                return ResourceManager.GetString("CallScreeningText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Als Anruferkennung wählen.
+        /// </summary>
+        public static string CallScreeningButton {
+            get {
+                return ResourceManager.GetString("CallScreeningButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Telefonate automatisch erkennen.
         /// </summary>
         public static string CallLogPermissionTitle {

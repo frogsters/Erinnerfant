@@ -100,7 +100,8 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<ICallRecordRepository, CallRecordRepository>();
 #if ANDROID
-        builder.Services.AddSingleton<ICallLogReader, Platforms.Android.Services.AndroidCallLogReader>();
+        builder.Services.AddSingleton<Platforms.Android.Services.AndroidCallDetectionAccess>();
+        builder.Services.AddSingleton<ICallDetectionAccess>(services => services.GetRequiredService<Platforms.Android.Services.AndroidCallDetectionAccess>());
         builder.Services.AddSingleton<Platforms.Android.Services.AndroidCallNotificationService>();
         builder.Services.AddSingleton<ICallNotificationService>(services => new CallNoteReminderService(
             services.GetRequiredService<Platforms.Android.Services.AndroidCallNotificationService>(),
@@ -110,11 +111,9 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAppTonePlayer, Platforms.Android.Services.AndroidAppTonePlayer>();
         builder.Services.AddSingleton(HapticFeedback.Default);
         builder.Services.AddSingleton<IGentleHapticsService, Platforms.Android.Services.AndroidGentleHapticsService>();
-        builder.Services.AddSingleton<ICallMonitorScheduler, Platforms.Android.Services.AndroidCallMonitorScheduler>();
-        builder.Services.AddSingleton<ICallPermissionService, Platforms.Android.Services.AndroidCallPermissionService>();
 #else
-        // iOS keeps the call history locked: calls are entered manually there.
-        builder.Services.AddSingleton<ICallLogReader, UnsupportedCallLogReader>();
+        // iOS reports no calls to apps: calls are entered manually there.
+        builder.Services.AddSingleton<ICallDetectionAccess, UnsupportedCallDetectionAccess>();
         builder.Services.AddSingleton<UnsupportedCallNotificationService>();
         builder.Services.AddSingleton<ICallNotificationService>(services => new CallNoteReminderService(
             services.GetRequiredService<UnsupportedCallNotificationService>(),
@@ -123,9 +122,10 @@ public static class MauiProgram
             services.GetRequiredService<ILogger<CallNoteReminderService>>()));
         builder.Services.AddSingleton<IAppTonePlayer, UnsupportedAppTonePlayer>();
         builder.Services.AddSingleton<IGentleHapticsService, UnsupportedGentleHapticsService>();
-        builder.Services.AddSingleton<ICallMonitorScheduler, UnsupportedCallMonitorScheduler>();
-        builder.Services.AddSingleton<ICallPermissionService, UnsupportedCallPermissionService>();
 #endif
+        builder.Services.AddSingleton<ICallTrackingStore, Services.Calls.Maui.PreferencesCallTrackingStore>();
+        builder.Services.AddSingleton<ICallHistory, CallHistory>();
+        builder.Services.AddSingleton<ICallTracker, CallTracker>();
         builder.Services.AddSingleton<IPlaceRepository, PlaceRepository>();
         builder.Services.AddSingleton<ILocationHistoryRepository, LocationHistoryRepository>();
         builder.Services.AddSingleton<IPlaceTrackingSettingsStore, PlaceTrackingSettingsStore>();
@@ -224,7 +224,10 @@ public static class MauiProgram
         builder.Services.AddSingleton<IEmergencyLocationProvider, MauiEmergencyLocationProvider>();
         builder.Services.AddSingleton<IEmergencyDialer, MauiEmergencyDialer>();
 #endif
-        builder.Services.AddSingleton<IPhoneCallLauncher>(services => services.GetRequiredService<IEmergencyDialer>());
+        builder.Services.AddSingleton<IPhoneCallLauncher>(services => new TrackingPhoneCallLauncher(
+            services.GetRequiredService<IEmergencyDialer>(),
+            services.GetRequiredService<ICallTracker>(),
+            services.GetRequiredService<ILogger<TrackingPhoneCallLauncher>>()));
         builder.Services.AddSingleton<IEmergencyAlertDispatcher, EmergencyAlertDispatcher>();
         builder.Services.AddSingleton<IEmergencyHelpService, EmergencyHelpService>();
         builder.Services.AddSingleton<IAppSettingsLauncher, MauiAppSettingsLauncher>();

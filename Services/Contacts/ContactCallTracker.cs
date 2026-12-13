@@ -13,7 +13,7 @@ namespace Erinnerfant.Services.Contacts;
 /// </summary>
 public sealed class ContactCallTracker : IContactCallTracker
 {
-    /// <summary>Number of device call log entries <see cref="RefreshAsync"/> looks at.</summary>
+    /// <summary>Number of detected calls <see cref="RefreshAsync"/> looks at.</summary>
     public const int RefreshEntryCount = 500;
 
     /// <summary>Stored calls older than this are not looked at by <see cref="RefreshAsync"/>.</summary>
@@ -21,7 +21,7 @@ public sealed class ContactCallTracker : IContactCallTracker
 
     private readonly IContactRepository _contacts;
     private readonly ICallRecordRepository _calls;
-    private readonly ICallLogReader _callLog;
+    private readonly ICallHistory _callLog;
     private readonly ISettingsService _settings;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ContactCallTracker> _logger;
@@ -32,7 +32,7 @@ public sealed class ContactCallTracker : IContactCallTracker
     public ContactCallTracker(
         IContactRepository contacts,
         ICallRecordRepository calls,
-        ICallLogReader callLog,
+        ICallHistory callLog,
         ISettingsService settings,
         TimeProvider timeProvider,
         ILogger<ContactCallTracker> logger)

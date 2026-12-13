@@ -117,8 +117,8 @@ public sealed class AppAccessCoordinator
             _logger.LogError(ex, "Checking the user lock failed; opening the app unlocked");
         }
 
-        // Never throws; keeps the background call check in line with the feature and the permission.
-        await _callLog.SyncMonitoringAsync();
+        // Never throws; announces a detected call that could not be announced before.
+        await _callLog.CheckPendingCallAsync();
 
         // Never throws; runs alongside the UI because recording finished stays may take a while.
         _ = _placeTracking.SyncTrackingAsync();

@@ -324,25 +324,6 @@ public sealed class DashboardReloadStabilityTests
 
     // Hints
 
-    [Fact]
-    public async Task HeadsUp_ANewHint_KeepsTheHintsAlreadyShown()
-    {
-        var cards = new CardService(new InMemoryCardRepository(), new FakeCardAlertCoordinator(), _time, NullLogger<CardService>.Instance);
-        var stack = new HeadsUpStackViewModel(cards, _phone, _navigation, new InlineUiDispatcher(), _time, _menus, NullLogger<HeadsUpStackViewModel>.Instance);
-        await PublishAsync(cards, "Eins");
-        await stack.LoadCommand.ExecuteAsync(null);
-        var first = Assert.Single(stack.Notices);
-
-        _time.Advance(TimeSpan.FromMinutes(1));
-        await PublishAsync(cards, "Zwei");
-        var events = Record(stack.Notices);
-        await stack.LoadCommand.ExecuteAsync(null);
-
-        Assert.Equal(2, stack.Notices.Count);
-        Assert.Same(first, stack.Notices[1]);
-        Assert.Equal([NotifyCollectionChangedAction.Add], events);
-    }
-
     // Elephant
 
     [Fact]

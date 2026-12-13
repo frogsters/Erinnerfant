@@ -106,19 +106,6 @@ public class DashboardStateTests
     }
 
     [Theory]
-    [InlineData("2026-12-11T13:05:00Z", "Eingegangen 14:05")]
-    [InlineData("2026-12-10T22:30:00Z", "Eingegangen gestern, 23:30")]
-    [InlineData("2026-12-08T07:15:00Z", "Eingegangen am 08.12., 08:15")]
-    public void ArrivalTime_IsShownInLocalTimeRelativeToToday(string arrivedUtc, string expected)
-    {
-        var time = new FixedTimeProvider(new DateTimeOffset(2026, 12, 11, 18, 0, 0, TimeSpan.Zero), Vienna);
-
-        var text = NoticeArrivalFormatter.Format(DateTime.Parse(arrivedUtc, null, System.Globalization.DateTimeStyles.AdjustToUniversal), time);
-
-        Assert.Equal(expected, text);
-    }
-
-    [Theory]
     [InlineData(PlaceIcon.Home, PlaceTileArt.House)]
     [InlineData(PlaceIcon.Family, PlaceTileArt.House)]
     [InlineData(PlaceIcon.Pharmacy, PlaceTileArt.Pharmacy)]

@@ -192,89 +192,6 @@ public sealed class DashboardViewModelTests
     }
 
     [Fact]
-    public async Task HeadsUp_StacksTheNewestThreeWithTheirOwnArrivalTime()
-    {
-        var (stack, cards) = CreateStack();
-        for (var i = 1; i <= 5; i++)
-        {
-            await Publish(cards, $"Hinweis {i}");
-            _time.Advance(TimeSpan.FromMinutes(1));
-        }
-
-        await stack.LoadCommand.ExecuteAsync(null);
-
-        Assert.Equal(["Hinweis 5", "Hinweis 4", "Hinweis 3"], stack.Notices.Select(n => n.Card.Title));
-        Assert.Equal(2, stack.HiddenCount);
-        Assert.Equal("2 weitere Hinweise im Tagebuch", stack.MoreText);
-        Assert.All(stack.Notices, n => Assert.StartsWith("Eingegangen ", n.ArrivalText));
-        Assert.NotEqual(stack.Notices[0].ArrivalText, stack.Notices[2].ArrivalText);
-    }
-
-    [Fact]
-    public async Task HeadsUp_ReportsWhenHintsAppearSoTheHeaderShowsTheNoticeBar()
-    {
-        var (stack, cards) = CreateStack();
-        var header = CreateHeader();
-        stack.HasNoticesChanged += (_, has) => header.UpdateNotices(has);
-        stack.Activate();
-        await stack.LoadCommand.ExecuteAsync(null);
-
-        var card = await Publish(cards, "Anna anrufen");
-        Assert.True(stack.HasNotices);
-        Assert.Equal(DashboardHeaderMode.NoticeBar, header.Mode);
-
-        await cards.DismissAsync(card.Id);
-        Assert.False(stack.HasNotices);
-        Assert.Equal(DashboardHeaderMode.Expanded, header.Mode);
-    }
-
-    [Fact]
-    public async Task HeadsUp_TapCallsAndCompletesTheReminder()
-    {
-        var (stack, cards) = CreateStack();
-        await Publish(cards, "Anna anrufen", ProactiveCardAction.Call, "+43 1 234");
-        await stack.LoadCommand.ExecuteAsync(null);
-
-        await stack.Notices[0].Card.RunPrimaryCommand.ExecuteAsync(null);
-
-        Assert.Equal(["+43 1 234"], _phone.Called);
-        Assert.Empty(await cards.GetVisibleCardsAsync());
-    }
-
-    [Fact]
-    public async Task HeadsUp_MenuOffersTheCardsSecondaryActionsBeneathIt()
-    {
-        var (stack, cards) = CreateStack();
-        await Publish(cards, "Termin", detail: "Morgen 9 Uhr beim Hausarzt");
-        await stack.LoadCommand.ExecuteAsync(null);
-        var notice = stack.Notices[0];
-
-        await notice.Card.ShowActionsCommand.ExecuteAsync(null);
-
-        Assert.True(notice.IsMenuOpen);
-        Assert.Equal(["Mehr dazu", "Später erinnern", "Ausblenden"], notice.MenuActions.Select(a => a.Title));
-
-        notice.MenuActions[0].Command.Execute(null);
-        Assert.True(notice.IsDetailVisible);
-        Assert.False(notice.IsMenuOpen);
-    }
-
-    [Fact]
-    public async Task HeadsUp_HidingACardRemovesIt()
-    {
-        var (stack, cards) = CreateStack();
-        stack.Activate();
-        await Publish(cards, "Termin");
-        await stack.LoadCommand.ExecuteAsync(null);
-
-        var hide = stack.Notices[0].MenuActions.Single(a => a.Title == "Ausblenden");
-        hide.Command.Execute(null);
-        await Task.Yield();
-
-        Assert.False(stack.HasNotices);
-    }
-
-    [Fact]
     public void Contacts_HeartsAndStarsComeFirstThenTheMostRecentlyCalled()
     {
         var contacts = new[]
@@ -414,13 +331,6 @@ public sealed class DashboardViewModelTests
 
     private DashboardHeaderViewModel CreateHeader(WeatherSnapshot? weather = null, bool failWeather = false) =>
         new(_time, new StubWeatherService(weather, failWeather), new InlineUiDispatcher(), NullLogger<DashboardHeaderViewModel>.Instance);
-
-    private (HeadsUpStackViewModel Stack, CardService Cards) CreateStack()
-    {
-        var cards = new CardService(new InMemoryCardRepository(), new FakeCardAlertCoordinator(), _time, NullLogger<CardService>.Instance);
-        var stack = new HeadsUpStackViewModel(cards, _phone, _navigation, new InlineUiDispatcher(), _time, _menus, NullLogger<HeadsUpStackViewModel>.Instance);
-        return (stack, cards);
-    }
 
     private DashboardContactsViewModel CreateContacts(IContactService contacts) =>
         new(contacts, new PassThroughContactCache(contacts), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);

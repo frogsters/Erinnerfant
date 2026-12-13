@@ -88,4 +88,14 @@ public sealed class AdminMetricsService : IAdminMetricsService
 
         return MetricAggregator.Aggregate(range, today, samples, _options);
     }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<GameRelativePerformance>> GetRelativePerformanceAsync(MetricRange range, CancellationToken cancellationToken = default)
+    {
+        var today = DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime);
+        var start = MetricAggregator.CreateBuckets(range, today)[0].Start.ToDateTime(TimeOnly.MinValue);
+        var startUtc = TimeZoneInfo.ConvertTimeToUtc(start, _timeProvider.LocalTimeZone);
+        var scores = await _scores.GetScoresAsync(startUtc).ConfigureAwait(false);
+        return GameRelativePerformance.Summarize(scores);
+    }
 }

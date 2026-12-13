@@ -57,6 +57,37 @@
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.AdminDashboardHint}" />
 
+            <!-- The games' mean values relative to the reference values of the levels played (issue #57). -->
+            <VerticalStackLayout x:Name="RelativePerformanceSection"
+                                 Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.AdminDashboardRelativeTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.AdminDashboardRelativeHint}" />
+                <Label Text="{x:Static strings:AppResources.AdminDashboardRelativeEmpty}"
+                       IsVisible="{Binding IsRelativePerformanceEmpty}" />
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding RelativePerformance}"
+                                     IsVisible="{Binding HasRelativePerformance}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AdminRelativePerformanceItemViewModel">
+                            <Border Style="{StaticResource CardBorder}"
+                                    SemanticProperties.Description="{Binding AccessibleName}">
+                                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{Binding Title}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding Values}" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding RoundsText}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
             <!-- Collected profile answers of the "Durchgerüttelt": only questions with a real answer (issues #32, #35). -->
             <VerticalStackLayout x:Name="ProfileAnswersSection"
                                  Spacing="{DynamicResource SpacingS}">

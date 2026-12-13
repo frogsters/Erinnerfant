@@ -154,6 +154,11 @@ public class AdminMetricsTests
             Requested.Add(range);
             return Task.FromResult(MetricAggregator.Aggregate(range, Today, samples, new TamagotchiOptions()));
         }
+
+        public IReadOnlyList<GameRelativePerformance> Relative { get; init; } = [];
+
+        public Task<IReadOnlyList<GameRelativePerformance>> GetRelativePerformanceAsync(MetricRange range, CancellationToken cancellationToken = default) =>
+            Task.FromResult(Relative);
     }
 
     private sealed class ScoreStub(params ScoreEntry[] scores) : Erinnerfant.Data.IScoreRepository

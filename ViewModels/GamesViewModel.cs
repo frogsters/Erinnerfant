@@ -146,13 +146,13 @@ public sealed partial class GamesViewModel : ViewModelBase
 
     private GameTileViewModel CreateTile(QuizType quizType) => quizType switch
     {
-        QuizType.ImagePuzzle => new GameTileViewModel(quizType, AppResources.GamesImagePuzzleTitle, AppResources.GamesImagePuzzleSubtitle, PlayAsync),
-        QuizType.FindHugo => new GameTileViewModel(quizType, AppResources.GamesFindHugoTitle, AppResources.GamesFindHugoSubtitle, PlayAsync),
-        QuizType.DiceQuiz => new GameTileViewModel(quizType, AppResources.GamesDiceQuizTitle, AppResources.GamesDiceQuizSubtitle, PlayAsync),
-        QuizType.Stroop => new GameTileViewModel(quizType, AppResources.GamesStroopTitle, AppResources.GamesStroopSubtitle, PlayAsync),
-        QuizType.SimonSays => new GameTileViewModel(quizType, AppResources.GamesSimonSaysTitle, AppResources.GamesSimonSaysSubtitle, PlayAsync),
-        QuizType.ReactionTest => new GameTileViewModel(quizType, AppResources.GamesReactionTestTitle, AppResources.GamesReactionTestSubtitle, PlayAsync),
-        QuizType.Drawing => new GameTileViewModel(quizType, AppResources.GamesDrawingTitle, AppResources.GamesDrawingSubtitle, PlayAsync),
+        QuizType.ImagePuzzle => new GameTileViewModel(quizType, QuizPresentation.GetTitle(quizType), AppResources.GamesImagePuzzleSubtitle, PlayAsync),
+        QuizType.FindHugo => new GameTileViewModel(quizType, QuizPresentation.GetTitle(quizType), AppResources.GamesFindHugoSubtitle, PlayAsync),
+        QuizType.DiceQuiz => new GameTileViewModel(quizType, QuizPresentation.GetTitle(quizType), AppResources.GamesDiceQuizSubtitle, PlayAsync),
+        QuizType.Stroop => new GameTileViewModel(quizType, QuizPresentation.GetTitle(quizType), AppResources.GamesStroopSubtitle, PlayAsync),
+        QuizType.SimonSays => new GameTileViewModel(quizType, QuizPresentation.GetTitle(quizType), AppResources.GamesSimonSaysSubtitle, PlayAsync),
+        QuizType.ReactionTest => new GameTileViewModel(quizType, QuizPresentation.GetTitle(quizType), AppResources.GamesReactionTestSubtitle, PlayAsync),
+        QuizType.Drawing => new GameTileViewModel(quizType, QuizPresentation.GetTitle(quizType), AppResources.GamesDrawingSubtitle, PlayAsync),
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no tile.")
     };
 

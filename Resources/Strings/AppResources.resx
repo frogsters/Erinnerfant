@@ -3938,4 +3938,28 @@
   <data name="DiaryCallAccessTitle" xml:space="preserve">
     <value>Anrufe im Tagebuch</value>
   </data>
+  <data name="AdminDashboardRelativeTitle" xml:space="preserve">
+    <value>Spielleistung im Verhältnis zur Stufe</value>
+  </data>
+  <data name="AdminDashboardRelativeHint" xml:space="preserve">
+    <value>Je Spiel der Durchschnitt im gewählten Zeitraum, gemessen an den Referenzwerten der gespielten Stufe: 1,0 entspricht der Referenz, kleinere Werte sind schneller, sparsamer oder genauer. Ältere Runden ohne diese Werte sind nicht enthalten.</value>
+  </data>
+  <data name="AdminDashboardRelativeEmpty" xml:space="preserve">
+    <value>Für diesen Zeitraum gibt es noch keine Runden mit Referenzwerten.</value>
+  </data>
+  <data name="AdminRelativeTimeFormat" xml:space="preserve">
+    <value>Zeit {0}×</value>
+  </data>
+  <data name="AdminRelativeMovesFormat" xml:space="preserve">
+    <value>Züge {0}×</value>
+  </data>
+  <data name="AdminRelativeDeviationFormat" xml:space="preserve">
+    <value>Abweichung {0}×</value>
+  </data>
+  <data name="AdminRelativeRoundsOne" xml:space="preserve">
+    <value>1 Runde</value>
+  </data>
+  <data name="AdminRelativeRoundsFormat" xml:space="preserve">
+    <value>{0} Runden</value>
+  </data>
 </root>

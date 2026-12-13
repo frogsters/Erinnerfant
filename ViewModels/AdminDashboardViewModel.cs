@@ -12,8 +12,8 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The key figure dashboard of the admin tier (issue #32): one curve per key figure over 7 days, 1 month, 3 months,
-/// 1 year or 3 years, with the sum and average of the chosen period, and the collected profile answers of the
-/// "Durchgerüttelt" (issue #35).
+/// 1 year or 3 years, with the sum and average of the chosen period, the games' mean values relative to their level
+/// references (issue #57) and the collected profile answers of the "Durchgerüttelt" (issue #35).
 /// </summary>
 public partial class AdminDashboardViewModel : AdminViewModelBase
 {
@@ -25,6 +25,10 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasProfileAnswers), nameof(IsProfileEmpty), nameof(ProfileCountText))]
     private IReadOnlyList<AdminProfileAnswerItemViewModel> profileAnswers = [];
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasRelativePerformance), nameof(IsRelativePerformanceEmpty))]
+    private IReadOnlyList<AdminRelativePerformanceItemViewModel> relativePerformance = [];
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(
@@ -110,6 +114,12 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
             Format(Report.For(_metric).Points.Select(p => p.Value).DefaultIfEmpty(0).Max()),
             Format(Report.For(_metric).Average));
 
+    /// <summary>Gets a value indicating whether at least one game's relative values are shown.</summary>
+    public bool HasRelativePerformance => RelativePerformance.Count > 0;
+
+    /// <summary>Gets a value indicating whether the empty state of the relative values is shown.</summary>
+    public bool IsRelativePerformanceEmpty => RelativePerformance.Count == 0;
+
     /// <summary>Gets a value indicating whether at least one profile answer is shown.</summary>
     public bool HasProfileAnswers => ProfileAnswers.Count > 0;
 
@@ -171,6 +181,8 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
     private Task LoadAsync() => RunAdminAsync(async () =>
     {
         Report = await _metrics.GetReportAsync(_range);
+        var relative = await _metrics.GetRelativePerformanceAsync(_range);
+        RelativePerformance = relative.Select(p => new AdminRelativePerformanceItemViewModel(p)).ToList();
         var records = await _profileAnswers.GetAllAsync();
         ProfileAnswers = ProfileAnswerOverview.Build(records).Select(s => new AdminProfileAnswerItemViewModel(s)).ToList();
     });

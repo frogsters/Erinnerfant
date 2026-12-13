@@ -7,4 +7,9 @@ public interface IAdminMetricsService
     /// <param name="range">The period.</param>
     /// <param name="cancellationToken">Token to cancel the operation.</param>
     Task<AdminMetricsReport> GetReportAsync(MetricRange range, CancellationToken cancellationToken = default);
+
+    /// <summary>Gets the mean relative values of every game played in <paramref name="range"/> (issue #57).</summary>
+    /// <param name="range">The period.</param>
+    /// <param name="cancellationToken">Token to cancel the operation.</param>
+    Task<IReadOnlyList<GameRelativePerformance>> GetRelativePerformanceAsync(MetricRange range, CancellationToken cancellationToken = default);
 }

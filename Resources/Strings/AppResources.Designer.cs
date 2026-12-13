@@ -11746,5 +11746,77 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DiaryCallAccessTitle", resourceCulture);
             }
         }
+            
+        /// <summary>
+        ///   Looks up a localized string similar to Spielleistung im Verhältnis zur Stufe.
+        /// </summary>
+        public static string AdminDashboardRelativeTitle {
+            get {
+                return ResourceManager.GetString("AdminDashboardRelativeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Je Spiel der Durchschnitt im gewählten Zeitraum, gemessen an den Referenzwerten der gespielten Stufe: 1,0 entspricht der Referenz, kleinere Werte sind schneller, sparsamer oder genauer. Ältere Runden ohne diese Werte sind nicht enthalten..
+        /// </summary>
+        public static string AdminDashboardRelativeHint {
+            get {
+                return ResourceManager.GetString("AdminDashboardRelativeHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Für diesen Zeitraum gibt es noch keine Runden mit Referenzwerten..
+        /// </summary>
+        public static string AdminDashboardRelativeEmpty {
+            get {
+                return ResourceManager.GetString("AdminDashboardRelativeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeit {0}×.
+        /// </summary>
+        public static string AdminRelativeTimeFormat {
+            get {
+                return ResourceManager.GetString("AdminRelativeTimeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Züge {0}×.
+        /// </summary>
+        public static string AdminRelativeMovesFormat {
+            get {
+                return ResourceManager.GetString("AdminRelativeMovesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Abweichung {0}×.
+        /// </summary>
+        public static string AdminRelativeDeviationFormat {
+            get {
+                return ResourceManager.GetString("AdminRelativeDeviationFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Runde.
+        /// </summary>
+        public static string AdminRelativeRoundsOne {
+            get {
+                return ResourceManager.GetString("AdminRelativeRoundsOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Runden.
+        /// </summary>
+        public static string AdminRelativeRoundsFormat {
+            get {
+                return ResourceManager.GetString("AdminRelativeRoundsFormat", resourceCulture);
+            }
+        }
     }
 }

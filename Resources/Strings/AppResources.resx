@@ -4349,4 +4349,130 @@
   <data name="AdminAgeUnknownFormat" xml:space="preserve">
     <value>Runden ohne bekanntes Alter: {0}</value>
   </data>
+  <data name="MoodHintSadTitle" xml:space="preserve">
+    <value>Der Erinnerfant ist traurig</value>
+  </data>
+  <data name="MoodHintAngryTitle" xml:space="preserve">
+    <value>Der Erinnerfant ist brummig</value>
+  </data>
+  <data name="MoodHintSadGames1" xml:space="preserve">
+    <value>Der Erinnerfant ist traurig, dass du schon länger nicht mit ihm gespielt hast. Mach ihn glücklich und spiel eine Runde {0}.</value>
+  </data>
+  <data name="MoodHintSadGames2" xml:space="preserve">
+    <value>Dem Erinnerfant fehlt das Spielen mit dir. Auf geht's, eine Runde {0}!</value>
+  </data>
+  <data name="MoodHintSadGames3" xml:space="preserve">
+    <value>Der Erinnerfant wartet traurig auf eine Spielrunde. Komm, lass uns {0} spielen.</value>
+  </data>
+  <data name="MoodHintSadGames4" xml:space="preserve">
+    <value>Schon länger kein Spiel? Der Erinnerfant ist traurig. Los, eine Runde {0}!</value>
+  </data>
+  <data name="MoodHintSadGames5" xml:space="preserve">
+    <value>Der Erinnerfant vermisst eure Spiele. Mach ihn froh und spiel eine Runde {0}.</value>
+  </data>
+  <data name="MoodHintAngryGames1" xml:space="preserve">
+    <value>Der Erinnerfant ist brummig, weil lange keiner mit ihm gespielt hat. Auf, eine Runde {0}!</value>
+  </data>
+  <data name="MoodHintAngryGames2" xml:space="preserve">
+    <value>Der Erinnerfant trompetet ungeduldig: Zeit für eine Runde {0}. Los geht's!</value>
+  </data>
+  <data name="MoodHintAngryGames3" xml:space="preserve">
+    <value>Genug geruht! Der Erinnerfant ist grummelig. Spiel jetzt eine Runde {0}.</value>
+  </data>
+  <data name="MoodHintAngryGames4" xml:space="preserve">
+    <value>Der Erinnerfant ist mürrisch vor Langeweile. Komm schon, eine Runde {0}!</value>
+  </data>
+  <data name="MoodHintAngryGames5" xml:space="preserve">
+    <value>Der Erinnerfant brummt: Spiel mit mir! Eine Runde {0} macht ihn wieder froh.</value>
+  </data>
+  <data name="MoodHintSadCalls1" xml:space="preserve">
+    <value>Der Erinnerfant ist traurig, dass du schon länger niemanden angerufen hast. Ruf doch jemanden Lieben an.</value>
+  </data>
+  <data name="MoodHintSadCalls2" xml:space="preserve">
+    <value>Dem Erinnerfant fehlen die Gespräche. Auf geht's, ruf jemanden an!</value>
+  </data>
+  <data name="MoodHintSadCalls3" xml:space="preserve">
+    <value>Der Erinnerfant wartet traurig auf ein Telefonat von dir. Komm, melde dich bei jemandem.</value>
+  </data>
+  <data name="MoodHintSadCalls4" xml:space="preserve">
+    <value>Schon länger kein Anruf? Der Erinnerfant ist traurig. Los, ruf jemanden an!</value>
+  </data>
+  <data name="MoodHintSadCalls5" xml:space="preserve">
+    <value>Der Erinnerfant vermisst fröhliche Telefonate. Mach ihn froh und ruf jemanden an.</value>
+  </data>
+  <data name="MoodHintAngryCalls1" xml:space="preserve">
+    <value>Der Erinnerfant ist brummig, weil lange niemand angerufen wurde. Auf, greif zum Telefon!</value>
+  </data>
+  <data name="MoodHintAngryCalls2" xml:space="preserve">
+    <value>Der Erinnerfant trompetet ungeduldig: Zeit für einen Anruf. Los geht's!</value>
+  </data>
+  <data name="MoodHintAngryCalls3" xml:space="preserve">
+    <value>Genug gewartet! Der Erinnerfant ist grummelig. Ruf jetzt jemanden an.</value>
+  </data>
+  <data name="MoodHintAngryCalls4" xml:space="preserve">
+    <value>Der Erinnerfant ist mürrisch, weil das Telefon still bleibt. Komm schon, ruf an!</value>
+  </data>
+  <data name="MoodHintAngryCalls5" xml:space="preserve">
+    <value>Der Erinnerfant brummt: Ruf jemanden an! Ein Gespräch macht ihn wieder froh.</value>
+  </data>
+  <data name="MoodHintSadPlaces1" xml:space="preserve">
+    <value>Der Erinnerfant ist traurig, dass du schon länger nicht unterwegs warst. Mach ihn glücklich und geh raus.</value>
+  </data>
+  <data name="MoodHintSadPlaces2" xml:space="preserve">
+    <value>Dem Erinnerfant fehlt ein kleiner Ausflug mit dir. Auf geht's, raus an die frische Luft!</value>
+  </data>
+  <data name="MoodHintSadPlaces3" xml:space="preserve">
+    <value>Der Erinnerfant wartet traurig auf einen Spaziergang. Komm, besuch einen deiner Orte.</value>
+  </data>
+  <data name="MoodHintSadPlaces4" xml:space="preserve">
+    <value>Schon länger nicht draußen? Der Erinnerfant ist traurig. Los, mach einen kleinen Weg!</value>
+  </data>
+  <data name="MoodHintSadPlaces5" xml:space="preserve">
+    <value>Der Erinnerfant vermisst eure Ausflüge. Mach ihn froh und geh ein Stück hinaus.</value>
+  </data>
+  <data name="MoodHintAngryPlaces1" xml:space="preserve">
+    <value>Der Erinnerfant ist brummig, weil lange keiner draußen war. Auf, zieh die Schuhe an!</value>
+  </data>
+  <data name="MoodHintAngryPlaces2" xml:space="preserve">
+    <value>Der Erinnerfant trompetet ungeduldig: Zeit für einen Ausflug. Los geht's!</value>
+  </data>
+  <data name="MoodHintAngryPlaces3" xml:space="preserve">
+    <value>Genug gesessen! Der Erinnerfant ist grummelig. Geh jetzt ein Stück raus.</value>
+  </data>
+  <data name="MoodHintAngryPlaces4" xml:space="preserve">
+    <value>Der Erinnerfant ist mürrisch vor Stubenhocken. Komm schon, raus mit dir!</value>
+  </data>
+  <data name="MoodHintAngryPlaces5" xml:space="preserve">
+    <value>Der Erinnerfant brummt: Lass uns rausgehen! Ein kleiner Weg macht ihn wieder froh.</value>
+  </data>
+  <data name="MoodHintSadDiary1" xml:space="preserve">
+    <value>Der Erinnerfant ist traurig, dass schon länger nichts im Tagebuch steht. Schreib ihm ein paar Zeilen.</value>
+  </data>
+  <data name="MoodHintSadDiary2" xml:space="preserve">
+    <value>Dem Erinnerfant fehlen deine Tagebuchzeilen. Auf geht's, schreib kurz etwas auf!</value>
+  </data>
+  <data name="MoodHintSadDiary3" xml:space="preserve">
+    <value>Der Erinnerfant wartet traurig auf einen Eintrag. Komm, erzähl ihm, was du erlebt hast.</value>
+  </data>
+  <data name="MoodHintSadDiary4" xml:space="preserve">
+    <value>Schon länger nichts geschrieben? Der Erinnerfant ist traurig. Los, ein paar Zeilen ins Tagebuch!</value>
+  </data>
+  <data name="MoodHintSadDiary5" xml:space="preserve">
+    <value>Der Erinnerfant vermisst deine Geschichten. Mach ihn froh und schreib etwas ins Tagebuch.</value>
+  </data>
+  <data name="MoodHintAngryDiary1" xml:space="preserve">
+    <value>Der Erinnerfant ist brummig, weil das Tagebuch lange leer bleibt. Auf, schreib ein paar Zeilen!</value>
+  </data>
+  <data name="MoodHintAngryDiary2" xml:space="preserve">
+    <value>Der Erinnerfant trompetet ungeduldig: Zeit für einen Tagebucheintrag. Los geht's!</value>
+  </data>
+  <data name="MoodHintAngryDiary3" xml:space="preserve">
+    <value>Genug aufgeschoben! Der Erinnerfant ist grummelig. Schreib jetzt etwas ins Tagebuch.</value>
+  </data>
+  <data name="MoodHintAngryDiary4" xml:space="preserve">
+    <value>Der Erinnerfant ist mürrisch, weil nichts Neues im Tagebuch steht. Komm schon, schreib etwas!</value>
+  </data>
+  <data name="MoodHintAngryDiary5" xml:space="preserve">
+    <value>Der Erinnerfant brummt: Erzähl mir was! Ein paar Zeilen machen ihn wieder froh.</value>
+  </data>
 </root>

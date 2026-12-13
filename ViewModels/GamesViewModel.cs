@@ -200,17 +200,7 @@ public sealed partial class GamesViewModel : ViewModelBase
         _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no illustration.")
     };
 
-    private static string GetRoute(QuizType quizType) => quizType switch
-    {
-        QuizType.ImagePuzzle => Routes.ImagePuzzle,
-        QuizType.FindHugo => Routes.FindHugo,
-        QuizType.DiceQuiz => Routes.DiceQuiz,
-        QuizType.Stroop => Routes.Stroop,
-        QuizType.SimonSays => Routes.SimonSays,
-        QuizType.ReactionTest => Routes.ReactionTest,
-        QuizType.Drawing => Routes.Drawing,
-        _ => throw new ArgumentOutOfRangeException(nameof(quizType), quizType, "The game has no page.")
-    };
+    private static string GetRoute(QuizType quizType) => QuizRoutes.GetRoute(quizType);
 
     private Task PlayAsync(GameTileViewModel tile) => RunSafeAsync(() => StartAsync(tile.QuizType, level: null));
 

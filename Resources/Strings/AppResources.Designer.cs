@@ -12979,5 +12979,383 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist traurig.
+        /// </summary>
+        public static string MoodHintSadTitle {
+            get {
+                return ResourceManager.GetString("MoodHintSadTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist brummig.
+        /// </summary>
+        public static string MoodHintAngryTitle {
+            get {
+                return ResourceManager.GetString("MoodHintAngryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist traurig, dass du schon länger nicht mit ihm gespielt hast. Mach ihn glücklich und spiel eine Runde {0}..
+        /// </summary>
+        public static string MoodHintSadGames1 {
+            get {
+                return ResourceManager.GetString("MoodHintSadGames1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dem Erinnerfant fehlt das Spielen mit dir. Auf geht's, eine Runde {0}!.
+        /// </summary>
+        public static string MoodHintSadGames2 {
+            get {
+                return ResourceManager.GetString("MoodHintSadGames2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant wartet traurig auf eine Spielrunde. Komm, lass uns {0} spielen..
+        /// </summary>
+        public static string MoodHintSadGames3 {
+            get {
+                return ResourceManager.GetString("MoodHintSadGames3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schon länger kein Spiel? Der Erinnerfant ist traurig. Los, eine Runde {0}!.
+        /// </summary>
+        public static string MoodHintSadGames4 {
+            get {
+                return ResourceManager.GetString("MoodHintSadGames4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant vermisst eure Spiele. Mach ihn froh und spiel eine Runde {0}..
+        /// </summary>
+        public static string MoodHintSadGames5 {
+            get {
+                return ResourceManager.GetString("MoodHintSadGames5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist brummig, weil lange keiner mit ihm gespielt hat. Auf, eine Runde {0}!.
+        /// </summary>
+        public static string MoodHintAngryGames1 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryGames1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant trompetet ungeduldig: Zeit für eine Runde {0}. Los geht's!.
+        /// </summary>
+        public static string MoodHintAngryGames2 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryGames2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Genug geruht! Der Erinnerfant ist grummelig. Spiel jetzt eine Runde {0}..
+        /// </summary>
+        public static string MoodHintAngryGames3 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryGames3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist mürrisch vor Langeweile. Komm schon, eine Runde {0}!.
+        /// </summary>
+        public static string MoodHintAngryGames4 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryGames4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant brummt: Spiel mit mir! Eine Runde {0} macht ihn wieder froh..
+        /// </summary>
+        public static string MoodHintAngryGames5 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryGames5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist traurig, dass du schon länger niemanden angerufen hast. Ruf doch jemanden Lieben an..
+        /// </summary>
+        public static string MoodHintSadCalls1 {
+            get {
+                return ResourceManager.GetString("MoodHintSadCalls1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dem Erinnerfant fehlen die Gespräche. Auf geht's, ruf jemanden an!.
+        /// </summary>
+        public static string MoodHintSadCalls2 {
+            get {
+                return ResourceManager.GetString("MoodHintSadCalls2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant wartet traurig auf ein Telefonat von dir. Komm, melde dich bei jemandem..
+        /// </summary>
+        public static string MoodHintSadCalls3 {
+            get {
+                return ResourceManager.GetString("MoodHintSadCalls3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schon länger kein Anruf? Der Erinnerfant ist traurig. Los, ruf jemanden an!.
+        /// </summary>
+        public static string MoodHintSadCalls4 {
+            get {
+                return ResourceManager.GetString("MoodHintSadCalls4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant vermisst fröhliche Telefonate. Mach ihn froh und ruf jemanden an..
+        /// </summary>
+        public static string MoodHintSadCalls5 {
+            get {
+                return ResourceManager.GetString("MoodHintSadCalls5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist brummig, weil lange niemand angerufen wurde. Auf, greif zum Telefon!.
+        /// </summary>
+        public static string MoodHintAngryCalls1 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryCalls1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant trompetet ungeduldig: Zeit für einen Anruf. Los geht's!.
+        /// </summary>
+        public static string MoodHintAngryCalls2 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryCalls2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Genug gewartet! Der Erinnerfant ist grummelig. Ruf jetzt jemanden an..
+        /// </summary>
+        public static string MoodHintAngryCalls3 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryCalls3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist mürrisch, weil das Telefon still bleibt. Komm schon, ruf an!.
+        /// </summary>
+        public static string MoodHintAngryCalls4 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryCalls4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant brummt: Ruf jemanden an! Ein Gespräch macht ihn wieder froh..
+        /// </summary>
+        public static string MoodHintAngryCalls5 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryCalls5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist traurig, dass du schon länger nicht unterwegs warst. Mach ihn glücklich und geh raus..
+        /// </summary>
+        public static string MoodHintSadPlaces1 {
+            get {
+                return ResourceManager.GetString("MoodHintSadPlaces1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dem Erinnerfant fehlt ein kleiner Ausflug mit dir. Auf geht's, raus an die frische Luft!.
+        /// </summary>
+        public static string MoodHintSadPlaces2 {
+            get {
+                return ResourceManager.GetString("MoodHintSadPlaces2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant wartet traurig auf einen Spaziergang. Komm, besuch einen deiner Orte..
+        /// </summary>
+        public static string MoodHintSadPlaces3 {
+            get {
+                return ResourceManager.GetString("MoodHintSadPlaces3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schon länger nicht draußen? Der Erinnerfant ist traurig. Los, mach einen kleinen Weg!.
+        /// </summary>
+        public static string MoodHintSadPlaces4 {
+            get {
+                return ResourceManager.GetString("MoodHintSadPlaces4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant vermisst eure Ausflüge. Mach ihn froh und geh ein Stück hinaus..
+        /// </summary>
+        public static string MoodHintSadPlaces5 {
+            get {
+                return ResourceManager.GetString("MoodHintSadPlaces5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist brummig, weil lange keiner draußen war. Auf, zieh die Schuhe an!.
+        /// </summary>
+        public static string MoodHintAngryPlaces1 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryPlaces1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant trompetet ungeduldig: Zeit für einen Ausflug. Los geht's!.
+        /// </summary>
+        public static string MoodHintAngryPlaces2 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryPlaces2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Genug gesessen! Der Erinnerfant ist grummelig. Geh jetzt ein Stück raus..
+        /// </summary>
+        public static string MoodHintAngryPlaces3 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryPlaces3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist mürrisch vor Stubenhocken. Komm schon, raus mit dir!.
+        /// </summary>
+        public static string MoodHintAngryPlaces4 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryPlaces4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant brummt: Lass uns rausgehen! Ein kleiner Weg macht ihn wieder froh..
+        /// </summary>
+        public static string MoodHintAngryPlaces5 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryPlaces5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist traurig, dass schon länger nichts im Tagebuch steht. Schreib ihm ein paar Zeilen..
+        /// </summary>
+        public static string MoodHintSadDiary1 {
+            get {
+                return ResourceManager.GetString("MoodHintSadDiary1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dem Erinnerfant fehlen deine Tagebuchzeilen. Auf geht's, schreib kurz etwas auf!.
+        /// </summary>
+        public static string MoodHintSadDiary2 {
+            get {
+                return ResourceManager.GetString("MoodHintSadDiary2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant wartet traurig auf einen Eintrag. Komm, erzähl ihm, was du erlebt hast..
+        /// </summary>
+        public static string MoodHintSadDiary3 {
+            get {
+                return ResourceManager.GetString("MoodHintSadDiary3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schon länger nichts geschrieben? Der Erinnerfant ist traurig. Los, ein paar Zeilen ins Tagebuch!.
+        /// </summary>
+        public static string MoodHintSadDiary4 {
+            get {
+                return ResourceManager.GetString("MoodHintSadDiary4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant vermisst deine Geschichten. Mach ihn froh und schreib etwas ins Tagebuch..
+        /// </summary>
+        public static string MoodHintSadDiary5 {
+            get {
+                return ResourceManager.GetString("MoodHintSadDiary5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist brummig, weil das Tagebuch lange leer bleibt. Auf, schreib ein paar Zeilen!.
+        /// </summary>
+        public static string MoodHintAngryDiary1 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryDiary1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant trompetet ungeduldig: Zeit für einen Tagebucheintrag. Los geht's!.
+        /// </summary>
+        public static string MoodHintAngryDiary2 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryDiary2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Genug aufgeschoben! Der Erinnerfant ist grummelig. Schreib jetzt etwas ins Tagebuch..
+        /// </summary>
+        public static string MoodHintAngryDiary3 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryDiary3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant ist mürrisch, weil nichts Neues im Tagebuch steht. Komm schon, schreib etwas!.
+        /// </summary>
+        public static string MoodHintAngryDiary4 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryDiary4", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Erinnerfant brummt: Erzähl mir was! Ein paar Zeilen machen ihn wieder froh..
+        /// </summary>
+        public static string MoodHintAngryDiary5 {
+            get {
+                return ResourceManager.GetString("MoodHintAngryDiary5", resourceCulture);
+            }
+        }
+        
     }
 }

@@ -5,6 +5,7 @@
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:controls="clr-namespace:Erinnerfant.Controls"
              x:Class="Erinnerfant.Controls.InteractiveWidgetCard"
+             x:Name="Root"
              x:DataType="controls:InteractiveWidgetCard">
 
     <!--

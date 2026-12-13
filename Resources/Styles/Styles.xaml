@@ -97,6 +97,19 @@
         <Setter Property="Spacing" Value="{DynamicResource SpacingSM}" />
     </Style>
 
+    <!-- Task list (issue #87): rows stacked without gaps, so only the faint line between them separates the entries. -->
+    <Style x:Key="TaskListLayout" TargetType="VerticalStackLayout">
+        <Setter Property="Spacing" Value="0" />
+    </Style>
+
+    <!-- Faint 1 dp line between two task entries (issue #87), in a color derived from the landscape color of the rows. -->
+    <Style x:Key="TaskListDivider" TargetType="BoxView">
+        <Setter Property="HeightRequest" Value="1" />
+        <Setter Property="Color" Value="{DynamicResource SceneGroundDivider}" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
     <Style x:Key="TextGroupLayout" TargetType="VerticalStackLayout">
         <Setter Property="Spacing" Value="{DynamicResource SpacingXS}" />
     </Style>

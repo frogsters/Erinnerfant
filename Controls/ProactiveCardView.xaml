@@ -15,7 +15,8 @@
         Proactive card of issue #24 on the shared widget card: the same height at every text size tier, a photo,
         initials or type icon on the left, a bold title and exactly two lines of text on the right.
     -->
-    <controls:InteractiveWidgetCard HeightRequest="{x:Static theming:CardTypography.CardHeight}"
+    <controls:InteractiveWidgetCard x:Name="Card"
+                                    HeightRequest="{x:Static theming:CardTypography.CardHeight}"
                                     PrimaryCommand="{Binding RunPrimaryCommand}"
                                     SecondaryCommand="{Binding SecondaryCommand}"
                                     Description="{Binding AccessibleText}"
@@ -31,7 +32,8 @@
                     <Label Style="{StaticResource ProactiveCardInitialsLabel}"
                            Text="{Binding Initials}"
                            IsVisible="{Binding ShowsInitials}" />
-                    <Label Style="{StaticResource ProactiveCardIconLabel}"
+                    <Label x:Name="IconLabel"
+                           Style="{StaticResource ProactiveCardIconLabel}"
                            Text="{Binding IconGlyph}"
                            IsVisible="{Binding ShowsIcon}">
                         <Label.Triggers>
@@ -53,11 +55,13 @@
             <VerticalStackLayout Grid.Column="1"
                                  Spacing="{DynamicResource SpacingXS}"
                                  VerticalOptions="Center">
-                <Label Style="{StaticResource ProactiveCardTitleLabel}"
+                <Label x:Name="TitleLabel"
+                       Style="{StaticResource ProactiveCardTitleLabel}"
                        Text="{Binding Title}"
                        MaxLines="1"
                        LineBreakMode="TailTruncation" />
-                <Label Style="{StaticResource ProactiveCardTextLabel}"
+                <Label x:Name="TextLabel"
+                       Style="{StaticResource ProactiveCardTextLabel}"
                        Text="{Binding ShortText}"
                        MaxLines="2"
                        LineBreakMode="TailTruncation" />

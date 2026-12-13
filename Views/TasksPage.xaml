@@ -42,13 +42,20 @@
                        Text="{Binding Feed.ErrorMessage}"
                        IsVisible="{Binding Feed.HasError}" />
 
+                <!--
+                    Task entries (issue #87): flat rows in the bottom color of the elephant landscape, stacked
+                    without gaps so only a faint 1 dp line separates them.
+                -->
                 <VerticalStackLayout x:Name="TaskCards"
-                                     Style="{StaticResource ListLayout}"
+                                     Style="{StaticResource TaskListLayout}"
                                      IsVisible="{Binding Feed.HasCards}"
                                      BindableLayout.ItemsSource="{Binding Feed.Cards}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:ProactiveCardViewModel">
-                            <controls:ProactiveCardView />
+                            <VerticalStackLayout Spacing="0">
+                                <controls:ProactiveCardView IsTaskRow="True" />
+                                <BoxView Style="{StaticResource TaskListDivider}" />
+                            </VerticalStackLayout>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>

@@ -40,6 +40,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 - MVVM with CommunityToolkit.Mvvm, CommunityToolkit.Maui (speech-to-text)
 - SQLite via sqlite-net (local-first, data stays on the device)
 - Microsoft.Extensions.DependencyInjection and Logging
+- Mapsui.Maui 5.2 (SkiaSharp, BruTile) for the places map with OpenStreetMap tiles
 - English code with XML documentation, German UI texts in `.resx`
 
 ## Getting Started
@@ -300,6 +301,17 @@ Places as the basis for later memory aids ([#14](https://github.com/frogsters/Er
 - **Vehicle detection:** `IBluetoothVehicleMonitor` watches the devices of all vehicles. A Bluetooth connection to one of them starts a trip at once and `VehicleMatcher` attributes it to that vehicle (`DriveTrip.VehiclePlaceId`); the trip ends when no vehicle device is connected anymore. Without a connected device a trip starts after sustained speed above about 22 km/h on a mostly straight track (`TripDetector`) and ends after three minutes without driving; it belongs to the only vehicle without a device, otherwise it stays unattributed until a device connects. `DriveTrip`s and their samples are stored raw with the measured distance; trips below the plausibility thresholds are not evaluated (see [Proactive Worker](#proactive-worker)); a finished trip counts as a visit of its vehicle, so the diary shows the vehicle's name.
 - **Retention:** `RawDataRetentionService` deletes trips and their samples after 12, 24 (default) or 36 months, checked at most once a day; places, clusters and visits are condensed data and are kept.
 - Known limits: the tracking does not restart after a device reboot until the app is opened; a Bluetooth device that is already connected when the tracking starts is only noticed at its next connection; a trip stays with the vehicle that started it, even if a second vehicle device connects meanwhile. For a Play Store release, background location needs a declaration in the Play Console.
+
+### Places overview: map and list
+
+Since [#77](https://github.com/frogsters/Erinnerfant/issues/77) the flyout menu has an entry **Orte** (`PlacesOverviewPage`, route `//PlacesOverviewPage`, feature `Places`), a top-level page with back history. The five tabs of the bottom bar are unchanged; moving **Orte** into the bottom bar is a two-line change in `AppShell.xaml` (move its `ShellContent` into `MainTabs` and a tab of choice out of it).
+
+- **Data** (`IPlaceOverviewService` / `PlaceOverviewService`, MAUI-free on `IPlaceRepository`): `PlaceOverviewItem`s of the kinds `Place` (active), `Suggestion` (`PlaceStatus.Suggested`), `UnnamedCluster` (clusters without place that are not suppressed, "Unbenannter Ort" with the default radius) and `Vehicle`. Coordinates outside lat [−90, 90] / lon [−180, 180] count as missing (`GeoBounds.TryCreate`); places without coordinates and vehicles are only listed, with a hint. `GeoBounds.Around` gives the map section with a margin; last visits are converted to local time. Detection thresholds are unchanged (100 m in `PlaceDetectionOptions`, 50–500 m per place).
+- **Visibility** (`PlaceOverviewVisibility`, `PlaceOverviewFilter`): active places always; unnamed clusters by default, hidden with the filter button "Unbenannte Orte ausblenden"; suggestions on the map in the normal view, hidden in the simple view. The list holds places and vehicles sorted by name.
+- **Map** (`PlacesMapFactory`, Mapsui `MapControl`): OpenStreetMap tiles through BruTile with a passive `FileCache` in `AppDataDirectory/tiles/osm` (30 days, only tiles that were viewed, no bulk preloading), the user agent `Erinnerfant/<version> (+https://github.com/frogsters/Erinnerfant)` and the visible attribution "© OpenStreetMap contributors". Every place shows its radius as a circle. Active places use the theme accent `Primary`; suggestions use its complementary hue (`PlaceMapColors.ForSuggestion`: hue +180°, darkened until a contrast of 3:1 against the map); nothing is hard-coded. A tap on a pin opens the action sheet (name, address, visits) with **Weg dorthin** and **In Karten-App öffnen** (`IMapLauncher`).
+- **List:** the same fold-out row as the diary (`Controls/ExpandableRowView`, also used by `DiaryPage`). Collapsed it shows only the name; expanded a compact map of the place (`PlaceMiniMapView`, created on expanding and disposed on collapsing) with **Weg dorthin** and **Auf großer Karte zeigen**.
+- **Adding places:** the admin page "Orte" has the choice **Nutzer darf neue Orte hinzufügen** (`AppSettings.PlaceAddPermission`: Automatisch / Erlaubt / Nicht erlaubt). `PlaceAddPolicy.CanUserAdd`: "Automatisch" allows it in the normal view and blocks it in the simple view. If allowed, **Neuen Ort hinzufügen** opens the place form through the non-admin route `PlaceAddPage` (`PlaceEditViewModel` with `userAdd`).
+- Android: Mapsui brings SkiaSharp and HarfBuzzSharp; all `lib/arm64-v8a/*.so` keep 16 KB page alignment. The APK grows by about 14 MB.
 
 ## Contact Groups
 

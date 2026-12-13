@@ -380,11 +380,22 @@
         <Setter Property="LineBreakMode" Value="WordWrap" />
     </Style>
 
-    <Style x:Key="CompactTileButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+    <!-- Compact, non-interactive start cue "Spielen" of the game tiles; the whole tile is the touch target (issue #56). -->
+    <Style x:Key="CompactTileStartCue" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="HorizontalOptions" Value="Fill" />
+    </Style>
+
+    <Style x:Key="CompactTileStartCueLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
-        <Setter Property="MinimumHeightRequest" Value="{StaticResource GameButtonMinHeight}" />
-        <Setter Property="Padding" Value="8,4" />
-        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
     </Style>
 
     <Style x:Key="GamePageGrid" TargetType="Grid">

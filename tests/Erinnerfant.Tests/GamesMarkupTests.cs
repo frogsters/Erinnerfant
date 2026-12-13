@@ -153,9 +153,42 @@ public class GamesMarkupTests
         {
             Assert.Contains(layout.Descendants(), e => (string?)e.Attribute("Text") == "{Binding Title}");
             Assert.Contains(layout.Descendants(), e => (string?)e.Attribute("Text") == "{Binding LevelText}");
-            Assert.Equal(1, layout.Descendants().Count(e => e.Name.LocalName == "Button" && (string?)e.Attribute("Command") == "{Binding PlayCommand}"));
-            Assert.Equal(1, layout.Descendants().Count(e => e.Name.LocalName == "Button"));
+            // The compact "Spielen" cue is a visual hint only; the whole tile starts the game (issue #56).
+            var cues = layout.Descendants().Where(e => e.Name.LocalName == "Border" && (string?)e.Attribute("Style") == "{StaticResource CompactTileStartCue}").ToList();
+            Assert.Single(cues);
+            Assert.Equal("{x:Static strings:AppResources.GamesPlayCue}", (string?)cues[0].Elements().Single().Attribute("Text"));
+            Assert.DoesNotContain(layout.Descendants(), e => e.Name.LocalName == "Button");
         }
+    }
+
+    [Fact]
+    public void GamesPage_StartsTheGameFromTheWholeTileLikeTheSurpriseTile()
+    {
+        var grid = Assert.Single(Content("GamesPage.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "GameTiles");
+        var tile = grid.Descendants().First(e => e.Name.LocalName == "Border");
+        var recognizers = tile.Elements().Single(e => e.Name.LocalName == "Border.GestureRecognizers");
+        var content = tile.Elements().Single(e => e.Name.LocalName == "Grid");
+
+        Assert.Equal("{Binding PlayCommand}", (string?)recognizers.Elements().Single(e => e.Name.LocalName == "TapGestureRecognizer").Attribute("Command"));
+        Assert.Equal("{Binding AccessibleText}", (string?)tile.Attribute("SemanticProperties.Description"));
+
+        // No inner control handles taps itself, so a tap anywhere on the tile starts the game exactly once.
+        Assert.Equal("True", (string?)content.Attribute("InputTransparent"));
+        Assert.Single(tile.Descendants(), e => e.Name.LocalName == "TapGestureRecognizer");
+        Assert.DoesNotContain(tile.Descendants(), e => e.Name.LocalName == "Button" || (e.Name.LocalName != "TapGestureRecognizer" && e.Attribute("Command") is not null));
+    }
+
+    [Fact]
+    public void GamesPage_ShowsTheCompactStartCueSpielenInsteadOfLosGehts()
+    {
+        var cues = Content("GamesPage.xaml").Descendants()
+            .Where(e => e.Name.LocalName == "Label" && (string?)e.Attribute("Style") == "{StaticResource CompactTileStartCueLabel}")
+            .ToList();
+
+        Assert.Equal(2, cues.Count);
+        Assert.All(cues, c => Assert.Equal("{x:Static strings:AppResources.GamesPlayCue}", (string?)c.Attribute("Text")));
+        Assert.Equal("Spielen", Erinnerfant.Resources.Strings.AppResources.GamesPlayCue);
+        Assert.Equal("Los geht's", Erinnerfant.Resources.Strings.AppResources.PuzzleStartButton);
     }
 
     [Fact]
@@ -180,12 +213,12 @@ public class GamesMarkupTests
     }
 
     [Fact]
-    public void CompactTileButton_KeepsTheMinimumTouchTarget()
+    public void CompactTileStartCue_LooksLikeTheFormerPrimaryStartButton()
     {
-        var setters = XamlStyles.Find("CompactTileButton").Elements()
+        var setters = XamlStyles.Find("CompactTileStartCue").Elements()
             .ToDictionary(e => (string)e.Attribute("Property")!, e => (string?)e.Attribute("Value"));
 
-        Assert.Equal("{StaticResource GameButtonMinHeight}", setters["MinimumHeightRequest"]);
+        Assert.Equal("{DynamicResource Primary}", setters["BackgroundColor"]);
     }
 
     [Fact]

@@ -5195,6 +5195,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Spielen.
+        /// </summary>
+        public static string GamesPlayCue {
+            get {
+                return ResourceManager.GetString("GamesPlayCue", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Los geht's.
         /// </summary>
         public static string PuzzleStartButton {

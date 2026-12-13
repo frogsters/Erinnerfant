@@ -48,7 +48,8 @@
                        Text="{Binding ErrorMessage}"
                        IsVisible="{Binding HasError}" />
 
-                <!-- Compact game tiles, two side by side or one wide row per game for large text; the rows follow the games of the catalog. -->
+                <!-- Compact game tiles, two side by side or one wide row per game for large text; the rows follow the games of the catalog.
+                     Since issue #56 the whole tile starts the game, like the "Überrasch mich" tile; the compact "Spielen" cue is only a visual hint. -->
                 <Grid x:Name="GameTiles"
                       Style="{StaticResource TwoColumnTileGrid}"
                       BindableLayout.ItemsSource="{Binding Tiles}">
@@ -60,19 +61,21 @@
                                     Padding="0"
                                     StrokeShape="RoundRectangle 24"
                                     StrokeThickness="3"
-                                    Stroke="#F9A825">
-                                <Grid>
+                                    Stroke="#F9A825"
+                                    SemanticProperties.Description="{Binding AccessibleText}"
+                                    SemanticProperties.Hint="{x:Static strings:AppResources.GamesPlayCue}">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding PlayCommand}" />
+                                </Border.GestureRecognizers>
+                                <Grid InputTransparent="True"
+                                      AutomationProperties.IsInAccessibleTree="False">
                                     <!-- Two tiles per row: picture on top, details and the start button beneath. -->
                                     <Grid RowDefinitions="Auto,*,Auto"
                                           IsVisible="{Binding IsCompact}">
                                         <Image Source="{Binding ImageFile}"
                                                Aspect="AspectFill"
                                                HeightRequest="104"
-                                               SemanticProperties.Description="{Binding AccessibleText}">
-                                            <Image.GestureRecognizers>
-                                                <TapGestureRecognizer Command="{Binding PlayCommand}" />
-                                            </Image.GestureRecognizers>
-                                        </Image>
+                                               AutomationProperties.IsInAccessibleTree="False" />
                                         <VerticalStackLayout Grid.Row="1"
                                                              Padding="10,8,10,4"
                                                              Spacing="{DynamicResource SpacingXS}">
@@ -95,9 +98,10 @@
                                         <VerticalStackLayout Grid.Row="2"
                                                              Padding="10,4,10,10"
                                                              Spacing="{DynamicResource SpacingXS}">
-                                            <Button Style="{StaticResource CompactTileButton}"
-                                                    Text="{x:Static strings:AppResources.PuzzleStartButton}"
-                                                    Command="{Binding PlayCommand}" />
+                                            <Border Style="{StaticResource CompactTileStartCue}">
+                                                <Label Style="{StaticResource CompactTileStartCueLabel}"
+                                                       Text="{x:Static strings:AppResources.GamesPlayCue}" />
+                                            </Border>
                                         </VerticalStackLayout>
                                     </Grid>
 
@@ -108,11 +112,7 @@
                                                Aspect="AspectFill"
                                                WidthRequest="112"
                                                MinimumHeightRequest="112"
-                                               SemanticProperties.Description="{Binding AccessibleText}">
-                                            <Image.GestureRecognizers>
-                                                <TapGestureRecognizer Command="{Binding PlayCommand}" />
-                                            </Image.GestureRecognizers>
-                                        </Image>
+                                               AutomationProperties.IsInAccessibleTree="False" />
                                         <VerticalStackLayout Grid.Column="1"
                                                              Padding="12,8"
                                                              Spacing="{DynamicResource SpacingXS}"
@@ -132,10 +132,11 @@
                                             <Label Style="{StaticResource CardDetailLabel}"
                                                    Text="{Binding PersonalBestText}"
                                                    AutomationProperties.IsInAccessibleTree="False" />
-                                            <Button Style="{StaticResource CompactTileButton}"
-                                                    Margin="0,4,0,0"
-                                                    Text="{x:Static strings:AppResources.PuzzleStartButton}"
-                                                    Command="{Binding PlayCommand}" />
+                                            <Border Style="{StaticResource CompactTileStartCue}"
+                                                    Margin="0,4,0,0">
+                                                <Label Style="{StaticResource CompactTileStartCueLabel}"
+                                                       Text="{x:Static strings:AppResources.GamesPlayCue}" />
+                                            </Border>
                                         </VerticalStackLayout>
                                     </Grid>
                                 </Grid>

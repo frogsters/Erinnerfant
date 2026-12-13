@@ -67,7 +67,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
     {
         var vm = CreateGames();
 
-        // The level is chosen on the "Wer spielt?" screen after "Los geht's" (issue #56), not on the tile.
+        // The level is chosen on the "Wer spielt?" screen after "Spielen" (issue #56), not on the tile.
         Assert.All(vm.Tiles, tile => Assert.Null(typeof(GameTileViewModel).GetProperty("ChooseLevelCommand")));
         Assert.Equal(["PlayCommand"], typeof(GameTileViewModel).GetProperties().Where(p => p.Name.EndsWith("Command", StringComparison.Ordinal)).Select(p => p.Name));
         Assert.Null(typeof(GamesViewModel).GetProperty("ChooseLevelCommand"));

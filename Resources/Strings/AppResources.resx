@@ -1754,6 +1754,9 @@
   <data name="PuzzleReadAloudDescription" xml:space="preserve">
     <value>Erklärung vorlesen lassen</value>
   </data>
+  <data name="GamesPlayCue" xml:space="preserve">
+    <value>Spielen</value>
+  </data>
   <data name="PuzzleStartButton" xml:space="preserve">
     <value>Los geht's</value>
   </data>

@@ -17,6 +17,7 @@ public sealed class DiceQuizEngine : IDiceQuizEngine
     private readonly IRandomProvider _random;
     private readonly TimeProvider _time;
     private readonly ILogger<DiceQuizEngine> _logger;
+    private readonly IPlayerAgeProvider? _ages;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DiceQuizEngine"/> class.
@@ -27,8 +28,10 @@ public sealed class DiceQuizEngine : IDiceQuizEngine
         IDiceQuizRoundRepository rounds,
         IRandomProvider random,
         TimeProvider time,
-        ILogger<DiceQuizEngine> logger)
+        ILogger<DiceQuizEngine> logger,
+        IPlayerAgeProvider? ages = null)
     {
+        _ages = ages;
         _matching = matching;
         _profileAnswers = profileAnswers;
         _rounds = rounds;
@@ -136,7 +139,8 @@ public sealed class DiceQuizEngine : IDiceQuizEngine
             DistractorCount = round.Questions.Count,
             RecallAccuracy = recall.Accuracy,
             ProfileAnswersCompared = round.ProfileCompared,
-            ProfileAnswersConsistent = round.ProfileConsistent
+            ProfileAnswersConsistent = round.ProfileConsistent,
+            PlayerAgeYears = await _ages.TryGetPrimaryUserAgeAsync(_logger).ConfigureAwait(false)
         }).ConfigureAwait(false);
     }
 

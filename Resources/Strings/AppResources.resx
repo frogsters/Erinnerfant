@@ -4304,15 +4304,6 @@
   <data name="AdminDashboardRelativeScaleHint" xml:space="preserve">
     <value>Kennzahlen mit verschiedenen Einheiten: Jede Kurve ist auf ihren eigenen Höchstwert (100) bezogen.</value>
   </data>
-  <data name="SetupBirthYearLabel" xml:space="preserve">
-    <value>Geburtsjahr</value>
-  </data>
-  <data name="SetupBirthYearPlaceholder" xml:space="preserve">
-    <value>z. B. 1948</value>
-  </data>
-  <data name="SetupBirthYearRequired" xml:space="preserve">
-    <value>Bitte das Geburtsjahr vierstellig eingeben, z. B. 1948.</value>
-  </data>
   <data name="PlayerGuestAgeQuestion" xml:space="preserve">
     <value>Wie alt ist der Gast?</value>
   </data>
@@ -4453,5 +4444,14 @@
   </data>
   <data name="MoodHintAngryDiary5" xml:space="preserve">
     <value>Der Erinnerfant brummt: Erzähl mir was! Ein paar Zeilen machen ihn wieder froh.</value>
+  </data>
+  <data name="SetupBirthDateLabel" xml:space="preserve">
+    <value>Geburtsdatum</value>
+  </data>
+  <data name="SetupBirthDateHint" xml:space="preserve">
+    <value>Datum antippen und das Geburtsdatum auswählen. Es wird für den Altersvergleich der Spielergebnisse gebraucht.</value>
+  </data>
+  <data name="SetupBirthDateRequired" xml:space="preserve">
+    <value>Bitte das Geburtsdatum auswählen.</value>
   </data>
 </root>

@@ -32,6 +32,9 @@ public class GameAbortEntry
     /// <summary>Gets or sets what ended the game.</summary>
     public GameAbortTrigger Trigger { get; set; }
 
+    /// <summary>Gets or sets the age of the player in years when the game was ended (issue #94); <c>null</c> when unknown.</summary>
+    public int? PlayerAgeYears { get; set; }
+
     /// <summary>
     /// Gets or sets a value indicating whether the admin excluded the abort from evaluation; a soft flag, the entry is
     /// kept for audit.

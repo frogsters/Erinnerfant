@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Issue #85: the year of birth gives the age that is stored with every game measurement.</summary>
+/// <summary>Issue #85: the date of birth gives the age that is stored with every game measurement.</summary>
 public sealed class Issue85PlayerAgeTests : IAsyncLifetime
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 12, 10, 0, 0, TimeSpan.Zero);
@@ -18,18 +18,10 @@ public sealed class Issue85PlayerAgeTests : IAsyncLifetime
 
     Task IAsyncLifetime.DisposeAsync() => _db.DisposeAsync().AsTask();
 
-    [Theory]
-    [InlineData(1948, 78)]
-    [InlineData(null, null)]
-    [InlineData(1890, null)]
-    [InlineData(2025, null)]
-    public void Age_IsTheAgeReachedThisYear(int? birthYear, int? expected) =>
-        Assert.Equal(expected, PlayerAge.FromBirthYear(birthYear, new DateOnly(2026, 12, 12)));
-
     [Fact]
     public async Task ARecordedRound_CarriesTheAgeOfThePrimaryUser()
     {
-        await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true, BirthYear = 1948 });
+        await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true, BirthDate = new DateTime(1948, 3, 1) });
 
         await Engine(new PlayerAgeProvider(_db.People, _time)).RecordRoundAsync(Round());
 
@@ -37,7 +29,7 @@ public sealed class Issue85PlayerAgeTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task WithoutAYearOfBirth_TheAgeStaysUnknown()
+    public async Task WithoutADateOfBirth_TheAgeStaysUnknown()
     {
         await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true });
 

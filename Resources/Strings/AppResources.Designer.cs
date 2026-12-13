@@ -12845,33 +12845,6 @@ namespace Erinnerfant.Resources.Strings {
         }
         
             /// <summary>
-        ///   Looks up a localized string similar to Geburtsjahr.
-        /// </summary>
-        public static string SetupBirthYearLabel {
-            get {
-                return ResourceManager.GetString("SetupBirthYearLabel", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to z. B. 1948.
-        /// </summary>
-        public static string SetupBirthYearPlaceholder {
-            get {
-                return ResourceManager.GetString("SetupBirthYearPlaceholder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Bitte das Geburtsjahr vierstellig eingeben, z. B. 1948..
-        /// </summary>
-        public static string SetupBirthYearRequired {
-            get {
-                return ResourceManager.GetString("SetupBirthYearRequired", resourceCulture);
-            }
-        }
-        
-            /// <summary>
         ///   Looks up a localized string similar to Wie alt ist der Gast?.
         /// </summary>
         public static string PlayerGuestAgeQuestion {
@@ -13291,6 +13264,33 @@ namespace Erinnerfant.Resources.Strings {
         public static string MoodHintAngryDiary5 {
             get {
                 return ResourceManager.GetString("MoodHintAngryDiary5", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Geburtsdatum.
+        /// </summary>
+        public static string SetupBirthDateLabel {
+            get {
+                return ResourceManager.GetString("SetupBirthDateLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Datum antippen und das Geburtsdatum auswählen. Es wird für den Altersvergleich der Spielergebnisse gebraucht..
+        /// </summary>
+        public static string SetupBirthDateHint {
+            get {
+                return ResourceManager.GetString("SetupBirthDateHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte das Geburtsdatum auswählen..
+        /// </summary>
+        public static string SetupBirthDateRequired {
+            get {
+                return ResourceManager.GetString("SetupBirthDateRequired", resourceCulture);
             }
         }
         

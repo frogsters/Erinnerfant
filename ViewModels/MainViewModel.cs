@@ -22,7 +22,6 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 public partial class MainViewModel : ViewModelBase
 {
-    private readonly IPersonRepository _people;
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
@@ -30,7 +29,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly WidgetActionMenuViewModel _menus;
     private readonly IDemoHintCycler _demoHints;
     private readonly IHorizontalSwipeSource _swipes;
-    private bool _setupOffered;
+    private readonly ISetupRequirementService _setupRequirement;
 
     [ObservableProperty]
     private bool isEmergencyHelpAvailable;
@@ -39,7 +38,7 @@ public partial class MainViewModel : ViewModelBase
     /// Initializes a new instance of the <see cref="MainViewModel"/> class.
     /// </summary>
     public MainViewModel(
-        IPersonRepository people,
+        ISetupRequirementService setupRequirement,
         INavigationService navigation,
         IAdminSessionService adminSession,
         IFeatureFlagService features,
@@ -86,7 +85,7 @@ public partial class MainViewModel : ViewModelBase
         Engagement = engagement;
         _menus = menus;
         _quizInvitations = quizInvitations;
-        _people = people;
+        _setupRequirement = setupRequirement;
         _navigation = navigation;
         _adminSession = adminSession;
         _features = features;
@@ -227,12 +226,9 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        var person = await _people.GetPrimaryPersonAsync();
-
-        if ((person is null || person.BirthYear is null) && !_setupOffered)
+        if (await _setupRequirement.ShouldOfferSetupAsync())
         {
             // Setup belongs to the admin tier: the caregiver unlocks it, or creates the admin PIN first.
-            _setupOffered = true;
             if (_adminSession.IsAdminUnlocked)
             {
                 await _navigation.GoToAsync(Routes.SettingsSetup);

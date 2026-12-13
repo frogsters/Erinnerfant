@@ -38,15 +38,16 @@
             </Border>
 
             <Label Style="{StaticResource SubheadlineLabel}"
-                   Text="{x:Static strings:AppResources.SetupBirthYearLabel}" />
+                   Text="{x:Static strings:AppResources.SetupBirthDateLabel}" />
             <Border Style="{StaticResource InputBorder}">
-                <Entry Text="{Binding BirthYear}"
-                       Keyboard="Numeric"
-                       MaxLength="4"
-                       Placeholder="{x:Static strings:AppResources.SetupBirthYearPlaceholder}"
-                       SemanticProperties.Description="{x:Static strings:AppResources.SetupBirthYearLabel}"
-                       ReturnCommand="{Binding SaveCommand}" />
+                <DatePicker Date="{Binding BirthDate}"
+                            MinimumDate="{Binding MinimumBirthDate}"
+                            MaximumDate="{Binding MaximumBirthDate}"
+                            Format="dd. MMMM yyyy"
+                            SemanticProperties.Description="{x:Static strings:AppResources.SetupBirthDateLabel}" />
             </Border>
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.SetupBirthDateHint}" />
 
             <Button Text="{x:Static strings:AppResources.SetupContinueButton}"
                     Command="{Binding SaveCommand}" />

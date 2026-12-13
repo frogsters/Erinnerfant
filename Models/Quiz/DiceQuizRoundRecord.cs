@@ -36,4 +36,7 @@ public class DiceQuizRoundRecord
 
     /// <summary>Gets or sets the compared profile answers that agreed.</summary>
     public int ProfileAnswersConsistent { get; set; }
+
+    /// <summary>Gets or sets the age of the player in years when the round was played (issue #94); <c>null</c> when unknown.</summary>
+    public int? PlayerAgeYears { get; set; }
 }

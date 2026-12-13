@@ -46,25 +46,6 @@ public sealed class ScoringEngine : IScoringEngine
         _logger = logger;
     }
 
-    /// <summary>Reads the age stored with the round; a failure leaves it unknown instead of losing the round.</summary>
-    private async Task<int?> ReadAgeAsync()
-    {
-        if (_ages is null)
-        {
-            return null;
-        }
-
-        try
-        {
-            return await _ages.GetPrimaryUserAgeAsync().ConfigureAwait(false);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogWarning(ex, "Reading the player age failed; the round is stored without it.");
-            return null;
-        }
-    }
-
     /// <summary>Gets a value indicating whether a round counts for the scoring, see <see cref="MinimumPlausibleDuration"/>.</summary>
     public static bool IsPlausible(QuizRoundResult result)
     {
@@ -101,7 +82,7 @@ public sealed class ScoringEngine : IScoringEngine
             DurationSeconds = Math.Round(result.Duration.TotalSeconds, 1),
             Moves = result.Moves,
             IsCompleted = result.IsCompleted,
-            PlayerAgeYears = await ReadAgeAsync().ConfigureAwait(false),
+            PlayerAgeYears = await _ages.TryGetPrimaryUserAgeAsync(_logger).ConfigureAwait(false),
             IsManualLevel = recommendedLevel is { } recommended && recommended != result.DifficultyLevel,
             RecommendedLevel = recommendedLevel,
             RelativeMoves = relative?.Moves,
@@ -160,7 +141,8 @@ public sealed class ScoringEngine : IScoringEngine
             LocalHourOfDay = hour,
             DifficultyLevel = abort.DifficultyLevel,
             AbortReason = abort.Reason,
-            Trigger = abort.Trigger
+            Trigger = abort.Trigger,
+            PlayerAgeYears = await _ages.TryGetPrimaryUserAgeAsync(_logger).ConfigureAwait(false)
         }).ConfigureAwait(false);
         return true;
     }

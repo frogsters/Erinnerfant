@@ -53,6 +53,7 @@ public sealed class FindHugoBoardView : ContentView
     private readonly AbsoluteLayout _scatter = new();
     private readonly Grid _host = new();
     private readonly List<CoasterView> _coasterViews = [];
+    private readonly FindHugoScatterPlan _scatterPlan = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="FindHugoBoardView"/> class.
@@ -114,7 +115,7 @@ public sealed class FindHugoBoardView : ContentView
             // The scattered coasters use the whole table area, so they have room to lie freely.
             var width = IsUsable(widthConstraint) ? widthConstraint : GameBoardLayout.FallbackSide;
             var height = IsUsable(heightConstraint) ? heightConstraint : GameBoardLayout.FallbackSide;
-            var places = FindHugoScatterLayout.Place(width, height, _coasterViews.Count, Columns, Math.Max(1, Rows), LayoutSeed);
+            var places = ResolveScatter(width, height, IsUsable(widthConstraint) && IsUsable(heightConstraint));
             for (var i = 0; i < places.Count; i++)
             {
                 var place = places[i];
@@ -138,6 +139,21 @@ public sealed class FindHugoBoardView : ContentView
         return new Size(board.Width, board.Height);
     }
 
+    /// <summary>
+    /// Gets the frozen places of the round. A pass without a real size (a fallback side) never places or replaces
+    /// anything; it only reuses the plan, so turning a coaster can never move the others (issue #58).
+    /// </summary>
+    private IReadOnlyList<ScatteredCoaster> ResolveScatter(double width, double height, bool isRealSize)
+    {
+        if (isRealSize)
+        {
+            return _scatterPlan.Resolve(width, height, _coasterViews.Count, Columns, Math.Max(1, Rows), LayoutSeed);
+        }
+
+        return _scatterPlan.Current()
+            ?? FindHugoScatterLayout.Place(width, height, _coasterViews.Count, Columns, Math.Max(1, Rows), LayoutSeed);
+    }
+
     private static bool IsUsable(double value) => !double.IsNaN(value) && !double.IsInfinity(value) && value > 0;
 
     private static void OnBoardChanged(BindableObject bindable, object? oldValue, object? newValue) =>
@@ -151,6 +167,7 @@ public sealed class FindHugoBoardView : ContentView
         }
 
         _coasterViews.Clear();
+        _scatterPlan.Reset();
         _grid.Children.Clear();
         _grid.ColumnDefinitions.Clear();
         _grid.RowDefinitions.Clear();

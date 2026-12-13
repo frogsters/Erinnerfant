@@ -4304,4 +4304,13 @@
   <data name="AdminDashboardRelativeScaleHint" xml:space="preserve">
     <value>Kennzahlen mit verschiedenen Einheiten: Jede Kurve ist auf ihren eigenen Höchstwert (100) bezogen.</value>
   </data>
+  <data name="SetupBirthYearLabel" xml:space="preserve">
+    <value>Geburtsjahr</value>
+  </data>
+  <data name="SetupBirthYearPlaceholder" xml:space="preserve">
+    <value>z. B. 1948</value>
+  </data>
+  <data name="SetupBirthYearRequired" xml:space="preserve">
+    <value>Bitte das Geburtsjahr vierstellig eingeben, z. B. 1948.</value>
+  </data>
 </root>

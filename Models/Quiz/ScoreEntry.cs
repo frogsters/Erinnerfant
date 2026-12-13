@@ -50,6 +50,12 @@ public class ScoreEntry
     public bool IsCompleted { get; set; }
 
     /// <summary>
+    /// Gets or sets the age of the player in years when the round was played (issue #85); <c>null</c> when unknown,
+    /// which includes every round recorded before the age was asked.
+    /// </summary>
+    public int? PlayerAgeYears { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the player chose <see cref="DifficultyLevel"/> by hand instead of playing
     /// the recommended level (issue #57); <c>false</c> for rows stored before the flag existed.
     /// </summary>

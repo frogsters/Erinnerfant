@@ -1,0 +1,52 @@
+using Erinnerfant.Models;
+using Erinnerfant.Models.Quiz;
+using Erinnerfant.Services.Quiz;
+using Microsoft.Extensions.Logging.Abstractions;
+
+namespace Erinnerfant.Tests;
+
+/// <summary>Issue #85: the year of birth gives the age that is stored with every game measurement.</summary>
+public sealed class Issue85PlayerAgeTests : IAsyncLifetime
+{
+    private static readonly DateTimeOffset Now = new(2026, 12, 12, 10, 0, 0, TimeSpan.Zero);
+    private readonly TestDatabase _db = new();
+    private readonly ManualTimeProvider _time = new(Now);
+
+    public Task InitializeAsync() => Task.CompletedTask;
+
+    Task IAsyncLifetime.DisposeAsync() => _db.DisposeAsync().AsTask();
+
+    [Theory]
+    [InlineData(1948, 78)]
+    [InlineData(null, null)]
+    [InlineData(1890, null)]
+    [InlineData(2025, null)]
+    public void Age_IsTheAgeReachedThisYear(int? birthYear, int? expected) =>
+        Assert.Equal(expected, PlayerAge.FromBirthYear(birthYear, new DateOnly(2026, 12, 12)));
+
+    [Fact]
+    public async Task ARecordedRound_CarriesTheAgeOfThePrimaryUser()
+    {
+        await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true, BirthYear = 1948 });
+
+        await Engine(new PlayerAgeProvider(_db.People, _time)).RecordRoundAsync(Round());
+
+        Assert.Equal(78, Assert.Single(await _db.Scores.GetScoresAsync(DateTime.MinValue)).PlayerAgeYears);
+    }
+
+    [Fact]
+    public async Task WithoutAYearOfBirth_TheAgeStaysUnknown()
+    {
+        await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true });
+
+        await Engine(new PlayerAgeProvider(_db.People, _time)).RecordRoundAsync(Round());
+
+        Assert.Null(Assert.Single(await _db.Scores.GetScoresAsync(DateTime.MinValue)).PlayerAgeYears);
+    }
+
+    private ScoringEngine Engine(IPlayerAgeProvider ages) => new(
+        _db.Scores, _db.HighScores, new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time), _time, NullLogger<ScoringEngine>.Instance, ages);
+
+    private static QuizRoundResult Round() =>
+        new(QuizType.DiceQuiz, PlayerKind.MainUser, 1, new QuizRoundScore(80, 0.8), TimeSpan.FromSeconds(30), 1, true);
+}

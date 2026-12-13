@@ -17,6 +17,11 @@ public class Person
     /// <summary>Gets or sets the relationship to the primary user, e.g. "Tochter".</summary>
     public string? Relationship { get; set; }
 
+    /// <summary>
+    /// Gets or sets the year of birth (issue #85), required in setup for the primary user; <c>null</c> when unknown.
+    /// </summary>
+    public int? BirthYear { get; set; }
+
     /// <summary>Gets or sets a value indicating whether this person is the app's primary user.</summary>
     public bool IsPrimaryUser { get; set; }
 

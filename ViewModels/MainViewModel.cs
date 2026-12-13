@@ -229,7 +229,7 @@ public partial class MainViewModel : ViewModelBase
     {
         var person = await _people.GetPrimaryPersonAsync();
 
-        if (person is null && !_setupOffered)
+        if ((person is null || person.BirthYear is null) && !_setupOffered)
         {
             // Setup belongs to the admin tier: the caregiver unlocks it, or creates the admin PIN first.
             _setupOffered = true;

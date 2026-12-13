@@ -37,6 +37,17 @@
                        ReturnCommand="{Binding SaveCommand}" />
             </Border>
 
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   Text="{x:Static strings:AppResources.SetupBirthYearLabel}" />
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Text="{Binding BirthYear}"
+                       Keyboard="Numeric"
+                       MaxLength="4"
+                       Placeholder="{x:Static strings:AppResources.SetupBirthYearPlaceholder}"
+                       SemanticProperties.Description="{x:Static strings:AppResources.SetupBirthYearLabel}"
+                       ReturnCommand="{Binding SaveCommand}" />
+            </Border>
+
             <Button Text="{x:Static strings:AppResources.SetupContinueButton}"
                     Command="{Binding SaveCommand}" />
         </VerticalStackLayout>

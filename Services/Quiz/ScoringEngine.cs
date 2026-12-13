@@ -24,6 +24,7 @@ public sealed class ScoringEngine : IScoringEngine
     private readonly IQuizHighScoreRepository _highScores;
     private readonly IAdaptiveEngine _adaptive;
     private readonly TimeProvider _timeProvider;
+    private readonly IPlayerAgeProvider? _ages;
     private readonly ILogger<ScoringEngine> _logger;
 
     /// <summary>
@@ -34,13 +35,34 @@ public sealed class ScoringEngine : IScoringEngine
         IQuizHighScoreRepository highScores,
         IAdaptiveEngine adaptive,
         TimeProvider timeProvider,
-        ILogger<ScoringEngine> logger)
+        ILogger<ScoringEngine> logger,
+        IPlayerAgeProvider? ages = null)
     {
+        _ages = ages;
         _scores = scores;
         _highScores = highScores;
         _adaptive = adaptive;
         _timeProvider = timeProvider;
         _logger = logger;
+    }
+
+    /// <summary>Reads the age stored with the round; a failure leaves it unknown instead of losing the round.</summary>
+    private async Task<int?> ReadAgeAsync()
+    {
+        if (_ages is null)
+        {
+            return null;
+        }
+
+        try
+        {
+            return await _ages.GetPrimaryUserAgeAsync().ConfigureAwait(false);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Reading the player age failed; the round is stored without it.");
+            return null;
+        }
     }
 
     /// <summary>Gets a value indicating whether a round counts for the scoring, see <see cref="MinimumPlausibleDuration"/>.</summary>
@@ -79,6 +101,7 @@ public sealed class ScoringEngine : IScoringEngine
             DurationSeconds = Math.Round(result.Duration.TotalSeconds, 1),
             Moves = result.Moves,
             IsCompleted = result.IsCompleted,
+            PlayerAgeYears = await ReadAgeAsync().ConfigureAwait(false),
             IsManualLevel = recommendedLevel is { } recommended && recommended != result.DifficultyLevel,
             RecommendedLevel = recommendedLevel,
             RelativeMoves = relative?.Moves,

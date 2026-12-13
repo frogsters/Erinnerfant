@@ -296,6 +296,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDiceQuizRoundRepository, DiceQuizRoundRepository>();
         builder.Services.AddSingleton<IDrawingRoundRepository, DrawingRoundRepository>();
         builder.Services.AddSingleton<IPlayerService, PlayerService>();
+        builder.Services.AddSingleton<IPlayerAgeProvider, PlayerAgeProvider>();
         builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
         builder.Services.AddSingleton<IUnknownMatchAiFallback, NoOpUnknownMatchAiFallback>();
         builder.Services.AddSingleton<IMatchingService, MatchingService>();

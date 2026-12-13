@@ -13,7 +13,9 @@ public sealed class ScoringEngineTests : IAsyncDisposable
 
     public ScoringEngineTests()
     {
-        _engine = new ScoringEngine(_db.Scores, _db.HighScores, new FixedTimeProvider(Now, QuizTestData.Vienna), NullLogger<ScoringEngine>.Instance);
+        var time = new FixedTimeProvider(Now, QuizTestData.Vienna);
+        var adaptive = new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), time);
+        _engine = new ScoringEngine(_db.Scores, _db.HighScores, adaptive, time, NullLogger<ScoringEngine>.Instance);
     }
 
     public ValueTask DisposeAsync() => _db.DisposeAsync();

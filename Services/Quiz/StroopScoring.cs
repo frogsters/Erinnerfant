@@ -36,7 +36,8 @@ public static class StroopScoring
             ? Math.Min(1, level.ReferenceReactionTime.TotalSeconds / Math.Max(average.TotalSeconds, 0.1))
             : 0;
         var score = 100 * ((PrecisionWeight * precision) + (SpeedWeight * speed * summary.Accuracy));
-        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), summary.Accuracy);
+        var relative = new QuizRelativeValues(Time: QuizRelativeValues.Ratio(summary.AverageReactionTime, level.ReferenceReactionTime));
+        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), summary.Accuracy, relative);
     }
 
     /// <summary>Summarizes the answers of a round for the result screen.</summary>

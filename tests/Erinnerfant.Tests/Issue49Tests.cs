@@ -303,7 +303,7 @@ public sealed class Issue49Tests : IAsyncDisposable
         var resolver = new QuizQuestionSourceResolver([new CatalogQuestionSource(_catalog, NullLogger<CatalogQuestionSource>.Instance), CreateDiarySource()]);
         return new RecallQuizViewModel(
             resolver,
-            new ScoringEngine(_db.Scores, _db.HighScores, _time, NullLogger<ScoringEngine>.Instance),
+            new ScoringEngine(_db.Scores, _db.HighScores, new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time), _time, NullLogger<ScoringEngine>.Instance),
             new PlayerService(_db.People, NullLogger<PlayerService>.Instance),
             routine,
             _speech,

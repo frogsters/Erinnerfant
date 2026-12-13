@@ -7,6 +7,11 @@ namespace Erinnerfant.Services.Quiz;
 /// <summary>
 /// Default <see cref="IScoringEngine"/> on the local score history.
 /// </summary>
+/// <remarks>
+/// Before a round is written, the level the <see cref="IAdaptiveEngine"/> recommends from the history so far is read: a
+/// round on any other level was chosen by hand and is marked with <see cref="ScoreEntry.IsManualLevel"/>, so the
+/// adaptive engine can damp it (issue #57). The round's figures relative to the level's reference values are stored too.
+/// </remarks>
 public sealed class ScoringEngine : IScoringEngine
 {
     /// <summary>
@@ -17,16 +22,23 @@ public sealed class ScoringEngine : IScoringEngine
 
     private readonly IScoreRepository _scores;
     private readonly IQuizHighScoreRepository _highScores;
+    private readonly IAdaptiveEngine _adaptive;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<ScoringEngine> _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ScoringEngine"/> class.
     /// </summary>
-    public ScoringEngine(IScoreRepository scores, IQuizHighScoreRepository highScores, TimeProvider timeProvider, ILogger<ScoringEngine> logger)
+    public ScoringEngine(
+        IScoreRepository scores,
+        IQuizHighScoreRepository highScores,
+        IAdaptiveEngine adaptive,
+        TimeProvider timeProvider,
+        ILogger<ScoringEngine> logger)
     {
         _scores = scores;
         _highScores = highScores;
+        _adaptive = adaptive;
         _timeProvider = timeProvider;
         _logger = logger;
     }
@@ -51,6 +63,8 @@ public sealed class ScoringEngine : IScoringEngine
         var definition = QuizCatalog.Get(result.QuizType);
         var (nowUtc, hour) = Now();
         var isPlausible = IsPlausible(result);
+        var recommendedLevel = await GetRecommendedLevelAsync(result.QuizType, cancellationToken).ConfigureAwait(false);
+        var relative = result.Score.Relative;
         var entry = new ScoreEntry
         {
             Id = Guid.NewGuid(),
@@ -65,6 +79,11 @@ public sealed class ScoringEngine : IScoringEngine
             DurationSeconds = Math.Round(result.Duration.TotalSeconds, 1),
             Moves = result.Moves,
             IsCompleted = result.IsCompleted,
+            IsManualLevel = recommendedLevel is { } recommended && recommended != result.DifficultyLevel,
+            RecommendedLevel = recommendedLevel,
+            RelativeMoves = relative?.Moves,
+            RelativeTime = relative?.Time,
+            RelativeDeviation = relative?.Deviation,
             IsExcludedFromScoring = !isPlausible
         };
         await _scores.AddScoreAsync(entry).ConfigureAwait(false);
@@ -126,6 +145,24 @@ public sealed class ScoringEngine : IScoringEngine
     /// <inheritdoc />
     public Task<QuizHighScore?> GetPersonalBestAsync(QuizType quizType, CancellationToken cancellationToken = default) =>
         _highScores.GetAsync(quizType);
+
+    /// <summary>
+    /// Gets the level recommended for the round from the history before it, or <c>null</c> if it cannot be read; the
+    /// round is then stored unmarked rather than lost.
+    /// </summary>
+    private async Task<int?> GetRecommendedLevelAsync(QuizType quizType, CancellationToken cancellationToken)
+    {
+        try
+        {
+            var recommendation = await _adaptive.RecommendAsync(quizType, cancellationToken).ConfigureAwait(false);
+            return recommendation.Level;
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            _logger.LogWarning(ex, "The recommended level of {QuizType} could not be read; the round is stored without it", quizType);
+            return null;
+        }
+    }
 
     private (DateTime NowUtc, int LocalHour) Now()
     {

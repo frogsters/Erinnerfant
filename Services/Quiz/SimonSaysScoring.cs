@@ -39,7 +39,8 @@ public static class SimonSaysScoring
             ? Math.Min(1, SimonSaysLevel.ReferenceTapTime.TotalSeconds / Math.Max(average.TotalSeconds, 0.1))
             : 0;
         var score = 100 * ((MemoryWeight * memory) + (SpeedWeight * speed * summary.Accuracy));
-        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), summary.Accuracy);
+        var relative = new QuizRelativeValues(Time: QuizRelativeValues.Ratio(summary.AverageTapTime, SimonSaysLevel.ReferenceTapTime));
+        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), summary.Accuracy, relative);
     }
 
     /// <summary>Summarizes the results of a round for the result screen.</summary>

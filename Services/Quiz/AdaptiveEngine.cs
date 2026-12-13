@@ -9,9 +9,18 @@ namespace Erinnerfant.Services.Quiz;
 /// </summary>
 /// <remarks>
 /// <list type="bullet">
-/// <item>Two finished rounds in a row at the current level with at least <see cref="RaiseScore"/> raise the level.</item>
+/// <item>
+/// Two finished rounds in a row at the current level with at least <see cref="RaiseScore"/> raise the level, as long as
+/// none of their relative values (issue #57) is above <see cref="RaiseMaxRelativeValue"/>.
+/// </item>
 /// <item>An unfinished round or one below <see cref="EaseScore"/> lowers it.</item>
 /// <item><see cref="AbortWarningCount"/> aborts since the latest round lower it as a soft warning signal.</item>
+/// <item>
+/// A latest round on a level chosen by hand is damped (issue #57): the current level stays the recommended one of that
+/// round; on a higher level a finished round of at least <see cref="EaseScore"/> raises it by one only, a weaker or
+/// unfinished one keeps it; on a lower level a finished round of at least <see cref="EaseScore"/> keeps it, a weaker or
+/// unfinished one eases below the level played.
+/// </item>
 /// <item>
 /// The levels beyond the standard ones unlock only while the latest <see cref="StableRounds"/> rounds were all finished
 /// with at least <see cref="StableHighScore"/> at level <see cref="StableMinimumLevel"/> or higher.
@@ -25,6 +34,12 @@ public sealed class AdaptiveEngine : IAdaptiveEngine
 
     /// <summary>A round below this score lowers the level.</summary>
     public const double EaseScore = 45;
+
+    /// <summary>
+    /// The highest relative value (issue #57) a round may have to count as strong, i.e. at most twice the reference time,
+    /// moves or tolerance of its level; rounds without relative values are not limited.
+    /// </summary>
+    public const double RaiseMaxRelativeValue = 2.0;
 
     /// <summary>The aborts since the latest round that lower the level.</summary>
     public const int AbortWarningCount = 2;
@@ -99,7 +114,7 @@ public sealed class AdaptiveEngine : IAdaptiveEngine
         }
 
         var newest = latest[0];
-        var current = newest.DifficultyLevel;
+        var current = GetCurrentLevel(newest);
         if (control.IsAdaptationPaused)
         {
             return Recommend(current, QuizRecommendationReason.Paused, maxSelectable);
@@ -113,16 +128,50 @@ public sealed class AdaptiveEngine : IAdaptiveEngine
             return Recommend(current - 1, QuizRecommendationReason.EasedAfterAborts, maxSelectable);
         }
 
-        if (!newest.IsCompleted || newest.ScoreValue < EaseScore)
+        var isSucceeded = newest.IsCompleted && newest.ScoreValue >= EaseScore;
+        if (newest.IsManualLevel && current != newest.DifficultyLevel)
+        {
+            return newest.DifficultyLevel > current
+                ? isSucceeded
+                    ? Recommend(current + 1, QuizRecommendationReason.RaisedAfterManualLevel, maxSelectable)
+                    : Recommend(current, QuizRecommendationReason.KeptAfterManualLevel, maxSelectable)
+                : isSucceeded
+                    ? Recommend(current, QuizRecommendationReason.KeptAfterManualLevel, maxSelectable)
+                    : Recommend(newest.DifficultyLevel - 1, QuizRecommendationReason.Eased, maxSelectable);
+        }
+
+        if (!isSucceeded)
         {
             return Recommend(current - 1, QuizRecommendationReason.Eased, maxSelectable);
         }
 
         var isStrong = latest.Count >= 2
-            && latest.Take(2).All(s => s.DifficultyLevel == current && s.IsCompleted && s.ScoreValue >= RaiseScore);
+            && latest.Take(2).All(s => s.DifficultyLevel == current && s.IsCompleted && s.ScoreValue >= RaiseScore && IsWithinReference(s));
         return isStrong && current < maxSelectable
             ? Recommend(current + 1, QuizRecommendationReason.Raised, maxSelectable)
             : Recommend(current, QuizRecommendationReason.Kept, maxSelectable);
+    }
+
+    /// <summary>
+    /// Gets the level a round leaves as the current one: the recommended level of a round on a level chosen by hand, so
+    /// a single manual jump never moves the adaptation by itself, otherwise the level played; older rows without a
+    /// recommended level count with the level played.
+    /// </summary>
+    public static int GetCurrentLevel(ScoreEntry newest)
+    {
+        ArgumentNullException.ThrowIfNull(newest);
+        return newest.IsManualLevel && newest.RecommendedLevel is { } recommended ? recommended : newest.DifficultyLevel;
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether none of the round's relative values is above <see cref="RaiseMaxRelativeValue"/>;
+    /// missing values, e.g. of rows stored before issue #57, never count against the round.
+    /// </summary>
+    public static bool IsWithinReference(ScoreEntry score)
+    {
+        ArgumentNullException.ThrowIfNull(score);
+        return new[] { score.RelativeMoves, score.RelativeTime, score.RelativeDeviation }
+            .All(value => value is not { } ratio || ratio <= RaiseMaxRelativeValue);
     }
 
     /// <inheritdoc />

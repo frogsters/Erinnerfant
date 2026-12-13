@@ -35,7 +35,8 @@ public static class SpatialOrientationScoring
         var seconds = Math.Max(elapsed.TotalSeconds, 1);
         var timeEfficiency = Math.Min(1, level.ReferenceTime.TotalSeconds / seconds);
         var score = 100 * accuracy * (AccuracyWeight + (MoveWeight * moveEfficiency) + (TimeWeight * timeEfficiency));
-        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), accuracy);
+        var relative = new QuizRelativeValues(Moves: QuizRelativeValues.Ratio(moves, minimumMoves), Time: QuizRelativeValues.Ratio(elapsed, level.ReferenceTime));
+        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), accuracy, relative);
     }
 }
 
@@ -44,4 +45,5 @@ public static class SpatialOrientationScoring
 /// </summary>
 /// <param name="ScoreValue">The score from 0 to 100.</param>
 /// <param name="Accuracy">The share of correct answers or pieces, from 0 to 1.</param>
-public sealed record QuizRoundScore(double ScoreValue, double Accuracy);
+/// <param name="Relative">The round's figures relative to the level's reference values, or <c>null</c> without any (issue #57).</param>
+public sealed record QuizRoundScore(double ScoreValue, double Accuracy, QuizRelativeValues? Relative = null);

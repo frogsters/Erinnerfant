@@ -22,7 +22,8 @@ public static class DrawingScoring
 
     /// <summary>Calculates the score of a round; the accuracy is the share of completely drawn elements.</summary>
     /// <param name="evaluation">The evaluated drawing.</param>
-    public static QuizRoundScore Calculate(DrawingEvaluation evaluation)
+    /// <param name="level">The level of the round, for the deviation relative to its tolerance; <c>null</c> leaves it out.</param>
+    public static QuizRoundScore Calculate(DrawingEvaluation evaluation, DrawingLevel? level = null)
     {
         ArgumentNullException.ThrowIfNull(evaluation);
         if (evaluation.IsEmpty || evaluation.Parts.Count == 0)
@@ -35,6 +36,7 @@ public static class DrawingScoring
         var restraint = evaluation.LengthRatio <= MaxLengthRatio ? 1 : MaxLengthRatio / evaluation.LengthRatio;
         var score = 100 * coverage * (CoverageBase + ((1 - CoverageBase) * precision)) * restraint;
         var accuracy = (double)evaluation.CompletedParts / evaluation.Parts.Count;
-        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), accuracy);
+        var relative = level is null ? null : new QuizRelativeValues(Deviation: QuizRelativeValues.Ratio(evaluation.MeanDeviation, level.Tolerance));
+        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), accuracy, relative);
     }
 }

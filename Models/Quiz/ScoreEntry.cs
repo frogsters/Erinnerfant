@@ -50,6 +50,36 @@ public class ScoreEntry
     public bool IsCompleted { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the player chose <see cref="DifficultyLevel"/> by hand instead of playing
+    /// the recommended level (issue #57); <c>false</c> for rows stored before the flag existed.
+    /// </summary>
+    public bool IsManualLevel { get; set; }
+
+    /// <summary>
+    /// Gets or sets the level the adaptive engine recommended when the round was played, or <c>null</c> for rows stored
+    /// before issue #57.
+    /// </summary>
+    public int? RecommendedLevel { get; set; }
+
+    /// <summary>
+    /// Gets or sets the moves or turned cards divided by the fewest the level needs, so 1.0 is ideal; <c>null</c> for
+    /// games without a move reference and older rows (issue #57).
+    /// </summary>
+    public double? RelativeMoves { get; set; }
+
+    /// <summary>
+    /// Gets or sets the playing, reaction or tap time divided by the level's reference time, so about 1.0 is good;
+    /// <c>null</c> for games without a time reference and older rows (issue #57).
+    /// </summary>
+    public double? RelativeTime { get; set; }
+
+    /// <summary>
+    /// Gets or sets the mean deviation of the drawn line divided by the level's tolerance, so 1.0 or less is good;
+    /// <c>null</c> for games other than the drawing game and older rows (issue #57).
+    /// </summary>
+    public double? RelativeDeviation { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the admin excluded the score from evaluation; a soft flag, the entry is
     /// kept for audit.
     /// </summary>

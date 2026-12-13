@@ -41,5 +41,15 @@ public enum QuizRecommendationReason
     Paused,
 
     /// <summary>The admin fixed the level by hand.</summary>
-    ManualOverride
+    ManualOverride,
+
+    /// <summary>
+    /// The latest round was played well on a higher level chosen by hand: the level rises by one only (issue #57).
+    /// </summary>
+    RaisedAfterManualLevel,
+
+    /// <summary>
+    /// The latest round was played on a level chosen by hand: the recommended level is kept (issue #57).
+    /// </summary>
+    KeptAfterManualLevel
 }

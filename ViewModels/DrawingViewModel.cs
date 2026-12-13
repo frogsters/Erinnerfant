@@ -516,7 +516,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         var evaluation = _engine.Evaluate(_round, Sketch.Strokes);
         Evaluation = evaluation;
         var level = _round.Level;
-        var score = DrawingScoring.Calculate(evaluation);
+        var score = DrawingScoring.Calculate(evaluation, level);
         var outcome = await _scoring.RecordRoundAsync(
             new QuizRoundResult(QuizType.Drawing, _roundPlayer.Kind, level.Level, score, playTime, evaluation.StrokeCount, IsCompleted: true));
         if (_roundPlayer.IsMainUser)

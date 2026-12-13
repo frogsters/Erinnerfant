@@ -31,6 +31,9 @@ public static class FindHugoScoring
         var seconds = Math.Max(searchTime.TotalSeconds, 1);
         var timeEfficiency = Math.Min(1, level.ReferenceTime.TotalSeconds / seconds);
         var score = 100 * found * ((PrecisionWeight * precision) + (TimeWeight * timeEfficiency));
-        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), precision);
+        var relative = new QuizRelativeValues(
+            Moves: QuizRelativeValues.Ratio(turned, level.TargetCopies),
+            Time: QuizRelativeValues.Ratio(searchTime, level.ReferenceTime));
+        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), precision, relative);
     }
 }

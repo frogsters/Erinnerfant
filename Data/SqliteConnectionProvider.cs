@@ -80,6 +80,7 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<Models.Photos.PhotoThumbnail>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
             await BackfillScoringExclusionAsync(connection).ConfigureAwait(false);
+            await BackfillManualLevelAsync(connection).ConfigureAwait(false);
 
             _logger.LogInformation("Database initialized at {Path}", _options.DatabasePath);
             _connection = connection;
@@ -126,6 +127,21 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             {
                 _logger.LogInformation("Included {Count} existing {Table} records in scoring", migrated, table);
             }
+        }
+    }
+
+    /// <summary>
+    /// Marks the scores stored before issue #57 as played on the recommended level; the flag column added by the table
+    /// migration is <c>NULL</c> for them. Their recommended level and relative values stay <c>NULL</c>, i.e. unknown.
+    /// </summary>
+    private async Task BackfillManualLevelAsync(SQLiteAsyncConnection connection)
+    {
+        var migrated = await connection
+            .ExecuteAsync($"UPDATE {nameof(ScoreEntry)} SET {nameof(ScoreEntry.IsManualLevel)} = 0 WHERE {nameof(ScoreEntry.IsManualLevel)} IS NULL")
+            .ConfigureAwait(false);
+        if (migrated > 0)
+        {
+            _logger.LogInformation("Marked {Count} existing scores as played on the recommended level", migrated);
         }
     }
 

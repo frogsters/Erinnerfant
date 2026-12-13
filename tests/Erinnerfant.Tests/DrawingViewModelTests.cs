@@ -371,7 +371,7 @@ public sealed class DrawingViewModelTests : IAsyncDisposable
         return new DrawingViewModel(
             new DrawingGameEngine(_db.DrawingRounds, _time),
             new AdaptiveEngine(_db.Scores, _db.QuizControls, random, _time),
-            new ScoringEngine(_db.Scores, _db.HighScores, _time, NullLogger<ScoringEngine>.Instance),
+            new ScoringEngine(_db.Scores, _db.HighScores, new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time), _time, NullLogger<ScoringEngine>.Instance),
             new PlayerService(_db.People, NullLogger<PlayerService>.Instance),
             _images,
             _speech,

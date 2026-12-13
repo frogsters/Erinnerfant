@@ -40,7 +40,8 @@ public static class ReactionTestScoring
             : 0;
         var penalty = Math.Min(MaxEarlyTapPenalty, EarlyTapPenalty * earlyTaps);
         var score = (100 * ((PrecisionWeight * summary.Accuracy) + (SpeedWeight * speed * summary.Accuracy))) - penalty;
-        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), summary.Accuracy);
+        var relative = new QuizRelativeValues(Time: QuizRelativeValues.Ratio(summary.AverageReactionTime, level.ReferenceReactionTime));
+        return new QuizRoundScore(Math.Round(Math.Clamp(score, 0, 100), 1), summary.Accuracy, relative);
     }
 
     /// <summary>Summarizes the answers of a round for the result screen.</summary>

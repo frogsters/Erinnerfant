@@ -277,7 +277,7 @@ public sealed class GamesViewModelTests : IAsyncDisposable
 
     private GamesViewModel CreateGames() => new(
         new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time),
-        new ScoringEngine(_db.Scores, _db.HighScores, _time, NullLogger<ScoringEngine>.Instance),
+        new ScoringEngine(_db.Scores, _db.HighScores, new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time), _time, NullLogger<ScoringEngine>.Instance),
         _db.GameSessions,
         new FakeGameImageStore(),
         _navigation,

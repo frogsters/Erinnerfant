@@ -8,5 +8,5 @@ namespace Erinnerfant.Services.Metrics;
 public sealed record MetricSeries(MetricKind Kind, IReadOnlyList<MetricBucket> Points, double Total, double Average)
 {
     /// <summary>Gets a value indicating whether any point has a value.</summary>
-    public bool HasData => Points.Any(p => p.Value > 0);
+    public bool HasData => Points.Any(p => p.HasValue && p.Value > 0);
 }

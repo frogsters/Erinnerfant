@@ -79,19 +79,20 @@ public sealed class Issue83AdminMetricsSplitTests
         Assert.Empty(games.Intersect(training));
         Assert.Equal(Enum.GetValues<MetricKind>().Order(), games.Concat(training).Order());
         Assert.Equal(Enum.GetValues<MetricKind>().Order(), AdminMetricsSections.MetricsOf(null).Order());
-        Assert.Equal([MetricKind.GameMinutes], games);
+        Assert.Equal(MetricKind.GameMinutes, games[0]);
+        Assert.All(CognitiveMetricCalculator.Kinds, kind => Assert.Contains(kind, games));
         Assert.DoesNotContain(MetricKind.GameMinutes, training);
     }
 
     [Fact]
-    public void GamesSection_ShowsPlayTimeAndTheRelativePerformanceWithoutAMetricChoice()
+    public void GamesSection_StartsWithPlayTimeAndShowsTheRelativePerformance()
     {
         var viewModel = Dashboard(AdminMetricsSections.Games);
 
         Assert.Equal(AppResources.AdminGameMetricsTitle, viewModel.Title);
         Assert.Equal(MetricKind.GameMinutes, viewModel.Metric);
-        Assert.Equal([AppResources.MetricGameMinutes], viewModel.MetricGroup.Options.Select(o => o.Title));
-        Assert.False(viewModel.ShowsMetricChoice);
+        Assert.Equal(AppResources.MetricGameMinutes, viewModel.MetricGroup.Options[0].Title);
+        Assert.True(viewModel.ShowsMetricChoice);
         Assert.True(viewModel.ShowsRelativePerformance);
     }
 

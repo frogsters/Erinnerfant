@@ -182,6 +182,10 @@ public partial class AdminDashboardViewModel : AdminViewModelBase
         MetricKind.Places => AppResources.MetricPlaces,
         MetricKind.Diary => AppResources.MetricDiary,
         MetricKind.GameMinutes => AppResources.MetricGameMinutes,
+        MetricKind.CognitiveScore => AppResources.MetricCognitiveScore,
+        MetricKind.ProfileStability => AppResources.MetricProfileStability,
+        MetricKind.DistractionResistance => AppResources.MetricDistractionResistance,
+        MetricKind.PersonalBest => AppResources.MetricPersonalBest,
         _ => AppResources.MetricActivity
     };
 

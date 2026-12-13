@@ -33,4 +33,15 @@ public sealed class DiceQuizRoundRepository : IDiceQuizRoundRepository
             .ToListAsync()
             .ConfigureAwait(false);
     }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<DiceQuizRoundRecord>> GetSinceAsync(DateTime fromUtc)
+    {
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<DiceQuizRoundRecord>()
+            .Where(r => r.RecordedAtUtc >= fromUtc)
+            .OrderBy(r => r.RecordedAtUtc)
+            .ToListAsync()
+            .ConfigureAwait(false);
+    }
 }

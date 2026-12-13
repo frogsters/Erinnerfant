@@ -11,7 +11,10 @@ public static class AdminMetricsSections
     /// <summary>Query key carrying the section to the key figure page.</summary>
     public const string QueryKey = "section";
 
-    /// <summary>Game figures: play time and the games' performance relative to their level.</summary>
+    /// <summary>
+    /// Game figures: play time, the games' performance relative to their level and the cognitive figures derived from the
+    /// game results (issue #84).
+    /// </summary>
     public const string Games = "games";
 
     /// <summary>Training figures: overall activity, calls, places and diary entries.</summary>
@@ -21,9 +24,9 @@ public static class AdminMetricsSections
     /// <param name="section">A section identifier; unknown values give every key figure.</param>
     public static IReadOnlyList<MetricKind> MetricsOf(string? section) => section switch
     {
-        Games => [MetricKind.GameMinutes],
+        Games => [MetricKind.GameMinutes, MetricKind.CognitiveScore, MetricKind.PersonalBest, MetricKind.ProfileStability, MetricKind.DistractionResistance],
         Training => [MetricKind.Activity, MetricKind.Calls, MetricKind.Places, MetricKind.Diary],
-        _ => [MetricKind.Activity, MetricKind.Calls, MetricKind.Places, MetricKind.Diary, MetricKind.GameMinutes],
+        _ => [.. MetricsOf(Training), .. MetricsOf(Games)],
     };
 
     /// <summary>Gets a value indicating whether the section shows the games' relative performance.</summary>

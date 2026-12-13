@@ -102,7 +102,7 @@ public class AdminMetricsTests
         pool.Add(new DataPoolEntry { Kind = DataPoolSourceKind.Event, SourceEntityId = Guid.NewGuid(), TimestampUtc = at, LocalTime = at, Title = "Termin", EventSource = EventSource.Calendar });
         var scores = new ScoreStub(new ScoreEntry { Id = Guid.NewGuid(), RecordedAtUtc = at, DurationSeconds = 600, ScoreValue = 3, SourceType = ScoreSourceType.Quiz });
         var service = new AdminMetricsService(
-            pool, scores, new FakeSettingsService(), new FixedTimeProvider(new DateTimeOffset(at.AddHours(2), TimeSpan.Zero)), new TamagotchiOptions(), NullLogger<AdminMetricsService>.Instance);
+            pool, scores, new ProfileAnswerRepositoryStub(), new DiceRoundStub(), new FakeSettingsService(), new FixedTimeProvider(new DateTimeOffset(at.AddHours(2), TimeSpan.Zero)), new TamagotchiOptions(), NullLogger<AdminMetricsService>.Instance);
 
         var report = await service.GetReportAsync(MetricRange.OneMonth);
 
@@ -176,5 +176,15 @@ public class AdminMetricsTests
             throw new NotSupportedException();
 
         public Task<bool> SetScoreExcludedAsync(Guid id, bool isExcluded) => throw new NotSupportedException();
+    }
+
+    internal sealed class DiceRoundStub(params DiceQuizRoundRecord[] rounds) : Erinnerfant.Data.IDiceQuizRoundRepository
+    {
+        public Task AddAsync(DiceQuizRoundRecord record) => throw new NotSupportedException();
+
+        public Task<IReadOnlyList<DiceQuizRoundRecord>> GetRecentAsync(int count) => Task.FromResult<IReadOnlyList<DiceQuizRoundRecord>>(rounds.Take(count).ToList());
+
+        public Task<IReadOnlyList<DiceQuizRoundRecord>> GetSinceAsync(DateTime fromUtc) =>
+            Task.FromResult<IReadOnlyList<DiceQuizRoundRecord>>(rounds.Where(r => r.RecordedAtUtc >= fromUtc).ToList());
     }
 }

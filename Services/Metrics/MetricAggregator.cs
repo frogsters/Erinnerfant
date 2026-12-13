@@ -43,7 +43,17 @@ public static class MetricAggregator
     }
 
     /// <summary>Builds the report of <paramref name="range"/> from the counted samples.</summary>
-    public static AdminMetricsReport Aggregate(MetricRange range, DateOnly today, IEnumerable<MetricSample> samples, TamagotchiOptions options)
+    /// <param name="range">The period.</param>
+    /// <param name="today">The last day.</param>
+    /// <param name="samples">The counted samples.</param>
+    /// <param name="options">The targets of the elephant.</param>
+    /// <param name="cognitive">The records of the derived cognitive figures (issue #84), or <c>null</c> for none.</param>
+    public static AdminMetricsReport Aggregate(
+        MetricRange range,
+        DateOnly today,
+        IEnumerable<MetricSample> samples,
+        TamagotchiOptions options,
+        CognitiveMetricInputs? cognitive = null)
     {
         ArgumentNullException.ThrowIfNull(samples);
         ArgumentNullException.ThrowIfNull(options);
@@ -52,7 +62,7 @@ public static class MetricAggregator
         var sums = buckets.Select(_ => new double[4]).ToArray();
         foreach (var sample in samples)
         {
-            if (sample.Kind == MetricKind.Activity)
+            if (sample.Kind is not (MetricKind.Calls or MetricKind.Places or MetricKind.Diary or MetricKind.GameMinutes))
             {
                 continue;
             }
@@ -75,7 +85,9 @@ public static class MetricAggregator
         var activity = buckets.Select((b, i) => b with { Value = Math.Round(GetActivityPercent(sums[i], b.Days, options), 1) }).ToList();
         var activityAverage = activity.Count == 0 ? 0 : activity.Average(p => p.Value);
         series.Add(new MetricSeries(MetricKind.Activity, activity, activityAverage, activityAverage));
-        return new AdminMetricsReport(range, GetBucketSize(range), series);
+        var (derived, dimensions) = CognitiveMetricCalculator.Build(buckets, cognitive ?? CognitiveMetricInputs.Empty);
+        series.AddRange(derived);
+        return new AdminMetricsReport(range, GetBucketSize(range), series) { Dimensions = dimensions };
     }
 
     /// <summary>Gets the fulfillment of one point in percent, with the elephant's targets scaled to its days.</summary>

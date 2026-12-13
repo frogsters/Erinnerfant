@@ -18,6 +18,8 @@ public sealed class AdminMetricsService : IAdminMetricsService
 
     private readonly IDataPoolService _dataPool;
     private readonly IScoreRepository _scores;
+    private readonly IProfileAnswerRepository _profileAnswers;
+    private readonly IDiceQuizRoundRepository _diceRounds;
     private readonly ISettingsService _settings;
     private readonly TimeProvider _timeProvider;
     private readonly TamagotchiOptions _options;
@@ -29,6 +31,8 @@ public sealed class AdminMetricsService : IAdminMetricsService
     public AdminMetricsService(
         IDataPoolService dataPool,
         IScoreRepository scores,
+        IProfileAnswerRepository profileAnswers,
+        IDiceQuizRoundRepository diceRounds,
         ISettingsService settings,
         TimeProvider timeProvider,
         TamagotchiOptions options,
@@ -36,6 +40,8 @@ public sealed class AdminMetricsService : IAdminMetricsService
     {
         _dataPool = dataPool;
         _scores = scores;
+        _profileAnswers = profileAnswers;
+        _diceRounds = diceRounds;
         _settings = settings;
         _timeProvider = timeProvider;
         _options = options;
@@ -70,23 +76,27 @@ public sealed class AdminMetricsService : IAdminMetricsService
             }
         }
 
+        var cognitive = CognitiveMetricInputs.Empty;
         try
         {
-            var startUtc = TimeZoneInfo.ConvertTimeToUtc(poolRange.StartLocal, zone);
-            var rounds = await _scores.GetScoresAsync(startUtc).ConfigureAwait(false);
+            // The whole history: the personal best and the 30-day running score look back beyond the period.
+            var rounds = await _scores.GetScoresAsync(DateTime.MinValue).ConfigureAwait(false);
             samples.AddRange(rounds
                 .Where(r => r.SourceType != ScoreSourceType.DiaryInteraction && r.DurationSeconds > 0)
-                .Select(r => new MetricSample(
-                    DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(r.RecordedAtUtc, DateTimeKind.Utc), zone)),
-                    MetricKind.GameMinutes,
-                    r.DurationSeconds / 60d)));
+                .Select(r => new MetricSample(LocalDay(r.RecordedAtUtc, zone), MetricKind.GameMinutes, r.DurationSeconds / 60d))
+                .Where(s => s.Day >= poolRange.From));
+            cognitive = cognitive with
+            {
+                Scores = rounds.Where(r => r.SourceType == ScoreSourceType.Quiz).Select(r => (LocalDay(r.RecordedAtUtc, zone), r)).ToList()
+            };
         }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Reading the game history for the key figures failed; the play time is left out");
         }
 
-        return MetricAggregator.Aggregate(range, today, samples, _options);
+        cognitive = await ReadDiceQuizAsync(cognitive, zone).ConfigureAwait(false);
+        return MetricAggregator.Aggregate(range, today, samples, _options, cognitive);
     }
 
     /// <inheritdoc />
@@ -97,5 +107,28 @@ public sealed class AdminMetricsService : IAdminMetricsService
         var startUtc = TimeZoneInfo.ConvertTimeToUtc(start, _timeProvider.LocalTimeZone);
         var scores = await _scores.GetScoresAsync(startUtc).ConfigureAwait(false);
         return GameRelativePerformance.Summarize(scores);
+    }
+
+    private static DateOnly LocalDay(DateTime utc, TimeZoneInfo zone) =>
+        DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(utc, DateTimeKind.Utc), zone));
+
+    /// <summary>Adds the profile answers and rounds of the "Durchgerüttelt"; a failure leaves those curves as gaps.</summary>
+    private async Task<CognitiveMetricInputs> ReadDiceQuizAsync(CognitiveMetricInputs inputs, TimeZoneInfo zone)
+    {
+        try
+        {
+            var answers = await _profileAnswers.GetAllAsync().ConfigureAwait(false);
+            var rounds = await _diceRounds.GetSinceAsync(DateTime.MinValue).ConfigureAwait(false);
+            return inputs with
+            {
+                ProfileAnswers = answers.Where(a => a.IsConsistent is not null).Select(a => (LocalDay(a.AnsweredAtUtc, zone), a.IsConsistent == true)).ToList(),
+                DiceRounds = rounds.Select(r => (LocalDay(r.RecordedAtUtc, zone), r.DistractorCount, r.RecallAccuracy)).ToList()
+            };
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Reading the profile answers and rounds for the key figures failed; their curves stay empty");
+            return inputs;
+        }
     }
 }

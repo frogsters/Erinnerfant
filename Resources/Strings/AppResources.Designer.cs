@@ -12647,7 +12647,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Spielzeit und Spielleistung im Verhältnis zur Stufe.
+        ///   Looks up a localized string similar to Spielzeit, Denkbereiche, Bestleistung und Ablenkung.
         /// </summary>
         public static string SettingsTileGameMetricsHint {
             get {
@@ -12715,6 +12715,123 @@ namespace Erinnerfant.Resources.Strings {
         public static string AdminTrainingMetricsTitle {
             get {
                 return ResourceManager.GetString("AdminTrainingMetricsTitle", resourceCulture);
+            }
+        }
+        
+            /// <summary>
+        ///   Looks up a localized string similar to Score je Denkbereich (0–100).
+        /// </summary>
+        public static string MetricCognitiveScore {
+            get {
+                return ResourceManager.GetString("MetricCognitiveScore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profilstabilität in Prozent.
+        /// </summary>
+        public static string MetricProfileStability {
+            get {
+                return ResourceManager.GetString("MetricProfileStability", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ablenkungsresistenz in Prozent.
+        /// </summary>
+        public static string MetricDistractionResistance {
+            get {
+                return ResourceManager.GetString("MetricDistractionResistance", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nähe zur Bestleistung in Prozent.
+        /// </summary>
+        public static string MetricPersonalBest {
+            get {
+                return ResourceManager.GetString("MetricPersonalBest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Denkbereich.
+        /// </summary>
+        public static string MetricCognitiveScoreShort {
+            get {
+                return ResourceManager.GetString("MetricCognitiveScoreShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profilstabilität.
+        /// </summary>
+        public static string MetricProfileStabilityShort {
+            get {
+                return ResourceManager.GetString("MetricProfileStabilityShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ablenkung.
+        /// </summary>
+        public static string MetricDistractionResistanceShort {
+            get {
+                return ResourceManager.GetString("MetricDistractionResistanceShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bestleistung.
+        /// </summary>
+        public static string MetricPersonalBestShort {
+            get {
+                return ResourceManager.GetString("MetricPersonalBestShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe.
+        /// </summary>
+        public static string MetricCallsShort {
+            get {
+                return ResourceManager.GetString("MetricCallsShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wege.
+        /// </summary>
+        public static string MetricPlacesShort {
+            get {
+                return ResourceManager.GetString("MetricPlacesShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch.
+        /// </summary>
+        public static string MetricDiaryShort {
+            get {
+                return ResourceManager.GetString("MetricDiaryShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spielzeit.
+        /// </summary>
+        public static string MetricGameMinutesShort {
+            get {
+                return ResourceManager.GetString("MetricGameMinutesShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aktivität.
+        /// </summary>
+        public static string MetricActivityShort {
+            get {
+                return ResourceManager.GetString("MetricActivityShort", resourceCulture);
             }
         }
         

@@ -10,4 +10,7 @@ public interface IDiceQuizRoundRepository
 
     /// <summary>Gets the latest round records, newest first.</summary>
     Task<IReadOnlyList<DiceQuizRoundRecord>> GetRecentAsync(int count);
+
+    /// <summary>Gets the rounds recorded at or after <paramref name="fromUtc"/>, oldest first (issue #84).</summary>
+    Task<IReadOnlyList<DiceQuizRoundRecord>> GetSinceAsync(DateTime fromUtc);
 }

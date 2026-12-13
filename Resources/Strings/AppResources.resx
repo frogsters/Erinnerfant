@@ -4239,7 +4239,7 @@
     <value>Spiele-Kennzahlen</value>
   </data>
   <data name="SettingsTileGameMetricsHint" xml:space="preserve">
-    <value>Spielzeit und Spielleistung im Verhältnis zur Stufe</value>
+    <value>Spielzeit, Denkbereiche, Bestleistung und Ablenkung</value>
   </data>
   <data name="SettingsTileTrainingMetrics" xml:space="preserve">
     <value>Trainings-Kennzahlen</value>
@@ -4261,5 +4261,44 @@
   </data>
   <data name="AdminTrainingMetricsTitle" xml:space="preserve">
     <value>Trainings-Kennzahlen</value>
+  </data>
+  <data name="MetricCognitiveScore" xml:space="preserve">
+    <value>Score je Denkbereich (0–100)</value>
+  </data>
+  <data name="MetricProfileStability" xml:space="preserve">
+    <value>Profilstabilität in Prozent</value>
+  </data>
+  <data name="MetricDistractionResistance" xml:space="preserve">
+    <value>Ablenkungsresistenz in Prozent</value>
+  </data>
+  <data name="MetricPersonalBest" xml:space="preserve">
+    <value>Nähe zur Bestleistung in Prozent</value>
+  </data>
+  <data name="MetricCognitiveScoreShort" xml:space="preserve">
+    <value>Denkbereich</value>
+  </data>
+  <data name="MetricProfileStabilityShort" xml:space="preserve">
+    <value>Profilstabilität</value>
+  </data>
+  <data name="MetricDistractionResistanceShort" xml:space="preserve">
+    <value>Ablenkung</value>
+  </data>
+  <data name="MetricPersonalBestShort" xml:space="preserve">
+    <value>Bestleistung</value>
+  </data>
+  <data name="MetricCallsShort" xml:space="preserve">
+    <value>Anrufe</value>
+  </data>
+  <data name="MetricPlacesShort" xml:space="preserve">
+    <value>Wege</value>
+  </data>
+  <data name="MetricDiaryShort" xml:space="preserve">
+    <value>Tagebuch</value>
+  </data>
+  <data name="MetricGameMinutesShort" xml:space="preserve">
+    <value>Spielzeit</value>
+  </data>
+  <data name="MetricActivityShort" xml:space="preserve">
+    <value>Aktivität</value>
   </data>
 </root>

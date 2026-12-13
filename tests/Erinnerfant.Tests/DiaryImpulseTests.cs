@@ -170,7 +170,7 @@ public sealed class DiaryImpulseTests
     public async Task Producer_DeliversTheGapMessageAsTheEveningCheckIn()
     {
         var engagement = new FakeEngagementService { Snapshot = Quiet with { DiaryAvailable = true, DaysWithoutDiaryEntry = 6 } };
-        var producer = new CheckInCardProducer(engagement, Options, Time(18, 0));
+        var producer = new CheckInCardProducer(engagement, NoCards(), Options, Time(18, 0));
 
         var production = await producer.ProduceAsync(Context(18, 0, new AppSettings()));
 
@@ -246,7 +246,7 @@ public sealed class DiaryImpulseTests
     [Fact]
     public async Task Producer_HonorsTheChosenCount()
     {
-        var producer = new CheckInCardProducer(new FakeEngagementService(), Options, Time(20, 0));
+        var producer = new CheckInCardProducer(new FakeEngagementService(), NoCards(), Options, Time(20, 0));
 
         var five = await producer.ProduceAsync(Context(20, 0, new AppSettings(CheckInsPerDay: 5)));
         var four = await producer.ProduceAsync(Context(20, 0, new AppSettings(CheckInsPerDay: 4)));
@@ -300,6 +300,9 @@ public sealed class DiaryImpulseTests
 
         Assert.Equal(2, settings.Current.CheckInsPerDay);
     }
+
+    private static CardService NoCards() =>
+        new(new InMemoryCardRepository(), new FakeCardAlertCoordinator(), Time(18, 0), NullLogger<CardService>.Instance);
 
     private static FixedTimeProvider Time(int hour, int minute) =>
         new(new DateTimeOffset(Day.ToDateTime(new TimeOnly(hour, minute)), TimeSpan.Zero));

@@ -82,7 +82,7 @@ public sealed partial class ProactiveCardViewModel
     public string AccessibleHint => Card.PrimaryAction switch
     {
         ProactiveCardAction.Call => string.Format(CultureInfo.CurrentCulture, AppResources.CardCallHintFormat, Title),
-        ProactiveCardAction.Navigate => AppResources.CardOpenHint,
+        ProactiveCardAction.Navigate or ProactiveCardAction.OpenList => AppResources.CardOpenHint,
         _ => AppResources.CardActionsHint
     };
 

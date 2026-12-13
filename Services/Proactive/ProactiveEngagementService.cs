@@ -64,17 +64,17 @@ public sealed class ProactiveEngagementService : IProactiveEngagementService
             var hasOpenGame = session?.QuizType is QuizType.ImagePuzzle or QuizType.FindHugo or QuizType.DiceQuiz;
 
             cancellationToken.ThrowIfCancellationRequested();
-            string? openList = null;
+            List? openList = null;
             if (_features.IsEnabled(FeatureNames.Lists))
             {
                 openList = (await _lists.GetActiveListsAsync().ConfigureAwait(false))
                     .FirstOrDefault(l => l.Counts.Total > 0 && l.Counts.Checked < l.Counts.Total)
-                    ?.List.Title;
+                    ?.List;
             }
 
             var diaryAvailable = _features.IsEnabled(FeatureNames.DailyLog);
             var daysWithoutDiaryEntry = diaryAvailable ? await ReadDaysWithoutDiaryEntryAsync(cancellationToken).ConfigureAwait(false) : null;
-            return new EngagementSnapshot(gamesAvailable, hasOpenGame, openList, diaryAvailable, daysWithoutDiaryEntry);
+            return new EngagementSnapshot(gamesAvailable, hasOpenGame, openList?.Title, diaryAvailable, daysWithoutDiaryEntry, openList?.Id);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {

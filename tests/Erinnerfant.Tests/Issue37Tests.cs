@@ -473,10 +473,12 @@ public class Issue37Tests
         allowGrumpyMood: true) with
     { Mood = mood };
 
-    private static CheckInCardProducer Producer(TimeOnly localTime) => new(
-        new FakeEngagementService(),
-        Options,
-        new FixedTimeProvider(new DateTimeOffset(Day.ToDateTime(localTime), TimeSpan.Zero)));
+    private static CheckInCardProducer Producer(TimeOnly localTime)
+    {
+        var time = new FixedTimeProvider(new DateTimeOffset(Day.ToDateTime(localTime), TimeSpan.Zero));
+        var cards = new CardService(new InMemoryCardRepository(), new FakeCardAlertCoordinator(), time, NullLogger<CardService>.Instance);
+        return new CheckInCardProducer(new FakeEngagementService(), cards, Options, time);
+    }
 
     private static ProactiveContext Context(TimeOnly localTime, IReadOnlyList<ProactiveDelivery> deliveries) =>
         new(Day.ToDateTime(localTime, DateTimeKind.Utc), Day, deliveries, new AppSettings());

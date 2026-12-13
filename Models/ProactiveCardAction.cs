@@ -12,5 +12,8 @@ public enum ProactiveCardAction
     Call = 1,
 
     /// <summary>Navigates to the shell location in <see cref="ProactiveCard.PrimaryActionPayload"/>.</summary>
-    Navigate = 2
+    Navigate = 2,
+
+    /// <summary>Opens the list whose id is in <see cref="ProactiveCard.PrimaryActionPayload"/> (issue #86).</summary>
+    OpenList = 3
 }

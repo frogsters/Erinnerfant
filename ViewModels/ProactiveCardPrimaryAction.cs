@@ -2,6 +2,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
+using Erinnerfant.Services.Lists;
 
 namespace Erinnerfant.ViewModels;
 
@@ -33,6 +34,9 @@ public static class ProactiveCardPrimaryAction
                 break;
             case ProactiveCardAction.Navigate when !string.IsNullOrWhiteSpace(payload):
                 await navigation.GoToAsync(payload);
+                break;
+            case ProactiveCardAction.OpenList when Guid.TryParse(payload, out var listId):
+                await navigation.PushAsync(Routes.ListDetail, ListNavigation.CreateDetailParameters(listId));
                 break;
             default:
                 await otherwise();

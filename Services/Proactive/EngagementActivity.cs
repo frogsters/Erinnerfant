@@ -62,12 +62,14 @@ public sealed record CheckInWindow(CheckInSlot Slot, TimeOnly Start, TimeOnly En
 /// <param name="DaysWithoutDiaryEntry">
 /// The days since the last personal diary entry (0 = one today), or <c>null</c> when none is known (issue #53).
 /// </param>
+/// <param name="OpenListId">The id of the list named by <paramref name="OpenListTitle"/>, or <c>null</c> (issue #86).</param>
 public sealed record EngagementSnapshot(
     bool GamesAvailable,
     bool HasOpenGame,
     string? OpenListTitle,
     bool DiaryAvailable = false,
-    int? DaysWithoutDiaryEntry = null)
+    int? DaysWithoutDiaryEntry = null,
+    Guid? OpenListId = null)
 {
     /// <summary>Gets a snapshot with nothing waiting.</summary>
     public static EngagementSnapshot Empty { get; } = new(false, false, null);

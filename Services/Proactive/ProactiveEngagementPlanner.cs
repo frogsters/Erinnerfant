@@ -11,12 +11,20 @@ namespace Erinnerfant.Services.Proactive;
 public static class ProactiveEngagementPlanner
 {
     private const string CheckInKeyPrefix = "check-in:";
+    private const string OpenListKeyPrefix = CheckInKeyPrefix + "openlist:";
 
     private static readonly EngagementActivity[] Rotation = [EngagementActivity.PlayGame, EngagementActivity.Walk, EngagementActivity.CallSomeone];
 
     /// <summary>Gets the source key of the check-in of a slot on a local day.</summary>
     public static string CreateCheckInKey(CheckInSlot slot, DateOnly day) =>
         string.Create(CultureInfo.InvariantCulture, $"{CheckInKeyPrefix}{slot}:{day:yyyy-MM-dd}");
+
+    /// <summary>
+    /// Gets the source key of the hint to the open list <paramref name="listId"/> on a local day (issue #86). It has no
+    /// slot, so every check-in of the day that points to the list renews this one card instead of adding another.
+    /// </summary>
+    public static string CreateOpenListKey(Guid listId, DateOnly day) =>
+        string.Create(CultureInfo.InvariantCulture, $"{OpenListKeyPrefix}{listId}:{day:yyyy-MM-dd}");
 
     /// <summary>Gets the slot of a check-in source key of <paramref name="day"/>, or <c>null</c> for other keys.</summary>
     public static CheckInSlot? ParseCheckInSlot(string? sourceKey, DateOnly day)

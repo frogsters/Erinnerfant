@@ -230,6 +230,11 @@ public static class MauiProgram
             services.GetRequiredService<IEmergencyDialer>(),
             services.GetRequiredService<ICallTracker>(),
             services.GetRequiredService<ILogger<TrackingPhoneCallLauncher>>()));
+#if ANDROID
+        builder.Services.AddSingleton<IDeviceDialerLauncher, Platforms.Android.Services.Calls.AndroidDeviceDialerLauncher>();
+#else
+        builder.Services.AddSingleton<IDeviceDialerLauncher, UnsupportedDeviceDialerLauncher>();
+#endif
         builder.Services.AddSingleton<IEmergencyAlertDispatcher, EmergencyAlertDispatcher>();
         builder.Services.AddSingleton<IEmergencyHelpService, EmergencyHelpService>();
         builder.Services.AddSingleton<IAppSettingsLauncher, MauiAppSettingsLauncher>();

@@ -19,6 +19,12 @@
     <ApplicationDisplayVersion>1.27.0</ApplicationDisplayVersion>
     <ApplicationVersion>40</ApplicationVersion>
 
+    <!-- Explicit consistent versioning for all TFMs -->
+    <Version>1.27.0</Version>
+    <PackageVersion>1.27.0</PackageVersion>
+    <AssemblyVersion>1.27.0.0</AssemblyVersion>
+    <FileVersion>1.27.0.0</FileVersion>
+
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">30.0</SupportedOSPlatformVersion>

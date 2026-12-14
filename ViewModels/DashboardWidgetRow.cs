@@ -21,12 +21,22 @@ public abstract class DashboardColumnRow<T>(IReadOnlyList<T> items, int columns)
         Columns == Math.Max(1, columns) && Items.Count == items.Count && Items.Zip(items).All(p => ReferenceEquals(p.First, p.Second));
 }
 
-/// <summary>A grid row of contact avatars; the last row may hold fewer contacts but keeps the column count.</summary>
-public sealed class ContactWidgetRow(IReadOnlyList<ContactAvatarViewModel> contacts, int columns = DashboardContactsViewModel.DefaultContactGridColumns)
+/// <summary>
+/// A grid row of contact avatars; the last row may hold fewer contacts but keeps the column count. A row that holds only the
+/// phone tile starts in its last column (issue #98).
+/// </summary>
+public sealed class ContactWidgetRow(IReadOnlyList<ContactAvatarViewModel> contacts, int columns = DashboardContactsViewModel.DefaultContactGridColumns, int firstColumn = 0)
     : DashboardColumnRow<ContactAvatarViewModel>(contacts, columns)
 {
     /// <summary>Gets the contacts of the row from left to right.</summary>
     public IReadOnlyList<ContactAvatarViewModel> Contacts => Items;
+
+    /// <summary>Gets the column of the first tile, counted from 0.</summary>
+    public int FirstColumn { get; } = Math.Max(0, firstColumn);
+
+    /// <summary>Gets a value indicating whether the row holds exactly these tile instances in these columns (issue #54).</summary>
+    public bool Holds(IReadOnlyList<ContactAvatarViewModel> items, int columns, int firstColumn) =>
+        FirstColumn == Math.Max(0, firstColumn) && Holds(items, columns);
 }
 
 /// <summary>A grid row of place widgets that share the full width equally (issue #66).</summary>

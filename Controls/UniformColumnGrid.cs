@@ -19,6 +19,14 @@ public sealed class UniformColumnGrid : Grid
         1,
         propertyChanged: (bindable, _, _) => ((UniformColumnGrid)bindable).Rebuild());
 
+    /// <summary>Identifies the <see cref="FirstColumn"/> property.</summary>
+    public static readonly BindableProperty FirstColumnProperty = BindableProperty.Create(
+        nameof(FirstColumn),
+        typeof(int),
+        typeof(UniformColumnGrid),
+        0,
+        propertyChanged: (bindable, _, _) => ((UniformColumnGrid)bindable).AssignColumns());
+
     /// <summary>
     /// Initializes a new instance of the <see cref="UniformColumnGrid"/> class.
     /// </summary>
@@ -34,6 +42,13 @@ public sealed class UniformColumnGrid : Grid
     {
         get => (int)GetValue(ColumnCountProperty);
         set => SetValue(ColumnCountProperty, value);
+    }
+
+    /// <summary>Gets or sets the column of the first child, e.g. to put a single child into the last column; 0 by default.</summary>
+    public int FirstColumn
+    {
+        get => (int)GetValue(FirstColumnProperty);
+        set => SetValue(FirstColumnProperty, value);
     }
 
     private void Rebuild()
@@ -58,7 +73,7 @@ public sealed class UniformColumnGrid : Grid
 
     private void AssignColumns()
     {
-        var index = 0;
+        var index = Math.Max(0, FirstColumn);
         foreach (var child in Children)
         {
             if (child is BindableObject view && GetColumn(view) != index)

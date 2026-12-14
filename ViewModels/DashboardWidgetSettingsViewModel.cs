@@ -38,6 +38,9 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     private bool hasNoPlaces;
 
     [ObservableProperty]
+    private bool showPhoneTile;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelectedContacts))]
     private bool hasNoSelectedContacts = true;
 
@@ -78,6 +81,7 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
+        ShowPhoneTile = _widgets.Current.ShowPhoneTile;
         IsContactsAvailable = _features.IsEnabled(FeatureNames.Contacts);
         IsPlacesAvailable = _features.IsEnabled(FeatureNames.Places);
         var current = _widgets.Current;
@@ -170,6 +174,14 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
         }
 
         HasNoSelectedContacts = SelectedContacts.Count == 0;
+    }
+
+    partial void OnShowPhoneTileChanged(bool value)
+    {
+        if (value != _widgets.Current.ShowPhoneTile)
+        {
+            Save(s => s with { ShowPhoneTile = value });
+        }
     }
 
     private void SaveContactSelection() => Save(s => s with { SelectedContactIds = SelectedContacts.Select(c => c.Id).ToHashSet() });

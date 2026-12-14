@@ -38,8 +38,36 @@ public sealed partial class ContactAvatarViewModel : ActionMenuItemViewModel
         SetMenuActions(actions);
     }
 
-    /// <summary>Gets the contact's id.</summary>
+    private ContactAvatarViewModel(string label, Func<Task> open, WidgetActionMenuViewModel coordinator)
+        : base(coordinator)
+    {
+        Name = label;
+        Initials = string.Empty;
+        RoleText = string.Empty;
+        LastCallText = string.Empty;
+        IsPhoneTile = true;
+        _call = open;
+    }
+
+    /// <summary>
+    /// Creates the phone tile of the contacts section (issue #98): it looks like a contact with a phone glyph instead of a
+    /// photo and has no secondary actions.
+    /// </summary>
+    /// <param name="label">The name beneath the avatar.</param>
+    /// <param name="open">Opens the phone app.</param>
+    /// <param name="coordinator">Keeps only one menu open.</param>
+    public static ContactAvatarViewModel CreatePhoneTile(string label, Func<Task> open, WidgetActionMenuViewModel coordinator)
+    {
+        ArgumentNullException.ThrowIfNull(label);
+        ArgumentNullException.ThrowIfNull(open);
+        return new ContactAvatarViewModel(label, open, coordinator);
+    }
+
+    /// <summary>Gets the contact's id; empty for the phone tile.</summary>
     public Guid Id { get; }
+
+    /// <summary>Gets a value indicating whether this is the phone tile instead of a contact.</summary>
+    public bool IsPhoneTile { get; }
 
     /// <summary>Gets the display name.</summary>
     public string Name { get; }
@@ -51,7 +79,7 @@ public sealed partial class ContactAvatarViewModel : ActionMenuItemViewModel
     public bool HasPhoto => !string.IsNullOrWhiteSpace(PhotoUri);
 
     /// <summary>Gets a value indicating whether the initials stand in for a missing photo.</summary>
-    public bool ShowsInitials => !HasPhoto;
+    public bool ShowsInitials => !HasPhoto && !IsPhoneTile;
 
     /// <summary>Gets up to two initials, shown when there is no photo.</summary>
     public string Initials { get; }
@@ -85,6 +113,7 @@ public sealed partial class ContactAvatarViewModel : ActionMenuItemViewModel
     {
         ArgumentNullException.ThrowIfNull(other);
         return Id == other.Id
+            && IsPhoneTile == other.IsPhoneTile
             && Name == other.Name
             && PhotoUri == other.PhotoUri
             && RoleText == other.RoleText

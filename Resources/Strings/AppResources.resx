@@ -4565,4 +4565,19 @@
   <data name="AdminAgeSlowerThanBand" xml:space="preserve">
     <value>langsamer als erwartet</value>
   </data>
+  <data name="DashboardPhoneTileLabel" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="DashboardPhoneUnavailable" xml:space="preserve">
+    <value>Die Telefon-App konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="DashboardWidgetPhoneTileTitle" xml:space="preserve">
+    <value>Telefon-Kachel</value>
+  </data>
+  <data name="DashboardWidgetPhoneTileHint" xml:space="preserve">
+    <value>Zeigt als letzte Kachel bei den Kontakten ein Telefon, das die Telefon-App des Geräts öffnet. Im Kiosk-Modus wird sie nicht angezeigt.</value>
+  </data>
+  <data name="DashboardWidgetPhoneTileSwitch" xml:space="preserve">
+    <value>Telefon-Kachel bei den Kontakten anzeigen</value>
+  </data>
 </root>

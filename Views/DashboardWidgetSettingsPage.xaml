@@ -147,6 +147,27 @@
                             IsVisible="{Binding HasSelectedContacts}" />
                 </VerticalStackLayout>
 
+                <!-- Phone tile (issue #98): the last tile of the contacts section opens the phone app of the device; the switch saves at once. -->
+                <VerticalStackLayout x:Name="PhoneTileSetting"
+                                     Spacing="{DynamicResource SpacingS}"
+                                     IsVisible="{Binding IsContactsAvailable}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.DashboardWidgetPhoneTileTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetPhoneTileHint}" />
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                        <Label VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.DashboardWidgetPhoneTileSwitch}" />
+                        <Switch Grid.Column="1"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding ShowPhoneTile, Mode=TwoWay}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetPhoneTileSwitch}" />
+                    </Grid>
+                </VerticalStackLayout>
+
                 <VerticalStackLayout x:Name="PlaceSelection"
                                      Spacing="{DynamicResource SpacingS}"
                                      IsVisible="{Binding IsPlacesAvailable}">

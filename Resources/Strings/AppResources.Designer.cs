@@ -13627,5 +13627,50 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon.
+        /// </summary>
+        public static string DashboardPhoneTileLabel {
+            get {
+                return ResourceManager.GetString("DashboardPhoneTileLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Telefon-App konnte nicht geöffnet werden..
+        /// </summary>
+        public static string DashboardPhoneUnavailable {
+            get {
+                return ResourceManager.GetString("DashboardPhoneUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon-Kachel.
+        /// </summary>
+        public static string DashboardWidgetPhoneTileTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetPhoneTileTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt als letzte Kachel bei den Kontakten ein Telefon, das die Telefon-App des Geräts öffnet. Im Kiosk-Modus wird sie nicht angezeigt..
+        /// </summary>
+        public static string DashboardWidgetPhoneTileHint {
+            get {
+                return ResourceManager.GetString("DashboardWidgetPhoneTileHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon-Kachel bei den Kontakten anzeigen.
+        /// </summary>
+        public static string DashboardWidgetPhoneTileSwitch {
+            get {
+                return ResourceManager.GetString("DashboardWidgetPhoneTileSwitch", resourceCulture);
+            }
+        }
+        
     }
 }

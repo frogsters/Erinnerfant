@@ -42,6 +42,12 @@
                             <Label Style="{StaticResource DashboardInitialsLabel}"
                                    Text="{Binding Initials}"
                                    IsVisible="{Binding ShowsInitials}" />
+                            <Label Style="{StaticResource DashboardInitialsLabel}"
+                                   FontFamily="{x:Static res:Icons.FontAlias}"
+                                   FontSize="{DynamicResource FontSizeIcon}"
+                                   FontAttributes="None"
+                                   Text="{x:Static res:Icons.Call}"
+                                   IsVisible="{Binding IsPhoneTile}" />
                             <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
                                    Aspect="AspectFill"
                                    IsVisible="{Binding HasPhoto}"

@@ -19,7 +19,12 @@ public static class DashboardWidgetSettingsStorage
     /// <summary>Key of <see cref="DashboardWidgetSettings.SelectedPlaceIds"/>.</summary>
     public const string PlaceIdsKey = "dashboard.placeIds";
 
+    /// <summary>Key of <see cref="DashboardWidgetSettings.ShowPhoneTile"/>.</summary>
+    public const string ShowPhoneTileKey = "dashboard.showPhoneTile";
+
     private const char Separator = ',';
+
+    private static readonly DashboardWidgetSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
     public static IReadOnlyDictionary<string, string> ToStoredValues(DashboardWidgetSettings settings)
@@ -28,7 +33,8 @@ public static class DashboardWidgetSettingsStorage
         return new Dictionary<string, string>
         {
             [ContactIdsKey] = ToStoredIds(settings.SelectedContactIds),
-            [PlaceIdsKey] = ToStoredIds(settings.SelectedPlaceIds)
+            [PlaceIdsKey] = ToStoredIds(settings.SelectedPlaceIds),
+            [ShowPhoneTileKey] = SettingsValueParser.ToStoredValue(settings.ShowPhoneTile)
         };
     }
 
@@ -43,8 +49,26 @@ public static class DashboardWidgetSettingsStorage
         return new DashboardWidgetSettings
         {
             SelectedContactIds = ReadIds(read, ContactIdsKey, logger),
-            SelectedPlaceIds = ReadIds(read, PlaceIdsKey, logger)
+            SelectedPlaceIds = ReadIds(read, PlaceIdsKey, logger),
+            ShowPhoneTile = ReadFlag(read, ShowPhoneTileKey, Defaults.ShowPhoneTile, logger)
         };
+    }
+
+    private static bool ReadFlag(Func<string, string?> read, string key, bool fallback, ILogger logger)
+    {
+        var stored = read(key);
+        if (stored is null)
+        {
+            return fallback;
+        }
+
+        if (SettingsValueParser.TryParseFlag(stored, out var value))
+        {
+            return value;
+        }
+
+        logger.LogWarning("Invalid stored value '{Value}' for {Key}; using {Fallback}", stored, key, fallback);
+        return fallback;
     }
 
     private static string ToStoredIds(IReadOnlySet<Guid> ids) =>

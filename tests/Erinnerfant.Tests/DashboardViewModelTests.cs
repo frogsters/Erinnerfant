@@ -333,7 +333,7 @@ public sealed class DashboardViewModelTests
         new(_time, new StubWeatherService(weather, failWeather), new InlineUiDispatcher(), NullLogger<DashboardHeaderViewModel>.Instance);
 
     private DashboardContactsViewModel CreateContacts(IContactService contacts) =>
-        new(contacts, new PassThroughContactCache(contacts), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        new(contacts, new PassThroughContactCache(contacts), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeDeviceDialerLauncher(), new FakeExternalAppPolicy(new FakeKioskService()), new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places, IMapLauncher maps) =>
         new(new StubPlaceService(places), _features, maps, _menus, new FakeDashboardWidgetSettingsService(), new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardPlacesViewModel>.Instance);

@@ -14,6 +14,12 @@ public static class Routes
     /// <summary>Open tasks (hint cards) with the progress of today, a main entry of the bottom navigation (issue #71).</summary>
     public const string Tasks = "TasksPage";
 
+    /// <summary>
+    /// Placeholder tab of the bottom navigation that opens the phone app instead of a page (issue #98); the shell
+    /// cancels the navigation to it.
+    /// </summary>
+    public const string PhoneTab = "PhoneTab";
+
     /// <summary>Daily event log.</summary>
     public const string LogEvent = "LogEventPage";
 

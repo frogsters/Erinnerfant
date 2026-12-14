@@ -13672,5 +13672,113 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon.
+        /// </summary>
+        public static string NavPhone {
+            get {
+                return ResourceManager.GetString("NavPhone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Untere Menüleiste.
+        /// </summary>
+        public static string BottomNavigationTitle {
+            get {
+                return ResourceManager.GetString("BottomNavigationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet die Telefon-App des Geräts und fehlt im Kiosk-Modus. Die Änderung gilt sofort..
+        /// </summary>
+        public static string BottomNavigationHint {
+            get {
+                return ResourceManager.GetString("BottomNavigationHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start (immer ganz links).
+        /// </summary>
+        public static string BottomNavigationStartEntry {
+            get {
+                return ResourceManager.GetString("BottomNavigationStartEntry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In der Leiste.
+        /// </summary>
+        public static string BottomNavigationChosenTitle {
+            get {
+                return ResourceManager.GetString("BottomNavigationChosenTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Einträge.
+        /// </summary>
+        public static string BottomNavigationAddableTitle {
+            get {
+                return ResourceManager.GetString("BottomNavigationAddableTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die Leiste ist voll. Entferne einen Eintrag, um einen anderen hinzuzufügen..
+        /// </summary>
+        public static string BottomNavigationFull {
+            get {
+                return ResourceManager.GetString("BottomNavigationFull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aktuell zeigt die Leiste nur Start..
+        /// </summary>
+        public static string BottomNavigationOnlyStart {
+            get {
+                return ResourceManager.GetString("BottomNavigationOnlyStart", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard-Menüleiste.
+        /// </summary>
+        public static string BottomNavigationReset {
+            get {
+                return ResourceManager.GetString("BottomNavigationReset", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} aus der Leiste entfernen.
+        /// </summary>
+        public static string BottomNavigationRemoveFormat {
+            get {
+                return ResourceManager.GetString("BottomNavigationRemoveFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} zur Leiste hinzufügen.
+        /// </summary>
+        public static string BottomNavigationAddFormat {
+            get {
+                return ResourceManager.GetString("BottomNavigationAddFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hinzufügen.
+        /// </summary>
+        public static string BottomNavigationAddButton {
+            get {
+                return ResourceManager.GetString("BottomNavigationAddButton", resourceCulture);
+            }
+        }
+        
     }
 }

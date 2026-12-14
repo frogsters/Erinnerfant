@@ -27,6 +27,7 @@ using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Matching;
 using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Navigation;
+using Erinnerfant.Services.Navigation.Maui;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Notifications;
@@ -374,6 +375,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
         builder.Services.AddSingleton<IDashboardWidgetSettingsService, PreferencesDashboardWidgetSettingsService>();
         builder.Services.AddSingleton<IDashboardSectionOrderService, PreferencesDashboardSectionOrderService>();
+        builder.Services.AddSingleton<IBottomNavigationService, PreferencesBottomNavigationService>();
         builder.Services.AddSingleton<IQuickLaunchAppSettingsService, PreferencesQuickLaunchAppSettingsService>();
         builder.Services.AddSingleton<IAppUsageHistoryService, PreferencesAppUsageHistoryService>();
 #if ANDROID
@@ -432,6 +434,7 @@ public static class MauiProgram
         builder.Services.AddTransient<TasksViewModel>();
         builder.Services.AddTransient<DashboardSectionLayoutViewModel>();
         builder.Services.AddTransient<DashboardSectionOrderEditorViewModel>();
+        builder.Services.AddTransient<BottomNavigationEditorViewModel>();
         builder.Services.AddTransient<DashboardContactsViewModel>();
         builder.Services.AddTransient<DashboardPlacesViewModel>();
         builder.Services.AddTransient<DashboardListsViewModel>();
@@ -503,6 +506,7 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsGroupPage>();
         builder.Services.AddTransient<AppearanceSettingsPage>();
         builder.Services.AddTransient<DashboardWidgetSettingsPage>();
+        builder.Services.AddTransient<PhoneTabPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
         builder.Services.AddTransient<QuickLaunchSettingsPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();

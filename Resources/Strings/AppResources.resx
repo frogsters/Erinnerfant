@@ -4580,4 +4580,40 @@
   <data name="DashboardWidgetPhoneTileSwitch" xml:space="preserve">
     <value>Telefon-Kachel bei den Kontakten anzeigen</value>
   </data>
+  <data name="NavPhone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="BottomNavigationTitle" xml:space="preserve">
+    <value>Untere Menüleiste</value>
+  </data>
+  <data name="BottomNavigationHint" xml:space="preserve">
+    <value>Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet die Telefon-App des Geräts und fehlt im Kiosk-Modus. Die Änderung gilt sofort.</value>
+  </data>
+  <data name="BottomNavigationStartEntry" xml:space="preserve">
+    <value>Start (immer ganz links)</value>
+  </data>
+  <data name="BottomNavigationChosenTitle" xml:space="preserve">
+    <value>In der Leiste</value>
+  </data>
+  <data name="BottomNavigationAddableTitle" xml:space="preserve">
+    <value>Weitere Einträge</value>
+  </data>
+  <data name="BottomNavigationFull" xml:space="preserve">
+    <value>Die Leiste ist voll. Entferne einen Eintrag, um einen anderen hinzuzufügen.</value>
+  </data>
+  <data name="BottomNavigationOnlyStart" xml:space="preserve">
+    <value>Aktuell zeigt die Leiste nur Start.</value>
+  </data>
+  <data name="BottomNavigationReset" xml:space="preserve">
+    <value>Standard-Menüleiste</value>
+  </data>
+  <data name="BottomNavigationRemoveFormat" xml:space="preserve">
+    <value>{0} aus der Leiste entfernen</value>
+  </data>
+  <data name="BottomNavigationAddFormat" xml:space="preserve">
+    <value>{0} zur Leiste hinzufügen</value>
+  </data>
+  <data name="BottomNavigationAddButton" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
 </root>

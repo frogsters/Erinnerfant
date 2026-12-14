@@ -97,6 +97,102 @@
                             Command="{Binding ResetCommand}" />
                 </VerticalStackLayout>
 
+                <!--
+                    Bottom navigation (issue #98): Start is fixed; up to four more entries are chosen and ordered with up and down
+                    buttons, the others can be added while there is room. Every change is saved at once. Its binding context is
+                    the editor, set by the page.
+                -->
+                <VerticalStackLayout x:Name="BottomNavigationPanel"
+                                     x:DataType="vm:BottomNavigationEditorViewModel"
+                                     Spacing="{DynamicResource SpacingS}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.BottomNavigationTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.BottomNavigationHint}" />
+                    <Grid ColumnDefinitions="Auto,*"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               VerticalOptions="Center"
+                               Text="1" />
+                        <Label Grid.Column="1"
+                               VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.BottomNavigationStartEntry}" />
+                    </Grid>
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.BottomNavigationOnlyStart}"
+                           IsVisible="{Binding IsEmpty}" />
+                    <VerticalStackLayout x:Name="BottomNavigationChosenList"
+                                         Spacing="{DynamicResource SpacingXS}"
+                                         BindableLayout.ItemsSource="{Binding Chosen}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BottomNavigationItemViewModel">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+                                      ColumnSpacing="{DynamicResource SpacingSM}"
+                                      MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           VerticalOptions="Center"
+                                           Text="{Binding PositionText}" />
+                                    <Label Grid.Column="1"
+                                           VerticalOptions="Center"
+                                           Text="{Binding Title}" />
+                                    <Button Grid.Column="2"
+                                            Style="{StaticResource IconButton}"
+                                            MinimumWidthRequest="{StaticResource ButtonMinHeight}"
+                                            MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                            Text="{x:Static res:Icons.ArrowUp}"
+                                            Command="{Binding MoveUpCommand}"
+                                            SemanticProperties.Description="{Binding MoveUpDescription}" />
+                                    <Button Grid.Column="3"
+                                            Style="{StaticResource IconButton}"
+                                            MinimumWidthRequest="{StaticResource ButtonMinHeight}"
+                                            MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                            Text="{x:Static res:Icons.ArrowDown}"
+                                            Command="{Binding MoveDownCommand}"
+                                            SemanticProperties.Description="{Binding MoveDownDescription}" />
+                                    <Button Grid.Column="4"
+                                            Style="{StaticResource IconButton}"
+                                            MinimumWidthRequest="{StaticResource ButtonMinHeight}"
+                                            MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                            Text="{x:Static res:Icons.Close}"
+                                            Command="{Binding RemoveCommand}"
+                                            SemanticProperties.Description="{Binding RemoveDescription}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.BottomNavigationAddableTitle}"
+                           IsVisible="{Binding HasAddable}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.BottomNavigationFull}"
+                           IsVisible="{Binding IsFull}" />
+                    <VerticalStackLayout x:Name="BottomNavigationAddableList"
+                                         Spacing="{DynamicResource SpacingXS}"
+                                         BindableLayout.ItemsSource="{Binding Addable}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:BottomNavigationItemViewModel">
+                                <Grid ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="{DynamicResource SpacingSM}"
+                                      MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                                    <Label VerticalOptions="Center"
+                                           Text="{Binding Title}" />
+                                    <Button Grid.Column="1"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Text="{x:Static strings:AppResources.BottomNavigationAddButton}"
+                                            Command="{Binding AddCommand}"
+                                            SemanticProperties.Description="{Binding AddDescription}" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button x:Name="BottomNavigationResetButton"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.BottomNavigationReset}"
+                            Command="{Binding ResetCommand}" />
+                </VerticalStackLayout>
+
                 <!-- Contacts (issue #42): only the chosen ones are listed; the plus opens the search overlay. -->
                 <VerticalStackLayout x:Name="ContactSelection"
                                      Spacing="{DynamicResource SpacingS}"

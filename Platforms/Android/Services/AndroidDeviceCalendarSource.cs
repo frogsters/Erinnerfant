@@ -16,7 +16,8 @@ public sealed class AndroidDeviceCalendarSource : IDeviceCalendarSource
         CalendarContract.Instances.EventId,
         CalendarContract.Instances.Begin,
         CalendarContract.Instances.InterfaceConsts.Title,
-        CalendarContract.Instances.InterfaceConsts.EventLocation
+        CalendarContract.Instances.InterfaceConsts.EventLocation,
+        CalendarContract.Instances.InterfaceConsts.AllDay
     };
 
     private readonly ILogger<AndroidDeviceCalendarSource> _logger;
@@ -80,16 +81,26 @@ public sealed class AndroidDeviceCalendarSource : IDeviceCalendarSource
 
             var eventId = cursor.GetLong(0);
             var begin = cursor.GetLong(1);
+            var isAllDay = !cursor.IsNull(4) && cursor.GetInt(4) != 0;
             appointments.Add(new Appointment
             {
                 Id = CreateId(eventId, begin),
-                DateTime = DateTimeOffset.FromUnixTimeMilliseconds(begin).LocalDateTime,
+                DateTime = ToLocalStart(begin, isAllDay),
                 Title = cursor.GetString(2) ?? string.Empty,
-                Location = cursor.IsNull(3) ? null : cursor.GetString(3)
+                Location = cursor.IsNull(3) ? null : cursor.GetString(3),
+                IsAllDay = isAllDay
             });
         }
 
         return appointments;
+    }
+
+    // The provider stores all-day events at midnight UTC of their date; reading that as local time would shift the day
+    // west of Greenwich, so the date is taken as it is.
+    private static DateTime ToLocalStart(long begin, bool isAllDay)
+    {
+        var start = DateTimeOffset.FromUnixTimeMilliseconds(begin);
+        return isAllDay ? DateTime.SpecifyKind(start.UtcDateTime.Date, DateTimeKind.Unspecified) : start.LocalDateTime;
     }
 
     private static long ToUnixMilliseconds(DateTime value) =>

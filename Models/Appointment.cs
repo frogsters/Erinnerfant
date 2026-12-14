@@ -20,6 +20,9 @@ public class Appointment
     /// <summary>Gets or sets the optional location.</summary>
     public string? Location { get; set; }
 
+    /// <summary>Gets or sets a value indicating whether the entry lasts the whole day, so <see cref="DateTime"/> only carries the date (device calendar).</summary>
+    public bool IsAllDay { get; set; }
+
     /// <summary>Gets or sets a value indicating whether the user confirmed the appointment.</summary>
     public bool IsConfirmed { get; set; }
 }

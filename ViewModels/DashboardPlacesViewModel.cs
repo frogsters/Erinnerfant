@@ -83,20 +83,20 @@ public sealed partial class DashboardPlacesViewModel : DashboardWidgetSectionVie
             .ThenBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase);
 
     /// <summary>
-    /// Loads the places; the section stays hidden while the places feature is off or no place is known. Only what changed
+    /// Loads the places; the section stays hidden while the places feature or the section is switched off or no place is known. Only what changed
     /// is updated, so unchanged tiles keep their instances when the start page appears again (issue #54).
     /// </summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        if (!_features.IsEnabled(FeatureNames.Places))
+        var settings = _widgets.Current;
+        if (!_features.IsEnabled(FeatureNames.Places) || !settings.ShowPlacesSection)
         {
             Show([]);
             IsAvailable = false;
             return;
         }
 
-        var settings = _widgets.Current;
         var candidates = new List<PlaceTileViewModel>();
         foreach (var place in Select(await _places.GetPlacesAsync(), settings.SelectedPlaceIds))
         {

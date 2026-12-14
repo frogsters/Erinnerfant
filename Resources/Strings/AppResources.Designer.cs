@@ -13780,5 +13780,41 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Bereiche ein- und ausblenden.
+        /// </summary>
+        public static string DashboardWidgetSectionsTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetSectionsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bereiche, die du ausblendest, verschwinden von der Startseite, ohne eine Lücke zu hinterlassen. Die Daten bleiben erhalten..
+        /// </summary>
+        public static string DashboardWidgetSectionsHint {
+            get {
+                return ResourceManager.GetString("DashboardWidgetSectionsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Offene Listen anzeigen.
+        /// </summary>
+        public static string DashboardWidgetShowListsSwitch {
+            get {
+                return ResourceManager.GetString("DashboardWidgetShowListsSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Meine Orte anzeigen.
+        /// </summary>
+        public static string DashboardWidgetShowPlacesSwitch {
+            get {
+                return ResourceManager.GetString("DashboardWidgetShowPlacesSwitch", resourceCulture);
+            }
+        }
+        
     }
 }

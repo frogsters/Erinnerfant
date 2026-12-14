@@ -83,13 +83,13 @@ public sealed partial class DashboardListsViewModel : DashboardWidgetSectionView
     }
 
     /// <summary>
-    /// Loads the open lists; the section is hidden only while the lists feature is off. Only what changed is updated, so
+    /// Loads the open lists; the section is hidden only while the lists feature or the section is switched off. Only what changed is updated, so
     /// unchanged widgets keep their instances when the start page appears again (issue #54).
     /// </summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        if (!_features.IsEnabled(FeatureNames.Lists))
+        if (!_features.IsEnabled(FeatureNames.Lists) || !_widgets.Current.ShowListsSection)
         {
             Show([]);
             IsAvailable = false;

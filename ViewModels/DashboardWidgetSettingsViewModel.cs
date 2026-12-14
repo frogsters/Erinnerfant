@@ -15,7 +15,7 @@ namespace Erinnerfant.ViewModels;
 /// <summary>
 /// View model of the start page settings (issues #29, #11, #23, #42): which contacts and places the start page shows.
 /// Contacts are chosen in a search overlay because an address book can hold hundreds of them; how many widgets stand
-/// side by side follows the text size. The page belongs to the admin tier.
+/// side by side follows the text size. Switches show or hide the phone tile and the sections of open lists and places (issues #29, #98). The page belongs to the admin tier.
 /// </summary>
 public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
 {
@@ -39,6 +39,15 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
 
     [ObservableProperty]
     private bool showPhoneTile;
+
+    [ObservableProperty]
+    private bool isListsAvailable;
+
+    [ObservableProperty]
+    private bool showListsSection = true;
+
+    [ObservableProperty]
+    private bool showPlacesSection = true;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelectedContacts))]
@@ -81,10 +90,13 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        ShowPhoneTile = _widgets.Current.ShowPhoneTile;
+        var current = _widgets.Current;
+        ShowPhoneTile = current.ShowPhoneTile;
+        ShowListsSection = current.ShowListsSection;
+        ShowPlacesSection = current.ShowPlacesSection;
         IsContactsAvailable = _features.IsEnabled(FeatureNames.Contacts);
         IsPlacesAvailable = _features.IsEnabled(FeatureNames.Places);
-        var current = _widgets.Current;
+        IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
 
         var contacts = IsContactsAvailable ? await LoadContactsAsync(current.SelectedContactIds) : [];
         ContactPicker.SetContacts(contacts);
@@ -181,6 +193,22 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
         if (value != _widgets.Current.ShowPhoneTile)
         {
             Save(s => s with { ShowPhoneTile = value });
+        }
+    }
+
+    partial void OnShowListsSectionChanged(bool value)
+    {
+        if (value != _widgets.Current.ShowListsSection)
+        {
+            Save(s => s with { ShowListsSection = value });
+        }
+    }
+
+    partial void OnShowPlacesSectionChanged(bool value)
+    {
+        if (value != _widgets.Current.ShowPlacesSection)
+        {
+            Save(s => s with { ShowPlacesSection = value });
         }
     }
 

@@ -22,6 +22,12 @@ public static class DashboardWidgetSettingsStorage
     /// <summary>Key of <see cref="DashboardWidgetSettings.ShowPhoneTile"/>.</summary>
     public const string ShowPhoneTileKey = "dashboard.showPhoneTile";
 
+    /// <summary>Key of <see cref="DashboardWidgetSettings.ShowListsSection"/>.</summary>
+    public const string ShowListsSectionKey = "dashboard.showLists";
+
+    /// <summary>Key of <see cref="DashboardWidgetSettings.ShowPlacesSection"/>.</summary>
+    public const string ShowPlacesSectionKey = "dashboard.showPlaces";
+
     private const char Separator = ',';
 
     private static readonly DashboardWidgetSettings Defaults = new();
@@ -34,7 +40,9 @@ public static class DashboardWidgetSettingsStorage
         {
             [ContactIdsKey] = ToStoredIds(settings.SelectedContactIds),
             [PlaceIdsKey] = ToStoredIds(settings.SelectedPlaceIds),
-            [ShowPhoneTileKey] = SettingsValueParser.ToStoredValue(settings.ShowPhoneTile)
+            [ShowPhoneTileKey] = SettingsValueParser.ToStoredValue(settings.ShowPhoneTile),
+            [ShowListsSectionKey] = SettingsValueParser.ToStoredValue(settings.ShowListsSection),
+            [ShowPlacesSectionKey] = SettingsValueParser.ToStoredValue(settings.ShowPlacesSection)
         };
     }
 
@@ -50,7 +58,9 @@ public static class DashboardWidgetSettingsStorage
         {
             SelectedContactIds = ReadIds(read, ContactIdsKey, logger),
             SelectedPlaceIds = ReadIds(read, PlaceIdsKey, logger),
-            ShowPhoneTile = ReadFlag(read, ShowPhoneTileKey, Defaults.ShowPhoneTile, logger)
+            ShowPhoneTile = ReadFlag(read, ShowPhoneTileKey, Defaults.ShowPhoneTile, logger),
+            ShowListsSection = ReadFlag(read, ShowListsSectionKey, Defaults.ShowListsSection, logger),
+            ShowPlacesSection = ReadFlag(read, ShowPlacesSectionKey, Defaults.ShowPlacesSection, logger)
         };
     }
 

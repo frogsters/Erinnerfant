@@ -4616,4 +4616,16 @@
   <data name="BottomNavigationAddButton" xml:space="preserve">
     <value>Hinzufügen</value>
   </data>
+  <data name="DashboardWidgetSectionsTitle" xml:space="preserve">
+    <value>Bereiche ein- und ausblenden</value>
+  </data>
+  <data name="DashboardWidgetSectionsHint" xml:space="preserve">
+    <value>Bereiche, die du ausblendest, verschwinden von der Startseite, ohne eine Lücke zu hinterlassen. Die Daten bleiben erhalten.</value>
+  </data>
+  <data name="DashboardWidgetShowListsSwitch" xml:space="preserve">
+    <value>Offene Listen anzeigen</value>
+  </data>
+  <data name="DashboardWidgetShowPlacesSwitch" xml:space="preserve">
+    <value>Meine Orte anzeigen</value>
+  </data>
 </root>

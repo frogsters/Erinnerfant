@@ -337,6 +337,58 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Lists_StayHiddenWhileTheirSectionIsSwitchedOff()
+    {
+        await _listService.CreateListAsync("Einkauf", ListType.Shopping);
+        var widgets = new FakeDashboardWidgetSettingsService(new DashboardWidgetSettings { ShowListsSection = false });
+        var section = CreateLists(widgets);
+
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.False(section.IsAvailable);
+        Assert.Empty(section.Lists);
+
+        widgets.Save(widgets.Current with { ShowListsSection = true });
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.True(section.IsAvailable);
+        Assert.Single(section.Lists);
+    }
+
+    [Fact]
+    public async Task Places_StayHiddenWhileTheirSectionIsSwitchedOff()
+    {
+        var places = new[] { Place("Daheim", PlaceIcon.Home) };
+        var widgets = new FakeDashboardWidgetSettingsService(new DashboardWidgetSettings { ShowPlacesSection = false });
+        var section = new DashboardPlacesViewModel(new DashboardViewModelTests.StubPlaceService(places), _features, new DashboardViewModelTests.StubMapLauncher(), _menus, widgets, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardPlacesViewModel>.Instance);
+
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.False(section.IsAvailable);
+        Assert.Empty(section.Places);
+
+        widgets.Save(widgets.Current with { ShowPlacesSection = true });
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.True(section.IsAvailable);
+        Assert.Single(section.Places);
+    }
+
+    [Fact]
+    public void SectionFlags_DefaultToOnAndSurviveStorage()
+    {
+        Assert.True(new DashboardWidgetSettings().ShowListsSection);
+        Assert.True(new DashboardWidgetSettings().ShowPlacesSection);
+        Assert.True(DashboardWidgetSettingsStorage.FromStoredValues(_ => null, NullLogger.Instance).ShowListsSection);
+
+        var stored = DashboardWidgetSettingsStorage.ToStoredValues(new DashboardWidgetSettings { ShowListsSection = false, ShowPlacesSection = false });
+        var read = DashboardWidgetSettingsStorage.FromStoredValues(key => stored.GetValueOrDefault(key), NullLogger.Instance);
+        Assert.False(read.ShowListsSection);
+        Assert.False(read.ShowPlacesSection);
+
+        var invalid = DashboardWidgetSettingsStorage.FromStoredValues(
+            key => key == DashboardWidgetSettingsStorage.ShowPlacesSectionKey ? "vielleicht" : null,
+            NullLogger.Instance);
+        Assert.True(invalid.ShowPlacesSection);
+    }
+
+    [Fact]
     public async Task Overlay_ChecksOffEntriesDirectlyAndUpdatesThePreview()
     {
         var list = await _listService.CreateListAsync("Einkauf", ListType.Shopping);

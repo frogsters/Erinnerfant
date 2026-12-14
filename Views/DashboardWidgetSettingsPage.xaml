@@ -97,6 +97,38 @@
                             Command="{Binding ResetCommand}" />
                 </VerticalStackLayout>
 
+                <!-- Sections that can be switched off (issues #29, #98); every switch saves at once. -->
+                <VerticalStackLayout x:Name="SectionVisibility"
+                                     Spacing="{DynamicResource SpacingS}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.DashboardWidgetSectionsTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetSectionsHint}" />
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                          IsVisible="{Binding IsListsAvailable}">
+                        <Label VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.DashboardWidgetShowListsSwitch}" />
+                        <Switch Grid.Column="1"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding ShowListsSection, Mode=TwoWay}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetShowListsSwitch}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                          IsVisible="{Binding IsPlacesAvailable}">
+                        <Label VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.DashboardWidgetShowPlacesSwitch}" />
+                        <Switch Grid.Column="1"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding ShowPlacesSection, Mode=TwoWay}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetShowPlacesSwitch}" />
+                    </Grid>
+                </VerticalStackLayout>
+
                 <!--
                     Bottom navigation (issue #98): Start is fixed; up to four more entries are chosen and ordered with up and down
                     buttons, the others can be added while there is room. Every change is saved at once. Its binding context is

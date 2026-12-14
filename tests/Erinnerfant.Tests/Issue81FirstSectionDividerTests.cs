@@ -48,7 +48,8 @@ public sealed class Issue81FirstSectionDividerTests
         [DashboardSection.Contacts] = layout.ContactsShowsDivider,
         [DashboardSection.Places] = layout.PlacesShowsDivider,
         [DashboardSection.Lists] = layout.ListsShowsDivider,
-        [DashboardSection.Apps] = layout.AppsShowsDivider
+        [DashboardSection.Apps] = layout.AppsShowsDivider,
+        [DashboardSection.Appointments] = layout.AppointmentsShowsDivider
     };
 
     [Fact]
@@ -58,11 +59,12 @@ public sealed class Issue81FirstSectionDividerTests
         layout.TrackVisibility(_ => true);
 
         Assert.Equal(
-            new Dictionary<DashboardSection, bool> { [DashboardSection.Contacts] = false, [DashboardSection.Places] = true, [DashboardSection.Lists] = true, [DashboardSection.Apps] = true },
+            new Dictionary<DashboardSection, bool> { [DashboardSection.Contacts] = false, [DashboardSection.Places] = true, [DashboardSection.Lists] = true, [DashboardSection.Apps] = true, [DashboardSection.Appointments] = true },
             Dividers(layout));
     }
 
     [Theory]
+    [InlineData(DashboardSection.Appointments)]
     [InlineData(DashboardSection.Apps)]
     [InlineData(DashboardSection.Lists)]
     [InlineData(DashboardSection.Places)]
@@ -153,7 +155,7 @@ public sealed class Issue81FirstSectionDividerTests
         var bound = headers.Select(h => (string?)h.Attribute("ShowsDivider")).Where(v => v is not null).ToList();
 
         Assert.Equal(
-            ["{Binding SectionLayout.ContactsShowsDivider}", "{Binding SectionLayout.PlacesShowsDivider}", "{Binding SectionLayout.ListsShowsDivider}", "{Binding SectionLayout.AppsShowsDivider}"],
+            ["{Binding SectionLayout.ContactsShowsDivider}", "{Binding SectionLayout.PlacesShowsDivider}", "{Binding SectionLayout.ListsShowsDivider}", "{Binding SectionLayout.AppointmentsShowsDivider}", "{Binding SectionLayout.AppsShowsDivider}"],
             bound);
 
         // The drawer headers keep their line: they are not beneath the task bar.

@@ -13816,5 +13816,131 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Termine.
+        /// </summary>
+        public static string DashboardAppointmentsTitle {
+            get {
+                return ResourceManager.GetString("DashboardAppointmentsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Heute und in den nächsten Tagen stehen keine Termine an..
+        /// </summary>
+        public static string DashboardAppointmentsEmpty {
+            get {
+                return ResourceManager.GetString("DashboardAppointmentsEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Öffnet die Terminliste.
+        /// </summary>
+        public static string DashboardAppointmentsHint {
+            get {
+                return ResourceManager.GetString("DashboardAppointmentsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ganztägig.
+        /// </summary>
+        public static string AppointmentWidgetAllDay {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetAllDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to morgen.
+        /// </summary>
+        public static string AppointmentWidgetTomorrow {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetTomorrow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to in {0} Min..
+        /// </summary>
+        public static string AppointmentWidgetInMinutesFormat {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetInMinutesFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to in {0} Std..
+        /// </summary>
+        public static string AppointmentWidgetInHoursFormat {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetInHoursFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} {1}.
+        /// </summary>
+        public static string AppointmentWidgetDayTimeFormat {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetDayTimeFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to So;Mo;Di;Mi;Do;Fr;Sa.
+        /// </summary>
+        public static string AppointmentWidgetWeekdays {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetWeekdays", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Titel.
+        /// </summary>
+        public static string AppointmentWidgetUntitled {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetUntitled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, {1}.
+        /// </summary>
+        public static string AppointmentWidgetRowFormat {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetRowFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, {1}, bereits vorbei.
+        /// </summary>
+        public static string AppointmentWidgetPastFormat {
+            get {
+                return ResourceManager.GetString("AppointmentWidgetPastFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Termine anzeigen.
+        /// </summary>
+        public static string DashboardWidgetShowAppointmentsSwitch {
+            get {
+                return ResourceManager.GetString("DashboardWidgetShowAppointmentsSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt die heutigen und die nächsten Termine aus dem Kalender auf der Startseite. Ist der Schalter aus, bleibt die Startseite wie gewohnt..
+        /// </summary>
+        public static string DashboardWidgetShowAppointmentsHint {
+            get {
+                return ResourceManager.GetString("DashboardWidgetShowAppointmentsHint", resourceCulture);
+            }
+        }
+        
     }
 }

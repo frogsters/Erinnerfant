@@ -4628,4 +4628,46 @@
   <data name="DashboardWidgetShowPlacesSwitch" xml:space="preserve">
     <value>Meine Orte anzeigen</value>
   </data>
+  <data name="DashboardAppointmentsTitle" xml:space="preserve">
+    <value>Termine</value>
+  </data>
+  <data name="DashboardAppointmentsEmpty" xml:space="preserve">
+    <value>Heute und in den nächsten Tagen stehen keine Termine an.</value>
+  </data>
+  <data name="DashboardAppointmentsHint" xml:space="preserve">
+    <value>Öffnet die Terminliste</value>
+  </data>
+  <data name="AppointmentWidgetAllDay" xml:space="preserve">
+    <value>ganztägig</value>
+  </data>
+  <data name="AppointmentWidgetTomorrow" xml:space="preserve">
+    <value>morgen</value>
+  </data>
+  <data name="AppointmentWidgetInMinutesFormat" xml:space="preserve">
+    <value>in {0} Min.</value>
+  </data>
+  <data name="AppointmentWidgetInHoursFormat" xml:space="preserve">
+    <value>in {0} Std.</value>
+  </data>
+  <data name="AppointmentWidgetDayTimeFormat" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="AppointmentWidgetWeekdays" xml:space="preserve">
+    <value>So;Mo;Di;Mi;Do;Fr;Sa</value>
+  </data>
+  <data name="AppointmentWidgetUntitled" xml:space="preserve">
+    <value>Ohne Titel</value>
+  </data>
+  <data name="AppointmentWidgetRowFormat" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="AppointmentWidgetPastFormat" xml:space="preserve">
+    <value>{0}, {1}, bereits vorbei</value>
+  </data>
+  <data name="DashboardWidgetShowAppointmentsSwitch" xml:space="preserve">
+    <value>Termine anzeigen</value>
+  </data>
+  <data name="DashboardWidgetShowAppointmentsHint" xml:space="preserve">
+    <value>Zeigt die heutigen und die nächsten Termine aus dem Kalender auf der Startseite. Ist der Schalter aus, bleibt die Startseite wie gewohnt.</value>
+  </data>
 </root>

@@ -108,6 +108,20 @@
                     <Grid ColumnDefinitions="*,Auto"
                           ColumnSpacing="{DynamicResource SpacingSM}"
                           MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                          IsVisible="{Binding IsAppointmentsAvailable}">
+                        <Label VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.DashboardWidgetShowAppointmentsSwitch}" />
+                        <Switch Grid.Column="1"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding ShowAppointmentsWidget, Mode=TwoWay}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetShowAppointmentsSwitch}" />
+                    </Grid>
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           IsVisible="{Binding IsAppointmentsAvailable}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetShowAppointmentsHint}" />
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}"
                           IsVisible="{Binding IsListsAvailable}">
                         <Label VerticalOptions="Center"
                                Text="{x:Static strings:AppResources.DashboardWidgetShowListsSwitch}" />

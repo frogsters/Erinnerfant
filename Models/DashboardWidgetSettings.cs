@@ -25,6 +25,9 @@ public sealed record DashboardWidgetSettings
     /// <summary>Gets the places chosen for the start page; empty means the automatic choice of home and the most visited.</summary>
     public IReadOnlySet<Guid> SelectedPlaceIds { get; init; } = NoSelection;
 
+    /// <summary>Gets a value indicating whether the appointments widget is shown on the start page (issue #100); off by default.</summary>
+    public bool ShowAppointmentsWidget { get; init; }
+
     /// <summary>Gets a value indicating whether the open lists section is shown on the start page (issue #29); on by default.</summary>
     public bool ShowListsSection { get; init; } = true;
 

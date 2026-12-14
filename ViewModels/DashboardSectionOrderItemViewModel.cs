@@ -53,6 +53,7 @@ public sealed partial class DashboardSectionOrderItemViewModel
         DashboardSection.Places => AppResources.DashboardPlacesTitle,
         DashboardSection.Lists => AppResources.DashboardListsTitle,
         DashboardSection.Apps => AppResources.DashboardAppsTitle,
+        DashboardSection.Appointments => AppResources.DashboardAppointmentsTitle,
         _ => section.ToString()
     };
 

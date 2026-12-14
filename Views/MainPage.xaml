@@ -440,7 +440,7 @@
 
                     <!-- The sections in the order chosen by the admin (issue #72); hidden sections take no room. -->
                     <Grid x:Name="DashboardSections"
-                          RowDefinitions="Auto,Auto,Auto,Auto">
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto">
                         <!-- Contact widgets as a list or a grid whose columns follow the text size (settings "Startseite"); a tap calls, a long press opens the menu. -->
                         <VerticalStackLayout x:Name="ContactsSection"
                                              Grid.Row="{Binding SectionLayout.ContactsRow}"
@@ -652,6 +652,69 @@
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
                             </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!--
+                            Appointments widget (issue #100), optional (settings "Startseite", off by default): one tile in the look of
+                            the open lists with a line per appointment, the remaining time on the left and the title beside it; past
+                            appointments of today are struck through. A tap opens the full appointment list.
+                        -->
+                        <VerticalStackLayout x:Name="AppointmentsSection"
+                                             Grid.Row="{Binding SectionLayout.AppointmentsRow}"
+                                             Spacing="{DynamicResource SpacingSM}"
+                                             IsVisible="{Binding Appointments.IsAvailable}">
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardAppointmentsTitle}"
+                                                ShowsDivider="{Binding SectionLayout.AppointmentsShowsDivider}" />
+                            <Label Style="{StaticResource ErrorLabel}"
+                                   Text="{Binding Appointments.ErrorMessage}"
+                                   IsVisible="{Binding Appointments.HasError}" />
+                            <Border Style="{StaticResource DashboardTileBorder}"
+                                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardAppointmentsHint}">
+                                <Border.Behaviors>
+                                    <controls:PressBehavior Command="{Binding Appointments.OpenCommand}" />
+                                </Border.Behaviors>
+                                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{x:Static strings:AppResources.DashboardAppointmentsEmpty}"
+                                           IsVisible="{Binding Appointments.HasNoAppointments}" />
+                                    <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                         BindableLayout.ItemsSource="{Binding Appointments.Rows}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:DashboardAppointmentRow">
+                                                <Grid ColumnDefinitions="2*,3*"
+                                                      ColumnSpacing="{DynamicResource SpacingSM}"
+                                                      SemanticProperties.Description="{Binding AccessibleText}">
+                                                    <Label Style="{StaticResource CardDetailLabel}"
+                                                           VerticalOptions="Center"
+                                                           MaxLines="2"
+                                                           LineBreakMode="TailTruncation"
+                                                           Text="{Binding TimeText}">
+                                                        <Label.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsPast}" Value="True">
+                                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                                <Setter Property="Opacity" Value="0.7" />
+                                                            </DataTrigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+                                                    <Label Grid.Column="1"
+                                                           VerticalOptions="Center"
+                                                           MaxLines="2"
+                                                           LineBreakMode="TailTruncation"
+                                                           Text="{Binding Title}">
+                                                        <Label.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsPast}" Value="True">
+                                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                                <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+                                                                <Setter Property="Opacity" Value="0.7" />
+                                                            </DataTrigger>
+                                                        </Label.Triggers>
+                                                    </Label>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
                         </VerticalStackLayout>
 
                         <!--

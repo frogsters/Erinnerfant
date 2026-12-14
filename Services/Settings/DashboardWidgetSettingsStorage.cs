@@ -22,6 +22,9 @@ public static class DashboardWidgetSettingsStorage
     /// <summary>Key of <see cref="DashboardWidgetSettings.ShowPhoneTile"/>.</summary>
     public const string ShowPhoneTileKey = "dashboard.showPhoneTile";
 
+    /// <summary>Key of <see cref="DashboardWidgetSettings.ShowAppointmentsWidget"/>.</summary>
+    public const string ShowAppointmentsWidgetKey = "dashboard.showAppointments";
+
     /// <summary>Key of <see cref="DashboardWidgetSettings.ShowListsSection"/>.</summary>
     public const string ShowListsSectionKey = "dashboard.showLists";
 
@@ -41,6 +44,7 @@ public static class DashboardWidgetSettingsStorage
             [ContactIdsKey] = ToStoredIds(settings.SelectedContactIds),
             [PlaceIdsKey] = ToStoredIds(settings.SelectedPlaceIds),
             [ShowPhoneTileKey] = SettingsValueParser.ToStoredValue(settings.ShowPhoneTile),
+            [ShowAppointmentsWidgetKey] = SettingsValueParser.ToStoredValue(settings.ShowAppointmentsWidget),
             [ShowListsSectionKey] = SettingsValueParser.ToStoredValue(settings.ShowListsSection),
             [ShowPlacesSectionKey] = SettingsValueParser.ToStoredValue(settings.ShowPlacesSection)
         };
@@ -59,6 +63,7 @@ public static class DashboardWidgetSettingsStorage
             SelectedContactIds = ReadIds(read, ContactIdsKey, logger),
             SelectedPlaceIds = ReadIds(read, PlaceIdsKey, logger),
             ShowPhoneTile = ReadFlag(read, ShowPhoneTileKey, Defaults.ShowPhoneTile, logger),
+            ShowAppointmentsWidget = ReadFlag(read, ShowAppointmentsWidgetKey, Defaults.ShowAppointmentsWidget, logger),
             ShowListsSection = ReadFlag(read, ShowListsSectionKey, Defaults.ShowListsSection, logger),
             ShowPlacesSection = ReadFlag(read, ShowPlacesSectionKey, Defaults.ShowPlacesSection, logger)
         };

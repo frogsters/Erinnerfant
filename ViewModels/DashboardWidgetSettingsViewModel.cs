@@ -41,6 +41,12 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     private bool showPhoneTile;
 
     [ObservableProperty]
+    private bool isAppointmentsAvailable;
+
+    [ObservableProperty]
+    private bool showAppointmentsWidget;
+
+    [ObservableProperty]
     private bool isListsAvailable;
 
     [ObservableProperty]
@@ -92,11 +98,13 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     {
         var current = _widgets.Current;
         ShowPhoneTile = current.ShowPhoneTile;
+        ShowAppointmentsWidget = current.ShowAppointmentsWidget;
         ShowListsSection = current.ShowListsSection;
         ShowPlacesSection = current.ShowPlacesSection;
         IsContactsAvailable = _features.IsEnabled(FeatureNames.Contacts);
         IsPlacesAvailable = _features.IsEnabled(FeatureNames.Places);
         IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
+        IsAppointmentsAvailable = _features.IsEnabled(FeatureNames.Appointments);
 
         var contacts = IsContactsAvailable ? await LoadContactsAsync(current.SelectedContactIds) : [];
         ContactPicker.SetContacts(contacts);
@@ -193,6 +201,14 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
         if (value != _widgets.Current.ShowPhoneTile)
         {
             Save(s => s with { ShowPhoneTile = value });
+        }
+    }
+
+    partial void OnShowAppointmentsWidgetChanged(bool value)
+    {
+        if (value != _widgets.Current.ShowAppointmentsWidget)
+        {
+            Save(s => s with { ShowAppointmentsWidget = value });
         }
     }
 

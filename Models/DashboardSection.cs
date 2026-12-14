@@ -16,5 +16,8 @@ public enum DashboardSection
     Lists,
 
     /// <summary>The quick-launch apps.</summary>
-    Apps
+    Apps,
+
+    /// <summary>The optional appointments widget (issue #100); off until the admin switches it on.</summary>
+    Appointments
 }

@@ -28,12 +28,12 @@
                 <Label Text="{x:Static strings:AppResources.AppTitle}"
                        FontSize="20"
                        VerticalOptions="Center"
-                       TextColor="{DynamicResource OnDashboardHeader}" />
+                       TextColor="{DynamicResource TextPrimary}" />
                 <Label x:Name="TrackingIcon"
                        Style="{StaticResource IconLabel}"
                        Text="{x:Static res:Icons.Place}"
                        FontSize="20"
-                       TextColor="{DynamicResource OnDashboardHeader}"
+                       TextColor="{DynamicResource TextPrimary}"
                        Padding="10,6"
                        VerticalOptions="Center"
                        IsVisible="{Binding TrackingIndicator.IsActive}"

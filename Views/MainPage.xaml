@@ -242,15 +242,15 @@
                                          Spacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource SubheadlineLabel}"
                                Text="{Binding EmergencyHelp.CountdownText}"
-                               TextColor="{StaticResource EmergencyText}"
+                               TextColor="{DynamicResource EmergencyText}"
                                SemanticProperties.Description="{Binding EmergencyHelp.CountdownText}" />
                         <Label Style="{StaticResource SecondaryLabel}"
                                Text="{x:Static strings:AppResources.EmergencyCountdownHint}"
-                               TextColor="{StaticResource EmergencyText}"/>
+                               TextColor="{DynamicResource EmergencyText}"/>
                         <Button Text="{x:Static strings:AppResources.EmergencyCancelButton}"
                                 Command="{Binding EmergencyHelp.CancelCommand}"
-                                TextColor="{StaticResource EmergencyStroke}"
-                                BackgroundColor="{StaticResource EmergencyText}"
+                                TextColor="{DynamicResource EmergencyStroke}"
+                                BackgroundColor="{DynamicResource EmergencyText}"
                                 BorderWidth="0"
                                 SemanticProperties.Description="{x:Static strings:AppResources.EmergencyCancelDescription}" />
                     </VerticalStackLayout>
@@ -284,20 +284,20 @@
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                             <Label Style="{StaticResource IconLabel}"
                                    Text="{x:Static res:Icons.CheckCircle}"
-                                   TextColor="{StaticResource EmergencyText}"
+                                   TextColor="{DynamicResource EmergencyText}"
                                    IsVisible="{Binding EmergencyHelp.IsSent}" />
                             <Label Grid.Column="1"
                                    Style="{StaticResource CardTitleLabel}"
                                    VerticalOptions="Center"
                                    Text="{Binding EmergencyHelp.ConfirmationText}"
-                                   TextColor="{StaticResource EmergencyText}"/>
+                                   TextColor="{DynamicResource EmergencyText}"/>
                         </Grid>
                         <Button Style="{StaticResource SecondaryButton}"
                                 Text="{x:Static strings:AppResources.EmergencyDismissButton}"
                                 Command="{Binding EmergencyHelp.DismissCommand}"
-                                TextColor="{StaticResource EmergencyStroke}"
+                                TextColor="{DynamicResource EmergencyStroke}"
                                 BorderWidth="0"
-                                BackgroundColor="{StaticResource EmergencyText}"
+                                BackgroundColor="{DynamicResource EmergencyText}"
                                 SemanticProperties.Description="{x:Static strings:AppResources.EmergencyDismissDescription}" />
                     </VerticalStackLayout>
                 </Border>

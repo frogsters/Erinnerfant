@@ -213,10 +213,10 @@
                 The countdown and the confirmation also show for the "SOS" button of the title bar; "Ausgeblendet" shows neither button.
             -->
             <VerticalStackLayout Spacing="0"
-                                 IsVisible="{Binding IsEmergencyHelpAvailable}">
-                <VerticalStackLayout Spacing="0"
+                                 IsVisible="{Binding IsEmergencyHelpAvailable}" BackgroundColor="{DynamicResource SceneGround}">
+                <VerticalStackLayout Spacing="0" Margin="0,2,0,0"
                                      IsVisible="{Binding EmergencyHelp.IsIdle}">
-                    <Button Style="{StaticResource DashboardHelpStripButton}"
+                    <Button Style="{StaticResource  }"
                             Text="{x:Static strings:AppResources.MainHelpButton}"
                             ContentLayout="Left,12"
                             Command="{Binding EmergencyHelp.RequestHelpCommand}"
@@ -235,23 +235,32 @@
                 <Border Style="{StaticResource CardBorder}"
                         Margin="16,12"
                         Stroke="{DynamicResource EmergencyStrokeBrush}"
-                        StrokeThickness="2"
+                        BackgroundColor="{DynamicResource EmergencyStroke}"
+                        StrokeThickness="0"
                         IsVisible="{Binding EmergencyHelp.IsCountingDown}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
                                          Spacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource SubheadlineLabel}"
                                Text="{Binding EmergencyHelp.CountdownText}"
+                               TextColor="{StaticResource EmergencyText}"
                                SemanticProperties.Description="{Binding EmergencyHelp.CountdownText}" />
                         <Label Style="{StaticResource SecondaryLabel}"
-                               Text="{x:Static strings:AppResources.EmergencyCountdownHint}" />
+                               Text="{x:Static strings:AppResources.EmergencyCountdownHint}"
+                               TextColor="{StaticResource EmergencyText}"/>
                         <Button Text="{x:Static strings:AppResources.EmergencyCancelButton}"
                                 Command="{Binding EmergencyHelp.CancelCommand}"
+                                TextColor="{StaticResource EmergencyStroke}"
+                                BackgroundColor="{StaticResource EmergencyText}"
+                                BorderWidth="0"
                                 SemanticProperties.Description="{x:Static strings:AppResources.EmergencyCancelDescription}" />
                     </VerticalStackLayout>
                 </Border>
 
                 <Border Style="{StaticResource CardBorder}"
                         Margin="16,12"
+                        Stroke="{DynamicResource EmergencyStrokeBrush}"
+                        BackgroundColor="{DynamicResource EmergencyStroke}"
+                        StrokeThickness="0"
                         IsVisible="{Binding EmergencyHelp.IsSending}">
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                         <ActivityIndicator IsRunning="{Binding EmergencyHelp.IsSending}"
@@ -266,21 +275,29 @@
                 <!-- Calm confirmation of what happened -->
                 <Border Style="{StaticResource CardBorder}"
                         Margin="16,12"
+                        Stroke="{DynamicResource EmergencyStrokeBrush}"
+                        BackgroundColor="{DynamicResource EmergencyStroke}"
+                        StrokeThickness="0"
                         IsVisible="{Binding EmergencyHelp.HasConfirmation}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
                                          Spacing="{DynamicResource SpacingSM}">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
                             <Label Style="{StaticResource IconLabel}"
                                    Text="{x:Static res:Icons.CheckCircle}"
+                                   TextColor="{StaticResource EmergencyText}"
                                    IsVisible="{Binding EmergencyHelp.IsSent}" />
                             <Label Grid.Column="1"
                                    Style="{StaticResource CardTitleLabel}"
                                    VerticalOptions="Center"
-                                   Text="{Binding EmergencyHelp.ConfirmationText}" />
+                                   Text="{Binding EmergencyHelp.ConfirmationText}"
+                                   TextColor="{StaticResource EmergencyText}"/>
                         </Grid>
                         <Button Style="{StaticResource SecondaryButton}"
                                 Text="{x:Static strings:AppResources.EmergencyDismissButton}"
                                 Command="{Binding EmergencyHelp.DismissCommand}"
+                                TextColor="{StaticResource EmergencyStroke}"
+                                BorderWidth="0"
+                                BackgroundColor="{StaticResource EmergencyText}"
                                 SemanticProperties.Description="{x:Static strings:AppResources.EmergencyDismissDescription}" />
                     </VerticalStackLayout>
                 </Border>

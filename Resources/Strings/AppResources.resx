@@ -1437,7 +1437,7 @@
     <value>Tagebuch</value>
   </data>
   <data name="DiarySummaryEmptyToday" xml:space="preserve">
-    <value>Heute ist noch nichts eingetragen – genieß den ruhigen Tag.</value>
+    <value>Heute ist noch nichts eingetragen. Das Tagebuch würde sich aber über einen Eintrag freuen!</value>
   </data>
   <data name="DiarySummaryEmptyDay" xml:space="preserve">
     <value>An diesem Tag ist nichts eingetragen – es war ein ruhiger Tag.</value>

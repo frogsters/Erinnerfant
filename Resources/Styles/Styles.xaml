@@ -837,7 +837,7 @@
         <Setter Property="HorizontalOptions" Value="End" />
         <Setter Property="Padding" Value="16,4" />
         <Setter Property="CornerRadius" Value="12" />
-        <Setter Property="Margin" Value="0" />
+        <Setter Property="Margin" Value="0,0,4,0" />
         <Setter Property="VerticalOptions" Value="Center" />
     </Style>
 

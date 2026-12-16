@@ -104,6 +104,7 @@ public class DashboardMarkupTests
         Assert.Null(Setter(panel, "Margin"));
         Assert.Null(Setter(panel, "StrokeThickness"));
         Assert.Null(Setter(panel, "StrokeShape"));
+        Assert.Equal("{DynamicResource OnSceneGround}", Setter(summary, "TextColor"));
         Assert.Equal("2", Setter(summary, "MaxLines"));
         Assert.Equal("TailTruncation", Setter(summary, "LineBreakMode"));
         Assert.Contains(styles, e => e.Name.LocalName == "Double" && (string?)e.Attribute(key) == "TodayPanelMinHeight");

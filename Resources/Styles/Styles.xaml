@@ -167,6 +167,8 @@
 
     <!-- Rough summary of the Today panel: at most two lines, so the fixed panel height never has to give way. -->
     <Style x:Key="TodaySummaryLabel" TargetType="Label" BasedOn="{StaticResource CardDetailLabel}">
+        <!-- Readable on the landscape ground in every palette (issue #103). -->
+        <Setter Property="TextColor" Value="{DynamicResource OnSceneGround}" />
         <Setter Property="MaxLines" Value="2" />
         <Setter Property="LineBreakMode" Value="TailTruncation" />
         <Setter Property="VerticalOptions" Value="Center" />

@@ -216,7 +216,7 @@
                                  IsVisible="{Binding IsEmergencyHelpAvailable}" BackgroundColor="{DynamicResource SceneGround}">
                 <VerticalStackLayout Spacing="0" Margin="0,2,0,0"
                                      IsVisible="{Binding EmergencyHelp.IsIdle}">
-                    <Button Style="{StaticResource  }"
+                    <Button Style="{StaticResource DashboardHelpStripButton}"
                             Text="{x:Static strings:AppResources.MainHelpButton}"
                             ContentLayout="Left,12"
                             Command="{Binding EmergencyHelp.RequestHelpCommand}"

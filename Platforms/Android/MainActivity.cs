@@ -11,6 +11,7 @@ using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Navigation;
+using Erinnerfant.Services.Photos.Maui;
 using Erinnerfant.Services.Theming;
 using Microsoft.Extensions.Logging;
 
@@ -30,8 +31,11 @@ namespace Erinnerfant;
     Theme = "@style/Erinnerfant.SplashTheme",
     MainLauncher = true,
     LaunchMode = LaunchMode.SingleTask,
+    // Shared images arrive in this instance through OnNewIntent while it runs (issue #105).
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode
         | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
+[IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
+[IntentFilter([Intent.ActionSendMultiple], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
 public class MainActivity : MauiAppCompatActivity
 {
     /// <inheritdoc />
@@ -50,6 +54,7 @@ public class MainActivity : MauiAppCompatActivity
             ForwardCallNoteRequest(Intent);
             ForwardCardLaunchRequest(Intent);
             ForwardHomeButton(Intent);
+            ForwardSharedPhotos(Intent);
         }
     }
 
@@ -114,6 +119,7 @@ public class MainActivity : MauiAppCompatActivity
         ForwardCallNoteRequest(intent);
         ForwardCardLaunchRequest(intent);
         ForwardHomeButton(intent);
+        ForwardSharedPhotos(intent);
     }
 
     /// <inheritdoc />
@@ -132,6 +138,44 @@ public class MainActivity : MauiAppCompatActivity
         }
 
         return handled;
+    }
+
+    /// <summary>
+    /// Takes images shared from the gallery, WhatsApp or other apps (issue #105) and hands them to the
+    /// <see cref="SharedPhotoCoordinator"/>, which adds them to the own-photo pool or asks for the caregiver PIN first.
+    /// </summary>
+    private void ForwardSharedPhotos(Intent? intent)
+    {
+        if (intent is null
+            || intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory)
+            || !Platforms.Android.Services.Photos.AndroidSharedPhotoReader.IsShareIntent(intent))
+        {
+            return;
+        }
+
+        // The same intent must not be imported twice, e.g. after the activity is recreated.
+        intent.SetAction(null);
+        _ = ImportSharedPhotosAsync(intent);
+    }
+
+    private static async Task ImportSharedPhotosAsync(Intent intent)
+    {
+        try
+        {
+            var reader = GetService<Platforms.Android.Services.Photos.AndroidSharedPhotoReader>();
+            var coordinator = GetService<SharedPhotoCoordinator>();
+            if (reader is null || coordinator is null)
+            {
+                return;
+            }
+
+            var files = await reader.ReadAsync(intent);
+            await MainThread.InvokeOnMainThreadAsync(() => coordinator.HandleAsync(files));
+        }
+        catch (Exception ex)
+        {
+            GetService<ILoggerFactory>()?.CreateLogger<MainActivity>().LogError(ex, "Receiving shared photos failed");
+        }
     }
 
     private static T? GetService<T>()

@@ -7131,6 +7131,51 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Fotos teilen.
+        /// </summary>
+        public static string SharedPhotosTitle {
+            get {
+                return ResourceManager.GetString("SharedPhotosTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Foto hinzugefügt.
+        /// </summary>
+        public static string SharedPhotosAddedOne {
+            get {
+                return ResourceManager.GetString("SharedPhotosAddedOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos hinzugefügt.
+        /// </summary>
+        public static string SharedPhotosAddedManyFormat {
+            get {
+                return ResourceManager.GetString("SharedPhotosAddedManyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Es wurde kein Foto hinzugefügt..
+        /// </summary>
+        public static string SharedPhotosNoneAdded {
+            get {
+                return ResourceManager.GetString("SharedPhotosNoneAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos hinzufügen kann nur der Betreuer. Bitte den Betreuer-PIN eingeben..
+        /// </summary>
+        public static string SharedPhotosCaregiverNeeded {
+            get {
+                return ResourceManager.GetString("SharedPhotosCaregiverNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fotos.
         /// </summary>
         public static string PhotoSettingsTitle {

@@ -2399,6 +2399,21 @@
   <data name="SettingsTilePhotosHint" xml:space="preserve">
     <value>Eigene Fotos für Spiele</value>
   </data>
+  <data name="SharedPhotosTitle" xml:space="preserve">
+    <value>Fotos teilen</value>
+  </data>
+  <data name="SharedPhotosAddedOne" xml:space="preserve">
+    <value>1 Foto hinzugefügt</value>
+  </data>
+  <data name="SharedPhotosAddedManyFormat" xml:space="preserve">
+    <value>{0} Fotos hinzugefügt</value>
+  </data>
+  <data name="SharedPhotosNoneAdded" xml:space="preserve">
+    <value>Es wurde kein Foto hinzugefügt.</value>
+  </data>
+  <data name="SharedPhotosCaregiverNeeded" xml:space="preserve">
+    <value>Fotos hinzufügen kann nur der Betreuer. Bitte den Betreuer-PIN eingeben.</value>
+  </data>
   <data name="PhotoSettingsTitle" xml:space="preserve">
     <value>Fotos</value>
   </data>

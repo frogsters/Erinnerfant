@@ -320,6 +320,11 @@ public static class MauiProgram
         builder.Services.AddSingleton(new PhotoStorageOptions(Path.Combine(FileSystem.AppDataDirectory, PhotoStorageOptions.DefaultFolderName)));
         builder.Services.AddSingleton<IPickedPhotoStore, FilePickedPhotoStore>();
         builder.Services.AddSingleton<IPhotoPicker, MauiPhotoPicker>();
+        builder.Services.AddSingleton<ISharedPhotoImportService, SharedPhotoImportService>();
+#if ANDROID
+        builder.Services.AddSingleton<Platforms.Android.Services.Photos.AndroidSharedPhotoReader>();
+#endif
+        builder.Services.AddSingleton<SharedPhotoCoordinator>();
         builder.Services.AddSingleton(new ThumbnailOptions(Path.Combine(FileSystem.CacheDirectory, ThumbnailOptions.DefaultFolderName)));
         builder.Services.AddSingleton<IPhotoThumbnailRepository, PhotoThumbnailRepository>();
 #if ANDROID

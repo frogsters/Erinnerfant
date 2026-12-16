@@ -366,6 +366,10 @@ Two tiers keep the daily use by the senior apart from the administration by fami
 - `IUserLockService` locks the user tier on start and on return from the background while a user PIN exists; biometric unlock (`IBiometricAuthService`: Android `BiometricPrompt` on Android 9+, iOS `LAContext`) can only be enabled with a user PIN as fallback, and every failed, canceled or unavailable prompt falls back to it.
 - `AdminRoutes` lists the admin pages. The menu hides them, `AppAccessCoordinator` cancels any Shell navigation to them while the admin tier is locked and leaves them when it gets locked; the security and people view models check the session again. New admin pages (e.g. medication or appointment settings) only need to be added to `AdminRoutes`.
 
+## Privacy Policy
+
+The menu shows **Datenschutzerklärung** to everyone, above the caregiver access. It opens the public privacy policy at https://zdlry.app/erinnerfant/datenschutz/, the same address as in the Play Store listing. The address lives only in `AppLinks.PrivacyPolicy`; `IWebLinkLauncher` opens it in the system preferred browser view (Custom Tabs on Android) and pauses a pinned kiosk mode first. If no browser opens it, a dialog shows the address.
+
 ## Elephant Tamagotchi
 
 Gamification layer of [#31](https://github.com/frogsters/Erinnerfant/issues/31) on top of the start page header (`Services/Gamification/`, MAUI-free and unit-tested).

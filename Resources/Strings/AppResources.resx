@@ -2453,30 +2453,6 @@
   <data name="PhotoSettingsPoolSizeAll" xml:space="preserve">
     <value>Alle</value>
   </data>
-  <data name="PhotoSettingsGalleryTitle" xml:space="preserve">
-    <value>Neueste Fotos der Galerie</value>
-  </data>
-  <data name="PhotoSettingsGalleryHint" xml:space="preserve">
-    <value>Erinnerfant liest zusätzlich die neuesten Fotos der Gerätegalerie, Bildschirmfotos ausgenommen. Android fragt dafür einmal nach dem Zugriff auf Fotos.</value>
-  </data>
-  <data name="PhotoSettingsOff" xml:space="preserve">
-    <value>Aus</value>
-  </data>
-  <data name="PhotoSettingsOn" xml:space="preserve">
-    <value>An</value>
-  </data>
-  <data name="PhotoSettingsGalleryStatusOff" xml:space="preserve">
-    <value>Die Galerie wird nicht gelesen.</value>
-  </data>
-  <data name="PhotoSettingsGalleryStatusOn" xml:space="preserve">
-    <value>Die neuesten Fotos der Galerie sind im Fotopool.</value>
-  </data>
-  <data name="PhotoSettingsGalleryStatusDenied" xml:space="preserve">
-    <value>Der Zugriff auf Fotos fehlt. Er lässt sich in den Android-Einstellungen der App erlauben.</value>
-  </data>
-  <data name="PhotoSettingsGalleryDeniedMessage" xml:space="preserve">
-    <value>Ohne Zugriff auf Fotos bleibt die Galerie aus. Eigene Fotos lassen sich trotzdem über die Fotoauswahl hinzufügen.</value>
-  </data>
   <data name="PhotoSettingsFallbackHint" xml:space="preserve">
     <value>Gibt es zu wenige eigene Fotos, zeigen die Spiele zehn mitgelieferte Landschaftsbilder. Für Spiele mit Kontakten springen gezeichnete Figuren ein, wenn zu wenige Kontakte ein Foto haben.</value>
   </data>

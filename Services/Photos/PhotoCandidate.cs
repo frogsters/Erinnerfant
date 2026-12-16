@@ -1,7 +1,7 @@
 namespace Erinnerfant.Services.Photos;
 
 /// <summary>
-/// An own photo as read from the device gallery or the picked photos, before the photo pool filters and orders it.
+/// An own photo of the picked photos, before the photo pool filters and orders it.
 /// </summary>
 /// <param name="Source">The file path or content URI.</param>
 /// <param name="FileName">The file or display name, e.g. <c>Screenshot_20261211.png</c>.</param>

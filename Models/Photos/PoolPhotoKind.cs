@@ -4,7 +4,7 @@ namespace Erinnerfant.Models.Photos;
 /// <remarks>Values are fixed explicitly: new options are appended, so stored values never change meaning.</remarks>
 public enum PoolPhotoKind
 {
-    /// <summary>An own photo: picked into the app or read from the device gallery.</summary>
+    /// <summary>An own photo: picked into the app or shared with it.</summary>
     OwnPhoto = 0,
 
     /// <summary>The photo of a contact of the address book; it may be small.</summary>

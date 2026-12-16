@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Photos;
 
 /// <summary>
-/// Default <see cref="IUserPhotoPoolService"/> combining the picked photos, the device gallery and the address book
+/// Default <see cref="IUserPhotoPoolService"/> combining the picked photos and the address book
 /// with the bundled fallback photos.
 /// </summary>
 public sealed class UserPhotoPoolService : IUserPhotoPoolService
@@ -17,7 +17,6 @@ public sealed class UserPhotoPoolService : IUserPhotoPoolService
 
     private readonly ISettingsService _settings;
     private readonly IPickedPhotoStore _picked;
-    private readonly IDeviceGalleryPhotoReader _gallery;
     private readonly IContactService _contacts;
     private readonly IImageSizeReader _sizes;
     private readonly ILogger<UserPhotoPoolService> _logger;
@@ -28,14 +27,12 @@ public sealed class UserPhotoPoolService : IUserPhotoPoolService
     public UserPhotoPoolService(
         ISettingsService settings,
         IPickedPhotoStore picked,
-        IDeviceGalleryPhotoReader gallery,
         IContactService contacts,
         IImageSizeReader sizes,
         ILogger<UserPhotoPoolService> logger)
     {
         _settings = settings;
         _picked = picked;
-        _gallery = gallery;
         _contacts = contacts;
         _sizes = sizes;
         _logger = logger;
@@ -136,18 +133,6 @@ public sealed class UserPhotoPoolService : IUserPhotoPoolService
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _logger.LogError(ex, "Reading the picked photos for the photo pool failed");
-        }
-
-        if (settings.UseDeviceGallery && _gallery.HasAccess)
-        {
-            try
-            {
-                candidates.AddRange(await _gallery.ReadNewestAsync(limit, cancellationToken).ConfigureAwait(false));
-            }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                _logger.LogError(ex, "Reading the device gallery for the photo pool failed");
-            }
         }
 
         return PhotoPoolSelector.SelectNewest(candidates, limit);

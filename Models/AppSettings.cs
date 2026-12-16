@@ -169,9 +169,6 @@ public enum CallNoteReminderChannel
 /// <param name="PhotoPoolSize">
 /// How many of the newest own photos the central photo pool includes, see <see cref="Photos.PhotoPoolSize"/> (issue #34).
 /// </param>
-/// <param name="UseDeviceGallery">
-/// Whether the photo pool also reads the newest photos of the device gallery, which needs the photo permission (issue #34).
-/// </param>
 /// <param name="DailyCheckIns">Whether gentle check-ins are spread over the day (issue #37).</param>
 /// <param name="CheckInsPerDay">
 /// How many check-ins are shown per day, from <see cref="MinCheckInsPerDay"/> to <see cref="MaxCheckInsPerDay"/>; the
@@ -202,7 +199,6 @@ public sealed record AppSettings(
     CallNoteReminderChannel CallNoteReminderChannel = CallNoteReminderChannel.Both,
     bool DemoMode = false,
     int PhotoPoolSize = Photos.PhotoPoolSize.Default,
-    bool UseDeviceGallery = false,
     bool DailyCheckIns = true,
     AppOpenGreeting AppOpenGreeting = AppOpenGreeting.Chime,
     bool GentleHaptics = true,

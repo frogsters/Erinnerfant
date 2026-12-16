@@ -3,7 +3,7 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Page for the central photo pool: pool size, device gallery and own photos picked into the app (issue #34).
+/// Page for the central photo pool: pool size and own photos picked into the app (issue #34).
 /// </summary>
 public partial class PhotoSettingsPage : ContentPage
 {

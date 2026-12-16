@@ -18,7 +18,6 @@ public class PhotoPoolTests
 
     private readonly FakeSettingsService _settings = new();
     private readonly FakePickedPhotoStore _picked = new();
-    private readonly FakeGalleryReader _gallery = new();
     private readonly FakeImageSizeReader _sizes = new();
     private readonly List<SocialContact> _contacts = [];
 
@@ -104,16 +103,15 @@ public class PhotoPoolTests
     }
 
     [Theory]
-    [InlineData(10, true)]
-    [InlineData(PhotoPoolSize.All, false)]
-    public void PoolSettings_RoundTripThroughTheirOwnKeys(int size, bool gallery)
+    [InlineData(10)]
+    [InlineData(PhotoPoolSize.All)]
+    public void PoolSettings_RoundTripThroughTheirOwnKeys(int size)
     {
-        var stored = AppSettingsStorage.ToStoredValues(new AppSettings(PhotoPoolSize: size, UseDeviceGallery: gallery));
+        var stored = AppSettingsStorage.ToStoredValues(new AppSettings(PhotoPoolSize: size));
 
         var read = AppSettingsStorage.FromStoredValues(k => stored.TryGetValue(k, out var v) ? v : null, NullLogger.Instance);
 
         Assert.Equal(size, read.PhotoPoolSize);
-        Assert.Equal(gallery, read.UseDeviceGallery);
     }
 
     [Fact]
@@ -122,20 +120,14 @@ public class PhotoPoolTests
         var read = AppSettingsStorage.FromStoredValues(k => k == AppSettingsStorage.PhotoPoolSizeKey ? "7" : null, NullLogger.Instance);
 
         Assert.Equal(PhotoPoolSize.Default, read.PhotoPoolSize);
-        Assert.False(read.UseDeviceGallery);
     }
 
     [Fact]
-    public async Task OwnPhotos_ComeNewestFirstAcrossPickedAndGalleryPhotos()
+    public void PoolSettings_IgnoreTheStoredGalleryFlagOfEarlierVersions()
     {
-        UseGallery();
-        _picked.Photos.Add(Candidate("picked", age: 1));
-        _gallery.Photos.AddRange([Candidate("gallery-new", age: 0), Candidate("gallery-old", age: 2)]);
+        var read = AppSettingsStorage.FromStoredValues(k => k == "settings.useDeviceGallery" ? "true" : null, NullLogger.Instance);
 
-        var photos = await Pool().GetOwnPhotosAsync(new OwnPhotoRequest(3, FillWithPlaceholders: false));
-
-        Assert.Equal(["gallery-new", "picked", "gallery-old"], photos.Select(p => p.Source));
-        Assert.All(photos, p => Assert.Equal(PoolPhotoKind.OwnPhoto, p.Kind));
+        Assert.Equal(new AppSettings(), read);
     }
 
     [Fact]
@@ -168,17 +160,6 @@ public class PhotoPoolTests
         var photos = await Pool().GetOwnPhotosAsync(new OwnPhotoRequest(5, FillWithPlaceholders: false));
 
         Assert.Equal(["real"], photos.Select(p => p.Source));
-    }
-
-    [Fact]
-    public async Task OwnPhotos_SkipTheGalleryWhileItIsOffOrNotAllowed()
-    {
-        _gallery.Photos.Add(Candidate("gallery", age: 0));
-        Assert.Empty(await Pool().GetOwnPhotosAsync(new OwnPhotoRequest(5, FillWithPlaceholders: false)));
-
-        UseGallery();
-        _gallery.HasAccess = false;
-        Assert.Empty(await Pool().GetOwnPhotosAsync(new OwnPhotoRequest(5, FillWithPlaceholders: false)));
     }
 
     [Fact]
@@ -229,13 +210,11 @@ public class PhotoPoolTests
     }
 
     [Fact]
-    public async Task OwnPhotos_KeepWorkingWhenASourceFails()
+    public async Task OwnPhotos_KeepWorkingWhenThePickedPhotosFail()
     {
-        UseGallery();
-        _gallery.Failure = new InvalidOperationException("gallery broken");
-        _picked.Photos.Add(Candidate("picked", age: 0));
+        _picked.Failure = new InvalidOperationException("store broken");
 
-        Assert.Equal(["picked"], (await Pool().GetOwnPhotosAsync(new OwnPhotoRequest(5, FillWithPlaceholders: false))).Select(p => p.Source));
+        Assert.Empty(await Pool().GetOwnPhotosAsync(new OwnPhotoRequest(5, FillWithPlaceholders: false)));
     }
 
     [Fact]
@@ -388,7 +367,7 @@ public class PhotoPoolTests
     public async Task Settings_AddPhotosImportsThePickedPhotos()
     {
         var picker = new FakePhotoPicker { Files = [Picked("IMG_1.jpg"), Picked("Screenshot_1.png")] };
-        var vm = SettingsViewModel(picker, new FakeGalleryPermission());
+        var vm = SettingsViewModel(picker);
 
         await vm.AddPhotosCommand.ExecuteAsync(null);
 
@@ -399,37 +378,11 @@ public class PhotoPoolTests
     [Fact]
     public void Settings_SavesThePoolSize()
     {
-        var vm = SettingsViewModel(new FakePhotoPicker(), new FakeGalleryPermission());
+        var vm = SettingsViewModel(new FakePhotoPicker());
 
         vm.PoolSizeGroup.Options.Single(o => (int)o.Value == 50).SelectCommand.Execute(null);
 
         Assert.Equal(50, _settings.Current.PhotoPoolSize);
-    }
-
-    [Theory]
-    [InlineData(true, true)]
-    [InlineData(false, false)]
-    public async Task Settings_TurnsTheGalleryOnOnlyWithThePermission(bool granted, bool expected)
-    {
-        var permission = new FakeGalleryPermission { GrantOnRequest = granted };
-        var vm = SettingsViewModel(new FakePhotoPicker(), permission);
-
-        vm.GalleryGroup.Options.Single(o => (bool)o.Value).SelectCommand.Execute(null);
-        await Task.Yield();
-
-        Assert.Equal(1, permission.Requests);
-        Assert.Equal(expected, _settings.Current.UseDeviceGallery);
-    }
-
-    [Fact]
-    public void Manifest_DeclaresTheOptionalGalleryPermissions()
-    {
-        var permissions = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Android", "AndroidManifest.xml")).Root!
-            .Elements("uses-permission")
-            .ToDictionary(e => (string)e.Attribute(XName.Get("name", "http://schemas.android.com/apk/res/android"))!, e => (string?)e.Attribute(XName.Get("maxSdkVersion", "http://schemas.android.com/apk/res/android")));
-
-        Assert.Null(permissions["android.permission.READ_MEDIA_IMAGES"]);
-        Assert.Equal("32", permissions["android.permission.READ_EXTERNAL_STORAGE"]);
     }
 
     private static PhotoCandidate Candidate(string source, int age = 0, string? fileName = null, string? folder = null) =>
@@ -449,41 +402,55 @@ public class PhotoPoolTests
         return directory?.FullName ?? throw new DirectoryNotFoundException("The repository root was not found.");
     }
 
-    private void UseGallery() => _settings.Save(_settings.Current with { UseDeviceGallery = true });
-
     private void AddContact(string name, string? photo) =>
         _contacts.Add(new SocialContact { Id = Guid.NewGuid(), DisplayName = name, PhotoUri = photo });
 
     private UserPhotoPoolService Pool() =>
-        new(_settings, _picked, _gallery, new ContactListService(_contacts), _sizes, NullLogger<UserPhotoPoolService>.Instance);
+        new(_settings, _picked, new ContactListService(_contacts), _sizes, NullLogger<UserPhotoPoolService>.Instance);
 
     private PuzzlePhotoSource PuzzleSource(double random) =>
         new([new UserPhotoPoolPuzzleProvider(Pool())], new FixedRandomProvider(random), NullLogger<PuzzlePhotoSource>.Instance);
 
     [Fact]
-    public void PoolSizeChoice_IsASegmentedRowWithShortLabelsAndTheGalleryChoiceStaysAList()
+    public void PoolSizeChoice_IsASegmentedRowWithShortLabels()
     {
-        var viewModel = SettingsViewModel(new FakePhotoPicker(), new FakeGalleryPermission());
+        var viewModel = SettingsViewModel(new FakePhotoPicker());
 
         Assert.True(viewModel.PoolSizeGroup.UsesSegmentedRow);
         Assert.Equal(["10", "20", "50", "Alle"], viewModel.PoolSizeGroup.Options.Select(o => o.ShortTitle));
         Assert.Equal(["10 Fotos", "20 Fotos", "50 Fotos", "Alle"], viewModel.PoolSizeGroup.Options.Select(o => o.Title));
-        Assert.True(viewModel.GalleryGroup.UsesVerticalList);
     }
 
-    private PhotoSettingsViewModel SettingsViewModel(FakePhotoPicker picker, FakeGalleryPermission permission)
+    private PhotoSettingsViewModel SettingsViewModel(FakePhotoPicker picker)
     {
         var folder = Path.Combine(Path.GetTempPath(), "erinnerfant-photos-" + Guid.NewGuid().ToString("N"));
         var store = new FilePickedPhotoStore(new PhotoStorageOptions(folder), new FixedTimeProvider(Now), NullLogger<FilePickedPhotoStore>.Instance);
-        return new(_settings, store, picker, permission, new FakeDialogService(), new FakeAdminSession(), NullLogger<PhotoSettingsViewModel>.Instance);
+        return new(_settings, store, picker, new FakeDialogService(), new FakeAdminSession(), NullLogger<PhotoSettingsViewModel>.Instance);
+    }
+
+    [Fact]
+    public void Manifest_DeclaresNoPhotoOrStoragePermission()
+    {
+        var permissions = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Android", "AndroidManifest.xml")).Root!
+            .Elements("uses-permission")
+            .Select(e => (string)e.Attribute(XName.Get("name", "http://schemas.android.com/apk/res/android"))!)
+            .ToList();
+
+        Assert.DoesNotContain("android.permission.READ_MEDIA_IMAGES", permissions);
+        Assert.DoesNotContain("android.permission.READ_EXTERNAL_STORAGE", permissions);
+        Assert.DoesNotContain("android.permission.READ_MEDIA_VISUAL_USER_SELECTED", permissions);
     }
 
     private sealed class FakePickedPhotoStore : IPickedPhotoStore
     {
         public List<PhotoCandidate> Photos { get; } = [];
 
+        public Exception? Failure { get; set; }
+
         public Task<IReadOnlyList<PhotoCandidate>> GetAllAsync(CancellationToken cancellationToken = default) =>
-            Task.FromResult<IReadOnlyList<PhotoCandidate>>(Photos.ToList());
+            Failure is not null
+                ? Task.FromException<IReadOnlyList<PhotoCandidate>>(Failure)
+                : Task.FromResult<IReadOnlyList<PhotoCandidate>>(Photos.ToList());
 
         public Task<PhotoImportResult> ImportAsync(IReadOnlyList<PickedPhotoFile> files, CancellationToken cancellationToken = default) =>
             throw new NotSupportedException();
@@ -492,36 +459,6 @@ public class PhotoPoolTests
         {
             Photos.Clear();
             return Task.CompletedTask;
-        }
-    }
-
-    private sealed class FakeGalleryReader : IDeviceGalleryPhotoReader
-    {
-        public List<PhotoCandidate> Photos { get; } = [];
-
-        public Exception? Failure { get; set; }
-
-        public bool HasAccess { get; set; } = true;
-
-        public Task<IReadOnlyList<PhotoCandidate>> ReadNewestAsync(int? limit, CancellationToken cancellationToken = default) =>
-            Failure is not null
-                ? Task.FromException<IReadOnlyList<PhotoCandidate>>(Failure)
-                : Task.FromResult(PhotoPoolSelector.SelectNewest(Photos, limit));
-    }
-
-    private sealed class FakeGalleryPermission : IGalleryPermissionService
-    {
-        public bool GrantOnRequest { get; init; }
-
-        public int Requests { get; private set; }
-
-        public bool HasAccess { get; private set; }
-
-        public Task<bool> RequestAccessAsync()
-        {
-            Requests++;
-            HasAccess = GrantOnRequest;
-            return Task.FromResult(HasAccess);
         }
     }
 

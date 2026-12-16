@@ -3,8 +3,8 @@ using Erinnerfant.Models.Photos;
 namespace Erinnerfant.Services.Photos;
 
 /// <summary>
-/// The central photo pool of all games and widgets (issue #34). Own photos come from the photos picked into the app
-/// and, when allowed, the device gallery: screenshots are left out, the newest come first and the caregiver settings
+/// The central photo pool of all games and widgets (issue #34). Own photos come from the photos picked into the app;
+/// screenshots are left out, the newest come first and the caregiver settings
 /// limit how many are included. Contact photos serve contact-based games regardless of their size. Bundled
 /// placeholder scenes and comic portraits fill in when too few real photos exist, and real photos always come first.
 /// </summary>

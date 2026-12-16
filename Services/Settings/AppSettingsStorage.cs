@@ -63,8 +63,6 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.PhotoPoolSize"/> (added with the photo pool of issue #34).</summary>
     public const string PhotoPoolSizeKey = "settings.photoPoolSize";
 
-    /// <summary>Key of <see cref="AppSettings.UseDeviceGallery"/> (added with the photo pool of issue #34).</summary>
-    public const string UseDeviceGalleryKey = "settings.useDeviceGallery";
 
     /// <summary>Key of <see cref="AppSettings.DailyCheckIns"/> (added with the impulses of issue #37).</summary>
     public const string DailyCheckInsKey = "settings.dailyCheckIns";
@@ -118,7 +116,6 @@ public static class AppSettingsStorage
             [CallNoteReminderChannelKey] = SettingsValueParser.ToStoredValue(settings.CallNoteReminderChannel),
             [DemoModeKey] = SettingsValueParser.ToStoredValue(settings.DemoMode),
             [PhotoPoolSizeKey] = SettingsValueParser.ToStoredValue(settings.PhotoPoolSize),
-            [UseDeviceGalleryKey] = SettingsValueParser.ToStoredValue(settings.UseDeviceGallery),
             [DailyCheckInsKey] = SettingsValueParser.ToStoredValue(settings.DailyCheckIns),
             [AppOpenGreetingKey] = SettingsValueParser.ToStoredValue(settings.AppOpenGreeting),
             [GentleHapticsKey] = SettingsValueParser.ToStoredValue(settings.GentleHaptics),
@@ -162,7 +159,6 @@ public static class AppSettingsStorage
             Read(read, CallNoteReminderChannelKey, Defaults.CallNoteReminderChannel, SettingsValueParser.TryParse, logger),
             Read(read, DemoModeKey, Defaults.DemoMode, SettingsValueParser.TryParseFlag, logger),
             Read(read, PhotoPoolSizeKey, Defaults.PhotoPoolSize, InRange(PhotoPoolSize.IsValid), logger),
-            Read(read, UseDeviceGalleryKey, Defaults.UseDeviceGallery, SettingsValueParser.TryParseFlag, logger),
             Read(read, DailyCheckInsKey, Defaults.DailyCheckIns, SettingsValueParser.TryParseFlag, logger),
             Read(read, AppOpenGreetingKey, Defaults.AppOpenGreeting, SettingsValueParser.TryParse, logger),
             Read(read, GentleHapticsKey, Defaults.GentleHaptics, SettingsValueParser.TryParseFlag, logger),

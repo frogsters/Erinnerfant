@@ -3,8 +3,7 @@ using Erinnerfant.Services.Diary;
 namespace Erinnerfant.Services.Photos;
 
 /// <summary>
-/// Reads the own photos of a period for the diary: the photos picked into the app and, with the photo permission,
-/// the device gallery.
+/// Reads the own photos of a period for the diary: the photos picked into the app.
 /// </summary>
 public interface IDiaryPhotoReader
 {

@@ -11,6 +11,6 @@ public enum PuzzlePhotoKind
     /// <summary>A contact photo of the address book; no longer used for new rounds, as these photos are too small.</summary>
     ContactPhoto = 1,
 
-    /// <summary>A photo of the diary or the gallery.</summary>
+    /// <summary>A photo of the diary.</summary>
     DiaryPhoto = 2
 }

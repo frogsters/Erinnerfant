@@ -49,6 +49,14 @@
 		<intent>
 			<action android:name="android.speech.RecognitionService" />
 		</intent>
+		<!-- Browser and Custom Tabs for the privacy policy link (issue #102). -->
+		<intent>
+			<action android:name="android.intent.action.VIEW" />
+			<data android:scheme="https" />
+		</intent>
+		<intent>
+			<action android:name="android.support.customtabs.action.CustomTabsService" />
+		</intent>
 		<intent>
 			<action android:name="android.intent.action.VIEW" />
 			<data android:scheme="geo" />

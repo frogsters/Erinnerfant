@@ -23,6 +23,8 @@ using Erinnerfant.Services.Gamification;
 using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Home.Maui;
 using Erinnerfant.Services.Kiosk;
+using Erinnerfant.Services.Links;
+using Erinnerfant.Services.Links.Maui;
 using Erinnerfant.Services.Lists;
 using Erinnerfant.Services.Matching;
 using Erinnerfant.Services.Metrics;
@@ -174,6 +176,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IExternalAppPolicy, KioskExternalAppPolicy>();
         builder.Services.AddSingleton(Map.Default);
         builder.Services.AddSingleton<IMapLauncher, MauiMapLauncher>();
+        builder.Services.AddSingleton(Browser.Default);
+        builder.Services.AddSingleton<IWebLinkLauncher, MauiWebLinkLauncher>();
 
         // The start page weather sends only a coarse position to Open-Meteo, which needs no API key (issue #29).
         builder.Services.AddSingleton(new WeatherOptions());

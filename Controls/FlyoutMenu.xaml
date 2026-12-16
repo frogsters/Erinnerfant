@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Controls.FlyoutMenu"
              x:DataType="vm:FlyoutViewModel">
 
-    <Grid RowDefinitions="Auto,*,Auto"
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
           BackgroundColor="{DynamicResource Surface}">
 
         <VerticalStackLayout Grid.Row="0"
@@ -67,8 +68,27 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- Calm caregiver entry, separated from the daily functions. -->
+        <!-- Privacy policy for everyone (issue #102), as calm as the caregiver entry below it. -->
         <Border Grid.Row="2"
+                Style="{StaticResource NavItemBorder}"
+                Margin="16,8,16,0"
+                SemanticProperties.Description="{x:Static strings:AppResources.NavPrivacyPolicyDescription}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding OpenPrivacyPolicyCommand}" />
+            </Border.GestureRecognizers>
+            <Grid ColumnDefinitions="48,*" ColumnSpacing="12">
+                <Label Style="{StaticResource IconLabel}"
+                       TextColor="{DynamicResource TextSecondary}"
+                       Text="{x:Static res:Icons.Security}" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource SecondaryLabel}"
+                       VerticalOptions="Center"
+                       Text="{x:Static strings:AppResources.NavPrivacyPolicy}" />
+            </Grid>
+        </Border>
+
+        <!-- Calm caregiver entry, separated from the daily functions. -->
+        <Border Grid.Row="3"
                 Style="{StaticResource NavItemBorder}"
                 Margin="16,8,16,24"
                 SemanticProperties.Description="{Binding AccessTitle}">

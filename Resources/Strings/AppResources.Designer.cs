@@ -1424,6 +1424,33 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Datenschutzerklärung.
+        /// </summary>
+        public static string NavPrivacyPolicy {
+            get {
+                return ResourceManager.GetString("NavPrivacyPolicy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Datenschutzerklärung im Browser öffnen.
+        /// </summary>
+        public static string NavPrivacyPolicyDescription {
+            get {
+                return ResourceManager.GetString("NavPrivacyPolicyDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Datenschutzerklärung konnte nicht geöffnet werden. Du findest sie unter {0}.
+        /// </summary>
+        public static string PrivacyPolicyOpenFailed {
+            get {
+                return ResourceManager.GetString("PrivacyPolicyOpenFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Sicherheit &amp; PIN.
         /// </summary>
         public static string SecurityTitle {

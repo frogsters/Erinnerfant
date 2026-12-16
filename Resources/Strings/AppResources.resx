@@ -497,6 +497,15 @@
   <data name="NavCaregiverModeActive" xml:space="preserve">
     <value>Betreuer-Modus aktiv</value>
   </data>
+  <data name="NavPrivacyPolicy" xml:space="preserve">
+    <value>Datenschutzerklärung</value>
+  </data>
+  <data name="NavPrivacyPolicyDescription" xml:space="preserve">
+    <value>Datenschutzerklärung im Browser öffnen</value>
+  </data>
+  <data name="PrivacyPolicyOpenFailed" xml:space="preserve">
+    <value>Die Datenschutzerklärung konnte nicht geöffnet werden. Du findest sie unter {0}</value>
+  </data>
   <data name="SecurityTitle" xml:space="preserve">
     <value>Sicherheit &amp; PIN</value>
   </data>

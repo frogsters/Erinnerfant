@@ -6,6 +6,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Home;
+using Erinnerfant.Services.Links;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
@@ -13,13 +14,15 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model of the flyout menu: the enabled daily functions for everyone, the admin pages only while
-/// the admin tier is unlocked, and the caregiver access at the bottom.
+/// the admin tier is unlocked, and the privacy policy and the caregiver access at the bottom.
 /// </summary>
 public partial class FlyoutViewModel : ObservableObject
 {
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
+    private readonly IWebLinkLauncher _webLinks;
+    private readonly IDialogService _dialogs;
     private readonly ILogger<FlyoutViewModel> _logger;
     private readonly IReadOnlyList<NavigationItemViewModel> _userItems;
     private readonly IReadOnlyList<NavigationItemViewModel> _adminItems;
@@ -37,11 +40,15 @@ public partial class FlyoutViewModel : ObservableObject
         IFeatureFlagService features,
         INavigationService navigation,
         IHomeNavigationService home,
+        IWebLinkLauncher webLinks,
+        IDialogService dialogs,
         ILogger<FlyoutViewModel> logger)
     {
         _adminSession = adminSession;
         _features = features;
         _navigation = navigation;
+        _webLinks = webLinks;
+        _dialogs = dialogs;
         _logger = logger;
 
         _userItems = new[]
@@ -107,6 +114,26 @@ public partial class FlyoutViewModel : ObservableObject
         catch (Exception ex)
         {
             _logger.LogError(ex, "Switching the caregiver mode failed");
+        }
+    }
+
+    /// <summary>Opens the public privacy policy; if no browser opens it, tells where to find it.</summary>
+    [RelayCommand]
+    private async Task OpenPrivacyPolicyAsync()
+    {
+        try
+        {
+            if (!await _webLinks.OpenAsync(AppLinks.PrivacyPolicy))
+            {
+                await _dialogs.AlertAsync(
+                    AppResources.NavPrivacyPolicy,
+                    string.Format(AppResources.Culture, AppResources.PrivacyPolicyOpenFailed, AppLinks.PrivacyPolicy),
+                    AppResources.CommonClose);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Showing the privacy policy failed");
         }
     }
 

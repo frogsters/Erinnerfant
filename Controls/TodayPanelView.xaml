@@ -16,7 +16,8 @@
     -->
     <Grid Style="{StaticResource TodayPanel}"
           RowDefinitions="Auto,Auto"
-          IsVisible="{Binding IsAvailable}">
+          IsVisible="{Binding IsAvailable}"
+          BackgroundColor="{Binding BackgroundColor}">
         <Label Style="{StaticResource TodaySummaryLabel}"
                Text="{Binding SummaryText}" />
         <Grid x:Name="Actions"

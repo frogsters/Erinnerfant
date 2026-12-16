@@ -7,6 +7,9 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Controls.ListWidgetTile"
              x:DataType="vm:DashboardListWidgetViewModel">
+    <ContentView.Resources>
+        <controls:StringListConverter x:Key="ListToString" />
+    </ContentView.Resources>
 
     <!--
         Open list widget of the start page (issue #11), used by the list and the grid layout: type and name, the first
@@ -43,16 +46,7 @@
                                                     IsVisible="{Binding HasMenu}"
                                                     Description="{Binding MoreActionsDescription}" />
                     </Grid>
-                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding PreviewItems}"
-                                         IsVisible="{Binding HasPreview}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="x:String">
-                                <Label Text="{Binding .}"
-                                       MaxLines="1"
-                                       LineBreakMode="TailTruncation" />
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
+                    <Label Text="{Binding PreviewItems, Converter={StaticResource ListToString}}" />
                     <Label Style="{StaticResource CardDetailLabel}"
                            Text="{Binding RemainingText}"
                            IsVisible="{Binding HasRemaining}" />

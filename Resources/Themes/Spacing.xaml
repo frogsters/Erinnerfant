@@ -39,6 +39,6 @@
     <Thickness x:Key="DashboardContentPadding">16,0,16,24</Thickness>
 
     <!-- Task bar in the landscape color (issue #87): no gap above, so it continues the landscape or the strip above it; the gap beneath to the Today panel stays. -->
-    <Thickness x:Key="DashboardTaskBarSceneMargin">0,1,0,8</Thickness>
+    <Thickness x:Key="DashboardTaskBarSceneMargin">0,1,0,0</Thickness>
 
 </ResourceDictionary>

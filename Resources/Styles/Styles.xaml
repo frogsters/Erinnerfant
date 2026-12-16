@@ -13,7 +13,6 @@
         (Resources/Themes/Spacing) are looked up with DynamicResource, so theme, contrast and text size changes
         apply live and settings pages can override the sizes for their own subtree.
     -->
-
     <!-- Touch targets and shapes (not user-scalable, so targets never shrink below 48) -->
     <x:Double x:Key="ButtonMinHeight">56</x:Double>
     <!-- Diary (issue #55): the large icon in front of each entry and the height of a frameless photo tile. -->
@@ -198,7 +197,7 @@
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
         <Setter Property="Padding" Value="{DynamicResource ButtonPadding}" />
-        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="CornerRadius" Value="8" />
         <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
@@ -267,7 +266,6 @@
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSubheadline}" />
         <Setter Property="MinimumHeightRequest" Value="{StaticResource EmergencyButtonMinHeight}" />
         <Setter Property="Padding" Value="20,12" />
-        <Setter Property="CornerRadius" Value="20" />
         <Setter Property="VisualStateManager.VisualStateGroups">
             <VisualStateGroupList>
                 <VisualStateGroup x:Name="CommonStates">
@@ -502,7 +500,7 @@
     <!-- Full-width strip of the start page without card frame, corners or outer margins (issue #60). -->
     <Style x:Key="TodayPanel" TargetType="Grid">
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
-        <Setter Property="Padding" Value="20,12" />
+        <Setter Property="Padding" Value="20,4" />
         <Setter Property="RowSpacing" Value="{DynamicResource SpacingS}" />
         <Setter Property="MinimumHeightRequest" Value="{DynamicResource TodayPanelMinHeight}" />
         <Setter Property="IsClippedToBounds" Value="True" />

@@ -14,7 +14,7 @@ namespace Erinnerfant.ViewModels;
 public sealed partial class DashboardListWidgetViewModel : ActionMenuItemViewModel
 {
     /// <summary>Most open entries previewed on the widget.</summary>
-    public const int MaxPreviewItems = 2;
+    public const int MaxPreviewItems = 3;
 
     /// <summary>Longest preview line before it is shortened with an ellipsis.</summary>
     public const int MaxPreviewLength = 28;

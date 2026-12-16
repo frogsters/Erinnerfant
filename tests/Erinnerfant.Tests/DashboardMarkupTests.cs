@@ -89,7 +89,7 @@ public class DashboardMarkupTests
     }
 
     [Fact]
-    public void TodayPanelStyle_HasAMinimumHeightAndNoCardFrame()
+    public void TodayPanelStyle_SizesToItsContentAndHasNoCardFrame()
     {
         var styles = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Descendants().ToList();
         var key = XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Key";
@@ -97,7 +97,8 @@ public class DashboardMarkupTests
         var summary = Assert.Single(styles, e => e.Name.LocalName == "Style" && (string?)e.Attribute(key) == "TodaySummaryLabel");
         string? Setter(XElement style, string name) => style.Elements().Where(e => (string?)e.Attribute("Property") == name).Select(e => (string?)e.Attribute("Value")).SingleOrDefault();
 
-        Assert.Equal("{DynamicResource TodayPanelMinHeight}", Setter(panel, "MinimumHeightRequest"));
+        // The panel ends shortly after its buttons instead of keeping a fixed minimum height (issue #103).
+        Assert.Null(Setter(panel, "MinimumHeightRequest"));
         Assert.Null(Setter(panel, "HeightRequest"));
         Assert.Equal("True", Setter(panel, "IsClippedToBounds"));
         Assert.Equal("{DynamicResource Surface}", Setter(panel, "BackgroundColor"));

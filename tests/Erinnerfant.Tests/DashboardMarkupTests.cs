@@ -81,7 +81,11 @@ public class DashboardMarkupTests
         Assert.DoesNotContain(bindings, v => v.Contains("Date", StringComparison.Ordinal) || v.Contains("Headline", StringComparison.Ordinal) || v.Contains("Yesterday", StringComparison.Ordinal));
         Assert.DoesNotContain(elements, e => e.Name.LocalName is "SwipeGestureRecognizer" or "PanGestureRecognizer");
         Assert.All(elements.Where(e => e.Attribute("Text") is not null), e => Assert.StartsWith("{", (string?)e.Attribute("Text"), StringComparison.Ordinal));
-        Assert.DoesNotContain(elements, e => e.Attributes().Any(a => a.Name.LocalName is "TextColor" or "BackgroundColor" or "FontSize" or "HeightRequest" or "Margin"));
+        Assert.DoesNotContain(elements, e => e.Attributes().Any(a => a.Name.LocalName is "TextColor" or "FontSize" or "HeightRequest" or "Margin"));
+
+        // The panel lies on the landscape ground and stays transparent (issue #103); no binding may set its background.
+        var backgrounds = elements.Select(e => (string?)e.Attribute("BackgroundColor")).Where(v => v is not null).ToList();
+        Assert.All(backgrounds, v => Assert.Equal("Transparent", v));
     }
 
     [Fact]

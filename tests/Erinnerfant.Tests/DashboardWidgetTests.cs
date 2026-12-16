@@ -246,14 +246,14 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     [Fact]
-    public void ListWidget_PreviewsTwoOpenEntriesWithEllipsisAndTheRemainingCount()
+    public void ListWidget_PreviewsThreeOpenEntriesWithEllipsisAndTheRemainingCount()
     {
         var details = Details("Urlaub", ListType.Packing, Enumerable.Range(1, 20).Select(i => ($"Teil {i}", i == 1)).ToArray());
 
         var widget = new DashboardListWidgetViewModel(details, _ => Task.CompletedTask, _ => Task.CompletedTask, new WidgetActionMenuViewModel());
 
-        Assert.Equal(["Teil 2", "Teil 3…"], widget.PreviewItems);
-        Assert.Equal("+ 17 weitere offen", widget.RemainingText);
+        Assert.Equal(["Teil 2", "Teil 3", "Teil 4…"], widget.PreviewItems);
+        Assert.Equal("+ 16 weitere offen", widget.RemainingText);
         Assert.Equal("Packen · 19 offen", widget.SummaryText);
         Assert.Equal(19, widget.OpenCount);
     }
@@ -399,7 +399,8 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
 
         var section = CreateLists(new FakeDashboardWidgetSettingsService());
         await section.LoadCommand.ExecuteAsync(null);
-        Assert.Equal("+ 1 weitere offen", section.Lists[0].RemainingText);
+        Assert.Equal(["Milch", "Brot", "Eier"], section.Lists[0].PreviewItems);
+        Assert.False(section.Lists[0].HasRemaining);
 
         await section.Lists[0].OpenCommand.ExecuteAsync(null);
         Assert.True(section.IsOverlayOpen);
@@ -467,7 +468,8 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         Assert.Equal(["Pass", "Ladekabel", "Sonnenbrille"], section.OverlayItems.Select(i => i.Text));
         Assert.Contains((await _listService.GetListAsync(list.Id))!.Items, i => i.Text == "Sonnenbrille");
         Assert.Equal(3, section.Lists[0].OpenCount);
-        Assert.Equal("+ 1 weitere offen", section.Lists[0].RemainingText);
+        Assert.Equal(["Pass", "Ladekabel", "Sonnenbrille"], section.Lists[0].PreviewItems);
+        Assert.False(section.Lists[0].HasRemaining);
     }
 
     [Theory]
@@ -715,7 +717,8 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     {
         var bindings = Load("Controls/ListWidgetTile.xaml").Descendants().SelectMany(e => e.Attributes()).Select(a => a.Value).ToList();
 
-        Assert.Contains("{Binding PreviewItems}", bindings);
+        // The tile shows the preview as one comma-separated label (StringListConverter, Martin's commit b83245f).
+        Assert.Contains("{Binding PreviewItems, Converter={StaticResource ListToString}}", bindings);
         Assert.Contains("{Binding RemainingText}", bindings);
         Assert.Contains("{Binding SummaryText}", bindings);
         Assert.Contains("{Binding OpenCommand}", bindings);

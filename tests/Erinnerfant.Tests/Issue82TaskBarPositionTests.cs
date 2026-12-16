@@ -5,8 +5,9 @@ using Erinnerfant.Services.Dashboard;
 namespace Erinnerfant.Tests;
 
 /// <summary>
-/// The task bar stands directly beneath the header and before the Today panel (issue #82), with a small gap that belongs to the
-/// bar, so it disappears with it; the first visible section still leaves out its line.
+/// The Today panel stands directly beneath the header and before the task bar, with a small gap that belongs to the
+/// bar, so it disappears with it; the first visible section still leaves out its line. Martin's UI commit b83245f moved the
+/// Today panel above the task bar, changing the order of issue #82.
 /// </summary>
 public sealed class Issue82TaskBarPositionTests
 {
@@ -18,7 +19,7 @@ public sealed class Issue82TaskBarPositionTests
         elements.FindIndex(e => (string?)e.Attribute(X + "Name") == name);
 
     [Fact]
-    public void Order_IsHeaderHelpStripTaskBarTodayPanelThenTheSections()
+    public void Order_IsHeaderHelpStripTodayPanelTaskBarThenTheSections()
     {
         var elements = Page();
         var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
@@ -28,7 +29,7 @@ public sealed class Issue82TaskBarPositionTests
         var sections = IndexOf(elements, "DashboardSections");
 
         Assert.True(help < scroll, "The help strip stays above the scrolling content.");
-        Assert.True(scroll < taskBar && taskBar < panel && panel < sections);
+        Assert.True(scroll < panel && panel < taskBar && taskBar < sections);
     }
 
     [Fact]
@@ -36,7 +37,7 @@ public sealed class Issue82TaskBarPositionTests
     {
         var elements = Page();
         var bar = elements[IndexOf(elements, "TaskBar")];
-        var next = bar.ElementsAfterSelf().First();
+        var next = bar.ElementsBeforeSelf().Last();
 
         Assert.Equal("TodayPanelView", next.Name.LocalName);
         Assert.Same(bar.Parent, next.Parent);
@@ -50,12 +51,12 @@ public sealed class Issue82TaskBarPositionTests
         var panel = elements.First(e => e.Name.LocalName == "TodayPanelView");
 
         Assert.Equal("{Binding TaskBar.IsVisible}", (string?)bar.Attribute("IsVisible"));
-        Assert.Equal("{DynamicResource DashboardTaskBarSceneMargin}", (string?)bar.Attribute("Margin"));
+        Assert.Equal("0,1,0,0", (string?)bar.Attribute("Margin"));
         Assert.Null(panel.Attribute("Margin"));
 
         var margin = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "Themes", "Spacing.xaml"))
             .Descendants().Single(e => (string?)e.Attribute(X + "Key") == "DashboardTaskBarSceneMargin").Value;
-        Assert.Equal("0,0,0,8", margin.Trim());
+        Assert.Equal("0,1,0,0", margin.Trim());
     }
 
     [Fact]

@@ -105,14 +105,15 @@ public class Issue80StartPageLayoutTests
     }
 
     [Fact]
-    public void ContentBeneathTheTaskBar_HasNoTopPaddingAndTheFirstLineFollowsClosely()
+    public void ContentBeneathTheTaskBar_UsesAFixedPaddingOf16()
     {
+        // Martin's UI commit b83245f replaced the scalable DashboardContentPadding with a fixed padding of 16.
         var content = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views/MainPage.xaml")).Descendants()
-            .Single(e => (string?)e.Attribute("Padding") == "{DynamicResource DashboardContentPadding}");
+            .Single(e => e.Name.LocalName == "VerticalStackLayout" && (string?)e.Attribute("Style") == "{StaticResource PageLayout}");
         var spacing = ThemeSizeResources.Spacing();
 
-        Assert.Equal("{StaticResource PageLayout}", (string?)content.Attribute("Style"));
-        Assert.Equal(0, spacing["DashboardContentPadding"][1]);
+        Assert.Equal("16", (string?)content.Attribute("Padding"));
+        Assert.Equal("TaskBar", (string?)content.ElementsBeforeSelf().Last().Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")));
         Assert.True(spacing["DashboardSectionDividerMargin"][1] < 16);
     }
 }

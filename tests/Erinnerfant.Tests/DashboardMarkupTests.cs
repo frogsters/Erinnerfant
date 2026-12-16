@@ -10,7 +10,7 @@ public class DashboardMarkupTests
     private const string MainPage = "Views/MainPage.xaml";
 
     [Fact]
-    public void StartPage_ShowsTheTaskBarThenTheTodayPanelAtTheTopOfTheContentBeforeTheOtherWidgets()
+    public void StartPage_ShowsTheTodayPanelThenTheTaskBarAtTheTopOfTheContentBeforeTheOtherWidgets()
     {
         var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
         var help = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding EmergencyHelp.RequestHelpCommand}");
@@ -19,7 +19,7 @@ public class DashboardMarkupTests
         var tasks = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "TaskBar");
         var contacts = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "ContactsSection");
 
-        Assert.True(help >= 0 && help < scroll && scroll < tasks && tasks < panel && panel < contacts);
+        Assert.True(help >= 0 && help < scroll && scroll < panel && panel < tasks && tasks < contacts);
     }
 
     [Fact]

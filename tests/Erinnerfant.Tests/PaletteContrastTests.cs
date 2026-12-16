@@ -28,7 +28,8 @@ public class PaletteContrastTests
     {
         var colors = PaletteXaml.LoadColors(palette);
 
-        Assert.Equal(ThemePalette.Keys.Order(), colors.Keys.Order());
+        // EmergencyText was added to every palette by Martin's UI commit dfa4748 for the emergency countdown and confirmation.
+        Assert.Equal(ThemePalette.Keys.Append("EmergencyText").Order(), colors.Keys.Order());
     }
 
     [Theory]

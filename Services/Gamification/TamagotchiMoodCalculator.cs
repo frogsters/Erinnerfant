@@ -5,6 +5,8 @@ namespace Erinnerfant.Services.Gamification;
 /// the fulfillment. The elephant is happy from <see cref="TamagotchiOptions.HappyThreshold"/> or with enough fully fed
 /// activities, grumpy below <see cref="TamagotchiOptions.SadThreshold"/> and sad in between. Since issue #91 the elephant
 /// is only happy with enough conversations: the calls activity must reach <see cref="TamagotchiOptions.HappyCallsFill"/>.
+/// Since issue #111 old open tasks cap the mood: from <see cref="TamagotchiOptions.OldOpenTasksForMoodCap"/> of them a
+/// cheerful elephant (happy or overjoyed) becomes sad, while sad and angry stay as the activities decided.
 /// </summary>
 public static class TamagotchiMoodCalculator
 {
@@ -13,11 +15,13 @@ public static class TamagotchiMoodCalculator
     /// <param name="availableCategories">The activities that count; the others neither feed nor starve the elephant.</param>
     /// <param name="options">Targets and thresholds.</param>
     /// <param name="allowGrumpyMood">Whether the elephant may become grumpy; otherwise its lowest mood is sad.</param>
+    /// <param name="oldOpenTaskCount">The visible tasks still open and older than the window (issue #111).</param>
     public static TamagotchiStatus Calculate(
         TamagotchiActivity activity,
         IReadOnlySet<TamagotchiCategory> availableCategories,
         TamagotchiOptions options,
-        bool allowGrumpyMood)
+        bool allowGrumpyMood,
+        int oldOpenTaskCount = 0)
     {
         ArgumentNullException.ThrowIfNull(activity);
         ArgumentNullException.ThrowIfNull(availableCategories);
@@ -36,6 +40,11 @@ public static class TamagotchiMoodCalculator
         var mood = IsOverjoyed(ratio, fed, available.Count, calls, options)
             ? TamagotchiMood.Overjoyed
             : ResolveMood(ratio, fed, options, allowGrumpyMood, callsGateOpen);
+        if (oldOpenTaskCount >= options.OldOpenTasksForMoodCap && mood.IsCheerful())
+        {
+            mood = TamagotchiMood.Sad;
+        }
+
         return new TamagotchiStatus(mood, ratio, activity, categories, options.Window);
     }
 

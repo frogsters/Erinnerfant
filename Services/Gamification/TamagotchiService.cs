@@ -1,6 +1,7 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Models.Quiz;
+using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Features;
@@ -26,6 +27,7 @@ public sealed class TamagotchiService : ITamagotchiService
     private readonly TamagotchiOptions _options;
     private readonly ILogger<TamagotchiService> _logger;
     private readonly IDemoModeService? _demo;
+    private readonly ICardService? _cards;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="TamagotchiService"/> class.
@@ -38,6 +40,7 @@ public sealed class TamagotchiService : ITamagotchiService
     /// <param name="options">The real window and targets.</param>
     /// <param name="logger">The logger.</param>
     /// <param name="demo">The demo mode, which switches to <see cref="TamagotchiOptions.DemoMode"/> (issue #33).</param>
+    /// <param name="cards">The task cards, whose old open ones cap the mood (issue #111); without them no task caps it.</param>
     public TamagotchiService(
         IDataPoolService dataPool,
         IScoreRepository scores,
@@ -46,8 +49,10 @@ public sealed class TamagotchiService : ITamagotchiService
         TimeProvider timeProvider,
         TamagotchiOptions options,
         ILogger<TamagotchiService> logger,
-        IDemoModeService? demo = null)
+        IDemoModeService? demo = null,
+        ICardService? cards = null)
     {
+        _cards = cards;
         _demo = demo;
         _dataPool = dataPool;
         _scores = scores;
@@ -104,7 +109,35 @@ public sealed class TamagotchiService : ITamagotchiService
             DiaryCount: entries.Count(IsDocumentedDiaryEntry),
             GameMinutes: await GetGameMinutesAsync(windowStartUtc, nowUtc, available).ConfigureAwait(false));
 
-        return TamagotchiMoodCalculator.Calculate(activity, available, options, settings.TamagotchiAllowGrumpyMood);
+        var oldOpenTasks = await CountOldOpenTasksAsync(windowStartUtc, nowUtc).ConfigureAwait(false);
+        return TamagotchiMoodCalculator.Calculate(activity, available, options, settings.TamagotchiAllowGrumpyMood, oldOpenTasks);
+    }
+
+    /// <summary>
+    /// Counts the tasks that are still open on the tasks page and were first published before the window (issue #111).
+    /// Completed, dismissed and still parked tasks are not visible and do not count; a parked task that returned counts.
+    /// </summary>
+    private async Task<int> CountOldOpenTasksAsync(DateTime windowStartUtc, DateTime nowUtc)
+    {
+        if (_cards is null)
+        {
+            return 0;
+        }
+
+        try
+        {
+            var visible = await _cards.GetVisibleCardsAsync().ConfigureAwait(false);
+            return visible.Count(c => c.CreatedAtUtc < windowStartUtc && c.IsVisibleAt(nowUtc));
+        }
+        catch (OperationCanceledException)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Reading the open tasks failed; old tasks do not cap the elephant's mood");
+            return 0;
+        }
     }
 
     private HashSet<TamagotchiCategory> GetEnabledCategories()

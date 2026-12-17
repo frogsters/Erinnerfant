@@ -36,6 +36,12 @@ public sealed record TamagotchiOptions
     /// </summary>
     public double HappyCallsFill { get; init; } = 0.5;
 
+    /// <summary>
+    /// Gets the number of old open tasks from which the elephant is at most sad (issue #111): visible tasks that are
+    /// still open and older than <see cref="Window"/>. Fewer old open tasks do not change the mood.
+    /// </summary>
+    public int OldOpenTasksForMoodCap { get; init; } = 3;
+
     /// <summary>Gets the share of fulfillment below which the elephant becomes grumpy.</summary>
     public double SadThreshold { get; init; } = 0.25;
 

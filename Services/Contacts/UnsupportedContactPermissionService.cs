@@ -7,4 +7,7 @@ public sealed class UnsupportedContactPermissionService : IContactPermissionServ
 {
     /// <inheritdoc />
     public Task<bool> RequestAccessAsync() => Task.FromResult(false);
+
+    /// <inheritdoc />
+    public Task<bool> RequestWriteAccessAsync() => Task.FromResult(false);
 }

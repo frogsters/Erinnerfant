@@ -34,6 +34,7 @@ using Erinnerfant.Services.Navigation.Maui;
 using Erinnerfant.Services.Network;
 using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Notifications;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Photos;
 using Erinnerfant.Services.Photos.Maui;
 using Erinnerfant.Services.Places;
@@ -202,11 +203,14 @@ public static class MauiProgram
 #if ANDROID
         builder.Services.AddSingleton<IDeviceContactReader, Platforms.Android.Services.Contacts.AndroidDeviceContactReader>();
         builder.Services.AddSingleton<IContactPermissionService, Platforms.Android.Services.Contacts.AndroidContactPermissionService>();
+        builder.Services.AddSingleton<IDeviceContactWriter, Platforms.Android.Services.Phone.AndroidDeviceContactWriter>();
 #else
         // The address book integration is only built for Android so far.
         builder.Services.AddSingleton<IDeviceContactReader, UnsupportedDeviceContactReader>();
         builder.Services.AddSingleton<IContactPermissionService, UnsupportedContactPermissionService>();
+        builder.Services.AddSingleton<IDeviceContactWriter, UnsupportedDeviceContactWriter>();
 #endif
+        builder.Services.AddSingleton<IPhonebookService, PhonebookService>();
         builder.Services.AddSingleton<IContactCallTracker, ContactCallTracker>();
         builder.Services.AddSingleton<IContactReminderService, ContactReminderService>();
         builder.Services.AddSingleton<IContactCacheService, ContactCacheService>();

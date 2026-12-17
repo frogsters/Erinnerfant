@@ -24,6 +24,7 @@
     <Compile Include="..\..\Services\Diary\*.cs" Link="Linked\Services\Diary\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Emergency\*.cs" Link="Linked\Services\Emergency\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Lists\*.cs" Link="Linked\Services\Lists\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\News\*.cs" Link="Linked\Services\News\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Places\*.cs" Link="Linked\Services\Places\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Proactive\*.cs" Link="Linked\Services\Proactive\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Quiz\*.cs" Link="Linked\Services\Quiz\%(Filename)%(Extension)" />

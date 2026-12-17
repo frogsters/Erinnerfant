@@ -123,39 +123,8 @@
         </ScrollView>
 
         <!-- The action sheet of a tapped pin, as on the start page (issues #64, #77). -->
-        <Grid x:Name="ActionMenuOverlay"
-              Grid.RowSpan="2"
-              IsVisible="{Binding Menus.IsOpen}"
-              BackgroundColor="{StaticResource OverlayScrim}">
-            <Grid.GestureRecognizers>
-                <TapGestureRecognizer Command="{Binding Menus.CloseCommand}" />
-            </Grid.GestureRecognizers>
-            <Border Style="{StaticResource ActionMenuSheetBorder}"
-                    SemanticProperties.Description="{Binding Menus.Title}">
-                <Border.GestureRecognizers>
-                    <TapGestureRecognizer />
-                </Border.GestureRecognizers>
-                <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
-                    <VerticalStackLayout>
-                        <Label Style="{StaticResource SubheadlineLabel}"
-                               SemanticProperties.HeadingLevel="Level2"
-                               Text="{Binding Menus.Title}"
-                               MaxLines="2"
-                               LineBreakMode="TailTruncation" />
-                        <Label Style="{StaticResource CardDetailLabel}"
-                               Text="{Binding Menus.Subtitle}"
-                               IsVisible="{Binding Menus.HasSubtitle}"
-                               MaxLines="2"
-                               LineBreakMode="TailTruncation" />
-                    </VerticalStackLayout>
-                    <VerticalStackLayout Spacing="{DynamicResource SpacingSM}"
-                                         BindableLayout.ItemsSource="{Binding Menus.Actions}"
-                                         BindableLayout.ItemTemplate="{StaticResource ActionMenuItemTemplate}" />
-                    <Button Text="{x:Static strings:AppResources.DashboardActionMenuClose}"
-                            Command="{Binding Menus.CloseCommand}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.DashboardActionMenuCloseDescription}" />
-                </VerticalStackLayout>
-            </Border>
-        </Grid>
+        <controls:ActionMenuSheetView x:Name="ActionMenuOverlay"
+                                      Grid.RowSpan="2"
+                                      BindingContext="{Binding Menus}" />
     </Grid>
 </ContentPage>

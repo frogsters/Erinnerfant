@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Controls.ActionMenuSheetView"
+             x:DataType="vm:WidgetActionMenuViewModel"
+             IsVisible="{Binding IsOpen}">
+
+    <!--
+        The shared action sheet (issues #64, #77, #107) for pages beside the start page, bound to their
+        WidgetActionMenuViewModel: a dimmed backdrop, the item's name as title, one large button per action and a close
+        button whose caption the page chooses. A tap on the backdrop closes it too.
+    -->
+    <ContentView.Content>
+        <Grid BackgroundColor="{StaticResource OverlayScrim}">
+            <Grid.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding CloseCommand}" />
+            </Grid.GestureRecognizers>
+            <Border Style="{StaticResource ActionMenuSheetBorder}"
+                    SemanticProperties.Description="{Binding Title}">
+                <Border.GestureRecognizers>
+                    <!-- Taps on the sheet itself never close it. -->
+                    <TapGestureRecognizer />
+                </Border.GestureRecognizers>
+                <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+                    <VerticalStackLayout>
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{Binding Title}"
+                               MaxLines="2"
+                               LineBreakMode="TailTruncation" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding Subtitle}"
+                               IsVisible="{Binding HasSubtitle}"
+                               MaxLines="2"
+                               LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingSM}"
+                                         BindableLayout.ItemsSource="{Binding Actions}"
+                                         BindableLayout.ItemTemplate="{StaticResource ActionMenuItemTemplate}" />
+                    <Button x:Name="CloseButton"
+                            Text="{x:Static strings:AppResources.DashboardActionMenuClose}"
+                            Command="{Binding CloseCommand}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.DashboardActionMenuCloseDescription}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ContentView.Content>
+</ContentView>

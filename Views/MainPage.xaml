@@ -82,12 +82,11 @@
 
     <!--
         Start page of issue #29: the header in the app color continues the title bar edge to edge, the help strip sits
-        flush beneath it and both stay at the top while the content below scrolls.
+        flush beneath it and both stay at the top while the content beneath them scrolls. All children share one grid cell
+        and are drawn in their order.
     -->
-    <Grid RowDefinitions="Auto,*"
-          SafeAreaEdges="All">
-        <controls:AmbientBackgroundView Grid.RowSpan="2"
-                                        IsVisible="{Binding Appearance.ShowDecorations}"
+    <Grid SafeAreaEdges="All">
+        <controls:AmbientBackgroundView IsVisible="{Binding Appearance.ShowDecorations}"
                                         TopColor="{DynamicResource DashboardAmbientTop}"
                                         MiddleColor="{DynamicResource DashboardAmbientMiddle}"
                                         BottomColor="{DynamicResource DashboardAmbientBottom}"
@@ -96,234 +95,15 @@
                                         WaveWarmColor="{DynamicResource DashboardWaveWarm}"
                                         WaveOpacity="{DynamicResource DashboardWaveOpacity}" />
 
-        <VerticalStackLayout x:Name="StickyTop"
-                             Spacing="0">
-            <!-- Clock, date and weather; collapses to a slim bar while scrolling or above the hints. -->
-            <Grid x:Name="HeaderPanel"
-                  BackgroundColor="{DynamicResource DashboardHeader}"
-                  Padding="20,4,20,16"
-                  IsClippedToBounds="True"
-                  SemanticProperties.Description="{Binding Header.AccessibleText}">
-                <Grid x:Name="ExpandedHeader"
-                      ColumnDefinitions="*,Auto"
-                      ColumnSpacing="{DynamicResource SpacingM}"
-                      VerticalOptions="Start">
-                    <!-- Sky and landscape of the elephant (issue #31), filling the header beyond its padding. -->
-                    <controls:TamagotchiHeaderBackdropView Grid.ColumnSpan="2"
-                                                           Margin="-20,-4,-20,-16"
-                                                           IsVisible="{Binding Tamagotchi.ShowScene}"
-                                                           Scene="{Binding Tamagotchi.Scene}"
-                                                           Mood="{Binding Tamagotchi.Mood}"
-                                                           SkyTopColor="{DynamicResource DashboardSkyTop}"
-                                                           SkyBottomColor="{DynamicResource DashboardSkyBottom}"
-                                                           MeadowColor="{DynamicResource DashboardMeadow}"
-                                                           MeadowShadeColor="{DynamicResource DashboardMeadowShade}"
-                                                           DesertColor="{DynamicResource DashboardDesert}"
-                                                           DesertShadeColor="{DynamicResource DashboardDesertShade}" />
-                    <Grid VerticalOptions="Start">
-                        <VerticalStackLayout VerticalOptions="Start">
-                            <HorizontalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label x:Name="DashboardClock"
-                                   Style="{StaticResource DashboardClockLabel}"
-                                   Text="{Binding Header.TimeText}">
-                                <!-- A tap on the time opens the own clock with the alarms (issue #106). -->
-                                <Label.GestureRecognizers>
-                                    <TapGestureRecognizer Command="{Binding OpenClockCommand}" />
-                                </Label.GestureRecognizers>
-                            </Label>
-                            <!-- With the elephant the weather moves beside the clock. -->
-                            <HorizontalStackLayout Spacing="{DynamicResource SpacingXS}"
-                                                   VerticalOptions="Center"
-                                                   IsVisible="{Binding Header.ShowWeatherBesideClock}">
-                                <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
-                                       Text="{Binding Header.WeatherGlyph}" />
-                                <Label Style="{StaticResource DashboardCompactTimeLabel}"
-                                       Text="{Binding Header.TemperatureText}" />
-                            </HorizontalStackLayout>
-                        </HorizontalStackLayout>
-                        <Label Style="{StaticResource DashboardHeaderDateLabel}"
-                               Text="{Binding Header.DateText}" />
-                        </VerticalStackLayout>
-                    </Grid>
-                    <VerticalStackLayout Grid.Column="1"
-                                         VerticalOptions="Center"
-                                         IsVisible="{Binding Header.ShowWeatherAtRight}">
-                        <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
-                                               HorizontalOptions="End">
-                            <Label Style="{StaticResource DashboardWeatherIconLabel}"
-                                   Text="{Binding Header.WeatherGlyph}" />
-                            <Label Style="{StaticResource DashboardCompactTimeLabel}"
-                                   Text="{Binding Header.TemperatureText}" />
-                        </HorizontalStackLayout>
-                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
-                               HorizontalTextAlignment="End"
-                               Text="{Binding Header.WeatherText}" />
-                    </VerticalStackLayout>
-                    <!-- Visitor animals (issue #33) stand on the horizon just left of the elephant's canvas. -->
-                    <controls:SocialVisitorsView x:Name="Visitors"
-                                                 Grid.ColumnSpan="2"
-                                                 WidthRequest="{DynamicResource DashboardVisitorsWidth}"
-                                                 HeightRequest="{DynamicResource DashboardVisitorsHeight}"
-                                                 Margin="{DynamicResource DashboardVisitorsRightMargin}"
-                                                 HorizontalOptions="End"
-                                                 VerticalOptions="End"
-                                                 IsVisible="{Binding Tamagotchi.ShowVisitors}"
-                                                 IsActive="{Binding Tamagotchi.ShowVisitors}"
-                                                 IsAnimated="{Binding Tamagotchi.AnimationsEnabled}"
-                                                 Visitors="{Binding Tamagotchi.Visitors}" />
-                    <!-- The elephant stands on the horizon; a tap opens its feed overview. -->
-                    <controls:ElephantMascotView x:Name="Mascot"
-                                                 Grid.Column="1"
-                                                 WidthRequest="{DynamicResource DashboardMascotWidth}"
-                                                 HeightRequest="{DynamicResource DashboardMascotHeight}"
-                                                 Margin="0,0,0,-14"
-                                                 VerticalOptions="End"
-                                                 IsVisible="{Binding Tamagotchi.ShowMascot}"
-                                                 IsActive="{Binding Tamagotchi.ShowMascot}"
-                                                 IsAnimated="{Binding Tamagotchi.AnimationsEnabled}"
-                                                 Mood="{Binding Tamagotchi.Mood}"
-                                                 SemanticProperties.Description="{Binding Tamagotchi.AccessibleText}"
-                                                 SemanticProperties.Hint="{x:Static strings:AppResources.TamagotchiMascotHint}">
-                        <controls:ElephantMascotView.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding Tamagotchi.ToggleFeedCommand}" />
-                        </controls:ElephantMascotView.GestureRecognizers>
-                    </controls:ElephantMascotView>
-                </Grid>
-
-                <Grid x:Name="CompactHeader"
-                      ColumnDefinitions="Auto,*,Auto"
-                      ColumnSpacing="{DynamicResource SpacingSM}"
-                      VerticalOptions="Start"
-                      Opacity="0">
-                    <Label x:Name="DashboardCompactClock"
-                           Style="{StaticResource DashboardCompactTimeLabel}"
-                           Text="{Binding Header.TimeText}">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Command="{Binding OpenClockCommand}" />
-                        </Label.GestureRecognizers>
-                    </Label>
-                    <Label Grid.Column="1"
-                           Style="{StaticResource DashboardHeaderTextLabel}"
-                           LineBreakMode="TailTruncation"
-                           MaxLines="1"
-                           Text="{Binding Header.DateText}"
-                           IsVisible="{Binding Header.ShowsCompactDate}" />
-                    <HorizontalStackLayout Grid.Column="2"
-                                           Spacing="{DynamicResource SpacingXS}"
-                                           IsVisible="{Binding Header.HasWeather}">
-                        <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
-                               Text="{Binding Header.WeatherGlyph}" />
-                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
-                               Text="{Binding Header.TemperatureText}" />
-                    </HorizontalStackLayout>
-                </Grid>
-            </Grid>
-
-            <!--
-                Help strip of the style "Prominent": a tap starts a short undo countdown, then the position goes to all admin contacts.
-                The countdown and the confirmation also show for the "SOS" button of the title bar; "Ausgeblendet" shows neither button.
-            -->
-            <VerticalStackLayout Spacing="0"
-                                 IsVisible="{Binding IsEmergencyHelpAvailable}" BackgroundColor="{DynamicResource SceneGround}">
-                <VerticalStackLayout Spacing="0" Margin="0,2,0,0"
-                                     IsVisible="{Binding EmergencyHelp.IsIdle}">
-                    <Button Style="{StaticResource DashboardHelpStripButton}"
-                            Text="{x:Static strings:AppResources.MainHelpButton}"
-                            ContentLayout="Left,12"
-                            Command="{Binding EmergencyHelp.RequestHelpCommand}"
-                            IsVisible="{Binding Appearance.IsHelpProminent}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
-                        <Button.ImageSource>
-                            <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
-                                             Glyph="{x:Static res:Icons.Emergency}"
-                                             Color="{DynamicResource OnEmergency}"
-                                             Size="32" />
-                        </Button.ImageSource>
-                    </Button>
-                </VerticalStackLayout>
-
-                <!-- Undo countdown with a large cancel button against accidental taps -->
-                <Border Style="{StaticResource CardBorder}"
-                        Margin="16,12"
-                        Stroke="{DynamicResource EmergencyStrokeBrush}"
-                        BackgroundColor="{DynamicResource Emergency}"
-                        StrokeThickness="0"
-                        IsVisible="{Binding EmergencyHelp.IsCountingDown}">
-                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                         Spacing="{DynamicResource SpacingM}">
-                        <Label Style="{StaticResource SubheadlineLabel}"
-                               Text="{Binding EmergencyHelp.CountdownText}"
-                               TextColor="{DynamicResource EmergencyText}"
-                               SemanticProperties.Description="{Binding EmergencyHelp.CountdownText}" />
-                        <Label Style="{StaticResource SecondaryLabel}"
-                               Text="{x:Static strings:AppResources.EmergencyCountdownHint}"
-                               TextColor="{DynamicResource EmergencyText}"/>
-                        <Button Text="{x:Static strings:AppResources.EmergencyCancelButton}"
-                                Command="{Binding EmergencyHelp.CancelCommand}"
-                                TextColor="{DynamicResource Emergency}"
-                                BackgroundColor="{DynamicResource EmergencyText}"
-                                BorderWidth="0"
-                                SemanticProperties.Description="{x:Static strings:AppResources.EmergencyCancelDescription}" />
-                    </VerticalStackLayout>
-                </Border>
-
-                <Border Style="{StaticResource CardBorder}"
-                        Margin="16,12"
-                        Stroke="{DynamicResource EmergencyStrokeBrush}"
-                        BackgroundColor="{DynamicResource Emergency}"
-                        StrokeThickness="0"
-                        IsVisible="{Binding EmergencyHelp.IsSending}">
-                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
-                        <ActivityIndicator IsRunning="{Binding EmergencyHelp.IsSending}"
-                                           Color="{DynamicResource Primary}" />
-                        <Label Grid.Column="1"
-                               Style="{StaticResource CardTitleLabel}"
-                               VerticalOptions="Center"
-                               Text="{x:Static strings:AppResources.EmergencySending}" />
-                    </Grid>
-                </Border>
-
-                <!-- Calm confirmation of what happened -->
-                <Border Style="{StaticResource CardBorder}"
-                        Margin="16,12"
-                        Stroke="{DynamicResource EmergencyStrokeBrush}"
-                        BackgroundColor="{DynamicResource Emergency}"
-                        StrokeThickness="0"
-                        IsVisible="{Binding EmergencyHelp.HasConfirmation}">
-                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                         Spacing="{DynamicResource SpacingSM}">
-                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
-                            <Label Style="{StaticResource IconLabel}"
-                                   Text="{x:Static res:Icons.CheckCircle}"
-                                   TextColor="{DynamicResource EmergencyText}"
-                                   IsVisible="{Binding EmergencyHelp.IsSent}" />
-                            <Label Grid.Column="1"
-                                   Style="{StaticResource CardTitleLabel}"
-                                   VerticalOptions="Center"
-                                   Text="{Binding EmergencyHelp.ConfirmationText}"
-                                   TextColor="{DynamicResource EmergencyText}"/>
-                        </Grid>
-                        <Button Style="{StaticResource SecondaryButton}"
-                                Text="{x:Static strings:AppResources.EmergencyDismissButton}"
-                                Command="{Binding EmergencyHelp.DismissCommand}"
-                                TextColor="{DynamicResource Emergency}"
-                                BorderWidth="0"
-                                BackgroundColor="{DynamicResource EmergencyText}"
-                                SemanticProperties.Description="{x:Static strings:AppResources.EmergencyDismissDescription}" />
-                    </VerticalStackLayout>
-                </Border>
-            </VerticalStackLayout>
-        </VerticalStackLayout>
-
         <ScrollView x:Name="ContentScroll"
-                    Grid.Row="1"
                     Scrolled="OnContentScrolled">
             <!--
                 A swipe to the left opens the app drawer, one to the right closes it (issue #78). It is recognized for the whole
                 window by IHorizontalSwipeSource: a swipe recognizer in here is not reliably triggered inside a ScrollView on
                 Android. The "Alle Apps" button remains the fallback.
             -->
-            <VerticalStackLayout Spacing="0">
+            <VerticalStackLayout x:Name="ContentStack"
+                                 Spacing="0">
                 <!--
                     Today panel (issues #53, #60): a full-width strip without card frame, beneath the task bar (issue #82) or, without open tasks,
                     beneath the header and the help strip, so it scrolls away with them. Its height is fixed and the same on every day.
@@ -798,11 +578,236 @@
         </ScrollView>
 
         <!--
+            The header and the help strip lie over the scrolling content instead of above it (issue #114): the scroll view
+            keeps its height while the header collapses, so the content never jumps. The content starts beneath them through
+            the top padding the page sets on ContentStack.
+        -->
+        <VerticalStackLayout x:Name="StickyTop"
+                             VerticalOptions="Start"
+                             Spacing="0">
+            <!-- Clock, date and weather; collapses to a slim bar while scrolling or above the hints. -->
+            <Grid x:Name="HeaderPanel"
+                  BackgroundColor="{DynamicResource DashboardHeader}"
+                  Padding="20,4,20,16"
+                  IsClippedToBounds="True"
+                  SemanticProperties.Description="{Binding Header.AccessibleText}">
+                <Grid x:Name="ExpandedHeader"
+                      ColumnDefinitions="*,Auto"
+                      ColumnSpacing="{DynamicResource SpacingM}"
+                      VerticalOptions="Start">
+                    <!-- Sky and landscape of the elephant (issue #31), filling the header beyond its padding. -->
+                    <controls:TamagotchiHeaderBackdropView Grid.ColumnSpan="2"
+                                                           Margin="-20,-4,-20,-16"
+                                                           IsVisible="{Binding Tamagotchi.ShowScene}"
+                                                           Scene="{Binding Tamagotchi.Scene}"
+                                                           Mood="{Binding Tamagotchi.Mood}"
+                                                           SkyTopColor="{DynamicResource DashboardSkyTop}"
+                                                           SkyBottomColor="{DynamicResource DashboardSkyBottom}"
+                                                           MeadowColor="{DynamicResource DashboardMeadow}"
+                                                           MeadowShadeColor="{DynamicResource DashboardMeadowShade}"
+                                                           DesertColor="{DynamicResource DashboardDesert}"
+                                                           DesertShadeColor="{DynamicResource DashboardDesertShade}" />
+                    <Grid VerticalOptions="Start">
+                        <VerticalStackLayout VerticalOptions="Start">
+                            <HorizontalStackLayout Spacing="{DynamicResource SpacingM}">
+                            <Label x:Name="DashboardClock"
+                                   Style="{StaticResource DashboardClockLabel}"
+                                   Text="{Binding Header.TimeText}">
+                                <!-- A tap on the time opens the own clock with the alarms (issue #106). -->
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenClockCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                            <!-- With the elephant the weather moves beside the clock. -->
+                            <HorizontalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                   VerticalOptions="Center"
+                                                   IsVisible="{Binding Header.ShowWeatherBesideClock}">
+                                <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
+                                       Text="{Binding Header.WeatherGlyph}" />
+                                <Label Style="{StaticResource DashboardCompactTimeLabel}"
+                                       Text="{Binding Header.TemperatureText}" />
+                            </HorizontalStackLayout>
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource DashboardHeaderDateLabel}"
+                               Text="{Binding Header.DateText}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         IsVisible="{Binding Header.ShowWeatherAtRight}">
+                        <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
+                                               HorizontalOptions="End">
+                            <Label Style="{StaticResource DashboardWeatherIconLabel}"
+                                   Text="{Binding Header.WeatherGlyph}" />
+                            <Label Style="{StaticResource DashboardCompactTimeLabel}"
+                                   Text="{Binding Header.TemperatureText}" />
+                        </HorizontalStackLayout>
+                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                               HorizontalTextAlignment="End"
+                               Text="{Binding Header.WeatherText}" />
+                    </VerticalStackLayout>
+                    <!-- Visitor animals (issue #33) stand on the horizon just left of the elephant's canvas. -->
+                    <controls:SocialVisitorsView x:Name="Visitors"
+                                                 Grid.ColumnSpan="2"
+                                                 WidthRequest="{DynamicResource DashboardVisitorsWidth}"
+                                                 HeightRequest="{DynamicResource DashboardVisitorsHeight}"
+                                                 Margin="{DynamicResource DashboardVisitorsRightMargin}"
+                                                 HorizontalOptions="End"
+                                                 VerticalOptions="End"
+                                                 IsVisible="{Binding Tamagotchi.ShowVisitors}"
+                                                 IsActive="{Binding Tamagotchi.ShowVisitors}"
+                                                 IsAnimated="{Binding Tamagotchi.AnimationsEnabled}"
+                                                 Visitors="{Binding Tamagotchi.Visitors}" />
+                    <!-- The elephant stands on the horizon; a tap opens its feed overview. -->
+                    <controls:ElephantMascotView x:Name="Mascot"
+                                                 Grid.Column="1"
+                                                 WidthRequest="{DynamicResource DashboardMascotWidth}"
+                                                 HeightRequest="{DynamicResource DashboardMascotHeight}"
+                                                 Margin="0,0,0,-14"
+                                                 VerticalOptions="End"
+                                                 IsVisible="{Binding Tamagotchi.ShowMascot}"
+                                                 IsActive="{Binding Tamagotchi.ShowMascot}"
+                                                 IsAnimated="{Binding Tamagotchi.AnimationsEnabled}"
+                                                 Mood="{Binding Tamagotchi.Mood}"
+                                                 SemanticProperties.Description="{Binding Tamagotchi.AccessibleText}"
+                                                 SemanticProperties.Hint="{x:Static strings:AppResources.TamagotchiMascotHint}">
+                        <controls:ElephantMascotView.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Tamagotchi.ToggleFeedCommand}" />
+                        </controls:ElephantMascotView.GestureRecognizers>
+                    </controls:ElephantMascotView>
+                </Grid>
+
+                <Grid x:Name="CompactHeader"
+                      ColumnDefinitions="Auto,*,Auto"
+                      ColumnSpacing="{DynamicResource SpacingSM}"
+                      VerticalOptions="Start"
+                      Opacity="0">
+                    <Label x:Name="DashboardCompactClock"
+                           Style="{StaticResource DashboardCompactTimeLabel}"
+                           Text="{Binding Header.TimeText}">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenClockCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                    <Label Grid.Column="1"
+                           Style="{StaticResource DashboardHeaderTextLabel}"
+                           LineBreakMode="TailTruncation"
+                           MaxLines="1"
+                           Text="{Binding Header.DateText}"
+                           IsVisible="{Binding Header.ShowsCompactDate}" />
+                    <HorizontalStackLayout Grid.Column="2"
+                                           Spacing="{DynamicResource SpacingXS}"
+                                           IsVisible="{Binding Header.HasWeather}">
+                        <Label Style="{StaticResource DashboardCompactWeatherIconLabel}"
+                               Text="{Binding Header.WeatherGlyph}" />
+                        <Label Style="{StaticResource DashboardHeaderTextLabel}"
+                               Text="{Binding Header.TemperatureText}" />
+                    </HorizontalStackLayout>
+                </Grid>
+            </Grid>
+
+            <!--
+                Help strip of the style "Prominent": a tap starts a short undo countdown, then the position goes to all admin contacts.
+                The countdown and the confirmation also show for the "SOS" button of the title bar; "Ausgeblendet" shows neither button.
+            -->
+            <VerticalStackLayout x:Name="HelpPanel"
+                                 Spacing="0"
+                                 IsVisible="{Binding IsEmergencyHelpAvailable}" BackgroundColor="{DynamicResource SceneGround}">
+                <VerticalStackLayout Spacing="0" Margin="0,2,0,0"
+                                     IsVisible="{Binding EmergencyHelp.IsIdle}">
+                    <Button Style="{StaticResource DashboardHelpStripButton}"
+                            Text="{x:Static strings:AppResources.MainHelpButton}"
+                            ContentLayout="Left,12"
+                            Command="{Binding EmergencyHelp.RequestHelpCommand}"
+                            IsVisible="{Binding Appearance.IsHelpProminent}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.MainHelpButtonDescription}">
+                        <Button.ImageSource>
+                            <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                             Glyph="{x:Static res:Icons.Emergency}"
+                                             Color="{DynamicResource OnEmergency}"
+                                             Size="32" />
+                        </Button.ImageSource>
+                    </Button>
+                </VerticalStackLayout>
+
+                <!-- Undo countdown with a large cancel button against accidental taps -->
+                <Border Style="{StaticResource CardBorder}"
+                        Margin="16,12"
+                        Stroke="{DynamicResource EmergencyStrokeBrush}"
+                        BackgroundColor="{DynamicResource Emergency}"
+                        StrokeThickness="0"
+                        IsVisible="{Binding EmergencyHelp.IsCountingDown}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                         Spacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{Binding EmergencyHelp.CountdownText}"
+                               TextColor="{DynamicResource EmergencyText}"
+                               SemanticProperties.Description="{Binding EmergencyHelp.CountdownText}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.EmergencyCountdownHint}"
+                               TextColor="{DynamicResource EmergencyText}"/>
+                        <Button Text="{x:Static strings:AppResources.EmergencyCancelButton}"
+                                Command="{Binding EmergencyHelp.CancelCommand}"
+                                TextColor="{DynamicResource Emergency}"
+                                BackgroundColor="{DynamicResource EmergencyText}"
+                                BorderWidth="0"
+                                SemanticProperties.Description="{x:Static strings:AppResources.EmergencyCancelDescription}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}"
+                        Margin="16,12"
+                        Stroke="{DynamicResource EmergencyStrokeBrush}"
+                        BackgroundColor="{DynamicResource Emergency}"
+                        StrokeThickness="0"
+                        IsVisible="{Binding EmergencyHelp.IsSending}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                        <ActivityIndicator IsRunning="{Binding EmergencyHelp.IsSending}"
+                                           Color="{DynamicResource Primary}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource CardTitleLabel}"
+                               VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.EmergencySending}" />
+                    </Grid>
+                </Border>
+
+                <!-- Calm confirmation of what happened -->
+                <Border Style="{StaticResource CardBorder}"
+                        Margin="16,12"
+                        Stroke="{DynamicResource EmergencyStrokeBrush}"
+                        BackgroundColor="{DynamicResource Emergency}"
+                        StrokeThickness="0"
+                        IsVisible="{Binding EmergencyHelp.HasConfirmation}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                         Spacing="{DynamicResource SpacingSM}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.CheckCircle}"
+                                   TextColor="{DynamicResource EmergencyText}"
+                                   IsVisible="{Binding EmergencyHelp.IsSent}" />
+                            <Label Grid.Column="1"
+                                   Style="{StaticResource CardTitleLabel}"
+                                   VerticalOptions="Center"
+                                   Text="{Binding EmergencyHelp.ConfirmationText}"
+                                   TextColor="{DynamicResource EmergencyText}"/>
+                        </Grid>
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.EmergencyDismissButton}"
+                                Command="{Binding EmergencyHelp.DismissCommand}"
+                                TextColor="{DynamicResource Emergency}"
+                                BorderWidth="0"
+                                BackgroundColor="{DynamicResource EmergencyText}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.EmergencyDismissDescription}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <!--
             A list opened from the start page (issue #11): a dimmed backdrop and a card at the bottom where entries are
             checked off directly; the start page stays beneath it.
         -->
         <Grid x:Name="ListOverlay"
-              Grid.RowSpan="2"
               IsVisible="{Binding Lists.IsOverlayOpen}"
               BackgroundColor="{StaticResource OverlayScrim}">
             <Grid.GestureRecognizers>
@@ -900,7 +905,6 @@
             columns of the text size. Only apps the admin approved are offered. It is closed whenever the kiosk mode starts (issue #52).
         -->
         <Grid x:Name="AppDrawer"
-              Grid.RowSpan="2"
               IsVisible="{Binding Apps.IsDrawerOpen}"
               BackgroundColor="{DynamicResource PageBackground}"
               Padding="{DynamicResource SpacingM}"
@@ -989,7 +993,6 @@
             close it too.
         -->
         <Grid x:Name="ActionMenuOverlay"
-              Grid.RowSpan="2"
               IsVisible="{Binding Menus.IsOpen}"
               BackgroundColor="{StaticResource OverlayScrim}">
             <Grid.GestureRecognizers>

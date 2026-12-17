@@ -13,13 +13,33 @@ public class DashboardMarkupTests
     public void StartPage_ShowsTheTodayPanelThenTheTaskBarAtTheTopOfTheContentBeforeTheOtherWidgets()
     {
         var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Descendants().ToList();
-        var help = elements.FindIndex(e => (string?)e.Attribute("Command") == "{Binding EmergencyHelp.RequestHelpCommand}");
         var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
         var panel = elements.IndexOf(Panel(elements));
         var tasks = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "TaskBar");
         var contacts = elements.FindIndex(e => (string?)e.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "ContactsSection");
 
-        Assert.True(help >= 0 && help < scroll && scroll < panel && panel < tasks && tasks < contacts);
+        Assert.True(scroll >= 0 && scroll < panel && panel < tasks && tasks < contacts);
+    }
+
+    [Fact]
+    public void Header_LiesOverTheScrollingContentWhichStartsBeneathIt()
+    {
+        var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(MainPage)).Root!;
+        var sticky = Named(root.Descendants(), "StickyTop");
+        var scroll = Named(root.Descendants(), "ContentScroll");
+        var siblings = scroll.Parent!.Elements().ToList();
+        var code = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind/Views/MainPage.xaml.cs"));
+
+        // Issue #114: one grid cell, the header drawn after the scroll view and only as tall as itself, so resizing it never
+        // resizes the scroll view; the content starts beneath it through the top padding the page sets.
+        Assert.Null(scroll.Parent!.Attribute("RowDefinitions"));
+        Assert.Contains(sticky, siblings);
+        Assert.True(siblings.IndexOf(scroll) < siblings.IndexOf(sticky));
+        Assert.Equal("Start", (string?)sticky.Attribute("VerticalOptions"));
+        Assert.Null(scroll.Attribute("Grid.Row"));
+        Assert.Equal("ContentStack", (string?)scroll.Elements().Single().Attribute(XNamespace.Get("http://schemas.microsoft.com/winfx/2009/xaml") + "Name"));
+        Assert.Contains("ContentStack.Padding = new Thickness(0, inset, 0, 0);", code, StringComparison.Ordinal);
+        Assert.Contains("_viewModel.Header.UpdateCollapseDistance(", code, StringComparison.Ordinal);
     }
 
     [Fact]

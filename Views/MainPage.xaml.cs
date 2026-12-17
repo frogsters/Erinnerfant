@@ -11,6 +11,11 @@ namespace Erinnerfant.Views;
 /// Start page (dashboard) of issue #29: the header with clock and weather that collapses while scrolling, the sticky
 /// help strip, the Today panel with the task bar, contacts, places, lists and apps.
 /// </summary>
+/// <remarks>
+/// The header and the help strip lie over the scroll view (issue #114). The content starts beneath them through the top
+/// padding of <c>ContentStack</c>, which follows their height at the top of the page, so a collapsing header never
+/// resizes the scroll view or moves the content.
+/// </remarks>
 public partial class MainPage : ContentPage
 {
     private const string HeaderAnimationName = "DashboardHeader";
@@ -38,9 +43,13 @@ public partial class MainPage : ContentPage
         viewModel.EmergencyHelp.PropertyChanged += OnEmergencyHelpChanged;
         viewModel.Appearance.PropertyChanged += OnAppearanceChanged;
         viewModel.Header.ModeChanged += OnHeaderModeChanged;
+        viewModel.Header.PropertyChanged += OnHeaderChanged;
         viewModel.Tamagotchi.PropertyChanged += OnTamagotchiChanged;
         viewModel.Menus.PropertyChanged += OnMenusChanged;
-        HeaderPanel.SizeChanged += OnHeaderSizeChanged;
+        HeaderPanel.SizeChanged += OnStickyTopSizeChanged;
+        CompactHeader.SizeChanged += OnStickyTopSizeChanged;
+        HelpPanel.SizeChanged += OnStickyTopSizeChanged;
+        StickyTop.SizeChanged += OnStickyTopSizeChanged;
     }
 
     private async void OnTrackingIconTapped(object? sender, TappedEventArgs e)
@@ -157,19 +166,56 @@ public partial class MainPage : ContentPage
         Resources[DashboardResourceKeys.PlaceHint] = InteractionHints.Place(mode);
     }
 
-    private void OnHeaderSizeChanged(object? sender, EventArgs e)
+    private double CompactHeaderHeight => CompactHeader.Height + HeaderPanel.Padding.VerticalThickness;
+
+    private void OnStickyTopSizeChanged(object? sender, EventArgs e)
     {
         // Remembers the natural height of the large header, the target when it expands again.
         if (_viewModel.Header.IsExpanded && HeaderPanel.HeightRequest < 0 && !HeaderPanel.AnimationIsRunning(HeaderAnimationName))
         {
             _expandedHeaderHeight = HeaderPanel.Height;
         }
+
+        UpdateContentInset();
+    }
+
+    private void OnHeaderChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DashboardHeaderViewModel.IsExpandedAtTop))
+        {
+            UpdateContentInset();
+        }
+    }
+
+    /// <summary>
+    /// Lets the content start beneath the header and the help strip as they rest at the top of the page and tells the
+    /// header how much height it gives up when it collapses.
+    /// </summary>
+    private void UpdateContentInset()
+    {
+        if (CompactHeader.Height <= 0)
+        {
+            return;
+        }
+
+        var compactHeight = CompactHeaderHeight;
+        var expandedAtTop = _viewModel.Header.IsExpandedAtTop && _expandedHeaderHeight > 0;
+        var headerHeight = expandedAtTop ? _expandedHeaderHeight : compactHeight;
+        var helpHeight = HelpPanel.IsVisible ? Math.Max(0, HelpPanel.Height) : 0;
+        var inset = headerHeight + helpHeight;
+
+        if (Math.Abs(ContentStack.Padding.Top - inset) > 0.5)
+        {
+            ContentStack.Padding = new Thickness(0, inset, 0, 0);
+        }
+
+        _viewModel.Header.UpdateCollapseDistance(expandedAtTop ? Math.Max(0, _expandedHeaderHeight - compactHeight) : 0);
     }
 
     private void OnHeaderModeChanged(object? sender, DashboardHeaderMode mode)
     {
         var expand = mode == DashboardHeaderMode.Expanded;
-        var targetHeight = expand ? _expandedHeaderHeight : CompactHeader.Height + HeaderPanel.Padding.VerticalThickness;
+        var targetHeight = expand ? _expandedHeaderHeight : CompactHeaderHeight;
         var startHeight = HeaderPanel.Height;
 
         HeaderPanel.AbortAnimation(HeaderAnimationName);

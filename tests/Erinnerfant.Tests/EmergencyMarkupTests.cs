@@ -16,10 +16,12 @@ public class EmergencyMarkupTests
         var scroll = elements.FindIndex(e => e.Name.LocalName == "ScrollView");
         var todayCard = elements.FindIndex(e => e.Name.LocalName == "TodayPanelView");
 
-        Assert.True(header >= 0 && header < help && help < scroll && scroll < todayCard);
+        Assert.True(header >= 0 && header < help && scroll >= 0 && scroll < todayCard);
 
-        // The strip shares the sticky container with the header, outside the scrolling content and without a gap.
+        // The strip shares the sticky container with the header, outside the scrolling content and without a gap. The
+        // container follows the scroll view, so it is drawn over the content (issue #114).
         var sticky = elements[header].Parent!;
+        Assert.True(scroll < elements.IndexOf(sticky));
         Assert.Equal("0", (string?)sticky.Attribute("Spacing"));
         Assert.Contains(sticky, elements[help].Ancestors());
         Assert.DoesNotContain(elements[help].Ancestors(), a => a.Name.LocalName == "ScrollView");

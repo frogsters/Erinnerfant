@@ -41,8 +41,11 @@ public class Issue78AppDrawerTests
         {
             var element = Assert.Single(siblings, e => (string?)e.Attribute(X + "Name") == overlay);
             Assert.True(siblings.IndexOf(element) > siblings.IndexOf(scroll), overlay + " must be drawn above the content.");
-            Assert.Equal("2", (string?)element.Attribute("Grid.RowSpan"));
+            Assert.Null(element.Attribute("Grid.RowSpan"));
         }
+
+        // One grid cell for all children, so every overlay covers the whole page.
+        Assert.Null(scroll.Parent!.Attribute("RowDefinitions"));
     }
 
     [Fact]

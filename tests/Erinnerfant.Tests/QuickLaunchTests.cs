@@ -853,7 +853,7 @@ public sealed class QuickLaunchTests
 
         var drawer = Named(page, "AppDrawer");
         Assert.Equal("{Binding Apps.IsDrawerOpen}", (string?)drawer.Attribute("IsVisible"));
-        Assert.Equal("2", (string?)drawer.Attribute("Grid.RowSpan"));
+        Assert.Null(drawer.Attribute("Grid.RowSpan"));
         Assert.Equal("{DynamicResource PageBackground}", (string?)drawer.Attribute("BackgroundColor"));
         Assert.DoesNotContain(drawer.DescendantsAndSelf(), e => e.Attribute("MaximumHeightRequest") is not null);
         Assert.DoesNotContain(drawer.DescendantsAndSelf(), e => (string?)e.Attribute("VerticalOptions") == "End");

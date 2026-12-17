@@ -130,9 +130,9 @@ public class WidgetActionMenuTests
         var elements = Load(MainPage).Descendants().ToList();
         var overlay = Named(elements, "ActionMenuOverlay");
 
-        // A direct child of the page grid over both rows, so no tile column limits its width (issue #63).
+        // A direct child of the single-cell page grid, so no tile column limits its width (issue #63).
         Assert.Equal("ContentPage", overlay.Parent!.Parent!.Name.LocalName);
-        Assert.Equal("2", (string?)overlay.Attribute("Grid.RowSpan"));
+        Assert.Null(overlay.Attribute("Grid.RowSpan"));
         Assert.Equal("{Binding Menus.IsOpen}", (string?)overlay.Attribute("IsVisible"));
         Assert.Equal("{StaticResource OverlayScrim}", (string?)overlay.Attribute("BackgroundColor"));
         var backdrop = overlay.Element(overlay.Name.Namespace + "Grid.GestureRecognizers")!.Elements().Single();

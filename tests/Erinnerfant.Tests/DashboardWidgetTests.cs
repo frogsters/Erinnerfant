@@ -690,7 +690,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var items = overlay.Descendants().ToList();
 
         Assert.Equal("{Binding Lists.IsOverlayOpen}", (string?)overlay.Attribute("IsVisible"));
-        Assert.Equal("2", (string?)overlay.Attribute("Grid.RowSpan"));
+        Assert.Null(overlay.Attribute("Grid.RowSpan"));
         Assert.Contains(items, e => e.Name.LocalName == "CheckBox" && (string?)e.Attribute("IsChecked") == "{Binding IsChecked, Mode=TwoWay}");
         Assert.Contains(items, e => (string?)e.Attribute("Command") == "{Binding Lists.CloseOverlayCommand}");
         Assert.Contains(items, e => (string?)e.Attribute("Command") == "{Binding Lists.OpenFullListCommand}");

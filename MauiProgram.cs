@@ -609,3 +609,18 @@ public static class MauiProgram
         builder.Services.AddTransient<ScoringRecordsPage>();
         builder.Services.AddTransient<GamesPage>();
         builder.Services.AddTransient<ImagePuzzlePage>();
+        builder.Services.AddTransient<FindHugoPage>();
+        builder.Services.AddTransient<DiceQuizPage>();
+        builder.Services.AddTransient<StroopPage>();
+        builder.Services.AddTransient<SimonSaysPage>();
+        builder.Services.AddTransient<ReactionTestPage>();
+        builder.Services.AddTransient<DrawingPage>();
+        builder.Services.AddTransient<MorningRoutinePage>();
+        builder.Services.AddTransient<RecallQuizPage>();
+
+        var app = builder.Build();
+        crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();
+        crashLog.ReportPreviousCrash();
+        return app;
+    }
+}

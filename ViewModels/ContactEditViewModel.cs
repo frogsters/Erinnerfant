@@ -21,6 +21,7 @@ public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributab
     private static readonly object NoGroup = new();
 
     private readonly IContactService _contacts;
+    private readonly IContactFavoritesService _favorites;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
     private Guid? _contactId;
@@ -44,11 +45,15 @@ public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributab
     [ObservableProperty]
     private ChoiceGroupViewModel? importanceChoices;
 
+    [ObservableProperty]
+    private ChoiceGroupViewModel? favoriteChoices;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ContactEditViewModel"/> class.
     /// </summary>
     public ContactEditViewModel(
         IContactService contacts,
+        IContactFavoritesService favorites,
         INavigationService navigation,
         IDialogService dialogs,
         IAdminSessionService adminSession,
@@ -56,6 +61,7 @@ public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributab
         : base(adminSession, logger)
     {
         _contacts = contacts;
+        _favorites = favorites;
         _navigation = navigation;
         _dialogs = dialogs;
     }
@@ -85,6 +91,7 @@ public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributab
             return;
         }
 
+        await _favorites.EnsureMigratedAsync();
         var contact = details.Contact;
         Name = contact.DisplayName;
         Email = contact.Email;
@@ -94,6 +101,7 @@ public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributab
             : AppResources.ContactEditNoPhoneNumbers;
         GroupChoices = CreateGroupChoices(contact.Id, contact.Group);
         ImportanceChoices = CreateImportanceChoices(contact.Id, contact.Importance);
+        FavoriteChoices = CreateFavoriteChoices(contact.Id);
     });
 
     [RelayCommand]
@@ -125,6 +133,20 @@ public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributab
             .Select(g => new Choice(ContactPresentation.GetGroupTitle(g), g))
             .Append(new Choice(ContactPresentation.GetGroupTitle(null), NoGroup)),
         value => _ = RunAdminAsync(() => _contacts.SetGroupAsync(contactId, value as ContactGroup?), nameof(ContactGroup)));
+
+    /// <summary>Whether the contact is a favorite, which alone puts it on the start page (issue #119).</summary>
+    private ChoiceGroupViewModel CreateFavoriteChoices(Guid contactId) => new(
+        AppResources.ContactEditFavoriteTitle,
+        _favorites.IsFavorite(contactId),
+        [new Choice(AppResources.ContactEditFavoriteYes, true), new Choice(AppResources.ContactEditFavoriteNo, false)],
+        value => _ = RunAdminAsync(
+            () =>
+            {
+                _favorites.SetFavorite(contactId, (bool)value);
+                return Task.CompletedTask;
+            },
+            nameof(IContactFavoritesService.SetFavorite)),
+        AppResources.ContactEditFavoriteHint);
 
     private ChoiceGroupViewModel CreateImportanceChoices(Guid contactId, ContactImportance selected) => new(
         AppResources.ContactEditImportanceTitle,

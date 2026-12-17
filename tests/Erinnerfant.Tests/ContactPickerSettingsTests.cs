@@ -45,6 +45,7 @@ public sealed class ContactPickerSettingsTests
         var viewModel = new DashboardWidgetSettingsViewModel(
             _widgets,
             new NumberedContacts(contacts, numbers ?? new Dictionary<Guid, string>()),
+            TestFavorites.WithoutStoredContacts(_widgets),
             new DashboardViewModelTests.StubPlaceService([]),
             _features,
             new FakeAdminSession(),

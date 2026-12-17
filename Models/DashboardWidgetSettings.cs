@@ -19,7 +19,7 @@ public sealed record DashboardWidgetSettings
     /// <summary>Gets the layout of the open lists section.</summary>
     public DashboardWidgetLayout ListsLayout { get; init; } = DashboardWidgetLayout.Grid;
 
-    /// <summary>Gets the contacts chosen for the start page; empty means the automatic choice of the most important ones.</summary>
+    /// <summary>Gets the favorites shown on the start page (issue #119); before the migration an empty set meant the former automatic choice.</summary>
     public IReadOnlySet<Guid> SelectedContactIds { get; init; } = NoSelection;
 
     /// <summary>Gets the places chosen for the start page; empty means the automatic choice of home and the most visited.</summary>
@@ -33,6 +33,12 @@ public sealed record DashboardWidgetSettings
 
     /// <summary>Gets a value indicating whether the places section is shown on the start page (issue #29); on by default.</summary>
     public bool ShowPlacesSection { get; init; } = true;
+
+    /// <summary>
+    /// Gets a value indicating whether the one-time favorites migration of issue #119 ran. Since then
+    /// <see cref="SelectedContactIds"/> are the favorites and an empty set shows no contact on the start page.
+    /// </summary>
+    public bool ContactFavoritesMigrated { get; init; }
 
     /// <summary>
     /// Gets a value indicating whether the last tile of the contacts section opens the phone app (issues #97, #98); off by

@@ -70,6 +70,16 @@
                                  BindableLayout.ItemsSource="{Binding GroupChoices.Options}"
                                  BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
 
+            <!-- Favorite: only favorites appear on the start page (issue #119) -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding FavoriteChoices.Title}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding FavoriteChoices.Hint}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding FavoriteChoices.Options}"
+                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
+
             <!-- Importance: icons only, never numbers -->
             <Label Style="{StaticResource SubheadlineLabel}"
                    SemanticProperties.HeadingLevel="Level2"

@@ -367,7 +367,7 @@ public sealed class Issue100AppointmentsWidgetTests
     [Fact]
     public async Task AdminSwitch_SavesTheChoicesAtOnceWithoutSavingWhileLoading()
     {
-        _widgets.Save(new DashboardWidgetSettings { ShowAppointmentsWidget = true, ShowListsSection = false });
+        _widgets.Save(new DashboardWidgetSettings { ShowAppointmentsWidget = true, ShowListsSection = false, ContactFavoritesMigrated = true });
         var saves = _widgets.SaveCount;
         var admin = CreateAdmin();
 
@@ -405,6 +405,7 @@ public sealed class Issue100AppointmentsWidgetTests
         new(
             _widgets,
             new DashboardViewModelTests.StubContactService([], null),
+            TestFavorites.WithoutStoredContacts(_widgets),
             new DashboardViewModelTests.StubPlaceService([]),
             _features,
             new FakeAdminSession(),

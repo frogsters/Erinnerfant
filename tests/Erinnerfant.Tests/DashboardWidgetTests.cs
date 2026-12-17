@@ -1,4 +1,5 @@
 using System.Xml.Linq;
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Models;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
@@ -98,14 +99,12 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     // Contacts
 
     [Fact]
-    public void ContactSelection_WithoutChoice_FallsBackToTheMostImportant()
+    public void ContactSelection_WithoutFavorites_ShowsNobody()
     {
+        // Issue #119: the start page shows only favorites; there is no automatic fallback any more.
         var contacts = Enumerable.Range(1, 8).Select(i => Contact($"K{i}")).Append(Contact("Herz", ContactImportance.Heart)).ToList();
 
-        var shown = DashboardContactsViewModel.Select(contacts, new HashSet<Guid>()).ToList();
-
-        Assert.Equal(DashboardContactsViewModel.MaxContacts, shown.Count);
-        Assert.Equal("Herz", shown[0].DisplayName);
+        Assert.Empty(DashboardContactsViewModel.Select(contacts, new HashSet<Guid>()));
     }
 
     [Fact]
@@ -521,6 +520,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var viewModel = new DashboardWidgetSettingsViewModel(
             widgets,
             new DashboardViewModelTests.StubContactService([ben, anna, Contact("Old", isActive: false)], null),
+            TestFavorites.WithoutStoredContacts(widgets),
             new DashboardViewModelTests.StubPlaceService([home, Place("Auto", PlaceIcon.Car)]),
             _features,
             new FakeAdminSession(),
@@ -551,6 +551,7 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
         var viewModel = new DashboardWidgetSettingsViewModel(
             new FakeDashboardWidgetSettingsService(),
             new DashboardViewModelTests.StubContactService([Contact("Anna")], null),
+            TestFavorites.WithoutStoredContacts(new FakeDashboardWidgetSettingsService()),
             new DashboardViewModelTests.StubPlaceService([]),
             _features,
             new FakeAdminSession(),
@@ -567,10 +568,11 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     [Fact]
     public async Task Settings_RefuseToSaveWhileTheAdminTierIsLocked()
     {
-        var widgets = new FakeDashboardWidgetSettingsService();
+        var widgets = new FakeDashboardWidgetSettingsService(new DashboardWidgetSettings { ContactFavoritesMigrated = true });
         var viewModel = new DashboardWidgetSettingsViewModel(
             widgets,
             new DashboardViewModelTests.StubContactService([Contact("Anna")], null),
+            TestFavorites.WithoutStoredContacts(widgets),
             new DashboardViewModelTests.StubPlaceService([]),
             _features,
             new FakeAdminSession { IsAdminUnlocked = false },
@@ -754,10 +756,14 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeDashboardWidgetSettingsService widgets) =>
-        new(new DashboardViewModelTests.StubContactService(contacts, "1"), new PassThroughContactCache(new DashboardViewModelTests.StubContactService(contacts, "1")), _features, _phone, _navigation, _menus, widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        new(new DashboardViewModelTests.StubContactService(contacts, "1"), new PassThroughContactCache(new DashboardViewModelTests.StubContactService(contacts, "1")), new ContactFavoritesService(widgets, new DashboardViewModelTests.StubContactService(contacts, "1"), NullLogger<ContactFavoritesService>.Instance), _features, _phone, _navigation, _menus, widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
 
-    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeSettingsService settings) =>
-        new(new DashboardViewModelTests.StubContactService(contacts, "1"), new PassThroughContactCache(new DashboardViewModelTests.StubContactService(contacts, "1")), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeSettingsService settings)
+    {
+        var widgets = new FakeDashboardWidgetSettingsService();
+        var service = new DashboardViewModelTests.StubContactService(contacts, "1");
+        return new(service, new PassThroughContactCache(service), new ContactFavoritesService(widgets, service, NullLogger<ContactFavoritesService>.Instance), _features, _phone, _navigation, _menus, widgets, _time, settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+    }
 
     [Theory]
     [InlineData(TextScale.ExtraSmall, 5)]

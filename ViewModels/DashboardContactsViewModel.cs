@@ -17,19 +17,17 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// The contact widgets on the start page (issue #29): photo or initials, name and the last call, as a list or as a
-/// grid of round avatars, two per row or one per row for large text. Without a choice in the settings the most important people are shown automatically.
+/// grid of round avatars, two per row or one per row for large text. Only the favorites are shown (issue #119); without any the section stays hidden.
 /// If the admin switched it on (issue #98), a phone tile closes the section; it opens the own phone page (issue #97), in the kiosk mode too.
 /// </summary>
 public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionViewModel
 {
-    /// <summary>Most contacts shown by the automatic choice.</summary>
-    public const int MaxContacts = 6;
-
     /// <summary>Columns of the grid layout for the default text size.</summary>
     public const int DefaultContactGridColumns = 4;
 
     private readonly IContactService _contacts;
     private readonly IContactCacheService _contactCache;
+    private readonly IContactFavoritesService _favorites;
     private readonly IFeatureFlagService _features;
     private readonly IPhoneCallLauncher _phone;
     private readonly INavigationService _navigation;
@@ -44,6 +42,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     public DashboardContactsViewModel(
         IContactService contacts,
         IContactCacheService contactCache,
+        IContactFavoritesService favorites,
         IFeatureFlagService features,
         IPhoneCallLauncher phone,
         INavigationService navigation,
@@ -57,6 +56,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     {
         _contacts = contacts;
         _contactCache = contactCache;
+        _favorites = favorites;
         _features = features;
         _phone = phone;
         _navigation = navigation;
@@ -72,31 +72,9 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     /// <summary>Gets the <see cref="Contacts"/> in rows of two, or of one for large text, for the grid layout.</summary>
     public ObservableCollection<ContactWidgetRow> Rows { get; } = new();
 
-    /// <summary>Automatic choice for the start page: hearts, then stars, then the most recently called, then by name.</summary>
-    public static IEnumerable<SocialContact> Select(IEnumerable<SocialContact> contacts) =>
-        Order(contacts.Where(c => c.IsActive)).Take(MaxContacts);
-
-    /// <summary>
-    /// Contacts for the start page: the active contacts chosen in the settings in the order of <see cref="Select(IEnumerable{SocialContact})"/>,
-    /// or the automatic choice while nobody is chosen.
-    /// </summary>
-    public static IEnumerable<SocialContact> Select(IEnumerable<SocialContact> contacts, IReadOnlySet<Guid> selectedIds)
-    {
-        ArgumentNullException.ThrowIfNull(selectedIds);
-
-        // Decision: a manual choice is deliberately not capped by MaxContacts, so a contact the caregiver switched on
-        // is never silently hidden; only the automatic fallback needs the cap to stay compact.
-        return selectedIds.Count == 0
-            ? Select(contacts)
-            : Order(contacts.Where(c => c.IsActive && selectedIds.Contains(c.Id)));
-    }
-
-    private static IEnumerable<SocialContact> Order(IEnumerable<SocialContact> contacts) =>
-        contacts
-            .OrderByDescending(c => c.Importance == ContactImportance.Heart)
-            .ThenByDescending(c => c.Importance == ContactImportance.Star)
-            .ThenByDescending(c => c.LastCalledAtUtc ?? DateTime.MinValue)
-            .ThenBy(c => c.DisplayName, StringComparer.CurrentCultureIgnoreCase);
+    /// <summary>Contacts for the start page: only the active favorites (issue #119), in the order of <see cref="StartPageContacts"/>.</summary>
+    public static IEnumerable<SocialContact> Select(IEnumerable<SocialContact> contacts, IReadOnlySet<Guid> favoriteIds) =>
+        StartPageContacts.SelectFavorites(contacts, favoriteIds);
 
     /// <summary>Gets the columns of the grid layout for the current text size.</summary>
     public int ContactGridColumns => GridColumnCount;
@@ -120,6 +98,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             return;
         }
 
+        await _favorites.EnsureMigratedAsync();
         var cached = _contactCache.Current;
         ShowContacts((cached ?? await _contactCache.GetAsync()).Contacts);
         if (cached is not null && !_contactCache.IsFresh)
@@ -154,7 +133,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         var now = _time.GetUtcNow();
         var callLogAvailable = _features.IsEnabled(FeatureNames.CallLog) && _features.IsEnabled(FeatureNames.Diary);
         var candidates = new List<ContactAvatarViewModel>();
-        foreach (var contact in Select(stored, settings.SelectedContactIds))
+        foreach (var contact in Select(stored, _favorites.FavoriteIds))
         {
             var id = contact.Id;
             var actions = new List<(string, string, Func<Task>)>

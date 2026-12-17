@@ -286,7 +286,7 @@
                             IsVisible="{Binding CanAddContacts}"
                             SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetAddContact}" />
                     <Button Style="{StaticResource SecondaryButton}"
-                            Text="{x:Static strings:AppResources.DashboardWidgetResetSelection}"
+                            Text="{x:Static strings:AppResources.DashboardWidgetClearFavorites}"
                             Command="{Binding ResetContactSelectionCommand}"
                             IsVisible="{Binding HasSelectedContacts}" />
                 </VerticalStackLayout>

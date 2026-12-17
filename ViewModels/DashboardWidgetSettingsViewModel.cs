@@ -21,6 +21,7 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
 {
     private readonly IDashboardWidgetSettingsService _widgets;
     private readonly IContactService _contacts;
+    private readonly IContactFavoritesService _favorites;
     private readonly IPlaceService _places;
     private readonly IFeatureFlagService _features;
 
@@ -65,6 +66,7 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     public DashboardWidgetSettingsViewModel(
         IDashboardWidgetSettingsService widgets,
         IContactService contacts,
+        IContactFavoritesService favorites,
         IPlaceService places,
         IFeatureFlagService features,
         IAdminSessionService adminSession,
@@ -73,6 +75,7 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     {
         _widgets = widgets;
         _contacts = contacts;
+        _favorites = favorites;
         _places = places;
         _features = features;
     }
@@ -96,12 +99,18 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
+        IsContactsAvailable = _features.IsEnabled(FeatureNames.Contacts);
+        if (IsContactsAvailable)
+        {
+            // The favorites are the chosen contacts (issue #119); an update first turns the former automatic choice into them.
+            await _favorites.EnsureMigratedAsync();
+        }
+
         var current = _widgets.Current;
         ShowPhoneTile = current.ShowPhoneTile;
         ShowAppointmentsWidget = current.ShowAppointmentsWidget;
         ShowListsSection = current.ShowListsSection;
         ShowPlacesSection = current.ShowPlacesSection;
-        IsContactsAvailable = _features.IsEnabled(FeatureNames.Contacts);
         IsPlacesAvailable = _features.IsEnabled(FeatureNames.Places);
         IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
         IsAppointmentsAvailable = _features.IsEnabled(FeatureNames.Appointments);
@@ -126,7 +135,7 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
         HasNoPlaces = IsPlacesAvailable && PlaceOptions.Count == 0;
     });
 
-    /// <summary>Clears the chosen contacts, so the start page shows the most important ones automatically again.</summary>
+    /// <summary>Removes every favorite, so the start page shows no contact until new favorites are chosen (issue #119).</summary>
     [RelayCommand]
     private void ResetContactSelection()
     {

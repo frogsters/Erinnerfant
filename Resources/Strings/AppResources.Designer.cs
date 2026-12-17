@@ -8184,7 +8184,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Kontakte auf der Startseite.
+        ///   Looks up a localized string similar to Favoriten auf der Startseite.
         /// </summary>
         public static string DashboardWidgetContactsSelectionTitle {
             get {
@@ -8193,7 +8193,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Diese Kontakte erscheinen auf der Startseite.
+        ///   Looks up a localized string similar to Nur diese Favoriten erscheinen auf der Startseite. Beim Kontakt selbst lässt sich das ebenfalls fest....
         /// </summary>
         public static string DashboardWidgetContactsSelectionHint {
             get {
@@ -9345,7 +9345,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Niemand ausgewählt: Die Startseite zeigt automatisch die wichtigsten Kontakte – Herz und Stern zuerst, dann die zuletzt angerufenen.
+        ///   Looks up a localized string similar to Noch keine Favoriten: Die Startseite zeigt keine Kontakte..
         /// </summary>
         public static string DashboardWidgetContactsEmpty {
             get {
@@ -15344,6 +15344,51 @@ namespace Erinnerfant.Resources.Strings {
         public static string KioskPhoneChangeButton {
             get {
                 return ResourceManager.GetString("KioskPhoneChangeButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf der Startseite.
+        /// </summary>
+        public static string ContactEditFavoriteTitle {
+            get {
+                return ResourceManager.GetString("ContactEditFavoriteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur Favoriten erscheinen auf der Startseite..
+        /// </summary>
+        public static string ContactEditFavoriteHint {
+            get {
+                return ResourceManager.GetString("ContactEditFavoriteHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ja, als Favorit zeigen.
+        /// </summary>
+        public static string ContactEditFavoriteYes {
+            get {
+                return ResourceManager.GetString("ContactEditFavoriteYes", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nein.
+        /// </summary>
+        public static string ContactEditFavoriteNo {
+            get {
+                return ResourceManager.GetString("ContactEditFavoriteNo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Favoriten entfernen.
+        /// </summary>
+        public static string DashboardWidgetClearFavorites {
+            get {
+                return ResourceManager.GetString("DashboardWidgetClearFavorites", resourceCulture);
             }
         }
     }

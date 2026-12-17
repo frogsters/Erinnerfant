@@ -278,7 +278,7 @@ public sealed class DashboardViewModelTests
             Contact("Old", isActive: false)
         };
 
-        var ordered = DashboardContactsViewModel.Select(contacts).Select(c => c.DisplayName);
+        var ordered = StartPageContacts.SelectLegacyAutomatic(contacts).Select(c => c.DisplayName);
 
         Assert.Equal(["Ben", "Anna", "Zoe", "Carl"], ordered);
     }
@@ -407,8 +407,11 @@ public sealed class DashboardViewModelTests
     private DashboardHeaderViewModel CreateHeader(WeatherSnapshot? weather = null, bool failWeather = false) =>
         new(_time, new StubWeatherService(weather, failWeather), _systemClock, new InlineUiDispatcher(), NullLogger<DashboardHeaderViewModel>.Instance);
 
-    private DashboardContactsViewModel CreateContacts(IContactService contacts) =>
-        new(contacts, new PassThroughContactCache(contacts), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+    private DashboardContactsViewModel CreateContacts(IContactService contacts)
+    {
+        var widgets = new FakeDashboardWidgetSettingsService();
+        return new(contacts, new PassThroughContactCache(contacts), new ContactFavoritesService(widgets, contacts, NullLogger<ContactFavoritesService>.Instance), _features, _phone, _navigation, _menus, widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+    }
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places, IMapLauncher maps) =>
         new(new StubPlaceService(places), _features, maps, _menus, new FakeDashboardWidgetSettingsService(), new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardPlacesViewModel>.Instance);

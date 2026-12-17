@@ -1,3 +1,4 @@
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Models;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
@@ -190,7 +191,7 @@ public sealed class Issue98PhoneTileTests
     [Fact]
     public async Task AdminSetting_ShowsTheStoredValueAndSavesAChangeAtOnce()
     {
-        _widgets.Save(new DashboardWidgetSettings { ShowPhoneTile = true });
+        _widgets.Save(new DashboardWidgetSettings { ShowPhoneTile = true, ContactFavoritesMigrated = true });
         var saves = _widgets.SaveCount;
         var viewModel = CreateAdmin(new FakeAdminSession());
 
@@ -220,6 +221,7 @@ public sealed class Issue98PhoneTileTests
         new(
             _widgets,
             new DashboardViewModelTests.StubContactService([], null),
+            TestFavorites.WithoutStoredContacts(_widgets),
             new DashboardViewModelTests.StubPlaceService([]),
             _features,
             session,
@@ -228,7 +230,7 @@ public sealed class Issue98PhoneTileTests
     private DashboardContactsViewModel Create(IReadOnlyList<SocialContact> contacts)
     {
         var service = new DashboardViewModelTests.StubContactService(contacts, "1");
-        return new(service, new PassThroughContactCache(service), _features, new FakePhoneCallLauncher(), _navigation, _menus, _widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        return new(service, new PassThroughContactCache(service), new ContactFavoritesService(_widgets, service, NullLogger<ContactFavoritesService>.Instance), _features, new FakePhoneCallLauncher(), _navigation, _menus, _widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
     }
 
     private static List<SocialContact> Contacts(params string[] names) =>

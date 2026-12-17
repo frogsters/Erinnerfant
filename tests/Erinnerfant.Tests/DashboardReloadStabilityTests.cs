@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Collections.Specialized;
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Models;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Apps;
@@ -129,13 +130,19 @@ public sealed class DashboardReloadStabilityTests
     }
 
     [Fact]
-    public async Task Contacts_AddedRemovedAndReorderedContacts_ShowAtOnce()
+    public async Task Contacts_NewFavoritesRemovedAndReorderedContacts_ShowAtOnce()
     {
         var people = new List<SocialContact> { Contact("A"), Contact("B") };
-        var section = CreateContacts(people);
+        var widgets = new FakeDashboardWidgetSettingsService();
+        var section = CreateContacts(people, widgets);
         await section.LoadCommand.ExecuteAsync(null);
 
+        // Issue #119: a new contact is no favorite, so it only appears once it is marked as one.
         people.Add(Contact("C"));
+        await section.LoadCommand.ExecuteAsync(null);
+        Assert.Equal(["A", "B"], Names(section));
+
+        widgets.Save(widgets.Current with { SelectedContactIds = widgets.Current.SelectedContactIds.Append(people[2].Id).ToHashSet() });
         await section.LoadCommand.ExecuteAsync(null);
         Assert.Equal(["A", "B", "C"], Names(section));
 
@@ -403,10 +410,11 @@ public sealed class DashboardReloadStabilityTests
     private static Task PublishAsync(CardService cards, string title) =>
         cards.PublishAsync(new ProactiveCard { CardType = ProactiveCardType.General, Title = title, ShortText = title });
 
-    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts)
+    private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeDashboardWidgetSettingsService? widgets = null)
     {
         var service = new DashboardViewModelTests.StubContactService(contacts, "1");
-        return new(service, new PassThroughContactCache(service), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, _settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        widgets ??= new FakeDashboardWidgetSettingsService();
+        return new(service, new PassThroughContactCache(service), new ContactFavoritesService(widgets, service, NullLogger<ContactFavoritesService>.Instance), _features, _phone, _navigation, _menus, widgets, _time, _settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
     }
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places) =>

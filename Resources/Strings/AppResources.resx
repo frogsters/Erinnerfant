@@ -2751,10 +2751,10 @@
     <value>Lege fest, welche Kontakte und Orte die Startseite zeigt. Wie viele Kacheln nebeneinander stehen, richtet sich nach der Schriftgröße.</value>
   </data>
   <data name="DashboardWidgetContactsSelectionTitle" xml:space="preserve">
-    <value>Kontakte auf der Startseite</value>
+    <value>Favoriten auf der Startseite</value>
   </data>
   <data name="DashboardWidgetContactsSelectionHint" xml:space="preserve">
-    <value>Diese Kontakte erscheinen auf der Startseite.</value>
+    <value>Nur diese Favoriten erscheinen auf der Startseite. Beim Kontakt selbst lässt sich das ebenfalls festlegen.</value>
   </data>
   <data name="DashboardWidgetPlacesSelectionTitle" xml:space="preserve">
     <value>Orte auf der Startseite</value>
@@ -3138,7 +3138,7 @@
     <value>Ruhige Check-ins über den Tag mit leisem Klang</value>
   </data>
   <data name="DashboardWidgetContactsEmpty" xml:space="preserve">
-    <value>Niemand ausgewählt: Die Startseite zeigt automatisch die wichtigsten Kontakte – Herz und Stern zuerst, dann die zuletzt angerufenen.</value>
+    <value>Noch keine Favoriten: Die Startseite zeigt keine Kontakte.</value>
   </data>
   <data name="DashboardWidgetAddContactButton" xml:space="preserve">
     <value>+ Kontakt hinzufügen</value>
@@ -5137,5 +5137,20 @@
   </data>
   <data name="KioskPhoneChangeButton" xml:space="preserve">
     <value>Andere Telefon-App wählen</value>
+  </data>
+  <data name="ContactEditFavoriteTitle" xml:space="preserve">
+    <value>Auf der Startseite</value>
+  </data>
+  <data name="ContactEditFavoriteHint" xml:space="preserve">
+    <value>Nur Favoriten erscheinen auf der Startseite.</value>
+  </data>
+  <data name="ContactEditFavoriteYes" xml:space="preserve">
+    <value>Ja, als Favorit zeigen</value>
+  </data>
+  <data name="ContactEditFavoriteNo" xml:space="preserve">
+    <value>Nein</value>
+  </data>
+  <data name="DashboardWidgetClearFavorites" xml:space="preserve">
+    <value>Alle Favoriten entfernen</value>
   </data>
 </root>

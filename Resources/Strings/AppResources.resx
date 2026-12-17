@@ -5225,6 +5225,15 @@
   <data name="NewsPartialLoadWarningFormat" xml:space="preserve">
     <value>Einzelne Quellen konnten nicht geladen werden: {0}</value>
   </data>
+  <data name="NewsFilterAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="NewsFiltersDescription" xml:space="preserve">
+    <value>Nachrichten nach Quelle filtern</value>
+  </data>
+  <data name="NewsNoArticlesForSourceHint" xml:space="preserve">
+    <value>Von dieser Quelle sind gerade keine Nachrichten da. Tippe auf „Alle“, um alle Nachrichten zu sehen.</value>
+  </data>
   <data name="NewsOpenArticleFailed" xml:space="preserve">
     <value>Der Artikel konnte leider nicht im Browser geöffnet werden.</value>
   </data>

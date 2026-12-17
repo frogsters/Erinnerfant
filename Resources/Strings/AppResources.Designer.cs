@@ -15554,6 +15554,33 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Alle.
+        /// </summary>
+        public static string NewsFilterAll {
+            get {
+                return ResourceManager.GetString("NewsFilterAll", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nachrichten nach Quelle filtern.
+        /// </summary>
+        public static string NewsFiltersDescription {
+            get {
+                return ResourceManager.GetString("NewsFiltersDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Von dieser Quelle sind gerade keine Nachrichten da. Tippe auf „Alle“, um alle Nachrichten zu sehen..
+        /// </summary>
+        public static string NewsNoArticlesForSourceHint {
+            get {
+                return ResourceManager.GetString("NewsNoArticlesForSourceHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Nachrichten.
         /// </summary>
         public static string NewsPageTitle {

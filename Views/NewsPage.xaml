@@ -29,6 +29,31 @@
                        Text="{Binding StatusMessage}" />
             </Border>
 
+            <!-- Source filter chips (issue #122): same one-row, sideways scrolling style as the diary filter chips; never wraps. -->
+            <ScrollView x:Name="NewsFilterChipRow"
+                        Orientation="Horizontal"
+                        HorizontalScrollBarVisibility="Never"
+                        IsVisible="{Binding ShowsFilterChips}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.NewsFiltersDescription}">
+                <HorizontalStackLayout Spacing="{DynamicResource SpacingS}"
+                                       BindableLayout.ItemsSource="{Binding FilterChips}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NewsFilterChipViewModel">
+                            <Button Style="{StaticResource FilterChipButton}"
+                                    Text="{Binding Label}"
+                                    Command="{Binding SelectCommand}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
             <Border Style="{StaticResource CardBorder}"
                     IsVisible="{Binding ShowsNoSourcesEnabled}">
                 <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
@@ -43,6 +68,12 @@
                     IsVisible="{Binding ShowsNoArticles}">
                 <Label Style="{StaticResource CardDetailLabel}"
                        Text="{x:Static strings:AppResources.NewsNoArticlesHint}" />
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding ShowsNoArticlesForFilter}">
+                <Label Style="{StaticResource CardDetailLabel}"
+                       Text="{x:Static strings:AppResources.NewsNoArticlesForSourceHint}" />
             </Border>
 
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Articles}"

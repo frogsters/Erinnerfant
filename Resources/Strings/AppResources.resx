@@ -2930,6 +2930,9 @@
   <data name="QuickLaunchSettingsNotInstalled" xml:space="preserve">
     <value>Nicht mehr installiert – bitte entfernen</value>
   </data>
+  <data name="QuickLaunchSettingsLoading" xml:space="preserve">
+    <value>Apps werden geladen…</value>
+  </data>
   <data name="QuickLaunchSettingsAvailableTitle" xml:space="preserve">
     <value>Installierte Apps</value>
   </data>

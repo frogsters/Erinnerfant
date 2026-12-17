@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Resources.Strings;
@@ -30,18 +31,22 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     private bool isSupported = true;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsNoApps))]
     private bool hasNoApps;
 
     [ObservableProperty]
     private bool isKioskActive;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsNoSelection))]
     private bool hasNoSelection = true;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsNoFavorites))]
     private bool hasNoFavorites;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(ShowsNoMatches))]
     private bool hasNoMatches;
 
     [ObservableProperty]
@@ -82,6 +87,27 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     /// <summary>Gets a value indicating whether the device cannot list or start other apps.</summary>
     public bool IsUnsupported => !IsSupported;
 
+    /// <summary>
+    /// Gets a value indicating whether the installed apps are being read (issue #118). The page shows a spinner with
+    /// "Apps werden geladen…" instead of the lists meanwhile.
+    /// </summary>
+    public bool IsLoading => IsBusy;
+
+    /// <summary>Gets a value indicating whether the hint that no app is approved is shown; hidden while loading.</summary>
+    public bool ShowsNoSelection => HasNoSelection && !IsLoading;
+
+    /// <summary>Gets a value indicating whether the hint that no approved app is a favorite is shown; hidden while loading.</summary>
+    public bool ShowsNoFavorites => HasNoFavorites && !IsLoading;
+
+    /// <summary>Gets a value indicating whether the hint that the device has no launchable apps is shown; hidden while loading.</summary>
+    public bool ShowsNoApps => HasNoApps && !IsLoading;
+
+    /// <summary>Gets a value indicating whether the hint that no app matches the search is shown; hidden while loading.</summary>
+    public bool ShowsNoMatches => HasNoMatches && !IsLoading;
+
+    /// <summary>Gets a value indicating whether the card with the installed apps is shown; hidden while loading.</summary>
+    public bool ShowsApps => HasApps && !IsLoading;
+
     /// <summary>Gets a value indicating whether the badges are on but cannot show anything until the notification access is granted.</summary>
     public bool NeedsBadgeAccess => ShowBadges && !HasBadgeAccess;
 
@@ -93,6 +119,21 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 
     /// <summary>Gets a value indicating whether the list of installed apps has entries to show.</summary>
     public bool HasApps => Options.Count > 0;
+
+    /// <inheritdoc />
+    protected override void OnPropertyChanged(PropertyChangedEventArgs e)
+    {
+        base.OnPropertyChanged(e);
+        if (e.PropertyName == nameof(IsBusy))
+        {
+            OnPropertyChanged(nameof(IsLoading));
+            OnPropertyChanged(nameof(ShowsNoSelection));
+            OnPropertyChanged(nameof(ShowsNoFavorites));
+            OnPropertyChanged(nameof(ShowsNoApps));
+            OnPropertyChanged(nameof(ShowsNoMatches));
+            OnPropertyChanged(nameof(ShowsApps));
+        }
+    }
 
     /// <summary>Reads the installed apps and the choice again; called whenever the page appears.</summary>
     [RelayCommand]
@@ -207,6 +248,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 
         HasNoMatches = _allOptions.Count > 0 && Options.Count == 0;
         OnPropertyChanged(nameof(HasApps));
+        OnPropertyChanged(nameof(ShowsApps));
     }
 
     private void UpdateSelectionState()

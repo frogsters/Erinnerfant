@@ -85,12 +85,23 @@
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsSelectedTitle}" />
+                <!-- Spinner while the installed apps are read (issue #118); the catalog reads them off the UI thread. -->
+                <HorizontalStackLayout x:Name="SelectedLoading"
+                                       Spacing="{DynamicResource SpacingSM}"
+                                       IsVisible="{Binding IsLoading}">
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       Color="{DynamicResource Primary}"
+                                       VerticalOptions="Center" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           VerticalOptions="Center"
+                           Text="{x:Static strings:AppResources.QuickLaunchSettingsLoading}" />
+                </HorizontalStackLayout>
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsNoSelection}"
-                       IsVisible="{Binding HasNoSelection}" />
+                       IsVisible="{Binding ShowsNoSelection}" />
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsNoFavorites}"
-                       IsVisible="{Binding HasNoFavorites}" />
+                       IsVisible="{Binding ShowsNoFavorites}" />
                 <VerticalStackLayout x:Name="SelectedApps"
                                      Style="{StaticResource ListLayout}"
                                      BindableLayout.ItemsSource="{Binding SelectedApps}">
@@ -176,9 +187,10 @@
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsAvailableTitle}" />
+                <!-- Spinner while the installed apps are read (issue #118); the catalog reads them off the UI thread. -->
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsNoApps}"
-                       IsVisible="{Binding HasNoApps}" />
+                       IsVisible="{Binding ShowsNoApps}" />
                 <Border Style="{StaticResource InputBorder}"
                         IsVisible="{Binding IsSearchVisible}">
                     <Entry x:Name="SearchEntry"
@@ -189,14 +201,14 @@
                 </Border>
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsNoMatches}"
-                       IsVisible="{Binding HasNoMatches}" />
+                       IsVisible="{Binding ShowsNoMatches}" />
                 <!-- The installed apps share one card; thin lines separate the rows (issue #118). -->
                 <Border x:Name="AppOptionsCard"
                         Style="{StaticResource SettingsGroupCard}"
                         Stroke="{DynamicResource SurfaceStrokeBrush}"
                         StrokeThickness="1"
                         Padding="0"
-                        IsVisible="{Binding HasApps}">
+                        IsVisible="{Binding ShowsApps}">
                     <VerticalStackLayout x:Name="AppOptions"
                                          Spacing="0"
                                          BindableLayout.ItemsSource="{Binding Options}">

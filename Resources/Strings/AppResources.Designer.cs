@@ -8724,6 +8724,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Apps werden geladen….
+        /// </summary>
+        public static string QuickLaunchSettingsLoading {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsLoading", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Installierte Apps.
         /// </summary>
         public static string QuickLaunchSettingsAvailableTitle {

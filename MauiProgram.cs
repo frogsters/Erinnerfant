@@ -242,10 +242,13 @@ public static class MauiProgram
         builder.Services.AddSingleton<Platforms.Android.Services.Phone.AndroidDefaultDialerService>();
         builder.Services.AddSingleton<IDefaultDialerService>(services => services.GetRequiredService<Platforms.Android.Services.Phone.AndroidDefaultDialerService>());
         builder.Services.AddSingleton<IInAppCallPlacer, Platforms.Android.Services.Phone.AndroidInAppCallPlacer>();
+        builder.Services.AddSingleton<IPhoneNumberFormatter, Platforms.Android.Services.Phone.AndroidPhoneNumberFormatter>();
 #else
         builder.Services.AddSingleton<IDefaultDialerService, UnsupportedDefaultDialerService>();
         builder.Services.AddSingleton<IInAppCallPlacer, UnsupportedInAppCallPlacer>();
+        builder.Services.AddSingleton<IPhoneNumberFormatter, PlainPhoneNumberFormatter>();
 #endif
+        builder.Services.AddSingleton<IOngoingCallService, OngoingCallService>();
 
         // Calls stay in the own call screen while Erinnerfant is the default phone app (issue #97).
         builder.Services.AddSingleton<IPhoneCallLauncher>(services => new TrackingPhoneCallLauncher(

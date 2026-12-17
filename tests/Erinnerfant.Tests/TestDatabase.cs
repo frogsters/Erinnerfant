@@ -35,6 +35,7 @@ internal sealed class TestDatabase : IAsyncDisposable
         ProfileAnswers = new ProfileAnswerRepository(_provider);
         DiceQuizRounds = new DiceQuizRoundRepository(_provider);
         DrawingRounds = new DrawingRoundRepository(_provider);
+        Alarms = new AlarmRepository(_provider);
     }
 
     public ISqliteConnectionProvider Provider => _provider;
@@ -78,6 +79,8 @@ internal sealed class TestDatabase : IAsyncDisposable
     public ProfileAnswerRepository ProfileAnswers { get; }
 
     public DiceQuizRoundRepository DiceQuizRounds { get; }
+
+    public AlarmRepository Alarms { get; }
 
     public DrawingRoundRepository DrawingRounds { get; }
 

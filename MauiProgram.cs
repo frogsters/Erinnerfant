@@ -380,6 +380,12 @@ public static class MauiProgram
 #else
         builder.Services.AddSingleton<ISystemClockMonitor, UnsupportedSystemClockMonitor>();
 #endif
+
+        // Alarms of the own clock page (#106).
+        builder.Services.AddSingleton<IAlarmRepository, AlarmRepository>();
+        builder.Services.AddSingleton<IAlarmScheduler, UnsupportedAlarmScheduler>();
+        builder.Services.AddSingleton<IAlarmPermissionService, UnsupportedAlarmPermissionService>();
+        builder.Services.AddSingleton<IAlarmService, AlarmService>();
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
         builder.Services.AddSingleton<IDashboardWidgetSettingsService, PreferencesDashboardWidgetSettingsService>();

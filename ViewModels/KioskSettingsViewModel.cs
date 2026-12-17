@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Kiosk;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
@@ -10,12 +11,14 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model of the kiosk mode settings (issue #30): screen pinning on start, the optional home launcher and actions
-/// to start or end the pinning right away. The page belongs to the admin tier, so the admin PIN guards every switch.
+/// to start or end the pinning right away, and whether Erinnerfant is the default phone app (issue #97). The page belongs to the
+/// admin tier, so the admin PIN guards every switch.
 /// </summary>
 public partial class KioskSettingsViewModel : AdminViewModelBase
 {
     private readonly ISettingsService _settings;
     private readonly IKioskService _kiosk;
+    private readonly IDefaultDialerService _defaultDialer;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="KioskSettingsViewModel"/> class.
@@ -23,12 +26,14 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
     public KioskSettingsViewModel(
         ISettingsService settings,
         IKioskService kiosk,
+        IDefaultDialerService defaultDialer,
         IAdminSessionService adminSession,
         ILogger<KioskSettingsViewModel> logger)
         : base(adminSession, logger)
     {
         _settings = settings;
         _kiosk = kiosk;
+        _defaultDialer = defaultDialer;
         var current = settings.Current;
 
         StartGroup = new(
@@ -72,6 +77,17 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
     /// <summary>Gets whether the app is the default home app, as a sentence.</summary>
     public string HomeStatusText => _kiosk.IsDefaultHomeApp ? AppResources.KioskHomeIsDefault : AppResources.KioskHomeIsNotDefault;
 
+    /// <summary>Gets a value indicating whether the device lets apps become the default phone app.</summary>
+    public bool IsDialerRoleSupported => _defaultDialer.IsSupported;
+
+    /// <summary>Gets whether Erinnerfant is the default phone app, as a sentence.</summary>
+    public string DialerStatusText =>
+        _defaultDialer.IsDefaultDialer ? AppResources.KioskPhoneIsDefault : AppResources.KioskPhoneIsNotDefault;
+
+    /// <summary>Gets the caption of the button that sets Erinnerfant as default phone app or changes it back.</summary>
+    public string DialerButtonText =>
+        _defaultDialer.IsDefaultDialer ? AppResources.KioskPhoneChangeButton : AppResources.KioskPhoneSetButton;
+
     /// <summary>Reads the current state again; called whenever the page appears, e.g. back from the system settings.</summary>
     [RelayCommand]
     private void Refresh() => NotifyStateChanged();
@@ -100,6 +116,28 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
         }
 
         return Task.CompletedTask;
+    });
+
+    /// <summary>
+    /// Asks the system to make Erinnerfant the default phone app, or opens the default apps of the system settings to choose
+    /// another one; Android offers no way back from the role request itself.
+    /// </summary>
+    [RelayCommand]
+    private Task ChangeDefaultDialerAsync() => RunAdminAsync(async () =>
+    {
+        if (_defaultDialer.IsDefaultDialer)
+        {
+            if (!await _defaultDialer.OpenDefaultAppsSettingsAsync())
+            {
+                ErrorMessage = AppResources.ErrorGeneric;
+            }
+        }
+        else
+        {
+            await _defaultDialer.RequestDefaultDialerAsync();
+        }
+
+        NotifyStateChanged();
     });
 
     private static Choice[] OnOffChoices() => new Choice[]
@@ -137,5 +175,7 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
         OnPropertyChanged(nameof(ToggleButtonText));
         OnPropertyChanged(nameof(CanChooseHome));
         OnPropertyChanged(nameof(HomeStatusText));
+        OnPropertyChanged(nameof(DialerStatusText));
+        OnPropertyChanged(nameof(DialerButtonText));
     }
 }

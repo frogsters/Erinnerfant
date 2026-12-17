@@ -10,6 +10,7 @@ public class KioskSettingsViewModelTests
     private readonly FakeSettingsService _settings = new();
     private readonly FakeKioskService _kiosk = new();
     private readonly FakeAdminSession _session = new();
+    private readonly FakeDefaultDialerService _dialer = new();
 
     [Fact]
     public void BothOptions_StartOff()
@@ -147,11 +148,60 @@ public class KioskSettingsViewModelTests
         Assert.Contains("App anheften", AppResources.KioskStartHint, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task DefaultPhoneApp_CanBeSetHere()
+    {
+        var viewModel = CreateViewModel();
+        Assert.True(viewModel.IsDialerRoleSupported);
+        Assert.Equal(AppResources.KioskPhoneIsNotDefault, viewModel.DialerStatusText);
+        Assert.Equal(AppResources.KioskPhoneSetButton, viewModel.DialerButtonText);
+        var changed = new List<string?>();
+        viewModel.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        await viewModel.ChangeDefaultDialerCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _dialer.Requests);
+        Assert.Equal(AppResources.KioskPhoneIsDefault, viewModel.DialerStatusText);
+        Assert.Equal(AppResources.KioskPhoneChangeButton, viewModel.DialerButtonText);
+        Assert.Contains(nameof(KioskSettingsViewModel.DialerStatusText), changed);
+    }
+
+    [Fact]
+    public async Task DefaultPhoneApp_IsChangedBackInTheSystemSettings()
+    {
+        _dialer.IsDefaultDialer = true;
+        var viewModel = CreateViewModel();
+
+        await viewModel.ChangeDefaultDialerCommand.ExecuteAsync(null);
+
+        Assert.Equal(1, _dialer.SettingsOpened);
+        Assert.Equal(0, _dialer.Requests);
+    }
+
+    [Fact]
+    public async Task DefaultPhoneApp_NeedsTheAdminTier()
+    {
+        _session.IsAdminUnlocked = false;
+        var viewModel = CreateViewModel();
+
+        await viewModel.ChangeDefaultDialerCommand.ExecuteAsync(null);
+
+        Assert.Equal(0, _dialer.Requests);
+    }
+
+    [Fact]
+    public void DefaultPhoneApp_IsHiddenWithoutThePhoneRole()
+    {
+        _dialer.IsSupported = false;
+
+        Assert.False(CreateViewModel().IsDialerRoleSupported);
+    }
+
     private static ChoiceOptionViewModel Selected(ChoiceGroupViewModel group) => group.Options.Single(o => o.IsSelected);
 
     private static ChoiceOptionViewModel Option(ChoiceGroupViewModel group, bool value) =>
         group.Options.Single(o => (bool)o.Value == value);
 
     private KioskSettingsViewModel CreateViewModel() =>
-        new(_settings, _kiosk, _session, NullLogger<KioskSettingsViewModel>.Instance);
+        new(_settings, _kiosk, _dialer, _session, NullLogger<KioskSettingsViewModel>.Instance);
 }

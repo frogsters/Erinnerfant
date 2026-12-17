@@ -135,7 +135,7 @@ public class SegmentedChoiceRowTests
     [Fact]
     public void KioskPage_KeepsItsTwoOptionGroupsVertical()
     {
-        var viewModel = new KioskSettingsViewModel(_settings, new FakeKioskService(), new FakeAdminSession(), NullLogger<KioskSettingsViewModel>.Instance);
+        var viewModel = new KioskSettingsViewModel(_settings, new FakeKioskService(), new FakeDefaultDialerService(), new FakeAdminSession(), NullLogger<KioskSettingsViewModel>.Instance);
 
         Assert.True(viewModel.StartGroup.UsesVerticalList);
         Assert.True(viewModel.LauncherGroup.UsesVerticalList);

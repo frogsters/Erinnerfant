@@ -5117,4 +5117,22 @@
   <data name="PhoneContactDeleteFailed" xml:space="preserve">
     <value>Der Kontakt konnte nicht gelöscht werden.</value>
   </data>
+  <data name="KioskPhoneTitle" xml:space="preserve">
+    <value>Standard-Telefon-App</value>
+  </data>
+  <data name="KioskPhoneHint" xml:space="preserve">
+    <value>Als Standard-Telefon-App zeigt Erinnerfant eingehende und laufende Anrufe mit einer eigenen großen Anruf-Oberfläche, auch im Kiosk-Modus. Zurückstellen geht jederzeit hier oder in den Android-Einstellungen unter Standard-Apps.</value>
+  </data>
+  <data name="KioskPhoneIsDefault" xml:space="preserve">
+    <value>Erinnerfant ist die Standard-Telefon-App.</value>
+  </data>
+  <data name="KioskPhoneIsNotDefault" xml:space="preserve">
+    <value>Eine andere App ist die Standard-Telefon-App.</value>
+  </data>
+  <data name="KioskPhoneSetButton" xml:space="preserve">
+    <value>Erinnerfant als Standard festlegen</value>
+  </data>
+  <data name="KioskPhoneChangeButton" xml:space="preserve">
+    <value>Andere Telefon-App wählen</value>
+  </data>
 </root>

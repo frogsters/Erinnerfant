@@ -77,6 +77,24 @@
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>
+
+            <!-- Default phone app (issue #97), independent of the pinning -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsDialerRoleSupported}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.KioskPhoneTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.KioskPhoneHint}" />
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                        <Label Text="{Binding DialerStatusText}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{Binding DialerButtonText}"
+                                Command="{Binding ChangeDefaultDialerCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

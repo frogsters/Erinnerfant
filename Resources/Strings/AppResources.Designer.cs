@@ -15283,5 +15283,59 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PhoneContactDeleteFailed", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard-Telefon-App.
+        /// </summary>
+        public static string KioskPhoneTitle {
+            get {
+                return ResourceManager.GetString("KioskPhoneTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Als Standard-Telefon-App zeigt Erinnerfant eingehende und laufende Anrufe mit einer eigenen großen A....
+        /// </summary>
+        public static string KioskPhoneHint {
+            get {
+                return ResourceManager.GetString("KioskPhoneHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant ist die Standard-Telefon-App..
+        /// </summary>
+        public static string KioskPhoneIsDefault {
+            get {
+                return ResourceManager.GetString("KioskPhoneIsDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eine andere App ist die Standard-Telefon-App..
+        /// </summary>
+        public static string KioskPhoneIsNotDefault {
+            get {
+                return ResourceManager.GetString("KioskPhoneIsNotDefault", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant als Standard festlegen.
+        /// </summary>
+        public static string KioskPhoneSetButton {
+            get {
+                return ResourceManager.GetString("KioskPhoneSetButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Andere Telefon-App wählen.
+        /// </summary>
+        public static string KioskPhoneChangeButton {
+            get {
+                return ResourceManager.GetString("KioskPhoneChangeButton", resourceCulture);
+            }
+        }
     }
 }

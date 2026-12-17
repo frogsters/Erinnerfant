@@ -6,7 +6,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 
 ## Features
 
-- Initial setup with the user's name (in caregiver mode)
+- Setup assistant on the first start (in caregiver mode): name and date of birth, one of four display packages and launcher or kiosk mode; it can be started again from the settings (see [Setup Assistant](#setup-assistant))
 - Daily event log ("Was war heute wichtig?", opened with "Notiz" from the Today panel of the start page) – text or German speech input via a compact microphone icon inside the text box
 - Diary ("Tagebuch") as its own entry of the bottom navigation bar: a calm timeline of the day with logged events, appointments, places and calls, a short look back at yesterday, arrow buttons and swipes to page through the days and a large **Heute** button (see [Diary](#diary))
 - Calm start page (dashboard): a header in the app color with a large clock, the date and the weather that collapses while scrolling, a sticky help strip beneath it (or a compact SOS icon button in the title bar), a task bar in the accent color with the open tasks that is itself the progress bar, favorite contacts as round avatars, place tiles with subtle pictures, and a full-width Today panel with a rule-based summary of today and the buttons "Notiz" and "Tagebuch" (see [Start Page](#start-page))
@@ -127,6 +127,25 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 - Database schema changes go through the model classes: `SqliteConnectionProvider` calls `CreateTableAsync` for every table, which adds new tables and columns to existing databases. Enum values are stored as integers, so new members are appended only.
 - `Models`, `Data` and the domain services must stay MAUI-free so they can be tested.
 - Nothing that `App` depends on may create pages or controls in its constructor: they would be built before `App.xaml` has loaded the styles and fail on `StaticResource` (#16). Create the shell in `CreateWindow`.
+
+## Setup Assistant
+
+The setup assistant ([#117](https://github.com/frogsters/Erinnerfant/issues/117)) replaces the former name-only setup. The start page opens it when the name or the date of birth of the primary person is missing, which is the case on a new installation; the caregiver unlocks it with the admin PIN or creates it first. Installations that are already set up are not sent through it again after an update. It has three steps and stores nothing before **Fertig**, so a setup left halfway is offered again on the next start:
+
+1. **Persönliche Angaben:** name and exact date of birth.
+2. **Darstellung:** one of four packages. A package is only a starting point; every value stays adjustable in the settings, and values it does not mention (theme, colors, metrics) stay unchanged. The current package is preselected; settings that were fine-tuned afterwards match none, which the step points out.
+
+   | Package | Text size | View | Interaction | Contrast | Help strip |
+   | --- | --- | --- | --- | --- | --- |
+   | Noch fit | Klein | normal, with elephant | Beides | unchanged | visible |
+   | Leicht unterstützt | Normal | normal, with elephant | Beides | unchanged | visible |
+   | Deutlich unterstützt | Groß | simple | Einfach | unchanged | visible |
+   | Stark unterstützt | Sehr groß | simple | Einfach | high | visible |
+
+   "Unchanged" keeps the device-controlled or normal contrast; only a previous high contrast goes back to the device setting. "Sehr klein" stays unused, so the settings can still go smaller.
+3. **Startbildschirm und Kioskmodus:** launcher only, kiosk mode only, both, or neither, each with a short explanation. After **Fertig** Android asks right away: for the launcher it opens the choice of the default home app (and pins on the return when the kiosk mode is chosen too), for the kiosk mode alone it asks to confirm the screen pinning.
+
+`SetupPresets` (`Services/Settings`) holds the packages and home screen modes. The settings start page shows an own section below the groups with only the entry **Einrichtungsassistent**, which starts the whole assistant again.
 
 ## Appearance and Accessibility
 

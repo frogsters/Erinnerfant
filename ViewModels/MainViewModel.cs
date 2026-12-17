@@ -231,6 +231,10 @@ public partial class MainViewModel : ViewModelBase
     }
 
     /// <summary>Loads the sections, the Today panel and the task bar and delivers help requests kept offline.</summary>
+    /// <summary>Opens the own clock with the alarms; a tap on the start page clock (issue #106).</summary>
+    [RelayCommand]
+    private Task OpenClockAsync() => _navigation.PushAsync(Routes.Clock);
+
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {

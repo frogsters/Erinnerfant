@@ -123,8 +123,14 @@
                     <Grid VerticalOptions="Start">
                         <VerticalStackLayout VerticalOptions="Start">
                             <HorizontalStackLayout Spacing="{DynamicResource SpacingM}">
-                            <Label Style="{StaticResource DashboardClockLabel}"
-                                   Text="{Binding Header.TimeText}" />
+                            <Label x:Name="DashboardClock"
+                                   Style="{StaticResource DashboardClockLabel}"
+                                   Text="{Binding Header.TimeText}">
+                                <!-- A tap on the time opens the own clock with the alarms (issue #106). -->
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding OpenClockCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
                             <!-- With the elephant the weather moves beside the clock. -->
                             <HorizontalStackLayout Spacing="{DynamicResource SpacingXS}"
                                                    VerticalOptions="Center"
@@ -189,8 +195,13 @@
                       ColumnSpacing="{DynamicResource SpacingSM}"
                       VerticalOptions="Start"
                       Opacity="0">
-                    <Label Style="{StaticResource DashboardCompactTimeLabel}"
-                           Text="{Binding Header.TimeText}" />
+                    <Label x:Name="DashboardCompactClock"
+                           Style="{StaticResource DashboardCompactTimeLabel}"
+                           Text="{Binding Header.TimeText}">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenClockCommand}" />
+                        </Label.GestureRecognizers>
+                    </Label>
                     <Label Grid.Column="1"
                            Style="{StaticResource DashboardHeaderTextLabel}"
                            LineBreakMode="TailTruncation"

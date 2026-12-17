@@ -168,8 +168,8 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
     internal void UpdateClock()
     {
         var now = _timeProvider.GetLocalNow();
-        TimeText = now.ToString("HH:mm", CultureInfo.CurrentCulture);
-        DateText = now.ToString(AppResources.DashboardDateFormat, CultureInfo.CurrentCulture);
+        TimeText = ClockPresentation.FormatTime(now);
+        DateText = ClockPresentation.FormatDate(now);
         OnPropertyChanged(nameof(AccessibleText));
     }
 

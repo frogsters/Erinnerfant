@@ -14068,5 +14068,329 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("AlarmSnoozeFormat", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Uhr.
+        /// </summary>
+        public static string ClockTitle {
+            get {
+                return ResourceManager.GetString("ClockTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker.
+        /// </summary>
+        public static string ClockAlarmsHeading {
+            get {
+                return ResourceManager.GetString("ClockAlarmsHeading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch kein Wecker gestellt..
+        /// </summary>
+        public static string ClockNoAlarms {
+            get {
+                return ResourceManager.GetString("ClockNoAlarms", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker stellen.
+        /// </summary>
+        public static string ClockAddAlarm {
+            get {
+                return ResourceManager.GetString("ClockAddAlarm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Damit der Wecker pünktlich und auch bei gesperrtem Bildschirm klingelt, braucht Erinnerfant eine Erlaubnis in den Einstellungen..
+        /// </summary>
+        public static string ClockAlarmPermissionHint {
+            get {
+                return ResourceManager.GetString("ClockAlarmPermissionHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erlauben.
+        /// </summary>
+        public static string ClockAlarmPermissionButton {
+            get {
+                return ResourceManager.GetString("ClockAlarmPermissionButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kiosk-Modus aktiv.
+        /// </summary>
+        public static string ClockAlarmPermissionKioskTitle {
+            get {
+                return ResourceManager.GetString("ClockAlarmPermissionKioskTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Einstellungen lassen sich im Kiosk-Modus nicht öffnen. Bitte den Kiosk-Modus kurz beenden und die Erlaubnis dann erteilen..
+        /// </summary>
+        public static string ClockAlarmPermissionKioskMessage {
+            get {
+                return ResourceManager.GetString("ClockAlarmPermissionKioskMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einmal.
+        /// </summary>
+        public static string AlarmRepeatOnce {
+            get {
+                return ResourceManager.GetString("AlarmRepeatOnce", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Täglich.
+        /// </summary>
+        public static string AlarmRepeatDaily {
+            get {
+                return ResourceManager.GetString("AlarmRepeatDaily", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Montag bis Freitag.
+        /// </summary>
+        public static string AlarmRepeatWorkdays {
+            get {
+                return ResourceManager.GetString("AlarmRepeatWorkdays", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Am Wochenende.
+        /// </summary>
+        public static string AlarmRepeatWeekend {
+            get {
+                return ResourceManager.GetString("AlarmRepeatWeekend", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schlummert bis {0}.
+        /// </summary>
+        public static string AlarmSnoozedUntilFormat {
+            get {
+                return ResourceManager.GetString("AlarmSnoozedUntilFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker {0}, {1}, {2}.
+        /// </summary>
+        public static string AlarmRowDescriptionFormat {
+            get {
+                return ResourceManager.GetString("AlarmRowDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to eingeschaltet.
+        /// </summary>
+        public static string AlarmStateOn {
+            get {
+                return ResourceManager.GetString("AlarmStateOn", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to ausgeschaltet.
+        /// </summary>
+        public static string AlarmStateOff {
+            get {
+                return ResourceManager.GetString("AlarmStateOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker stellen.
+        /// </summary>
+        public static string AlarmEditTitleNew {
+            get {
+                return ResourceManager.GetString("AlarmEditTitleNew", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker ändern.
+        /// </summary>
+        public static string AlarmEditTitleExisting {
+            get {
+                return ResourceManager.GetString("AlarmEditTitleExisting", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eine Stunde später.
+        /// </summary>
+        public static string AlarmEditHourUp {
+            get {
+                return ResourceManager.GetString("AlarmEditHourUp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eine Stunde früher.
+        /// </summary>
+        public static string AlarmEditHourDown {
+            get {
+                return ResourceManager.GetString("AlarmEditHourDown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fünf Minuten später.
+        /// </summary>
+        public static string AlarmEditMinuteUp {
+            get {
+                return ResourceManager.GetString("AlarmEditMinuteUp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fünf Minuten früher.
+        /// </summary>
+        public static string AlarmEditMinuteDown {
+            get {
+                return ResourceManager.GetString("AlarmEditMinuteDown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wiederholen an.
+        /// </summary>
+        public static string AlarmEditRepeatHeading {
+            get {
+                return ResourceManager.GetString("AlarmEditRepeatHeading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne ausgewählten Tag klingelt der Wecker einmal..
+        /// </summary>
+        public static string AlarmEditRepeatHint {
+            get {
+                return ResourceManager.GetString("AlarmEditRepeatHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string AlarmEditSave {
+            get {
+                return ResourceManager.GetString("AlarmEditSave", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker löschen.
+        /// </summary>
+        public static string AlarmEditDelete {
+            get {
+                return ResourceManager.GetString("AlarmEditDelete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker löschen.
+        /// </summary>
+        public static string AlarmDeleteTitle {
+            get {
+                return ResourceManager.GetString("AlarmDeleteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Den Wecker um {0} wirklich löschen?.
+        /// </summary>
+        public static string AlarmDeleteMessageFormat {
+            get {
+                return ResourceManager.GetString("AlarmDeleteMessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string AlarmDeleteAccept {
+            get {
+                return ResourceManager.GetString("AlarmDeleteAccept", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mo.
+        /// </summary>
+        public static string WeekdayShortMonday {
+            get {
+                return ResourceManager.GetString("WeekdayShortMonday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Di.
+        /// </summary>
+        public static string WeekdayShortTuesday {
+            get {
+                return ResourceManager.GetString("WeekdayShortTuesday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mi.
+        /// </summary>
+        public static string WeekdayShortWednesday {
+            get {
+                return ResourceManager.GetString("WeekdayShortWednesday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Do.
+        /// </summary>
+        public static string WeekdayShortThursday {
+            get {
+                return ResourceManager.GetString("WeekdayShortThursday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fr.
+        /// </summary>
+        public static string WeekdayShortFriday {
+            get {
+                return ResourceManager.GetString("WeekdayShortFriday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sa.
+        /// </summary>
+        public static string WeekdayShortSaturday {
+            get {
+                return ResourceManager.GetString("WeekdayShortSaturday", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to So.
+        /// </summary>
+        public static string WeekdayShortSunday {
+            get {
+                return ResourceManager.GetString("WeekdayShortSunday", resourceCulture);
+            }
+        }
     }
 }

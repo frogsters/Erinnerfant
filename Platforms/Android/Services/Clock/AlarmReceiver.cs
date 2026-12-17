@@ -1,4 +1,3 @@
-using System.Globalization;
 using Android.App;
 using Android.Content;
 using Android.OS;
@@ -141,8 +140,7 @@ public sealed class AlarmReceiver : BroadcastReceiver
         }
 
         var first = ringing[0];
-        var timeText = new TimeOnly(first.Hour, first.Minute).ToString("t", CultureInfo.CurrentCulture);
-        AlarmRinging.Start(context, ringing.Select(a => a.Id).ToList(), timeText);
+        AlarmRinging.Start(context, ringing.Select(a => a.Id).ToList(), ViewModels.ClockPresentation.FormatTime(first.Hour, first.Minute));
     }
 
     private static PowerManager.WakeLock? AcquireWakeLock(Context context)

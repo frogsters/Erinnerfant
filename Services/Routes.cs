@@ -173,4 +173,10 @@ public static class Routes
 
     /// <summary>Sub-page assigning one contact to a group and rating it (admin tier).</summary>
     public const string ContactEdit = "ContactEditPage";
+
+    /// <summary>Sub-page with the own clock and the alarms, opened by a tap on the start page clock (issue #106).</summary>
+    public const string Clock = "ClockPage";
+
+    /// <summary>Sub-page setting or changing one alarm of the clock page (issue #106).</summary>
+    public const string AlarmEdit = "AlarmEditPage";
 }

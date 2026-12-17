@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.AlarmEditPage"
+             x:DataType="vm:AlarmEditViewModel"
+             Title="{Binding Title}">
+
+    <!-- Sets one alarm with large buttons instead of a small time picker (issue #106). -->
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource HeadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level1"
+                   Text="{Binding Title}" />
+
+            <Grid ColumnDefinitions="*,Auto,*"
+                  RowDefinitions="Auto,Auto,Auto"
+                  ColumnSpacing="{DynamicResource SpacingM}"
+                  SemanticProperties.Description="{Binding TimeText}">
+                <Button x:Name="HourUpButton"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="+"
+                        FontSize="{DynamicResource FontSizeHeadline}"
+                        Command="{Binding HourUpCommand}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.AlarmEditHourUp}" />
+                <Label Grid.Row="1"
+                       HorizontalOptions="Center"
+                       FontSize="{DynamicResource FontSizeClock}"
+                       FontAttributes="Bold"
+                       Text="{Binding HourText}" />
+                <Button x:Name="HourDownButton"
+                        Grid.Row="2"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="−"
+                        FontSize="{DynamicResource FontSizeHeadline}"
+                        Command="{Binding HourDownCommand}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.AlarmEditHourDown}" />
+
+                <Label Grid.Row="1"
+                       Grid.Column="1"
+                       VerticalOptions="Center"
+                       FontSize="{DynamicResource FontSizeClock}"
+                       FontAttributes="Bold"
+                       Text=":" />
+
+                <Button x:Name="MinuteUpButton"
+                        Grid.Column="2"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="+"
+                        FontSize="{DynamicResource FontSizeHeadline}"
+                        Command="{Binding MinuteUpCommand}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.AlarmEditMinuteUp}" />
+                <Label Grid.Row="1"
+                       Grid.Column="2"
+                       HorizontalOptions="Center"
+                       FontSize="{DynamicResource FontSizeClock}"
+                       FontAttributes="Bold"
+                       Text="{Binding MinuteText}" />
+                <Button x:Name="MinuteDownButton"
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="−"
+                        FontSize="{DynamicResource FontSizeHeadline}"
+                        Command="{Binding MinuteDownCommand}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.AlarmEditMinuteDown}" />
+            </Grid>
+
+            <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.AlarmEditRepeatHeading}" />
+                <FlexLayout Wrap="Wrap"
+                            AlignItems="Start"
+                            BindableLayout.ItemsSource="{Binding Weekdays}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:WeekdayToggleViewModel">
+                            <Button Style="{StaticResource SuggestionChipButton}"
+                                    MinimumWidthRequest="64"
+                                    Text="{Binding Name}"
+                                    Command="{Binding ToggleCommand}">
+                                <Button.Triggers>
+                                    <DataTrigger TargetType="Button" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
+                                    </DataTrigger>
+                                </Button.Triggers>
+                            </Button>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding RepeatText}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.AlarmEditRepeatHint}" />
+            </VerticalStackLayout>
+
+            <Button x:Name="SaveAlarmButton"
+                    Text="{x:Static strings:AppResources.AlarmEditSave}"
+                    Command="{Binding SaveCommand}" />
+            <Button x:Name="DeleteAlarmButton"
+                    Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.AlarmEditDelete}"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding IsExisting}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

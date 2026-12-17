@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.ClockPage"
+             x:DataType="vm:ClockViewModel"
+             Title="{x:Static strings:AppResources.ClockTitle}">
+
+    <!-- The own clock with the alarms the senior sets himself (issue #106). -->
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <VerticalStackLayout HorizontalOptions="Center">
+                <Label x:Name="ClockTimeLabel"
+                       HorizontalOptions="Center"
+                       FontSize="{DynamicResource FontSizeClock}"
+                       FontAttributes="Bold"
+                       SemanticProperties.HeadingLevel="Level1"
+                       Text="{Binding TimeText}" />
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       Text="{Binding DateText}" />
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{x:Static strings:AppResources.ClockAlarmsHeading}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding ShowPermissionHint}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Label Text="{x:Static strings:AppResources.ClockAlarmPermissionHint}" />
+                    <Button x:Name="AllowAlarmsButton"
+                            Style="{StaticResource SecondaryButton}"
+                            Text="{x:Static strings:AppResources.ClockAlarmPermissionButton}"
+                            Command="{Binding AllowAlarmsCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.ClockNoAlarms}"
+                   IsVisible="{Binding HasNoAlarms}" />
+
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Alarms}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AlarmRowViewModel">
+                        <Border Style="{StaticResource ListItemBorder}"
+                                SemanticProperties.Description="{Binding AccessibleName}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding EditCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label FontSize="{DynamicResource FontSizeHeadline}"
+                                           FontAttributes="Bold"
+                                           Text="{Binding TimeText}" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding RepeatText}" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding SnoozeText}"
+                                           IsVisible="{Binding IsSnoozed}" />
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1"
+                                        VerticalOptions="Center"
+                                        IsToggled="{Binding IsEnabled, Mode=TwoWay}"
+                                        SemanticProperties.Description="{Binding AccessibleName}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button x:Name="AddAlarmButton"
+                    Text="{x:Static strings:AppResources.ClockAddAlarm}"
+                    Command="{Binding AddAlarmCommand}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

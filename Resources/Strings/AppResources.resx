@@ -4712,4 +4712,112 @@
   <data name="AlarmSnoozeFormat" xml:space="preserve">
     <value>Schlummern ({0} Min.)</value>
   </data>
+  <data name="ClockTitle" xml:space="preserve">
+    <value>Uhr</value>
+  </data>
+  <data name="ClockAlarmsHeading" xml:space="preserve">
+    <value>Wecker</value>
+  </data>
+  <data name="ClockNoAlarms" xml:space="preserve">
+    <value>Noch kein Wecker gestellt.</value>
+  </data>
+  <data name="ClockAddAlarm" xml:space="preserve">
+    <value>Wecker stellen</value>
+  </data>
+  <data name="ClockAlarmPermissionHint" xml:space="preserve">
+    <value>Damit der Wecker pünktlich und auch bei gesperrtem Bildschirm klingelt, braucht Erinnerfant eine Erlaubnis in den Einstellungen.</value>
+  </data>
+  <data name="ClockAlarmPermissionButton" xml:space="preserve">
+    <value>Erlauben</value>
+  </data>
+  <data name="ClockAlarmPermissionKioskTitle" xml:space="preserve">
+    <value>Kiosk-Modus aktiv</value>
+  </data>
+  <data name="ClockAlarmPermissionKioskMessage" xml:space="preserve">
+    <value>Die Einstellungen lassen sich im Kiosk-Modus nicht öffnen. Bitte den Kiosk-Modus kurz beenden und die Erlaubnis dann erteilen.</value>
+  </data>
+  <data name="AlarmRepeatOnce" xml:space="preserve">
+    <value>Einmal</value>
+  </data>
+  <data name="AlarmRepeatDaily" xml:space="preserve">
+    <value>Täglich</value>
+  </data>
+  <data name="AlarmRepeatWorkdays" xml:space="preserve">
+    <value>Montag bis Freitag</value>
+  </data>
+  <data name="AlarmRepeatWeekend" xml:space="preserve">
+    <value>Am Wochenende</value>
+  </data>
+  <data name="AlarmSnoozedUntilFormat" xml:space="preserve">
+    <value>Schlummert bis {0}</value>
+  </data>
+  <data name="AlarmRowDescriptionFormat" xml:space="preserve">
+    <value>Wecker {0}, {1}, {2}</value>
+  </data>
+  <data name="AlarmStateOn" xml:space="preserve">
+    <value>eingeschaltet</value>
+  </data>
+  <data name="AlarmStateOff" xml:space="preserve">
+    <value>ausgeschaltet</value>
+  </data>
+  <data name="AlarmEditTitleNew" xml:space="preserve">
+    <value>Wecker stellen</value>
+  </data>
+  <data name="AlarmEditTitleExisting" xml:space="preserve">
+    <value>Wecker ändern</value>
+  </data>
+  <data name="AlarmEditHourUp" xml:space="preserve">
+    <value>Eine Stunde später</value>
+  </data>
+  <data name="AlarmEditHourDown" xml:space="preserve">
+    <value>Eine Stunde früher</value>
+  </data>
+  <data name="AlarmEditMinuteUp" xml:space="preserve">
+    <value>Fünf Minuten später</value>
+  </data>
+  <data name="AlarmEditMinuteDown" xml:space="preserve">
+    <value>Fünf Minuten früher</value>
+  </data>
+  <data name="AlarmEditRepeatHeading" xml:space="preserve">
+    <value>Wiederholen an</value>
+  </data>
+  <data name="AlarmEditRepeatHint" xml:space="preserve">
+    <value>Ohne ausgewählten Tag klingelt der Wecker einmal.</value>
+  </data>
+  <data name="AlarmEditSave" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="AlarmEditDelete" xml:space="preserve">
+    <value>Wecker löschen</value>
+  </data>
+  <data name="AlarmDeleteTitle" xml:space="preserve">
+    <value>Wecker löschen</value>
+  </data>
+  <data name="AlarmDeleteMessageFormat" xml:space="preserve">
+    <value>Den Wecker um {0} wirklich löschen?</value>
+  </data>
+  <data name="AlarmDeleteAccept" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="WeekdayShortMonday" xml:space="preserve">
+    <value>Mo</value>
+  </data>
+  <data name="WeekdayShortTuesday" xml:space="preserve">
+    <value>Di</value>
+  </data>
+  <data name="WeekdayShortWednesday" xml:space="preserve">
+    <value>Mi</value>
+  </data>
+  <data name="WeekdayShortThursday" xml:space="preserve">
+    <value>Do</value>
+  </data>
+  <data name="WeekdayShortFriday" xml:space="preserve">
+    <value>Fr</value>
+  </data>
+  <data name="WeekdayShortSaturday" xml:space="preserve">
+    <value>Sa</value>
+  </data>
+  <data name="WeekdayShortSunday" xml:space="preserve">
+    <value>So</value>
+  </data>
 </root>

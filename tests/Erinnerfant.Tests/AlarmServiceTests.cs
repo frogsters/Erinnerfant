@@ -234,13 +234,4 @@ public sealed class AlarmServiceTests : IAsyncDisposable
         var local = new DateTime(2026, 12, day, hour, minute, second);
         return new DateTimeOffset(local, Vienna.GetUtcOffset(local)).ToUniversalTime();
     }
-
-    private sealed class FakeAlarmScheduler : IAlarmScheduler
-    {
-        public DateTimeOffset? ScheduledAt { get; private set; }
-
-        public void Schedule(DateTimeOffset triggerAt) => ScheduledAt = triggerAt.ToUniversalTime();
-
-        public void Cancel() => ScheduledAt = null;
-    }
 }

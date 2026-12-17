@@ -36,6 +36,40 @@ public class DashboardStateTests
     }
 
     [Fact]
+    public void Header_OverTheContent_CollapsesOnlyAfterTheHeightItGivesUpHasScrolledUnderIt()
+    {
+        var state = new DashboardHeaderState();
+        Assert.False(state.UpdateCollapseDistance(120));
+
+        Assert.False(state.UpdateScroll(80));
+        Assert.False(state.UpdateScroll(136));
+        Assert.True(state.UpdateScroll(137));
+        Assert.Equal(DashboardHeaderMode.Collapsed, state.Mode);
+
+        // Back above the given up height the slim bar would leave a gap above the content, so it expands at once.
+        Assert.False(state.UpdateScroll(121));
+        Assert.True(state.UpdateScroll(120));
+        Assert.Equal(DashboardHeaderMode.Expanded, state.Mode);
+    }
+
+    [Fact]
+    public void Header_ChecksTheLastScrollOffsetAgainstANewCollapseDistance()
+    {
+        var state = new DashboardHeaderState();
+        state.UpdateScroll(100);
+        Assert.Equal(DashboardHeaderMode.Collapsed, state.Mode);
+
+        Assert.True(state.UpdateCollapseDistance(150));
+        Assert.Equal(DashboardHeaderMode.Expanded, state.Mode);
+
+        Assert.True(state.UpdateCollapseDistance(-5));
+        Assert.Equal(DashboardHeaderMode.Collapsed, state.Mode);
+        Assert.Equal(0, state.CollapseDistance);
+        Assert.Equal(DashboardHeaderState.CollapseOffset, state.CollapseThreshold);
+        Assert.Equal(DashboardHeaderState.ExpandOffset, state.ExpandThreshold);
+    }
+
+    [Fact]
     public void Header_ShowsTheNoticeBarWhileHintsAreShownAtTheTop()
     {
         var state = new DashboardHeaderState();

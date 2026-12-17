@@ -131,6 +131,21 @@ public sealed class DashboardViewModelTests
     }
 
     [Fact]
+    public void Header_ReportsWhetherItIsLargeAtTheTopIndependentOfScrolling()
+    {
+        var header = CreateHeader();
+        var changed = new List<string?>();
+        header.PropertyChanged += (_, e) => changed.Add(e.PropertyName);
+
+        header.UpdateScroll(300);
+        Assert.True(header.IsExpandedAtTop);
+
+        header.UpdateNotices(true);
+        Assert.False(header.IsExpandedAtTop);
+        Assert.Contains(nameof(DashboardHeaderViewModel.IsExpandedAtTop), changed);
+    }
+
+    [Fact]
     public async Task Header_ShowsTheWeatherWhenKnown()
     {
         var header = CreateHeader(new WeatherSnapshot(-0.4, WeatherCondition.Snow, true, Now));

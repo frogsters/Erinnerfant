@@ -4,13 +4,32 @@ namespace Erinnerfant.Services.Dashboard;
 /// Decides the size of the start page header from the scroll position and the visible hints (issue #29). The header
 /// collapses after a noticeable scroll and only expands again close to the top, so it never flickers in between.
 /// </summary>
+/// <remarks>
+/// The header lies over the scrolling content (issue #114). While it gives up height when collapsing, it collapses only
+/// after that height has scrolled under it and expands as soon as it comes back, so the slim bar never leaves an empty
+/// gap above the content.
+/// </remarks>
 public sealed class DashboardHeaderState
 {
-    /// <summary>Scroll offset, in device-independent units, beyond which the header collapses.</summary>
+    /// <summary>Smallest scroll offset, in device-independent units, beyond which the header collapses.</summary>
     public const double CollapseOffset = 64;
 
-    /// <summary>Scroll offset at or below which the header expands again.</summary>
+    /// <summary>Smallest scroll offset at or below which the header expands again.</summary>
     public const double ExpandOffset = 12;
+
+    /// <summary>Least scroll distance between expanding and collapsing, so a resting finger does not toggle the header.</summary>
+    public const double Hysteresis = 16;
+
+    private double _offset;
+
+    /// <summary>Gets the height the header gives up when it collapses, in device-independent units.</summary>
+    public double CollapseDistance { get; private set; }
+
+    /// <summary>Gets the scroll offset beyond which the header collapses.</summary>
+    public double CollapseThreshold => Math.Max(CollapseOffset, CollapseDistance + Hysteresis);
+
+    /// <summary>Gets the scroll offset at or below which the header expands again.</summary>
+    public double ExpandThreshold => Math.Max(ExpandOffset, CollapseDistance);
 
     /// <summary>Gets a value indicating whether the page is scrolled down far enough to collapse the header.</summary>
     public bool IsScrolledDown { get; private set; }
@@ -32,16 +51,25 @@ public sealed class DashboardHeaderState
     public bool UpdateScroll(double offset)
     {
         var previous = Mode;
-        if (!IsScrolledDown && offset > CollapseOffset)
+        _offset = offset;
+        if (!IsScrolledDown && offset > CollapseThreshold)
         {
             IsScrolledDown = true;
         }
-        else if (IsScrolledDown && offset <= ExpandOffset)
+        else if (IsScrolledDown && offset <= ExpandThreshold)
         {
             IsScrolledDown = false;
         }
 
         return Mode != previous;
+    }
+
+    /// <summary>Applies the height the header gives up when it collapses and checks the last scroll offset against it.</summary>
+    /// <returns><c>true</c> if <see cref="Mode"/> changed.</returns>
+    public bool UpdateCollapseDistance(double distance)
+    {
+        CollapseDistance = Math.Max(0, distance);
+        return UpdateScroll(_offset);
     }
 
     /// <summary>Applies whether hints are shown.</summary>

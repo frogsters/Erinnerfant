@@ -69,6 +69,9 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
     /// <summary>Gets a value indicating whether the large header is shown.</summary>
     public bool IsExpanded => Mode == DashboardHeaderMode.Expanded;
 
+    /// <summary>Gets a value indicating whether the large header is shown at the top of the page, i.e. without hints.</summary>
+    public bool IsExpandedAtTop => DashboardHeaderState.Resolve(_state.HasNotices, isScrolledDown: false) == DashboardHeaderMode.Expanded;
+
     /// <summary>Gets a value indicating whether one of the slim bars is shown.</summary>
     public bool IsCompact => !IsExpanded;
 
@@ -152,12 +155,27 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
         }
     }
 
+    /// <summary>The header gives up <paramref name="distance"/> when it collapses, measured by the page.</summary>
+    public void UpdateCollapseDistance(double distance)
+    {
+        if (_state.UpdateCollapseDistance(distance))
+        {
+            OnModeChanged();
+        }
+    }
+
     /// <summary>Hints appeared or disappeared above the page content.</summary>
     public void UpdateNotices(bool hasNotices)
     {
+        var wasExpandedAtTop = IsExpandedAtTop;
         if (_state.UpdateNotices(hasNotices))
         {
             OnModeChanged();
+        }
+
+        if (IsExpandedAtTop != wasExpandedAtTop)
+        {
+            OnPropertyChanged(nameof(IsExpandedAtTop));
         }
     }
 

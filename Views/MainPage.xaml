@@ -246,7 +246,7 @@
                 <Border Style="{StaticResource CardBorder}"
                         Margin="16,12"
                         Stroke="{DynamicResource EmergencyStrokeBrush}"
-                        BackgroundColor="{DynamicResource EmergencyStroke}"
+                        BackgroundColor="{DynamicResource Emergency}"
                         StrokeThickness="0"
                         IsVisible="{Binding EmergencyHelp.IsCountingDown}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
@@ -260,7 +260,7 @@
                                TextColor="{DynamicResource EmergencyText}"/>
                         <Button Text="{x:Static strings:AppResources.EmergencyCancelButton}"
                                 Command="{Binding EmergencyHelp.CancelCommand}"
-                                TextColor="{DynamicResource EmergencyStroke}"
+                                TextColor="{DynamicResource Emergency}"
                                 BackgroundColor="{DynamicResource EmergencyText}"
                                 BorderWidth="0"
                                 SemanticProperties.Description="{x:Static strings:AppResources.EmergencyCancelDescription}" />
@@ -270,7 +270,7 @@
                 <Border Style="{StaticResource CardBorder}"
                         Margin="16,12"
                         Stroke="{DynamicResource EmergencyStrokeBrush}"
-                        BackgroundColor="{DynamicResource EmergencyStroke}"
+                        BackgroundColor="{DynamicResource Emergency}"
                         StrokeThickness="0"
                         IsVisible="{Binding EmergencyHelp.IsSending}">
                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
@@ -287,7 +287,7 @@
                 <Border Style="{StaticResource CardBorder}"
                         Margin="16,12"
                         Stroke="{DynamicResource EmergencyStrokeBrush}"
-                        BackgroundColor="{DynamicResource EmergencyStroke}"
+                        BackgroundColor="{DynamicResource Emergency}"
                         StrokeThickness="0"
                         IsVisible="{Binding EmergencyHelp.HasConfirmation}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
@@ -306,7 +306,7 @@
                         <Button Style="{StaticResource SecondaryButton}"
                                 Text="{x:Static strings:AppResources.EmergencyDismissButton}"
                                 Command="{Binding EmergencyHelp.DismissCommand}"
-                                TextColor="{DynamicResource EmergencyStroke}"
+                                TextColor="{DynamicResource Emergency}"
                                 BorderWidth="0"
                                 BackgroundColor="{DynamicResource EmergencyText}"
                                 SemanticProperties.Description="{x:Static strings:AppResources.EmergencyDismissDescription}" />

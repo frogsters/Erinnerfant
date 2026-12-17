@@ -123,16 +123,19 @@ public partial class AppShell : Shell
 
     /// <summary>
     /// Gathers the sections the admin can put into the bottom navigation: the ones declared in the markup, the games page and
-    /// the phone page (issue #97).
+    /// the phone page (issue #97) and the contacts page (issue #119).
     /// </summary>
     private void CollectSelectableTabs()
     {
         foreach (var item in BottomNavigationMenu.AllItems)
         {
             var route = BottomNavigationMenu.GetRoute(item);
-            var section = item == BottomNavigationItem.Phone
-                ? CreatePhoneSection()
-                : Items.SelectMany(i => i.Items).FirstOrDefault(s => s.Items.Any(c => c.Route == route));
+            var section = item switch
+            {
+                BottomNavigationItem.Phone => CreateSection(AppResources.NavPhone, Routes.PhoneTab, typeof(PhonePage), Icons.Call),
+                BottomNavigationItem.Contacts => CreateSection(AppResources.NavContacts, Routes.ContactsTab, typeof(ContactBookPage), Icons.Contacts),
+                _ => Items.SelectMany(i => i.Items).FirstOrDefault(s => s.Items.Any(c => c.Route == route))
+            };
             if (section is null)
             {
                 _logger.LogError("The page {Route} for the bottom navigation was not found", route);
@@ -143,12 +146,12 @@ public partial class AppShell : Shell
         }
     }
 
-    private static ShellSection CreatePhoneSection() => new ShellContent
+    private static ShellSection CreateSection(string title, string route, Type page, string icon) => new ShellContent
     {
-        Title = AppResources.NavPhone,
-        Route = Routes.PhoneTab,
-        ContentTemplate = new DataTemplate(typeof(PhonePage)),
-        Icon = new FontImageSource { FontFamily = Icons.FontAlias, Glyph = Icons.Call }
+        Title = title,
+        Route = route,
+        ContentTemplate = new DataTemplate(page),
+        Icon = new FontImageSource { FontFamily = Icons.FontAlias, Glyph = icon }
     };
 
     /// <summary>

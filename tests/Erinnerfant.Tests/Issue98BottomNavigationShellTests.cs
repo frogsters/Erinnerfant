@@ -13,7 +13,7 @@ public sealed class Issue98BottomNavigationShellTests
         Assert.Contains("Routes.PhoneTab", shell, StringComparison.Ordinal);
 
         // Issue #97: the phone entry is the own phone page, not a cancelled navigation to the device phone app.
-        Assert.Contains("new DataTemplate(typeof(PhonePage))", shell, StringComparison.Ordinal);
+        Assert.Contains("CreateSection(AppResources.NavPhone, Routes.PhoneTab, typeof(PhonePage), Icons.Call)", shell, StringComparison.Ordinal);
         Assert.DoesNotContain("OnNavigating", shell, StringComparison.Ordinal);
         Assert.DoesNotContain("OpenDialerAsync", shell, StringComparison.Ordinal);
     }

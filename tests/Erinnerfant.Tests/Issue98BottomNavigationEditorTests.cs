@@ -14,7 +14,7 @@ public sealed class Issue98BottomNavigationEditorTests
         var editor = CreateEditor(new Issue98BottomNavigationTests.Store());
 
         Assert.Equal(["Aufgaben", "Termine", "Listen", "Telefon"], editor.Chosen.Select(i => i.Title));
-        Assert.Equal(["Tagebuch", "Spiele"], editor.Addable.Select(i => i.Title));
+        Assert.Equal(["Tagebuch", "Spiele", "Kontakte"], editor.Addable.Select(i => i.Title));
         Assert.True(editor.IsFull);
         Assert.False(editor.Chosen[0].CanMoveUp);
         Assert.True(editor.Chosen[0].CanMoveDown);
@@ -38,7 +38,7 @@ public sealed class Issue98BottomNavigationEditorTests
         editor.Addable.Single(i => i.Item == BottomNavigationItem.Games).AddCommand.Execute(null);
 
         Assert.Equal([BottomNavigationItem.Tasks, BottomNavigationItem.Appointments, BottomNavigationItem.Lists, BottomNavigationItem.Games], store.Service.Current);
-        Assert.Equal(["Tagebuch", "Telefon"], editor.Addable.Select(i => i.Title));
+        Assert.Equal(["Tagebuch", "Telefon", "Kontakte"], editor.Addable.Select(i => i.Title));
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public sealed class Issue98BottomNavigationEditorTests
 
         Assert.True(editor.IsEmpty);
         Assert.Empty(store.Service.Current);
-        Assert.Equal(6, editor.Addable.Count);
+        Assert.Equal(7, editor.Addable.Count);
     }
 
     [Fact]

@@ -86,6 +86,7 @@ public sealed partial class BottomNavigationItemViewModel
         BottomNavigationItem.Lists => AppResources.NavLists,
         BottomNavigationItem.Phone => AppResources.NavPhone,
         BottomNavigationItem.Games => AppResources.NavGames,
+        BottomNavigationItem.Contacts => AppResources.NavContacts,
         _ => item.ToString()
     };
 

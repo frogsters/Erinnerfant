@@ -22,6 +22,8 @@ public static class FeatureRoutes
         [Routes.VehicleEdit] = FeatureNames.Places,
         [Routes.Contacts] = FeatureNames.Contacts,
         [Routes.ContactEdit] = FeatureNames.Contacts,
+        [Routes.ContactsTab] = FeatureNames.Contacts,
+        [Routes.PhoneContactEdit] = FeatureNames.Contacts,
         [Routes.EmergencySettings] = FeatureNames.EmergencyHelp,
         [Routes.Games] = FeatureNames.Games,
         [Routes.ImagePuzzle] = FeatureNames.Games,

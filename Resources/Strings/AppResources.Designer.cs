@@ -15258,7 +15258,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Ohne Zugriff auf die Kontakte kann der Kontakt nicht geändert werden..
+        ///   Looks up a localized string similar to Ohne Erlaubnis für das Telefonbuch des Handys kann der Kontakt nicht gespeichert werden. Es wurde ni....
         /// </summary>
         public static string PhoneContactPermissionDenied {
             get {
@@ -15443,6 +15443,159 @@ namespace Erinnerfant.Resources.Strings {
         public static string ContactsAllowEditingHint {
             get {
                 return ResourceManager.GetString("ContactsAllowEditingHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte.
+        /// </summary>
+        public static string NavContacts {
+            get {
+                return ResourceManager.GetString("NavContacts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt suchen.
+        /// </summary>
+        public static string ContactBookSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("ContactBookSearchPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt hinzufügen.
+        /// </summary>
+        public static string ContactBookAddButton {
+            get {
+                return ResourceManager.GetString("ContactBookAddButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte werden geladen ….
+        /// </summary>
+        public static string ContactBookLoading {
+            get {
+                return ResourceManager.GetString("ContactBookLoading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Kontakte in einer Gruppe. Neue Kontakte können mit dem Plus-Knopf hinzugefügt oder in den....
+        /// </summary>
+        public static string ContactBookEmpty {
+            get {
+                return ResourceManager.GetString("ContactBookEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Kontakt passt zur Suche..
+        /// </summary>
+        public static string ContactBookNoMatches {
+            get {
+                return ResourceManager.GetString("ContactBookNoMatches", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Kontakte.
+        /// </summary>
+        public static string ContactBookOthersTitle {
+            get {
+                return ResourceManager.GetString("ContactBookOthersTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine weiteren Kontakte im Telefonbuch des Handys..
+        /// </summary>
+        public static string ContactBookOthersEmpty {
+            get {
+                return ResourceManager.GetString("ContactBookOthersEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es gibt noch mehr Kontakte. Bitte einen Namen oder eine Nummer suchen..
+        /// </summary>
+        public static string ContactBookMoreResults {
+            get {
+                return ResourceManager.GetString("ContactBookMoreResults", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Für die weiteren Kontakte braucht Erinnerfant Zugriff auf das Telefonbuch des Handys..
+        /// </summary>
+        public static string ContactBookPermissionText {
+            get {
+                return ResourceManager.GetString("ContactBookPermissionText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gruppe.
+        /// </summary>
+        public static string PhoneContactGroupLabel {
+            get {
+                return ResourceManager.GetString("PhoneContactGroupLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Jeder Kontakt von Erinnerfant gehört zu einer Gruppe..
+        /// </summary>
+        public static string PhoneContactGroupRequiredHint {
+            get {
+                return ResourceManager.GetString("PhoneContactGroupRequiredHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mit einer Gruppe wird der Kontakt ein Erinnerfant-Kontakt..
+        /// </summary>
+        public static string PhoneContactGroupOptionalHint {
+            get {
+                return ResourceManager.GetString("PhoneContactGroupOptionalHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keine Gruppe (nur Telefonbuch).
+        /// </summary>
+        public static string PhoneContactNoGroup {
+            get {
+                return ResourceManager.GetString("PhoneContactNoGroup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte eine Gruppe wählen..
+        /// </summary>
+        public static string PhoneContactGroupMissing {
+            get {
+                return ResourceManager.GetString("PhoneContactGroupMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Soll „{0}“ wirklich gelöscht werden? Der Kontakt wird aus Erinnerfant und aus dem Telefonbuch des Ha....
+        /// </summary>
+        public static string PhoneContactDeleteAppContactMessageFormat {
+            get {
+                return ResourceManager.GetString("PhoneContactDeleteAppContactMessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“ ist als Notfallkontakt eingetragen und kann hier nicht gelöscht werden. Die Betreuungsperson k....
+        /// </summary>
+        public static string PhoneContactEmergencyProtectedFormat {
+            get {
+                return ResourceManager.GetString("PhoneContactEmergencyProtectedFormat", resourceCulture);
             }
         }
     }

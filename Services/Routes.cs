@@ -20,6 +20,9 @@ public static class Routes
     /// </summary>
     public const string PhoneTab = "PhoneTab";
 
+    /// <summary>Contacts page of the user (issue #119); unlike <see cref="Contacts"/> it needs no admin PIN.</summary>
+    public const string ContactsTab = "ContactsTab";
+
     /// <summary>Daily event log.</summary>
     public const string LogEvent = "LogEventPage";
 

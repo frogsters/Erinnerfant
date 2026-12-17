@@ -142,7 +142,9 @@ public sealed class Issue98BottomNavigationTests
 
     [Fact]
     public void Addable_ListsTheEntriesNotInTheBar() =>
-        Assert.Equal([BottomNavigationItem.Diary, BottomNavigationItem.Games], BottomNavigationMenu.GetAddable(DefaultItems));
+        Assert.Equal(
+            [BottomNavigationItem.Diary, BottomNavigationItem.Games, BottomNavigationItem.Contacts],
+            BottomNavigationMenu.GetAddable(DefaultItems));
 
     // ---- Service ----
 

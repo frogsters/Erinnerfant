@@ -516,6 +516,7 @@ public static class MauiProgram
         builder.Services.AddTransient<PhonebookViewModel>();
         builder.Services.AddTransient<PhoneViewModel>();
         builder.Services.AddTransient<PhoneContactEditViewModel>();
+        builder.Services.AddTransient<ContactBookViewModel>();
         builder.Services.AddTransient<QuickLaunchSettingsViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
@@ -592,6 +593,7 @@ public static class MauiProgram
         builder.Services.AddTransient<ContactEditPage>();
         builder.Services.AddTransient<PhonePage>();
         builder.Services.AddTransient<PhoneContactEditPage>();
+        builder.Services.AddTransient<ContactBookPage>();
         builder.Services.AddTransient<ProactiveSettingsPage>();
         builder.Services.AddTransient<DemoSettingsPage>();
         builder.Services.AddTransient<ScoringRecordsPage>();

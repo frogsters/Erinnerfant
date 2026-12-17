@@ -22,5 +22,8 @@ public enum BottomNavigationItem
     Phone,
 
     /// <summary>The games menu.</summary>
-    Games
+    Games,
+
+    /// <summary>The contacts page of the user (issue #119).</summary>
+    Contacts
 }

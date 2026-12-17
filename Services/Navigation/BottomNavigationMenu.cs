@@ -38,6 +38,7 @@ public static class BottomNavigationMenu
         BottomNavigationItem.Lists => Routes.Lists,
         BottomNavigationItem.Phone => Routes.PhoneTab,
         BottomNavigationItem.Games => Routes.Games,
+        BottomNavigationItem.Contacts => Routes.ContactsTab,
         _ => throw new ArgumentOutOfRangeException(nameof(item), item, null)
     };
 

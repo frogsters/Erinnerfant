@@ -8,7 +8,7 @@
              x:DataType="vm:PhoneContactEditViewModel"
              Title="{Binding Title}">
 
-    <!-- Daily page of the user without the admin PIN (issue #97); it follows the chosen text size. -->
+    <!-- Daily page of the user without the admin PIN (issues #97, #119); it follows the chosen text size. -->
     <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
             <Label Style="{StaticResource HeadlineLabel}"
@@ -28,6 +28,16 @@
                        Keyboard="Text"
                        MaxLength="100" />
             </Border>
+
+            <!-- Group (issue #119): required for an Erinnerfant contact, optional for another address book entry -->
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding GroupChoices.Title}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{Binding GroupChoices.Hint}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding GroupChoices.Options}"
+                                 BindableLayout.ItemTemplate="{StaticResource ChoiceOptionTemplate}" />
 
             <Label Style="{StaticResource SubheadlineLabel}"
                    SemanticProperties.HeadingLevel="Level2"

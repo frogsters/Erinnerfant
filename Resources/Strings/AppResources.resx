@@ -5109,7 +5109,7 @@
     <value>Bitte eine gültige Telefonnummer eingeben.</value>
   </data>
   <data name="PhoneContactPermissionDenied" xml:space="preserve">
-    <value>Ohne Zugriff auf die Kontakte kann der Kontakt nicht geändert werden.</value>
+    <value>Ohne Erlaubnis für das Telefonbuch des Handys kann der Kontakt nicht gespeichert werden. Es wurde nichts geändert, die Eingaben bleiben erhalten.</value>
   </data>
   <data name="PhoneContactNotFound" xml:space="preserve">
     <value>Der Kontakt ist nicht mehr im Telefonbuch.</value>
@@ -5170,5 +5170,56 @@
   </data>
   <data name="ContactsAllowEditingHint" xml:space="preserve">
     <value>Der Nutzer kann dann ohne Admin-PIN Kontakte anlegen, ändern und löschen. Neue Kontakte brauchen eine Gruppe und werden auch ins Telefonbuch des Handys geschrieben.</value>
+  </data>
+  <data name="NavContacts" xml:space="preserve">
+    <value>Kontakte</value>
+  </data>
+  <data name="ContactBookSearchPlaceholder" xml:space="preserve">
+    <value>Kontakt suchen</value>
+  </data>
+  <data name="ContactBookAddButton" xml:space="preserve">
+    <value>Kontakt hinzufügen</value>
+  </data>
+  <data name="ContactBookLoading" xml:space="preserve">
+    <value>Kontakte werden geladen …</value>
+  </data>
+  <data name="ContactBookEmpty" xml:space="preserve">
+    <value>Noch keine Kontakte in einer Gruppe. Neue Kontakte können mit dem Plus-Knopf hinzugefügt oder in den Einstellungen unter Kontakte einer Gruppe zugeordnet werden.</value>
+  </data>
+  <data name="ContactBookNoMatches" xml:space="preserve">
+    <value>Kein Kontakt passt zur Suche.</value>
+  </data>
+  <data name="ContactBookOthersTitle" xml:space="preserve">
+    <value>Weitere Kontakte</value>
+  </data>
+  <data name="ContactBookOthersEmpty" xml:space="preserve">
+    <value>Keine weiteren Kontakte im Telefonbuch des Handys.</value>
+  </data>
+  <data name="ContactBookMoreResults" xml:space="preserve">
+    <value>Es gibt noch mehr Kontakte. Bitte einen Namen oder eine Nummer suchen.</value>
+  </data>
+  <data name="ContactBookPermissionText" xml:space="preserve">
+    <value>Für die weiteren Kontakte braucht Erinnerfant Zugriff auf das Telefonbuch des Handys.</value>
+  </data>
+  <data name="PhoneContactGroupLabel" xml:space="preserve">
+    <value>Gruppe</value>
+  </data>
+  <data name="PhoneContactGroupRequiredHint" xml:space="preserve">
+    <value>Jeder Kontakt von Erinnerfant gehört zu einer Gruppe.</value>
+  </data>
+  <data name="PhoneContactGroupOptionalHint" xml:space="preserve">
+    <value>Mit einer Gruppe wird der Kontakt ein Erinnerfant-Kontakt.</value>
+  </data>
+  <data name="PhoneContactNoGroup" xml:space="preserve">
+    <value>Keine Gruppe (nur Telefonbuch)</value>
+  </data>
+  <data name="PhoneContactGroupMissing" xml:space="preserve">
+    <value>Bitte eine Gruppe wählen.</value>
+  </data>
+  <data name="PhoneContactDeleteAppContactMessageFormat" xml:space="preserve">
+    <value>Soll „{0}“ wirklich gelöscht werden? Der Kontakt wird aus Erinnerfant und aus dem Telefonbuch des Handys entfernt. Das kann nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="PhoneContactEmergencyProtectedFormat" xml:space="preserve">
+    <value>„{0}“ ist als Notfallkontakt eingetragen und kann hier nicht gelöscht werden. Die Betreuungsperson kann den Notfallkontakt in den Einstellungen ändern.</value>
   </data>
 </root>

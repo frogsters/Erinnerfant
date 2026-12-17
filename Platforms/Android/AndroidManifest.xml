@@ -25,11 +25,15 @@
 	<uses-permission android:name="android.permission.READ_CONTACTS" />
 	<!-- Answered, missed and the approximate length of calls for the diary (issue #69); replaces READ_CALL_LOG. -->
 	<uses-permission android:name="android.permission.READ_PHONE_STATE" />
-	<!-- Required by the persisted periodic job of the proactive worker (JobInfo.SetPersisted), which survives a reboot. -->
+	<!-- Required by the persisted periodic job of the proactive worker (JobInfo.SetPersisted), which survives a reboot, and to set the alarms again after a restart (issue #106). -->
 	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<uses-permission android:name="android.permission.RECORD_AUDIO" />
+	<!-- Lets the alarm of the own clock ring to the minute (issue #106); user-granted ("Wecker und Erinnerungen"), without it the alarm may ring a few minutes late. -->
+	<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 	<uses-permission android:name="android.permission.SEND_SMS" />
 	<uses-permission android:name="android.permission.USE_BIOMETRIC" />
+	<!-- Shows the ringing alarm over the lock screen (issue #106); user-granted on Android 14+, otherwise the alarm rings as a notification there. -->
+	<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
 	<uses-permission android:name="android.permission.VIBRATE" />
 	<!-- Keeps a short proactive check awake in Doze (issue #33). -->
 	<uses-permission android:name="android.permission.WAKE_LOCK" />

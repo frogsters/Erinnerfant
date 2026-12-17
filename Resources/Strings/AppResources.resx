@@ -4694,4 +4694,22 @@
   <data name="ListItemDeleteAccept" xml:space="preserve">
     <value>Löschen</value>
   </data>
+  <data name="AlarmChannelName" xml:space="preserve">
+    <value>Wecker</value>
+  </data>
+  <data name="AlarmChannelDescription" xml:space="preserve">
+    <value>Klingelt zur eingestellten Weckzeit, auch bei gesperrtem Bildschirm.</value>
+  </data>
+  <data name="AlarmRingingTitle" xml:space="preserve">
+    <value>Wecker</value>
+  </data>
+  <data name="AlarmDismiss" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="AlarmSnooze" xml:space="preserve">
+    <value>Schlummern</value>
+  </data>
+  <data name="AlarmSnoozeFormat" xml:space="preserve">
+    <value>Schlummern ({0} Min.)</value>
+  </data>
 </root>

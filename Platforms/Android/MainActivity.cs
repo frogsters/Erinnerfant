@@ -70,6 +70,9 @@ public class MainActivity : MauiAppCompatActivity
 
         // The start page clock may have stood still while the device slept (issue #108).
         GetService<Platforms.Android.Services.Clock.AndroidSystemClockMonitor>()?.NotifyAppResumed();
+
+        // Picks up a permission granted in the system settings and alarms cleared by an app update (issue #106).
+        _ = RescheduleAlarmsAsync();
     }
 
     /// <inheritdoc />
@@ -178,6 +181,21 @@ public class MainActivity : MauiAppCompatActivity
         catch (Exception ex)
         {
             GetService<ILoggerFactory>()?.CreateLogger<MainActivity>().LogError(ex, "Receiving shared photos failed");
+        }
+    }
+
+    private static async Task RescheduleAlarmsAsync()
+    {
+        try
+        {
+            if (GetService<Erinnerfant.Services.Clock.IAlarmService>() is { } alarms)
+            {
+                await alarms.RescheduleAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            GetService<ILoggerFactory>()?.CreateLogger<MainActivity>().LogError(ex, "Rescheduling the alarms failed");
         }
     }
 

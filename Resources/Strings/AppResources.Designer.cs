@@ -14014,5 +14014,59 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("ListItemDeleteAccept", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker.
+        /// </summary>
+        public static string AlarmChannelName {
+            get {
+                return ResourceManager.GetString("AlarmChannelName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klingelt zur eingestellten Weckzeit, auch bei gesperrtem Bildschirm..
+        /// </summary>
+        public static string AlarmChannelDescription {
+            get {
+                return ResourceManager.GetString("AlarmChannelDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker.
+        /// </summary>
+        public static string AlarmRingingTitle {
+            get {
+                return ResourceManager.GetString("AlarmRingingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ausschalten.
+        /// </summary>
+        public static string AlarmDismiss {
+            get {
+                return ResourceManager.GetString("AlarmDismiss", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schlummern.
+        /// </summary>
+        public static string AlarmSnooze {
+            get {
+                return ResourceManager.GetString("AlarmSnooze", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schlummern ({0} Min.).
+        /// </summary>
+        public static string AlarmSnoozeFormat {
+            get {
+                return ResourceManager.GetString("AlarmSnoozeFormat", resourceCulture);
+            }
+        }
     }
 }

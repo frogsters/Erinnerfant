@@ -383,8 +383,13 @@ public static class MauiProgram
 
         // Alarms of the own clock page (#106).
         builder.Services.AddSingleton<IAlarmRepository, AlarmRepository>();
+#if ANDROID
+        builder.Services.AddSingleton<IAlarmScheduler, Platforms.Android.Services.Clock.AndroidAlarmScheduler>();
+        builder.Services.AddSingleton<IAlarmPermissionService, Platforms.Android.Services.Clock.AndroidAlarmPermissionService>();
+#else
         builder.Services.AddSingleton<IAlarmScheduler, UnsupportedAlarmScheduler>();
         builder.Services.AddSingleton<IAlarmPermissionService, UnsupportedAlarmPermissionService>();
+#endif
         builder.Services.AddSingleton<IAlarmService, AlarmService>();
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();

@@ -4,6 +4,7 @@
              xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.NewsSettingsPage"
              x:DataType="vm:NewsSettingsViewModel"
@@ -13,7 +14,7 @@
     <ContentPage.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <controls:SettingsSizes />
+                <themes:SettingsSizes />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </ContentPage.Resources>

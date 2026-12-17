@@ -435,6 +435,11 @@ public sealed class DashboardViewModelTests
             return Task.FromResult(contact is null ? null : new SocialContactDetails(contact, numbers));
         }
 
+        public Task<SocialContactDetails?> GetContactByDeviceIdAsync(string deviceContactId) => throw new NotSupportedException();
+
+        public Task<SocialContact?> SaveFromAddressBookAsync(string deviceContactId, string displayName, IReadOnlyList<string> phoneNumbers, ContactGroup? group) =>
+            throw new NotSupportedException();
+
         public Task SetGroupAsync(Guid id, ContactGroup? group) => throw new NotSupportedException();
 
         public Task SetImportanceAsync(Guid id, ContactImportance importance) => throw new NotSupportedException();

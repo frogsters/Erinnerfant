@@ -143,7 +143,7 @@ public sealed class ContactSyncService : IContactSyncService
             contact.PhotoUri = Clean(device.PhotoUri);
             contact.IsActive = true;
             contact.UpdatedAtUtc = now;
-            upserts.Add(new SocialContactDetails(contact, numbers.Select(n => CreateNumber(contact.Id, n)).ToList()));
+            upserts.Add(new SocialContactDetails(contact, numbers.Select(n => ContactPhoneNumbers.Create(contact.Id, n)).ToList()));
         }
 
         foreach (var contact in stored.Values.Where(c => c.IsActive && !seen.Contains(c.DeviceContactId)))
@@ -164,14 +164,6 @@ public sealed class ContactSyncService : IContactSyncService
             .OfType<string>()
             .Distinct(StringComparer.Ordinal)
             .ToList();
-
-    private static ContactPhoneNumber CreateNumber(Guid contactId, string number) => new()
-    {
-        Id = Guid.NewGuid(),
-        ContactId = contactId,
-        Number = number,
-        MatchKey = PhoneNumberMatcher.GetMatchKey(number) ?? string.Empty
-    };
 
     private static string? Clean(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
 }

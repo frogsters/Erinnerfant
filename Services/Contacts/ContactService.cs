@@ -39,6 +39,49 @@ public sealed class ContactService : IContactService
     }
 
     /// <inheritdoc />
+    public async Task<SocialContactDetails?> GetContactByDeviceIdAsync(string deviceContactId)
+    {
+        var contact = await _contacts.GetContactByDeviceIdAsync(deviceContactId);
+        return contact is null ? null : new SocialContactDetails(contact, await _contacts.GetPhoneNumbersAsync(contact.Id));
+    }
+
+    /// <inheritdoc />
+    public async Task<SocialContact?> SaveFromAddressBookAsync(
+        string deviceContactId,
+        string displayName,
+        IReadOnlyList<string> phoneNumbers,
+        ContactGroup? group)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(deviceContactId);
+        ArgumentNullException.ThrowIfNull(phoneNumbers);
+        var now = _timeProvider.GetUtcNow().UtcDateTime;
+        var contact = await _contacts.GetContactByDeviceIdAsync(deviceContactId);
+        if (contact is null)
+        {
+            if (group is null)
+            {
+                return null;
+            }
+
+            contact = new SocialContact { Id = Guid.NewGuid(), DeviceContactId = deviceContactId, CreatedAtUtc = now };
+        }
+
+        contact.DisplayName = string.IsNullOrWhiteSpace(displayName) ? phoneNumbers.FirstOrDefault() ?? string.Empty : displayName;
+        contact.Group = group ?? contact.Group;
+        contact.IsActive = true;
+        contact.UpdatedAtUtc = now;
+        var numbers = phoneNumbers
+            .Where(n => !string.IsNullOrWhiteSpace(n))
+            .Distinct(StringComparer.Ordinal)
+            .Select(n => ContactPhoneNumbers.Create(contact.Id, n))
+            .ToList();
+        await _contacts.ApplySyncAsync([new SocialContactDetails(contact, numbers)], []);
+        _cache.Invalidate();
+        _logger.LogInformation("Contact {ContactId} taken over from the address book in group {Group}", contact.Id, contact.Group?.ToString() ?? "none");
+        return contact;
+    }
+
+    /// <inheritdoc />
     public Task SetGroupAsync(Guid id, ContactGroup? group) => UpdateAsync(id, contact =>
     {
         contact.Group = group;

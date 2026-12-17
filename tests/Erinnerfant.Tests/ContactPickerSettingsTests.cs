@@ -23,6 +23,11 @@ public sealed class ContactPickerSettingsTests
 
         public Task<SocialContactDetails?> GetContactAsync(Guid id) => throw new NotSupportedException();
 
+        public Task<SocialContactDetails?> GetContactByDeviceIdAsync(string deviceContactId) => throw new NotSupportedException();
+
+        public Task<SocialContact?> SaveFromAddressBookAsync(string deviceContactId, string displayName, IReadOnlyList<string> phoneNumbers, ContactGroup? group) =>
+            throw new NotSupportedException();
+
         public Task SetGroupAsync(Guid id, ContactGroup? group) => throw new NotSupportedException();
 
         public Task SetImportanceAsync(Guid id, ContactImportance importance) => throw new NotSupportedException();

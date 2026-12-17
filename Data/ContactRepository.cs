@@ -33,6 +33,14 @@ public sealed class ContactRepository : IContactRepository
     }
 
     /// <inheritdoc />
+    public async Task<SocialContact?> GetContactByDeviceIdAsync(string deviceContactId)
+    {
+        ArgumentException.ThrowIfNullOrEmpty(deviceContactId);
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        return await db.Table<SocialContact>().Where(c => c.DeviceContactId == deviceContactId).FirstOrDefaultAsync().ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<IReadOnlyList<ContactPhoneNumber>> GetPhoneNumbersAsync(Guid contactId)
     {
         var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);

@@ -13,6 +13,10 @@ public interface IContactRepository
     /// <summary>Gets a contact by id, or <c>null</c> if it does not exist.</summary>
     Task<SocialContact?> GetContactAsync(Guid id);
 
+    /// <summary>Gets the contact of an address book entry, or <c>null</c> if it was never stored.</summary>
+    /// <param name="deviceContactId">The stable id of the contact in the device address book.</param>
+    Task<SocialContact?> GetContactByDeviceIdAsync(string deviceContactId);
+
     /// <summary>Gets the phone numbers of one contact.</summary>
     Task<IReadOnlyList<ContactPhoneNumber>> GetPhoneNumbersAsync(Guid contactId);
 

@@ -2,13 +2,13 @@ using System.Xml.Linq;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Guards the Android permission the address book sync of issue #18 relies on.</summary>
+/// <summary>Guards the contact permissions of the address book sync (#18) and the phonebook (#97).</summary>
 public class ContactManifestTests
 {
     private static readonly XNamespace AndroidNs = "http://schemas.android.com/apk/res/android";
 
     [Fact]
-    public void Manifest_DeclaresReadContactsOnly()
+    public void Manifest_DeclaresContactAccess_ButNoCallLog()
     {
         var names = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Android", "AndroidManifest.xml")).Root!
             .Elements("uses-permission")
@@ -16,6 +16,7 @@ public class ContactManifestTests
             .ToList();
 
         Assert.Contains("android.permission.READ_CONTACTS", names);
-        Assert.DoesNotContain("android.permission.WRITE_CONTACTS", names);
+        Assert.Contains("android.permission.WRITE_CONTACTS", names);
+        Assert.DoesNotContain("android.permission.READ_CALL_LOG", names);
     }
 }

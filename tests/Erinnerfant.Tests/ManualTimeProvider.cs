@@ -30,6 +30,18 @@ internal sealed class ManualTimeProvider : TimeProvider
         return timer;
     }
 
+    /// <summary>
+    /// Moves the clock like a changed system time or a sleeping device: no timer fires, but timers set afterwards start from
+    /// the new time.
+    /// </summary>
+    public void Jump(TimeSpan duration)
+    {
+        lock (_lock)
+        {
+            _now += duration;
+        }
+    }
+
     /// <summary>Moves the clock forward and fires every timer that became due.</summary>
     public void Advance(TimeSpan duration)
     {

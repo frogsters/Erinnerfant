@@ -2,6 +2,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources;
 using Erinnerfant.Services.Accessibility;
 using Erinnerfant.Services.Cards;
+using Erinnerfant.Services.Clock;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Features;
@@ -22,6 +23,7 @@ public sealed class DashboardViewModelTests
     private readonly FakePhoneCallLauncher _phone = new();
     private readonly FakeNavigation _navigation = new();
     private readonly FakeFeatureFlagService _features = new();
+    private readonly FakeSystemClockMonitor _systemClock = new();
 
     [Fact]
     public void Header_ShowsTheTimeAndTicksEveryMinute()
@@ -47,6 +49,64 @@ public sealed class DashboardViewModelTests
 
         _time.Advance(TimeSpan.FromMinutes(5));
 
+        Assert.Equal(stopped, header.TimeText);
+    }
+
+    [Fact]
+    public void Header_ShowsTheCurrentTimeAndTicksAgainWhenRestarted()
+    {
+        var header = CreateHeader();
+        header.Start();
+        header.Stop();
+
+        _time.Advance(TimeSpan.FromMinutes(5));
+        header.Start();
+        Assert.Equal(Now.AddMinutes(5).ToLocalTime().ToString("HH:mm"), header.TimeText);
+
+        _time.Advance(TimeSpan.FromMinutes(1));
+        Assert.Equal(Now.AddMinutes(6).ToLocalTime().ToString("HH:mm"), header.TimeText);
+    }
+
+    [Fact]
+    public void Header_ShowsTheNewTimeAtOnceWhenTheSystemClockChanged()
+    {
+        var header = CreateHeader();
+        header.Start();
+
+        _time.Jump(TimeSpan.FromHours(2));
+        _systemClock.Raise();
+
+        Assert.Equal(Now.AddHours(2).ToLocalTime().ToString("HH:mm"), header.TimeText);
+    }
+
+    [Fact]
+    public void Header_KeepsTickingOnTheFullMinuteAfterTheDeviceSlept()
+    {
+        var header = CreateHeader();
+        header.Start();
+
+        // The device slept for 50 minutes and 15 seconds; the screen is switched on again at 17:54:45.
+        _time.Jump(TimeSpan.FromMinutes(50) + TimeSpan.FromSeconds(15));
+        _systemClock.Raise();
+        _time.Advance(TimeSpan.FromSeconds(15));
+
+        Assert.Equal(Now.AddMinutes(51).ToLocalTime().ToString("HH:mm"), header.TimeText);
+    }
+
+    [Fact]
+    public void Header_FollowsTheSystemClockOnlyWhileStarted()
+    {
+        var header = CreateHeader();
+        header.Start();
+        header.Start();
+        Assert.Equal(1, _systemClock.SubscriberCount);
+
+        header.Stop();
+        var stopped = header.TimeText;
+        _time.Jump(TimeSpan.FromHours(1));
+        _systemClock.Raise();
+
+        Assert.Equal(0, _systemClock.SubscriberCount);
         Assert.Equal(stopped, header.TimeText);
     }
 
@@ -330,7 +390,7 @@ public sealed class DashboardViewModelTests
         });
 
     private DashboardHeaderViewModel CreateHeader(WeatherSnapshot? weather = null, bool failWeather = false) =>
-        new(_time, new StubWeatherService(weather, failWeather), new InlineUiDispatcher(), NullLogger<DashboardHeaderViewModel>.Instance);
+        new(_time, new StubWeatherService(weather, failWeather), _systemClock, new InlineUiDispatcher(), NullLogger<DashboardHeaderViewModel>.Instance);
 
     private DashboardContactsViewModel CreateContacts(IContactService contacts) =>
         new(contacts, new PassThroughContactCache(contacts), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeDeviceDialerLauncher(), new FakeExternalAppPolicy(new FakeKioskService()), new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);

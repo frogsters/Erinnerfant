@@ -1,6 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Clock;
 using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.Threading;
 using Erinnerfant.Services.Weather;
@@ -12,14 +13,20 @@ namespace Erinnerfant.ViewModels;
 /// The full-bleed start page header (issue #29): live clock, date and weather. It is large at the top, a slim bar with
 /// time and date while hints are shown and a compact bar with only time and weather icon after scrolling down.
 /// </summary>
-/// <remarks>The clock only ticks between <see cref="Start"/> and <see cref="Stop"/>, i.e. while the page is shown.</remarks>
+/// <remarks>
+/// The clock only ticks between <see cref="Start"/> and <see cref="Stop"/>, i.e. while the page is shown. Each tick reads
+/// the wall clock and waits for the next full minute again, and <see cref="ISystemClockMonitor"/> brings it back in step
+/// at once after the device slept or the system time or time zone changed (issue #108).
+/// </remarks>
 public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposable
 {
     private readonly TimeProvider _timeProvider;
     private readonly IWeatherService _weather;
+    private readonly ISystemClockMonitor _systemClock;
     private readonly IUiDispatcher _dispatcher;
     private readonly DashboardHeaderState _state = new();
     private ITimer? _clockTimer;
+    private bool _isStarted;
 
     [ObservableProperty]
     private string timeText = string.Empty;
@@ -41,12 +48,14 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
     public DashboardHeaderViewModel(
         TimeProvider timeProvider,
         IWeatherService weather,
+        ISystemClockMonitor systemClock,
         IUiDispatcher dispatcher,
         ILogger<DashboardHeaderViewModel> logger)
         : base(logger)
     {
         _timeProvider = timeProvider;
         _weather = weather;
+        _systemClock = systemClock;
         _dispatcher = dispatcher;
         UpdateClock();
     }
@@ -96,19 +105,27 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
         }
     }
 
-    /// <summary>Starts the clock, aligned to the next full minute.</summary>
+    /// <summary>Starts the clock, aligned to the next full minute, and follows changes of the system clock.</summary>
     public void Start()
     {
-        UpdateClock();
-        _clockTimer?.Dispose();
-        var now = _timeProvider.GetLocalNow();
-        var untilNextMinute = TimeSpan.FromSeconds(60 - now.Second) - TimeSpan.FromMilliseconds(now.Millisecond);
-        _clockTimer = _timeProvider.CreateTimer(_ => _dispatcher.Post(UpdateClock), null, untilNextMinute, TimeSpan.FromMinutes(1));
+        if (!_isStarted)
+        {
+            _isStarted = true;
+            _systemClock.TimeChanged += OnSystemTimeChanged;
+        }
+
+        Tick();
     }
 
     /// <summary>Stops the clock while the page is not shown.</summary>
     public void Stop()
     {
+        if (_isStarted)
+        {
+            _isStarted = false;
+            _systemClock.TimeChanged -= OnSystemTimeChanged;
+        }
+
         _clockTimer?.Dispose();
         _clockTimer = null;
     }
@@ -147,7 +164,7 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
     /// <inheritdoc />
     public void Dispose() => Stop();
 
-    /// <summary>Reads the time again; runs every minute while started.</summary>
+    /// <summary>Reads the time and date again.</summary>
     internal void UpdateClock()
     {
         var now = _timeProvider.GetLocalNow();
@@ -155,6 +172,35 @@ public sealed partial class DashboardHeaderViewModel : ViewModelBase, IDisposabl
         DateText = now.ToString(AppResources.DashboardDateFormat, CultureInfo.CurrentCulture);
         OnPropertyChanged(nameof(AccessibleText));
     }
+
+    /// <summary>
+    /// Shows the current time and waits for the next full minute on the wall clock. A one-shot timer measured anew each
+    /// minute cannot drift, unlike a periodic one whose interval stands still while the device sleeps.
+    /// </summary>
+    private void Tick()
+    {
+        UpdateClock();
+        var now = _timeProvider.GetLocalNow();
+        var untilNextMinute = TimeSpan.FromSeconds(60 - now.Second) - TimeSpan.FromMilliseconds(now.Millisecond);
+        if (_clockTimer is null)
+        {
+            _clockTimer = _timeProvider.CreateTimer(_ => _dispatcher.Post(OnTimer), null, untilNextMinute, Timeout.InfiniteTimeSpan);
+        }
+        else
+        {
+            _clockTimer.Change(untilNextMinute, Timeout.InfiniteTimeSpan);
+        }
+    }
+
+    private void OnTimer()
+    {
+        if (_isStarted)
+        {
+            Tick();
+        }
+    }
+
+    private void OnSystemTimeChanged(object? sender, EventArgs e) => _dispatcher.Post(OnTimer);
 
     private void OnModeChanged()
     {

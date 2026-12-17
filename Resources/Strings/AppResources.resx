@@ -4937,4 +4937,61 @@
   <data name="SetupFinishButton" xml:space="preserve">
     <value>Fertig</value>
   </data>
+  <data name="InCallStatusIncoming" xml:space="preserve">
+    <value>Eingehender Anruf</value>
+  </data>
+  <data name="InCallStatusDialing" xml:space="preserve">
+    <value>Wählt …</value>
+  </data>
+  <data name="InCallStatusActive" xml:space="preserve">
+    <value>Verbunden</value>
+  </data>
+  <data name="InCallStatusHolding" xml:space="preserve">
+    <value>Gehalten</value>
+  </data>
+  <data name="InCallStatusEnded" xml:space="preserve">
+    <value>Beendet</value>
+  </data>
+  <data name="InCallUnknownCaller" xml:space="preserve">
+    <value>Unbekannte Nummer</value>
+  </data>
+  <data name="InCallAnswer" xml:space="preserve">
+    <value>Annehmen</value>
+  </data>
+  <data name="InCallReject" xml:space="preserve">
+    <value>Ablehnen</value>
+  </data>
+  <data name="InCallHangUp" xml:space="preserve">
+    <value>Auflegen</value>
+  </data>
+  <data name="InCallResume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="InCallSpeaker" xml:space="preserve">
+    <value>Lautsprecher</value>
+  </data>
+  <data name="InCallMute" xml:space="preserve">
+    <value>Stumm</value>
+  </data>
+  <data name="InCallKeypad" xml:space="preserve">
+    <value>Tastenfeld</value>
+  </data>
+  <data name="InCallToggleOnFormat" xml:space="preserve">
+    <value>{0}: an</value>
+  </data>
+  <data name="InCallToggleOffFormat" xml:space="preserve">
+    <value>{0}: aus</value>
+  </data>
+  <data name="InCallActionFailed" xml:space="preserve">
+    <value>Das hat nicht geklappt. Bitte noch einmal versuchen.</value>
+  </data>
+  <data name="InCallChannelName" xml:space="preserve">
+    <value>Anrufe</value>
+  </data>
+  <data name="InCallChannelDescription" xml:space="preserve">
+    <value>Eingehende und laufende Anrufe, wenn Erinnerfant die Standard-Telefon-App ist.</value>
+  </data>
+  <data name="InCallNotificationOngoingTitle" xml:space="preserve">
+    <value>Laufender Anruf</value>
+  </data>
 </root>

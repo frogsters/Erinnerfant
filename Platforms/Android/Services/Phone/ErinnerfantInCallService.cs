@@ -37,6 +37,7 @@ public sealed class ErinnerfantInCallService : InCallService, ICallController
         _logger = services?.GetService<ILogger<ErinnerfantInCallService>>();
         _ongoing = services?.GetService<IOngoingCallService>();
         _ongoing?.Attach(this);
+        services?.GetService<AndroidInCallPresenter>()?.Start();
         _logger?.LogInformation("In-call service bound");
     }
 

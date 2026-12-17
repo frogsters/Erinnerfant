@@ -14743,5 +14743,176 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("SetupFinishButton", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eingehender Anruf.
+        /// </summary>
+        public static string InCallStatusIncoming {
+            get {
+                return ResourceManager.GetString("InCallStatusIncoming", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wählt ….
+        /// </summary>
+        public static string InCallStatusDialing {
+            get {
+                return ResourceManager.GetString("InCallStatusDialing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Verbunden.
+        /// </summary>
+        public static string InCallStatusActive {
+            get {
+                return ResourceManager.GetString("InCallStatusActive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gehalten.
+        /// </summary>
+        public static string InCallStatusHolding {
+            get {
+                return ResourceManager.GetString("InCallStatusHolding", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beendet.
+        /// </summary>
+        public static string InCallStatusEnded {
+            get {
+                return ResourceManager.GetString("InCallStatusEnded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Unbekannte Nummer.
+        /// </summary>
+        public static string InCallUnknownCaller {
+            get {
+                return ResourceManager.GetString("InCallUnknownCaller", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Annehmen.
+        /// </summary>
+        public static string InCallAnswer {
+            get {
+                return ResourceManager.GetString("InCallAnswer", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ablehnen.
+        /// </summary>
+        public static string InCallReject {
+            get {
+                return ResourceManager.GetString("InCallReject", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auflegen.
+        /// </summary>
+        public static string InCallHangUp {
+            get {
+                return ResourceManager.GetString("InCallHangUp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fortsetzen.
+        /// </summary>
+        public static string InCallResume {
+            get {
+                return ResourceManager.GetString("InCallResume", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lautsprecher.
+        /// </summary>
+        public static string InCallSpeaker {
+            get {
+                return ResourceManager.GetString("InCallSpeaker", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stumm.
+        /// </summary>
+        public static string InCallMute {
+            get {
+                return ResourceManager.GetString("InCallMute", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tastenfeld.
+        /// </summary>
+        public static string InCallKeypad {
+            get {
+                return ResourceManager.GetString("InCallKeypad", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: an.
+        /// </summary>
+        public static string InCallToggleOnFormat {
+            get {
+                return ResourceManager.GetString("InCallToggleOnFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: aus.
+        /// </summary>
+        public static string InCallToggleOffFormat {
+            get {
+                return ResourceManager.GetString("InCallToggleOffFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das hat nicht geklappt. Bitte noch einmal versuchen..
+        /// </summary>
+        public static string InCallActionFailed {
+            get {
+                return ResourceManager.GetString("InCallActionFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe.
+        /// </summary>
+        public static string InCallChannelName {
+            get {
+                return ResourceManager.GetString("InCallChannelName", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eingehende und laufende Anrufe, wenn Erinnerfant die Standard-Telefon-App ist..
+        /// </summary>
+        public static string InCallChannelDescription {
+            get {
+                return ResourceManager.GetString("InCallChannelDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Laufender Anruf.
+        /// </summary>
+        public static string InCallNotificationOngoingTitle {
+            get {
+                return ResourceManager.GetString("InCallNotificationOngoingTitle", resourceCulture);
+            }
+        }
     }
 }

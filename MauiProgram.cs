@@ -243,6 +243,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDefaultDialerService>(services => services.GetRequiredService<Platforms.Android.Services.Phone.AndroidDefaultDialerService>());
         builder.Services.AddSingleton<IInAppCallPlacer, Platforms.Android.Services.Phone.AndroidInAppCallPlacer>();
         builder.Services.AddSingleton<IPhoneNumberFormatter, Platforms.Android.Services.Phone.AndroidPhoneNumberFormatter>();
+        builder.Services.AddSingleton<Platforms.Android.Services.Phone.AndroidInCallPresenter>();
 #else
         builder.Services.AddSingleton<IDefaultDialerService, UnsupportedDefaultDialerService>();
         builder.Services.AddSingleton<IInAppCallPlacer, UnsupportedInAppCallPlacer>();
@@ -507,6 +508,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppearanceSettingsViewModel>();
         builder.Services.AddTransient<DashboardWidgetSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
+        builder.Services.AddTransient<InCallViewModel>();
         builder.Services.AddTransient<QuickLaunchSettingsViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();

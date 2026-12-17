@@ -159,6 +159,25 @@ public class EmergencyMarkupTests
         Assert.False(setters.ContainsKey("HeightRequest"));
     }
 
+    [Theory]
+    [InlineData("IsCountingDown")]
+    [InlineData("IsSending")]
+    [InlineData("HasConfirmation")]
+    public void HelpPanels_UseTheRedOfTheHelpButton(string state)
+    {
+        // Issue #113: EmergencyStroke is a light salmon in the dark palettes, so the panels and their button text use Emergency.
+        var panel = Assert.Single(
+            Descendants(MainPage),
+            e => e.Name.LocalName == "Border" && (string?)e.Attribute("IsVisible") == "{Binding EmergencyHelp." + state + "}");
+
+        Assert.Equal("{DynamicResource Emergency}", (string?)panel.Attribute("BackgroundColor"));
+        Assert.All(panel.Descendants().Where(e => e.Name.LocalName == "Button"), button =>
+        {
+            Assert.Equal("{DynamicResource Emergency}", (string?)button.Attribute("TextColor"));
+            Assert.Equal("{DynamicResource EmergencyText}", (string?)button.Attribute("BackgroundColor"));
+        });
+    }
+
     [Fact]
     public void SettingsPage_IsAnEdgeToEdgeAdminPageWithAPhoneKeyboard()
     {

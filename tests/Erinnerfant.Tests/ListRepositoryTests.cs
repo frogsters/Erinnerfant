@@ -191,6 +191,20 @@ public sealed class ListRepositoryTests : IAsyncLifetime
         Assert.Empty(await _db.Lists.GetItemTextUsageAsync());
     }
 
+    [Fact]
+    public async Task DeleteItemAsync_RemovesOnlyThatEntry_AndIgnoresUnknownIds()
+    {
+        var listId = Guid.NewGuid();
+        var milk = await AddItemAsync(listId, "Milch");
+        var bread = await AddItemAsync(listId, "Brot");
+
+        await _db.Lists.DeleteItemAsync(milk.Id);
+        await _db.Lists.DeleteItemAsync(Guid.NewGuid());
+
+        Assert.Null(await _db.Lists.GetItemAsync(milk.Id));
+        Assert.Equal(bread.Id, Assert.Single(await _db.Lists.GetItemsAsync(listId)).Id);
+    }
+
     private static List NewList(string title, ListType type = ListType.Shopping, DateTime? createdAt = null) => new()
     {
         Id = Guid.NewGuid(),

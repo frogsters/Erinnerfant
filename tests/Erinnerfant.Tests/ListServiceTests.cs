@@ -369,6 +369,91 @@ public sealed class ListServiceTests : IAsyncLifetime
             () => _service.GetItemSuggestionsAsync(list.Id, "m", cancellationToken: cts.Token));
     }
 
+    [Fact]
+    public async Task UpdateItemTextAsync_StoresTheTrimmedTextInPlace()
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        var first = await _service.AddItemAsync(list.Id, "Milch");
+        await _service.AddItemAsync(list.Id, "Brot");
+
+        var updated = await _service.UpdateItemTextAsync(first.Id, "  Hafermilch ");
+
+        Assert.Equal("Hafermilch", updated.Text);
+        var items = await _db.Lists.GetItemsAsync(list.Id);
+        Assert.Equal(new[] { "Hafermilch", "Brot" }, items.Select(i => i.Text));
+    }
+
+    [Fact]
+    public async Task UpdateItemTextAsync_CheckedItem_RenamesItsDiaryEvent()
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        var item = await _service.AddItemAsync(list.Id, "Milch");
+        await _service.SetItemCheckedAsync(item.Id, true);
+
+        await _service.UpdateItemTextAsync(item.Id, "Hafermilch");
+
+        var evt = await _db.Database.GetEventBySourceReferenceAsync(EventSource.List, item.Id);
+        Assert.NotNull(evt);
+        Assert.Contains("Hafermilch", evt!.Title, StringComparison.Ordinal);
+        Assert.Single(await _db.Database.GetEventsForDateAsync(Now.Date));
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public async Task UpdateItemTextAsync_EmptyText_ThrowsAndKeepsTheEntry(string text)
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        var item = await _service.AddItemAsync(list.Id, "Milch");
+
+        await Assert.ThrowsAsync<ArgumentException>(() => _service.UpdateItemTextAsync(item.Id, text));
+        Assert.Equal("Milch", (await _db.Lists.GetItemAsync(item.Id))!.Text);
+    }
+
+    [Fact]
+    public async Task DeleteItemAsync_RemovesTheEntryAndKeepsTheOthers()
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        var milk = await _service.AddItemAsync(list.Id, "Milch");
+        var bread = await _service.AddItemAsync(list.Id, "Brot");
+
+        await _service.DeleteItemAsync(milk.Id);
+
+        Assert.Equal(bread.Id, Assert.Single(await _db.Lists.GetItemsAsync(list.Id)).Id);
+    }
+
+    [Fact]
+    public async Task DeleteItemAsync_CheckedItem_RemovesItsDiaryEvent()
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        var item = await _service.AddItemAsync(list.Id, "Milch");
+        await _service.SetItemCheckedAsync(item.Id, true);
+
+        await _service.DeleteItemAsync(item.Id);
+
+        Assert.Null(await _db.Database.GetEventBySourceReferenceAsync(EventSource.List, item.Id));
+        Assert.Empty(await _db.Database.GetEventsForDateAsync(Now.Date));
+    }
+
+    [Fact]
+    public async Task EditAndDelete_FinishedList_Throw()
+    {
+        var list = await _service.CreateListAsync("Einkauf", ListType.Shopping);
+        var item = await _service.AddItemAsync(list.Id, "Milch");
+        await _service.ArchiveListAsync(list.Id);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.UpdateItemTextAsync(item.Id, "Brot"));
+        await Assert.ThrowsAsync<InvalidOperationException>(() => _service.DeleteItemAsync(item.Id));
+        Assert.Equal("Milch", (await _db.Lists.GetItemAsync(item.Id))!.Text);
+    }
+
+    [Fact]
+    public async Task EditAndDelete_UnknownItem_Throw()
+    {
+        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.UpdateItemTextAsync(Guid.NewGuid(), "Brot"));
+        await Assert.ThrowsAsync<KeyNotFoundException>(() => _service.DeleteItemAsync(Guid.NewGuid()));
+    }
+
     private async Task<Person> AddPrimaryPersonAsync()
     {
         var person = new Person { Id = Guid.NewGuid(), Name = "Maria", IsPrimaryUser = true };

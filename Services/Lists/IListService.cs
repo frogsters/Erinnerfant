@@ -3,7 +3,7 @@ using Erinnerfant.Models;
 namespace Erinnerfant.Services.Lists;
 
 /// <summary>
-/// Use cases of simple lists: create, add entries, check them off and finish the list.
+/// Use cases of simple lists: create, add, edit and delete entries, check them off and finish the list.
 /// </summary>
 public interface IListService
 {
@@ -39,6 +39,23 @@ public interface IListService
     /// <returns>The updated entry.</returns>
     /// <exception cref="KeyNotFoundException">The entry does not exist.</exception>
     Task<ListItem> SetItemCheckedAsync(Guid itemId, bool isChecked);
+
+    /// <summary>
+    /// Changes the text of an entry of an active list; the diary event of a checked entry takes the new text too.
+    /// </summary>
+    /// <param name="itemId">The entry.</param>
+    /// <param name="text">New text; surrounding whitespace is removed.</param>
+    /// <returns>The updated entry.</returns>
+    /// <exception cref="ArgumentException"><paramref name="text"/> is empty or whitespace.</exception>
+    /// <exception cref="KeyNotFoundException">The entry or its list does not exist.</exception>
+    /// <exception cref="InvalidOperationException">The list has already been finished.</exception>
+    Task<ListItem> UpdateItemTextAsync(Guid itemId, string text);
+
+    /// <summary>Deletes an entry of an active list together with the diary event of a checked entry.</summary>
+    /// <param name="itemId">The entry.</param>
+    /// <exception cref="KeyNotFoundException">The entry or its list does not exist.</exception>
+    /// <exception cref="InvalidOperationException">The list has already been finished.</exception>
+    Task DeleteItemAsync(Guid itemId);
 
     /// <summary>
     /// Suggests entry texts for <paramref name="query"/> from entries of all lists, including finished ones.

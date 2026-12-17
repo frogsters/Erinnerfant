@@ -3,7 +3,7 @@ using Erinnerfant.Models;
 namespace Erinnerfant.Data;
 
 /// <summary>
-/// Local persistence for <see cref="List"/> and <see cref="ListItem"/>. Lists are never deleted.
+/// Local persistence for <see cref="List"/> and <see cref="ListItem"/>. Lists are never deleted, single entries can be.
 /// </summary>
 public interface IListRepository
 {
@@ -33,6 +33,9 @@ public interface IListRepository
 
     /// <summary>Updates an existing entry.</summary>
     Task UpdateItemAsync(ListItem item);
+
+    /// <summary>Deletes an entry; does nothing if it does not exist. Lists themselves are never deleted.</summary>
+    Task DeleteItemAsync(Guid id);
 
     /// <summary>
     /// Gets how often each entry text was used per list type, over active and finished lists.

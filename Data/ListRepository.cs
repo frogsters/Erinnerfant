@@ -98,6 +98,13 @@ public sealed class ListRepository : IListRepository
     }
 
     /// <inheritdoc />
+    public async Task DeleteItemAsync(Guid id)
+    {
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        await db.DeleteAsync<ListItem>(id).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<IReadOnlyList<ListItemTextUsage>> GetItemTextUsageAsync()
     {
         const string sql = """

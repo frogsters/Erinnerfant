@@ -2,7 +2,6 @@ using System.ComponentModel;
 using System.Windows.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
-using Erinnerfant.Services.Theming;
 using Erinnerfant.ViewModels;
 
 namespace Erinnerfant.Controls;
@@ -63,11 +62,6 @@ public partial class InteractiveWidgetCard : ContentView
         BindableProperty.Create(nameof(NextDescription), typeof(string), typeof(InteractiveWidgetCard), AppResources.WidgetNextDescription,
             propertyChanged: (bindable, _, value) => SemanticProperties.SetDescription(((InteractiveWidgetCard)bindable).NextArrow, (string?)value));
 
-    /// <summary>Identifies the <see cref="IsTaskRow"/> property.</summary>
-    public static readonly BindableProperty IsTaskRowProperty =
-        BindableProperty.Create(nameof(IsTaskRow), typeof(bool), typeof(InteractiveWidgetCard), false,
-            propertyChanged: (bindable, _, _) => ((InteractiveWidgetCard)bindable).ApplyTaskRow());
-
     private readonly WidgetInteractionState _state;
     private AccessibilityActionBinding? _menuAction;
     private ICommand? _observedPrevious;
@@ -89,16 +83,6 @@ public partial class InteractiveWidgetCard : ContentView
             () => SecondaryCommand?.CanExecute(null) == true,
             () => Execute(SecondaryCommand));
         Unloaded += (_, _) => _state.Dispose();
-    }
-
-    /// <summary>
-    /// Gets or sets whether the card is a row of the task list (issue #87): without frame, corners or shadow and filled
-    /// with the bottom color of the elephant landscape instead of the card surface.
-    /// </summary>
-    public bool IsTaskRow
-    {
-        get => (bool)GetValue(IsTaskRowProperty);
-        set => SetValue(IsTaskRowProperty, value);
     }
 
     /// <summary>Gets or sets the content shown inside the card.</summary>
@@ -169,19 +153,6 @@ public partial class InteractiveWidgetCard : ContentView
     {
         get => (string)GetValue(NextDescriptionProperty);
         set => SetValue(NextDescriptionProperty, value);
-    }
-
-    private void ApplyTaskRow()
-    {
-        if (!IsTaskRow)
-        {
-            return;
-        }
-
-        Card.StrokeThickness = 0;
-        Card.StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 0 };
-        Card.Shadow = null!;
-        Card.SetDynamicResource(Border.BackgroundColorProperty, SceneGroundColorKeys.Ground);
     }
 
     private static void OnCardContentChanged(BindableObject bindable, object oldValue, object newValue)

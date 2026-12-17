@@ -3,7 +3,7 @@ using Erinnerfant.Services.Theming;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Guards the two-column proactive card of issue #24.</summary>
+/// <summary>Guards the task card of the tasks page, a light card in the style of the list widgets (issue #110).</summary>
 public class ProactiveCardMarkupTests
 {
     private const string Control = "Controls/ProactiveCardView.xaml";
@@ -12,30 +12,37 @@ public class ProactiveCardMarkupTests
         XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(Control)).Root!.Descendants().ToList();
 
     [Fact]
-    public void Card_UsesTheSharedWidgetCardWithAConstantHeight()
+    public void Card_IsALightTileLikeTheListWidgetsWithTapAndLongPress()
     {
-        var card = Assert.Single(Elements(), e => e.Name.LocalName == "InteractiveWidgetCard");
+        var elements = Elements();
+        var card = Assert.Single(elements, e => e.Name.LocalName == "Border" && e.Parent?.Name.LocalName == "ContentView");
+        var press = Assert.Single(elements, e => e.Name.LocalName == "PressBehavior");
+        var more = Assert.Single(elements, e => e.Name.LocalName == "MoreActionsButton");
 
-        Assert.Equal("{x:Static theming:CardTypography.CardHeight}", (string?)card.Attribute("HeightRequest"));
-        Assert.Equal("{Binding RunPrimaryCommand}", (string?)card.Attribute("PrimaryCommand"));
-        Assert.Equal("{Binding SecondaryCommand}", (string?)card.Attribute("SecondaryCommand"));
-        Assert.Equal("{Binding AccessibleText}", (string?)card.Attribute("Description"));
-        Assert.Null(card.Attribute("PreviousCommand"));
-        Assert.Null(card.Attribute("NextCommand"));
+        Assert.Equal("{StaticResource DashboardTileBorder}", (string?)card.Attribute("Style"));
+        Assert.Equal("{Binding AccessibleText}", (string?)card.Attribute("SemanticProperties.Description"));
+        Assert.Equal("{Binding AccessibleHint}", (string?)card.Attribute("SemanticProperties.Hint"));
+        Assert.Equal("{Binding RunPrimaryCommand}", (string?)press.Attribute("Command"));
+        Assert.Equal("{Binding SecondaryCommand}", (string?)press.Attribute("LongPressCommand"));
+        Assert.Equal("2", (string?)more.Attribute("Grid.Column"));
+        Assert.Equal("{Binding SecondaryCommand}", (string?)more.Attribute("Command"));
+        Assert.Equal("{Binding HasSecondaryActions}", (string?)more.Attribute("IsVisible"));
+        Assert.DoesNotContain(elements, e => e.Name.LocalName == "InteractiveWidgetCard");
     }
 
     [Fact]
-    public void Text_IsABoldOneLineTitleAndExactlyTwoLinesWithEllipsis()
+    public void Text_IsABoldOneLineTitleAndAtMostTwoLinesOfDescription()
     {
         var labels = Elements().Where(e => e.Name.LocalName == "Label").ToList();
         var title = Assert.Single(labels, e => (string?)e.Attribute("Text") == "{Binding Title}");
         var text = Assert.Single(labels, e => (string?)e.Attribute("Text") == "{Binding ShortText}");
 
+        Assert.Equal("{StaticResource CardTitleLabel}", (string?)title.Attribute("Style"));
+        Assert.Equal("{StaticResource CardDetailLabel}", (string?)text.Attribute("Style"));
         Assert.Equal("1", (string?)title.Attribute("MaxLines"));
         Assert.Equal("2", (string?)text.Attribute("MaxLines"));
         Assert.Equal("TailTruncation", (string?)title.Attribute("LineBreakMode"));
         Assert.Equal("TailTruncation", (string?)text.Attribute("LineBreakMode"));
-        Assert.Equal("Bold", Setters("ProactiveCardTitleLabel")["FontAttributes"]);
     }
 
     [Fact]
@@ -52,11 +59,9 @@ public class ProactiveCardMarkupTests
     }
 
     [Theory]
-    [InlineData("ProactiveCardTitleLabel", "FontSizeBody")]
-    [InlineData("ProactiveCardTextLabel", "FontSizeSecondary")]
     [InlineData("ProactiveCardInitialsLabel", "FontSizeSubheadline")]
     [InlineData("ProactiveCardIconLabel", "FontSizeIcon")]
-    public void CardFonts_UseTheCappedSizesWithoutPlatformScaling(string style, string fontSizeKey)
+    public void AvatarFonts_UseTheCappedSizesWithoutPlatformScaling(string style, string fontSizeKey)
     {
         var setters = Setters(style);
 

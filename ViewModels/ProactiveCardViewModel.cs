@@ -75,6 +75,9 @@ public sealed partial class ProactiveCardViewModel
     /// <summary>Gets the secondary actions command, or <c>null</c> without secondary actions so the three-dot button hides.</summary>
     public ICommand? SecondaryCommand => HasSecondaryActions ? ShowActionsCommand : null;
 
+    /// <summary>Gets the text screen readers announce for the three-dot button, e.g. "Weitere Aktionen für Anna Huber".</summary>
+    public string MoreActionsDescription => string.Format(CultureInfo.CurrentCulture, AppResources.DashboardMoreActionsFormat, Title);
+
     /// <summary>Gets the text read by screen readers for the whole card.</summary>
     public string AccessibleText => string.Format(CultureInfo.CurrentCulture, AppResources.CardAccessibleFormat, Title, ShortText);
 

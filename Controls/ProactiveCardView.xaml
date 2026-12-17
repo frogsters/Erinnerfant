@@ -2,7 +2,6 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Erinnerfant.Controls"
-             xmlns:theming="clr-namespace:Erinnerfant.Services.Theming"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Controls.ProactiveCardView"
              x:DataType="vm:ProactiveCardViewModel">
@@ -12,16 +11,19 @@
     </ContentView.Resources>
 
     <!--
-        Proactive card of issue #24 on the shared widget card: the same height at every text size tier, a photo,
-        initials or type icon on the left, a bold title and exactly two lines of text on the right.
+        Task of the tasks page (issue #110) as a light card in the style of the list widgets of the start page: a photo,
+        initials or type icon on the left, a bold title and the description, and the three-dot button on the right.
+        A tap does the task; a long press or the three-dot button offer "Später" and "Weglegen".
     -->
-    <controls:InteractiveWidgetCard x:Name="Card"
-                                    HeightRequest="{x:Static theming:CardTypography.CardHeight}"
-                                    PrimaryCommand="{Binding RunPrimaryCommand}"
-                                    SecondaryCommand="{Binding SecondaryCommand}"
-                                    Description="{Binding AccessibleText}"
-                                    Hint="{Binding AccessibleHint}">
-        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+    <Border Style="{StaticResource DashboardTileBorder}"
+            SemanticProperties.Description="{Binding AccessibleText}"
+            SemanticProperties.Hint="{Binding AccessibleHint}">
+        <Border.Behaviors>
+            <controls:PressBehavior Command="{Binding RunPrimaryCommand}"
+                                    LongPressCommand="{Binding SecondaryCommand}" />
+        </Border.Behaviors>
+        <Grid ColumnDefinitions="Auto,*,Auto"
+              ColumnSpacing="{DynamicResource SpacingSM}">
             <Border Style="{StaticResource ProactiveCardAvatarBorder}">
                 <Border.Triggers>
                     <DataTrigger TargetType="Border" Binding="{Binding ShowsInitials}" Value="True">
@@ -32,8 +34,7 @@
                     <Label Style="{StaticResource ProactiveCardInitialsLabel}"
                            Text="{Binding Initials}"
                            IsVisible="{Binding ShowsInitials}" />
-                    <Label x:Name="IconLabel"
-                           Style="{StaticResource ProactiveCardIconLabel}"
+                    <Label Style="{StaticResource ProactiveCardIconLabel}"
                            Text="{Binding IconGlyph}"
                            IsVisible="{Binding ShowsIcon}">
                         <Label.Triggers>
@@ -53,19 +54,22 @@
             </Border>
 
             <VerticalStackLayout Grid.Column="1"
-                                 Spacing="{DynamicResource SpacingXS}"
                                  VerticalOptions="Center">
-                <Label x:Name="TitleLabel"
-                       Style="{StaticResource ProactiveCardTitleLabel}"
+                <Label Style="{StaticResource CardTitleLabel}"
                        Text="{Binding Title}"
                        MaxLines="1"
                        LineBreakMode="TailTruncation" />
-                <Label x:Name="TextLabel"
-                       Style="{StaticResource ProactiveCardTextLabel}"
+                <Label Style="{StaticResource CardDetailLabel}"
                        Text="{Binding ShortText}"
                        MaxLines="2"
                        LineBreakMode="TailTruncation" />
             </VerticalStackLayout>
+
+            <controls:MoreActionsButton Grid.Column="2"
+                                        VerticalOptions="Center"
+                                        Command="{Binding SecondaryCommand}"
+                                        IsVisible="{Binding HasSecondaryActions}"
+                                        Description="{Binding MoreActionsDescription}" />
         </Grid>
-    </controls:InteractiveWidgetCard>
+    </Border>
 </ContentView>

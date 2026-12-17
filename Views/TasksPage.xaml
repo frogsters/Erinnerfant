@@ -43,19 +43,16 @@
                        IsVisible="{Binding Feed.HasError}" />
 
                 <!--
-                    Task entries (issue #87): flat rows in the bottom color of the elephant landscape, stacked
-                    without gaps so only a faint 1 dp line separates them.
+                    Task entries (issue #110): light cards in the style of the list widgets of the start page, with the
+                    same gap between them as between the widgets.
                 -->
                 <VerticalStackLayout x:Name="TaskCards"
-                                     Style="{StaticResource TaskListLayout}"
+                                     Style="{StaticResource ListLayout}"
                                      IsVisible="{Binding Feed.HasCards}"
                                      BindableLayout.ItemsSource="{Binding Feed.Cards}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:ProactiveCardViewModel">
-                            <VerticalStackLayout Spacing="0">
-                                <controls:ProactiveCardView IsTaskRow="True" />
-                                <BoxView Style="{StaticResource TaskListDivider}" />
-                            </VerticalStackLayout>
+                            <controls:ProactiveCardView />
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>

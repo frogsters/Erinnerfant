@@ -25,6 +25,12 @@ public interface IKioskService
     /// </summary>
     void OnAppResumed();
 
+    /// <summary>
+    /// Pins the app on the next resume, e.g. when the user comes back from the system settings after the setup assistant
+    /// (issue #117).
+    /// </summary>
+    void RequestStartOnNextResume();
+
     /// <summary>Pins the app to the screen now; Android asks the user to confirm.</summary>
     /// <returns><c>true</c> if the request reached the system.</returns>
     bool TryStart();

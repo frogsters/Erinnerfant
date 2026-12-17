@@ -48,6 +48,20 @@ public class KioskServiceTests
     }
 
     [Fact]
+    public void RequestedStart_PinsOnTheNextResumeOnly()
+    {
+        var kiosk = CreateService();
+        kiosk.OnAppResumed();
+
+        kiosk.RequestStartOnNextResume();
+        kiosk.OnAppResumed();
+        _platform.LockState = KioskLockState.Inactive;
+        kiosk.OnAppResumed();
+
+        Assert.Equal(1, _platform.StartCalls);
+    }
+
+    [Fact]
     public void UnpinnedByTheUser_StaysUnpinnedUntilTheNextStart()
     {
         _settings.Save(new AppSettings(StartInKioskMode: true));

@@ -68,6 +68,9 @@ public sealed class KioskService : IKioskService
     }
 
     /// <inheritdoc />
+    public void RequestStartOnNextResume() => _startPending = _platform.IsSupported;
+
+    /// <inheritdoc />
     public bool TryStart()
     {
         _startPending = false;

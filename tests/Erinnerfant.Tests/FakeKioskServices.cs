@@ -82,9 +82,13 @@ internal sealed class FakeKioskService : IKioskService
 
     public int HomeSettingsOpened { get; private set; }
 
+    public bool StartRequested { get; private set; }
+
     public void OnAppResumed()
     {
     }
+
+    public void RequestStartOnNextResume() => StartRequested = true;
 
     public bool TryStart()
     {

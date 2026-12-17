@@ -187,7 +187,6 @@
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsAvailableTitle}" />
-                <!-- Spinner while the installed apps are read (issue #118); the catalog reads them off the UI thread. -->
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsNoApps}"
                        IsVisible="{Binding ShowsNoApps}" />

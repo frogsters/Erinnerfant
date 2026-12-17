@@ -149,7 +149,7 @@ public sealed partial class DialpadViewModel : ViewModelBase
                     ?? entry.PhoneNumbers.FirstOrDefault();
                 if (matching is not null)
                 {
-                    Suggestions.Add(new DialSuggestionViewModel(entry.DisplayName, matching, _formatter.Format(matching), Pick));
+                    Suggestions.Add(new DialSuggestionViewModel(entry.DisplayName, matching, _formatter.Format(matching), Pick, entry.PhotoUri));
                 }
             }
         }

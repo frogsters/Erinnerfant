@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.PhonePage"
              x:DataType="vm:PhoneViewModel"
              Title="{x:Static strings:AppResources.NavPhone}">
+
+    <ContentPage.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+    </ContentPage.Resources>
 
     <!-- Daily page of the user: it follows the chosen text size, unlike the settings pages (issues #97, #119). -->
     <Grid RowDefinitions="Auto,Auto,Auto,*"
@@ -73,8 +78,19 @@
                                         <TapGestureRecognizer Command="{Binding PickCommand}" />
                                     </Border.GestureRecognizers>
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
-                                        <Label Style="{StaticResource IconLabel}"
-                                               Text="{x:Static res:Icons.Person}" />
+                                        <Border Style="{StaticResource ContactListAvatarBorder}">
+                                            <Grid>
+                                                <Label Style="{StaticResource IconLabel}"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center"
+                                                       Text="{x:Static res:Icons.Person}"
+                                                       AutomationProperties.IsInAccessibleTree="False" />
+                                                <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
+                                                       Aspect="AspectFill"
+                                                       IsVisible="{Binding HasPhoto}"
+                                                       AutomationProperties.IsInAccessibleTree="False" />
+                                            </Grid>
+                                        </Border>
                                         <VerticalStackLayout Grid.Column="1"
                                                              Style="{StaticResource TextGroupLayout}"
                                                              VerticalOptions="Center">

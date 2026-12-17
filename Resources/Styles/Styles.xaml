@@ -951,6 +951,12 @@
         <Setter Property="StrokeThickness" Value="2" />
     </Style>
 
+    <!-- Round contact avatar in list rows (contacts page, dialpad suggestions): subtle surface behind the person icon, covered by the photo when present. -->
+    <Style x:Key="ContactListAvatarBorder" TargetType="Border" BasedOn="{StaticResource DashboardAvatarBorder}">
+        <Setter Property="BackgroundColor" Value="{DynamicResource PageBackground}" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
     <Style x:Key="DashboardTileBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
         <Setter Property="MinimumHeightRequest" Value="{StaticResource SettingsTileMinHeight}" />
         <Setter Property="Padding" Value="{DynamicResource TilePadding}" />

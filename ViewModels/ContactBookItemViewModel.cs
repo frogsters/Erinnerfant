@@ -50,6 +50,12 @@ public sealed class ContactBookItemViewModel
     /// <summary>Gets a value indicating whether <see cref="Detail"/> is shown.</summary>
     public bool HasDetail => !string.IsNullOrEmpty(Detail);
 
+    /// <summary>Gets the URI or path of the contact photo, or <c>null</c>.</summary>
+    public string? PhotoUri => Entry.PhotoUri;
+
+    /// <summary>Gets a value indicating whether the contact has a photo to display.</summary>
+    public bool HasPhoto => !string.IsNullOrWhiteSpace(PhotoUri);
+
     /// <summary>Gets a value indicating whether the edit button is shown.</summary>
     public bool CanEdit { get; }
 

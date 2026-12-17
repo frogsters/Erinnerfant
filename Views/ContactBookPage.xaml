@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
@@ -10,13 +11,25 @@
 
     <ContentPage.Resources>
         <ResourceDictionary>
+            <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+
             <!-- A contact tile: tapping it calls; the edit button only shows while the admin allows editing. -->
             <DataTemplate x:Key="ContactBookItemTemplate" x:DataType="vm:ContactBookItemViewModel">
                 <Border Style="{StaticResource ListItemBorder}">
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingM}">
-                        <Label Style="{StaticResource IconLabel}"
-                               VerticalOptions="Center"
-                               Text="{x:Static res:Icons.Person}" />
+                        <Border Style="{StaticResource ContactListAvatarBorder}">
+                            <Grid>
+                                <Label Style="{StaticResource IconLabel}"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"
+                                       Text="{x:Static res:Icons.Person}"
+                                       AutomationProperties.IsInAccessibleTree="False" />
+                                <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
+                                       Aspect="AspectFill"
+                                       IsVisible="{Binding HasPhoto}"
+                                       AutomationProperties.IsInAccessibleTree="False" />
+                            </Grid>
+                        </Border>
                         <VerticalStackLayout Grid.Column="1"
                                              Style="{StaticResource TextGroupLayout}"
                                              VerticalOptions="Center"

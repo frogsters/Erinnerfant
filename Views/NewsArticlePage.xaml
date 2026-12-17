@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.NewsArticlePage"
+             x:DataType="vm:NewsArticleViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="{Binding SourceName}">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Senior-friendly top toolbar: large Back, Source title, A-/A+ text zoom, and Home (issue #123). -->
+        <Border Grid.Row="0"
+                BackgroundColor="{DynamicResource Surface}"
+                Stroke="{DynamicResource Outline}"
+                StrokeThickness="0,0,0,1"
+                Padding="12,8">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+                  ColumnSpacing="8">
+                <Button x:Name="BackButton"
+                        Grid.Column="0"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        Padding="14,0"
+                        Text="{x:Static strings:AppResources.NewsArticleBackButton}"
+                        Clicked="OnBackClicked" />
+
+                <Label Grid.Column="1"
+                       Style="{StaticResource CardTitleLabel}"
+                       Text="{Binding SourceName}"
+                       LineBreakMode="TailTruncation"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"
+                       HorizontalTextAlignment="Center" />
+
+                <Button x:Name="ZoomOutButton"
+                        Grid.Column="2"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumWidthRequest="52"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        Padding="10,0"
+                        Text="{x:Static strings:AppResources.NewsArticleZoomOutButton}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.NewsArticleZoomOutDescription}"
+                        IsEnabled="{Binding CanDecreaseTextSize}"
+                        Command="{Binding DecreaseTextSizeCommand}" />
+
+                <Button x:Name="ZoomInButton"
+                        Grid.Column="3"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumWidthRequest="52"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        Padding="10,0"
+                        Text="{x:Static strings:AppResources.NewsArticleZoomInButton}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.NewsArticleZoomInDescription}"
+                        IsEnabled="{Binding CanIncreaseTextSize}"
+                        Command="{Binding IncreaseTextSizeCommand}" />
+
+                <Button x:Name="HomeButton"
+                        Grid.Column="4"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        Padding="14,0"
+                        Text="{x:Static strings:AppResources.NewsArticleHomeButton}"
+                        Command="{Binding GoHomeCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- Content area: optional kiosk notice, optional feed preview image (collapses cleanly when absent), and WebView. -->
+        <Grid Grid.Row="1"
+              RowDefinitions="Auto,Auto,*">
+            <Border Grid.Row="0"
+                    Style="{StaticResource CardBorder}"
+                    Margin="12,8,12,0"
+                    IsVisible="{Binding HasNavigationNotice}">
+                <Label Style="{StaticResource CardDetailLabel}"
+                       Text="{Binding NavigationNotice}" />
+            </Border>
+
+            <Border x:Name="PreviewImageContainer"
+                    Grid.Row="1"
+                    Margin="12,8,12,4"
+                    Padding="0"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 12"
+                    IsVisible="{Binding ShowPreviewImage}">
+                <Image x:Name="PreviewImage"
+                       Source="{Binding PreviewImageUrl}"
+                       Aspect="AspectFill"
+                       HeightRequest="200"
+                       HorizontalOptions="Fill"
+                       SemanticProperties.Description="{x:Static strings:AppResources.NewsArticlePreviewImageDescription}" />
+            </Border>
+
+            <Grid Grid.Row="2">
+                <WebView x:Name="ArticleWebView"
+                         IsVisible="{Binding ShowWebView}"
+                         Navigating="OnWebViewNavigating"
+                         Navigated="OnWebViewNavigated" />
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+
+                <Border Style="{StaticResource CardBorder}"
+                        Margin="{DynamicResource SpacingM}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding HasLoadError}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{x:Static strings:AppResources.NewsArticleLoadErrorTitle}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{x:Static strings:AppResources.NewsArticleLoadErrorHint}" />
+                        <Button Style="{StaticResource PrimaryButton}"
+                                Text="{x:Static strings:AppResources.NewsArticleRetryButton}"
+                                Command="{Binding RetryCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.NewsArticleBackButton}"
+                                Command="{Binding CloseCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

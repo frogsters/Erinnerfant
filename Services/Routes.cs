@@ -191,4 +191,7 @@ public static class Routes
 
     /// <summary>Sub-page configuring pre-configured DACH news sources and custom RSS feeds (admin tier, issue #120).</summary>
     public const string NewsSettings = "NewsSettingsPage";
+
+    /// <summary>Built-in senior-friendly article and news-site view with preview image and domain restriction (issue #123).</summary>
+    public const string NewsArticle = "NewsArticlePage";
 }

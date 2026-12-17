@@ -5291,4 +5291,43 @@
   <data name="NewsTermsNonCommercial" xml:space="preserve">
     <value>Nutzung laut Anbieter für private, nicht-kommerzielle Zwecke; Direktlink zum Originalartikel.</value>
   </data>
+  <data name="NewsSiteTilesHeader" xml:space="preserve">
+    <value>Nachrichtenseiten</value>
+  </data>
+  <data name="NewsSiteTileSubtitle" xml:space="preserve">
+    <value>Startseite öffnen</value>
+  </data>
+  <data name="NewsArticleBackButton" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="NewsArticleHomeButton" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="NewsArticleZoomOutButton" xml:space="preserve">
+    <value>A−</value>
+  </data>
+  <data name="NewsArticleZoomInButton" xml:space="preserve">
+    <value>A+</value>
+  </data>
+  <data name="NewsArticleZoomOutDescription" xml:space="preserve">
+    <value>Schrift kleiner</value>
+  </data>
+  <data name="NewsArticleZoomInDescription" xml:space="preserve">
+    <value>Schrift größer</value>
+  </data>
+  <data name="NewsArticleLoadErrorTitle" xml:space="preserve">
+    <value>Seite konnte nicht geladen werden</value>
+  </data>
+  <data name="NewsArticleLoadErrorHint" xml:space="preserve">
+    <value>Bitte prüfe die Internetverbindung oder versuche es noch einmal.</value>
+  </data>
+  <data name="NewsArticleRetryButton" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="NewsArticleExternalLinkBlocked" xml:space="preserve">
+    <value>Externe Links sind im Kioskmodus gesperrt.</value>
+  </data>
+  <data name="NewsArticlePreviewImageDescription" xml:space="preserve">
+    <value>Vorschaubild zum Artikel</value>
+  </data>
 </root>

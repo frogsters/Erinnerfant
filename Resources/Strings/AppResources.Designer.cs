@@ -15804,5 +15804,70 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("NewsTermsNonCommercial", resourceCulture);
             }
         }
+
+        /// <summary>Looks up a localized string similar to Nachrichtenseiten.</summary>
+        public static string NewsSiteTilesHeader {
+            get { return ResourceManager.GetString("NewsSiteTilesHeader", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Startseite öffnen.</summary>
+        public static string NewsSiteTileSubtitle {
+            get { return ResourceManager.GetString("NewsSiteTileSubtitle", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Zurück.</summary>
+        public static string NewsArticleBackButton {
+            get { return ResourceManager.GetString("NewsArticleBackButton", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Start.</summary>
+        public static string NewsArticleHomeButton {
+            get { return ResourceManager.GetString("NewsArticleHomeButton", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to A−.</summary>
+        public static string NewsArticleZoomOutButton {
+            get { return ResourceManager.GetString("NewsArticleZoomOutButton", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to A+.</summary>
+        public static string NewsArticleZoomInButton {
+            get { return ResourceManager.GetString("NewsArticleZoomInButton", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Schrift kleiner.</summary>
+        public static string NewsArticleZoomOutDescription {
+            get { return ResourceManager.GetString("NewsArticleZoomOutDescription", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Schrift größer.</summary>
+        public static string NewsArticleZoomInDescription {
+            get { return ResourceManager.GetString("NewsArticleZoomInDescription", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Seite konnte nicht geladen werden.</summary>
+        public static string NewsArticleLoadErrorTitle {
+            get { return ResourceManager.GetString("NewsArticleLoadErrorTitle", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Bitte prüfe die Internetverbindung oder versuche es noch einmal.</summary>
+        public static string NewsArticleLoadErrorHint {
+            get { return ResourceManager.GetString("NewsArticleLoadErrorHint", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Erneut versuchen.</summary>
+        public static string NewsArticleRetryButton {
+            get { return ResourceManager.GetString("NewsArticleRetryButton", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Externe Links sind im Kioskmodus gesperrt.</summary>
+        public static string NewsArticleExternalLinkBlocked {
+            get { return ResourceManager.GetString("NewsArticleExternalLinkBlocked", resourceCulture); }
+        }
+
+        /// <summary>Looks up a localized string similar to Vorschaubild zum Artikel.</summary>
+        public static string NewsArticlePreviewImageDescription {
+            get { return ResourceManager.GetString("NewsArticlePreviewImageDescription", resourceCulture); }
+        }
     }
 }

@@ -82,6 +82,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.Drawing, typeof(DrawingPage));
         Routing.RegisterRoute(Routes.MorningRoutine, typeof(MorningRoutinePage));
         Routing.RegisterRoute(Routes.MemoryQuiz, typeof(RecallQuizPage));
+        Routing.RegisterRoute(Routes.NewsArticle, typeof(NewsArticlePage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };
         Navigated += (_, e) =>

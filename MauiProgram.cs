@@ -526,6 +526,7 @@ public static class MauiProgram
         builder.Services.AddTransient<QuickLaunchSettingsViewModel>();
         builder.Services.AddTransient<NewsSettingsViewModel>();
         builder.Services.AddTransient<NewsViewModel>();
+        builder.Services.AddTransient<NewsArticleViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
         builder.Services.AddTransient<AdminProfileViewModel>();
@@ -582,6 +583,7 @@ public static class MauiProgram
         builder.Services.AddTransient<QuickLaunchSettingsPage>();
         builder.Services.AddTransient<NewsSettingsPage>();
         builder.Services.AddTransient<NewsPage>();
+        builder.Services.AddTransient<NewsArticlePage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<AdminDashboardPage>();
         builder.Services.AddTransient<AdminProfilePage>();

@@ -8,7 +8,8 @@
              Shell.NavBarIsVisible="False"
              Title="{Binding SourceName}">
 
-    <Grid RowDefinitions="Auto,*">
+    <Grid RowDefinitions="Auto,*"
+          SafeAreaEdges="All">
         <!-- Senior-friendly top toolbar: large Back, Source title, A-/A+ text zoom, and Home (issue #123). -->
         <Border Grid.Row="0"
                 BackgroundColor="{DynamicResource Surface}"

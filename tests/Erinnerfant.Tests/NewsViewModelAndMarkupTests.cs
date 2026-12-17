@@ -2,7 +2,6 @@ using System.Xml.Linq;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Links;
 using Erinnerfant.Services.News;
 using Erinnerfant.Services.Security;
 using Erinnerfant.ViewModels;
@@ -80,8 +79,8 @@ public sealed class NewsViewModelAndMarkupTests
                     "Artikel von derStandard.at")
             ],
             ["SRF News"]));
-        var webLinks = new StubWebLinkLauncher();
-        var vm = new NewsViewModel(settings, newsService, webLinks, NullLogger<NewsViewModel>.Instance);
+        var navigation = new StubNavigationService();
+        var vm = new NewsViewModel(settings, newsService, navigation, NullLogger<NewsViewModel>.Instance);
 
         // All off by default -> shows empty hint
         await vm.LoadCommand.ExecuteAsync(null);
@@ -104,13 +103,15 @@ public sealed class NewsViewModelAndMarkupTests
         Assert.Contains("Artikel von derStandard.at", row.MetaLine, StringComparison.Ordinal);
 
         await row.OpenCommand.ExecuteAsync(null);
-        var opened = Assert.Single(webLinks.Opened);
-        Assert.Equal(articleUri, opened);
+        var pushed = Assert.Single(navigation.Pushed);
+        Assert.Equal(Routes.NewsArticle, pushed.Route);
+        Assert.Equal(articleUri.AbsoluteUri, pushed.Parameters![NewsArticleNavigation.UrlParameter]);
     }
 
     [Theory]
     [InlineData("Views/NewsSettingsPage.xaml")]
     [InlineData("Views/NewsPage.xaml")]
+    [InlineData("Views/NewsArticlePage.xaml")]
     public void NewsPages_AvoidFlexLayoutAndAvoidBindingContextWithIsVisibleOnGridChildren(string relativePath)
     {
         var doc = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath(relativePath));
@@ -190,13 +191,16 @@ public sealed class NewsViewModelAndMarkupTests
             Task.FromResult(result);
     }
 
-    private sealed class StubWebLinkLauncher : IWebLinkLauncher
+    private sealed class StubNavigationService : INavigationService
     {
-        public List<Uri> Opened { get; } = [];
-        public Task<bool> OpenAsync(Uri uri)
+        public List<(string Route, IDictionary<string, object>? Parameters)> Pushed { get; } = [];
+        public Task GoToAsync(string route) => Task.CompletedTask;
+        public Task PushAsync(string route, IDictionary<string, object>? parameters = null)
         {
-            Opened.Add(uri);
-            return Task.FromResult(true);
+            Pushed.Add((route, parameters));
+            return Task.CompletedTask;
         }
+        public Task ReplaceAsync(string route, IDictionary<string, object>? parameters = null) => Task.CompletedTask;
+        public Task GoBackAsync() => Task.CompletedTask;
     }
 }

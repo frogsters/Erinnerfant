@@ -4,30 +4,33 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
-using Erinnerfant.Services.Links;
+using Erinnerfant.Services;
 using Erinnerfant.Services.News;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Row model for a single article on <see cref="NewsViewModel"/> with source attribution and direct link (issue #120).
+/// Row model for a single article on <see cref="NewsViewModel"/> with source attribution and direct link (issues #120, #123).
 /// </summary>
 public sealed partial class NewsArticleItemViewModel : ObservableObject
 {
-    private readonly Func<Uri, Task> _openLink;
+    private readonly Func<NewsArticle, Task> _openArticle;
+    private readonly NewsArticle _article;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="NewsArticleItemViewModel"/> class.
     /// </summary>
-    public NewsArticleItemViewModel(NewsArticle article, Func<Uri, Task> openLink)
+    public NewsArticleItemViewModel(NewsArticle article, Func<NewsArticle, Task> openArticle)
     {
         ArgumentNullException.ThrowIfNull(article);
+        _article = article;
         Title = article.Title;
         Subtitle = article.Subtitle;
         AttributionText = article.AttributionText;
         SourceId = article.SourceId;
         Link = article.Link;
+        ImageUrl = article.ImageUrl;
         PublishedText = article.PublishedAt.HasValue
             ? article.PublishedAt.Value.ToLocalTime().ToString("dd.MM.yyyy, HH:mm", CultureInfo.GetCultureInfo("de-AT"))
             : string.Empty;
@@ -35,7 +38,7 @@ public sealed partial class NewsArticleItemViewModel : ObservableObject
             ? AttributionText
             : $"{AttributionText} • {PublishedText}";
         AccessibleName = $"{Title}. {MetaLine}";
-        _openLink = openLink;
+        _openArticle = openArticle;
     }
 
     /// <summary>Gets the original article headline, unchanged.</summary>
@@ -62,12 +65,80 @@ public sealed partial class NewsArticleItemViewModel : ObservableObject
     /// <summary>Gets the direct original article URL without any redirect.</summary>
     public Uri Link { get; }
 
+    /// <summary>Gets the optional preview image URL extracted from the feed (issue #123).</summary>
+    public Uri? ImageUrl { get; }
+
     /// <summary>Gets the screen-reader description.</summary>
     public string AccessibleName { get; }
 
-    /// <summary>Opens the original article URL directly in the browser.</summary>
+    /// <summary>Opens the article in the built-in article view (issue #123).</summary>
     [RelayCommand]
-    private Task OpenAsync() => _openLink(Link);
+    private Task OpenAsync() => _openArticle(_article);
+}
+
+/// <summary>
+/// Large tile for an enabled news source opening its homepage in the built-in article view (issue #123).
+/// </summary>
+public sealed partial class NewsSourceTileViewModel : ObservableObject
+{
+    private readonly Func<NewsSourceTileViewModel, Task> _openSite;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NewsSourceTileViewModel"/> class.
+    /// </summary>
+    public NewsSourceTileViewModel(
+        string sourceId,
+        string name,
+        Uri homepageUri,
+        Func<NewsSourceTileViewModel, Task> openSite)
+    {
+        SourceId = sourceId;
+        Name = name;
+        HomepageUri = homepageUri;
+        AccessibleName = $"{name}. {AppResources.NewsSiteTileSubtitle}";
+        _openSite = openSite;
+    }
+
+    /// <summary>Gets the source identifier.</summary>
+    public string SourceId { get; }
+
+    /// <summary>Gets the human-readable source name.</summary>
+    public string Name { get; }
+
+    /// <summary>Gets the homepage URI opened in the built-in view.</summary>
+    public Uri HomepageUri { get; }
+
+    /// <summary>Gets the screen-reader description.</summary>
+    public string AccessibleName { get; }
+
+    /// <summary>Opens the news site homepage in the built-in article view.</summary>
+    [RelayCommand]
+    private Task OpenAsync() => _openSite(this);
+}
+
+/// <summary>
+/// One two-column row of <see cref="NewsSourceTileViewModel"/> tiles for <c>NewsPage</c> (issue #123),
+/// avoiding <c>FlexLayout</c> and <c>BindingContext</c>+<c>IsVisible</c> on Grid children.
+/// </summary>
+public sealed class NewsSourceTileRowViewModel
+{
+    /// <summary>
+    /// Initializes a new instance of the <see cref="NewsSourceTileRowViewModel"/> class.
+    /// </summary>
+    public NewsSourceTileRowViewModel(NewsSourceTileViewModel first, NewsSourceTileViewModel? second)
+    {
+        First = first;
+        Second = second;
+    }
+
+    /// <summary>Gets the left tile of the row.</summary>
+    public NewsSourceTileViewModel First { get; }
+
+    /// <summary>Gets the optional right tile of the row.</summary>
+    public NewsSourceTileViewModel? Second { get; }
+
+    /// <summary>Gets a value indicating whether the right tile is present.</summary>
+    public bool HasSecond => Second is not null;
 }
 
 /// <summary>
@@ -102,15 +173,16 @@ public sealed partial class NewsFilterChipViewModel : ObservableObject
 }
 
 /// <summary>
-/// View model of the user-facing news page showing articles from all enabled DACH and custom RSS feeds (issue #120),
-/// with in-memory source filter chips (issue #122).
+/// View model of the user-facing news page showing site tiles (issue #123) and articles from all enabled DACH and
+/// custom RSS feeds (issue #120), with in-memory source filter chips (issue #122).
 /// </summary>
 public partial class NewsViewModel : ViewModelBase
 {
     private readonly INewsSettingsService _newsSettings;
     private readonly INewsService _newsService;
-    private readonly IWebLinkLauncher _webLinks;
+    private readonly INavigationService _navigation;
     private readonly List<NewsArticleItemViewModel> _loadedArticles = [];
+    private readonly Dictionary<string, string> _allowedDomainsBySourceId = new(StringComparer.Ordinal);
     private string? _selectedSourceId;
 
     [ObservableProperty]
@@ -121,6 +193,9 @@ public partial class NewsViewModel : ViewModelBase
 
     [ObservableProperty]
     private bool hasArticles;
+
+    [ObservableProperty]
+    private bool hasSourceTiles;
 
     [ObservableProperty]
     private bool showsFilterChips;
@@ -138,17 +213,23 @@ public partial class NewsViewModel : ViewModelBase
     public NewsViewModel(
         INewsSettingsService newsSettings,
         INewsService newsService,
-        IWebLinkLauncher webLinks,
+        INavigationService navigation,
         ILogger<NewsViewModel> logger)
         : base(logger)
     {
         _newsSettings = newsSettings;
         _newsService = newsService;
-        _webLinks = webLinks;
+        _navigation = navigation;
     }
 
     /// <summary>Gets the visible articles (newest first), narrowed to the selected source chip.</summary>
     public ObservableCollection<NewsArticleItemViewModel> Articles { get; } = new();
+
+    /// <summary>Gets the site tiles for all currently enabled news sources (issue #123).</summary>
+    public ObservableCollection<NewsSourceTileViewModel> SourceTiles { get; } = new();
+
+    /// <summary>Gets the two-column rows of site tiles rendered on <c>NewsPage</c> (issue #123).</summary>
+    public ObservableCollection<NewsSourceTileRowViewModel> SourceTileRows { get; } = new();
 
     /// <summary>Gets the source filter chips: "Alle" plus one per enabled source; empty when fewer than two sources are enabled.</summary>
     public ObservableCollection<NewsFilterChipViewModel> FilterChips { get; } = new();
@@ -159,7 +240,7 @@ public partial class NewsViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether a non-fatal status warning (e.g. one unreachable feed) is shown.</summary>
     public bool HasStatusMessage => !string.IsNullOrEmpty(StatusMessage);
 
-    /// <summary>Loads articles from all currently enabled news sources.</summary>
+    /// <summary>Loads site tiles and articles from all currently enabled news sources.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
@@ -169,6 +250,7 @@ public partial class NewsViewModel : ViewModelBase
         ShowsNoArticlesForFilter = false;
 
         var enabled = _newsSettings.GetEnabledSources();
+        RebuildSourceTiles(enabled);
         RebuildFilterChips(enabled);
         if (enabled.Count == 0)
         {
@@ -195,6 +277,30 @@ public partial class NewsViewModel : ViewModelBase
         }
     });
 
+    private void RebuildSourceTiles(IReadOnlyList<NewsSource> enabled)
+    {
+        SourceTiles.Clear();
+        SourceTileRows.Clear();
+        _allowedDomainsBySourceId.Clear();
+
+        foreach (var source in enabled)
+        {
+            if (NewsSourceCatalog.TryResolveHomepageUri(source, out var homepageUri) && homepageUri is not null)
+            {
+                _allowedDomainsBySourceId[source.Id] = NewsDomainPolicy.GetAllowedDomain(homepageUri);
+                SourceTiles.Add(new NewsSourceTileViewModel(source.Id, source.Name, homepageUri, OpenSiteTileAsync));
+            }
+        }
+
+        for (var i = 0; i < SourceTiles.Count; i += 2)
+        {
+            var second = i + 1 < SourceTiles.Count ? SourceTiles[i + 1] : null;
+            SourceTileRows.Add(new NewsSourceTileRowViewModel(SourceTiles[i], second));
+        }
+
+        HasSourceTiles = SourceTiles.Count > 0;
+    }
+
     /// <summary>
     /// Rebuilds the chip row from the enabled sources and falls back to "Alle" when the selected source
     /// is no longer enabled or the chip row is hidden.
@@ -205,56 +311,78 @@ public partial class NewsViewModel : ViewModelBase
         _selectedSourceId = NewsSourceFilter.ResolveSelection(_selectedSourceId, enabled);
         if (previous is not null && _selectedSourceId is null)
         {
-            Logger.LogInformation("News source filter {SourceId} is no longer available; falling back to all sources", previous);
+            OnPropertyChanged(nameof(SelectedSourceId));
         }
 
         FilterChips.Clear();
-        foreach (var chip in NewsSourceFilter.BuildChips(enabled, AppResources.NewsFilterAll))
+        var specs = NewsSourceFilter.BuildChips(enabled, AppResources.NewsFilterAll);
+        foreach (var spec in specs)
         {
-            FilterChips.Add(new NewsFilterChipViewModel(chip.SourceId, chip.Label, SelectSourceAsync)
+            var chip = new NewsFilterChipViewModel(spec.SourceId, spec.Label, SelectFilterAsync)
             {
-                IsSelected = string.Equals(chip.SourceId, _selectedSourceId, StringComparison.Ordinal)
-            });
+                IsSelected = string.Equals(spec.SourceId, _selectedSourceId, StringComparison.Ordinal)
+            };
+            FilterChips.Add(chip);
         }
 
         ShowsFilterChips = FilterChips.Count > 0;
     }
 
-    /// <summary>Selects a source chip (or "Alle" for <see langword="null"/>) and filters the already loaded articles in memory.</summary>
-    private Task SelectSourceAsync(string? sourceId)
+    private Task SelectFilterAsync(string? sourceId)
     {
-        _selectedSourceId = sourceId;
-        foreach (var chip in FilterChips)
+        if (string.Equals(_selectedSourceId, sourceId, StringComparison.Ordinal))
         {
-            chip.IsSelected = string.Equals(chip.SourceId, sourceId, StringComparison.Ordinal);
+            return Task.CompletedTask;
         }
 
-        Logger.LogDebug("News source filter changed to {SourceId}", sourceId ?? "all");
+        _selectedSourceId = sourceId;
+        OnPropertyChanged(nameof(SelectedSourceId));
+
+        foreach (var chip in FilterChips)
+        {
+            chip.IsSelected = string.Equals(chip.SourceId, _selectedSourceId, StringComparison.Ordinal);
+        }
+
         ApplyFilter();
         return Task.CompletedTask;
     }
 
-    /// <summary>Refreshes the visible article list and empty states from the loaded articles and the selected chip.</summary>
     private void ApplyFilter()
     {
         Articles.Clear();
-        foreach (var article in NewsSourceFilter.Apply(_loadedArticles, a => a.SourceId, _selectedSourceId))
+        var visible = NewsSourceFilter.Apply(_loadedArticles, static a => a.SourceId, _selectedSourceId);
+        foreach (var item in visible)
         {
-            Articles.Add(article);
+            Articles.Add(item);
         }
 
         HasArticles = Articles.Count > 0;
-        ShowsNoArticlesForFilter = !HasArticles && _selectedSourceId is not null && _loadedArticles.Count > 0;
-        ShowsNoArticles = !HasArticles && !ShowsNoArticlesForFilter;
+        ShowsNoArticles = _loadedArticles.Count == 0;
+        ShowsNoArticlesForFilter = _loadedArticles.Count > 0 && Articles.Count == 0;
     }
 
-    private async Task OpenArticleAsync(Uri link)
+    private Task OpenArticleAsync(NewsArticle article)
     {
-        ErrorMessage = null;
-        var opened = await _webLinks.OpenAsync(link);
-        if (!opened)
-        {
-            ErrorMessage = AppResources.NewsOpenArticleFailed;
-        }
+        _allowedDomainsBySourceId.TryGetValue(article.SourceId, out var allowedDomain);
+        var parameters = NewsArticleNavigation.BuildParameters(
+            article.Link,
+            article.Title,
+            article.SourceName,
+            article.ImageUrl,
+            allowedDomain);
+
+        return _navigation.PushAsync(Routes.NewsArticle, parameters);
+    }
+
+    private Task OpenSiteTileAsync(NewsSourceTileViewModel tile)
+    {
+        var parameters = NewsArticleNavigation.BuildParameters(
+            tile.HomepageUri,
+            tile.Name,
+            tile.Name,
+            imageUrl: null,
+            allowedDomain: NewsDomainPolicy.GetAllowedDomain(tile.HomepageUri));
+
+        return _navigation.PushAsync(Routes.NewsArticle, parameters);
     }
 }

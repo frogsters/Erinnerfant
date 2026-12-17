@@ -29,6 +29,60 @@
                        Text="{Binding StatusMessage}" />
             </Border>
 
+            <!-- Site tiles for enabled news sources (issue #123): calm two-column tiles opening each homepage in the built-in article view. -->
+            <VerticalStackLayout x:Name="NewsSiteTilesSection"
+                                 IsVisible="{Binding HasSourceTiles}"
+                                 Spacing="{DynamicResource SpacingS}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.NewsSiteTilesHeader}" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding SourceTileRows}"
+                                     Spacing="{DynamicResource SpacingS}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:NewsSourceTileRowViewModel">
+                            <Grid ColumnDefinitions="*,*"
+                                  ColumnSpacing="{DynamicResource SpacingS}">
+                                <Border Grid.Column="0"
+                                        Style="{StaticResource CardBorder}"
+                                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                        SemanticProperties.Description="{Binding First.AccessibleName}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding First.OpenCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="4"
+                                                         VerticalOptions="Center">
+                                        <Label Style="{StaticResource CardTitleLabel}"
+                                               Text="{Binding First.Name}"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{x:Static strings:AppResources.NewsSiteTileSubtitle}" />
+                                    </VerticalStackLayout>
+                                </Border>
+
+                                <Border Grid.Column="1"
+                                        Style="{StaticResource CardBorder}"
+                                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                        IsVisible="{Binding HasSecond}"
+                                        SemanticProperties.Description="{Binding Second.AccessibleName}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding Second.OpenCommand}" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="4"
+                                                         VerticalOptions="Center">
+                                        <Label Style="{StaticResource CardTitleLabel}"
+                                               Text="{Binding Second.Name}"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{x:Static strings:AppResources.NewsSiteTileSubtitle}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
             <!-- Source filter chips (issue #122): same one-row, sideways scrolling style as the diary filter chips; never wraps. -->
             <ScrollView x:Name="NewsFilterChipRow"
                         Orientation="Horizontal"
@@ -76,8 +130,8 @@
                        Text="{x:Static strings:AppResources.NewsNoArticlesForSourceHint}" />
             </Border>
 
-            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Articles}"
-                                 IsVisible="{Binding HasArticles}"
+            <VerticalStackLayout IsVisible="{Binding HasArticles}"
+                                 BindableLayout.ItemsSource="{Binding Articles}"
                                  Spacing="{DynamicResource SpacingM}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:NewsArticleItemViewModel">
@@ -101,7 +155,7 @@
                                 </VerticalStackLayout>
                                 <Label Grid.Column="1"
                                        Style="{StaticResource IconLabel}"
-                                       Text="{x:Static res:Icons.OpenInNew}"
+                                       Text="{x:Static res:Icons.ChevronRight}"
                                        VerticalOptions="Center" />
                             </Grid>
                         </Border>

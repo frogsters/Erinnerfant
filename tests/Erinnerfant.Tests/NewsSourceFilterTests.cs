@@ -1,7 +1,7 @@
 using System.Xml.Linq;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
-using Erinnerfant.Services.Links;
+using Erinnerfant.Services;
 using Erinnerfant.Services.News;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -192,7 +192,7 @@ public sealed class NewsSourceFilterTests
         new(id, name, "https://example.org/rss", NewsCountry.Custom, false, true, name);
 
     private static NewsViewModel CreateViewModel(INewsSettingsService settings, INewsService news) =>
-        new(settings, news, new StubWebLinkLauncher(), NullLogger<NewsViewModel>.Instance);
+        new(settings, news, new StubNavigationService(), NullLogger<NewsViewModel>.Instance);
 
     private static NewsArticle Article(string title, string sourceId, string sourceName) =>
         new(title, string.Empty, new Uri($"https://example.org/{Uri.EscapeDataString(title)}"), null, sourceId, sourceName, $"Artikel von {sourceName}");
@@ -249,8 +249,11 @@ public sealed class NewsSourceFilterTests
         public bool RemoveCustomFeed(string sourceId) => _custom.RemoveAll(c => c.Id == sourceId) > 0;
     }
 
-    private sealed class StubWebLinkLauncher : IWebLinkLauncher
+    private sealed class StubNavigationService : INavigationService
     {
-        public Task<bool> OpenAsync(Uri uri) => Task.FromResult(true);
+        public Task GoToAsync(string route) => Task.CompletedTask;
+        public Task PushAsync(string route, IDictionary<string, object>? parameters = null) => Task.CompletedTask;
+        public Task ReplaceAsync(string route, IDictionary<string, object>? parameters = null) => Task.CompletedTask;
+        public Task GoBackAsync() => Task.CompletedTask;
     }
 }

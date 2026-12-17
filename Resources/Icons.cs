@@ -188,6 +188,9 @@ public static class Icons
     /// <summary>Material "person_off": a contact no longer in the address book.</summary>
     public const string PersonOff = "\ue510";
 
+    /// <summary>Material "person_add": a new contact in the phonebook (issue #97).</summary>
+    public const string PersonAdd = "\ue7fe";
+
     /// <summary>Material "star": the middle importance of a contact.</summary>
     public const string Star = "\ue838";
 

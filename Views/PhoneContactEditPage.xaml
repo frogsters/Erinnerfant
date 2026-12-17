@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PhoneContactEditPage"
+             x:DataType="vm:PhoneContactEditViewModel"
+             Title="{Binding Title}">
+
+    <!-- Daily page of the user without the admin PIN (issue #97); it follows the chosen text size. -->
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource HeadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level1"
+                   Text="{Binding Title}" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{x:Static strings:AppResources.PhoneContactNameLabel}" />
+            <Border Style="{StaticResource InputBorder}">
+                <Entry Placeholder="{x:Static strings:AppResources.PhoneContactNamePlaceholder}"
+                       Text="{Binding Name}"
+                       Keyboard="Text"
+                       MaxLength="100" />
+            </Border>
+
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{x:Static strings:AppResources.PhoneContactNumbersLabel}" />
+            <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                 BindableLayout.ItemsSource="{Binding Numbers}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PhoneNumberFieldViewModel">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry Placeholder="{x:Static strings:AppResources.PhoneContactNumberPlaceholder}"
+                                       Text="{Binding Number}"
+                                       Keyboard="Telephone"
+                                       MaxLength="40" />
+                            </Border>
+                            <Button Grid.Column="1"
+                                    Style="{StaticResource IconButton}"
+                                    VerticalOptions="Center"
+                                    Text="{x:Static res:Icons.Close}"
+                                    SemanticProperties.Description="{x:Static strings:AppResources.PhoneContactRemoveNumber}"
+                                    Command="{Binding RemoveCommand}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.PhoneContactAddNumber}"
+                    Command="{Binding AddNumberCommand}" />
+
+            <Button Text="{x:Static strings:AppResources.PhoneContactSave}"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    TextColor="{DynamicResource Danger}"
+                    Text="{x:Static strings:AppResources.PhoneContactDelete}"
+                    Command="{Binding DeleteCommand}"
+                    IsVisible="{Binding CanDelete}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

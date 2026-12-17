@@ -14914,5 +14914,383 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("InCallNotificationOngoingTitle", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tastenfeld.
+        /// </summary>
+        public static string PhoneModeDialpad {
+            get {
+                return ResourceManager.GetString("PhoneModeDialpad", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonbuch.
+        /// </summary>
+        public static string PhoneModePhonebook {
+            get {
+                return ResourceManager.GetString("PhoneModePhonebook", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant ist nicht die Standard-Telefon-App.
+        /// </summary>
+        public static string PhoneDefaultBannerTitle {
+            get {
+                return ResourceManager.GetString("PhoneDefaultBannerTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Anrufe hier angenommen und geführt werden, Erinnerfant als Standard-Telefon-App festlegen..
+        /// </summary>
+        public static string PhoneDefaultBannerText {
+            get {
+                return ResourceManager.GetString("PhoneDefaultBannerText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Als Standard festlegen.
+        /// </summary>
+        public static string PhoneDefaultBannerButton {
+            get {
+                return ResourceManager.GetString("PhoneDefaultBannerButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nummer eingeben.
+        /// </summary>
+        public static string DialpadNumberPlaceholder {
+            get {
+                return ResourceManager.GetString("DialpadNumberPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufen.
+        /// </summary>
+        public static string DialpadCall {
+            get {
+                return ResourceManager.GetString("DialpadCall", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Plus für Auslandsvorwahl.
+        /// </summary>
+        public static string DialpadPlus {
+            get {
+                return ResourceManager.GetString("DialpadPlus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Anruf konnte nicht gestartet werden..
+        /// </summary>
+        public static string DialpadCallFailed {
+            get {
+                return ResourceManager.GetString("DialpadCallFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, {1} übernehmen.
+        /// </summary>
+        public static string DialpadSuggestionFormat {
+            get {
+                return ResourceManager.GetString("DialpadSuggestionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name oder Nummer suchen.
+        /// </summary>
+        public static string PhonebookSearchPlaceholder {
+            get {
+                return ResourceManager.GetString("PhonebookSearchPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Kontakte mit Telefonnummer..
+        /// </summary>
+        public static string PhonebookEmpty {
+            get {
+                return ResourceManager.GetString("PhonebookEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Kontakt gefunden..
+        /// </summary>
+        public static string PhonebookNoMatches {
+            get {
+                return ResourceManager.GetString("PhonebookNoMatches", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es gibt weitere Kontakte. Bitte genauer suchen..
+        /// </summary>
+        public static string PhonebookMoreResults {
+            get {
+                return ResourceManager.GetString("PhonebookMoreResults", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant braucht Zugriff auf die Kontakte, um das Telefonbuch zu zeigen..
+        /// </summary>
+        public static string PhonebookPermissionText {
+            get {
+                return ResourceManager.GetString("PhonebookPermissionText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zugriff erlauben.
+        /// </summary>
+        public static string PhonebookPermissionButton {
+            get {
+                return ResourceManager.GetString("PhonebookPermissionButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Telefonbuch ist auf diesem Gerät nicht verfügbar..
+        /// </summary>
+        public static string PhonebookUnsupported {
+            get {
+                return ResourceManager.GetString("PhonebookUnsupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Kontakt.
+        /// </summary>
+        public static string PhonebookAddButton {
+            get {
+                return ResourceManager.GetString("PhonebookAddButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Nummern.
+        /// </summary>
+        public static string PhonebookNumbersFormat {
+            get {
+                return ResourceManager.GetString("PhonebookNumbersFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Nummer anrufen?.
+        /// </summary>
+        public static string PhonebookChooseNumberTitle {
+            get {
+                return ResourceManager.GetString("PhonebookChooseNumberTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} anrufen.
+        /// </summary>
+        public static string PhonebookCallFormat {
+            get {
+                return ResourceManager.GetString("PhonebookCallFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} bearbeiten.
+        /// </summary>
+        public static string PhonebookOpenFormat {
+            get {
+                return ResourceManager.GetString("PhonebookOpenFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Kontakt.
+        /// </summary>
+        public static string PhoneContactNewTitle {
+            get {
+                return ResourceManager.GetString("PhoneContactNewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt bearbeiten.
+        /// </summary>
+        public static string PhoneContactEditTitle {
+            get {
+                return ResourceManager.GetString("PhoneContactEditTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string PhoneContactNameLabel {
+            get {
+                return ResourceManager.GetString("PhoneContactNameLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vor- und Nachname.
+        /// </summary>
+        public static string PhoneContactNamePlaceholder {
+            get {
+                return ResourceManager.GetString("PhoneContactNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonnummern.
+        /// </summary>
+        public static string PhoneContactNumbersLabel {
+            get {
+                return ResourceManager.GetString("PhoneContactNumbersLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonnummer.
+        /// </summary>
+        public static string PhoneContactNumberPlaceholder {
+            get {
+                return ResourceManager.GetString("PhoneContactNumberPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Nummer.
+        /// </summary>
+        public static string PhoneContactAddNumber {
+            get {
+                return ResourceManager.GetString("PhoneContactAddNumber", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nummer entfernen.
+        /// </summary>
+        public static string PhoneContactRemoveNumber {
+            get {
+                return ResourceManager.GetString("PhoneContactRemoveNumber", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string PhoneContactSave {
+            get {
+                return ResourceManager.GetString("PhoneContactSave", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt löschen.
+        /// </summary>
+        public static string PhoneContactDelete {
+            get {
+                return ResourceManager.GetString("PhoneContactDelete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakt löschen?.
+        /// </summary>
+        public static string PhoneContactDeleteTitle {
+            get {
+                return ResourceManager.GetString("PhoneContactDeleteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Soll „{0}“ wirklich aus dem Telefonbuch gelöscht werden? Das kann nicht rückgängig gemacht werden..
+        /// </summary>
+        public static string PhoneContactDeleteMessageFormat {
+            get {
+                return ResourceManager.GetString("PhoneContactDeleteMessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string PhoneContactDeleteConfirm {
+            get {
+                return ResourceManager.GetString("PhoneContactDeleteConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte einen Namen eingeben..
+        /// </summary>
+        public static string PhoneContactNameMissing {
+            get {
+                return ResourceManager.GetString("PhoneContactNameMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte mindestens eine Telefonnummer eingeben..
+        /// </summary>
+        public static string PhoneContactNumberMissing {
+            get {
+                return ResourceManager.GetString("PhoneContactNumberMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte eine gültige Telefonnummer eingeben..
+        /// </summary>
+        public static string PhoneContactNumberInvalid {
+            get {
+                return ResourceManager.GetString("PhoneContactNumberInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ohne Zugriff auf die Kontakte kann der Kontakt nicht geändert werden..
+        /// </summary>
+        public static string PhoneContactPermissionDenied {
+            get {
+                return ResourceManager.GetString("PhoneContactPermissionDenied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Kontakt ist nicht mehr im Telefonbuch..
+        /// </summary>
+        public static string PhoneContactNotFound {
+            get {
+                return ResourceManager.GetString("PhoneContactNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Kontakt konnte nicht gespeichert werden..
+        /// </summary>
+        public static string PhoneContactSaveFailed {
+            get {
+                return ResourceManager.GetString("PhoneContactSaveFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Kontakt konnte nicht gelöscht werden..
+        /// </summary>
+        public static string PhoneContactDeleteFailed {
+            get {
+                return ResourceManager.GetString("PhoneContactDeleteFailed", resourceCulture);
+            }
+        }
     }
 }

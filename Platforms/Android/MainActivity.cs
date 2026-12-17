@@ -11,6 +11,7 @@ using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Navigation;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Photos.Maui;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Theming;
@@ -36,6 +37,9 @@ namespace Erinnerfant;
     ConfigurationChanges = ConfigChanges.ScreenSize | ConfigChanges.Orientation | ConfigChanges.UiMode
         | ConfigChanges.ScreenLayout | ConfigChanges.SmallestScreenSize | ConfigChanges.Density)]
 [IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
+// The default phone app must handle dialing requests and tel: links (issue #97); they open the dialpad of the phone page.
+[IntentFilter([Intent.ActionDial], Categories = [Intent.CategoryDefault])]
+[IntentFilter([Intent.ActionDial, Intent.ActionView], Categories = [Intent.CategoryDefault, Intent.CategoryBrowsable], DataScheme = "tel")]
 [IntentFilter([Intent.ActionSendMultiple], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
 public class MainActivity : MauiAppCompatActivity
 {
@@ -56,6 +60,7 @@ public class MainActivity : MauiAppCompatActivity
             ForwardCardLaunchRequest(Intent);
             ForwardHomeButton(Intent);
             ForwardSharedPhotos(Intent);
+            ForwardDialRequest(Intent);
         }
     }
 
@@ -131,6 +136,7 @@ public class MainActivity : MauiAppCompatActivity
         ForwardCardLaunchRequest(intent);
         ForwardHomeButton(intent);
         ForwardSharedPhotos(intent);
+        ForwardDialRequest(intent);
     }
 
     /// <inheritdoc />
@@ -239,6 +245,22 @@ public class MainActivity : MauiAppCompatActivity
 
         // Never throws; the activity must not wait for the navigation.
         _ = GetService<IHomeNavigationService>()?.GoHomeAsync();
+    }
+
+    /// <summary>
+    /// Hands a dialing request of another app or a tapped <c>tel:</c> link to the <see cref="IPendingDialCoordinator"/>; the UI
+    /// shows the number on the dialpad of the phone page once the shell is shown (issue #97).
+    /// </summary>
+    private static void ForwardDialRequest(Intent? intent)
+    {
+        if (intent is null
+            || intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory)
+            || !DialRequest.TryParse(intent.Action, intent.Data?.Scheme, intent.Data?.SchemeSpecificPart, out var number))
+        {
+            return;
+        }
+
+        GetService<IPendingDialCoordinator>()?.Request(number);
     }
 
     /// <summary>

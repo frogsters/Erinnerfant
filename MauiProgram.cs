@@ -211,6 +211,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDeviceContactWriter, UnsupportedDeviceContactWriter>();
 #endif
         builder.Services.AddSingleton<IPhonebookService, PhonebookService>();
+        builder.Services.AddSingleton<IPendingDialCoordinator, PendingDialCoordinator>();
         builder.Services.AddSingleton<IContactCallTracker, ContactCallTracker>();
         builder.Services.AddSingleton<IContactReminderService, ContactReminderService>();
         builder.Services.AddSingleton<IContactCacheService, ContactCacheService>();
@@ -509,6 +510,10 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardWidgetSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
         builder.Services.AddTransient<InCallViewModel>();
+        builder.Services.AddTransient<DialpadViewModel>();
+        builder.Services.AddTransient<PhonebookViewModel>();
+        builder.Services.AddTransient<PhoneViewModel>();
+        builder.Services.AddTransient<PhoneContactEditViewModel>();
         builder.Services.AddTransient<QuickLaunchSettingsViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
@@ -584,6 +589,8 @@ public static class MauiProgram
         builder.Services.AddTransient<VehicleEditPage>();
         builder.Services.AddTransient<ContactsPage>();
         builder.Services.AddTransient<ContactEditPage>();
+        builder.Services.AddTransient<PhonePage>();
+        builder.Services.AddTransient<PhoneContactEditPage>();
         builder.Services.AddTransient<ProactiveSettingsPage>();
         builder.Services.AddTransient<DemoSettingsPage>();
         builder.Services.AddTransient<ScoringRecordsPage>();

@@ -4994,4 +4994,130 @@
   <data name="InCallNotificationOngoingTitle" xml:space="preserve">
     <value>Laufender Anruf</value>
   </data>
+  <data name="PhoneModeDialpad" xml:space="preserve">
+    <value>Tastenfeld</value>
+  </data>
+  <data name="PhoneModePhonebook" xml:space="preserve">
+    <value>Telefonbuch</value>
+  </data>
+  <data name="PhoneDefaultBannerTitle" xml:space="preserve">
+    <value>Erinnerfant ist nicht die Standard-Telefon-App</value>
+  </data>
+  <data name="PhoneDefaultBannerText" xml:space="preserve">
+    <value>Damit Anrufe hier angenommen und geführt werden, Erinnerfant als Standard-Telefon-App festlegen.</value>
+  </data>
+  <data name="PhoneDefaultBannerButton" xml:space="preserve">
+    <value>Als Standard festlegen</value>
+  </data>
+  <data name="DialpadNumberPlaceholder" xml:space="preserve">
+    <value>Nummer eingeben</value>
+  </data>
+  <data name="DialpadCall" xml:space="preserve">
+    <value>Anrufen</value>
+  </data>
+  <data name="DialpadPlus" xml:space="preserve">
+    <value>Plus für Auslandsvorwahl</value>
+  </data>
+  <data name="DialpadCallFailed" xml:space="preserve">
+    <value>Der Anruf konnte nicht gestartet werden.</value>
+  </data>
+  <data name="DialpadSuggestionFormat" xml:space="preserve">
+    <value>{0}, {1} übernehmen</value>
+  </data>
+  <data name="PhonebookSearchPlaceholder" xml:space="preserve">
+    <value>Name oder Nummer suchen</value>
+  </data>
+  <data name="PhonebookEmpty" xml:space="preserve">
+    <value>Noch keine Kontakte mit Telefonnummer.</value>
+  </data>
+  <data name="PhonebookNoMatches" xml:space="preserve">
+    <value>Kein Kontakt gefunden.</value>
+  </data>
+  <data name="PhonebookMoreResults" xml:space="preserve">
+    <value>Es gibt weitere Kontakte. Bitte genauer suchen.</value>
+  </data>
+  <data name="PhonebookPermissionText" xml:space="preserve">
+    <value>Erinnerfant braucht Zugriff auf die Kontakte, um das Telefonbuch zu zeigen.</value>
+  </data>
+  <data name="PhonebookPermissionButton" xml:space="preserve">
+    <value>Zugriff erlauben</value>
+  </data>
+  <data name="PhonebookUnsupported" xml:space="preserve">
+    <value>Das Telefonbuch ist auf diesem Gerät nicht verfügbar.</value>
+  </data>
+  <data name="PhonebookAddButton" xml:space="preserve">
+    <value>Neuer Kontakt</value>
+  </data>
+  <data name="PhonebookNumbersFormat" xml:space="preserve">
+    <value>{0} Nummern</value>
+  </data>
+  <data name="PhonebookChooseNumberTitle" xml:space="preserve">
+    <value>Welche Nummer anrufen?</value>
+  </data>
+  <data name="PhonebookCallFormat" xml:space="preserve">
+    <value>{0} anrufen</value>
+  </data>
+  <data name="PhonebookOpenFormat" xml:space="preserve">
+    <value>{0} bearbeiten</value>
+  </data>
+  <data name="PhoneContactNewTitle" xml:space="preserve">
+    <value>Neuer Kontakt</value>
+  </data>
+  <data name="PhoneContactEditTitle" xml:space="preserve">
+    <value>Kontakt bearbeiten</value>
+  </data>
+  <data name="PhoneContactNameLabel" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="PhoneContactNamePlaceholder" xml:space="preserve">
+    <value>Vor- und Nachname</value>
+  </data>
+  <data name="PhoneContactNumbersLabel" xml:space="preserve">
+    <value>Telefonnummern</value>
+  </data>
+  <data name="PhoneContactNumberPlaceholder" xml:space="preserve">
+    <value>Telefonnummer</value>
+  </data>
+  <data name="PhoneContactAddNumber" xml:space="preserve">
+    <value>Weitere Nummer</value>
+  </data>
+  <data name="PhoneContactRemoveNumber" xml:space="preserve">
+    <value>Nummer entfernen</value>
+  </data>
+  <data name="PhoneContactSave" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="PhoneContactDelete" xml:space="preserve">
+    <value>Kontakt löschen</value>
+  </data>
+  <data name="PhoneContactDeleteTitle" xml:space="preserve">
+    <value>Kontakt löschen?</value>
+  </data>
+  <data name="PhoneContactDeleteMessageFormat" xml:space="preserve">
+    <value>Soll „{0}“ wirklich aus dem Telefonbuch gelöscht werden? Das kann nicht rückgängig gemacht werden.</value>
+  </data>
+  <data name="PhoneContactDeleteConfirm" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="PhoneContactNameMissing" xml:space="preserve">
+    <value>Bitte einen Namen eingeben.</value>
+  </data>
+  <data name="PhoneContactNumberMissing" xml:space="preserve">
+    <value>Bitte mindestens eine Telefonnummer eingeben.</value>
+  </data>
+  <data name="PhoneContactNumberInvalid" xml:space="preserve">
+    <value>Bitte eine gültige Telefonnummer eingeben.</value>
+  </data>
+  <data name="PhoneContactPermissionDenied" xml:space="preserve">
+    <value>Ohne Zugriff auf die Kontakte kann der Kontakt nicht geändert werden.</value>
+  </data>
+  <data name="PhoneContactNotFound" xml:space="preserve">
+    <value>Der Kontakt ist nicht mehr im Telefonbuch.</value>
+  </data>
+  <data name="PhoneContactSaveFailed" xml:space="preserve">
+    <value>Der Kontakt konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="PhoneContactDeleteFailed" xml:space="preserve">
+    <value>Der Kontakt konnte nicht gelöscht werden.</value>
+  </data>
 </root>

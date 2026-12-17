@@ -2,6 +2,7 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Proactive;
 using Erinnerfant.Services.Security;
@@ -16,8 +17,8 @@ namespace Erinnerfant;
 /// the admin tier is locked and pages of disabled features, leaves such pages when they become
 /// unavailable, locks the admin tier when the app goes to the background and shows the optional
 /// user-tier lock screen on start and on return from the background. It also opens the call note page
-/// requested by the "Worum ging es?" notification and the target of a tapped card notification once the shell is shown
-/// and unlocked, and keeps the location tracking in line with the feature, the switch and the permissions. It
+/// requested by the "Worum ging es?" notification, the target of a tapped card notification and the phone page for a dialing
+/// request of another app (issue #97) once the shell is shown and unlocked, and keeps the location tracking in line with the feature, the switch and the permissions. It
 /// schedules the periodic worker for proactive hints and runs it on start and on return from the background.
 /// </summary>
 public sealed class AppAccessCoordinator
@@ -28,6 +29,7 @@ public sealed class AppAccessCoordinator
     private readonly ICallLogService _callLog;
     private readonly IPendingCallNoteCoordinator _pendingCallNotes;
     private readonly IPendingCardLaunchCoordinator _pendingCardLaunches;
+    private readonly IPendingDialCoordinator _pendingDials;
     private readonly IPlaceTrackingService _placeTracking;
     private readonly IProactiveWorkerScheduler _proactiveScheduler;
     private readonly IServiceProvider _services;
@@ -52,6 +54,7 @@ public sealed class AppAccessCoordinator
         ICallLogService callLog,
         IPendingCallNoteCoordinator pendingCallNotes,
         IPendingCardLaunchCoordinator pendingCardLaunches,
+        IPendingDialCoordinator pendingDials,
         IPlaceTrackingService placeTracking,
         IProactiveWorkerScheduler proactiveScheduler,
         IServiceProvider services,
@@ -63,6 +66,7 @@ public sealed class AppAccessCoordinator
         _callLog = callLog;
         _pendingCallNotes = pendingCallNotes;
         _pendingCardLaunches = pendingCardLaunches;
+        _pendingDials = pendingDials;
         _placeTracking = placeTracking;
         _proactiveScheduler = proactiveScheduler;
         _services = services;
@@ -73,6 +77,7 @@ public sealed class AppAccessCoordinator
         _features.FlagsChanged += OnFlagsChanged;
         _pendingCallNotes.CallNoteRequested += OnCallNoteRequested;
         _pendingCardLaunches.CardLaunchRequested += OnCardLaunchRequested;
+        _pendingDials.DialRequested += OnDialRequested;
     }
 
     /// <summary>
@@ -240,11 +245,15 @@ public sealed class AppAccessCoordinator
     private void OnCardLaunchRequested(object? sender, EventArgs e) =>
         MainThread.BeginInvokeOnMainThread(async () => await OpenPendingAsync());
 
+    private void OnDialRequested(object? sender, EventArgs e) =>
+        MainThread.BeginInvokeOnMainThread(async () => await OpenPendingAsync());
+
     /// <summary>Opens what a tapped notification asked for; see <see cref="CanOpenPending"/>.</summary>
     private async Task OpenPendingAsync()
     {
         await OpenPendingCallNoteAsync();
         await OpenPendingCardLaunchAsync();
+        await OpenPendingDialAsync();
     }
 
     /// <summary>
@@ -316,6 +325,32 @@ public sealed class AppAccessCoordinator
         catch (Exception ex)
         {
             _logger.LogError(ex, "Opening the note on call {CallRecordId} failed", callRecordId);
+        }
+    }
+
+    /// <summary>
+    /// Shows the phone page for a dialing request; the page takes the number from the coordinator when it appears, so the request
+    /// is not taken here.
+    /// </summary>
+    private async Task OpenPendingDialAsync()
+    {
+        var shell = _shell;
+        if (shell is null || !CanOpenPending(_pendingDials.HasPending))
+        {
+            return;
+        }
+
+        try
+        {
+            // On the phone page itself the page takes the request; a sub-page such as the contact editor is left.
+            if (shell.CurrentState?.Location?.OriginalString.Trim('/') != Routes.PhoneTab)
+            {
+                await shell.GoToAsync($"//{Routes.PhoneTab}");
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Opening the phone page for a dialing request failed");
         }
     }
 

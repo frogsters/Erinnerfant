@@ -104,6 +104,21 @@ public sealed class Issue76InteractionModeTests : IDisposable
     }
 
     [Theory]
+    [InlineData(InteractionMode.LongPressOnly, false, false, false)]
+    [InlineData(InteractionMode.LongPressOnly, true, false, false)]
+    [InlineData(InteractionMode.LongPressOnly, false, true, false)]
+    [InlineData(InteractionMode.Both, false, false, true)]
+    [InlineData(InteractionMode.Both, true, false, false)]
+    [InlineData(InteractionMode.Both, false, true, true)]
+    [InlineData(InteractionMode.ButtonOnly, false, false, true)]
+    [InlineData(InteractionMode.ButtonOnly, true, false, true)]
+    [InlineData(InteractionMode.ButtonOnly, false, true, false)]
+    public void Policy_ShowsASingleButtonInEveryModeWithButtonsAndSwapsOnlyTwins(InteractionMode mode, bool isSeparate, bool hasSeparateTwin, bool shown)
+    {
+        Assert.Equal(shown, InteractionModePolicy.ShowsMoreButton(mode, isSeparate, hasSeparateTwin));
+    }
+
+    [Theory]
     [InlineData(InteractionMode.LongPressOnly, false)]
     [InlineData(InteractionMode.Both, true)]
     [InlineData(InteractionMode.ButtonOnly, true)]
@@ -252,6 +267,7 @@ public sealed class Issue76InteractionModeTests : IDisposable
         var buttons = Markup("Controls/ContactWidgetTile.xaml").Descendants().Where(e => e.Name.LocalName == "MoreActionsButton").ToList();
 
         var onPicture = Assert.Single(buttons, b => (string?)b.Attribute("IsSeparate") is null);
+        Assert.Equal("True", (string?)onPicture.Attribute("HasSeparateTwin"));
         var apart = Assert.Single(buttons, b => (string?)b.Attribute("IsSeparate") == "True");
         Assert.NotNull(onPicture.Ancestors().FirstOrDefault(a => (string?)a.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "AvatarArea"));
         Assert.Null(apart.Ancestors().FirstOrDefault(a => (string?)a.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2009/xaml")) == "AvatarArea"));

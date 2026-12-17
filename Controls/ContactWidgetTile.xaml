@@ -55,6 +55,7 @@
                         </Grid>
                     </Border>
                     <controls:MoreActionsButton x:Name="MoreButton"
+                                                HasSeparateTwin="True"
                                                 AnchorX="1"
                                                 AnchorY="1"
                                                 HorizontalOptions="End"

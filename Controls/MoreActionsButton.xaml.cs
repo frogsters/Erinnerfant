@@ -8,7 +8,8 @@ namespace Erinnerfant.Controls;
 /// The shared three-dot button that opens the secondary actions of a start page widget, contact or place. It looks
 /// like the button of the interactive widget cards everywhere. Whether it is shown follows the
 /// <see cref="DashboardResourceKeys.InteractionMode"/> resource of the start page (issue #76): hidden in the
-/// long-press-only mode; in the button-only mode a button with <see cref="IsSeparate"/> replaces the one on the content.
+/// long-press-only mode; in the button-only mode a button with <see cref="IsSeparate"/> replaces the one on the content that
+/// declares <see cref="HasSeparateTwin"/>, while every other button stays the visible way to its menu.
 /// </summary>
 public partial class MoreActionsButton : ContentView
 {
@@ -28,6 +29,11 @@ public partial class MoreActionsButton : ContentView
     /// <summary>Identifies the <see cref="IsSeparate"/> property.</summary>
     public static readonly BindableProperty IsSeparateProperty =
         BindableProperty.Create(nameof(IsSeparate), typeof(bool), typeof(MoreActionsButton), false,
+            propertyChanged: (bindable, _, _) => ((MoreActionsButton)bindable).UpdateTouchAreaVisibility());
+
+    /// <summary>Identifies the <see cref="HasSeparateTwin"/> property.</summary>
+    public static readonly BindableProperty HasSeparateTwinProperty =
+        BindableProperty.Create(nameof(HasSeparateTwin), typeof(bool), typeof(MoreActionsButton), false,
             propertyChanged: (bindable, _, _) => ((MoreActionsButton)bindable).UpdateTouchAreaVisibility());
 
     /// <summary>
@@ -76,12 +82,21 @@ public partial class MoreActionsButton : ContentView
         set => SetValue(IsSeparateProperty, value);
     }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether this button on the content has a twin with <see cref="IsSeparate"/> that
+    /// replaces it in the button-only mode.
+    /// </summary>
+    public bool HasSeparateTwin
+    {
+        get => (bool)GetValue(HasSeparateTwinProperty);
+        set => SetValue(HasSeparateTwinProperty, value);
+    }
+
     private static void OnDescriptionChanged(BindableObject bindable, object? oldValue, object? newValue) =>
         SemanticProperties.SetDescription(((MoreActionsButton)bindable).TouchArea, (string?)newValue);
 
     private void UpdateTouchAreaVisibility() =>
-        TouchArea.IsVisible = InteractionModePolicy.ShowsMoreButton(InteractionMode)
-            && IsSeparate == InteractionModePolicy.SeparatesMoreButton(InteractionMode);
+        TouchArea.IsVisible = InteractionModePolicy.ShowsMoreButton(InteractionMode, IsSeparate, HasSeparateTwin);
 
     private void OnTapped(object? sender, TappedEventArgs e)
     {

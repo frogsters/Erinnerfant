@@ -77,7 +77,7 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
         _cancel = cancel;
         _recommend = recommend;
         _logger = logger ?? NullLogger.Instance;
-        GuestAgeGroups = AgeGroups.All.Select(g => new GuestAgeGroupOption(g, ChooseGuestAgeGroupAsync)).ToList();
+        GuestAgeGroups = GuestAgeRanges.All.Select(g => new GuestAgeGroupOption(g, ChooseGuestAgeGroupAsync)).ToList();
     }
 
     /// <summary>Gets the name on the main user's tile.</summary>
@@ -121,7 +121,7 @@ public sealed partial class PlayerPickerViewModel : ObservableObject
     /// <summary>Gets a value indicating whether the player tiles are shown, i.e. the guest age is not being asked.</summary>
     public bool IsChoosingPlayer => !IsAskingGuestAge;
 
-    /// <summary>Gets the age ranges a guest can pick instead of an exact age (issue #94).</summary>
+    /// <summary>Gets the broader age ranges a guest can pick as picture buttons instead of an exact age (issues #94, #115).</summary>
     public IReadOnlyList<GuestAgeGroupOption> GuestAgeGroups { get; }
 
     /// <summary>Loads the tiles and shows the screen.</summary>

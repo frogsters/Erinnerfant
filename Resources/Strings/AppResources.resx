@@ -4457,6 +4457,18 @@
   <data name="AgeGroupBetweenFormat" xml:space="preserve">
     <value>{0} bis {1} Jahre</value>
   </data>
+  <data name="GuestAgeChildren" xml:space="preserve">
+    <value>Kinder und Jugendliche</value>
+  </data>
+  <data name="GuestAgeAdults" xml:space="preserve">
+    <value>Erwachsene unter 60</value>
+  </data>
+  <data name="GuestAge60To79" xml:space="preserve">
+    <value>60 bis 79 Jahre</value>
+  </data>
+  <data name="GuestAge80Plus" xml:space="preserve">
+    <value>80 Jahre und älter</value>
+  </data>
   <data name="AgeGroupOpenFormat" xml:space="preserve">
     <value>{0} Jahre und älter</value>
   </data>

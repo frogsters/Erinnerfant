@@ -125,23 +125,116 @@
                 </Border>
             </Grid>
 
-            <!-- The guest's age range (issues #85, #94), asked before a guest plays; it can be skipped. -->
+            <!-- The guest's age range (issues #85, #94, #115): four large picture buttons in a 2 x 2 grid, asked before a guest plays; it can be skipped. -->
             <VerticalStackLayout x:Name="GuestAgeStep"
                                  Style="{StaticResource TextGroupLayout}"
                                  IsVisible="{Binding IsAskingGuestAge}">
                 <Label Style="{StaticResource SubheadlineLabel}"
                        SemanticProperties.HeadingLevel="Level2"
                        Text="{x:Static strings:AppResources.PlayerGuestAgeQuestion}" />
-                <VerticalStackLayout x:Name="GuestAgeGroupList"
-                                     Spacing="{DynamicResource SpacingS}"
-                                     BindableLayout.ItemsSource="{Binding GuestAgeGroups}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:GuestAgeGroupOption">
-                            <Button Text="{Binding Title}"
-                                    Command="{Binding ChooseCommand}" />
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
+                <Grid x:Name="GuestAgeGroupList"
+                      Style="{StaticResource TwoColumnTileGrid}"
+                      RowDefinitions="Auto,Auto">
+                    <Border Style="{StaticResource CardBorder}"
+                            Padding="{DynamicResource SpacingSM}"
+                            x:DataType="vm:GuestAgeGroupOption"
+                            BindingContext="{Binding GuestAgeGroups[0]}"
+                            SemanticProperties.Description="{Binding Title}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ChooseCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                             Spacing="{DynamicResource SpacingS}"
+                                             InputTransparent="True">
+                            <Image Source="{Binding Image}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="120"
+                                   WidthRequest="120"
+                                   HorizontalOptions="Center"
+                                   AutomationProperties.IsInAccessibleTree="False" />
+                            <Label Style="{StaticResource CompactTileTitleLabel}"
+                                   FontSize="{DynamicResource FontSizeButton}"
+                                   Text="{Binding Title}"
+                                   HorizontalTextAlignment="Center"
+                                   MaxLines="3" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1"
+                            Style="{StaticResource CardBorder}"
+                            Padding="{DynamicResource SpacingSM}"
+                            x:DataType="vm:GuestAgeGroupOption"
+                            BindingContext="{Binding GuestAgeGroups[1]}"
+                            SemanticProperties.Description="{Binding Title}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ChooseCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                             Spacing="{DynamicResource SpacingS}"
+                                             InputTransparent="True">
+                            <Image Source="{Binding Image}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="120"
+                                   WidthRequest="120"
+                                   HorizontalOptions="Center"
+                                   AutomationProperties.IsInAccessibleTree="False" />
+                            <Label Style="{StaticResource CompactTileTitleLabel}"
+                                   FontSize="{DynamicResource FontSizeButton}"
+                                   Text="{Binding Title}"
+                                   HorizontalTextAlignment="Center"
+                                   MaxLines="3" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1"
+                            Style="{StaticResource CardBorder}"
+                            Padding="{DynamicResource SpacingSM}"
+                            x:DataType="vm:GuestAgeGroupOption"
+                            BindingContext="{Binding GuestAgeGroups[2]}"
+                            SemanticProperties.Description="{Binding Title}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ChooseCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                             Spacing="{DynamicResource SpacingS}"
+                                             InputTransparent="True">
+                            <Image Source="{Binding Image}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="120"
+                                   WidthRequest="120"
+                                   HorizontalOptions="Center"
+                                   AutomationProperties.IsInAccessibleTree="False" />
+                            <Label Style="{StaticResource CompactTileTitleLabel}"
+                                   FontSize="{DynamicResource FontSizeButton}"
+                                   Text="{Binding Title}"
+                                   HorizontalTextAlignment="Center"
+                                   MaxLines="3" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1"
+                            Style="{StaticResource CardBorder}"
+                            Padding="{DynamicResource SpacingSM}"
+                            x:DataType="vm:GuestAgeGroupOption"
+                            BindingContext="{Binding GuestAgeGroups[3]}"
+                            SemanticProperties.Description="{Binding Title}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ChooseCommand}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                             Spacing="{DynamicResource SpacingS}"
+                                             InputTransparent="True">
+                            <Image Source="{Binding Image}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="120"
+                                   WidthRequest="120"
+                                   HorizontalOptions="Center"
+                                   AutomationProperties.IsInAccessibleTree="False" />
+                            <Label Style="{StaticResource CompactTileTitleLabel}"
+                                   FontSize="{DynamicResource FontSizeButton}"
+                                   Text="{Binding Title}"
+                                   HorizontalTextAlignment="Center"
+                                   MaxLines="3" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
                 <Button Style="{StaticResource SecondaryButton}"
                         Text="{x:Static strings:AppResources.PlayerGuestAgeSkip}"
                         Command="{Binding SkipGuestAgeCommand}" />

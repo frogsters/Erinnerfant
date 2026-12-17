@@ -13286,6 +13286,42 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Kinder und Jugendliche.
+        /// </summary>
+        public static string GuestAgeChildren {
+            get {
+                return ResourceManager.GetString("GuestAgeChildren", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erwachsene unter 60.
+        /// </summary>
+        public static string GuestAgeAdults {
+            get {
+                return ResourceManager.GetString("GuestAgeAdults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 60 bis 79 Jahre.
+        /// </summary>
+        public static string GuestAge60To79 {
+            get {
+                return ResourceManager.GetString("GuestAge60To79", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 80 Jahre und älter.
+        /// </summary>
+        public static string GuestAge80Plus {
+            get {
+                return ResourceManager.GetString("GuestAge80Plus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Unter {0} Jahre.
         /// </summary>
         public static string AgeGroupUnderFormat {

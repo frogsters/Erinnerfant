@@ -1,7 +1,7 @@
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// An age range of the comparison and of the guest choice (issue #94), e.g. 70–79 or 90 and older.
+/// An age range of the comparison (issue #94) or of the guest choice (issue #115), e.g. 70–79 or 80 and older.
 /// </summary>
 /// <param name="MinAge">The youngest age of the group.</param>
 /// <param name="MaxAge">The oldest age of the group, or <c>null</c> for the open top group.</param>
@@ -14,7 +14,7 @@ public sealed record AgeGroup(int MinAge, int? MaxAge)
     public bool Contains(int age) => age >= MinAge && (MaxAge is not { } max || age <= max);
 }
 
-/// <summary>The age groups, kept in this one place: a guest picks one of them and the comparison bands are defined for them.</summary>
+/// <summary>The decade age groups of the comparison, kept in this one place; the guest choice has its own broader ranges (<see cref="GuestAgeRanges"/>, issue #115).</summary>
 public static class AgeGroups
 {
     /// <summary>Gets the groups, youngest first: under 60, 60–69, 70–79, 80–89 and 90 and older.</summary>

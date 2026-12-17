@@ -49,12 +49,12 @@ public sealed class Issue94GuestAgeGroupTests : IAsyncLifetime
         picker.ChooseGuestCommand.Execute(null);
         Assert.True(picker.IsAskingGuestAge);
         Assert.Null(chosen);
-        Assert.Equal(AgeGroups.All.Select(AgeGroupPresentation.GetTitle), picker.GuestAgeGroups.Select(o => o.Title));
+        Assert.Equal(["Kinder und Jugendliche", "Erwachsene unter 60", "60 bis 79 Jahre", "80 Jahre und älter"], picker.GuestAgeGroups.Select(o => o.Title));
 
         await picker.GuestAgeGroups[2].ChooseCommand.ExecuteAsync(null);
 
         Assert.Equal(PlayerKind.Guest, chosen!.Kind);
-        Assert.Equal(AgeGroups.All[2], chosen.AgeGroup);
+        Assert.Equal(GuestAgeRanges.All[2], chosen.AgeGroup);
         Assert.False(picker.IsAskingGuestAge);
     }
 
@@ -110,4 +110,57 @@ public sealed class Issue94GuestAgeGroupTests : IAsyncLifetime
 
     private PlayerPickerViewModel NewPicker(Action<ActivePlayer> chosen) =>
         new(new PlayerService(_db.People, NullLogger<PlayerService>.Instance), p => { chosen(p); return Task.CompletedTask; });
+}
+
+/// <summary>Issue #115: guests, including grandchildren, pick one of four broader ranges shown as picture buttons; the comparison keeps its decades.</summary>
+public sealed class Issue115GuestAgePictureButtonTests
+{
+    [Fact]
+    public void TheGuestRanges_AreTheFourBroaderRanges()
+    {
+        Assert.Equal(["0–17", "18–59", "60–79", "80+"], GuestAgeRanges.All.Select(g => g.Label));
+    }
+
+    [Fact]
+    public void EveryGuestRange_HasItsOwnComicPortrait()
+    {
+        var options = GuestAgeRanges.All.Select(g => new GuestAgeGroupOption(g, _ => Task.CompletedTask)).ToList();
+
+        Assert.Equal(
+            ["guest_age_children.png", "guest_age_adults.png", "guest_age_60_79.png", "guest_age_80_plus.png"],
+            options.Select(o => o.Image));
+        Assert.All(options, o => Assert.True(File.Exists(Path.Combine(RepositoryRoot(), "Resources", "Raw", "age", o.Image)), o.Image));
+    }
+
+    [Fact]
+    public void TheComparison_KeepsTheDecadeGroups()
+    {
+        Assert.Equal(["0–59", "60–69", "70–79", "80–89", "90+"], AgeGroups.All.Select(g => g.Label));
+        Assert.Equal(AgeGroups.All, AgeNormCatalog.Bands.Select(b => b.Group));
+    }
+
+    [Fact]
+    public void TheGuestAgeStep_ShowsFourPictureButtonsInATwoByTwoGrid()
+    {
+        var ns = (System.Xml.Linq.XNamespace)"http://schemas.microsoft.com/dotnet/2021/maui";
+        var root = System.Xml.Linq.XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls", "PlayerPickerView.xaml")).Root!;
+        var grid = root.Descendants(ns + "Grid").Single(g => g.Attributes().Any(a => a.Name.LocalName == "Name" && a.Value == "GuestAgeGroupList"));
+
+        Assert.Equal("Auto,Auto", (string?)grid.Attribute("RowDefinitions"));
+        var buttons = grid.Elements(ns + "Border").ToList();
+        Assert.Equal(4, buttons.Count);
+        Assert.All(buttons, b => Assert.Single(b.Descendants(ns + "Image")));
+        Assert.Contains(root.Descendants(ns + "Button"), b => ((string?)b.Attribute("Command")) == "{Binding SkipGuestAgeCommand}");
+    }
+
+    private static string RepositoryRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Erinnerfant.sln")))
+        {
+            dir = dir.Parent;
+        }
+
+        return dir!.FullName;
+    }
 }

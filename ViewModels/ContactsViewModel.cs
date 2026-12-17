@@ -5,13 +5,14 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// Admin-tier view model of the contact groups page: the address book sync with its permission, the
-/// contacts per social group and a search for contacts without a group.
+/// contacts per social group, a search for contacts without a group and the two switches of the user's contacts page (issue #119).
 /// </summary>
 public partial class ContactsViewModel : AdminViewModelBase
 {
@@ -19,8 +20,16 @@ public partial class ContactsViewModel : AdminViewModelBase
     private readonly IContactSyncService _sync;
     private readonly IContactPermissionService _permissions;
     private readonly INavigationService _navigation;
+    private readonly ISettingsService _settings;
     private IReadOnlyList<SocialContact> _ungrouped = [];
     private bool _hasSynced;
+    private bool _isShowingSettings;
+
+    [ObservableProperty]
+    private bool showOtherContacts;
+
+    [ObservableProperty]
+    private bool allowContactEditing;
 
     [ObservableProperty]
     private IReadOnlyList<ContactGroupSectionViewModel> sections = [];
@@ -53,6 +62,7 @@ public partial class ContactsViewModel : AdminViewModelBase
         IContactSyncService sync,
         IContactPermissionService permissions,
         INavigationService navigation,
+        ISettingsService settings,
         IAdminSessionService adminSession,
         ILogger<ContactsViewModel> logger)
         : base(adminSession, logger)
@@ -61,6 +71,7 @@ public partial class ContactsViewModel : AdminViewModelBase
         _sync = sync;
         _permissions = permissions;
         _navigation = navigation;
+        _settings = settings;
     }
 
     /// <summary>Gets a value indicating whether no contact without group matches the search.</summary>
@@ -73,6 +84,7 @@ public partial class ContactsViewModel : AdminViewModelBase
     [RelayCommand]
     private Task LoadAsync() => RunAdminAsync(async () =>
     {
+        ShowContactPageSettings();
         UpdateSyncState();
         if (!_hasSynced && _sync.HasAccess)
         {
@@ -104,6 +116,41 @@ public partial class ContactsViewModel : AdminViewModelBase
     });
 
     partial void OnSearchTextChanged(string value) => ApplySearch();
+
+    partial void OnShowOtherContactsChanged(bool value) => SaveContactPageSetting(s => s with { ShowOtherContacts = value });
+
+    partial void OnAllowContactEditingChanged(bool value) => SaveContactPageSetting(s => s with { AllowContactEditing = value });
+
+    private void ShowContactPageSettings()
+    {
+        _isShowingSettings = true;
+        try
+        {
+            ShowOtherContacts = _settings.Current.ShowOtherContacts;
+            AllowContactEditing = _settings.Current.AllowContactEditing;
+        }
+        finally
+        {
+            _isShowingSettings = false;
+        }
+    }
+
+    /// <summary>Saves a switch of the contacts page at once; showing the stored values saves nothing.</summary>
+    private void SaveContactPageSetting(Func<AppSettings, AppSettings> change)
+    {
+        if (_isShowingSettings)
+        {
+            return;
+        }
+
+        _ = RunAdminAsync(
+            () =>
+            {
+                _settings.Save(change(_settings.Current));
+                return Task.CompletedTask;
+            },
+            nameof(SaveContactPageSetting));
+    }
 
     private async Task SyncCoreAsync()
     {

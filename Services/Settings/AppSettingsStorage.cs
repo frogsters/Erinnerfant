@@ -91,6 +91,12 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.InteractionMode"/> (added with the interaction levels of issue #76).</summary>
     public const string InteractionModeKey = "settings.interactionMode";
 
+    /// <summary>Key of <see cref="AppSettings.ShowOtherContacts"/> (added with the contacts page of issue #119).</summary>
+    public const string ShowOtherContactsKey = "settings.showOtherContacts";
+
+    /// <summary>Key of <see cref="AppSettings.AllowContactEditing"/> (added with the contacts page of issue #119).</summary>
+    public const string AllowContactEditingKey = "settings.allowContactEditing";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -124,7 +130,9 @@ public static class AppSettingsStorage
             [MorningRoutineMinutesKey] = SettingsValueParser.ToStoredValue(settings.MorningRoutineMinutes),
             [CheckInsPerDayKey] = SettingsValueParser.ToStoredValue(settings.CheckInsPerDay),
             [PlaceAddPermissionKey] = SettingsValueParser.ToStoredValue(settings.PlaceAddPermission),
-            [InteractionModeKey] = SettingsValueParser.ToStoredValue(settings.InteractionMode)
+            [InteractionModeKey] = SettingsValueParser.ToStoredValue(settings.InteractionMode),
+            [ShowOtherContactsKey] = SettingsValueParser.ToStoredValue(settings.ShowOtherContacts),
+            [AllowContactEditingKey] = SettingsValueParser.ToStoredValue(settings.AllowContactEditing)
         };
     }
 
@@ -167,7 +175,9 @@ public static class AppSettingsStorage
             Read(read, MorningRoutineMinutesKey, Defaults.MorningRoutineMinutes, InRange(AppSettings.IsValidMorningRoutineMinutes), logger),
             Read(read, CheckInsPerDayKey, Defaults.CheckInsPerDay, InRange(AppSettings.IsValidCheckInsPerDay), logger),
             Read(read, PlaceAddPermissionKey, Defaults.PlaceAddPermission, SettingsValueParser.TryParse, logger),
-            Read(read, InteractionModeKey, interactionFallback, SettingsValueParser.TryParse, logger));
+            Read(read, InteractionModeKey, interactionFallback, SettingsValueParser.TryParse, logger),
+            Read(read, ShowOtherContactsKey, Defaults.ShowOtherContacts, SettingsValueParser.TryParseFlag, logger),
+            Read(read, AllowContactEditingKey, Defaults.AllowContactEditing, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

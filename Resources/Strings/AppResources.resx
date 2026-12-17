@@ -5153,4 +5153,22 @@
   <data name="DashboardWidgetClearFavorites" xml:space="preserve">
     <value>Alle Favoriten entfernen</value>
   </data>
+  <data name="ContactsBookSettingsTitle" xml:space="preserve">
+    <value>Seite „Kontakte“</value>
+  </data>
+  <data name="ContactsBookSettingsDescription" xml:space="preserve">
+    <value>Auf der Seite „Kontakte“ sieht der Nutzer seine Kontakte nach Gruppen. Sie ist im Seitenmenü und über „Alle Kontakte“ auf der Telefon-Seite erreichbar und lässt sich unter Navigation unten in die Leiste legen.</value>
+  </data>
+  <data name="ContactsShowOtherContactsSwitch" xml:space="preserve">
+    <value>Weitere Kontakte anzeigen</value>
+  </data>
+  <data name="ContactsShowOtherContactsHint" xml:space="preserve">
+    <value>Zeigt unter den Gruppen alle übrigen Kontakte aus dem Telefonbuch des Handys.</value>
+  </data>
+  <data name="ContactsAllowEditingSwitch" xml:space="preserve">
+    <value>Kontakte hinzufügen, bearbeiten und löschen erlauben</value>
+  </data>
+  <data name="ContactsAllowEditingHint" xml:space="preserve">
+    <value>Der Nutzer kann dann ohne Admin-PIN Kontakte anlegen, ändern und löschen. Neue Kontakte brauchen eine Gruppe und werden auch ins Telefonbuch des Handys geschrieben.</value>
+  </data>
 </root>

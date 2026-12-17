@@ -64,6 +64,46 @@
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.ContactsIntro}" />
 
+            <!-- The user's contacts page (issue #119): both switches save at once. -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Person}" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource SubheadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level2"
+                               Text="{x:Static strings:AppResources.ContactsBookSettingsTitle}" />
+                    </Grid>
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.ContactsBookSettingsDescription}" />
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                        <Label VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.ContactsShowOtherContactsSwitch}" />
+                        <Switch Grid.Column="1"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding ShowOtherContacts, Mode=TwoWay}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.ContactsShowOtherContactsSwitch}" />
+                    </Grid>
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.ContactsShowOtherContactsHint}" />
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                        <Label VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.ContactsAllowEditingSwitch}" />
+                        <Switch Grid.Column="1"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding AllowContactEditing, Mode=TwoWay}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.ContactsAllowEditingSwitch}" />
+                    </Grid>
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.ContactsAllowEditingHint}" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Address book sync and permission -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="{DynamicResource SpacingM}">

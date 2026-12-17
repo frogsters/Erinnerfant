@@ -161,6 +161,12 @@ public enum CallNoteReminderChannel
 /// How the actions menus of the start page tiles are opened: long press, three-dot button or both (issue #76). Independent
 /// of <paramref name="SimpleView"/> and <paramref name="TextScale"/>.
 /// </param>
+/// <param name="ShowOtherContacts">
+/// Whether the contacts page lists the other contacts of the device address book below the groups; off by default (issue #119).
+/// </param>
+/// <param name="AllowContactEditing">
+/// Whether the user may add, change and delete contacts on the contacts page without the admin PIN; off by default (issue #119).
+/// </param>
 /// <param name="CallNoteReminderChannel">How the reminder to note a finished phone call is delivered (issue #33).</param>
 /// <param name="DemoMode">
 /// Whether the demo mode accelerates the elephant, its visitors and the start page hints to minutes and seconds, only
@@ -207,7 +213,9 @@ public sealed record AppSettings(
     int MorningRoutineMinutes = AppSettings.DefaultMorningRoutineMinutes,
     int CheckInsPerDay = AppSettings.DefaultCheckInsPerDay,
     PlaceAddPermission PlaceAddPermission = PlaceAddPermission.Automatic,
-    InteractionMode InteractionMode = InteractionMode.Both)
+    InteractionMode InteractionMode = InteractionMode.Both,
+    bool ShowOtherContacts = false,
+    bool AllowContactEditing = false)
 {
     /// <summary>The fewest check-ins per day.</summary>
     public const int MinCheckInsPerDay = 1;

@@ -15391,5 +15391,59 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("DashboardWidgetClearFavorites", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Seite „Kontakte“.
+        /// </summary>
+        public static string ContactsBookSettingsTitle {
+            get {
+                return ResourceManager.GetString("ContactsBookSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf der Seite „Kontakte“ sieht der Nutzer seine Kontakte nach Gruppen. Sie ist im Seitenmenü und übe....
+        /// </summary>
+        public static string ContactsBookSettingsDescription {
+            get {
+                return ResourceManager.GetString("ContactsBookSettingsDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weitere Kontakte anzeigen.
+        /// </summary>
+        public static string ContactsShowOtherContactsSwitch {
+            get {
+                return ResourceManager.GetString("ContactsShowOtherContactsSwitch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt unter den Gruppen alle übrigen Kontakte aus dem Telefonbuch des Handys..
+        /// </summary>
+        public static string ContactsShowOtherContactsHint {
+            get {
+                return ResourceManager.GetString("ContactsShowOtherContactsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte hinzufügen, bearbeiten und löschen erlauben.
+        /// </summary>
+        public static string ContactsAllowEditingSwitch {
+            get {
+                return ResourceManager.GetString("ContactsAllowEditingSwitch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Nutzer kann dann ohne Admin-PIN Kontakte anlegen, ändern und löschen. Neue Kontakte brauchen ein....
+        /// </summary>
+        public static string ContactsAllowEditingHint {
+            get {
+                return ResourceManager.GetString("ContactsAllowEditingHint", resourceCulture);
+            }
+        }
     }
 }

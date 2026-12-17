@@ -16,14 +16,14 @@
 
     <ApplicationTitle>Erinnerfant</ApplicationTitle>
     <ApplicationId>at.erinnerfant.app</ApplicationId>
-    <ApplicationDisplayVersion>1.27.4</ApplicationDisplayVersion>
-    <ApplicationVersion>45</ApplicationVersion>
+    <ApplicationDisplayVersion>1.27.5</ApplicationDisplayVersion>
+    <ApplicationVersion>46</ApplicationVersion>
 
     <!-- Explicit consistent versioning for all TFMs -->
-    <Version>1.27.4</Version>
-    <PackageVersion>1.27.4</PackageVersion>
-    <AssemblyVersion>1.27.4.0</AssemblyVersion>
-    <FileVersion>1.27.4.0</FileVersion>
+    <Version>1.27.5</Version>
+    <PackageVersion>1.27.5</PackageVersion>
+    <AssemblyVersion>1.27.5.0</AssemblyVersion>
+    <FileVersion>1.27.5.0</FileVersion>
 
     <!-- Allow unpackaged Windows builds (no AppxManifest required) -->
     <WindowsPackageType>None</WindowsPackageType>

@@ -102,12 +102,20 @@ public static class SettingsGroupCatalog
             new(Routes.SecuritySettings, "SettingsTileSecurity", "SettingsTileSecurityHint", Icons.Security),
             new(Routes.EmergencySettings, "SettingsTileEmergency", "SettingsTileEmergencyHint", Icons.Emergency),
             new(Routes.KioskSettings, "SettingsTileKiosk", "SettingsTileKioskHint", Icons.Kiosk),
-            new(Routes.Setup, "SettingsTileSetup", "SettingsTileSetupHint", Icons.Setup),
         ]),
         new(SettingsGroups.Demo, "SettingsGroupDemo", Icons.PlayCircle,
         [
             new(Routes.DemoSettings, "SettingsTileDemo", "SettingsTileDemoHint", Icons.PlayCircle),
         ]),
+    ];
+
+    /// <summary>
+    /// Gets the areas of the own section below the groups (issue #117); for now only the entry starting the whole setup
+    /// assistant again.
+    /// </summary>
+    public static IReadOnlyList<SettingsAreaDefinition> SetupSection { get; } =
+    [
+        new(Routes.Setup, "SettingsTileSetup", "SettingsTileSetupHint", Icons.Setup),
     ];
 
     /// <summary>Finds the group with <paramref name="id"/>, or <see langword="null"/>.</summary>

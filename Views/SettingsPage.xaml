@@ -43,6 +43,18 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
             </Border>
+
+            <!-- Own section below the groups (issue #117): starts the whole setup assistant again. -->
+            <Border Style="{StaticResource SettingsGroupCard}">
+                <VerticalStackLayout Spacing="0"
+                                     BindableLayout.ItemsSource="{Binding SetupEntries}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:SettingsEntryViewModel">
+                            <controls:SettingsEntryView />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Border>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

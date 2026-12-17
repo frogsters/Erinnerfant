@@ -67,17 +67,7 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
 
             Title = SettingsTexts.Get(group.TitleKey);
             OnPropertyChanged(nameof(Title));
-            var areas = SettingsGroupAreas.Available(group, _features);
-            for (var i = 0; i < areas.Count; i++)
-            {
-                var area = areas[i];
-                Entries.Add(new SettingsEntryViewModel(
-                    SettingsTexts.Get(area.TitleKey),
-                    SettingsTexts.Get(area.DescriptionKey),
-                    area.Glyph,
-                    () => OpenAsync(area),
-                    showsDivider: i < areas.Count - 1));
-            }
+            SettingsGroupAreas.Fill(Entries, SettingsGroupAreas.Available(group, _features), OpenAsync);
         }
         catch (Exception ex)
         {
@@ -87,8 +77,6 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
     }
 
     private Task OpenAsync(SettingsAreaDefinition area) => RunAdminAsync(
-        () => area.Query is null
-            ? _navigation.PushAsync(area.Route)
-            : _navigation.PushAsync(area.Route, new Dictionary<string, object>(area.Query)),
+        () => SettingsGroupAreas.OpenAsync(_navigation, area),
         nameof(OpenAsync));
 }

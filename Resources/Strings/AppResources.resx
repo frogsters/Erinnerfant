@@ -144,7 +144,7 @@
     <value>Etwas ist schiefgelaufen. Bitte versuche es noch einmal.</value>
   </data>
   <data name="LogEventSetupRequired" xml:space="preserve">
-    <value>Bitte richte die App zuerst unter „Einrichten“ ein.</value>
+    <value>Bitte richte die App zuerst mit dem „Einrichtungsassistenten“ ein.</value>
   </data>
   <data name="AppointmentsEmpty" xml:space="preserve">
     <value>Keine Termine in den nächsten Tagen.</value>
@@ -192,10 +192,10 @@
     <value>Farben, Kontrast, Schrift, Startseite</value>
   </data>
   <data name="SettingsTileSetup" xml:space="preserve">
-    <value>Einrichtung</value>
+    <value>Einrichtungsassistent</value>
   </data>
   <data name="SettingsTileSetupHint" xml:space="preserve">
-    <value>Name der Hauptperson</value>
+    <value>Name, Darstellungspaket, Startbildschirm und Kioskmodus</value>
   </data>
   <data name="SettingsTileSecurity" xml:space="preserve">
     <value>PIN &amp; Personen</value>

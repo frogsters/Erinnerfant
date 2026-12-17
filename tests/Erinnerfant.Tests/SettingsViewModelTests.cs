@@ -54,7 +54,7 @@ public partial class SettingsViewModelTests
     public void Groups_CoverEveryAdminAreaExactlyOnceSoNoSettingIsLost()
     {
         var areas = AdminRoutes.All.Except(DetailPages).Order(StringComparer.Ordinal);
-        var grouped = SettingsGroupCatalog.Groups.SelectMany(g => g.Areas).Select(a => a.Route).ToList();
+        var grouped = SettingsGroupCatalog.Groups.SelectMany(g => g.Areas).Concat(SettingsGroupCatalog.SetupSection).Select(a => a.Route).ToList();
 
         // The key figure page is shared by the games and the training group, each opening it on its own section (issue #83).
         Assert.Equal(grouped.Distinct().Count() + 1, grouped.Count);
@@ -116,7 +116,7 @@ public partial class SettingsViewModelTests
         var group = CreateGroup(SettingsGroups.Security);
 
         Assert.Equal("Sicherheit & System", group.Title);
-        Assert.Equal(["PIN & Personen", "Notfall", "Kioskmodus", "Einrichtung"], group.Entries.Select(e => e.Title));
+        Assert.Equal(["PIN & Personen", "Notfall", "Kioskmodus"], group.Entries.Select(e => e.Title));
         Assert.All(group.Entries, e => Assert.False(string.IsNullOrWhiteSpace(e.Subtitle)));
     }
 
@@ -181,7 +181,34 @@ public partial class SettingsViewModelTests
         var registered = RegisteredRoute().Matches(code).Select(m => RouteValue(m.Groups[1].Value)).ToHashSet();
 
         Assert.Contains(Routes.SettingsGroup, registered);
-        Assert.All(SettingsGroupCatalog.Groups.SelectMany(g => g.Areas), area => Assert.Contains(area.Route, registered));
+        Assert.All(SettingsGroupCatalog.Groups.SelectMany(g => g.Areas).Concat(SettingsGroupCatalog.SetupSection), area => Assert.Contains(area.Route, registered));
+    }
+
+    [Fact]
+    public async Task SetupSection_BelowTheGroupsStartsTheSetupAssistantAgain()
+    {
+        _viewModel.LoadCommand.Execute(null);
+        _viewModel.LoadCommand.Execute(null);
+
+        var entry = Assert.Single(_viewModel.SetupEntries);
+        Assert.Equal("Einrichtungsassistent", entry.Title);
+        Assert.False(entry.ShowsDivider);
+        Assert.DoesNotContain(SettingsGroupCatalog.Groups.SelectMany(g => g.Areas), a => a.Route == Routes.Setup);
+
+        await entry.OpenCommand.ExecuteAsync(null);
+
+        Assert.Equal(Routes.Setup, Assert.Single(_navigation.Pushed).Route);
+    }
+
+    [Fact]
+    public async Task SetupSection_IsRefusedWhileTheAdminTierIsLocked()
+    {
+        _viewModel.LoadCommand.Execute(null);
+        _session.IsAdminUnlocked = false;
+
+        await _viewModel.SetupEntries[0].OpenCommand.ExecuteAsync(null);
+
+        Assert.Empty(_navigation.Pushed);
     }
 
     [Fact]

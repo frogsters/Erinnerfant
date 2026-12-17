@@ -23,11 +23,16 @@ public class SettingsMarkupTests
     [Fact]
     public void SettingsPage_ShowsTheGroupsInOneRoundedCardWithTheSharedEntry()
     {
-        var card = Assert.Single(Descendants(Page), e => (string?)e.Attribute("Style") == "{StaticResource SettingsGroupCard}");
-        var list = Assert.Single(card.Descendants(), e => e.Attribute("BindableLayout.ItemsSource") is not null);
+        var cards = Descendants(Page).Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsGroupCard}").ToList();
 
-        Assert.Equal("{Binding Groups}", (string?)list.Attribute("BindableLayout.ItemsSource"));
-        Assert.Single(list.Descendants(), e => e.Name.LocalName == "SettingsEntryView");
+        // The groups come first; the setup assistant has its own card below them (issue #117).
+        Assert.Equal(2, cards.Count);
+        Assert.Equal(["{Binding Groups}", "{Binding SetupEntries}"], cards.Select(card =>
+        {
+            var list = Assert.Single(card.Descendants(), e => e.Attribute("BindableLayout.ItemsSource") is not null);
+            Assert.Single(list.Descendants(), e => e.Name.LocalName == "SettingsEntryView");
+            return (string?)list.Attribute("BindableLayout.ItemsSource");
+        }));
     }
 
     [Fact]

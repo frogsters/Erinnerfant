@@ -812,7 +812,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Die Einstellungsseiten selbst bleiben immer in der Schriftgröße „Sehr klein“, damit mehr auf einen Blick passt..
+        ///   Looks up a localized string similar to Die Einstellungsseiten selbst bleiben immer in der Schriftgröße „Sehr klein“, auch wenn die Schrift in den Android-Einstellungen vergrößert ist, damit mehr auf einen Blick passt..
         /// </summary>
         public static string SettingsFixedTextScaleHint {
             get {

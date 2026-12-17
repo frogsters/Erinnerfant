@@ -6,6 +6,7 @@
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.AppearanceSettingsPage"
+             controls:SystemFontScaling.IsEnabled="False"
              x:DataType="vm:AppearanceSettingsViewModel"
              Title="{x:Static strings:AppResources.AppearanceSettingsTitle}">
 
@@ -24,8 +25,9 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <!-- The preview keeps the app's own text size, as this page itself always uses the fixed settings size. -->
-            <Border Style="{StaticResource CardBorder}">
+            <!-- The preview keeps the app's own text size and the device font scale, as this page itself always uses the fixed settings size. -->
+            <Border Style="{StaticResource CardBorder}"
+                    controls:SystemFontScaling.IsEnabled="True">
                 <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
                     <Label FontSize="{DynamicResource AppTierFontSizeSubheadline}"
                            FontAttributes="Bold"

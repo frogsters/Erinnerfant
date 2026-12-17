@@ -7,6 +7,7 @@
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.QuickLaunchSettingsPage"
+             controls:SystemFontScaling.IsEnabled="False"
              x:DataType="vm:QuickLaunchSettingsViewModel"
              Title="{x:Static strings:AppResources.QuickLaunchSettingsTitle}">
 

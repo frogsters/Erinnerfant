@@ -294,7 +294,7 @@
     <value>So sieht dein Text aus. Alle Änderungen gelten sofort.</value>
   </data>
   <data name="SettingsFixedTextScaleHint" xml:space="preserve">
-    <value>Die Einstellungsseiten selbst bleiben immer in der Schriftgröße „Sehr klein“, damit mehr auf einen Blick passt.</value>
+    <value>Die Einstellungsseiten selbst bleiben immer in der Schriftgröße „Sehr klein“, auch wenn die Schrift in den Android-Einstellungen vergrößert ist, damit mehr auf einen Blick passt.</value>
   </data>
   <data name="CommonSelectedHint" xml:space="preserve">
     <value>Ausgewählt</value>

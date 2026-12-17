@@ -9,6 +9,8 @@ namespace Erinnerfant.Tests;
 public class SettingsTypographyTests
 {
     private const string SettingsSizesElement = "SettingsSizes";
+    private const string SystemFontScalingAttribute = "SystemFontScaling.IsEnabled";
+    private const string ControlsNamespace = "clr-namespace:Erinnerfant.Controls";
 
     public static TheoryData<string> SettingsPages => new(AdminRoutes.All);
 
@@ -61,10 +63,28 @@ public class SettingsTypographyTests
     }
 
     [Theory]
+    [MemberData(nameof(SettingsPages))]
+    public void EverySettingsPage_IgnoresTheDeviceFontScale(string route)
+    {
+        Assert.Equal("False", (string?)LoadPage(route).Attribute(XName.Get(SystemFontScalingAttribute, ControlsNamespace)));
+    }
+
+    [Theory]
     [MemberData(nameof(AppPages))]
     public void AppPages_KeepTheUsersTextSize(string page)
     {
-        Assert.DoesNotContain(LoadPage(page).Descendants(), e => e.Name.LocalName == SettingsSizesElement);
+        var root = LoadPage(page);
+        Assert.DoesNotContain(root.Descendants(), e => e.Name.LocalName == SettingsSizesElement);
+        Assert.DoesNotContain(root.DescendantsAndSelf().Attributes(), a => a.Name.LocalName == SystemFontScalingAttribute && a.Value == "False");
+    }
+
+    [Fact]
+    public void AppearancePreview_KeepsTheDeviceFontScale()
+    {
+        var preview = LoadPage(Routes.AppearanceSettings).Descendants()
+            .Single(e => (string?)e.Attribute(XName.Get(SystemFontScalingAttribute, ControlsNamespace)) == "True");
+
+        Assert.Contains(preview.Descendants(), e => ((string?)e.Attribute("FontSize"))?.Contains(SettingsTypography.AppTierKeyPrefix, StringComparison.Ordinal) == true);
     }
 
     [Fact]

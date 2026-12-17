@@ -6,6 +6,7 @@
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.KioskSettingsPage"
+             controls:SystemFontScaling.IsEnabled="False"
              x:DataType="vm:KioskSettingsViewModel"
              Title="{x:Static strings:AppResources.KioskSettingsTitle}">
 

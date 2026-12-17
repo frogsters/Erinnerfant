@@ -6,6 +6,7 @@
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.ProactiveSettingsPage"
+             controls:SystemFontScaling.IsEnabled="False"
              x:DataType="vm:ProactiveSettingsViewModel"
              Title="{x:Static strings:AppResources.ProactiveSettingsTitle}">
 

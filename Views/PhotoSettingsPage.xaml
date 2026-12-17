@@ -6,6 +6,7 @@
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.PhotoSettingsPage"
+             controls:SystemFontScaling.IsEnabled="False"
              x:DataType="vm:PhotoSettingsViewModel"
              Title="{x:Static strings:AppResources.PhotoSettingsTitle}">
 

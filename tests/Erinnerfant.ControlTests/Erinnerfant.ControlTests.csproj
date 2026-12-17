@@ -17,6 +17,7 @@
     <Compile Include="..\..\Controls\MicrophoneIconButton.cs" Link="Linked\Controls\MicrophoneIconButton.cs" />
     <Compile Include="..\..\Resources\Icons.cs" Link="Linked\Resources\Icons.cs" />
     <Compile Include="..\..\Controls\UniformColumnGrid.cs" Link="Linked\Controls\UniformColumnGrid.cs" />
+    <Compile Include="..\..\Controls\SystemFontScaling.cs" Link="Linked\Controls\SystemFontScaling.cs" />
   </ItemGroup>
 
   <ItemGroup>

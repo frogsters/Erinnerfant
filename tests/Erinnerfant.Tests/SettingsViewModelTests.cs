@@ -69,7 +69,7 @@ public partial class SettingsViewModelTests
 
         Assert.Equal("Profilangaben", _viewModel.Groups[0].Subtitle);
         Assert.Equal("Darstellung • Startseite", _viewModel.Groups[1].Subtitle);
-        Assert.Equal("Kontakte • Orte • Schnellstart • Fotos • Hinweise • Funktionen", _viewModel.Groups[2].Subtitle);
+        Assert.Equal("Kontakte • Orte • Schnellstart • Fotos • Hinweise • Nachrichten • Funktionen", _viewModel.Groups[2].Subtitle);
         Assert.All(_viewModel.Groups, group =>
         {
             Assert.False(string.IsNullOrWhiteSpace(group.Glyph));

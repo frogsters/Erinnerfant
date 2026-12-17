@@ -310,4 +310,13 @@ public static class Icons
 
     /// <summary>Material "vibration": kiosk status bar, ringer on vibrate.</summary>
     public const string RingerVibrate = "\ue62d";
+
+    /// <summary>Material "rss_feed": news and RSS feeds (issue #120).</summary>
+    public const string RssFeed = "\ue0e5";
+
+    /// <summary>Material "refresh": reload news feeds (issue #120).</summary>
+    public const string Refresh = "\ue5d5";
+
+    /// <summary>Material "open_in_new": open original article in browser (issue #120).</summary>
+    public const string OpenInNew = "\ue89e";
 }

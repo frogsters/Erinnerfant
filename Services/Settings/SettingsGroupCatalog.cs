@@ -77,6 +77,7 @@ public static class SettingsGroupCatalog
             new(Routes.QuickLaunchSettings, "SettingsTileQuickLaunch", "SettingsTileQuickLaunchHint", Icons.Apps),
             new(Routes.PhotoSettings, "SettingsTilePhotos", "SettingsTilePhotosHint", Icons.PhotoLibrary),
             new(Routes.ProactiveSettings, "SettingsTileProactive", "SettingsTileProactiveHint", Icons.Notifications),
+            new(Routes.NewsSettings, "SettingsTileNews", "SettingsTileNewsHint", Icons.RssFeed),
             new(Routes.FeatureSettings, "SettingsTileFeatures", "SettingsTileFeaturesHint", Icons.Features),
         ]),
         new(SettingsGroups.Games, "SettingsGroupGames", Icons.Games,

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.NewsPage"
+             x:DataType="vm:NewsViewModel"
+             Title="{x:Static strings:AppResources.NewsPageTitle}">
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.NewsRefreshButton}"
+                    Command="{Binding LoadCommand}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding HasStatusMessage}">
+                <Label Style="{StaticResource CardDetailLabel}"
+                       Text="{Binding StatusMessage}" />
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding ShowsNoSourcesEnabled}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                    <Label Style="{StaticResource CardTitleLabel}"
+                           Text="{x:Static strings:AppResources.NewsNoSourcesEnabledTitle}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           Text="{x:Static strings:AppResources.NewsNoSourcesEnabledHint}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding ShowsNoArticles}">
+                <Label Style="{StaticResource CardDetailLabel}"
+                       Text="{x:Static strings:AppResources.NewsNoArticlesHint}" />
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Articles}"
+                                 IsVisible="{Binding HasArticles}"
+                                 Spacing="{DynamicResource SpacingM}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NewsArticleItemViewModel">
+                        <Border Style="{StaticResource CardBorder}"
+                                MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                SemanticProperties.Description="{Binding AccessibleName}">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                            </Border.GestureRecognizers>
+
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="{DynamicResource SpacingS}">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding MetaLine}" />
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{Binding Title}" />
+                                    <Label Style="{StaticResource CardDetailLabel}"
+                                           Text="{Binding Subtitle}"
+                                           IsVisible="{Binding HasSubtitle}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Style="{StaticResource IconLabel}"
+                                       Text="{x:Static res:Icons.OpenInNew}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

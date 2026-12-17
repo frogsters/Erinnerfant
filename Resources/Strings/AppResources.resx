@@ -5198,4 +5198,88 @@
   <data name="PhoneAllContactsButton" xml:space="preserve">
     <value>Alle Kontakte</value>
   </data>
+  <data name="NavNews" xml:space="preserve">
+    <value>Nachrichten</value>
+  </data>
+  <data name="SettingsTileNews" xml:space="preserve">
+    <value>Nachrichten</value>
+  </data>
+  <data name="SettingsTileNewsHint" xml:space="preserve">
+    <value>DACH-Nachrichtenquellen aktivieren und eigene RSS-Feeds verwalten</value>
+  </data>
+  <data name="NewsPageTitle" xml:space="preserve">
+    <value>Nachrichten</value>
+  </data>
+  <data name="NewsRefreshButton" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="NewsNoSourcesEnabledTitle" xml:space="preserve">
+    <value>Noch keine Nachrichtenquellen aktiv</value>
+  </data>
+  <data name="NewsNoSourcesEnabledHint" xml:space="preserve">
+    <value>Alle Nachrichtenquellen sind standardmäßig ausgeschaltet. Eine Betreuungsperson kann unter Einstellungen → Inhalte &amp; Alltag → Nachrichten Quellen aus Österreich, Deutschland, der Schweiz oder eigene RSS-Feeds aktivieren.</value>
+  </data>
+  <data name="NewsNoArticlesHint" xml:space="preserve">
+    <value>Aktuell konnten keine Nachrichten geladen werden. Bitte später erneut versuchen.</value>
+  </data>
+  <data name="NewsPartialLoadWarningFormat" xml:space="preserve">
+    <value>Einzelne Quellen konnten nicht geladen werden: {0}</value>
+  </data>
+  <data name="NewsOpenArticleFailed" xml:space="preserve">
+    <value>Der Artikel konnte leider nicht im Browser geöffnet werden.</value>
+  </data>
+  <data name="NewsSettingsTitle" xml:space="preserve">
+    <value>Nachrichtenquellen</value>
+  </data>
+  <data name="NewsSettingsTermsBanner" xml:space="preserve">
+    <value>Alle vorinstallierten Nachrichtenquellen sind standardmäßig deaktiviert. Mit dem Einschalten einer Quelle nutzen Sie deren RSS-Feed eigenverantwortlich gemäß den jeweiligen Nutzungsbedingungen des Anbieters (bei vielen Quellen nur privat/nicht-kommerziell). Artikel werden mit Quellenangabe und Direktlink zur Originalseite geöffnet.</value>
+  </data>
+  <data name="NewsCountryAustria" xml:space="preserve">
+    <value>Österreich</value>
+  </data>
+  <data name="NewsCountryGermany" xml:space="preserve">
+    <value>Deutschland</value>
+  </data>
+  <data name="NewsCountrySwitzerland" xml:space="preserve">
+    <value>Schweiz</value>
+  </data>
+  <data name="NewsCustomFeedsHeader" xml:space="preserve">
+    <value>Eigene RSS-Feeds</value>
+  </data>
+  <data name="NewsCustomFeedsHint" xml:space="preserve">
+    <value>Fügen Sie eigene RSS- oder Atom-Feeds hinzu (https:// oder http://).</value>
+  </data>
+  <data name="NewsCustomFeedNameLabel" xml:space="preserve">
+    <value>Name der Quelle</value>
+  </data>
+  <data name="NewsCustomFeedNamePlaceholder" xml:space="preserve">
+    <value>z. B. Lokalzeitung</value>
+  </data>
+  <data name="NewsCustomFeedUrlLabel" xml:space="preserve">
+    <value>RSS-/Atom-Adresse</value>
+  </data>
+  <data name="NewsCustomFeedUrlPlaceholder" xml:space="preserve">
+    <value>https://beispiel.at/rss.xml</value>
+  </data>
+  <data name="NewsAddCustomFeedButton" xml:space="preserve">
+    <value>Feed hinzufügen</value>
+  </data>
+  <data name="NewsCustomFeedNameRequired" xml:space="preserve">
+    <value>Bitte einen Namen für den Feed eingeben.</value>
+  </data>
+  <data name="NewsCustomFeedUrlInvalid" xml:space="preserve">
+    <value>Bitte eine gültige Adresse mit https:// oder http:// eingeben.</value>
+  </data>
+  <data name="NewsCustomFeedsEmpty" xml:space="preserve">
+    <value>Noch keine eigenen RSS-Feeds eingetragen.</value>
+  </data>
+  <data name="NewsRemoveCustomFeedLabel" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="NewsTermsDerStandard" xml:space="preserve">
+    <value>RSS-Teaser mit Quellenangabe „Artikel von derStandard.at“ und Direktlink ohne Weiterleitung.</value>
+  </data>
+  <data name="NewsTermsNonCommercial" xml:space="preserve">
+    <value>Nutzung laut Anbieter für private, nicht-kommerzielle Zwecke; Direktlink zum Originalartikel.</value>
+  </data>
 </root>

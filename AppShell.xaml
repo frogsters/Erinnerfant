@@ -77,6 +77,11 @@
         Route="{x:Static services:Routes.PlacesOverview}" />
 
     <ShellContent
+        Title="{x:Static strings:AppResources.NavNews}"
+        ContentTemplate="{DataTemplate views:NewsPage}"
+        Route="{x:Static services:Routes.News}" />
+
+    <ShellContent
         Title="{x:Static strings:AppResources.NavGames}"
         ContentTemplate="{DataTemplate views:GamesPage}"
         Route="{x:Static services:Routes.Games}" />

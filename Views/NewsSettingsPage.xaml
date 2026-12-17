@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.NewsSettingsPage"
+             x:DataType="vm:NewsSettingsViewModel"
+             controls:SystemFontScaling.IsEnabled="False"
+             Title="{x:Static strings:AppResources.NewsSettingsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <controls:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Border Style="{StaticResource ListItemBorder}">
+                <Label Text="{x:Static strings:AppResources.NewsSettingsTermsBanner}"
+                       TextColor="{DynamicResource TextSecondary}" />
+            </Border>
+
+            <!-- Österreich -->
+            <Label Text="{x:Static strings:AppResources.NewsCountryAustria}"
+                   FontAttributes="Bold" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding AustriaSources}"
+                                 Spacing="{DynamicResource SpacingS}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NewsSourceItemViewModel">
+                        <Border Style="{StaticResource ListItemBorder}">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="{DynamicResource SpacingS}">
+                                <VerticalStackLayout Spacing="4"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Subtitle}"
+                                           TextColor="{DynamicResource TextSecondary}" />
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1"
+                                        IsToggled="{Binding IsEnabled}"
+                                        VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Deutschland -->
+            <Label Text="{x:Static strings:AppResources.NewsCountryGermany}"
+                   FontAttributes="Bold" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding GermanySources}"
+                                 Spacing="{DynamicResource SpacingS}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NewsSourceItemViewModel">
+                        <Border Style="{StaticResource ListItemBorder}">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="{DynamicResource SpacingS}">
+                                <VerticalStackLayout Spacing="4"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Subtitle}"
+                                           TextColor="{DynamicResource TextSecondary}" />
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1"
+                                        IsToggled="{Binding IsEnabled}"
+                                        VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Schweiz -->
+            <Label Text="{x:Static strings:AppResources.NewsCountrySwitzerland}"
+                   FontAttributes="Bold" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding SwitzerlandSources}"
+                                 Spacing="{DynamicResource SpacingS}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NewsSourceItemViewModel">
+                        <Border Style="{StaticResource ListItemBorder}">
+                            <Grid ColumnDefinitions="*,Auto"
+                                  ColumnSpacing="{DynamicResource SpacingS}">
+                                <VerticalStackLayout Spacing="4"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Subtitle}"
+                                           TextColor="{DynamicResource TextSecondary}" />
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1"
+                                        IsToggled="{Binding IsEnabled}"
+                                        VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <!-- Eigene RSS-Feeds -->
+            <Label Text="{x:Static strings:AppResources.NewsCustomFeedsHeader}"
+                   FontAttributes="Bold" />
+            <Border Style="{StaticResource ListItemBorder}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                    <Label Text="{x:Static strings:AppResources.NewsCustomFeedsHint}"
+                           TextColor="{DynamicResource TextSecondary}" />
+                    <Label Text="{x:Static strings:AppResources.NewsCustomFeedNameLabel}" />
+                    <Entry Text="{Binding NewFeedName}"
+                           Placeholder="{x:Static strings:AppResources.NewsCustomFeedNamePlaceholder}" />
+                    <Label Text="{x:Static strings:AppResources.NewsCustomFeedUrlLabel}" />
+                    <Entry Text="{Binding NewFeedUrl}"
+                           Keyboard="Url"
+                           Placeholder="{x:Static strings:AppResources.NewsCustomFeedUrlPlaceholder}" />
+                    <Label Style="{StaticResource ErrorLabel}"
+                           Text="{Binding ValidationError}"
+                           IsVisible="{Binding HasValidationError}" />
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Text="{x:Static strings:AppResources.NewsAddCustomFeedButton}"
+                            Command="{Binding AddCustomFeedCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="{x:Static strings:AppResources.NewsCustomFeedsEmpty}"
+                   TextColor="{DynamicResource TextSecondary}"
+                   IsVisible="{Binding ShowsNoCustomFeeds}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding CustomFeeds}"
+                                 IsVisible="{Binding HasCustomFeeds}"
+                                 Spacing="{DynamicResource SpacingS}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:NewsSourceItemViewModel">
+                        <Border Style="{StaticResource ListItemBorder}">
+                            <Grid ColumnDefinitions="*,Auto,Auto"
+                                  ColumnSpacing="{DynamicResource SpacingS}">
+                                <VerticalStackLayout Spacing="4"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Name}"
+                                           FontAttributes="Bold" />
+                                    <Label Text="{Binding Subtitle}"
+                                           TextColor="{DynamicResource TextSecondary}"
+                                           LineBreakMode="TailTruncation" />
+                                </VerticalStackLayout>
+                                <Switch Grid.Column="1"
+                                        IsToggled="{Binding IsEnabled}"
+                                        VerticalOptions="Center" />
+                                <Button Grid.Column="2"
+                                        Style="{StaticResource CompactIconButton}"
+                                        Text="{x:Static res:Icons.Delete}"
+                                        Command="{Binding RemoveCommand}"
+                                        SemanticProperties.Description="{x:Static strings:AppResources.NewsRemoveCustomFeedLabel}"
+                                        VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

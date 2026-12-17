@@ -185,4 +185,10 @@ public static class Routes
 
     /// <summary>Sub-page setting or changing one alarm of the clock page (issue #106).</summary>
     public const string AlarmEdit = "AlarmEditPage";
+
+    /// <summary>News page showing articles from enabled DACH and custom RSS feeds (issue #120).</summary>
+    public const string News = "NewsPage";
+
+    /// <summary>Sub-page configuring pre-configured DACH news sources and custom RSS feeds (admin tier, issue #120).</summary>
+    public const string NewsSettings = "NewsSettingsPage";
 }

@@ -61,6 +61,7 @@ public partial class FlyoutViewModel : ObservableObject
             new NavigationItemViewModel(Routes.Lists, AppResources.NavLists, Icons.Lists, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.ContactsTab, AppResources.NavContacts, Icons.Contacts, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.PlacesOverview, AppResources.NavPlaces, Icons.Place, navigation.GoToAsync),
+            new NavigationItemViewModel(Routes.News, AppResources.NavNews, Icons.RssFeed, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Games, AppResources.NavGames, Icons.Games, navigation.GoToAsync)
         };
         _adminItems = new[]

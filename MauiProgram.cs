@@ -27,6 +27,8 @@ using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Links;
 using Erinnerfant.Services.Links.Maui;
 using Erinnerfant.Services.Lists;
+using Erinnerfant.Services.News;
+using Erinnerfant.Services.News.Maui;
 using Erinnerfant.Services.Matching;
 using Erinnerfant.Services.Metrics;
 using Erinnerfant.Services.Navigation;
@@ -424,6 +426,11 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDashboardSectionOrderService, PreferencesDashboardSectionOrderService>();
         builder.Services.AddSingleton<IBottomNavigationService, PreferencesBottomNavigationService>();
         builder.Services.AddSingleton<IQuickLaunchAppSettingsService, PreferencesQuickLaunchAppSettingsService>();
+        builder.Services.AddSingleton<INewsSettingsService, PreferencesNewsSettingsService>();
+        builder.Services.AddSingleton<INewsService>(services => new RssNewsService(
+            new HttpClient { Timeout = TimeSpan.FromSeconds(15) },
+            services.GetRequiredService<INewsSettingsService>(),
+            services.GetRequiredService<ILogger<RssNewsService>>()));
         builder.Services.AddSingleton<IAppUsageHistoryService, PreferencesAppUsageHistoryService>();
 #if ANDROID
         builder.Services.AddSingleton<IActiveNotificationSource, Platforms.Android.Services.Apps.AndroidActiveNotificationSource>();
@@ -517,6 +524,8 @@ public static class MauiProgram
         builder.Services.AddTransient<PhoneContactEditViewModel>();
         builder.Services.AddTransient<ContactBookViewModel>();
         builder.Services.AddTransient<QuickLaunchSettingsViewModel>();
+        builder.Services.AddTransient<NewsSettingsViewModel>();
+        builder.Services.AddTransient<NewsViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
         builder.Services.AddTransient<AdminProfileViewModel>();
@@ -571,6 +580,8 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardWidgetSettingsPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
         builder.Services.AddTransient<QuickLaunchSettingsPage>();
+        builder.Services.AddTransient<NewsSettingsPage>();
+        builder.Services.AddTransient<NewsPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<AdminDashboardPage>();
         builder.Services.AddTransient<AdminProfilePage>();
@@ -598,18 +609,3 @@ public static class MauiProgram
         builder.Services.AddTransient<ScoringRecordsPage>();
         builder.Services.AddTransient<GamesPage>();
         builder.Services.AddTransient<ImagePuzzlePage>();
-        builder.Services.AddTransient<FindHugoPage>();
-        builder.Services.AddTransient<DiceQuizPage>();
-        builder.Services.AddTransient<StroopPage>();
-        builder.Services.AddTransient<SimonSaysPage>();
-        builder.Services.AddTransient<ReactionTestPage>();
-        builder.Services.AddTransient<DrawingPage>();
-        builder.Services.AddTransient<MorningRoutinePage>();
-        builder.Services.AddTransient<RecallQuizPage>();
-
-        var app = builder.Build();
-        crashLog.Logger = app.Services.GetRequiredService<ILogger<CrashLog>>();
-        crashLog.ReportPreviousCrash();
-        return app;
-    }
-}

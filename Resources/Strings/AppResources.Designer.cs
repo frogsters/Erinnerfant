@@ -15526,5 +15526,256 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PhoneAllContactsButton", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Looks up a localized string similar to Nachrichten.
+        /// </summary>
+        public static string NavNews {
+            get {
+                return ResourceManager.GetString("NavNews", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nachrichten.
+        /// </summary>
+        public static string SettingsTileNews {
+            get {
+                return ResourceManager.GetString("SettingsTileNews", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to DACH-Nachrichtenquellen aktivieren und eigene RSS-Feeds verwalten.
+        /// </summary>
+        public static string SettingsTileNewsHint {
+            get {
+                return ResourceManager.GetString("SettingsTileNewsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nachrichten.
+        /// </summary>
+        public static string NewsPageTitle {
+            get {
+                return ResourceManager.GetString("NewsPageTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktualisieren.
+        /// </summary>
+        public static string NewsRefreshButton {
+            get {
+                return ResourceManager.GetString("NewsRefreshButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Nachrichtenquellen aktiv.
+        /// </summary>
+        public static string NewsNoSourcesEnabledTitle {
+            get {
+                return ResourceManager.GetString("NewsNoSourcesEnabledTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Nachrichtenquellen sind standardmäßig ausgeschaltet. Eine Betreuungsperson .
+        /// </summary>
+        public static string NewsNoSourcesEnabledHint {
+            get {
+                return ResourceManager.GetString("NewsNoSourcesEnabledHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktuell konnten keine Nachrichten geladen werden. Bitte später erneut versuchen..
+        /// </summary>
+        public static string NewsNoArticlesHint {
+            get {
+                return ResourceManager.GetString("NewsNoArticlesHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einzelne Quellen konnten nicht geladen werden: {0}.
+        /// </summary>
+        public static string NewsPartialLoadWarningFormat {
+            get {
+                return ResourceManager.GetString("NewsPartialLoadWarningFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Der Artikel konnte leider nicht im Browser geöffnet werden..
+        /// </summary>
+        public static string NewsOpenArticleFailed {
+            get {
+                return ResourceManager.GetString("NewsOpenArticleFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nachrichtenquellen.
+        /// </summary>
+        public static string NewsSettingsTitle {
+            get {
+                return ResourceManager.GetString("NewsSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle vorinstallierten Nachrichtenquellen sind standardmäßig deaktiviert. Mit dem.
+        /// </summary>
+        public static string NewsSettingsTermsBanner {
+            get {
+                return ResourceManager.GetString("NewsSettingsTermsBanner", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Österreich.
+        /// </summary>
+        public static string NewsCountryAustria {
+            get {
+                return ResourceManager.GetString("NewsCountryAustria", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deutschland.
+        /// </summary>
+        public static string NewsCountryGermany {
+            get {
+                return ResourceManager.GetString("NewsCountryGermany", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schweiz.
+        /// </summary>
+        public static string NewsCountrySwitzerland {
+            get {
+                return ResourceManager.GetString("NewsCountrySwitzerland", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eigene RSS-Feeds.
+        /// </summary>
+        public static string NewsCustomFeedsHeader {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedsHeader", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fügen Sie eigene RSS- oder Atom-Feeds hinzu (https:// oder http://)..
+        /// </summary>
+        public static string NewsCustomFeedsHint {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name der Quelle.
+        /// </summary>
+        public static string NewsCustomFeedNameLabel {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedNameLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to z. B. Lokalzeitung.
+        /// </summary>
+        public static string NewsCustomFeedNamePlaceholder {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RSS-/Atom-Adresse.
+        /// </summary>
+        public static string NewsCustomFeedUrlLabel {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedUrlLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to https://beispiel.at/rss.xml.
+        /// </summary>
+        public static string NewsCustomFeedUrlPlaceholder {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedUrlPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Feed hinzufügen.
+        /// </summary>
+        public static string NewsAddCustomFeedButton {
+            get {
+                return ResourceManager.GetString("NewsAddCustomFeedButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte einen Namen für den Feed eingeben..
+        /// </summary>
+        public static string NewsCustomFeedNameRequired {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte eine gültige Adresse mit https:// oder http:// eingeben..
+        /// </summary>
+        public static string NewsCustomFeedUrlInvalid {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedUrlInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine eigenen RSS-Feeds eingetragen..
+        /// </summary>
+        public static string NewsCustomFeedsEmpty {
+            get {
+                return ResourceManager.GetString("NewsCustomFeedsEmpty", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Entfernen.
+        /// </summary>
+        public static string NewsRemoveCustomFeedLabel {
+            get {
+                return ResourceManager.GetString("NewsRemoveCustomFeedLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to RSS-Teaser mit Quellenangabe „Artikel von derStandard.at“ und Direktlink ohne We.
+        /// </summary>
+        public static string NewsTermsDerStandard {
+            get {
+                return ResourceManager.GetString("NewsTermsDerStandard", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nutzung laut Anbieter für private, nicht-kommerzielle Zwecke; Direktlink zum Ori.
+        /// </summary>
+        public static string NewsTermsNonCommercial {
+            get {
+                return ResourceManager.GetString("NewsTermsNonCommercial", resourceCulture);
+            }
+        }
     }
 }

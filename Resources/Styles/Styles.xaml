@@ -334,6 +334,19 @@
         <Setter Property="CornerRadius" Value="28" />
     </Style>
 
+    <!--
+        Compact icon-only action of a settings list row, e.g. the arrows and the remove button of the approved quick-launch
+        apps (issue #118): no frame, so a row of them stays calm; the touch target stays 48 dp and the pressed state tints it.
+        Needs SemanticProperties.Description.
+    -->
+    <Style x:Key="CompactIconButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
+        <Setter Property="BorderWidth" Value="0" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource WidgetOverlayTouchSize}" />
+        <Setter Property="MinimumWidthRequest" Value="{StaticResource WidgetOverlayTouchSize}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="24" />
+    </Style>
+
     <!-- Large round "-" / "+" button of a level stepper; needs SemanticProperties.Description. -->
     <Style x:Key="LevelStepperButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeHeadline}" />

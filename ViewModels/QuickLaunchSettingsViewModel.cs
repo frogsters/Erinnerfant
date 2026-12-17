@@ -91,6 +91,9 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     /// <summary>Gets the installed apps matching <see cref="SearchText"/>.</summary>
     public ObservableCollection<QuickLaunchAppOptionViewModel> Options { get; } = new();
 
+    /// <summary>Gets a value indicating whether the list of installed apps has entries to show.</summary>
+    public bool HasApps => Options.Count > 0;
+
     /// <summary>Reads the installed apps and the choice again; called whenever the page appears.</summary>
     [RelayCommand]
     private Task LoadAsync() => RunAdminAsync(async () =>
@@ -203,6 +206,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
         }
 
         HasNoMatches = _allOptions.Count > 0 && Options.Count == 0;
+        OnPropertyChanged(nameof(HasApps));
     }
 
     private void UpdateSelectionState()

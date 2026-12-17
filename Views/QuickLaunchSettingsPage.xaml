@@ -96,68 +96,74 @@
                                      BindableLayout.ItemsSource="{Binding SelectedApps}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:QuickLaunchSelectedAppViewModel">
-                            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
-                                  RowDefinitions="Auto,Auto"
-                                  ColumnSpacing="{DynamicResource SpacingSM}"
-                                  MinimumHeightRequest="{StaticResource ButtonMinHeight}">
-                                <Grid WidthRequest="40"
-                                      HeightRequest="40"
-                                      VerticalOptions="Center">
-                                    <Image Source="{Binding IconPath, Converter={StaticResource AppIconSource}}"
-                                           Aspect="AspectFit"
-                                           IsVisible="{Binding HasIcon}" />
-                                    <Label Style="{StaticResource DashboardInitialsLabel}"
-                                           Text="{Binding Initial}"
-                                           IsVisible="{Binding ShowsInitial}" />
+                            <!-- One compact card per approved app, so icon, name, actions and the favorite switch belong together (issue #118). -->
+                            <Border Style="{StaticResource ListItemBorder}"
+                                    Padding="{DynamicResource ListItemPadding}">
+                                <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto"
+                                      RowDefinitions="Auto,Auto,Auto"
+                                      ColumnSpacing="{DynamicResource SpacingXS}"
+                                      RowSpacing="{DynamicResource SpacingXS}">
+                                    <Grid WidthRequest="40"
+                                          HeightRequest="40"
+                                          Margin="0,0,4,0"
+                                          VerticalOptions="Center">
+                                        <Image Source="{Binding IconPath, Converter={StaticResource AppIconSource}}"
+                                               Aspect="AspectFit"
+                                               IsVisible="{Binding HasIcon}" />
+                                        <Label Style="{StaticResource DashboardInitialsLabel}"
+                                               Text="{Binding Initial}"
+                                               IsVisible="{Binding ShowsInitial}" />
+                                    </Grid>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center">
+                                        <Label Text="{Binding Name}"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Style="{StaticResource ErrorLabel}"
+                                               Text="{x:Static strings:AppResources.QuickLaunchSettingsNotInstalled}"
+                                               IsVisible="{Binding IsMissing}" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="2"
+                                            Style="{StaticResource CompactIconButton}"
+                                            Text="{x:Static res:Icons.ArrowUp}"
+                                            Command="{Binding MoveUpCommand}"
+                                            IsEnabled="{Binding CanMoveUp}"
+                                            SemanticProperties.Description="{Binding MoveUpDescription}" />
+                                    <Button Grid.Column="3"
+                                            Style="{StaticResource CompactIconButton}"
+                                            Text="{x:Static res:Icons.ArrowDown}"
+                                            Command="{Binding MoveDownCommand}"
+                                            IsEnabled="{Binding CanMoveDown}"
+                                            SemanticProperties.Description="{Binding MoveDownDescription}" />
+                                    <Button Grid.Column="4"
+                                            Style="{StaticResource CompactIconButton}"
+                                            Text="{x:Static res:Icons.Close}"
+                                            Command="{Binding RemoveCommand}"
+                                            SemanticProperties.Description="{Binding RemoveDescription}" />
+                                    <BoxView Grid.Row="1"
+                                             Grid.Column="1"
+                                             Grid.ColumnSpan="4"
+                                             HeightRequest="1"
+                                             VerticalOptions="Start"
+                                             Color="{DynamicResource SurfaceStroke}"
+                                             AutomationProperties.IsInAccessibleTree="False"
+                                             IsVisible="{Binding IsInstalled}" />
+                                    <Grid Grid.Row="2"
+                                          Grid.Column="1"
+                                          Grid.ColumnSpan="4"
+                                          ColumnDefinitions="*,Auto"
+                                          ColumnSpacing="{DynamicResource SpacingSM}"
+                                          Padding="0,2,0,0"
+                                          MinimumHeightRequest="{StaticResource WidgetOverlayTouchSize}"
+                                          IsVisible="{Binding IsInstalled}">
+                                        <Label VerticalOptions="Center"
+                                               Text="{x:Static strings:AppResources.QuickLaunchSettingsFavoriteToggle}" />
+                                        <Switch Grid.Column="1"
+                                                VerticalOptions="Center"
+                                                IsToggled="{Binding IsFavorite, Mode=TwoWay}"
+                                                SemanticProperties.Description="{Binding FavoriteDescription}" />
+                                    </Grid>
                                 </Grid>
-                                <VerticalStackLayout Grid.Column="1"
-                                                     VerticalOptions="Center">
-                                    <Label Text="{Binding Name}" />
-                                    <Label Style="{StaticResource ErrorLabel}"
-                                           Text="{x:Static strings:AppResources.QuickLaunchSettingsNotInstalled}"
-                                           IsVisible="{Binding IsMissing}" />
-                                </VerticalStackLayout>
-                                <Button Grid.Column="2"
-                                        Style="{StaticResource SecondaryButton}"
-                                        FontFamily="{x:Static res:Icons.FontAlias}"
-                                        Text="{x:Static res:Icons.ArrowUp}"
-                                        MinimumWidthRequest="{StaticResource WidgetOverlayTouchSize}"
-                                        MinimumHeightRequest="{StaticResource WidgetOverlayTouchSize}"
-                                        Command="{Binding MoveUpCommand}"
-                                        IsEnabled="{Binding CanMoveUp}"
-                                        SemanticProperties.Description="{Binding MoveUpDescription}" />
-                                <Button Grid.Column="3"
-                                        Style="{StaticResource SecondaryButton}"
-                                        FontFamily="{x:Static res:Icons.FontAlias}"
-                                        Text="{x:Static res:Icons.ArrowDown}"
-                                        MinimumWidthRequest="{StaticResource WidgetOverlayTouchSize}"
-                                        MinimumHeightRequest="{StaticResource WidgetOverlayTouchSize}"
-                                        Command="{Binding MoveDownCommand}"
-                                        IsEnabled="{Binding CanMoveDown}"
-                                        SemanticProperties.Description="{Binding MoveDownDescription}" />
-                                <Button Grid.Column="4"
-                                        Style="{StaticResource SecondaryButton}"
-                                        FontFamily="{x:Static res:Icons.FontAlias}"
-                                        Text="{x:Static res:Icons.Close}"
-                                        MinimumWidthRequest="{StaticResource WidgetOverlayTouchSize}"
-                                        MinimumHeightRequest="{StaticResource WidgetOverlayTouchSize}"
-                                        Command="{Binding RemoveCommand}"
-                                        SemanticProperties.Description="{Binding RemoveDescription}" />
-                                <Grid Grid.Row="1"
-                                      Grid.Column="1"
-                                      Grid.ColumnSpan="4"
-                                      ColumnDefinitions="*,Auto"
-                                      ColumnSpacing="{DynamicResource SpacingSM}"
-                                      MinimumHeightRequest="{StaticResource WidgetOverlayTouchSize}"
-                                      IsVisible="{Binding IsInstalled}">
-                                    <Label VerticalOptions="Center"
-                                           Text="{x:Static strings:AppResources.QuickLaunchSettingsFavoriteToggle}" />
-                                    <Switch Grid.Column="1"
-                                            VerticalOptions="Center"
-                                            IsToggled="{Binding IsFavorite, Mode=TwoWay}"
-                                            SemanticProperties.Description="{Binding FavoriteDescription}" />
-                                </Grid>
-                            </Grid>
+                            </Border>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
@@ -184,35 +190,50 @@
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsNoMatches}"
                        IsVisible="{Binding HasNoMatches}" />
-                <VerticalStackLayout x:Name="AppOptions"
-                                     Style="{StaticResource ListLayout}"
-                                     BindableLayout.ItemsSource="{Binding Options}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:QuickLaunchAppOptionViewModel">
-                            <Grid ColumnDefinitions="Auto,*,Auto"
-                                  ColumnSpacing="{DynamicResource SpacingSM}"
-                                  MinimumHeightRequest="{StaticResource ButtonMinHeight}">
-                                <Grid WidthRequest="40"
-                                      HeightRequest="40"
-                                      VerticalOptions="Center">
-                                    <Image Source="{Binding IconPath, Converter={StaticResource AppIconSource}}"
-                                           Aspect="AspectFit"
-                                           IsVisible="{Binding HasIcon}" />
-                                    <Label Style="{StaticResource DashboardInitialsLabel}"
-                                           Text="{Binding Initial}"
-                                           IsVisible="{Binding ShowsInitial}" />
-                                </Grid>
-                                <Label Grid.Column="1"
-                                       VerticalOptions="Center"
-                                       Text="{Binding Name}" />
-                                <Switch Grid.Column="2"
-                                        VerticalOptions="Center"
-                                        IsToggled="{Binding IsSelected, Mode=TwoWay}"
-                                        SemanticProperties.Description="{Binding Name}" />
-                            </Grid>
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
+                <!-- The installed apps share one card; thin lines separate the rows (issue #118). -->
+                <Border x:Name="AppOptionsCard"
+                        Style="{StaticResource SettingsGroupCard}"
+                        Stroke="{DynamicResource SurfaceStrokeBrush}"
+                        StrokeThickness="1"
+                        Padding="0"
+                        IsVisible="{Binding HasApps}">
+                    <VerticalStackLayout x:Name="AppOptions"
+                                         Spacing="0"
+                                         BindableLayout.ItemsSource="{Binding Options}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:QuickLaunchAppOptionViewModel">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                          ColumnSpacing="{DynamicResource SpacingSM}"
+                                          Padding="12,4"
+                                          MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                                        <Grid WidthRequest="40"
+                                              HeightRequest="40"
+                                              VerticalOptions="Center">
+                                            <Image Source="{Binding IconPath, Converter={StaticResource AppIconSource}}"
+                                                   Aspect="AspectFit"
+                                                   IsVisible="{Binding HasIcon}" />
+                                            <Label Style="{StaticResource DashboardInitialsLabel}"
+                                                   Text="{Binding Initial}"
+                                                   IsVisible="{Binding ShowsInitial}" />
+                                        </Grid>
+                                        <Label Grid.Column="1"
+                                               VerticalOptions="Center"
+                                               Text="{Binding Name}" />
+                                        <Switch Grid.Column="2"
+                                                VerticalOptions="Center"
+                                                IsToggled="{Binding IsSelected, Mode=TwoWay}"
+                                                SemanticProperties.Description="{Binding Name}" />
+                                    </Grid>
+                                    <BoxView HeightRequest="1"
+                                             Margin="64,0,12,0"
+                                             Color="{DynamicResource SurfaceStroke}"
+                                             AutomationProperties.IsInAccessibleTree="False" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </Border>
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

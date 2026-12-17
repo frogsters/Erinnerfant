@@ -4670,4 +4670,28 @@
   <data name="DashboardWidgetShowAppointmentsHint" xml:space="preserve">
     <value>Zeigt die heutigen und die nächsten Termine aus dem Kalender auf der Startseite. Ist der Schalter aus, bleibt die Startseite wie gewohnt.</value>
   </data>
+  <data name="ListItemMenuEdit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="ListItemMenuDelete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="ListItemEditTitle" xml:space="preserve">
+    <value>Eintrag bearbeiten</value>
+  </data>
+  <data name="ListItemEditMessage" xml:space="preserve">
+    <value>Wie soll der Eintrag heißen?</value>
+  </data>
+  <data name="ListItemEditAccept" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="ListItemDeleteTitle" xml:space="preserve">
+    <value>Eintrag löschen</value>
+  </data>
+  <data name="ListItemDeleteMessageFormat" xml:space="preserve">
+    <value>„{0}“ wirklich löschen?</value>
+  </data>
+  <data name="ListItemDeleteAccept" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
 </root>

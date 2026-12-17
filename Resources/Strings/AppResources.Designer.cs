@@ -13942,5 +13942,77 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bearbeiten.
+        /// </summary>
+        public static string ListItemMenuEdit {
+            get {
+                return ResourceManager.GetString("ListItemMenuEdit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string ListItemMenuDelete {
+            get {
+                return ResourceManager.GetString("ListItemMenuDelete", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eintrag bearbeiten.
+        /// </summary>
+        public static string ListItemEditTitle {
+            get {
+                return ResourceManager.GetString("ListItemEditTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie soll der Eintrag heißen?.
+        /// </summary>
+        public static string ListItemEditMessage {
+            get {
+                return ResourceManager.GetString("ListItemEditMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string ListItemEditAccept {
+            get {
+                return ResourceManager.GetString("ListItemEditAccept", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eintrag löschen.
+        /// </summary>
+        public static string ListItemDeleteTitle {
+            get {
+                return ResourceManager.GetString("ListItemDeleteTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“ wirklich löschen?.
+        /// </summary>
+        public static string ListItemDeleteMessageFormat {
+            get {
+                return ResourceManager.GetString("ListItemDeleteMessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string ListItemDeleteAccept {
+            get {
+                return ResourceManager.GetString("ListItemDeleteAccept", resourceCulture);
+            }
+        }
     }
 }

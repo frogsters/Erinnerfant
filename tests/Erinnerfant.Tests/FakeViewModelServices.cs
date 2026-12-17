@@ -80,8 +80,16 @@ internal sealed class FakeDialogService : IDialogService
         return Task.CompletedTask;
     }
 
-    public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null) =>
-        Task.FromResult<string?>(null);
+    /// <summary>Gets or sets the text returned by <see cref="PromptAsync"/>; <c>null</c> cancels.</summary>
+    public string? PromptResult { get; set; }
+
+    public (string Title, string Message, string? InitialValue)? LastPrompt { get; private set; }
+
+    public Task<string?> PromptAsync(string title, string message, string accept, string cancel, string? initialValue = null)
+    {
+        LastPrompt = (title, message, initialValue);
+        return Task.FromResult(PromptResult);
+    }
 
     /// <summary>Gets or sets the caption chosen by <see cref="ChooseAsync"/>; <c>null</c> cancels.</summary>
     public string? Choice { get; set; }

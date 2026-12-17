@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Lists;
@@ -11,7 +13,7 @@ namespace Erinnerfant.ViewModels;
 /// <summary>
 /// View model of one list: add entries by text or voice, check them off and finish the list.
 /// </summary>
-public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
+public partial class ListDetailViewModel : ViewModelBase
 {
     private const string ListIdParameter = ListNavigation.ListIdParameter;
 
@@ -68,6 +70,9 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
     /// <summary>Gets the speech input behind the microphone button.</summary>
     public VoiceInputViewModel Voice { get; }
 
+    /// <summary>Gets the action sheet of the entries (issue #107).</summary>
+    public WidgetActionMenuViewModel Menus { get; } = new();
+
     /// <summary>Gets the entries in list order; checked entries stay in place.</summary>
     public ObservableCollection<ListItemViewModel> Items { get; } = new();
 
@@ -77,14 +82,9 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
     /// <summary>Creates the navigation parameters that open the list <paramref name="listId"/>.</summary>
     public static IDictionary<string, object> CreateParameters(Guid listId) => ListNavigation.CreateDetailParameters(listId);
 
-    /// <inheritdoc />
-    public void ApplyQueryAttributes(IDictionary<string, object> query)
-    {
-        if (query.TryGetValue(ListIdParameter, out var value) && value is Guid listId)
-        {
-            _listId = listId;
-        }
-    }
+    /// <summary>Selects the list that <see cref="LoadCommand"/> shows.</summary>
+    /// <param name="listId">The list id.</param>
+    public void Initialize(Guid listId) => _listId = listId;
 
     /// <summary>Loads the list and its entries.</summary>
     [RelayCommand]
@@ -104,10 +104,11 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
         TypeGlyph = ListTypePresentation.GetGlyph(details.List.Type);
         IsActive = details.List.IsActive;
 
+        Menus.CloseAll();
         Items.Clear();
         foreach (var item in details.Items)
         {
-            Items.Add(new ListItemViewModel(item, ToggleItemAsync));
+            Items.Add(CreateItem(item));
         }
 
         HasNoItems = Items.Count == 0;
@@ -125,7 +126,7 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
         }
 
         var item = await _listService.AddItemAsync(_listId, text);
-        Items.Add(new ListItemViewModel(item, ToggleItemAsync));
+        Items.Add(CreateItem(item));
         HasNoItems = false;
         NewItemText = string.Empty;
         StatusMessage = AppResources.ListDetailAddQuestion;
@@ -240,6 +241,51 @@ public partial class ListDetailViewModel : ViewModelBase, IQueryAttributable
             _ => AppResources.ListDetailAddQuestion
         };
     }
+
+    private ListItemViewModel CreateItem(ListItem item) => IsActive
+        ? new ListItemViewModel(item, Menus, ToggleItemAsync, EditItemAsync, DeleteItemAsync)
+        : new ListItemViewModel(item, Menus, ToggleItemAsync);
+
+    private Task EditItemAsync(ListItemViewModel item) => RunSafeAsync(async () =>
+    {
+        var text = await _dialogs.PromptAsync(
+            AppResources.ListItemEditTitle,
+            AppResources.ListItemEditMessage,
+            AppResources.ListItemEditAccept,
+            AppResources.CommonCancel,
+            item.Text);
+        if (text is null)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            StatusMessage = AppResources.ListDetailTextRequired;
+            return;
+        }
+
+        var updated = await _listService.UpdateItemTextAsync(item.Id, text);
+        item.Text = updated.Text;
+        StatusMessage = AppResources.ListDetailAddQuestion;
+    });
+
+    private Task DeleteItemAsync(ListItemViewModel item) => RunSafeAsync(async () =>
+    {
+        var confirmed = await _dialogs.ConfirmAsync(
+            AppResources.ListItemDeleteTitle,
+            string.Format(CultureInfo.CurrentCulture, AppResources.ListItemDeleteMessageFormat, item.Text),
+            AppResources.ListItemDeleteAccept,
+            AppResources.CommonCancel);
+        if (!confirmed)
+        {
+            return;
+        }
+
+        await _listService.DeleteItemAsync(item.Id);
+        Items.Remove(item);
+        HasNoItems = Items.Count == 0;
+    });
 
     private Task ToggleItemAsync(ListItemViewModel item) => RunSafeAsync(async () =>
     {

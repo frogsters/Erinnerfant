@@ -9,118 +9,132 @@
              x:DataType="vm:ListDetailViewModel"
              Title="{x:Static strings:AppResources.ListDetailTitle}">
 
-    <ScrollView Style="{StaticResource PageScrollView}">
-        <VerticalStackLayout Style="{StaticResource PageLayout}">
-            <Label Style="{StaticResource ErrorLabel}"
-                   Text="{Binding ErrorMessage}"
-                   IsVisible="{Binding HasError}" />
+    <Grid SafeAreaEdges="All">
+        <ScrollView Style="{StaticResource PageScrollView}">
+            <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
 
-            <Grid ColumnDefinitions="48,*" ColumnSpacing="{DynamicResource SpacingM}">
-                <Label Style="{StaticResource IconLabel}"
-                       Text="{Binding TypeGlyph}" />
-                <VerticalStackLayout Grid.Column="1"
-                                     Style="{StaticResource TextGroupLayout}">
-                    <Label Style="{StaticResource HeadlineLabel}"
-                           SemanticProperties.HeadingLevel="Level1"
-                           Text="{Binding ListTitle}" />
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           Text="{Binding TypeName}" />
+                <Grid ColumnDefinitions="48,*" ColumnSpacing="{DynamicResource SpacingM}">
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{Binding TypeGlyph}" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Style="{StaticResource TextGroupLayout}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               SemanticProperties.HeadingLevel="Level1"
+                               Text="{Binding ListTitle}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{Binding TypeName}" />
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     IsVisible="{Binding IsActive}">
+                    <Label Text="{Binding StatusMessage}" />
+
+                    <Border Style="{StaticResource InputBorder}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                            <Entry Text="{Binding NewItemText}"
+                                   Placeholder="{x:Static strings:AppResources.ListDetailAddPlaceholder}"
+                                   ReturnType="Done"
+                                   ReturnCommand="{Binding AddItemCommand}" />
+                            <controls:MicrophoneIconButton Grid.Column="1"
+                                                           VerticalOptions="Center"
+                                                           Text="{Binding Voice.ButtonGlyph}"
+                                                           IsListening="{Binding Voice.IsListening}"
+                                                           SemanticProperties.Description="{Binding Voice.ButtonText}"
+                                                           Command="{Binding ToggleVoiceInputCommand}"
+                                                           IsVisible="{Binding Voice.IsAvailable}" />
+                        </Grid>
+                    </Border>
+
+                    <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                         IsVisible="{Binding HasSuggestions}">
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.ListDetailSuggestionsHint}" />
+                        <FlexLayout Wrap="Wrap"
+                                    AlignItems="Start"
+                                    BindableLayout.ItemsSource="{Binding Suggestions}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ItemSuggestionViewModel">
+                                    <Button Style="{StaticResource SuggestionChipButton}"
+                                            Text="{Binding Text}"
+                                            SemanticProperties.Description="{Binding AccessibleName}"
+                                            Command="{Binding SelectCommand}" />
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+
+                    <Button Text="{x:Static strings:AppResources.ListDetailAddButton}"
+                            Command="{Binding AddItemCommand}" />
                 </VerticalStackLayout>
-            </Grid>
 
-            <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                 IsVisible="{Binding IsActive}">
-                <Label Text="{Binding StatusMessage}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.ListDetailEmpty}"
+                       IsVisible="{Binding HasNoItems}" />
 
-                <Border Style="{StaticResource InputBorder}">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
-                        <Entry Text="{Binding NewItemText}"
-                               Placeholder="{x:Static strings:AppResources.ListDetailAddPlaceholder}"
-                               ReturnType="Done"
-                               ReturnCommand="{Binding AddItemCommand}" />
-                        <controls:MicrophoneIconButton Grid.Column="1"
-                                                       VerticalOptions="Center"
-                                                       Text="{Binding Voice.ButtonGlyph}"
-                                                       IsListening="{Binding Voice.IsListening}"
-                                                       SemanticProperties.Description="{Binding Voice.ButtonText}"
-                                                       Command="{Binding ToggleVoiceInputCommand}"
-                                                       IsVisible="{Binding Voice.IsAvailable}" />
-                    </Grid>
-                </Border>
+                <VerticalStackLayout Style="{StaticResource ListLayout}"
+                                     BindableLayout.ItemsSource="{Binding Items}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:ListItemViewModel">
+                            <Border Style="{StaticResource ListItemBorder}"
+                                    SemanticProperties.Description="{Binding AccessibleName}">
+                                <!-- A tap checks the entry off; a long press or the three-dot button opens its actions (issue #107). -->
+                                <Border.Behaviors>
+                                    <controls:PressBehavior Command="{Binding ToggleCommand}"
+                                                            LongPressCommand="{Binding OpenMenuCommand}" />
+                                </Border.Behaviors>
 
-                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                     IsVisible="{Binding HasSuggestions}">
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           Text="{x:Static strings:AppResources.ListDetailSuggestionsHint}" />
-                    <FlexLayout Wrap="Wrap"
-                                AlignItems="Start"
-                                BindableLayout.ItemsSource="{Binding Suggestions}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:ItemSuggestionViewModel">
-                                <Button Style="{StaticResource SuggestionChipButton}"
-                                        Text="{Binding Text}"
-                                        SemanticProperties.Description="{Binding AccessibleName}"
-                                        Command="{Binding SelectCommand}" />
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </FlexLayout>
+                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
+                                    <Border Style="{StaticResource CheckMarkBorder}">
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsChecked}" Value="True">
+                                                <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                                <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Label Style="{StaticResource IconLabel}"
+                                               FontAutoScalingEnabled="False"
+                                               TextColor="{DynamicResource OnPrimary}"
+                                               Text="{x:Static res:Icons.Check}"
+                                               IsVisible="{Binding IsChecked}" />
+                                    </Border>
+
+                                    <Label Grid.Column="1"
+                                           Style="{StaticResource CardTitleLabel}"
+                                           VerticalOptions="Center"
+                                           Text="{Binding Text}">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="True">
+                                                <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+                                                <Setter Property="FontAttributes" Value="None" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+
+                                    <controls:MoreActionsButton Grid.Column="2"
+                                                                VerticalOptions="Center"
+                                                                Command="{Binding ToggleMenuCommand}"
+                                                                IsVisible="{Binding HasMenu}"
+                                                                Description="{Binding MoreActionsDescription}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
-                <Button Text="{x:Static strings:AppResources.ListDetailAddButton}"
-                        Command="{Binding AddItemCommand}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.ListDetailFinishButton}"
+                        Command="{Binding FinishListCommand}"
+                        IsVisible="{Binding IsActive}" />
             </VerticalStackLayout>
+        </ScrollView>
 
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.ListDetailEmpty}"
-                   IsVisible="{Binding HasNoItems}" />
-
-            <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                 BindableLayout.ItemsSource="{Binding Items}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="vm:ListItemViewModel">
-                        <Border Style="{StaticResource ListItemBorder}"
-                                SemanticProperties.Description="{Binding AccessibleName}">
-                            <Border.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding ToggleCommand}" />
-                            </Border.GestureRecognizers>
-
-                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
-                                <Border Style="{StaticResource CheckMarkBorder}">
-                                    <Border.Triggers>
-                                        <DataTrigger TargetType="Border" Binding="{Binding IsChecked}" Value="True">
-                                            <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                                            <Setter Property="Stroke" Value="{DynamicResource PrimaryBrush}" />
-                                        </DataTrigger>
-                                    </Border.Triggers>
-                                    <Label Style="{StaticResource IconLabel}"
-                                           FontAutoScalingEnabled="False"
-                                           TextColor="{DynamicResource OnPrimary}"
-                                           Text="{x:Static res:Icons.Check}"
-                                           IsVisible="{Binding IsChecked}" />
-                                </Border>
-
-                                <Label Grid.Column="1"
-                                       Style="{StaticResource CardTitleLabel}"
-                                       VerticalOptions="Center"
-                                       Text="{Binding Text}">
-                                    <Label.Triggers>
-                                        <DataTrigger TargetType="Label" Binding="{Binding IsChecked}" Value="True">
-                                            <Setter Property="TextDecorations" Value="Strikethrough" />
-                                            <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
-                                            <Setter Property="FontAttributes" Value="None" />
-                                        </DataTrigger>
-                                    </Label.Triggers>
-                                </Label>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </VerticalStackLayout>
-
-            <Button Style="{StaticResource SecondaryButton}"
-                    Text="{x:Static strings:AppResources.ListDetailFinishButton}"
-                    Command="{Binding FinishListCommand}"
-                    IsVisible="{Binding IsActive}" />
-        </VerticalStackLayout>
-    </ScrollView>
+        <controls:ActionMenuSheetView x:Name="ActionMenuSheet"
+                                      BindingContext="{Binding Menus}"
+                                      CloseText="{x:Static strings:AppResources.CommonCancel}" />
+    </Grid>
 </ContentPage>

@@ -9,45 +9,55 @@
              Title="{Binding Title}"
              Shell.NavBarIsVisible="False">
 
-    <ScrollView Style="{StaticResource PageScrollView}">
-        <VerticalStackLayout Style="{StaticResource PageLayout}"
-                             MaximumWidthRequest="480"
-                             VerticalOptions="Center">
+    <!-- The keypad sits at the bottom edge for one-handed typing; texts and dots scroll above it if space runs short (issue #109). -->
+    <Grid RowDefinitions="*,Auto"
+          RowSpacing="{DynamicResource SpacingM}"
+          Padding="{DynamicResource PagePadding}"
+          MaximumWidthRequest="480"
+          SafeAreaEdges="All">
 
-            <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
-                <Label Style="{StaticResource HeadlineLabel}"
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                 VerticalOptions="End">
+
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Label Style="{StaticResource HeadlineLabel}"
+                           HorizontalTextAlignment="Center"
+                           SemanticProperties.HeadingLevel="Level1"
+                           Text="{Binding Title}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           HorizontalTextAlignment="Center"
+                           Text="{Binding Prompt}" />
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout HorizontalOptions="Center"
+                                       Spacing="{DynamicResource SpacingL}"
+                                       SemanticProperties.Description="{Binding ProgressDescription}"
+                                       BindableLayout.ItemsSource="{Binding Dots}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:PinDotViewModel">
+                            <Border Style="{StaticResource PinDotBorder}"
+                                    AutomationProperties.IsInAccessibleTree="False">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsFilled}" Value="True">
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+
+                <Label Style="{StaticResource ErrorLabel}"
                        HorizontalTextAlignment="Center"
-                       SemanticProperties.HeadingLevel="Level1"
-                       Text="{Binding Title}" />
-                <Label Style="{StaticResource SecondaryLabel}"
-                       HorizontalTextAlignment="Center"
-                       Text="{Binding Prompt}" />
+                       SemanticProperties.Description="{Binding ErrorMessage}"
+                       Text="{Binding ErrorMessage}"
+                       IsVisible="{Binding HasError}" />
             </VerticalStackLayout>
+        </ScrollView>
 
-            <HorizontalStackLayout HorizontalOptions="Center"
-                                   Spacing="{DynamicResource SpacingL}"
-                                   SemanticProperties.Description="{Binding ProgressDescription}"
-                                   BindableLayout.ItemsSource="{Binding Dots}">
-                <BindableLayout.ItemTemplate>
-                    <DataTemplate x:DataType="vm:PinDotViewModel">
-                        <Border Style="{StaticResource PinDotBorder}"
-                                AutomationProperties.IsInAccessibleTree="False">
-                            <Border.Triggers>
-                                <DataTrigger TargetType="Border" Binding="{Binding IsFilled}" Value="True">
-                                    <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                                </DataTrigger>
-                            </Border.Triggers>
-                        </Border>
-                    </DataTemplate>
-                </BindableLayout.ItemTemplate>
-            </HorizontalStackLayout>
-
-            <Label Style="{StaticResource ErrorLabel}"
-                   HorizontalTextAlignment="Center"
-                   SemanticProperties.Description="{Binding ErrorMessage}"
-                   Text="{Binding ErrorMessage}"
-                   IsVisible="{Binding HasError}" />
-
+        <VerticalStackLayout Grid.Row="1"
+                             Spacing="{DynamicResource SpacingM}">
             <Grid ColumnDefinitions="*,*,*"
                   RowDefinitions="Auto,Auto,Auto,Auto"
                   ColumnSpacing="{DynamicResource SpacingM}"
@@ -81,5 +91,5 @@
                     Command="{Binding CancelCommand}"
                     IsVisible="{Binding CanCancel}" />
         </VerticalStackLayout>
-    </ScrollView>
+    </Grid>
 </ContentPage>

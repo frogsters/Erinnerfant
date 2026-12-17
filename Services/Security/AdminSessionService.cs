@@ -3,20 +3,35 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Services.Security;
 
 /// <summary>
-/// In-memory <see cref="IAdminSessionService"/> backed by the admin PIN of <see cref="ISecurityService"/>.
+/// In-memory <see cref="IAdminSessionService"/> backed by the admin PIN of <see cref="ISecurityService"/>. The session
+/// stays unlocked until the caregiver ends it, the app goes to the background or nobody touches the app for
+/// <see cref="InactivityTimeout"/>.
 /// </summary>
-public sealed class AdminSessionService : IAdminSessionService
+public sealed class AdminSessionService : IAdminSessionService, IDisposable
 {
+    /// <summary>Time without any interaction after which the admin tier locks itself (issue #109).</summary>
+    public static readonly TimeSpan InactivityTimeout = TimeSpan.FromMinutes(5);
+
     private readonly ISecurityService _security;
+    private readonly IUserActivityMonitor _activity;
+    private readonly TimeProvider _timeProvider;
     private readonly ILogger<AdminSessionService> _logger;
+    private readonly object _gate = new();
     private volatile bool _isAdminUnlocked;
+    private ITimer? _inactivityTimer;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AdminSessionService"/> class.
     /// </summary>
-    public AdminSessionService(ISecurityService security, ILogger<AdminSessionService> logger)
+    public AdminSessionService(
+        ISecurityService security,
+        IUserActivityMonitor activity,
+        TimeProvider timeProvider,
+        ILogger<AdminSessionService> logger)
     {
         _security = security;
+        _activity = activity;
+        _timeProvider = timeProvider;
         _logger = logger;
     }
 
@@ -63,23 +78,72 @@ public sealed class AdminSessionService : IAdminSessionService
     /// <inheritdoc />
     public void Lock(AdminLockReason reason)
     {
-        if (!_isAdminUnlocked)
+        if (SetUnlocked(false))
         {
-            return;
+            _logger.LogInformation("Admin tier locked ({Reason})", reason);
         }
-
-        SetUnlocked(false);
-        _logger.LogInformation("Admin tier locked ({Reason})", reason);
     }
 
-    private void SetUnlocked(bool unlocked)
+    /// <inheritdoc />
+    public void Dispose()
     {
-        if (_isAdminUnlocked == unlocked)
+        lock (_gate)
         {
-            return;
+            _inactivityTimer?.Dispose();
+            _inactivityTimer = null;
+        }
+    }
+
+    /// <returns><c>true</c> if the state changed.</returns>
+    private bool SetUnlocked(bool unlocked)
+    {
+        lock (_gate)
+        {
+            if (_isAdminUnlocked == unlocked)
+            {
+                return false;
+            }
+
+            _isAdminUnlocked = unlocked;
+            _inactivityTimer?.Dispose();
+            _inactivityTimer = null;
+            if (unlocked)
+            {
+                // Entering the PIN is the first interaction of the session.
+                _activity.ReportActivity();
+                _inactivityTimer = _timeProvider.CreateTimer(_ => OnInactivityCheck(), null, InactivityTimeout, Timeout.InfiniteTimeSpan);
+            }
         }
 
-        _isAdminUnlocked = unlocked;
         StateChanged?.Invoke(this, EventArgs.Empty);
+        return true;
+    }
+
+    /// <summary>
+    /// Locks once the last interaction is <see cref="InactivityTimeout"/> ago; otherwise checks again when it would be.
+    /// Touches only update a timestamp, so the timer is not restarted for every one of them.
+    /// </summary>
+    private void OnInactivityCheck()
+    {
+        try
+        {
+            var idle = _timeProvider.GetUtcNow() - _activity.LastActivity;
+            if (idle >= InactivityTimeout)
+            {
+                Lock(AdminLockReason.Inactive);
+                return;
+            }
+
+            lock (_gate)
+            {
+                _inactivityTimer?.Change(InactivityTimeout - idle, Timeout.InfiniteTimeSpan);
+            }
+        }
+        catch (Exception ex)
+        {
+            // A timer callback must never crash the app; locking is the safe outcome.
+            _logger.LogError(ex, "Checking the caregiver mode for inactivity failed");
+            Lock(AdminLockReason.Inactive);
+        }
     }
 }

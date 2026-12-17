@@ -12,6 +12,7 @@ using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Photos.Maui;
+using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Theming;
 using Microsoft.Extensions.Logging;
 
@@ -136,6 +137,12 @@ public class MainActivity : MauiAppCompatActivity
         var handled = base.DispatchTouchEvent(e);
         try
         {
+            // Every new touch keeps an open caregiver mode alive (issue #109).
+            if (e?.ActionMasked == MotionEventActions.Down)
+            {
+                GetService<IUserActivityMonitor>()?.ReportActivity();
+            }
+
             AndroidTouchSwipeObserver.Observe(e, GetService<IHorizontalSwipeInput>(), Resources?.DisplayMetrics?.Density ?? 0);
         }
         catch (Exception ex) when (ex is not OutOfMemoryException)
@@ -144,6 +151,18 @@ public class MainActivity : MauiAppCompatActivity
         }
 
         return handled;
+    }
+
+    /// <inheritdoc />
+    public override bool DispatchKeyEvent(KeyEvent? e)
+    {
+        // Typing on a keyboard counts as activity like a touch (issue #109).
+        if (e?.Action == KeyEventActions.Down)
+        {
+            GetService<IUserActivityMonitor>()?.ReportActivity();
+        }
+
+        return base.DispatchKeyEvent(e);
     }
 
     /// <summary>

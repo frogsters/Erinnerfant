@@ -428,6 +428,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IBiometricAuthService, UnsupportedBiometricAuthService>();
 #endif
         builder.Services.AddSingleton<ISecurityService, SecurityService>();
+        builder.Services.AddSingleton<IUserActivityMonitor, UserActivityMonitor>();
         builder.Services.AddSingleton<IAdminSessionService, AdminSessionService>();
         builder.Services.AddSingleton<HorizontalSwipeService>();
         builder.Services.AddSingleton<IHorizontalSwipeSource>(services => services.GetRequiredService<HorizontalSwipeService>());

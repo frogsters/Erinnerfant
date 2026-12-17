@@ -17,7 +17,7 @@ public sealed class AdminSessionServiceTests
     {
         var time = new FixedTimeProvider(new DateTimeOffset(2026, 12, 11, 9, 0, 0, TimeSpan.Zero));
         _security = new SecurityService(new Pbkdf2PinHasher(iterations: 1_000), new InMemorySecureKeyValueStore(), _biometrics, time, NullLogger<SecurityService>.Instance);
-        _session = new AdminSessionService(_security, NullLogger<AdminSessionService>.Instance);
+        _session = new AdminSessionService(_security, new UserActivityMonitor(time), time, NullLogger<AdminSessionService>.Instance);
         _session.StateChanged += (_, _) => _stateChanges++;
     }
 

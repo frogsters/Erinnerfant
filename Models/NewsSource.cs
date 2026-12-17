@@ -1,7 +1,7 @@
 namespace Erinnerfant.Models;
 
 /// <summary>
-/// A pre-configured DACH or custom user RSS/Atom news source (issue #120).
+/// A pre-configured DACH or custom user RSS/Atom news source (issue #120), with an optional homepage URL for site tiles (issue #123).
 /// </summary>
 /// <param name="Id">Stable unique identifier of the source.</param>
 /// <param name="Name">Human-readable display name.</param>
@@ -11,6 +11,7 @@ namespace Erinnerfant.Models;
 /// <param name="IsEnabled">Whether the user or caregiver has explicitly enabled this source.</param>
 /// <param name="AttributionText">Source attribution displayed next to every article from this source.</param>
 /// <param name="TermsHintKey">Optional resource key of the short terms-of-use hint shown in settings.</param>
+/// <param name="HomepageUrl">Optional HTTP(S) homepage URL of the news site, used for site tiles (issue #123).</param>
 public sealed record NewsSource(
     string Id,
     string Name,
@@ -19,4 +20,5 @@ public sealed record NewsSource(
     bool IsPreconfigured,
     bool IsEnabled,
     string AttributionText,
-    string? TermsHintKey = null);
+    string? TermsHintKey = null,
+    string? HomepageUrl = null);

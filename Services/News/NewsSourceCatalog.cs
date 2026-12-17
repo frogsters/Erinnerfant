@@ -36,7 +36,8 @@ public static class NewsSourceCatalog
             IsPreconfigured: true,
             IsEnabled: false,
             AttributionText: "Artikel von derStandard.at",
-            TermsHintKey: "NewsTermsDerStandard"),
+            TermsHintKey: "NewsTermsDerStandard",
+            HomepageUrl: "https://www.derstandard.at/"),
         new(
             OrfId,
             "ORF.at",
@@ -45,7 +46,8 @@ public static class NewsSourceCatalog
             IsPreconfigured: true,
             IsEnabled: false,
             AttributionText: "ORF.at",
-            TermsHintKey: "NewsTermsNonCommercial"),
+            TermsHintKey: "NewsTermsNonCommercial",
+            HomepageUrl: "https://orf.at/"),
         new(
             TagesschauId,
             "tagesschau.de",
@@ -54,7 +56,8 @@ public static class NewsSourceCatalog
             IsPreconfigured: true,
             IsEnabled: false,
             AttributionText: "tagesschau.de",
-            TermsHintKey: "NewsTermsNonCommercial"),
+            TermsHintKey: "NewsTermsNonCommercial",
+            HomepageUrl: "https://www.tagesschau.de/"),
         new(
             DeutschlandfunkId,
             "Deutschlandfunk",
@@ -63,7 +66,8 @@ public static class NewsSourceCatalog
             IsPreconfigured: true,
             IsEnabled: false,
             AttributionText: "Deutschlandfunk",
-            TermsHintKey: "NewsTermsNonCommercial"),
+            TermsHintKey: "NewsTermsNonCommercial",
+            HomepageUrl: "https://www.deutschlandfunk.de/"),
         new(
             SrfNewsId,
             "SRF News",
@@ -72,10 +76,34 @@ public static class NewsSourceCatalog
             IsPreconfigured: true,
             IsEnabled: false,
             AttributionText: "SRF News",
-            TermsHintKey: "NewsTermsNonCommercial"),
+            TermsHintKey: "NewsTermsNonCommercial",
+            HomepageUrl: "https://www.srf.ch/news"),
     ];
 
     /// <summary>Finds a pre-configured source by its <paramref name="id"/>, or returns <see langword="null"/>.</summary>
     public static NewsSource? FindById(string? id) =>
         Preconfigured.FirstOrDefault(s => string.Equals(s.Id, id, StringComparison.Ordinal));
+
+    /// <summary>
+    /// Resolves the HTTP(S) homepage URI for <paramref name="source"/>: uses <see cref="NewsSource.HomepageUrl"/>
+    /// when configured, otherwise derives the root URL of <see cref="NewsSource.FeedUrl"/> (issue #123).
+    /// </summary>
+    public static bool TryResolveHomepageUri(NewsSource source, out Uri? homepageUri)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+
+        if (NewsFeedUrlValidator.TryNormalizeHttpUri(source.HomepageUrl, out homepageUri) && homepageUri is not null)
+        {
+            return true;
+        }
+
+        if (NewsFeedUrlValidator.TryNormalizeHttpUri(source.FeedUrl, out var feedUri) && feedUri is not null)
+        {
+            var authority = feedUri.IsDefaultPort ? feedUri.Host : $"{feedUri.Host}:{feedUri.Port}";
+            return NewsFeedUrlValidator.TryNormalizeHttpUri($"{feedUri.Scheme}://{authority}/", out homepageUri);
+        }
+
+        homepageUri = null;
+        return false;
+    }
 }

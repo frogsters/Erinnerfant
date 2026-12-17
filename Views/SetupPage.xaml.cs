@@ -3,16 +3,19 @@ using Erinnerfant.ViewModels;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Initial setup page for the primary user.
+/// The setup assistant for the primary user (issue #117).
 /// </summary>
 public partial class SetupPage : ContentPage
 {
+    private readonly SetupViewModel _viewModel;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="SetupPage"/> class.
     /// </summary>
     public SetupPage(SetupViewModel viewModel)
     {
         InitializeComponent();
+        _viewModel = viewModel;
         BindingContext = viewModel;
     }
 
@@ -20,9 +23,9 @@ public partial class SetupPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        if (BindingContext is SetupViewModel vm)
-        {
-            await vm.LoadCommand.ExecuteAsync(null);
-        }
+        await _viewModel.LoadCommand.ExecuteAsync(null);
     }
+
+    /// <inheritdoc />
+    protected override bool OnBackButtonPressed() => _viewModel.TryGoBack() || base.OnBackButtonPressed();
 }

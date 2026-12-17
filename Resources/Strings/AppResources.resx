@@ -4865,4 +4865,76 @@
   <data name="WeekdayShortSunday" xml:space="preserve">
     <value>So</value>
   </data>
+  <data name="SetupStepFormat" xml:space="preserve">
+    <value>Schritt {0} von {1}</value>
+  </data>
+  <data name="SetupPersonalTitle" xml:space="preserve">
+    <value>Persönliche Angaben</value>
+  </data>
+  <data name="SetupPackageTitle" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
+  <data name="SetupPackageIntro" xml:space="preserve">
+    <value>Wähle das Paket, das am besten passt. Es ist nur ein Startpunkt: Alles lässt sich danach in den Einstellungen anpassen.</value>
+  </data>
+  <data name="SetupPackageCustomHint" xml:space="preserve">
+    <value>Die jetzigen Einstellungen wurden angepasst und passen zu keinem Paket genau. Mit „Weiter“ wird das gewählte Paket übernommen.</value>
+  </data>
+  <data name="SetupPackageStillFit" xml:space="preserve">
+    <value>Noch fit</value>
+  </data>
+  <data name="SetupPackageStillFitHint" xml:space="preserve">
+    <value>Kleine Schrift, normale Darstellung mit Elefant. Das Zusatzmenü öffnet sich mit langem Drücken und mit dem Drei-Punkte-Knopf. Der Hilfe-Streifen ist sichtbar.</value>
+  </data>
+  <data name="SetupPackageLightlySupported" xml:space="preserve">
+    <value>Leicht unterstützt</value>
+  </data>
+  <data name="SetupPackageLightlySupportedHint" xml:space="preserve">
+    <value>Mittlere Schrift, normale Darstellung mit Elefant. Das Zusatzmenü öffnet sich mit langem Drücken und mit dem Drei-Punkte-Knopf. Der Hilfe-Streifen ist sichtbar.</value>
+  </data>
+  <data name="SetupPackageClearlySupported" xml:space="preserve">
+    <value>Deutlich unterstützt</value>
+  </data>
+  <data name="SetupPackageClearlySupportedHint" xml:space="preserve">
+    <value>Große Schrift, einfache Darstellung ohne Elefant und ohne Schmuckbilder. Nur der Drei-Punkte-Knopf öffnet das Zusatzmenü, langes Drücken zählt als normales Tippen. Der Hilfe-Streifen ist sichtbar.</value>
+  </data>
+  <data name="SetupPackageStronglySupported" xml:space="preserve">
+    <value>Stark unterstützt</value>
+  </data>
+  <data name="SetupPackageStronglySupportedHint" xml:space="preserve">
+    <value>Sehr große Schrift, einfache Darstellung mit hohem Kontrast. Nur der Drei-Punkte-Knopf öffnet das Zusatzmenü, langes Drücken zählt als normales Tippen. Der Hilfe-Streifen ist sichtbar.</value>
+  </data>
+  <data name="SetupHomeScreenTitle" xml:space="preserve">
+    <value>Startbildschirm und Kioskmodus</value>
+  </data>
+  <data name="SetupHomeScreenIntro" xml:space="preserve">
+    <value>Wie soll Erinnerfant auf diesem Gerät laufen? Das hängt vom Gerät ab und nicht vom Paket. Auch das lässt sich später unter „Kioskmodus“ ändern.</value>
+  </data>
+  <data name="SetupHomeScreenLauncher" xml:space="preserve">
+    <value>Nur als Startbildschirm (Launcher)</value>
+  </data>
+  <data name="SetupHomeScreenLauncherHint" xml:space="preserve">
+    <value>Erinnerfant wird zum Startbildschirm: Die Home-Taste führt immer zurück zu Erinnerfant. Nach „Fertig“ fragt Android, welche App der Startbildschirm sein soll. Dort Erinnerfant auswählen.</value>
+  </data>
+  <data name="SetupHomeScreenKiosk" xml:space="preserve">
+    <value>Nur im Kioskmodus</value>
+  </data>
+  <data name="SetupHomeScreenKioskHint" xml:space="preserve">
+    <value>Erinnerfant heftet den Bildschirm an, damit die App nicht versehentlich verlassen wird. Android bittet nach „Fertig“ einmal um Bestätigung.</value>
+  </data>
+  <data name="SetupHomeScreenBoth" xml:space="preserve">
+    <value>Startbildschirm und Kioskmodus</value>
+  </data>
+  <data name="SetupHomeScreenBothHint" xml:space="preserve">
+    <value>Erinnerfant wird zum Startbildschirm und heftet zusätzlich den Bildschirm an. Das passt zu einem Gerät, das nur für Erinnerfant da ist. Nach „Fertig“ zuerst Erinnerfant als Startbildschirm auswählen.</value>
+  </data>
+  <data name="SetupHomeScreenNone" xml:space="preserve">
+    <value>Keins von beidem</value>
+  </data>
+  <data name="SetupHomeScreenNoneHint" xml:space="preserve">
+    <value>Erinnerfant bleibt eine normale App. Das passt, wenn das Gerät auch für anderes genutzt wird.</value>
+  </data>
+  <data name="SetupFinishButton" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
 </root>

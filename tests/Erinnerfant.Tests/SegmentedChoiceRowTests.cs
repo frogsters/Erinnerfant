@@ -148,7 +148,7 @@ public class SegmentedChoiceRowTests
         {
             "AppearanceSettingsPage.xaml", "ProactiveSettingsPage.xaml", "PhotoSettingsPage.xaml",
             "KioskSettingsPage.xaml", "DashboardWidgetSettingsPage.xaml", "AdminDashboardPage.xaml",
-            "DemoSettingsPage.xaml"
+            "DemoSettingsPage.xaml", "SetupPage.xaml"
         };
         var seniorPages = Directory.GetFiles(EdgeToEdgeConfigurationTests.MarkupPath("Views"), "*.xaml")
             .Where(file => !adminPages.Contains(Path.GetFileName(file)))

@@ -153,14 +153,19 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
         var setup = Setup(navigation);
         setup.UserName = "Maria";
 
-        await setup.SaveCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
 
         Assert.Empty(navigation.Visited);
         Assert.Null(await _db.People.GetPrimaryPersonAsync());
         Assert.False(setup.IsBirthDateChosen);
 
         setup.BirthDate = new DateTime(1948, 3, 1);
-        await setup.SaveCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
+        Assert.Equal(2, setup.CurrentStep);
+        Assert.Null(await _db.People.GetPrimaryPersonAsync());
+
+        await setup.NextCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
 
         var person = await _db.People.GetPrimaryPersonAsync();
         Assert.Equal(new DateTime(1948, 3, 1), person!.BirthDate);
@@ -176,7 +181,7 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
         setup.UserName = "Maria";
         setup.BirthDate = new DateTime(2026, 1, 1);
 
-        await setup.SaveCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
 
         Assert.Empty(navigation.Visited);
         Assert.Null(await _db.People.GetPrimaryPersonAsync());
@@ -193,7 +198,7 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
 
         Assert.Equal(new DateTime(1948, 7, 1), setup.BirthDate);
         Assert.False(setup.IsBirthDateChosen);
-        await setup.SaveCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
         Assert.Empty(navigation.Visited);
     }
 
@@ -205,7 +210,9 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
         var setup = Setup(navigation);
 
         await setup.LoadCommand.ExecuteAsync(null);
-        await setup.SaveCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null);
 
         Assert.Equal(new DateTime(1948, 3, 1), setup.BirthDate);
         Assert.Equal(Routes.Main, Assert.Single(navigation.Visited));
@@ -213,7 +220,13 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
 
     private SetupRequirementService Requirement() => new(_db.People, _time);
 
-    private SetupViewModel Setup(FakeNavigation navigation) => new(_db.People, navigation, _time, NullLogger<SetupViewModel>.Instance);
+    private SetupViewModel Setup(FakeNavigation navigation) => new(
+        _db.People,
+        new FakeSettingsService(),
+        new FakeKioskService(),
+        navigation,
+        _time,
+        NullLogger<SetupViewModel>.Instance);
 
     private ScoringEngine ScoringEngine(IPlayerAgeProvider ages) => new(
         _db.Scores, _db.HighScores, new AdaptiveEngine(_db.Scores, _db.QuizControls, new FixedRandomProvider(0.5), _time), _time, NullLogger<ScoringEngine>.Instance, ages);

@@ -14527,5 +14527,221 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("WeekdayShortSunday", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schritt {0} von {1}.
+        /// </summary>
+        public static string SetupStepFormat {
+            get {
+                return ResourceManager.GetString("SetupStepFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Persönliche Angaben.
+        /// </summary>
+        public static string SetupPersonalTitle {
+            get {
+                return ResourceManager.GetString("SetupPersonalTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Darstellung.
+        /// </summary>
+        public static string SetupPackageTitle {
+            get {
+                return ResourceManager.GetString("SetupPackageTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wähle das Paket, das am besten passt. Es ist nur ein Startpunkt: Alles lässt sic....
+        /// </summary>
+        public static string SetupPackageIntro {
+            get {
+                return ResourceManager.GetString("SetupPackageIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die jetzigen Einstellungen wurden angepasst und passen zu keinem Paket genau. Mi....
+        /// </summary>
+        public static string SetupPackageCustomHint {
+            get {
+                return ResourceManager.GetString("SetupPackageCustomHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch fit.
+        /// </summary>
+        public static string SetupPackageStillFit {
+            get {
+                return ResourceManager.GetString("SetupPackageStillFit", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kleine Schrift, normale Darstellung mit Elefant. Das Zusatzmenü öffnet sich mit ....
+        /// </summary>
+        public static string SetupPackageStillFitHint {
+            get {
+                return ResourceManager.GetString("SetupPackageStillFitHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Leicht unterstützt.
+        /// </summary>
+        public static string SetupPackageLightlySupported {
+            get {
+                return ResourceManager.GetString("SetupPackageLightlySupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Mittlere Schrift, normale Darstellung mit Elefant. Das Zusatzmenü öffnet sich mi....
+        /// </summary>
+        public static string SetupPackageLightlySupportedHint {
+            get {
+                return ResourceManager.GetString("SetupPackageLightlySupportedHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deutlich unterstützt.
+        /// </summary>
+        public static string SetupPackageClearlySupported {
+            get {
+                return ResourceManager.GetString("SetupPackageClearlySupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Große Schrift, einfache Darstellung ohne Elefant und ohne Schmuckbilder. Nur der....
+        /// </summary>
+        public static string SetupPackageClearlySupportedHint {
+            get {
+                return ResourceManager.GetString("SetupPackageClearlySupportedHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Stark unterstützt.
+        /// </summary>
+        public static string SetupPackageStronglySupported {
+            get {
+                return ResourceManager.GetString("SetupPackageStronglySupported", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Sehr große Schrift, einfache Darstellung mit hohem Kontrast. Nur der Drei-Punkte....
+        /// </summary>
+        public static string SetupPackageStronglySupportedHint {
+            get {
+                return ResourceManager.GetString("SetupPackageStronglySupportedHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startbildschirm und Kioskmodus.
+        /// </summary>
+        public static string SetupHomeScreenTitle {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wie soll Erinnerfant auf diesem Gerät laufen? Das hängt vom Gerät ab und nicht v....
+        /// </summary>
+        public static string SetupHomeScreenIntro {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenIntro", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur als Startbildschirm (Launcher).
+        /// </summary>
+        public static string SetupHomeScreenLauncher {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenLauncher", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant wird zum Startbildschirm: Die Home-Taste führt immer zurück zu Erinn....
+        /// </summary>
+        public static string SetupHomeScreenLauncherHint {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenLauncherHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur im Kioskmodus.
+        /// </summary>
+        public static string SetupHomeScreenKiosk {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenKiosk", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant heftet den Bildschirm an, damit die App nicht versehentlich verlasse....
+        /// </summary>
+        public static string SetupHomeScreenKioskHint {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenKioskHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startbildschirm und Kioskmodus.
+        /// </summary>
+        public static string SetupHomeScreenBoth {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenBoth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant wird zum Startbildschirm und heftet zusätzlich den Bildschirm an. Da....
+        /// </summary>
+        public static string SetupHomeScreenBothHint {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenBothHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Keins von beidem.
+        /// </summary>
+        public static string SetupHomeScreenNone {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenNone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant bleibt eine normale App. Das passt, wenn das Gerät auch für anderes ....
+        /// </summary>
+        public static string SetupHomeScreenNoneHint {
+            get {
+                return ResourceManager.GetString("SetupHomeScreenNoneHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fertig.
+        /// </summary>
+        public static string SetupFinishButton {
+            get {
+                return ResourceManager.GetString("SetupFinishButton", resourceCulture);
+            }
+        }
     }
 }

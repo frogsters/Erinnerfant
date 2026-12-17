@@ -30,29 +30,75 @@
                    SemanticProperties.HeadingLevel="Level1"
                    Text="{x:Static strings:AppResources.SetupHeadline}" />
 
-            <Label Style="{StaticResource SubheadlineLabel}"
-                   Text="{Binding StatusMessage}" />
-
-            <Border Style="{StaticResource InputBorder}">
-                <Entry Text="{Binding UserName}"
-                       Placeholder="{x:Static strings:AppResources.SetupNamePlaceholder}"
-                       ReturnCommand="{Binding SaveCommand}" />
-            </Border>
-
-            <Label Style="{StaticResource SubheadlineLabel}"
-                   Text="{x:Static strings:AppResources.SetupBirthDateLabel}" />
-            <Border Style="{StaticResource InputBorder}">
-                <DatePicker Date="{Binding BirthDate}"
-                            MinimumDate="{Binding MinimumBirthDate}"
-                            MaximumDate="{Binding MaximumBirthDate}"
-                            Format="dd. MMMM yyyy"
-                            SemanticProperties.Description="{x:Static strings:AppResources.SetupBirthDateLabel}" />
-            </Border>
+            <!-- Setup assistant (issue #117): one step at a time, the choices are stored after the last step. -->
             <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.SetupBirthDateHint}" />
+                   Text="{Binding StepCaption}" />
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   SemanticProperties.HeadingLevel="Level2"
+                   Text="{Binding StepTitle}" />
 
-            <Button Text="{x:Static strings:AppResources.SetupContinueButton}"
-                    Command="{Binding SaveCommand}" />
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsPersonalStep}">
+                <Label Text="{Binding StatusMessage}" />
+
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding UserName}"
+                           Placeholder="{x:Static strings:AppResources.SetupNamePlaceholder}"
+                           ReturnCommand="{Binding NextCommand}" />
+                </Border>
+
+                <Label Text="{x:Static strings:AppResources.SetupBirthDateLabel}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <DatePicker Date="{Binding BirthDate}"
+                                MinimumDate="{Binding MinimumBirthDate}"
+                                MaximumDate="{Binding MaximumBirthDate}"
+                                Format="dd. MMMM yyyy"
+                                SemanticProperties.Description="{x:Static strings:AppResources.SetupBirthDateLabel}" />
+                </Border>
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.SetupBirthDateHint}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsPackageStep}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding PackageGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Hint}" />
+                    <controls:ChoiceOptionsView />
+                </VerticalStackLayout>
+                <Border Style="{StaticResource CardBorder}">
+                    <Label Text="{Binding PackageDescription}" />
+                </Border>
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.SetupPackageCustomHint}"
+                       IsVisible="{Binding IsFineTuned}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsHomeScreenStep}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     BindingContext="{Binding HomeScreenGroup}"
+                                     x:DataType="vm:ChoiceGroupViewModel">
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{Binding Hint}" />
+                    <controls:ChoiceOptionsView />
+                </VerticalStackLayout>
+                <Border Style="{StaticResource CardBorder}">
+                    <Label Text="{Binding HomeScreenDescription}" />
+                </Border>
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.KioskUnsupported}"
+                       IsVisible="{Binding IsKioskUnsupported}" />
+            </VerticalStackLayout>
+
+            <Button Text="{Binding NextButtonText}"
+                    Command="{Binding NextCommand}" />
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonBack}"
+                    Command="{Binding BackCommand}"
+                    IsVisible="{Binding CanGoBack}" />
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

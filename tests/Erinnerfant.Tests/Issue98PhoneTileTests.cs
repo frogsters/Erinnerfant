@@ -1,12 +1,13 @@
 using Erinnerfant.Models;
+using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
-using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
 
+/// <summary>Opener of the device phone app, as the missed call hint still uses it for the call history.</summary>
 internal sealed class FakeDeviceDialerLauncher : IDeviceDialerLauncher
 {
     public int Opened { get; private set; }
@@ -34,17 +35,10 @@ internal sealed class FakeDeviceDialerLauncher : IDeviceDialerLauncher
 public sealed class Issue98PhoneTileTests
 {
     private readonly WidgetActionMenuViewModel _menus = new();
-    private readonly FakeKioskService _kiosk = new();
-    private readonly FakeDeviceDialerLauncher _dialer = new();
+    private readonly FakeNavigation _navigation = new();
     private readonly FakeDashboardWidgetSettingsService _widgets = new();
     private readonly FakeFeatureFlagService _features = new();
-    private readonly FakeExternalAppPolicy _policy;
     private readonly ManualTimeProvider _time = new(new DateTimeOffset(2026, 12, 14, 9, 0, 0, TimeSpan.Zero));
-
-    public Issue98PhoneTileTests()
-    {
-        _policy = new FakeExternalAppPolicy(_kiosk);
-    }
 
     [Fact]
     public void Setting_IsOffByDefault()
@@ -101,32 +95,13 @@ public sealed class Issue98PhoneTileTests
     }
 
     [Fact]
-    public async Task InTheKioskMode_ThePhoneTileIsHidden()
+    public void ThePhoneTile_NoLongerDependsOnTheKioskMode()
     {
-        _widgets.Save(new DashboardWidgetSettings { ShowPhoneTile = true });
-        _kiosk.LockState = KioskLockState.Pinned;
-        var section = Create(Contacts("Anna"));
+        // Issue #97: the tile opens the own phone page, so the kiosk mode keeps it.
+        var parameters = typeof(DashboardContactsViewModel).GetConstructors().Single().GetParameters().Select(p => p.ParameterType);
 
-        await section.LoadCommand.ExecuteAsync(null);
-
-        Assert.DoesNotContain(section.Contacts, c => c.IsPhoneTile);
-    }
-
-    [Fact]
-    public async Task WhenTheKioskModeStartsLater_ThePhoneTileDisappearsWithoutReload()
-    {
-        _widgets.Save(new DashboardWidgetSettings { ShowPhoneTile = true });
-        var section = Create(Contacts("Anna"));
-        section.Activate();
-        await section.LoadCommand.ExecuteAsync(null);
-        Assert.Contains(section.Contacts, c => c.IsPhoneTile);
-
-        _kiosk.LockState = KioskLockState.Pinned;
-        _policy.Raise();
-
-        Assert.DoesNotContain(section.Contacts, c => c.IsPhoneTile);
-        section.Deactivate();
-        Assert.Equal(0, _policy.Subscribers);
+        Assert.DoesNotContain(typeof(Erinnerfant.Services.Apps.IExternalAppPolicy), parameters);
+        Assert.DoesNotContain(typeof(IDeviceDialerLauncher), parameters);
     }
 
     [Fact]
@@ -171,7 +146,7 @@ public sealed class Issue98PhoneTileTests
     }
 
     [Fact]
-    public async Task TappingTheTile_OpensTheDeviceDialer()
+    public async Task TappingTheTile_OpensThePhonePage()
     {
         _widgets.Save(new DashboardWidgetSettings { ShowPhoneTile = true });
         var section = Create(Contacts("Anna"));
@@ -179,24 +154,8 @@ public sealed class Issue98PhoneTileTests
 
         await section.Contacts[^1].CallCommand.ExecuteAsync(null);
 
-        Assert.Equal(1, _dialer.Opened);
+        Assert.Equal([Routes.PhoneTab], _navigation.Visited);
         Assert.False(section.HasError);
-    }
-
-    [Theory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task WhenTheDialerCannotOpen_ThePageShowsAMessageAndDoesNotCrash(bool throws)
-    {
-        _widgets.Save(new DashboardWidgetSettings { ShowPhoneTile = true });
-        _dialer.Result = false;
-        _dialer.Failure = throws ? new InvalidOperationException("kein Telefon") : null;
-        var section = Create(Contacts("Anna"));
-        await section.LoadCommand.ExecuteAsync(null);
-
-        await section.Contacts[^1].CallCommand.ExecuteAsync(null);
-
-        Assert.True(section.HasError);
     }
 
     [Fact]
@@ -269,7 +228,7 @@ public sealed class Issue98PhoneTileTests
     private DashboardContactsViewModel Create(IReadOnlyList<SocialContact> contacts)
     {
         var service = new DashboardViewModelTests.StubContactService(contacts, "1");
-        return new(service, new PassThroughContactCache(service), _features, new FakePhoneCallLauncher(), new FakeNavigation(), _menus, _widgets, _time, _dialer, _policy, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        return new(service, new PassThroughContactCache(service), _features, new FakePhoneCallLauncher(), _navigation, _menus, _widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
     }
 
     private static List<SocialContact> Contacts(params string[] names) =>

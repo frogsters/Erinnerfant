@@ -13772,15 +13772,6 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Die Telefon-App konnte nicht geöffnet werden..
-        /// </summary>
-        public static string DashboardPhoneUnavailable {
-            get {
-                return ResourceManager.GetString("DashboardPhoneUnavailable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Telefon-Kachel.
         /// </summary>
         public static string DashboardWidgetPhoneTileTitle {
@@ -13790,7 +13781,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Zeigt als letzte Kachel bei den Kontakten ein Telefon, das die Telefon-App des Geräts öffnet. Im Kiosk-Modus wird sie nicht angezeigt..
+        ///   Looks up a localized string similar to Zeigt als letzte Kachel bei den Kontakten ein Telefon, das das Telefon mit Tastenfeld und Telefonbuch öffnet, auch im Kiosk-Modus..
         /// </summary>
         public static string DashboardWidgetPhoneTileHint {
             get {
@@ -13826,7 +13817,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet die Telefon-App des Geräts und fehlt im Kiosk-Modus. Die Änderung gilt sofort..
+        ///   Looks up a localized string similar to Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet Tastenfeld und Telefonbuch von Erinnerfant, auch im Kiosk-Modus. Die Änderung gil....
         /// </summary>
         public static string BottomNavigationHint {
             get {

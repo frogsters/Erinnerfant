@@ -754,10 +754,10 @@ public sealed class DashboardWidgetTests : IAsyncLifetime
     }
 
     private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeDashboardWidgetSettingsService widgets) =>
-        new(new DashboardViewModelTests.StubContactService(contacts, "1"), new PassThroughContactCache(new DashboardViewModelTests.StubContactService(contacts, "1")), _features, _phone, _navigation, _menus, widgets, _time, new FakeDeviceDialerLauncher(), new FakeExternalAppPolicy(new FakeKioskService()), new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        new(new DashboardViewModelTests.StubContactService(contacts, "1"), new PassThroughContactCache(new DashboardViewModelTests.StubContactService(contacts, "1")), _features, _phone, _navigation, _menus, widgets, _time, new FakeSettingsService(), new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
 
     private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts, FakeSettingsService settings) =>
-        new(new DashboardViewModelTests.StubContactService(contacts, "1"), new PassThroughContactCache(new DashboardViewModelTests.StubContactService(contacts, "1")), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeDeviceDialerLauncher(), new FakeExternalAppPolicy(new FakeKioskService()), settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        new(new DashboardViewModelTests.StubContactService(contacts, "1"), new PassThroughContactCache(new DashboardViewModelTests.StubContactService(contacts, "1")), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
 
     [Theory]
     [InlineData(TextScale.ExtraSmall, 5)]

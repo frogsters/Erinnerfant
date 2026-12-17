@@ -26,7 +26,7 @@ public sealed class Issue98BottomNavigationTests
     [Fact]
     public void Routes_StartWithTheFixedStartEntryAndFollowTheChoice()
     {
-        var routes = BottomNavigationMenu.GetRoutes([BottomNavigationItem.Games, BottomNavigationItem.Diary], externalAppsAllowed: true);
+        var routes = BottomNavigationMenu.GetRoutes([BottomNavigationItem.Games, BottomNavigationItem.Diary]);
 
         Assert.Equal([Routes.Main, Routes.Games, Routes.Diary], routes);
     }
@@ -34,23 +34,23 @@ public sealed class Issue98BottomNavigationTests
     [Fact]
     public void Routes_OfTheDefault_HaveFiveEntriesWithThePhoneLast()
     {
-        var routes = BottomNavigationMenu.GetRoutes(BottomNavigationMenu.Default, externalAppsAllowed: true);
+        var routes = BottomNavigationMenu.GetRoutes(BottomNavigationMenu.Default);
 
         Assert.Equal([Routes.Main, Routes.Tasks, Routes.Appointments, Routes.Lists, Routes.PhoneTab], routes);
     }
 
     [Fact]
-    public void Routes_InTheKioskMode_LeaveOutThePhoneAndKeepTheRest()
+    public void Routes_InTheKioskMode_KeepThePhone()
     {
-        var routes = BottomNavigationMenu.GetRoutes(BottomNavigationMenu.Default, externalAppsAllowed: false);
-
-        Assert.Equal([Routes.Main, Routes.Tasks, Routes.Appointments, Routes.Lists], routes);
+        // Issue #97: the phone entry opens the own phone page, so the routes no longer depend on the kiosk mode.
+        Assert.Single(typeof(BottomNavigationMenu).GetMethod(nameof(BottomNavigationMenu.GetRoutes))!.GetParameters());
+        Assert.Contains(Routes.PhoneTab, BottomNavigationMenu.GetRoutes(BottomNavigationMenu.Default));
     }
 
     [Fact]
     public void Routes_NeverHoldMoreThanFiveEntries()
     {
-        var routes = BottomNavigationMenu.GetRoutes(BottomNavigationMenu.AllItems, externalAppsAllowed: true);
+        var routes = BottomNavigationMenu.GetRoutes(BottomNavigationMenu.AllItems);
 
         Assert.Equal(1 + BottomNavigationMenu.MaxItems, routes.Count);
         Assert.Equal(Routes.Main, routes[0]);

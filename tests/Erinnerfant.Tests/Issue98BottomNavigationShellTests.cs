@@ -8,10 +8,13 @@ public sealed class Issue98BottomNavigationShellTests
     {
         var shell = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Shell", "AppShell.xaml.cs"));
 
-        Assert.Contains("Navigating += OnNavigating", shell, StringComparison.Ordinal);
         Assert.Contains("BottomNavigationMenu.GetRoutes", shell, StringComparison.Ordinal);
         Assert.Contains("_bottomNavigation.Changed", shell, StringComparison.Ordinal);
-        Assert.Contains("_externalApps.Changed", shell, StringComparison.Ordinal);
         Assert.Contains("Routes.PhoneTab", shell, StringComparison.Ordinal);
+
+        // Issue #97: the phone entry is the own phone page, not a cancelled navigation to the device phone app.
+        Assert.Contains("new DataTemplate(typeof(PhonePage))", shell, StringComparison.Ordinal);
+        Assert.DoesNotContain("OnNavigating", shell, StringComparison.Ordinal);
+        Assert.DoesNotContain("OpenDialerAsync", shell, StringComparison.Ordinal);
     }
 }

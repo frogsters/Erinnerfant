@@ -406,7 +406,7 @@ public sealed class DashboardReloadStabilityTests
     private DashboardContactsViewModel CreateContacts(IReadOnlyList<SocialContact> contacts)
     {
         var service = new DashboardViewModelTests.StubContactService(contacts, "1");
-        return new(service, new PassThroughContactCache(service), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, new FakeDeviceDialerLauncher(), new FakeExternalAppPolicy(new FakeKioskService()), _settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
+        return new(service, new PassThroughContactCache(service), _features, _phone, _navigation, _menus, new FakeDashboardWidgetSettingsService(), _time, _settings, new InlineUiDispatcher(), NullLogger<DashboardContactsViewModel>.Instance);
     }
 
     private DashboardPlacesViewModel CreatePlaces(IReadOnlyList<Place> places) =>

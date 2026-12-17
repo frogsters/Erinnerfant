@@ -567,7 +567,6 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsGroupPage>();
         builder.Services.AddTransient<AppearanceSettingsPage>();
         builder.Services.AddTransient<DashboardWidgetSettingsPage>();
-        builder.Services.AddTransient<PhoneTabPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
         builder.Services.AddTransient<QuickLaunchSettingsPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();

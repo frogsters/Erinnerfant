@@ -72,13 +72,13 @@ public sealed class Issue98BottomNavigationEditorTests
     }
 
     [Fact]
-    public void Startup_RegistersTheServiceTheEditorAndThePlaceholderPage()
+    public void Startup_RegistersTheServiceTheEditorAndThePhonePage()
     {
         var program = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("Startup", "MauiProgram.cs"));
 
         Assert.Contains("AddSingleton<IBottomNavigationService, PreferencesBottomNavigationService>", program, StringComparison.Ordinal);
         Assert.Contains("AddTransient<BottomNavigationEditorViewModel>", program, StringComparison.Ordinal);
-        Assert.Contains("AddTransient<PhoneTabPage>", program, StringComparison.Ordinal);
+        Assert.Contains("AddTransient<PhonePage>", program, StringComparison.Ordinal);
     }
 
     private static BottomNavigationEditorViewModel CreateEditor(Issue98BottomNavigationTests.Store store) =>

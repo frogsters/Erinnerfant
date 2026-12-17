@@ -4,7 +4,6 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
-using Erinnerfant.Services.Apps;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Diary;
@@ -19,7 +18,7 @@ namespace Erinnerfant.ViewModels;
 /// <summary>
 /// The contact widgets on the start page (issue #29): photo or initials, name and the last call, as a list or as a
 /// grid of round avatars, two per row or one per row for large text. Without a choice in the settings the most important people are shown automatically.
-/// If the admin switched it on (issue #98), a phone tile closes the section, except in the kiosk mode.
+/// If the admin switched it on (issue #98), a phone tile closes the section; it opens the own phone page (issue #97), in the kiosk mode too.
 /// </summary>
 public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionViewModel
 {
@@ -33,16 +32,11 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     private readonly IContactCacheService _contactCache;
     private readonly IFeatureFlagService _features;
     private readonly IPhoneCallLauncher _phone;
-    private readonly IDeviceDialerLauncher _dialer;
-    private readonly IExternalAppPolicy _policy;
     private readonly INavigationService _navigation;
     private readonly WidgetActionMenuViewModel _menus;
     private readonly IDashboardWidgetSettingsService _widgets;
     private readonly TimeProvider _time;
     private readonly IUiDispatcher _dispatcher;
-    private bool _followsPolicy;
-    private bool _isLoaded;
-    private IReadOnlyList<SocialContact> _stored = [];
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardContactsViewModel"/> class.
@@ -56,8 +50,6 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         WidgetActionMenuViewModel menus,
         IDashboardWidgetSettingsService widgets,
         TimeProvider time,
-        IDeviceDialerLauncher dialer,
-        IExternalAppPolicy policy,
         ISettingsService settings,
         IUiDispatcher dispatcher,
         ILogger<DashboardContactsViewModel> logger)
@@ -67,8 +59,6 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         _contactCache = contactCache;
         _features = features;
         _phone = phone;
-        _dialer = dialer;
-        _policy = policy;
         _navigation = navigation;
         _menus = menus;
         _widgets = widgets;
@@ -111,32 +101,6 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     /// <summary>Gets the columns of the grid layout for the current text size.</summary>
     public int ContactGridColumns => GridColumnCount;
 
-    /// <summary>Reads the text size again and follows later changes of the text size and the kiosk mode until <see cref="Deactivate"/>.</summary>
-    public override void Activate()
-    {
-        base.Activate();
-        if (_followsPolicy)
-        {
-            return;
-        }
-
-        _followsPolicy = true;
-        _policy.Changed += OnPolicyChanged;
-    }
-
-    /// <summary>Stops following changes of the text size and the kiosk mode.</summary>
-    public override void Deactivate()
-    {
-        base.Deactivate();
-        if (!_followsPolicy)
-        {
-            return;
-        }
-
-        _followsPolicy = false;
-        _policy.Changed -= OnPolicyChanged;
-    }
-
     /// <inheritdoc />
     protected override void ArrangeRows() => FillGridRows();
 
@@ -151,13 +115,11 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     {
         if (!_features.IsEnabled(FeatureNames.Contacts))
         {
-            _isLoaded = false;
             Show([]);
             IsAvailable = false;
             return;
         }
 
-        _isLoaded = true;
         var cached = _contactCache.Current;
         ShowContacts((cached ?? await _contactCache.GetAsync()).Contacts);
         if (cached is not null && !_contactCache.IsFresh)
@@ -188,7 +150,6 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
 
     private void ShowContacts(IReadOnlyList<SocialContact> stored)
     {
-        _stored = stored;
         var settings = _widgets.Current;
         var now = _time.GetUtcNow();
         var callLogAvailable = _features.IsEnabled(FeatureNames.CallLog) && _features.IsEnabled(FeatureNames.Diary);
@@ -236,25 +197,11 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     }
 
     private ContactAvatarViewModel? CreatePhoneTile() =>
-        _widgets.Current.ShowPhoneTile && _policy.AreExternalAppsAllowed
-            ? ContactAvatarViewModel.CreatePhoneTile(AppResources.DashboardPhoneTileLabel, OpenDialerAsync, _menus)
+        _widgets.Current.ShowPhoneTile
+            ? ContactAvatarViewModel.CreatePhoneTile(AppResources.DashboardPhoneTileLabel, OpenPhoneAsync, _menus)
             : null;
 
-    private Task OpenDialerAsync() => RunSafeAsync(async () =>
-    {
-        if (!await _dialer.OpenDialerAsync())
-        {
-            ErrorMessage = AppResources.DashboardPhoneUnavailable;
-        }
-    });
-
-    private void OnPolicyChanged(object? sender, EventArgs e) => _dispatcher.Post(() =>
-    {
-        if (_isLoaded)
-        {
-            ShowContacts(_stored);
-        }
-    });
+    private Task OpenPhoneAsync() => RunSafeAsync(() => _navigation.GoToAsync(Routes.PhoneTab));
 
     private Task CallContactAsync(Guid id) => RunSafeAsync(async () =>
     {

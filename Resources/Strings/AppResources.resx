@@ -4613,14 +4613,11 @@
   <data name="DashboardPhoneTileLabel" xml:space="preserve">
     <value>Telefon</value>
   </data>
-  <data name="DashboardPhoneUnavailable" xml:space="preserve">
-    <value>Die Telefon-App konnte nicht geöffnet werden.</value>
-  </data>
   <data name="DashboardWidgetPhoneTileTitle" xml:space="preserve">
     <value>Telefon-Kachel</value>
   </data>
   <data name="DashboardWidgetPhoneTileHint" xml:space="preserve">
-    <value>Zeigt als letzte Kachel bei den Kontakten ein Telefon, das die Telefon-App des Geräts öffnet. Im Kiosk-Modus wird sie nicht angezeigt.</value>
+    <value>Zeigt als letzte Kachel bei den Kontakten ein Telefon, das das Telefon mit Tastenfeld und Telefonbuch öffnet, auch im Kiosk-Modus.</value>
   </data>
   <data name="DashboardWidgetPhoneTileSwitch" xml:space="preserve">
     <value>Telefon-Kachel bei den Kontakten anzeigen</value>
@@ -4632,7 +4629,7 @@
     <value>Untere Menüleiste</value>
   </data>
   <data name="BottomNavigationHint" xml:space="preserve">
-    <value>Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet die Telefon-App des Geräts und fehlt im Kiosk-Modus. Die Änderung gilt sofort.</value>
+    <value>Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet Tastenfeld und Telefonbuch von Erinnerfant, auch im Kiosk-Modus. Die Änderung gilt sofort.</value>
   </data>
   <data name="BottomNavigationStartEntry" xml:space="preserve">
     <value>Start (immer ganz links)</value>

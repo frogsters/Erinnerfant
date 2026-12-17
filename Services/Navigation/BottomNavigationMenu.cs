@@ -7,7 +7,7 @@ namespace Erinnerfant.Services.Navigation;
 /// <summary>
 /// The bottom navigation (issue #98): the fixed start entry followed by up to <see cref="MaxItems"/> entries the admin
 /// chooses and orders from <see cref="BottomNavigationItem"/>. Holds the default, the strict reading of a stored choice,
-/// the edits and which routes are shown right now; the kiosk mode leaves out the phone.
+/// the edits and which routes are shown. The phone entry opens the own phone page (issue #97), so the kiosk mode keeps it.
 /// </summary>
 public static class BottomNavigationMenu
 {
@@ -131,16 +131,13 @@ public static class BottomNavigationMenu
     }
 
     /// <summary>
-    /// Gets the routes of the bar from left to right: the start entry, then the chosen entries without the phone while other
-    /// apps are not allowed (kiosk mode, issue #52). The bar spreads however many entries remain evenly.
+    /// Gets the routes of the bar from left to right: the start entry, then the chosen entries, in the kiosk mode too. The bar
+    /// spreads the entries evenly.
     /// </summary>
     /// <param name="items">The chosen entries.</param>
-    /// <param name="externalAppsAllowed">Whether other apps may be offered right now.</param>
-    public static IReadOnlyList<string> GetRoutes(IEnumerable<BottomNavigationItem> items, bool externalAppsAllowed) =>
+    public static IReadOnlyList<string> GetRoutes(IEnumerable<BottomNavigationItem> items) =>
         new[] { Routes.Main }
-            .Concat(Normalize(items)
-                .Where(i => externalAppsAllowed || i != BottomNavigationItem.Phone)
-                .Select(GetRoute))
+            .Concat(Normalize(items).Select(GetRoute))
             .ToList()
             .AsReadOnly();
 }

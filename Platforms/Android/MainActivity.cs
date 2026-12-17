@@ -117,6 +117,10 @@ public class MainActivity : MauiAppCompatActivity
         {
             GetService<Platforms.Android.Services.AndroidCallDetectionAccess>()?.OnRoleRequestResult(resultCode);
         }
+        else if (requestCode == Platforms.Android.Services.Phone.AndroidDefaultDialerService.RoleRequestCode)
+        {
+            GetService<Platforms.Android.Services.Phone.AndroidDefaultDialerService>()?.OnRoleRequestResult(resultCode);
+        }
     }
 
     /// <inheritdoc />

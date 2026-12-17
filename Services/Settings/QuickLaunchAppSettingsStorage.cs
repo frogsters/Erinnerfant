@@ -18,6 +18,9 @@ public static partial class QuickLaunchAppSettingsStorage
     /// </summary>
     public const string FavoritesKey = "quickLaunch.favorites";
 
+    /// <summary>Key of the switch of the notification badges on the app tiles (issue #65); missing means on.</summary>
+    public const string ShowBadgesKey = "quickLaunch.showBadges";
+
     private const char Separator = ',';
 
     /// <summary>Gets a value indicating whether <paramref name="packageName"/> is a well-formed Android package name.</summary>

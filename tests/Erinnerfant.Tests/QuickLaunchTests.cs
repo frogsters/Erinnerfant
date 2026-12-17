@@ -27,6 +27,7 @@ public sealed class QuickLaunchTests
     private static readonly InstalledAppInfo Radio = new("de.radio.android", "radio.de");
 
     private readonly FakeQuickLaunchAppSettingsService _quickLaunch = new();
+    private readonly FakeAppNotificationBadgeService _badges = new();
     private readonly FakeSettingsService _settings = new();
     private readonly FakeInstalledAppCatalog _catalog = new(WhatsApp, Camera, Gallery, Phone, Radio);
     private readonly FakeExternalAppLauncher _launcher = new();
@@ -751,7 +752,7 @@ public sealed class QuickLaunchTests
 
         var many = new FakeInstalledAppCatalog(Enumerable.Range(1, QuickLaunchSettingsViewModel.SearchThreshold + 1)
             .Select(i => new InstalledAppInfo($"com.example.app{i}", $"App {i}")).ToArray());
-        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, many, _policy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, many, _policy, _badges, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
         await vm.LoadCommand.ExecuteAsync(null);
         Assert.True(vm.IsSearchVisible);
     }
@@ -783,7 +784,7 @@ public sealed class QuickLaunchTests
     [Fact]
     public async Task Settings_OnAnUnsupportedPlatform_ExplainWhy()
     {
-        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, new UnsupportedInstalledAppCatalog(), _policy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, new UnsupportedInstalledAppCatalog(), _policy, _badges, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
 
         await vm.LoadCommand.ExecuteAsync(null);
 
@@ -960,8 +961,8 @@ public sealed class QuickLaunchTests
         new(platform, kiosk, NullLogger<ExternalAppLauncher>.Instance);
 
     private DashboardAppsViewModel CreateDashboard() =>
-        new(_quickLaunch, _settings, _catalog, _launcher, _usageHistory, _kiosk, _policy, _navigation, _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
+        new(_quickLaunch, _settings, _catalog, _launcher, _usageHistory, _kiosk, _policy, _navigation, _session, new InlineUiDispatcher(), _badges, NullLogger<DashboardAppsViewModel>.Instance);
 
     private QuickLaunchSettingsViewModel CreateSettings() =>
-        new(_quickLaunch, _catalog, _policy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        new(_quickLaunch, _catalog, _policy, _badges, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
 }

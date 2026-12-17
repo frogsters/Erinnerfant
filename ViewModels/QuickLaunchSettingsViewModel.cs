@@ -11,7 +11,8 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model of the quick-launch settings (issue #38, admin tier): which installed apps the admin approves for the app
-/// drawer "Alle Apps", which of them appear as favorites on the start page (issue #65), and in which order.
+/// drawer "Alle Apps", which of them appear as favorites on the start page (issue #65), and in which order; and whether the
+/// tiles show notification badges, which need the notification access (issue #65).
 /// </summary>
 public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
 {
@@ -21,6 +22,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     private readonly IQuickLaunchAppSettingsService _quickLaunch;
     private readonly IInstalledAppCatalog _catalog;
     private readonly IExternalAppPolicy _policy;
+    private readonly IAppNotificationBadgeService _badges;
     private readonly List<QuickLaunchAppOptionViewModel> _allOptions = new();
 
     [ObservableProperty]
@@ -48,6 +50,17 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     [ObservableProperty]
     private string searchText = string.Empty;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NeedsBadgeAccess))]
+    private bool showBadges = true;
+
+    [ObservableProperty]
+    private bool areBadgesSupported;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(NeedsBadgeAccess))]
+    private bool hasBadgeAccess;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="QuickLaunchSettingsViewModel"/> class.
     /// </summary>
@@ -55,6 +68,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
         IQuickLaunchAppSettingsService quickLaunch,
         IInstalledAppCatalog catalog,
         IExternalAppPolicy policy,
+        IAppNotificationBadgeService badges,
         IAdminSessionService adminSession,
         ILogger<QuickLaunchSettingsViewModel> logger)
         : base(adminSession, logger)
@@ -62,10 +76,14 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
         _quickLaunch = quickLaunch;
         _catalog = catalog;
         _policy = policy;
+        _badges = badges;
     }
 
     /// <summary>Gets a value indicating whether the device cannot list or start other apps.</summary>
     public bool IsUnsupported => !IsSupported;
+
+    /// <summary>Gets a value indicating whether the badges are on but cannot show anything until the notification access is granted.</summary>
+    public bool NeedsBadgeAccess => ShowBadges && !HasBadgeAccess;
 
     /// <summary>Gets the approved apps in the order of the start page.</summary>
     public ObservableCollection<QuickLaunchSelectedAppViewModel> SelectedApps { get; } = new();
@@ -79,6 +97,7 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     {
         IsSupported = _catalog.IsSupported;
         IsKioskActive = !_policy.AreExternalAppsAllowed;
+        RefreshBadgeState();
         var installed = IsSupported ? await _catalog.GetLaunchableAppsAsync() : [];
         var chosen = _quickLaunch.PackageNames;
         var chosenSet = chosen.ToHashSet(StringComparer.Ordinal);
@@ -100,6 +119,36 @@ public sealed partial class QuickLaunchSettingsViewModel : AdminViewModelBase
     });
 
     partial void OnSearchTextChanged(string value) => ApplyFilter();
+
+    partial void OnShowBadgesChanged(bool value)
+    {
+        if (!AdminSession.IsAdminUnlocked || value == _quickLaunch.ShowBadges)
+        {
+            return;
+        }
+
+        try
+        {
+            ErrorMessage = null;
+            _quickLaunch.SetShowBadges(value);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Saving the badge switch failed");
+            ErrorMessage = AppResources.ErrorGeneric;
+        }
+    }
+
+    /// <summary>Opens the system setting where the notification access of Erinnerfant is granted; read again when the page appears.</summary>
+    [RelayCommand]
+    private void OpenBadgeAccess() => _badges.OpenAccessSettings();
+
+    private void RefreshBadgeState()
+    {
+        AreBadgesSupported = _badges.IsSupported;
+        HasBadgeAccess = _badges.HasAccess;
+        ShowBadges = _quickLaunch.ShowBadges;
+    }
 
     private QuickLaunchSelectedAppViewModel CreateSelected(QuickLaunchEntry entry, bool isFavorite) =>
         new(entry, Move, Remove, isFavorite, _ => Save());

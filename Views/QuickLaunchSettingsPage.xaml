@@ -41,6 +41,41 @@
                    IsVisible="{Binding IsUnsupported}" />
 
             <!--
+                Notification badges on the app tiles (issue #65): on by default, but they only show anything once the notification
+                access is granted in the system settings; the page reads the access again whenever it appears.
+            -->
+            <VerticalStackLayout x:Name="BadgeSection"
+                                 Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding AreBadgesSupported}">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       SemanticProperties.HeadingLevel="Level2"
+                       Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesTitle}" />
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="{DynamicResource SpacingSM}"
+                      MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                    <Label VerticalOptions="Center"
+                           Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesSwitch}" />
+                    <Switch Grid.Column="1"
+                            VerticalOptions="Center"
+                            IsToggled="{Binding ShowBadges, Mode=TwoWay}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.QuickLaunchSettingsBadgesSwitch}" />
+                </Grid>
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesHint}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       FontAttributes="Bold"
+                       Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesAccessMissing}"
+                       IsVisible="{Binding NeedsBadgeAccess}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesAccessButton}"
+                        Command="{Binding OpenBadgeAccessCommand}"
+                        IsVisible="{Binding NeedsBadgeAccess}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesAccessGranted}"
+                       IsVisible="{Binding HasBadgeAccess}" />
+            </VerticalStackLayout>
+
+            <!--
                 The approved apps in the order of the start page; arrows move them, an uninstalled app is marked. The switch
                 "Auf Startseite anzeigen" makes an app a favorite of the start page (issue #65); every approved app stays in "Alle Apps".
             -->

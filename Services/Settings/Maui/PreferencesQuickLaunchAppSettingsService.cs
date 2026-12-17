@@ -39,6 +39,9 @@ public sealed class PreferencesQuickLaunchAppSettingsService : IQuickLaunchAppSe
     public IReadOnlyList<string> FavoritePackageNames => _favoritePackageNames;
 
     /// <inheritdoc />
+    public bool ShowBadges => _preferences.Get(QuickLaunchAppSettingsStorage.ShowBadgesKey, true);
+
+    /// <inheritdoc />
     public void Save(IReadOnlyList<string> packageNames, IReadOnlyCollection<string> favoritePackageNames)
     {
         ArgumentNullException.ThrowIfNull(packageNames);
@@ -51,5 +54,12 @@ public sealed class PreferencesQuickLaunchAppSettingsService : IQuickLaunchAppSe
         _favoritePackageNames = favorites;
         _logger.LogInformation("Quick-launch apps saved: {Count} approved, {Favorites} on the start page", normalized.Count, favorites.Count);
         Changed?.Invoke(this, normalized);
+    }
+
+    /// <inheritdoc />
+    public void SetShowBadges(bool showBadges)
+    {
+        _preferences.Set(QuickLaunchAppSettingsStorage.ShowBadgesKey, showBadges);
+        _logger.LogInformation("Notification badges on the app tiles switched {State}", showBadges ? "on" : "off");
     }
 }

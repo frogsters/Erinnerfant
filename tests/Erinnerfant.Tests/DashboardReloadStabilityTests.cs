@@ -422,7 +422,7 @@ public sealed class DashboardReloadStabilityTests
             new InstalledAppInfo("com.camera", "Kamera"),
             new InstalledAppInfo("com.radio", "Radio"));
         var section = new DashboardAppsViewModel(
-            quickLaunch, _settings, catalog, new FakeExternalAppLauncher(), new FakeAppUsageHistoryService(), kiosk, new FakeExternalAppPolicy(kiosk), _navigation, new FakeAdminSession(), new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
+            quickLaunch, _settings, catalog, new FakeExternalAppLauncher(), new FakeAppUsageHistoryService(), kiosk, new FakeExternalAppPolicy(kiosk), _navigation, new FakeAdminSession(), new InlineUiDispatcher(), new FakeAppNotificationBadgeService(), NullLogger<DashboardAppsViewModel>.Instance);
         return (section, quickLaunch);
     }
 

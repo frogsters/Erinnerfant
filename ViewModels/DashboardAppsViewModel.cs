@@ -20,7 +20,8 @@ namespace Erinnerfant.ViewModels;
 /// text-size dependent columns as the contacts (5/5/4/3/2), as many rows as needed, and the plain button "Alle Apps" that
 /// opens the full-screen app drawer with a live search, the row "Zuletzt genutzt" and every approved app from A to Z. The
 /// drawer keeps the apps reachable in the simple view and when Erinnerfant is the home app (issue #30). While the kiosk mode
-/// is active (<see cref="IExternalAppPolicy"/>, issue #52), no other app is offered at all.
+/// is active (<see cref="IExternalAppPolicy"/>, issue #52), no other app is offered at all. Every tile shows the number of
+/// new notifications of its app as a badge while the admin did not switch the badges off (issue #65).
 /// </summary>
 public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewModel
 {
@@ -37,6 +38,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     private readonly INavigationService _navigation;
     private readonly IAdminSessionService _adminSession;
     private readonly IUiDispatcher _dispatcher;
+    private readonly IAppNotificationBadgeService _badges;
     private HashSet<string> _favorites = new(StringComparer.Ordinal);
     private bool _followsPolicy;
 
@@ -88,6 +90,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         INavigationService navigation,
         IAdminSessionService adminSession,
         IUiDispatcher dispatcher,
+        IAppNotificationBadgeService badges,
         ILogger<DashboardAppsViewModel> logger)
         : base(logger, settings, dispatcher, ResponsiveGridColumns.Apps)
     {
@@ -101,6 +104,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
         _navigation = navigation;
         _adminSession = adminSession;
         _dispatcher = dispatcher;
+        _badges = badges;
     }
 
     /// <summary>Gets every approved app that is installed, in the order the admin set.</summary>
@@ -136,7 +140,10 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
     /// <summary>Gets a value indicating whether a calm notice about the last tap is shown.</summary>
     public bool HasNotice => !string.IsNullOrEmpty(Notice);
 
-    /// <summary>Reads the text size again and follows later changes of the text size and the kiosk mode until <see cref="Deactivate"/>.</summary>
+    /// <summary>
+    /// Reads the text size again and follows later changes of the text size, the kiosk mode and the notification badges until
+    /// <see cref="Deactivate"/>.
+    /// </summary>
     public override void Activate()
     {
         base.Activate();
@@ -147,9 +154,11 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
         _followsPolicy = true;
         _policy.Changed += OnPolicyChanged;
+        _badges.BadgesChanged += OnBadgesChanged;
+        ApplyBadges();
     }
 
-    /// <summary>Stops following changes of the text size and the kiosk mode.</summary>
+    /// <summary>Stops following changes of the text size, the kiosk mode and the notification badges.</summary>
     public override void Deactivate()
     {
         base.Deactivate();
@@ -160,6 +169,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
 
         _followsPolicy = false;
         _policy.Changed -= OnPolicyChanged;
+        _badges.BadgesChanged -= OnBadgesChanged;
     }
 
     /// <summary>
@@ -201,6 +211,7 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
             .Select(e => new DashboardAppTileViewModel(e.App!, LaunchAsync))
             .ToList();
         Show(DashboardCollectionReconciler.KeepUnchanged(Apps, candidates, (shown, fresh) => shown.ShowsSameAs(fresh)));
+        ApplyBadges();
 
         var missing = entries.Count - Apps.Count;
         if (missing > 0)
@@ -286,6 +297,18 @@ public sealed partial class DashboardAppsViewModel : DashboardWidgetSectionViewM
             default:
                 Notice = AppResources.DashboardAppFailedNotice;
                 break;
+        }
+    }
+
+    private void OnBadgesChanged(object? sender, EventArgs e) => _dispatcher.Post(ApplyBadges);
+
+    /// <summary>Sets the badge of every tile from the live counts; all 0 while the admin switched the badges off.</summary>
+    private void ApplyBadges()
+    {
+        var counts = _quickLaunch.ShowBadges ? _badges.Counts : null;
+        foreach (var tile in Apps)
+        {
+            tile.BadgeCount = counts?.GetValueOrDefault(tile.PackageName) ?? 0;
         }
     }
 

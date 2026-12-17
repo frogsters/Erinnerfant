@@ -2897,6 +2897,24 @@
   <data name="QuickLaunchSettingsKioskActiveHint" xml:space="preserve">
     <value>Der Kioskmodus ist gerade aktiv – die gewählten Apps sind auf der Startseite ausgeblendet.</value>
   </data>
+  <data name="QuickLaunchSettingsBadgesTitle" xml:space="preserve">
+    <value>Benachrichtigungen an den App-Symbolen</value>
+  </data>
+  <data name="QuickLaunchSettingsBadgesSwitch" xml:space="preserve">
+    <value>Anzahl neuer Benachrichtigungen anzeigen</value>
+  </data>
+  <data name="QuickLaunchSettingsBadgesHint" xml:space="preserve">
+    <value>Ein roter Kreis mit Zahl am App-Symbol zeigt, wie viele neue Benachrichtigungen eine App hat, z. B. neue WhatsApp-Nachrichten. Ab 10 steht „9+“. Erinnerfant liest dafür nur, welche App eine Benachrichtigung zeigt, nie ihren Inhalt.</value>
+  </data>
+  <data name="QuickLaunchSettingsBadgesAccessMissing" xml:space="preserve">
+    <value>Dafür braucht Erinnerfant den Benachrichtigungszugriff. Ohne ihn erscheinen keine Zahlen. Bei einer Testversion, die nicht aus dem Play Store kommt, zuerst in den App-Infos von Erinnerfant über ⋮ „Eingeschränkte Einstellungen zulassen“ wählen.</value>
+  </data>
+  <data name="QuickLaunchSettingsBadgesAccessButton" xml:space="preserve">
+    <value>Benachrichtigungszugriff erlauben</value>
+  </data>
+  <data name="QuickLaunchSettingsBadgesAccessGranted" xml:space="preserve">
+    <value>Der Benachrichtigungszugriff ist erlaubt.</value>
+  </data>
   <data name="QuickLaunchSettingsSelectedTitle" xml:space="preserve">
     <value>Freigegebene Apps und Reihenfolge</value>
   </data>
@@ -2968,6 +2986,9 @@
   </data>
   <data name="DashboardAppOpenFormat" xml:space="preserve">
     <value>{0} öffnen</value>
+  </data>
+  <data name="DashboardAppBadgeAccessibleFormat" xml:space="preserve">
+    <value>{0}, neue Benachrichtigungen: {1}</value>
   </data>
   <data name="DashboardAppPinnedNotice" xml:space="preserve">
     <value>Solange Erinnerfant angeheftet ist, öffnet Android keine anderen Apps. Halte „Zurück“ und „Übersicht“ gleichzeitig gedrückt, um die Anheftung zu lösen, und tippe dann noch einmal auf die App.</value>

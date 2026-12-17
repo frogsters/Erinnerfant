@@ -399,6 +399,12 @@ public static class MauiProgram
         builder.Services.AddSingleton<IQuickLaunchAppSettingsService, PreferencesQuickLaunchAppSettingsService>();
         builder.Services.AddSingleton<IAppUsageHistoryService, PreferencesAppUsageHistoryService>();
 #if ANDROID
+        builder.Services.AddSingleton<IActiveNotificationSource, Platforms.Android.Services.Apps.AndroidActiveNotificationSource>();
+#else
+        builder.Services.AddSingleton<IActiveNotificationSource, UnsupportedActiveNotificationSource>();
+#endif
+        builder.Services.AddSingleton<IAppNotificationBadgeService, AppNotificationBadgeService>();
+#if ANDROID
         builder.Services.AddSingleton<IDynamicColorProvider, Platforms.Android.Services.AndroidDynamicColorProvider>();
         builder.Services.AddSingleton<ISystemAccessibilityService, Platforms.Android.Services.AndroidSystemAccessibilityService>();
         builder.Services.AddSingleton<ISystemBarService, Platforms.Android.Services.AndroidSystemBarService>();

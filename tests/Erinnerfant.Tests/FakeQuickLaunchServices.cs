@@ -15,6 +15,10 @@ internal sealed class FakeQuickLaunchAppSettingsService : IQuickLaunchAppSetting
 
     public int SaveCount { get; private set; }
 
+    public bool ShowBadges { get; private set; } = true;
+
+    public void SetShowBadges(bool showBadges) => ShowBadges = showBadges;
+
     /// <summary>Approves <paramref name="packageNames"/> with every one as a favorite, like a choice from before issue #65.</summary>
     public void Save(IReadOnlyList<string> packageNames) => Save(packageNames, packageNames.ToList());
 
@@ -119,4 +123,27 @@ internal sealed class FakeExternalAppPlatform(params string[] installed) : IExte
         Launched.Add(packageName);
         return true;
     }
+}
+
+internal sealed class FakeAppNotificationBadgeService : IAppNotificationBadgeService
+{
+    private IReadOnlyDictionary<string, int> _counts = new Dictionary<string, int>(StringComparer.Ordinal);
+
+    public event EventHandler? BadgesChanged;
+
+    public bool IsSupported { get; set; } = true;
+
+    public bool HasAccess { get; set; }
+
+    public int OpenAccessSettingsCount { get; private set; }
+
+    public IReadOnlyDictionary<string, int> Counts => _counts;
+
+    public void SetCounts(IReadOnlyDictionary<string, int> counts)
+    {
+        _counts = counts;
+        BadgesChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void OpenAccessSettings() => OpenAccessSettingsCount++;
 }

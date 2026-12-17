@@ -18,6 +18,7 @@ public sealed class KioskExternalAppsTests
     private readonly FakeKioskService _kiosk = new();
     private readonly FakeKioskStatusService _status = new();
     private readonly FakeQuickLaunchAppSettingsService _quickLaunch = new();
+    private readonly FakeAppNotificationBadgeService _badges = new();
     private readonly FakeInstalledAppCatalog _catalog = new(WhatsApp, Camera);
     private readonly FakeExternalAppLauncher _launcher = new();
     private readonly FakeExternalAppPolicy _fakePolicy;
@@ -227,7 +228,7 @@ public sealed class KioskExternalAppsTests
     public async Task Settings_ExplainThatAppsAreHiddenWhileTheKioskModeIsActive(KioskLockState state, bool expected)
     {
         _kiosk.LockState = state;
-        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, _catalog, _fakePolicy, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
+        var vm = new QuickLaunchSettingsViewModel(_quickLaunch, _catalog, _fakePolicy, _badges, _session, NullLogger<QuickLaunchSettingsViewModel>.Instance);
 
         await vm.LoadCommand.ExecuteAsync(null);
 
@@ -248,7 +249,7 @@ public sealed class KioskExternalAppsTests
     }
 
     private DashboardAppsViewModel CreateDashboard() =>
-        new(_quickLaunch, _settings, _catalog, _launcher, new FakeAppUsageHistoryService(), _kiosk, _fakePolicy, new FakeNavigation(), _session, new InlineUiDispatcher(), NullLogger<DashboardAppsViewModel>.Instance);
+        new(_quickLaunch, _settings, _catalog, _launcher, new FakeAppUsageHistoryService(), _kiosk, _fakePolicy, new FakeNavigation(), _session, new InlineUiDispatcher(), _badges, NullLogger<DashboardAppsViewModel>.Instance);
 }
 
 internal sealed class FakeKioskStatusService : IKioskStatusService

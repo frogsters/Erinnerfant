@@ -15,7 +15,7 @@
     <!--
         Quick-launch app tile of the start page and the app drawer (issue #38), laid out like the contact tiles (issue #41):
         the app icon, or its first letter, directly on the page background with the name beneath on one line in a smaller size (issue #71), cut with an ellipsis
-        at the column width; a tap starts the app. The icon shrinks in the narrow columns of four or five tiles per row
+        at the column width; a tap starts the app. A red badge at the icon shows the number of new notifications (issue #65). The icon shrinks in the narrow columns of four or five tiles per row
         (see ContactTileMetrics).
     -->
     <ContentView.Content>
@@ -38,6 +38,33 @@
                 <Label Style="{StaticResource DashboardInitialsLabel}"
                        Text="{Binding Initial}"
                        IsVisible="{Binding ShowsInitial}" />
+                <!--
+                    Number of new notifications of the app (issue #65) at the top right corner of the icon, "9+" from ten on.
+                    Screen readers hear it with the name of the tile, so the badge itself is left out of the accessible tree.
+                -->
+                <Border IsVisible="{Binding HasBadge}"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start"
+                        TranslationX="6"
+                        TranslationY="-6"
+                        HeightRequest="24"
+                        MinimumWidthRequest="24"
+                        Padding="6,0"
+                        StrokeThickness="2"
+                        StrokeShape="RoundRectangle 12"
+                        Stroke="{DynamicResource OnEmergency}"
+                        BackgroundColor="{DynamicResource Emergency}"
+                        InputTransparent="True"
+                        AutomationProperties.IsInAccessibleTree="False">
+                    <Label Text="{Binding BadgeText}"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource OnEmergency}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
             </Grid>
             <Label Style="{StaticResource WidgetTileLabel}"
                    HorizontalOptions="Fill"

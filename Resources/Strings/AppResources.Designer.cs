@@ -8623,6 +8623,60 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("QuickLaunchSettingsKioskActiveHint", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigungen an den App-Symbolen.
+        /// </summary>
+        public static string QuickLaunchSettingsBadgesTitle {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsBadgesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anzahl neuer Benachrichtigungen anzeigen.
+        /// </summary>
+        public static string QuickLaunchSettingsBadgesSwitch {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsBadgesSwitch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ein roter Kreis mit Zahl am App-Symbol zeigt, wie viele neue Benachrichtigungen eine App hat, z. B. neue WhatsApp-Nachrichten. Ab 10 steht „9+“. Erinnerfant liest dafür nur, welche App eine Benachrichtigung zeigt, nie ihren Inhalt..
+        /// </summary>
+        public static string QuickLaunchSettingsBadgesHint {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsBadgesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dafür braucht Erinnerfant den Benachrichtigungszugriff. Ohne ihn erscheinen keine Zahlen. Bei einer Testversion, die nicht aus dem Play Store kommt, zuerst in den App-Infos von Erinnerfant über ⋮ „Eingeschränkte Einstellungen zulassen“ wählen..
+        /// </summary>
+        public static string QuickLaunchSettingsBadgesAccessMissing {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsBadgesAccessMissing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigungszugriff erlauben.
+        /// </summary>
+        public static string QuickLaunchSettingsBadgesAccessButton {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsBadgesAccessButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Der Benachrichtigungszugriff ist erlaubt..
+        /// </summary>
+        public static string QuickLaunchSettingsBadgesAccessGranted {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsBadgesAccessGranted", resourceCulture);
+            }
+        }
 
         /// <summary>
         ///   Looks up a localized string similar to Freigegebene Apps und Reihenfolge.
@@ -8837,6 +8891,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string DashboardAppOpenFormat {
             get {
                 return ResourceManager.GetString("DashboardAppOpenFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}, neue Benachrichtigungen: {1}.
+        /// </summary>
+        public static string DashboardAppBadgeAccessibleFormat {
+            get {
+                return ResourceManager.GetString("DashboardAppBadgeAccessibleFormat", resourceCulture);
             }
         }
 

@@ -599,7 +599,7 @@
     </Style>
 
     <!-- Filter chip: one fixed height per text size and no font auto scaling, so the row never wraps or jumps. -->
-    <Style x:Key="DiaryFilterChipButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+    <Style x:Key="FilterChipButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
         <Setter Property="FontSize" Value="{DynamicResource FontSizeSecondary}" />
         <Setter Property="FontAutoScalingEnabled" Value="False" />
         <Setter Property="MinimumHeightRequest" Value="0" />

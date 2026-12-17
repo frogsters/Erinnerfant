@@ -43,7 +43,7 @@
                                            BindableLayout.ItemsSource="{Binding Timeline.FilterChips}">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:DiaryFilterChipViewModel">
-                                <Button Style="{StaticResource DiaryFilterChipButton}"
+                                <Button Style="{StaticResource FilterChipButton}"
                                         Text="{Binding Label}"
                                         Command="{Binding SelectCommand}">
                                     <Button.Triggers>

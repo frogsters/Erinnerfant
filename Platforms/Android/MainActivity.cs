@@ -67,6 +67,9 @@ public class MainActivity : MauiAppCompatActivity
         GetService<IThemeService>()?.Refresh();
         GetService<IKioskService>()?.OnAppResumed();
         GetService<IKioskStatusService>()?.Start();
+
+        // The start page clock may have stood still while the device slept (issue #108).
+        GetService<Platforms.Android.Services.Clock.AndroidSystemClockMonitor>()?.NotifyAppResumed();
     }
 
     /// <inheritdoc />

@@ -9,6 +9,7 @@ using Erinnerfant.Services.Apps;
 using Erinnerfant.Services.Calendar;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
+using Erinnerfant.Services.Clock;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Dashboard;
 using Erinnerfant.Services.DataPool;
@@ -373,6 +374,12 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDialogService, ShellDialogService>();
         builder.Services.AddSingleton<IUiDispatcher, MainThreadUiDispatcher>();
         builder.Services.AddSingleton(TimeProvider.System);
+#if ANDROID
+        builder.Services.AddSingleton<Platforms.Android.Services.Clock.AndroidSystemClockMonitor>();
+        builder.Services.AddSingleton<ISystemClockMonitor>(services => services.GetRequiredService<Platforms.Android.Services.Clock.AndroidSystemClockMonitor>());
+#else
+        builder.Services.AddSingleton<ISystemClockMonitor, UnsupportedSystemClockMonitor>();
+#endif
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
         builder.Services.AddSingleton<IDashboardWidgetSettingsService, PreferencesDashboardWidgetSettingsService>();

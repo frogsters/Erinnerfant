@@ -52,6 +52,7 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
 7. **Elefant-Tamagotchi** (Gamification, standardmäßig an, nur in der normalen Ansicht)
    - Der Erinnerfant lebt im Kopfbereich der Startseite: Himmel mit Wiese oder Wüste, das Wetter rückt neben die Uhrzeit, der Elefant steht rechts
    - Gefüttert wird er in einem gleitenden Fenster von 48 Stunden nur aus Alltag und sozialen Kontakten: Anrufe mit bekannten Kontakten, erkannte Orte & Wege, Tagebuch-Einträge und Spielzeit – nie aus Spielergebnissen; ausgeschlossene Einträge zählen nicht, abgeschaltete Funktionen machen ihn nicht hungrig
+   - Alte offene Aufgaben (#111): Sind mindestens 3 Aufgaben, die auf der Aufgabenseite noch offen sichtbar sind, älter als 48 Stunden (im Demo-Modus älter als das Demo-Fenster), ist der Elefant höchstens traurig, auch wenn Anrufe und Orte erfüllt sind; erledigte, weggewischte und zurückgestellte Aufgaben zählen nicht, 1–2 alte Aufgaben ändern nichts, und alte Aufgaben werden nicht automatisch verworfen
    - Stimmungen: **Glücklich** (ab 65 % Erfüllung oder zwei voll erfüllten Bereichen, tänzelt), **Traurig** (25–64 %, müde), **Sauer** (unter 25 %, komisch grummelig; für Betreuende auf „Höchstens traurig“ begrenzbar)
    - Eingangsanimation und ruhige Stimmungs-Bewegung, bei „Animationen reduzieren“ ohne Bewegung; Antippen öffnet die Futter-Übersicht
    - Einstellungen unter „Darstellung“: Erinnerfant anzeigen, Landschaft (Wiese/Wüste), Stimmung „Sauer“

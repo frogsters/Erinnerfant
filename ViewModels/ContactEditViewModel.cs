@@ -13,7 +13,7 @@ namespace Erinnerfant.ViewModels;
 /// Admin-tier view model assigning one contact to a social group and rating its importance with an
 /// icon; contacts no longer in the address book can be deleted for good here.
 /// </summary>
-public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributable
+public partial class ContactEditViewModel : AdminViewModelBase
 {
     private const string ContactIdParameter = "contactId";
 
@@ -73,11 +73,8 @@ public partial class ContactEditViewModel : AdminViewModelBase, IQueryAttributab
     public static IDictionary<string, object> CreateParameters(Guid contactId) =>
         new Dictionary<string, object> { [ContactIdParameter] = contactId };
 
-    /// <inheritdoc />
-    public void ApplyQueryAttributes(IDictionary<string, object> query)
-    {
-        _contactId = query.TryGetValue(ContactIdParameter, out var value) && value is Guid id ? id : null;
-    }
+    /// <summary>Sets the contact to edit; called with the navigation parameters.</summary>
+    public void Initialize(Guid? contactId) => _contactId = contactId;
 
     /// <summary>Loads the contact; returns to the list if it no longer exists.</summary>
     [RelayCommand]

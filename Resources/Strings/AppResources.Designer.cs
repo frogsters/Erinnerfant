@@ -1298,7 +1298,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Der PIN stimmt nicht. Noch {0} Versuche..
+        ///   Looks up a localized string similar to Der PIN stimmt nicht. Noch {0} Versuche, danach ist die Eingabe {1} Sekunden gesperrt..
         /// </summary>
         public static string PinErrorWrong {
             get {
@@ -1307,7 +1307,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Der PIN stimmt nicht. Noch ein Versuch..
+        ///   Looks up a localized string similar to Der PIN stimmt nicht. Noch ein Versuch, danach ist die Eingabe {0} Sekunden gesperrt..
         /// </summary>
         public static string PinErrorWrongOneLeft {
             get {
@@ -1316,7 +1316,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Zu viele falsche Versuche. Bitte in {0} Sekunden noch einmal versuchen..
+        ///   Looks up a localized string similar to Zu viele falsche Versuche. Die Eingabe ist noch {0} Sekunden gesperrt..
         /// </summary>
         public static string PinErrorLockedOut {
             get {

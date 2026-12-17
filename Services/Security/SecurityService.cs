@@ -9,10 +9,10 @@ namespace Erinnerfant.Services.Security;
 public sealed class SecurityService : ISecurityService
 {
     /// <summary>Wrong attempts allowed per PIN before checks are refused for <see cref="LockoutDuration"/>.</summary>
-    public const int MaxFailedAttempts = 5;
+    public const int MaxFailedAttempts = PinPolicy.MaxFailedAttempts;
 
     /// <summary>Time for which PIN checks are refused after <see cref="MaxFailedAttempts"/> wrong attempts.</summary>
-    public static readonly TimeSpan LockoutDuration = TimeSpan.FromSeconds(30);
+    public static readonly TimeSpan LockoutDuration = PinPolicy.LockoutDuration;
 
     private const string BiometricUnlockKey = "security.user.biometricUnlock";
     private const string EnabledValue = "true";
@@ -128,6 +128,14 @@ public sealed class SecurityService : ISecurityService
         {
             _gate.Release();
         }
+    }
+
+    /// <inheritdoc />
+    public async Task<TimeSpan> GetLockoutRemainingAsync(PinKind kind)
+    {
+        var lockedUntil = await GetLockedUntilAsync(kind).ConfigureAwait(false);
+        var remaining = lockedUntil - UtcNow;
+        return remaining > TimeSpan.Zero ? remaining.Value : TimeSpan.Zero;
     }
 
     /// <inheritdoc />

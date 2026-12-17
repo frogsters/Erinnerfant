@@ -23,6 +23,9 @@ public interface ISecurityService
     /// <summary>Checks <paramref name="pin"/> against the stored PIN of the given kind only.</summary>
     Task<PinVerificationResult> VerifyPinAsync(PinKind kind, string pin);
 
+    /// <summary>Gets how long checks of the given PIN are still refused after too many wrong attempts; zero if not locked.</summary>
+    Task<TimeSpan> GetLockoutRemainingAsync(PinKind kind);
+
     /// <summary>Gets a value indicating whether the user tier may be unlocked with biometrics.</summary>
     Task<bool> IsBiometricUnlockEnabledAsync();
 

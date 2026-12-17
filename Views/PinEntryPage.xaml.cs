@@ -5,7 +5,7 @@ namespace Erinnerfant.Views;
 /// <summary>
 /// Large four-digit PIN keypad for unlocking a tier or setting up a PIN.
 /// </summary>
-public partial class PinEntryPage : ContentPage
+public partial class PinEntryPage : ContentPage, IQueryAttributable
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PinEntryPage"/> class.
@@ -20,10 +20,20 @@ public partial class PinEntryPage : ContentPage
     public PinEntryViewModel ViewModel => (PinEntryViewModel)BindingContext;
 
     /// <inheritdoc />
+    public void ApplyQueryAttributes(IDictionary<string, object> query) => ViewModel.ApplyQuery(query);
+
+    /// <inheritdoc />
     protected override async void OnAppearing()
     {
         base.OnAppearing();
         await ViewModel.LoadCommand.ExecuteAsync(null);
+    }
+
+    /// <inheritdoc />
+    protected override void OnDisappearing()
+    {
+        ViewModel.Deactivate();
+        base.OnDisappearing();
     }
 
     /// <inheritdoc />

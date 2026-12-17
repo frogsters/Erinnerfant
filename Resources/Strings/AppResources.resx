@@ -456,13 +456,13 @@
     <value>Bitte deinen PIN eingeben.</value>
   </data>
   <data name="PinErrorWrong" xml:space="preserve">
-    <value>Der PIN stimmt nicht. Noch {0} Versuche.</value>
+    <value>Der PIN stimmt nicht. Noch {0} Versuche, danach ist die Eingabe {1} Sekunden gesperrt.</value>
   </data>
   <data name="PinErrorWrongOneLeft" xml:space="preserve">
-    <value>Der PIN stimmt nicht. Noch ein Versuch.</value>
+    <value>Der PIN stimmt nicht. Noch ein Versuch, danach ist die Eingabe {0} Sekunden gesperrt.</value>
   </data>
   <data name="PinErrorLockedOut" xml:space="preserve">
-    <value>Zu viele falsche Versuche. Bitte in {0} Sekunden noch einmal versuchen.</value>
+    <value>Zu viele falsche Versuche. Die Eingabe ist noch {0} Sekunden gesperrt.</value>
   </data>
   <data name="PinErrorMismatch" xml:space="preserve">
     <value>Die beiden Eingaben waren verschieden. Bitte noch einmal von vorne.</value>

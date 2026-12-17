@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -12,22 +13,35 @@ namespace Erinnerfant.ViewModels;
 /// </summary>
 /// <remarks>
 /// The biometric option is offered only in <see cref="PinEntryMode.UnlockUser"/>; the admin tier is
-/// unlocked exclusively with the admin PIN.
+/// unlocked exclusively with the admin PIN. Digits typed while a PIN is checked are kept for the next
+/// entry instead of being dropped, and a lockout after too many wrong PINs is shown as a live countdown
+/// with the keypad disabled (issue #109).
 /// </remarks>
-public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
+public partial class PinEntryViewModel : ViewModelBase
 {
+    /// <summary>Minimum time the four filled dots stay visible after the last digit, so the entry is seen as complete.</summary>
+    public static readonly TimeSpan CompletedEntryDisplayTime = TimeSpan.FromMilliseconds(250);
+
     private const string ModeParameter = "mode";
     private const string ReturnRouteParameter = "returnRoute";
+    private static readonly TimeSpan CountdownInterval = TimeSpan.FromSeconds(1);
 
     private readonly IAdminSessionService _adminSession;
     private readonly ISecurityService _security;
     private readonly IUserLockService _userLock;
     private readonly INavigationService _navigation;
+    private readonly IUiDispatcher _dispatcher;
+    private readonly TimeProvider _timeProvider;
     private PinEntryMode _mode = PinEntryMode.UnlockAdmin;
     private string _returnRoute = Routes.Settings;
     private string _entered = string.Empty;
     private string? _firstEntry;
     private bool _biometricsOffered;
+    private bool _isLoading;
+    private bool _isSubmitting;
+    private bool _showsCompletedEntry;
+    private DateTimeOffset _lockedUntil;
+    private ITimer? _countdownTimer;
 
     [ObservableProperty]
     private string title = string.Empty;
@@ -44,6 +58,14 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
     [ObservableProperty]
     private bool canCancel = true;
 
+    [ObservableProperty]
+    private bool isCaregiverEntry = true;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsKeypadEnabled))]
+    [NotifyCanExecuteChangedFor(nameof(EnterDigitCommand), nameof(BackspaceCommand), nameof(ClearCommand))]
+    private bool isLockedOut;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="PinEntryViewModel"/> class.
     /// </summary>
@@ -52,6 +74,8 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         ISecurityService security,
         IUserLockService userLock,
         INavigationService navigation,
+        IUiDispatcher dispatcher,
+        TimeProvider timeProvider,
         ILogger<PinEntryViewModel> logger)
         : base(logger)
     {
@@ -59,12 +83,17 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         _security = security;
         _userLock = userLock;
         _navigation = navigation;
+        _dispatcher = dispatcher;
+        _timeProvider = timeProvider;
         Dots = Enumerable.Range(0, PinPolicy.Length).Select(_ => new PinDotViewModel()).ToList();
         Configure(PinEntryMode.UnlockAdmin);
     }
 
     /// <summary>Gets one indicator per PIN digit.</summary>
     public IReadOnlyList<PinDotViewModel> Dots { get; }
+
+    /// <summary>Gets a value indicating whether digits can be typed; not while a lockout runs.</summary>
+    public bool IsKeypadEnabled => !IsLockedOut;
 
     /// <summary>Creates the navigation parameters that open the PIN entry.</summary>
     /// <param name="mode">Purpose of the entry.</param>
@@ -80,8 +109,8 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         return parameters;
     }
 
-    /// <inheritdoc />
-    public void ApplyQueryAttributes(IDictionary<string, object> query)
+    /// <summary>Applies the navigation parameters created by <see cref="CreateParameters"/>.</summary>
+    public void ApplyQuery(IDictionary<string, object> query)
     {
         var mode = query.TryGetValue(ModeParameter, out var value) && value is PinEntryMode m ? m : PinEntryMode.UnlockAdmin;
         var returnRoute = query.TryGetValue(ReturnRouteParameter, out var route) ? route as string : null;
@@ -97,30 +126,57 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         _returnRoute = returnRoute ?? Routes.Settings;
         _firstEntry = null;
         CanCancel = mode != PinEntryMode.UnlockUser;
+        IsCaregiverEntry = mode != PinEntryMode.UnlockUser;
         ResetEntry();
         UpdateTexts();
     }
 
-    /// <summary>Resolves the actual mode and offers biometrics once when unlocking the user tier.</summary>
+    /// <summary>Stops the lockout countdown, e.g. when the page is left.</summary>
+    public void Deactivate()
+    {
+        _countdownTimer?.Dispose();
+        _countdownTimer = null;
+    }
+
+    /// <summary>Resolves the actual mode, shows a running lockout and offers biometrics once when unlocking the user tier.</summary>
     [RelayCommand]
     private async Task LoadAsync()
     {
-        await RunSafeAsync(async () =>
+        _isLoading = true;
+        try
         {
-            if (_mode == PinEntryMode.UnlockAdmin && !await _adminSession.IsAdminPinConfiguredAsync())
+            await RunSafeAsync(async () =>
             {
-                Configure(PinEntryMode.CreateAdminPin, _returnRoute);
-            }
+                if (_mode == PinEntryMode.UnlockAdmin && !await _adminSession.IsAdminPinConfiguredAsync())
+                {
+                    // Keeps digits typed while the page was loading.
+                    var typed = _entered;
+                    Configure(PinEntryMode.CreateAdminPin, _returnRoute);
+                    _entered = typed;
+                    UpdateDots();
+                }
 
-            if ((_mode is PinEntryMode.ChangeAdminPin or PinEntryMode.SetUserPin) && !_adminSession.IsAdminUnlocked)
-            {
-                Logger.LogWarning("PIN change in mode {Mode} refused: admin tier is locked", _mode);
-                await _navigation.GoBackAsync();
-                return;
-            }
+                if ((_mode is PinEntryMode.ChangeAdminPin or PinEntryMode.SetUserPin) && !_adminSession.IsAdminUnlocked)
+                {
+                    Logger.LogWarning("PIN change in mode {Mode} refused: admin tier is locked", _mode);
+                    await _navigation.GoBackAsync();
+                    return;
+                }
 
-            CanUseBiometrics = _mode == PinEntryMode.UnlockUser && await _userLock.IsBiometricUnlockAvailableAsync();
-        });
+                if (VerifiedKind is { } kind && await _security.GetLockoutRemainingAsync(kind) is { } remaining && remaining > TimeSpan.Zero)
+                {
+                    StartLockout(remaining);
+                }
+
+                CanUseBiometrics = _mode == PinEntryMode.UnlockUser && await _userLock.IsBiometricUnlockAvailableAsync();
+            });
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+
+        await SubmitCompletedEntriesAsync();
 
         if (CanUseBiometrics && !_biometricsOffered)
         {
@@ -129,26 +185,29 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         }
     }
 
-    [RelayCommand(AllowConcurrentExecutions = true)]
+    /// <summary>Gets the PIN checked in the current mode, or <c>null</c> when a new PIN is being set.</summary>
+    private PinKind? VerifiedKind => _mode switch
+    {
+        PinEntryMode.UnlockAdmin => PinKind.Admin,
+        PinEntryMode.UnlockUser => PinKind.User,
+        _ => null
+    };
+
+    [RelayCommand(AllowConcurrentExecutions = true, CanExecute = nameof(IsKeypadEnabled))]
     private async Task EnterDigitAsync(string digit)
     {
-        if (IsBusy || _entered.Length >= PinPolicy.Length || digit is not { Length: 1 } || !char.IsAsciiDigit(digit[0]))
+        if (IsLockedOut || _entered.Length >= PinPolicy.Length || digit is not { Length: 1 } || !char.IsAsciiDigit(digit[0]))
         {
             return;
         }
 
+        // While a PIN is checked, the digit is kept for the next entry; it is shown once the check is done.
         _entered += digit;
         UpdateDots();
-
-        if (_entered.Length == PinPolicy.Length)
-        {
-            var pin = _entered;
-            ResetEntry();
-            await RunSafeAsync(() => SubmitAsync(pin));
-        }
+        await SubmitCompletedEntriesAsync();
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsKeypadEnabled))]
     private void Backspace()
     {
         if (_entered.Length > 0)
@@ -158,7 +217,7 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         }
     }
 
-    [RelayCommand]
+    [RelayCommand(CanExecute = nameof(IsKeypadEnabled))]
     private void Clear() => ResetEntry();
 
     [RelayCommand]
@@ -183,36 +242,77 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
     [RelayCommand]
     private Task CancelAsync() => CanCancel ? _navigation.GoBackAsync() : Task.CompletedTask;
 
-    private async Task SubmitAsync(string pin)
+    /// <summary>
+    /// Submits every complete entry one after the other. Only one check runs at a time; digits typed meanwhile
+    /// collect in <see cref="_entered"/> and are submitted next if they form a whole PIN.
+    /// </summary>
+    private async Task SubmitCompletedEntriesAsync()
+    {
+        if (_isSubmitting || _isLoading)
+        {
+            return;
+        }
+
+        _isSubmitting = true;
+        try
+        {
+            while (_entered.Length == PinPolicy.Length && !IsLockedOut)
+            {
+                var pin = _entered;
+                _entered = string.Empty;
+                _showsCompletedEntry = true;
+                UpdateDots();
+
+                var displayTime = Task.Delay(CompletedEntryDisplayTime, _timeProvider);
+                var finished = false;
+                await RunSafeAsync(async () => finished = await SubmitAsync(pin));
+                if (finished)
+                {
+                    // The page is being left; the filled dots stay until then.
+                    return;
+                }
+
+                await displayTime;
+                _showsCompletedEntry = false;
+                UpdateDots();
+            }
+        }
+        finally
+        {
+            _isSubmitting = false;
+        }
+    }
+
+    /// <returns><c>true</c> if the entry is done and the page is being replaced or left.</returns>
+    private async Task<bool> SubmitAsync(string pin)
     {
         switch (_mode)
         {
             case PinEntryMode.UnlockAdmin:
-                if (ShowVerificationError(await _adminSession.UnlockAsync(pin)))
+                if (ShowVerificationResult(await _adminSession.UnlockAsync(pin)))
                 {
                     await _navigation.GoToAsync(_returnRoute);
+                    return true;
                 }
 
-                break;
+                return false;
 
             case PinEntryMode.UnlockUser:
                 // On success the lock screen is replaced by the app; nothing else to do here.
-                ShowVerificationError(await _userLock.UnlockWithPinAsync(pin));
-                break;
+                return ShowVerificationResult(await _userLock.UnlockWithPinAsync(pin));
 
             default:
-                await SubmitNewPinAsync(pin);
-                break;
+                return await SubmitNewPinAsync(pin);
         }
     }
 
-    private async Task SubmitNewPinAsync(string pin)
+    private async Task<bool> SubmitNewPinAsync(string pin)
     {
         if (_firstEntry is null)
         {
             _firstEntry = pin;
             UpdateTexts();
-            return;
+            return false;
         }
 
         var matches = _firstEntry == pin;
@@ -221,7 +321,7 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         if (!matches)
         {
             ErrorMessage = AppResources.PinErrorMismatch;
-            return;
+            return false;
         }
 
         var result = _mode switch
@@ -235,33 +335,89 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         {
             case PinChangeResult.Saved when _mode == PinEntryMode.CreateAdminPin:
                 await _navigation.GoToAsync(_returnRoute);
-                break;
+                return true;
             case PinChangeResult.Saved:
                 await _navigation.GoBackAsync();
-                break;
+                return true;
             case PinChangeResult.SameAsOtherPin:
                 ErrorMessage = AppResources.PinErrorSameAsOther;
+                return false;
+            default:
+                ErrorMessage = AppResources.ErrorGeneric;
+                return false;
+        }
+    }
+
+    /// <returns><c>true</c> if the PIN matched; otherwise shows the reason and returns <c>false</c>.</returns>
+    private bool ShowVerificationResult(PinVerificationResult result)
+    {
+        var lockoutSeconds = ToWholeSeconds(PinPolicy.LockoutDuration);
+        switch (result.Status)
+        {
+            case PinVerificationStatus.Success:
+                ErrorMessage = null;
+                return true;
+            case PinVerificationStatus.WrongPin when result.RemainingAttempts == 1:
+                ErrorMessage = string.Format(AppResources.PinErrorWrongOneLeft, lockoutSeconds);
+                break;
+            case PinVerificationStatus.WrongPin:
+                ErrorMessage = string.Format(AppResources.PinErrorWrong, result.RemainingAttempts, lockoutSeconds);
+                break;
+            case PinVerificationStatus.LockedOut:
+                StartLockout(result.RetryAfter);
+                break;
+            case PinVerificationStatus.NotConfigured:
+                ErrorMessage = AppResources.PinErrorNotConfigured;
                 break;
             default:
                 ErrorMessage = AppResources.ErrorGeneric;
                 break;
         }
+
+        return false;
     }
 
-    /// <returns><c>true</c> if the PIN matched; otherwise shows the reason and returns <c>false</c>.</returns>
-    private bool ShowVerificationError(PinVerificationResult result)
+    /// <summary>Disables the keypad, drops typed digits and counts down the remaining lockout every second.</summary>
+    private void StartLockout(TimeSpan retryAfter)
     {
-        ErrorMessage = result.Status switch
-        {
-            PinVerificationStatus.Success => null,
-            PinVerificationStatus.WrongPin when result.RemainingAttempts == 1 => AppResources.PinErrorWrongOneLeft,
-            PinVerificationStatus.WrongPin => string.Format(AppResources.PinErrorWrong, result.RemainingAttempts),
-            PinVerificationStatus.LockedOut => string.Format(AppResources.PinErrorLockedOut, Math.Max(1, (int)Math.Ceiling(result.RetryAfter.TotalSeconds))),
-            PinVerificationStatus.NotConfigured => AppResources.PinErrorNotConfigured,
-            _ => AppResources.ErrorGeneric
-        };
-        return result.Succeeded;
+        _lockedUntil = _timeProvider.GetUtcNow() + retryAfter;
+        _entered = string.Empty;
+        IsLockedOut = true;
+        UpdateDots();
+        UpdateLockoutMessage();
+
+        _countdownTimer?.Dispose();
+        _countdownTimer = _timeProvider.CreateTimer(_ => _dispatcher.Post(OnCountdownTick), null, CountdownInterval, Timeout.InfiniteTimeSpan);
+        Logger.LogInformation("PIN entry locked for {RetryAfter}", retryAfter);
     }
+
+    private void OnCountdownTick()
+    {
+        if (!IsLockedOut)
+        {
+            return;
+        }
+
+        if (_lockedUntil > _timeProvider.GetUtcNow())
+        {
+            UpdateLockoutMessage();
+            _countdownTimer?.Change(CountdownInterval, Timeout.InfiniteTimeSpan);
+            return;
+        }
+
+        Deactivate();
+        IsLockedOut = false;
+        ErrorMessage = null;
+        UpdateDots();
+    }
+
+    private void UpdateLockoutMessage()
+    {
+        var remaining = _lockedUntil - _timeProvider.GetUtcNow();
+        ErrorMessage = string.Format(AppResources.PinErrorLockedOut, Math.Max(1, ToWholeSeconds(remaining)));
+    }
+
+    private static int ToWholeSeconds(TimeSpan duration) => (int)Math.Ceiling(duration.TotalSeconds);
 
     private void UpdateTexts()
     {
@@ -282,13 +438,15 @@ public partial class PinEntryViewModel : ViewModelBase, IQueryAttributable
         UpdateDots();
     }
 
+    /// <summary>Shows all dots filled while an entry is checked, otherwise one per typed digit.</summary>
     private void UpdateDots()
     {
+        var filled = _showsCompletedEntry ? PinPolicy.Length : _entered.Length;
         for (var i = 0; i < Dots.Count; i++)
         {
-            Dots[i].IsFilled = i < _entered.Length;
+            Dots[i].IsFilled = i < filled;
         }
 
-        ProgressDescription = string.Format(AppResources.PinProgressFormat, _entered.Length, PinPolicy.Length);
+        ProgressDescription = string.Format(AppResources.PinProgressFormat, filled, PinPolicy.Length);
     }
 }

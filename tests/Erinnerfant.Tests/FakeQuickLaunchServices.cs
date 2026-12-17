@@ -46,12 +46,20 @@ internal sealed class FakeInstalledAppCatalog(params InstalledAppInfo[] apps) : 
 
     public Exception? Failure { get; set; }
 
+    /// <summary>When set, reading the apps waits until this task completes, so a test can look at the loading state.</summary>
+    public Task? Gate { get; set; }
+
     public void Remove(string packageName) => _apps.RemoveAll(a => a.PackageName == packageName);
 
-    public Task<IReadOnlyList<InstalledAppInfo>> GetLaunchableAppsAsync(
+    public async Task<IReadOnlyList<InstalledAppInfo>> GetLaunchableAppsAsync(
         IReadOnlyCollection<string>? packageNames = null,
         CancellationToken cancellationToken = default)
     {
+        if (Gate is not null)
+        {
+            await Gate;
+        }
+
         if (Failure is not null)
         {
             throw Failure;
@@ -61,7 +69,7 @@ internal sealed class FakeInstalledAppCatalog(params InstalledAppInfo[] apps) : 
             .Where(a => packageNames is null || packageNames.Contains(a.PackageName))
             .OrderBy(a => a.DisplayName, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
-        return Task.FromResult(result);
+        return result;
     }
 }
 

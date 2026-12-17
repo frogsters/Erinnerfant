@@ -1,3 +1,4 @@
+using Erinnerfant.Resources.Strings;
 using System.Xml.Linq;
 using Erinnerfant.Models;
 using Erinnerfant.Services;
@@ -758,6 +759,66 @@ public sealed class QuickLaunchTests
     }
 
     [Fact]
+    public async Task Settings_WhileTheAppsAreRead_ShowTheLoadingStateAndHideTheEmptyHints()
+    {
+        var gate = new TaskCompletionSource();
+        _catalog.Gate = gate.Task;
+        var vm = CreateSettings();
+        var loadingChanges = new List<bool>();
+        vm.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(vm.IsLoading))
+            {
+                loadingChanges.Add(vm.IsLoading);
+            }
+        };
+
+        var load = vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.False(load.IsCompleted);
+        Assert.True(vm.IsLoading);
+        Assert.True(vm.HasNoSelection);
+        Assert.False(vm.ShowsNoSelection);
+        Assert.False(vm.ShowsApps);
+
+        gate.SetResult();
+        await load;
+
+        Assert.False(vm.IsLoading);
+        Assert.Equal([true, false], loadingChanges);
+        Assert.Equal(5, vm.Options.Count);
+        Assert.True(vm.ShowsApps);
+        Assert.True(vm.ShowsNoSelection);
+    }
+
+    [Fact]
+    public async Task Settings_WhenReadingTheAppsFails_EndTheLoadingStateAndShowTheError()
+    {
+        _catalog.Failure = new InvalidOperationException("catalog unavailable");
+        var vm = CreateSettings();
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.False(vm.IsLoading);
+        Assert.True(vm.HasError);
+    }
+
+    [Fact]
+    public async Task Settings_AfterLoading_ShowTheInstalledAppsCardOnlyWithEntries()
+    {
+        var vm = CreateSettings();
+        Assert.False(vm.HasApps);
+
+        await vm.LoadCommand.ExecuteAsync(null);
+        Assert.True(vm.ShowsApps);
+
+        vm.SearchText = "no such app";
+        Assert.False(vm.HasApps);
+        Assert.False(vm.ShowsApps);
+        Assert.True(vm.ShowsNoMatches);
+    }
+
+    [Fact]
     public async Task Settings_WhileLocked_NeitherLoadNorSave()
     {
         _session.IsAdminUnlocked = false;
@@ -925,18 +986,56 @@ public sealed class QuickLaunchTests
     }
 
     [Fact]
-    public void SettingsPage_UsesTheFixedSettingsSizesAndLargeMoveButtons()
+    public void SettingsPage_UsesTheFixedSettingsSizesAndCompactActionButtons()
     {
         var page = Load("Views", "QuickLaunchSettingsPage.xaml");
 
         Assert.Contains(page.Descendants(), e => e.Name.LocalName == "SettingsSizes");
-        var moves = page.Descendants().Where(e => e.Name.LocalName == "Button"
-            && ((string?)e.Attribute("Command") is "{Binding MoveUpCommand}" or "{Binding MoveDownCommand}")).ToList();
-        Assert.Equal(2, moves.Count);
-        Assert.All(moves, b => Assert.Equal("{StaticResource WidgetOverlayTouchSize}", (string?)b.Attribute("MinimumHeightRequest")));
+        var actions = page.Descendants().Where(e => e.Name.LocalName == "Button"
+            && ((string?)e.Attribute("Command") is "{Binding MoveUpCommand}" or "{Binding MoveDownCommand}" or "{Binding RemoveCommand}")).ToList();
+        Assert.Equal(3, actions.Count);
+        Assert.All(actions, b => Assert.Equal("{StaticResource CompactIconButton}", (string?)b.Attribute("Style")));
+
+        // The compact style drops the frame but keeps the 48 dp touch target (issue #118).
+        var styles = Load("Styles", "Styles.xaml");
+        var compact = Assert.Single(styles.Elements(), e => (string?)e.Attribute(X + "Key") == "CompactIconButton");
+        Assert.Equal("0", (string?)compact.Elements().Single(s => (string?)s.Attribute("Property") == "BorderWidth").Attribute("Value"));
+        Assert.Equal("{StaticResource WidgetOverlayTouchSize}", (string?)compact.Elements().Single(s => (string?)s.Attribute("Property") == "MinimumHeightRequest").Attribute("Value"));
+
         var favorite = Assert.Single(page.Descendants(), e => e.Name.LocalName == "Switch" && (string?)e.Attribute("IsToggled") == "{Binding IsFavorite, Mode=TwoWay}");
         Assert.Equal("{Binding FavoriteDescription}", (string?)favorite.Attribute("SemanticProperties.Description"));
         Assert.Contains(favorite.Parent!.Elements(), e => (string?)e.Attribute("Text") == "{x:Static strings:AppResources.QuickLaunchSettingsFavoriteToggle}");
+    }
+
+    [Fact]
+    public void SettingsPage_PutsEachApprovedAppInItsOwnCard()
+    {
+        var page = Load("Views", "QuickLaunchSettingsPage.xaml");
+        var selected = Named(page, "SelectedApps");
+        var template = Assert.Single(selected.Descendants(), e => e.Name.LocalName == "DataTemplate");
+
+        var card = Assert.Single(template.Elements());
+        Assert.Equal("Border", card.Name.LocalName);
+        Assert.Equal("{StaticResource ListItemBorder}", (string?)card.Attribute("Style"));
+        Assert.Contains(card.Descendants(), e => (string?)e.Attribute("IsToggled") == "{Binding IsFavorite, Mode=TwoWay}");
+        Assert.Contains(card.Descendants(), e => (string?)e.Attribute("Command") == "{Binding RemoveCommand}");
+    }
+
+    [Fact]
+    public void SettingsPage_ShowsASpinnerWithTextWhileTheAppsLoad()
+    {
+        var page = Load("Views", "QuickLaunchSettingsPage.xaml");
+        var loading = Named(page, "SelectedLoading");
+
+        Assert.Equal("{Binding IsLoading}", (string?)loading.Attribute("IsVisible"));
+        var spinner = Assert.Single(loading.Elements(), e => e.Name.LocalName == "ActivityIndicator");
+        Assert.Equal("{Binding IsLoading}", (string?)spinner.Attribute("IsRunning"));
+        Assert.Contains(loading.Elements(), e => (string?)e.Attribute("Text") == "{x:Static strings:AppResources.QuickLaunchSettingsLoading}");
+        Assert.Equal("Apps werden geladen…", AppResources.QuickLaunchSettingsLoading);
+
+        // The empty hints and the installed apps card stay hidden while loading.
+        Assert.Contains(page.Descendants(), e => (string?)e.Attribute("IsVisible") == "{Binding ShowsNoSelection}");
+        Assert.Equal("{Binding ShowsApps}", (string?)Named(page, "AppOptionsCard").Attribute("IsVisible"));
     }
 
     [Fact]

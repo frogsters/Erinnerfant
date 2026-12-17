@@ -50,6 +50,11 @@
 		<intent>
 			<action android:name="android.speech.RecognitionService" />
 		</intent>
+		<!-- Call list of the phone app, opened from the missed-call hint of the start page (issue #116). -->
+		<intent>
+			<action android:name="android.intent.action.VIEW" />
+			<data android:mimeType="vnd.android.cursor.dir/calls" />
+		</intent>
 		<!-- Browser and Custom Tabs for the privacy policy link (issue #102). -->
 		<intent>
 			<action android:name="android.intent.action.VIEW" />

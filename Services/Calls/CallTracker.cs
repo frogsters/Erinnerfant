@@ -19,6 +19,8 @@ namespace Erinnerfant.Services.Calls;
 /// <item>The screening service and the in-app dialer may both report the same outgoing call; reports with the same number
 /// are merged into one session, so a call is never recorded twice.</item>
 /// <item>A call nobody identified (no screening role, not dialed in the app) is dropped.</item>
+/// <item>Every missed call, identified or not, and every outgoing call also go to the missed-call hint of the start page
+/// (<see cref="IMissedCallNoticeService"/>, issue #116), which needs no number.</item>
 /// </list>
 /// The finished call is added to the history and <see cref="ICallLogService.CheckForNewCallAsync"/> runs at once.
 /// </remarks>
@@ -41,6 +43,7 @@ public sealed class CallTracker : ICallTracker
     private readonly ICallLogService _callLog;
     private readonly IContactRepository _contacts;
     private readonly IFeatureFlagService _features;
+    private readonly IMissedCallNoticeService _missedCalls;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CallTracker> _logger;
 
@@ -52,6 +55,7 @@ public sealed class CallTracker : ICallTracker
         ICallLogService callLog,
         IContactRepository contacts,
         IFeatureFlagService features,
+        IMissedCallNoticeService missedCalls,
         TimeProvider timeProvider,
         ILogger<CallTracker> logger)
     {
@@ -59,6 +63,7 @@ public sealed class CallTracker : ICallTracker
         _callLog = callLog;
         _contacts = contacts;
         _features = features;
+        _missedCalls = missedCalls;
         _timeProvider = timeProvider;
         _logger = logger;
     }
@@ -189,6 +194,7 @@ public sealed class CallTracker : ICallTracker
         if (session.RingingAtUtc is null)
         {
             session.Direction = CallDirection.Outgoing;
+            _missedCalls.RecordOutgoingCall();
         }
 
         _store.SaveSession(session);
@@ -206,6 +212,11 @@ public sealed class CallTracker : ICallTracker
         }
 
         _store.SaveSession(null);
+        if (session is { RingingAtUtc: { } rangAt, OffHookAtUtc: null })
+        {
+            _missedCalls.RecordMissedCall(rangAt);
+        }
+
         if (session.PhoneNumber is null)
         {
             _logger.LogDebug("A call nobody identified ended; it is not recorded");

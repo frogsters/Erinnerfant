@@ -1,4 +1,5 @@
 using Erinnerfant.Models;
+using Erinnerfant.Services.Apps;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
@@ -17,6 +18,8 @@ public sealed class CallTrackerTests : IAsyncLifetime
     private readonly FakeCallDetectionAccess _access = new();
     private readonly FakeCallNotificationService _notifications = new();
     private readonly FeatureFlagService _features;
+    private readonly FakeMissedCallNoticeStore _missedCallStore = new();
+    private readonly MissedCallNoticeService _missedCalls;
     private readonly CallTracker _tracker;
 
     public CallTrackerTests()
@@ -27,7 +30,8 @@ public sealed class CallTrackerTests : IAsyncLifetime
             history, _notifications, _db.Calls, _db.Database, _db.People, _features,
             new ContactCallTracker(_db.Contacts, _db.Calls, history, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance),
             _time, NullLogger<CallLogService>.Instance);
-        _tracker = new CallTracker(_store, callLog, _db.Contacts, _features, _time, NullLogger<CallTracker>.Instance);
+        _missedCalls = new MissedCallNoticeService(_missedCallStore, new UnsupportedActiveNotificationSource(), _time, NullLogger<MissedCallNoticeService>.Instance);
+        _tracker = new CallTracker(_store, callLog, _db.Contacts, _features, _missedCalls, _time, NullLogger<CallTracker>.Instance);
     }
 
     public Task InitializeAsync() => _features.InitializeAsync();
@@ -208,6 +212,34 @@ public sealed class CallTrackerTests : IAsyncLifetime
         await _tracker.OnCallStateChangedAsync(CallState.Idle);
 
         Assert.Equal("06641234567", Assert.Single(_store.History).PhoneNumber);
+    }
+
+    [Fact]
+    public async Task MissedCall_OpensTheMissedCallHint_EvenWhenNobodyIdentifiedIt()
+    {
+        await _tracker.OnCallStateChangedAsync(CallState.Ringing);
+        await _tracker.OnCallStateChangedAsync(CallState.Idle);
+        await _tracker.OnCallScreenedAsync("+43 664 1234567", CallDirection.Incoming);
+        await _tracker.OnCallStateChangedAsync(CallState.Ringing);
+        await _tracker.OnCallStateChangedAsync(CallState.Idle);
+
+        Assert.Equal(2, _missedCalls.Count);
+    }
+
+    [Fact]
+    public async Task AnsweredCall_LeavesTheHint_AndAnOutgoingCallClearsIt()
+    {
+        await _tracker.OnCallStateChangedAsync(CallState.Ringing);
+        await _tracker.OnCallStateChangedAsync(CallState.Idle);
+        await _tracker.OnCallStateChangedAsync(CallState.Ringing);
+        await _tracker.OnCallStateChangedAsync(CallState.OffHook);
+        await _tracker.OnCallStateChangedAsync(CallState.Idle);
+        Assert.Equal(1, _missedCalls.Count);
+
+        await _tracker.OnCallStateChangedAsync(CallState.OffHook);
+        await _tracker.OnCallStateChangedAsync(CallState.Idle);
+
+        Assert.Equal(0, _missedCalls.Count);
     }
 
     [Fact]

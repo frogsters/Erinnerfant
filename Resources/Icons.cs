@@ -122,6 +122,9 @@ public static class Icons
     /// <summary>Arrow into a handset, used for incoming calls.</summary>
     public const string CallIncoming = "\ue0b5";
 
+    /// <summary>Phone with a bent arrow, for missed calls (issue #116).</summary>
+    public const string PhoneMissed = "\ue61c";
+
     /// <summary>Arrow out of a handset, used for outgoing calls.</summary>
     public const string CallOutgoing = "\ue0b2";
 

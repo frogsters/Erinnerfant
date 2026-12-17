@@ -8643,7 +8643,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ein roter Kreis mit Zahl am App-Symbol zeigt, wie viele neue Benachrichtigungen eine App hat, z. B. neue WhatsApp-Nachrichten. Ab 10 steht „9+“. Erinnerfant liest dafür nur, welche App eine Benachrichtigung zeigt, nie ihren Inhalt..
+        ///   Looks up a localized string similar to Ein roter Kreis mit Zahl am App-Symbol zeigt, wie viele neue Benachrichtigungen eine App hat, z. B. neue WhatsApp-Nachrichten. Ab 10 steht „9+“. Erinnerfant liest dafür nur, welche App eine Benachrichtigung zeigt, nie ihren Inhalt. Auch der Hinweis auf verpasste Anrufe auf der Startseite nutzt diesen Zugriff..
         /// </summary>
         public static string QuickLaunchSettingsBadgesHint {
             get {
@@ -12041,6 +12041,42 @@ namespace Erinnerfant.Resources.Strings {
         public static string DashboardTaskBarHint {
             get {
                 return ResourceManager.GetString("DashboardTaskBarHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sie haben einen verpassten Anruf.
+        /// </summary>
+        public static string DashboardMissedCallsOne {
+            get {
+                return ResourceManager.GetString("DashboardMissedCallsOne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sie haben {0} verpasste Anrufe.
+        /// </summary>
+        public static string DashboardMissedCallsFormat {
+            get {
+                return ResourceManager.GetString("DashboardMissedCallsFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen zeigt die Anrufliste.
+        /// </summary>
+        public static string DashboardMissedCallsAction {
+            get {
+                return ResourceManager.GetString("DashboardMissedCallsAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen öffnet die Anrufliste des Telefons.
+        /// </summary>
+        public static string DashboardMissedCallsHint {
+            get {
+                return ResourceManager.GetString("DashboardMissedCallsHint", resourceCulture);
             }
         }
         

@@ -131,6 +131,8 @@ public static class MauiProgram
 #endif
         builder.Services.AddSingleton<ICallTrackingStore, Services.Calls.Maui.PreferencesCallTrackingStore>();
         builder.Services.AddSingleton<ICallHistory, CallHistory>();
+        builder.Services.AddSingleton<IMissedCallNoticeStore, Services.Calls.Maui.PreferencesMissedCallNoticeStore>();
+        builder.Services.AddSingleton<IMissedCallNoticeService, MissedCallNoticeService>();
         builder.Services.AddSingleton<ICallTracker, CallTracker>();
         builder.Services.AddSingleton<IPlaceRepository, PlaceRepository>();
         builder.Services.AddSingleton<ILocationHistoryRepository, LocationHistoryRepository>();
@@ -458,6 +460,7 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardHeaderViewModel>();
         builder.Services.AddTransient<DashboardAppearanceViewModel>();
         builder.Services.AddTransient<DashboardTaskBarViewModel>();
+        builder.Services.AddTransient<DashboardMissedCallsViewModel>();
         builder.Services.AddTransient<TasksViewModel>();
         builder.Services.AddTransient<DashboardSectionLayoutViewModel>();
         builder.Services.AddTransient<DashboardSectionOrderEditorViewModel>();

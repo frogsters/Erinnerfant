@@ -50,6 +50,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardHeaderViewModel header,
         DashboardAppearanceViewModel appearance,
         DashboardTaskBarViewModel taskBar,
+        DashboardMissedCallsViewModel missedCalls,
         DashboardSectionLayoutViewModel sectionLayout,
         DashboardContactsViewModel contacts,
         DashboardPlacesViewModel places,
@@ -76,6 +77,7 @@ public partial class MainViewModel : ViewModelBase
         Header = header;
         Appearance = appearance;
         TaskBar = taskBar;
+        MissedCalls = missedCalls;
         SectionLayout = sectionLayout;
         Contacts = contacts;
         Places = places;
@@ -168,6 +170,9 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the task bar beneath the Today panel with the open tasks and the progress of today (issue #71).</summary>
     public DashboardTaskBarViewModel TaskBar { get; }
 
+    /// <summary>Gets the missed-call hint at the top of the start page (issue #116).</summary>
+    public DashboardMissedCallsViewModel MissedCalls { get; }
+
     /// <summary>Gets the rows of the sections in the order chosen by the admin (issue #72).</summary>
     public DashboardSectionLayoutViewModel SectionLayout { get; }
 
@@ -206,6 +211,7 @@ public partial class MainViewModel : ViewModelBase
         Apps.Activate();
         UpdateTamagotchiLayout();
         TaskBar.Activate();
+        MissedCalls.Activate();
         Header.Start();
         _demoHints.Start();
     }
@@ -219,6 +225,7 @@ public partial class MainViewModel : ViewModelBase
         Tamagotchi.CloseFeedCommand.Execute(null);
         Header.Stop();
         TaskBar.Deactivate();
+        MissedCalls.Deactivate();
         Lists.DismissOverlay();
         Apps.DismissDrawer();
         Engagement.Deactivate();

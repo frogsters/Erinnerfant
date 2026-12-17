@@ -6,11 +6,14 @@ using AndroidApplication = Android.App.Application;
 namespace Erinnerfant.Platforms.Android.Services.Calls;
 
 /// <summary>
-/// <see cref="IDeviceDialerLauncher"/> starting <c>ACTION_DIAL</c> without a number, which opens the default phone app
-/// and needs no permission.
+/// <see cref="IDeviceDialerLauncher"/> starting <c>ACTION_DIAL</c> without a number, which opens the default phone app, or
+/// <c>ACTION_VIEW</c> of the call list type, which opens its recent calls; neither needs a permission.
 /// </summary>
 public sealed class AndroidDeviceDialerLauncher : IDeviceDialerLauncher
 {
+    // The type of the call list the phone app shows; the call log itself is never read (issue #69).
+    private const string CallListMimeType = "vnd.android.cursor.dir/calls";
+
     private readonly ILogger<AndroidDeviceDialerLauncher> _logger;
 
     /// <summary>
@@ -22,11 +25,25 @@ public sealed class AndroidDeviceDialerLauncher : IDeviceDialerLauncher
     }
 
     /// <inheritdoc />
-    public async Task<bool> OpenDialerAsync()
+    public Task<bool> OpenDialerAsync() => StartAsync(new Intent(Intent.ActionDial), "the phone app");
+
+    /// <inheritdoc />
+    public Task<bool> OpenCallHistoryAsync()
+    {
+        var intent = new Intent(Intent.ActionView).SetType(CallListMimeType);
+        if (intent.ResolveActivity(AndroidApplication.Context.PackageManager!) is null)
+        {
+            // A phone app without its own call list screen still shows its recent calls next to the keypad.
+            intent = new Intent(Intent.ActionDial);
+        }
+
+        return StartAsync(intent, "the call list");
+    }
+
+    private async Task<bool> StartAsync(Intent intent, string target)
     {
         try
         {
-            var intent = new Intent(Intent.ActionDial);
             await MainThread.InvokeOnMainThreadAsync(() =>
             {
                 var activity = Platform.CurrentActivity;
@@ -37,12 +54,12 @@ public sealed class AndroidDeviceDialerLauncher : IDeviceDialerLauncher
 
                 (activity ?? AndroidApplication.Context).StartActivity(intent);
             });
-            _logger.LogInformation("Opened the phone app");
+            _logger.LogInformation("Opened {Target}", target);
             return true;
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Opening the phone app failed");
+            _logger.LogError(ex, "Opening {Target} failed", target);
             return false;
         }
     }

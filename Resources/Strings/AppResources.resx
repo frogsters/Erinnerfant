@@ -2904,7 +2904,7 @@
     <value>Anzahl neuer Benachrichtigungen anzeigen</value>
   </data>
   <data name="QuickLaunchSettingsBadgesHint" xml:space="preserve">
-    <value>Ein roter Kreis mit Zahl am App-Symbol zeigt, wie viele neue Benachrichtigungen eine App hat, z. B. neue WhatsApp-Nachrichten. Ab 10 steht „9+“. Erinnerfant liest dafür nur, welche App eine Benachrichtigung zeigt, nie ihren Inhalt.</value>
+    <value>Ein roter Kreis mit Zahl am App-Symbol zeigt, wie viele neue Benachrichtigungen eine App hat, z. B. neue WhatsApp-Nachrichten. Ab 10 steht „9+“. Erinnerfant liest dafür nur, welche App eine Benachrichtigung zeigt, nie ihren Inhalt. Auch der Hinweis auf verpasste Anrufe auf der Startseite nutzt diesen Zugriff.</value>
   </data>
   <data name="QuickLaunchSettingsBadgesAccessMissing" xml:space="preserve">
     <value>Dafür braucht Erinnerfant den Benachrichtigungszugriff. Ohne ihn erscheinen keine Zahlen. Bei einer Testversion, die nicht aus dem Play Store kommt, zuerst in den App-Infos von Erinnerfant über ⋮ „Eingeschränkte Einstellungen zulassen“ wählen.</value>
@@ -4036,6 +4036,18 @@
   </data>
   <data name="DashboardTaskBarHint" xml:space="preserve">
     <value>Tippen öffnet die Liste aller Aufgaben</value>
+  </data>
+  <data name="DashboardMissedCallsOne" xml:space="preserve">
+    <value>Sie haben einen verpassten Anruf</value>
+  </data>
+  <data name="DashboardMissedCallsFormat" xml:space="preserve">
+    <value>Sie haben {0} verpasste Anrufe</value>
+  </data>
+  <data name="DashboardMissedCallsAction" xml:space="preserve">
+    <value>Tippen zeigt die Anrufliste</value>
+  </data>
+  <data name="DashboardMissedCallsHint" xml:space="preserve">
+    <value>Tippen öffnet die Anrufliste des Telefons</value>
   </data>
   <data name="TasksProgressFormat" xml:space="preserve">
     <value>{0} von {1} heute erledigt</value>

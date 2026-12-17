@@ -105,6 +105,39 @@
             <VerticalStackLayout x:Name="ContentStack"
                                  Spacing="0">
                 <!--
+                    Missed-call hint (issue #116): full width in the app color at the very top of the content, only while a missed
+                    call is open, because many seniors never open the notification shade. No name and no number; a tap opens the
+                    call list of the phone app and clears the hint.
+                -->
+                <Grid x:Name="MissedCallsBar"
+                      Style="{StaticResource DashboardTaskBar}"
+                      IsVisible="{Binding MissedCalls.IsVisible}"
+                      SemanticProperties.Description="{Binding MissedCalls.Text}"
+                      SemanticProperties.Hint="{x:Static strings:AppResources.DashboardMissedCallsHint}">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding MissedCalls.OpenCommand}" />
+                    </Grid.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          Padding="20,10">
+                        <Label Style="{StaticResource DashboardTaskBarIconLabel}"
+                               Text="{x:Static res:Icons.PhoneMissed}" />
+                        <VerticalStackLayout Grid.Column="1"
+                                             VerticalOptions="Center">
+                            <Label Style="{StaticResource DashboardTaskBarLabel}"
+                                   Text="{Binding MissedCalls.Text}" />
+                            <Label Style="{StaticResource DashboardTaskBarLabel}"
+                                   FontSize="{DynamicResource FontSizeCaption}"
+                                   FontAttributes="None"
+                                   Text="{x:Static strings:AppResources.DashboardMissedCallsAction}" />
+                        </VerticalStackLayout>
+                        <Label Grid.Column="2"
+                               Style="{StaticResource DashboardTaskBarIconLabel}"
+                               Text="{x:Static res:Icons.ChevronRight}" />
+                    </Grid>
+                </Grid>
+
+                <!--
                     Today panel (issues #53, #60): a full-width strip without card frame, beneath the task bar (issue #82) or, without open tasks,
                     beneath the header and the help strip, so it scrolls away with them. Its height is fixed and the same on every day.
                 -->

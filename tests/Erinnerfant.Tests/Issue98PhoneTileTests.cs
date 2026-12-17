@@ -15,9 +15,17 @@ internal sealed class FakeDeviceDialerLauncher : IDeviceDialerLauncher
 
     public Exception? Failure { get; set; }
 
+    public int CallHistoryOpened { get; private set; }
+
     public Task<bool> OpenDialerAsync()
     {
         Opened++;
+        return Failure is null ? Task.FromResult(Result) : Task.FromException<bool>(Failure);
+    }
+
+    public Task<bool> OpenCallHistoryAsync()
+    {
+        CallHistoryOpened++;
         return Failure is null ? Task.FromResult(Result) : Task.FromException<bool>(Failure);
     }
 }

@@ -97,9 +97,6 @@ public abstract class PhonePageTestBase
 
     private protected DialpadViewModel CreateDialpad() =>
         new(Launcher, Phonebook, new BracketPhoneNumberFormatter(), NullLogger<DialpadViewModel>.Instance);
-
-    private protected PhonebookViewModel CreatePhonebook() =>
-        new(Phonebook, Launcher, Dialogs, Navigation, new BracketPhoneNumberFormatter(), new InlineUiDispatcher(), NullLogger<PhonebookViewModel>.Instance);
 }
 
 /// <summary>The dialpad of the phone page (issue #97).</summary>
@@ -191,154 +188,16 @@ public sealed class Issue97DialpadTests : PhonePageTestBase
     }
 }
 
-/// <summary>The phonebook of the phone page (issue #97).</summary>
-public sealed class Issue97PhonebookViewModelTests : PhonePageTestBase
-{
-    [Fact]
-    public async Task Load_ListsTheContacts_WithTheirNumberOrHowMany()
-    {
-        var vm = CreatePhonebook();
-
-        await vm.LoadCommand.ExecuteAsync(null);
-
-        Assert.Equal(["Anna Berger", "Bernd Huber"], vm.Entries.Select(e => e.Name));
-        Assert.Equal("[0664 1234567]", vm.Entries[0].Detail);
-        Assert.Equal(string.Format(AppResources.PhonebookNumbersFormat, 2), vm.Entries[1].Detail);
-        Assert.False(vm.IsEmpty);
-        Assert.False(vm.NeedsPermission);
-    }
-
-    [Fact]
-    public async Task Search_FindsNamesAndNumbers()
-    {
-        var vm = CreatePhonebook();
-        await vm.LoadCommand.ExecuteAsync(null);
-
-        vm.SearchText = "huber";
-        Assert.Equal(["Bernd Huber"], vm.Entries.Select(e => e.Name));
-
-        vm.SearchText = "1234";
-        Assert.Equal(["Anna Berger"], vm.Entries.Select(e => e.Name));
-
-        vm.SearchText = "Zoe";
-        Assert.Empty(vm.Entries);
-        Assert.True(vm.HasNoMatches);
-    }
-
-    [Fact]
-    public async Task WithoutAccess_ItAsks_OnlyWhenTheButtonIsTapped()
-    {
-        Reader.HasAccess = false;
-        Permissions.GrantRead = false;
-        var vm = CreatePhonebook();
-
-        await vm.LoadCommand.ExecuteAsync(null);
-        Assert.True(vm.NeedsPermission);
-        Assert.False(vm.IsEmpty);
-        Assert.Equal(0, Permissions.ReadRequests);
-
-        Permissions.GrantRead = true;
-        await vm.GrantAccessCommand.ExecuteAsync(null);
-
-        Assert.Equal(1, Permissions.ReadRequests);
-        Assert.False(vm.NeedsPermission);
-        Assert.Equal(2, vm.Entries.Count);
-    }
-
-    [Fact]
-    public async Task AnEmptyAddressBook_SaysSo()
-    {
-        Reader.Contacts.Clear();
-        var vm = CreatePhonebook();
-
-        await vm.LoadCommand.ExecuteAsync(null);
-
-        Assert.True(vm.IsEmpty);
-        Assert.False(vm.HasNoMatches);
-    }
-
-    [Fact]
-    public async Task Calling_AContactWithOneNumber_CallsIt()
-    {
-        var vm = CreatePhonebook();
-        await vm.LoadCommand.ExecuteAsync(null);
-
-        await vm.Entries[0].CallCommand.ExecuteAsync(null);
-
-        Assert.Equal(["0664 1234567"], Launcher.Called);
-        Assert.Empty(Dialogs.LastOptions);
-    }
-
-    [Fact]
-    public async Task Calling_AContactWithSeveralNumbers_LetsTheUserPick()
-    {
-        var vm = CreatePhonebook();
-        await vm.LoadCommand.ExecuteAsync(null);
-
-        Dialogs.Choice = "[01 5550123]";
-        await vm.Entries[1].CallCommand.ExecuteAsync(null);
-        Assert.Equal(["[0699 7654321]", "[01 5550123]"], Dialogs.LastOptions);
-        Assert.Equal(["01 5550123"], Launcher.Called);
-
-        Dialogs.Choice = null;
-        await vm.Entries[1].CallCommand.ExecuteAsync(null);
-        Assert.Single(Launcher.Called);
-    }
-
-    [Fact]
-    public async Task AFailedCall_ShowsAMessage()
-    {
-        Launcher.Result = false;
-        var vm = CreatePhonebook();
-        await vm.LoadCommand.ExecuteAsync(null);
-
-        await vm.Entries[0].CallCommand.ExecuteAsync(null);
-
-        Assert.Equal(AppResources.DialpadCallFailed, vm.ErrorMessage);
-    }
-
-    [Fact]
-    public async Task AddAndOpen_GoToTheContactEditor()
-    {
-        var vm = CreatePhonebook();
-        await vm.LoadCommand.ExecuteAsync(null);
-
-        await vm.AddCommand.ExecuteAsync(null);
-        await vm.Entries[1].OpenCommand.ExecuteAsync(null);
-
-        Assert.Equal(2, Navigation.Pushed.Count);
-        Assert.All(Navigation.Pushed, p => Assert.Equal(Routes.PhoneContactEdit, p.Route));
-        Assert.Empty(Navigation.Pushed[0].Parameters!);
-        Assert.Equal("bernd", Navigation.Pushed[1].Parameters![PhoneContactEditViewModel.ContactIdParameter]);
-    }
-
-    [Fact]
-    public async Task WhileActive_AChangedPhonebookIsListedAgain()
-    {
-        var vm = CreatePhonebook();
-        await vm.LoadCommand.ExecuteAsync(null);
-        vm.Activate();
-
-        Reader.Contacts.Add(new DeviceContact("new-1", "Clara", ["0676 111222"]));
-        await Phonebook.SaveAsync(null, new PhonebookContactDraft("Clara", [new PhonebookNumberDraft(null, "0676 111222")]));
-
-        Assert.Contains(vm.Entries, e => e.Name == "Clara");
-
-        vm.Deactivate();
-        Reader.Contacts.Clear();
-        await Phonebook.DeleteAsync("new-1");
-        Assert.Contains(vm.Entries, e => e.Name == "Clara");
-    }
-}
-
-/// <summary>The phone page around dialpad and phonebook (issue #97).</summary>
+/// <summary>The phone page around the dialpad (issues #97, #119).</summary>
 public sealed class Issue97PhoneViewModelTests : PhonePageTestBase
 {
     private readonly FakeDefaultDialerService _dialer = new();
     private readonly PendingDialCoordinator _pending = new();
 
+    private readonly FakeFeatureFlagService _features = new();
+
     private PhoneViewModel CreatePhone() => new(
-        CreateDialpad(), CreatePhonebook(), _dialer, _pending, new InlineUiDispatcher(), NullLogger<PhoneViewModel>.Instance);
+        CreateDialpad(), _dialer, _pending, _features, Navigation, new InlineUiDispatcher(), NullLogger<PhoneViewModel>.Instance);
 
     [Fact]
     public async Task TheBanner_ShowsUntilErinnerfantIsTheDefaultPhoneApp()
@@ -379,16 +238,28 @@ public sealed class Issue97PhoneViewModelTests : PhonePageTestBase
     }
 
     [Fact]
-    public void ModeButtons_SwitchBetweenDialpadAndPhonebook()
+    public async Task AllContacts_OpensTheContactsPage()
     {
         var vm = CreatePhone();
-        Assert.True(vm.IsDialpadMode);
+        vm.Activate();
+        Assert.True(vm.CanOpenContacts);
 
-        vm.ShowPhonebookCommand.Execute(null);
-        Assert.True(vm.IsPhonebookMode);
+        await vm.OpenContactsCommand.ExecuteAsync(null);
 
-        vm.ShowDialpadCommand.Execute(null);
-        Assert.False(vm.IsPhonebookMode);
+        Assert.Equal([Routes.ContactsTab], Navigation.Visited);
+    }
+
+    [Fact]
+    public async Task WithoutTheContactsFeature_AllContactsIsHidden()
+    {
+        _features.Disabled.Add(Erinnerfant.Services.Features.FeatureNames.Contacts);
+        var vm = CreatePhone();
+        vm.Activate();
+
+        await vm.OpenContactsCommand.ExecuteAsync(null);
+
+        Assert.False(vm.CanOpenContacts);
+        Assert.Empty(Navigation.Visited);
     }
 
     [Fact]
@@ -396,11 +267,9 @@ public sealed class Issue97PhoneViewModelTests : PhonePageTestBase
     {
         _pending.Request("tel-less 0664 99");
         var vm = CreatePhone();
-        vm.ShowPhonebookCommand.Execute(null);
 
         vm.Activate();
 
-        Assert.True(vm.IsDialpadMode);
         Assert.Equal("066499", vm.Dialpad.Number);
         Assert.False(_pending.HasPending);
     }
@@ -418,5 +287,87 @@ public sealed class Issue97PhoneViewModelTests : PhonePageTestBase
         _pending.Request("0664 2");
         Assert.Equal("06641", vm.Dialpad.Number);
         Assert.True(_pending.HasPending);
+    }
+}
+
+/// <summary>The markup of the phone page (issue #119).</summary>
+public sealed class Issue119PhonePageMarkupTests
+{
+    private static readonly System.Xml.Linq.XNamespace Maui = "http://schemas.microsoft.com/dotnet/2021/maui";
+
+    private static readonly System.Xml.Linq.XNamespace Xaml = "http://schemas.microsoft.com/winfx/2009/xaml";
+
+    private static System.Xml.Linq.XDocument LoadPage(string name) =>
+        System.Xml.Linq.XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", name + ".xaml"));
+
+    [Fact]
+    public void ThePhonePage_IsOnlyTheDialpad_WithAShortWayToAllContacts()
+    {
+        var page = LoadPage("PhonePage");
+        var values = page.Descendants().SelectMany(e => e.Attributes()).Select(a => a.Value).ToList();
+
+        Assert.DoesNotContain(values, v => v.Contains("Phonebook", StringComparison.Ordinal));
+        Assert.DoesNotContain(values, v => v.Contains("IsDialpadMode", StringComparison.Ordinal));
+        Assert.Contains("{Binding OpenContactsCommand}", values);
+        Assert.Contains("{x:Static strings:AppResources.PhoneAllContactsButton}", values);
+        Assert.Contains("{Binding Dialpad}", values);
+        Assert.Equal("Alle Kontakte", AppResources.PhoneAllContactsButton);
+    }
+
+    [Fact]
+    public void ThePhonePage_GivesEveryPartItsOwnRow()
+    {
+        var root = LoadPage("PhonePage").Root!.Element(Maui + "Grid")!;
+        var rows = root.Elements().Select(e => (string?)e.Attribute("Grid.Row") ?? "0").ToList();
+
+        Assert.Equal(rows.Count, rows.Distinct().Count());
+        Assert.Equal(rows.Count, ((string)root.Attribute("RowDefinitions")!).Split(',').Length);
+    }
+
+    /// <summary>
+    /// The cause of the overlapping phone page: bindings on the element that also changes its context resolve against the new
+    /// context, so a visibility of the page bound there never applied and dialpad and phonebook were drawn on top of each other.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Pages))]
+    public void AnElementThatChangesItsContext_OnlyBindsPropertiesOfTheNewOne(string name)
+    {
+        var offenders = new List<string>();
+        foreach (var element in LoadPage(name).Descendants())
+        {
+            var context = (string?)element.Attribute("BindingContext");
+            var dataType = ((string?)element.Attribute(Xaml + "DataType"))?.Split(':')[^1];
+            if (context?.StartsWith("{Binding", StringComparison.Ordinal) != true || dataType is null
+                || typeof(ViewModelBase).Assembly.GetType("Erinnerfant.ViewModels." + dataType) is not { } type)
+            {
+                continue;
+            }
+
+            offenders.AddRange(element.Attributes()
+                .Where(a => a.Name.LocalName != "BindingContext")
+                .Select(a => BindingPath(a.Value))
+                .Where(path => path is not null && type.GetProperty(path) is null)
+                .Select(path => $"{element.Name.LocalName}: {path} on {dataType}"));
+        }
+
+        Assert.Empty(offenders);
+    }
+
+    /// <summary>Gets the first property of a plain <c>{Binding}</c>, or <c>null</c> for anything else.</summary>
+    private static string? BindingPath(string value)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(value, @"^\{Binding\s+(?:Path=)?(?<path>[A-Za-z_][A-Za-z0-9_]*)[^,}]*\}$");
+        return match.Success ? match.Groups["path"].Value : null;
+    }
+
+    public static TheoryData<string> Pages()
+    {
+        var data = new TheoryData<string>();
+        foreach (var file in Directory.GetFiles(Path.GetDirectoryName(EdgeToEdgeConfigurationTests.MarkupPath("Views", "PhonePage.xaml"))!, "*.xaml"))
+        {
+            data.Add(Path.GetFileNameWithoutExtension(file));
+        }
+
+        return data;
     }
 }

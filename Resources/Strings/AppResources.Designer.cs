@@ -14916,24 +14916,6 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Tastenfeld.
-        /// </summary>
-        public static string PhoneModeDialpad {
-            get {
-                return ResourceManager.GetString("PhoneModeDialpad", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Telefonbuch.
-        /// </summary>
-        public static string PhoneModePhonebook {
-            get {
-                return ResourceManager.GetString("PhoneModePhonebook", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Erinnerfant ist nicht die Standard-Telefon-App.
         /// </summary>
         public static string PhoneDefaultBannerTitle {
@@ -15006,74 +14988,11 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Name oder Nummer suchen.
-        /// </summary>
-        public static string PhonebookSearchPlaceholder {
-            get {
-                return ResourceManager.GetString("PhonebookSearchPlaceholder", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Noch keine Kontakte mit Telefonnummer..
-        /// </summary>
-        public static string PhonebookEmpty {
-            get {
-                return ResourceManager.GetString("PhonebookEmpty", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Kein Kontakt gefunden..
-        /// </summary>
-        public static string PhonebookNoMatches {
-            get {
-                return ResourceManager.GetString("PhonebookNoMatches", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Es gibt weitere Kontakte. Bitte genauer suchen..
-        /// </summary>
-        public static string PhonebookMoreResults {
-            get {
-                return ResourceManager.GetString("PhonebookMoreResults", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Erinnerfant braucht Zugriff auf die Kontakte, um das Telefonbuch zu zeigen..
-        /// </summary>
-        public static string PhonebookPermissionText {
-            get {
-                return ResourceManager.GetString("PhonebookPermissionText", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to Zugriff erlauben.
         /// </summary>
         public static string PhonebookPermissionButton {
             get {
                 return ResourceManager.GetString("PhonebookPermissionButton", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Das Telefonbuch ist auf diesem Gerät nicht verfügbar..
-        /// </summary>
-        public static string PhonebookUnsupported {
-            get {
-                return ResourceManager.GetString("PhonebookUnsupported", resourceCulture);
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized string similar to Neuer Kontakt.
-        /// </summary>
-        public static string PhonebookAddButton {
-            get {
-                return ResourceManager.GetString("PhonebookAddButton", resourceCulture);
             }
         }
 
@@ -15596,6 +15515,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string PhoneContactEmergencyProtectedFormat {
             get {
                 return ResourceManager.GetString("PhoneContactEmergencyProtectedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Kontakte.
+        /// </summary>
+        public static string PhoneAllContactsButton {
+            get {
+                return ResourceManager.GetString("PhoneAllContactsButton", resourceCulture);
             }
         }
     }

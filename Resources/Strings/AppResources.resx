@@ -4994,12 +4994,6 @@
   <data name="InCallNotificationOngoingTitle" xml:space="preserve">
     <value>Laufender Anruf</value>
   </data>
-  <data name="PhoneModeDialpad" xml:space="preserve">
-    <value>Tastenfeld</value>
-  </data>
-  <data name="PhoneModePhonebook" xml:space="preserve">
-    <value>Telefonbuch</value>
-  </data>
   <data name="PhoneDefaultBannerTitle" xml:space="preserve">
     <value>Erinnerfant ist nicht die Standard-Telefon-App</value>
   </data>
@@ -5024,29 +5018,8 @@
   <data name="DialpadSuggestionFormat" xml:space="preserve">
     <value>{0}, {1} übernehmen</value>
   </data>
-  <data name="PhonebookSearchPlaceholder" xml:space="preserve">
-    <value>Name oder Nummer suchen</value>
-  </data>
-  <data name="PhonebookEmpty" xml:space="preserve">
-    <value>Noch keine Kontakte mit Telefonnummer.</value>
-  </data>
-  <data name="PhonebookNoMatches" xml:space="preserve">
-    <value>Kein Kontakt gefunden.</value>
-  </data>
-  <data name="PhonebookMoreResults" xml:space="preserve">
-    <value>Es gibt weitere Kontakte. Bitte genauer suchen.</value>
-  </data>
-  <data name="PhonebookPermissionText" xml:space="preserve">
-    <value>Erinnerfant braucht Zugriff auf die Kontakte, um das Telefonbuch zu zeigen.</value>
-  </data>
   <data name="PhonebookPermissionButton" xml:space="preserve">
     <value>Zugriff erlauben</value>
-  </data>
-  <data name="PhonebookUnsupported" xml:space="preserve">
-    <value>Das Telefonbuch ist auf diesem Gerät nicht verfügbar.</value>
-  </data>
-  <data name="PhonebookAddButton" xml:space="preserve">
-    <value>Neuer Kontakt</value>
   </data>
   <data name="PhonebookNumbersFormat" xml:space="preserve">
     <value>{0} Nummern</value>
@@ -5221,5 +5194,8 @@
   </data>
   <data name="PhoneContactEmergencyProtectedFormat" xml:space="preserve">
     <value>„{0}“ ist als Notfallkontakt eingetragen und kann hier nicht gelöscht werden. Die Betreuungsperson kann den Notfallkontakt in den Einstellungen ändern.</value>
+  </data>
+  <data name="PhoneAllContactsButton" xml:space="preserve">
+    <value>Alle Kontakte</value>
   </data>
 </root>

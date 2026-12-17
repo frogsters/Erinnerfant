@@ -8,7 +8,7 @@
              x:DataType="vm:PhoneViewModel"
              Title="{x:Static strings:AppResources.NavPhone}">
 
-    <!-- Daily page of the user: it follows the chosen text size, unlike the settings pages (issue #97). -->
+    <!-- Daily page of the user: it follows the chosen text size, unlike the settings pages (issues #97, #119). -->
     <Grid RowDefinitions="Auto,Auto,Auto,*"
           RowSpacing="{DynamicResource SpacingM}"
           Padding="{DynamicResource PagePadding}"
@@ -39,38 +39,20 @@
             </VerticalStackLayout>
         </Border>
 
-        <Grid Grid.Row="2"
-              ColumnDefinitions="*,*"
-              ColumnSpacing="{DynamicResource SpacingM}">
-            <Button Style="{StaticResource SecondaryButton}"
-                    Text="{x:Static strings:AppResources.PhoneModeDialpad}"
-                    Command="{Binding ShowDialpadCommand}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding IsDialpadMode}" Value="True">
-                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-            <Button Grid.Column="1"
-                    Style="{StaticResource SecondaryButton}"
-                    Text="{x:Static strings:AppResources.PhoneModePhonebook}"
-                    Command="{Binding ShowPhonebookCommand}">
-                <Button.Triggers>
-                    <DataTrigger TargetType="Button" Binding="{Binding IsPhonebookMode}" Value="True">
-                        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}" />
-                        <Setter Property="TextColor" Value="{DynamicResource OnPrimary}" />
-                    </DataTrigger>
-                </Button.Triggers>
-            </Button>
-        </Grid>
+        <!-- The full contacts page (issue #119): a compact entry, so the keys keep their room. -->
+        <Button Grid.Row="2"
+                Style="{StaticResource SecondaryButton}"
+                HorizontalOptions="End"
+                Text="{x:Static strings:AppResources.PhoneAllContactsButton}"
+                Command="{Binding OpenContactsCommand}"
+                IsVisible="{Binding CanOpenContacts}" />
 
         <!-- Dialpad: number and matching contacts above, the keys at the bottom edge for one-handed typing. -->
+        <!-- Only the context comes from the page: any other binding on this element would resolve against the dialpad. -->
         <Grid Grid.Row="3"
               RowDefinitions="*,Auto"
               RowSpacing="{DynamicResource SpacingM}"
               MaximumWidthRequest="480"
-              IsVisible="{Binding IsDialpadMode}"
               BindingContext="{Binding Dialpad}"
               x:DataType="vm:DialpadViewModel">
             <ScrollView>
@@ -159,99 +141,6 @@
                         SemanticProperties.Description="{x:Static strings:AppResources.PinKeyBackspace}"
                         Command="{Binding BackspaceCommand}" />
             </Grid>
-        </Grid>
-
-        <!-- Phonebook -->
-        <Grid Grid.Row="3"
-              RowDefinitions="Auto,Auto,*"
-              RowSpacing="{DynamicResource SpacingM}"
-              IsVisible="{Binding IsPhonebookMode}"
-              BindingContext="{Binding Phonebook}"
-              x:DataType="vm:PhonebookViewModel">
-            <Grid ColumnDefinitions="*,Auto"
-                  ColumnSpacing="{DynamicResource SpacingM}"
-                  IsVisible="{Binding IsSupported}">
-                <Border Style="{StaticResource InputBorder}">
-                    <Entry Placeholder="{x:Static strings:AppResources.PhonebookSearchPlaceholder}"
-                           Text="{Binding SearchText}"
-                           ClearButtonVisibility="WhileEditing"
-                           ReturnType="Search" />
-                </Border>
-                <Button Grid.Column="1"
-                        Style="{StaticResource IconButton}"
-                        Text="{x:Static res:Icons.PersonAdd}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.PhonebookAddButton}"
-                        Command="{Binding AddCommand}"
-                        IsVisible="{Binding CanEdit}" />
-            </Grid>
-
-            <VerticalStackLayout Grid.Row="1" Spacing="{DynamicResource SpacingS}">
-                <Label Style="{StaticResource ErrorLabel}"
-                       Text="{Binding ErrorMessage}"
-                       IsVisible="{Binding HasError}" />
-                <Border Style="{StaticResource CardBorder}"
-                        IsVisible="{Binding NeedsPermission}">
-                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
-                        <Label Style="{StaticResource CardDetailLabel}"
-                               Text="{x:Static strings:AppResources.PhonebookPermissionText}" />
-                        <Button Text="{x:Static strings:AppResources.PhonebookPermissionButton}"
-                                Command="{Binding GrantAccessCommand}" />
-                    </VerticalStackLayout>
-                </Border>
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.PhonebookUnsupported}">
-                    <Label.Triggers>
-                        <DataTrigger TargetType="Label" Binding="{Binding IsSupported}" Value="True">
-                            <Setter Property="IsVisible" Value="False" />
-                        </DataTrigger>
-                    </Label.Triggers>
-                </Label>
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.PhonebookEmpty}"
-                       IsVisible="{Binding IsEmpty}" />
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.PhonebookNoMatches}"
-                       IsVisible="{Binding HasNoMatches}" />
-            </VerticalStackLayout>
-
-            <CollectionView Grid.Row="2"
-                            ItemsSource="{Binding Entries}"
-                            SelectionMode="None">
-                <CollectionView.ItemsLayout>
-                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="8" />
-                </CollectionView.ItemsLayout>
-                <CollectionView.ItemTemplate>
-                    <DataTemplate x:DataType="vm:PhonebookItemViewModel">
-                        <Border Style="{StaticResource ListItemBorder}">
-                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingM}">
-                                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
-                                                     VerticalOptions="Center"
-                                                     SemanticProperties.Description="{Binding OpenDescription}">
-                                    <VerticalStackLayout.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding OpenCommand}" />
-                                    </VerticalStackLayout.GestureRecognizers>
-                                    <Label Style="{StaticResource CardTitleLabel}"
-                                           Text="{Binding Name}" />
-                                    <Label Style="{StaticResource CardDetailLabel}"
-                                           Text="{Binding Detail}" />
-                                </VerticalStackLayout>
-                                <Button Grid.Column="1"
-                                        Style="{StaticResource CallButton}"
-                                        WidthRequest="{StaticResource PinKeySize}"
-                                        Text="{x:Static res:Icons.Call}"
-                                        SemanticProperties.Description="{Binding CallDescription}"
-                                        Command="{Binding CallCommand}" />
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </CollectionView.ItemTemplate>
-                <CollectionView.Footer>
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           Margin="0,8"
-                           Text="{x:Static strings:AppResources.PhonebookMoreResults}"
-                           IsVisible="{Binding HasMore}" />
-                </CollectionView.Footer>
-            </CollectionView>
         </Grid>
     </Grid>
 </ContentPage>

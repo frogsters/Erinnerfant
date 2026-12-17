@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Services;
+using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
@@ -7,52 +9,49 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// Phone page of the bottom navigation (issue #97): switches between the dialpad and the phonebook, takes dialing requests of
-/// other apps and points out when Erinnerfant is not the default phone app.
+/// Phone page (issues #97, #119): the dialpad with suggestions from the address book, a short way to the contacts page,
+/// dialing requests of other apps and a hint when Erinnerfant is not the default phone app.
 /// </summary>
 public sealed partial class PhoneViewModel : ViewModelBase
 {
     private readonly IDefaultDialerService _defaultDialer;
     private readonly IPendingDialCoordinator _pendingDials;
+    private readonly IFeatureFlagService _features;
+    private readonly INavigationService _navigation;
     private readonly IUiDispatcher _dispatcher;
     private bool _isActive;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsPhonebookMode))]
-    private bool isDialpadMode = true;
+    private bool showDefaultDialerBanner;
 
     [ObservableProperty]
-    private bool showDefaultDialerBanner;
+    private bool canOpenContacts;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PhoneViewModel"/> class.
     /// </summary>
     public PhoneViewModel(
         DialpadViewModel dialpad,
-        PhonebookViewModel phonebook,
         IDefaultDialerService defaultDialer,
         IPendingDialCoordinator pendingDials,
+        IFeatureFlagService features,
+        INavigationService navigation,
         IUiDispatcher dispatcher,
         ILogger<PhoneViewModel> logger)
         : base(logger)
     {
         Dialpad = dialpad;
-        Phonebook = phonebook;
         _defaultDialer = defaultDialer;
         _pendingDials = pendingDials;
+        _features = features;
+        _navigation = navigation;
         _dispatcher = dispatcher;
     }
 
     /// <summary>Gets the dialpad.</summary>
     public DialpadViewModel Dialpad { get; }
 
-    /// <summary>Gets the phonebook.</summary>
-    public PhonebookViewModel Phonebook { get; }
-
-    /// <summary>Gets a value indicating whether the phonebook is shown.</summary>
-    public bool IsPhonebookMode => !IsDialpadMode;
-
-    /// <summary>Shows a waiting dialing request and follows new ones, the phonebook and the default phone app until <see cref="Deactivate"/>.</summary>
+    /// <summary>Shows a waiting dialing request and follows new ones and the default phone app until <see cref="Deactivate"/>.</summary>
     public void Activate()
     {
         if (_isActive)
@@ -62,12 +61,11 @@ public sealed partial class PhoneViewModel : ViewModelBase
 
         _isActive = true;
         _pendingDials.DialRequested += OnDialRequested;
-        Phonebook.Activate();
         TakePendingDial();
-        RefreshDefaultDialer();
+        RefreshState();
     }
 
-    /// <summary>Stops following changes.</summary>
+    /// <summary>Stops following dialing requests.</summary>
     public void Deactivate()
     {
         if (!_isActive)
@@ -77,34 +75,35 @@ public sealed partial class PhoneViewModel : ViewModelBase
 
         _isActive = false;
         _pendingDials.DialRequested -= OnDialRequested;
-        Phonebook.Deactivate();
     }
 
-    /// <summary>Reads the phonebook for both views and the state of the default phone app.</summary>
+    /// <summary>Reads the address book for the suggestions and the state of the default phone app.</summary>
     [RelayCommand]
     private async Task LoadAsync()
     {
-        RefreshDefaultDialer();
-        await Phonebook.LoadCommand.ExecuteAsync(null);
+        RefreshState();
         await Dialpad.LoadAsync();
     }
 
+    /// <summary>Opens the contacts page.</summary>
     [RelayCommand]
-    private void ShowDialpad() => IsDialpadMode = true;
-
-    [RelayCommand]
-    private void ShowPhonebook() => IsDialpadMode = false;
+    private Task OpenContactsAsync() => CanOpenContacts
+        ? RunSafeAsync(() => _navigation.GoToAsync(Routes.ContactsTab))
+        : Task.CompletedTask;
 
     /// <summary>Asks the system to make Erinnerfant the default phone app.</summary>
     [RelayCommand]
     private Task RequestDefaultDialerAsync() => RunSafeAsync(async () =>
     {
         await _defaultDialer.RequestDefaultDialerAsync();
-        RefreshDefaultDialer();
+        RefreshState();
     });
 
-    private void RefreshDefaultDialer() =>
+    private void RefreshState()
+    {
         ShowDefaultDialerBanner = _defaultDialer.IsSupported && !_defaultDialer.IsDefaultDialer;
+        CanOpenContacts = _features.IsEnabled(FeatureNames.Contacts);
+    }
 
     private void OnDialRequested(object? sender, EventArgs e) =>
         _dispatcher.Post(() =>
@@ -119,7 +118,6 @@ public sealed partial class PhoneViewModel : ViewModelBase
     {
         if (_pendingDials.TryTake(out var number))
         {
-            IsDialpadMode = true;
             Dialpad.SetNumber(number);
         }
     }

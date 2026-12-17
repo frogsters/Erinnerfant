@@ -62,13 +62,14 @@ public sealed partial class DialpadViewModel : ViewModelBase
     public ObservableCollection<DialSuggestionViewModel> Suggestions { get; } = new();
 
     /// <summary>
-    /// Reads the phonebook for the live lookup if the contacts may be read; never asks for the permission and never throws.
+    /// Reads the address book again for the live lookup if the contacts may be read; never asks for the permission and never
+    /// throws.
     /// </summary>
     public async Task LoadAsync()
     {
         try
         {
-            _entries = _phonebook.HasReadAccess ? await _phonebook.GetEntriesAsync() : [];
+            _entries = _phonebook.HasReadAccess ? await _phonebook.GetEntriesAsync(refresh: true) : [];
         }
         catch (Exception ex)
         {

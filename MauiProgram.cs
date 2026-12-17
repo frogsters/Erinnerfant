@@ -513,7 +513,6 @@ public static class MauiProgram
         builder.Services.AddTransient<KioskSettingsViewModel>();
         builder.Services.AddTransient<InCallViewModel>();
         builder.Services.AddTransient<DialpadViewModel>();
-        builder.Services.AddTransient<PhonebookViewModel>();
         builder.Services.AddTransient<PhoneViewModel>();
         builder.Services.AddTransient<PhoneContactEditViewModel>();
         builder.Services.AddTransient<ContactBookViewModel>();

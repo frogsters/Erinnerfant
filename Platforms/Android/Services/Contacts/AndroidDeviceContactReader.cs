@@ -24,11 +24,12 @@ public sealed class AndroidDeviceContactReader : IDeviceContactReader
     private const string LookupKeyColumn = "lookup";
     private const string DisplayNameColumn = "display_name";
     private const string PhotoUriColumn = "photo_uri";
+    private const string PhotoThumbUriColumn = "photo_thumb_uri";
     private const string ContactIdColumn = "contact_id";
     private const string DataColumn = "data1";
     private const string IsSuperPrimaryColumn = "is_super_primary";
 
-    private static readonly string[] ContactProjection = [IdColumn, LookupKeyColumn, DisplayNameColumn, PhotoUriColumn];
+    private static readonly string[] ContactProjection = [IdColumn, LookupKeyColumn, DisplayNameColumn, PhotoUriColumn, PhotoThumbUriColumn];
     private static readonly string[] DataProjection = [ContactIdColumn, DataColumn, IsSuperPrimaryColumn];
 
     private readonly ILogger<AndroidDeviceContactReader> _logger;
@@ -84,7 +85,7 @@ public sealed class AndroidDeviceContactReader : IDeviceContactReader
                 GetString(cursor, 2) ?? string.Empty,
                 phones.TryGetValue(id, out var numbers) ? numbers.Select(n => n.Value).ToList() : [],
                 emails.TryGetValue(id, out var addresses) ? addresses.OrderByDescending(a => a.IsPrimary).First().Value : null,
-                GetString(cursor, 3)));
+                GetString(cursor, 3) ?? GetString(cursor, 4)));
         }
 
         _logger.LogDebug("Read {Count} contacts from the address book", contacts.Count);

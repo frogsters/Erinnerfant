@@ -25,6 +25,7 @@ public static class ContactBookBuilder
         ArgumentNullException.ThrowIfNull(addressBook);
 
         var numbersByContact = storedNumbers.ToLookup(n => n.ContactId);
+        var photoByDeviceId = BuildPhotoLookup(addressBook);
         var appContacts = stored
             .Where(c => c.IsActive && c.Group is not null)
             .Select(c => new ContactBookEntry(
@@ -33,7 +34,7 @@ public static class ContactBookBuilder
                 c.DisplayName,
                 DistinctNumbers(numbersByContact[c.Id].Select(n => n.Number)),
                 c.Group,
-                c.PhotoUri))
+                ResolvePhotoUri(c.PhotoUri, c.DeviceContactId, photoByDeviceId)))
             .ToList();
         var groups = appContacts
             .GroupBy(e => e.Group!.Value)
@@ -81,6 +82,30 @@ public static class ContactBookBuilder
         }
 
         return named.Concat(nameless).OrderBy(SortName, StringComparer.CurrentCultureIgnoreCase).ToList();
+    }
+
+    private static Dictionary<string, string> BuildPhotoLookup(IReadOnlyList<PhonebookEntry> addressBook)
+    {
+        var photos = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var entry in addressBook)
+        {
+            if (!string.IsNullOrWhiteSpace(entry.PhotoUri) && !photos.ContainsKey(entry.Id))
+            {
+                photos[entry.Id] = entry.PhotoUri;
+            }
+        }
+
+        return photos;
+    }
+
+    private static string? ResolvePhotoUri(string? storedPhotoUri, string deviceContactId, Dictionary<string, string> photoByDeviceId)
+    {
+        if (!string.IsNullOrWhiteSpace(storedPhotoUri))
+        {
+            return storedPhotoUri;
+        }
+
+        return photoByDeviceId.GetValueOrDefault(deviceContactId);
     }
 
     private static string SortName(ContactBookEntry entry) => entry.HasName ? entry.DisplayName : entry.PhoneNumbers.FirstOrDefault() ?? string.Empty;

@@ -54,7 +54,10 @@ public sealed class ContactBookService : IContactBookService
     {
         var stored = await _contacts.GetContactsAsync();
         var numbers = await _contacts.GetAllPhoneNumbersAsync();
-        IReadOnlyList<PhonebookEntry> addressBook = includeOthers && _phonebook.IsSupported && _phonebook.HasReadAccess
+        var needsAddressBookForPhotos = !includeOthers
+            && stored.Any(c => c.IsActive && c.Group is not null && string.IsNullOrWhiteSpace(c.PhotoUri));
+        IReadOnlyList<PhonebookEntry> addressBook = (includeOthers || needsAddressBookForPhotos)
+            && _phonebook.IsSupported && _phonebook.HasReadAccess
             ? await _phonebook.GetEntriesAsync(refresh, cancellationToken)
             : [];
         return ContactBookBuilder.Build(stored, numbers, addressBook, includeOthers);

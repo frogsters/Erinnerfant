@@ -62,6 +62,7 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
 8. **Kennzahlen-Dashboard** (Betreuer-Bereich)
    - Kurven für Anrufe mit Kontakten, Wege & Orte, Tagebuch-Einträge, Spielzeit und Gesamtaktivität
    - Zeiträume 7 Tage und 1 Monat (täglich), 3 Monate (wöchentlich), 1 Jahr und 3 Jahre (monatlich) mit Summe und Durchschnitt
+   - Die Berechnung der kognitiven Werte steht in [docs/cognitive-metrics.md](docs/cognitive-metrics.md) und wird mit jeder Änderung an dieser Berechnung aktualisiert
 
 9. **Anruf-Erinnerung, Startton und Demo-Modus** (#33)
    - Nach einem beendeten Anruf erinnert Erinnerfant freundlich daran, kurz zu notieren, worum es ging – wahlweise als Android-Benachrichtigung, als Hinweis-Karte im Dashboard oder beides (Standard); keine SMS

@@ -541,6 +541,8 @@ public static class MauiProgram
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<GalleryManagementViewModel>();
         builder.Services.AddTransient<GalleryEditViewModel>();
+        builder.Services.AddTransient<GalleriesViewModel>();
+        builder.Services.AddTransient<GalleryViewerViewModel>();
         builder.Services.AddTransient<AdminDashboardViewModel>();
         builder.Services.AddTransient<AdminProfileViewModel>();
         builder.Services.AddTransient<ListsViewModel>();
@@ -601,6 +603,8 @@ public static class MauiProgram
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<GalleryManagementPage>();
         builder.Services.AddTransient<GalleryEditPage>();
+        builder.Services.AddTransient<GalleriesPage>();
+        builder.Services.AddTransient<GalleryViewerPage>();
         builder.Services.AddTransient<AdminDashboardPage>();
         builder.Services.AddTransient<AdminProfilePage>();
         builder.Services.AddTransient<ListsPage>();

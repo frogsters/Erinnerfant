@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.GalleryViewerPage"
+             x:DataType="vm:GalleryViewerViewModel"
+             Title="{Binding GalleryTitle}">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto"
+          RowSpacing="{DynamicResource SpacingS}"
+          Padding="{DynamicResource PagePadding}"
+          SafeAreaEdges="All">
+
+        <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   HorizontalTextAlignment="Center"
+                   Text="{Binding CounterText}"
+                   IsVisible="{Binding HasPhoto}" />
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1">
+            <Border Style="{StaticResource CardBorder}"
+                    Padding="8"
+                    IsVisible="{Binding HasPhoto}">
+                <Image Source="{Binding CurrentPhotoPath}"
+                       Aspect="AspectFit"
+                       SemanticProperties.Description="{Binding Caption}" />
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}"
+                    VerticalOptions="Center"
+                    IsVisible="{Binding HasNoPhotos}">
+                <Label Style="{StaticResource SecondaryLabel}"
+                       HorizontalTextAlignment="Center"
+                       Text="{x:Static strings:AppResources.GalleryViewerEmptyMessage}" />
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="2"
+                Style="{StaticResource CardBorder}"
+                IsVisible="{Binding HasCaption}">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                       Text="{Binding Caption}" />
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{Binding ReadAloudButtonText}"
+                        Command="{Binding ToggleReadAloudCommand}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                         Glyph="{x:Static res:Icons.VolumeUp}"
+                                         Color="{DynamicResource TextPrimary}"
+                                         Size="24" />
+                    </Button.ImageSource>
+                </Button>
+            </VerticalStackLayout>
+        </Border>
+
+        <Grid Grid.Row="3"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="{DynamicResource SpacingM}"
+              IsVisible="{Binding HasMultiplePhotos}">
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.GalleryViewerPreviousButton}"
+                    Command="{Binding PreviousCommand}" />
+            <Button Grid.Column="1"
+                    Text="{x:Static strings:AppResources.GalleryViewerNextButton}"
+                    Command="{Binding NextCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

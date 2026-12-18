@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.GalleriesPage"
+             x:DataType="vm:GalleriesViewModel"
+             Title="{x:Static strings:AppResources.GalleriesTitle}">
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding HasNoGalleries}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}"
+                                     HorizontalOptions="Center">
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.PhotoLibrary}"
+                           HorizontalOptions="Center" />
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           Text="{x:Static strings:AppResources.GalleriesEmptyTitle}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.GalleriesEmptyHint}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                 BindableLayout.ItemsSource="{Binding Galleries}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GalleryTileViewModel">
+                        <Border Style="{StaticResource CardBorder}"
+                                Padding="0"
+                                SemanticProperties.Description="{Binding AccessibleDescription}">
+                            <Border.Behaviors>
+                                <controls:PressBehavior Command="{Binding OpenCommand}" />
+                            </Border.Behaviors>
+                            <VerticalStackLayout Spacing="0">
+                                <Grid HeightRequest="200"
+                                      BackgroundColor="{DynamicResource SurfaceVariant}">
+                                    <Image Source="{Binding CoverFilePath}"
+                                           Aspect="AspectFill"
+                                           IsVisible="{Binding HasCover}"
+                                           AutomationProperties.IsInAccessibleTree="False" />
+                                    <Label Style="{StaticResource IconLabel}"
+                                           Text="{x:Static res:Icons.PhotoLibrary}"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding HasNoCover}"
+                                           AutomationProperties.IsInAccessibleTree="False" />
+                                </Grid>
+                                <VerticalStackLayout Padding="{DynamicResource CardPadding}"
+                                                     Spacing="4">
+                                    <Label Style="{StaticResource SubheadlineLabel}"
+                                           Text="{Binding Title}"
+                                           MaxLines="2"
+                                           LineBreakMode="TailTruncation" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding PhotoCountText}" />
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

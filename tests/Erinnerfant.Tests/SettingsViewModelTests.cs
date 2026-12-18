@@ -116,7 +116,7 @@ public partial class SettingsViewModelTests
         var group = CreateGroup(SettingsGroups.Security);
 
         Assert.Equal("Sicherheit & System", group.Title);
-        Assert.Equal(["PIN & Personen", "Notfall", "Kioskmodus"], group.Entries.Select(e => e.Title));
+        Assert.Equal(["PIN & Personen", "Notfall", "Kioskmodus", "Berechtigungen"], group.Entries.Select(e => e.Title));
         Assert.All(group.Entries, e => Assert.False(string.IsNullOrWhiteSpace(e.Subtitle)));
     }
 

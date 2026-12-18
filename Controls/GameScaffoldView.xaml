@@ -16,7 +16,8 @@
         game's binding context; its own parts bind to the GameScaffoldViewModel given in Scaffold.
     -->
     <Grid>
-        <ContentPresenter x:Name="BackgroundHost" />
+        <!-- Grids, not ContentPresenters: a ContentPresenter does not pass the BindingContext on to its content. -->
+        <Grid x:Name="BackgroundHost" />
 
         <Grid RowDefinitions="Auto,Auto,*,Auto">
             <!-- Header -->
@@ -101,7 +102,7 @@
             <!-- Game area -->
             <Grid Grid.Row="2"
                   Padding="{DynamicResource GamePagePadding}">
-                <ContentPresenter x:Name="GameAreaHost" />
+                <Grid x:Name="GameAreaHost" />
             </Grid>
 
             <!-- Footer: the game's own actions, then the exit actions for less experienced users. -->
@@ -110,7 +111,7 @@
                                  IsVisible="{Binding ShowsFooter, Source={x:Reference ScaffoldRoot}}"
                                  Spacing="{DynamicResource SpacingS}"
                                  Padding="12,0,12,8">
-                <ContentPresenter x:Name="FooterHost" />
+                <Grid x:Name="FooterHost" />
                 <controls:UniformColumnGrid x:Name="ExitActions"
                                             ColumnCount="2"
                                             ColumnSpacing="{DynamicResource SpacingS}"

@@ -118,7 +118,7 @@ public partial class GameScaffoldView : ContentView
     }
 
     private static void OnGameContentChanged(BindableObject bindable, object? oldValue, object? newValue) =>
-        ((GameScaffoldView)bindable).GameAreaHost.Content = (View?)newValue;
+        SetHostContent(((GameScaffoldView)bindable).GameAreaHost, (View?)newValue);
 
     private static void OnFooterContentChanged(BindableObject bindable, object? oldValue, object? newValue)
     {
@@ -130,7 +130,7 @@ public partial class GameScaffoldView : ContentView
             oldView.ChildRemoved -= view.OnFooterChildChanged;
         }
 
-        view.FooterHost.Content = (View?)newValue;
+        SetHostContent(view.FooterHost, (View?)newValue);
         if (newValue is View newView)
         {
             newView.PropertyChanged += view.OnFooterContentPropertyChanged;
@@ -142,7 +142,17 @@ public partial class GameScaffoldView : ContentView
     }
 
     private static void OnBackgroundContentChanged(BindableObject bindable, object? oldValue, object? newValue) =>
-        ((GameScaffoldView)bindable).BackgroundHost.Content = (View?)newValue;
+        SetHostContent(((GameScaffoldView)bindable).BackgroundHost, (View?)newValue);
+
+    /// <summary>Puts the given view into a host grid, replacing the previous content.</summary>
+    private static void SetHostContent(Grid host, View? content)
+    {
+        host.Children.Clear();
+        if (content is not null)
+        {
+            host.Children.Add(content);
+        }
+    }
 
     private void OnLoaded(object? sender, EventArgs e)
     {

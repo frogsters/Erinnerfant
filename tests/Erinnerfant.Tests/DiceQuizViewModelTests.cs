@@ -1,3 +1,4 @@
+using Erinnerfant.Models;
 using System.Globalization;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Data;
@@ -11,6 +12,7 @@ using Erinnerfant.Services.Speech;
 using Erinnerfant.Services.Threading;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
+using Erinnerfant.Services.Settings;
 
 namespace Erinnerfant.Tests;
 
@@ -21,6 +23,8 @@ public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
     private readonly FakeNavigation _navigation = new();
     private readonly FakeDialogService _dialogs = new();
     private readonly DiceQuizEngine _engine;
+    private readonly FakeTextToSpeechService _speech = new();
+    private readonly FakeSettingsService _settings = new();
 
     public DiceQuizViewModelTests()
     {
@@ -30,6 +34,37 @@ public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
 
     public ValueTask DisposeAsync() => _db.DisposeAsync();
 
+    [Fact]
+    public async Task Briefing_IsNotReadAloudByItself_WhenAutomaticReadingIsOff()
+    {
+        var vm = CreateViewModel();
+        vm.Initialize(1);
+        await vm.LoadCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsBriefing);
+        Assert.Empty(_speech.Spoken);
+
+        await vm.ReadBriefingCommand.ExecuteAsync(null);
+
+        Assert.Equal([vm.BriefingText], _speech.Spoken);
+    }
+
+    [Fact]
+    public async Task Briefing_IsReadAloudByItself_WhenAutomaticReadingIsOn()
+    {
+        _settings.Save(_settings.Current with { AutoReadGameInstructions = true });
+        var vm = CreateViewModel();
+        vm.Initialize(1);
+        await vm.LoadCommand.ExecuteAsync(null);
+        vm.PlayerPicker.ChooseGuestCommand.Execute(null);
+        await vm.PlayerPicker.SkipGuestAgeCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsBriefing);
+        Assert.Equal([vm.BriefingText], _speech.Spoken);
+    }
+
     private DiceQuizViewModel CreateViewModel(IAudioClipPlayer? audio = null, IGameImageStore? images = null, IAdaptiveEngine? adaptive = null) => new(
         _engine,
         adaptive ?? new AdaptiveStub(),
@@ -37,7 +72,8 @@ public sealed partial class DiceQuizViewModelTests : IAsyncDisposable
         _db.GameSessions,
         new PlayerStub(),
         images ?? new ImageStub(),
-        new SpeechStub(),
+        _speech,
+        _settings,
         audio ?? new UnsupportedAudioClipPlayer(),
         new InvitationStub(),
         _navigation,

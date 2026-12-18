@@ -6,6 +6,8 @@ using Erinnerfant.Services.Quiz;
 using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
+using Erinnerfant.Services.Settings;
+
 namespace Erinnerfant.Tests;
 
 /// <summary>Covers the flow of "Blitzschnell" (issue #47).</summary>
@@ -17,6 +19,7 @@ public sealed class ReactionTestViewModelTests : IAsyncDisposable
     private readonly FakeNavigation _navigation = new();
     private readonly FakeDialogService _dialogs = new();
     private readonly FakeTextToSpeechService _speech = new();
+    private readonly FakeSettingsService _settings = new();
     private readonly FakeFeatureFlagService _features = new();
     private readonly FakeGameImageStore _images = new();
     private readonly RecordingTonePlayer _audio = new();
@@ -43,8 +46,9 @@ public sealed class ReactionTestViewModelTests : IAsyncDisposable
     }
 
     [Fact]
-    public async Task EveryLevelStart_ReadsTheShortBriefingAloud()
+    public async Task EveryLevelStart_ReadsTheShortBriefingAloudWhenEnabled()
     {
+        _settings.Save(_settings.Current with { AutoReadGameInstructions = true });
         await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria Huber", IsPrimaryUser = true });
         var vm = CreateViewModel();
 
@@ -57,6 +61,7 @@ public sealed class ReactionTestViewModelTests : IAsyncDisposable
         Assert.Equal(ReactionTestBriefing.For(ReactionTestLevelCatalog.Get(1)), vm.BriefingText);
         Assert.Equal([vm.BriefingText], _speech.Spoken);
 
+        await PlayRoundAsync(vm, TimeSpan.FromMilliseconds(400));
         await PlayRoundAsync(vm, TimeSpan.FromMilliseconds(400));
         await vm.NextLevelCommand.ExecuteAsync(null);
 
@@ -451,6 +456,46 @@ public sealed class ReactionTestViewModelTests : IAsyncDisposable
         await vm.PlayerPicker.ChooseMainUserCommand.ExecuteAsync(null);
     }
 
+    [Fact]
+    public async Task Briefing_IsNotReadAloudByItself_WhenAutomaticReadingIsOff()
+    {
+        await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria Huber", IsPrimaryUser = true });
+        var vm = CreateViewModel();
+
+        await StartAsMainUserAsync(vm);
+
+        Assert.True(vm.IsBriefing);
+        Assert.Empty(_speech.Spoken);
+        await PlayRoundAsync(vm, TimeSpan.FromMilliseconds(400));
+        await vm.NextLevelCommand.ExecuteAsync(null);
+
+        Assert.Empty(_speech.Spoken);
+
+
+        vm.ReadBriefingCommand.Execute(null);
+
+        Assert.Equal(vm.BriefingText, _speech.Spoken[^1]);
+    }
+
+    [Fact]
+    public async Task Briefing_IsReadAloudByItself_WhenAutomaticReadingIsOn()
+    {
+        _settings.Save(_settings.Current with { AutoReadGameInstructions = true });
+        await _db.People.SavePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Maria Huber", IsPrimaryUser = true });
+        var vm = CreateViewModel();
+
+        await StartAsMainUserAsync(vm);
+
+        Assert.True(vm.IsBriefing);
+        Assert.Equal([vm.BriefingText], _speech.Spoken);
+        await PlayRoundAsync(vm, TimeSpan.FromMilliseconds(400));
+        await vm.NextLevelCommand.ExecuteAsync(null);
+
+        Assert.Equal(2, _speech.Spoken.Count);
+        Assert.Equal(vm.BriefingText, _speech.Spoken[^1]);
+
+    }
+
     private ReactionTestViewModel CreateViewModel()
     {
         var random = new FixedRandomProvider(0.3);
@@ -462,6 +507,7 @@ public sealed class ReactionTestViewModelTests : IAsyncDisposable
             _images,
             _audio,
             _speech,
+            _settings,
             new QuizInvitationService(_cards, _db.Scores, _features, _time),
             _navigation,
             _dialogs,

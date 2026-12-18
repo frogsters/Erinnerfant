@@ -23,6 +23,7 @@ public sealed class Issue49Tests : IAsyncDisposable
     private readonly InMemoryMorningState _state = new();
     private readonly FakeNavigation _navigation = new();
     private readonly FakeTextToSpeechService _speech = new();
+    private readonly FakeSettingsService _settings = new();
     private readonly CardService _cards;
 
     public Issue49Tests()
@@ -233,6 +234,7 @@ public sealed class Issue49Tests : IAsyncDisposable
     [Fact]
     public async Task RecallQuiz_PlaysFiveDiaryPromptsScoresAndCompletesTheMorningRoutine()
     {
+        _settings.Save(_settings.Current with { AutoReadGameInstructions = true });
         AddWeek();
         var routine = CreateRoutine();
         var vm = CreateQuiz(routine);
@@ -298,6 +300,37 @@ public sealed class Issue49Tests : IAsyncDisposable
     private MorningRoutineService CreateRoutine() =>
         new(_pool, new DiarySummaryBuilder(), _state, _cards, new ManualTimeProvider(new DateTimeOffset(2026, 12, 12, 9, 0, 0, TimeSpan.Zero)), NullLogger<MorningRoutineService>.Instance);
 
+    [Fact]
+    public async Task RecallQuiz_Briefing_IsNotReadAloudByItself_WhenAutomaticReadingIsOff()
+    {
+        AddWeek();
+        var vm = CreateQuiz(CreateRoutine());
+        vm.Initialize(QuizLaunchRequest.ForMorningRoutine(Today));
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsBriefing);
+        Assert.Empty(_speech.Spoken);
+
+        vm.ReadAloudCommand.Execute(null);
+
+        Assert.Equal([vm.BriefingText], _speech.Spoken);
+    }
+
+    [Fact]
+    public async Task RecallQuiz_Briefing_IsReadAloudByItself_WhenAutomaticReadingIsOn()
+    {
+        _settings.Save(_settings.Current with { AutoReadGameInstructions = true });
+        AddWeek();
+        var vm = CreateQuiz(CreateRoutine());
+        vm.Initialize(QuizLaunchRequest.ForMorningRoutine(Today));
+
+        await vm.LoadCommand.ExecuteAsync(null);
+
+        Assert.True(vm.IsBriefing);
+        Assert.Equal([vm.BriefingText], _speech.Spoken);
+    }
+
     private RecallQuizViewModel CreateQuiz(MorningRoutineService routine)
     {
         var resolver = new QuizQuestionSourceResolver([new CatalogQuestionSource(_catalog, NullLogger<CatalogQuestionSource>.Instance), CreateDiarySource()]);
@@ -307,6 +340,7 @@ public sealed class Issue49Tests : IAsyncDisposable
             new PlayerService(_db.People, NullLogger<PlayerService>.Instance),
             routine,
             _speech,
+            _settings,
             new QuizInvitationService(_cards, _db.Scores, new FakeFeatureFlagService(), _time),
             _navigation,
             new FakeDialogService(),

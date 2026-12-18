@@ -17,6 +17,9 @@ public sealed partial class GalleryViewerViewModel : ViewModelBase, IDisposable
 {
     private readonly IPhotoGalleryService _galleries;
     private readonly ITextToSpeechService _speech;
+    private readonly IPhotoViewTracker? _photoViewTracker;
+    private readonly TimeProvider _timeProvider;
+    private CancellationTokenSource? _viewTracking;
     private IReadOnlyList<GalleryPhotoItem> _photos = [];
     private Guid _galleryId;
     private Guid? _initialPhotoId;
@@ -58,11 +61,15 @@ public sealed partial class GalleryViewerViewModel : ViewModelBase, IDisposable
     public GalleryViewerViewModel(
         IPhotoGalleryService galleries,
         ITextToSpeechService speech,
-        ILogger<GalleryViewerViewModel> logger)
+        ILogger<GalleryViewerViewModel> logger,
+        IPhotoViewTracker? photoViewTracker = null,
+        TimeProvider? timeProvider = null)
         : base(logger)
     {
         _galleries = galleries;
         _speech = speech;
+        _photoViewTracker = photoViewTracker;
+        _timeProvider = timeProvider ?? TimeProvider.System;
     }
 
     /// <summary>Gets a value indicating whether a photo is currently displayed.</summary>
@@ -215,11 +222,35 @@ public sealed partial class GalleryViewerViewModel : ViewModelBase, IDisposable
         }
     }
 
+    /// <summary>Stops any pending photo-view timer when leaving the gallery viewer.</summary>
+    public void StopViewTracking()
+    {
+        var current = _viewTracking;
+        _viewTracking = null;
+        if (current is not null)
+        {
+            try
+            {
+                current.Cancel();
+            }
+            catch (ObjectDisposedException)
+            {
+            }
+
+            current.Dispose();
+        }
+    }
+
     /// <inheritdoc />
-    public void Dispose() => StopReading();
+    public void Dispose()
+    {
+        StopReading();
+        StopViewTracking();
+    }
 
     private void ShowCurrent()
     {
+        StopViewTracking();
         if (_photos.Count == 0)
         {
             CurrentPhotoPath = null;
@@ -243,5 +274,38 @@ public sealed partial class GalleryViewerViewModel : ViewModelBase, IDisposable
         HasMultiplePhotos = _photos.Count > 1;
         CanGoPrevious = _currentIndex > 0;
         CanGoNext = _currentIndex < _photos.Count - 1;
+        StartViewTracking(current.Photo.Id);
+    }
+
+    private void StartViewTracking(Guid photoId)
+    {
+        if (_photoViewTracker is null || photoId == Guid.Empty)
+        {
+            return;
+        }
+
+        var cts = new CancellationTokenSource();
+        _viewTracking = cts;
+        _ = TrackViewAfterDelayAsync(photoId, cts);
+    }
+
+    private async Task TrackViewAfterDelayAsync(Guid photoId, CancellationTokenSource cts)
+    {
+        try
+        {
+            await Task.Delay(PhotoViewTracker.MinimumViewDuration, _timeProvider, cts.Token).ConfigureAwait(false);
+            if (!cts.IsCancellationRequested)
+            {
+                await _photoViewTracker!.RecordGalleryViewAsync(photoId, PhotoViewTracker.MinimumViewDuration, cts.Token).ConfigureAwait(false);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // User swiped away or left the viewer before the minimum duration elapsed.
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Tracking gallery view for photo {PhotoId} failed", photoId);
+        }
     }
 }

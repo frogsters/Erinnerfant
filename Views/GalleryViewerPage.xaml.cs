@@ -30,6 +30,7 @@ public partial class GalleryViewerPage : ContentPage
     protected override void OnDisappearing()
     {
         _viewModel.StopReading();
+        _viewModel.StopViewTracking();
         base.OnDisappearing();
     }
 }

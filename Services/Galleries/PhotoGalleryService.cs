@@ -20,6 +20,7 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
     private readonly IPhotoGalleryRepository _repository;
     private readonly IGalleryPhotoTagRepository? _tags;
     private readonly IKnowledgeWriter? _knowledge;
+    private readonly IPhotoViewRepository? _photoViews;
     private readonly GalleryStorageOptions _storage;
     private readonly TimeProvider _time;
     private readonly ILogger<PhotoGalleryService> _logger;
@@ -34,7 +35,8 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         TimeProvider time,
         ILogger<PhotoGalleryService> logger,
         IGalleryPhotoTagRepository? tags = null,
-        IKnowledgeWriter? knowledge = null)
+        IKnowledgeWriter? knowledge = null,
+        IPhotoViewRepository? photoViews = null)
     {
         ArgumentNullException.ThrowIfNull(repository);
         ArgumentNullException.ThrowIfNull(storage);
@@ -46,6 +48,7 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         _logger = logger;
         _tags = tags;
         _knowledge = knowledge;
+        _photoViews = photoViews;
     }
 
     /// <inheritdoc />
@@ -198,6 +201,11 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
             if (_knowledge is not null)
             {
                 await _knowledge.RemoveAsync(KnowledgeSourceKind.Galleries, photo.Id, cancellationToken).ConfigureAwait(false);
+            }
+
+            if (_photoViews is not null)
+            {
+                await _photoViews.DeleteAsync(photo.Id, cancellationToken).ConfigureAwait(false);
             }
         }
 
@@ -395,6 +403,11 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         if (_knowledge is not null)
         {
             await _knowledge.RemoveAsync(KnowledgeSourceKind.Galleries, photoId, cancellationToken).ConfigureAwait(false);
+        }
+
+        if (_photoViews is not null)
+        {
+            await _photoViews.DeleteAsync(photoId, cancellationToken).ConfigureAwait(false);
         }
 
         await _fileGate.WaitAsync(cancellationToken).ConfigureAwait(false);

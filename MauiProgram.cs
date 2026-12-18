@@ -376,6 +376,8 @@ public static class MauiProgram
         builder.Services.AddSingleton(new GalleryStorageOptions(Path.Combine(FileSystem.AppDataDirectory, GalleryStorageOptions.DefaultFolderName)));
         builder.Services.AddSingleton<IPhotoGalleryRepository, PhotoGalleryRepository>();
         builder.Services.AddSingleton<IGalleryPhotoTagRepository, GalleryPhotoTagRepository>();
+        builder.Services.AddSingleton<IPhotoViewRepository, PhotoViewRepository>();
+        builder.Services.AddSingleton<IPhotoViewTracker, PhotoViewTracker>();
         builder.Services.AddSingleton<IPhotoGalleryService, PhotoGalleryService>();
         builder.Services.AddSingleton<IUserPhotoPoolService, UserPhotoPoolService>();
         builder.Services.AddSingleton<IPuzzlePhotoCandidateProvider, UserPhotoPoolPuzzleProvider>();

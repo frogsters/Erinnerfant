@@ -84,6 +84,7 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<PhotoGallery>().ConfigureAwait(false);
             await connection.CreateTableAsync<GalleryPhoto>().ConfigureAwait(false);
             await connection.CreateTableAsync<GalleryPhotoTag>().ConfigureAwait(false);
+            await connection.CreateTableAsync<PhotoViewRecord>().ConfigureAwait(false);
             await connection.CreateTableAsync<KnowledgeEntry>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
             await BackfillScoringExclusionAsync(connection).ConfigureAwait(false);

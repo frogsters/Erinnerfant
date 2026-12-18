@@ -153,7 +153,7 @@ public sealed class AndroidCallLogSource : ICallLogSource
                     PhoneNumber = string.IsNullOrWhiteSpace(number) ? null : number,
                     ContactName = string.IsNullOrWhiteSpace(cachedName) ? null : cachedName,
                     DurationSeconds = duration,
-                    Direction = MapDirection(callType),
+                    Direction = AndroidCallLogTypes.ToDirection((int)callType),
                     TimestampUtc = DateTimeOffset.FromUnixTimeMilliseconds(dateMs).UtcDateTime,
                 });
             }
@@ -171,14 +171,6 @@ public sealed class AndroidCallLogSource : ICallLogSource
             return Array.Empty<CallLogEntry>();
         }
     }
-
-    private static CallDirection MapDirection(CallType type) => type switch
-    {
-        CallType.Incoming => CallDirection.Incoming,
-        CallType.Outgoing => CallDirection.Outgoing,
-        CallType.Missed or CallType.Rejected => CallDirection.Missed,
-        _ => CallDirection.Unknown,
-    };
 
     private sealed class ReadCallLogPermission : Permissions.BasePlatformPermission
     {

@@ -15,5 +15,8 @@ public enum CallDirection
     Missed,
 
     /// <summary>Any other entry, e.g. a voicemail.</summary>
-    Unknown
+    Unknown,
+
+    /// <summary>An incoming call the user declined (issue #153); stored separately from <see cref="Missed"/> since then.</summary>
+    Rejected
 }

@@ -70,7 +70,7 @@ public static class DiaryPresentation
         {
             CallDirection.Incoming => AppResources.DiaryCallIncomingFormat,
             CallDirection.Outgoing => AppResources.DiaryCallOutgoingFormat,
-            CallDirection.Missed => AppResources.DiaryCallMissedFormat,
+            CallDirection.Missed or CallDirection.Rejected => AppResources.DiaryCallMissedFormat,
             _ => AppResources.DiaryCallOtherFormat
         },
         caller);

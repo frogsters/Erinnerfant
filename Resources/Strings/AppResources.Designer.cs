@@ -17942,6 +17942,114 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Schaltflächen.
+        /// </summary>
+        public static string SettingsButtonPresentationTitle {
+            get {
+                return ResourceManager.GetString("SettingsButtonPresentationTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Legt fest, wie Knöpfe in der App aussehen: Symbol mit kleinem Text, größeres Symbol mit Text oder nur großer Text. Annehmen und Auflegen zeigen immer ein kurzes Wort unter dem Symbol..
+        /// </summary>
+        public static string SettingsButtonPresentationHint {
+            get {
+                return ResourceManager.GetString("SettingsButtonPresentationHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Symbol & Text.
+        /// </summary>
+        public static string ButtonPresentationIconWithLabel {
+            get {
+                return ResourceManager.GetString("ButtonPresentationIconWithLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Großes Symbol.
+        /// </summary>
+        public static string ButtonPresentationLargeIconWithLabel {
+            get {
+                return ResourceManager.GetString("ButtonPresentationLargeIconWithLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur Text.
+        /// </summary>
+        public static string ButtonPresentationTextOnly {
+            get {
+                return ResourceManager.GetString("ButtonPresentationTextOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du telefonierst mit {0}.
+        /// </summary>
+        public static string OngoingCallBannerTitleFormat {
+            get {
+                return ResourceManager.GetString("OngoingCallBannerTitleFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zum Gespräch.
+        /// </summary>
+        public static string OngoingCallBannerAction {
+            get {
+                return ResourceManager.GetString("OngoingCallBannerAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück zum Gespräch · {0}.
+        /// </summary>
+        public static string OngoingCallBannerActionWithDurationFormat {
+            get {
+                return ResourceManager.GetString("OngoingCallBannerActionWithDurationFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du telefonierst mit {0}. Tippen, um zum Gespräch zurückzukehren..
+        /// </summary>
+        public static string OngoingCallBannerDescriptionFormat {
+            get {
+                return ResourceManager.GetString("OngoingCallBannerDescriptionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Du telefonierst · {0}.
+        /// </summary>
+        public static string InCallStatusActiveWithDurationFormat {
+            get {
+                return ResourceManager.GetString("InCallStatusActiveWithDurationFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string InCallKeypadClose {
+            get {
+                return ResourceManager.GetString("InCallKeypadClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tasten.
+        /// </summary>
+        public static string InCallKeypadLabel {
+            get {
+                return ResourceManager.GetString("InCallKeypadLabel", resourceCulture);
+            }
+        }
+
         public static string InfoHintDescriptionFormat {
             get {
                 return ResourceManager.GetString("InfoHintDescriptionFormat", resourceCulture);

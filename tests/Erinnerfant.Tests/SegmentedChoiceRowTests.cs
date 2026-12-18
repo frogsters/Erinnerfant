@@ -14,6 +14,7 @@ public class SegmentedChoiceRowTests
     [
         AppResources.SettingsThemeTitle,
         AppResources.SettingsContrastTitle,
+            AppResources.SettingsButtonPresentationTitle,
         AppResources.SettingsTextScaleTitle,
         AppResources.SettingsHelpButtonTitle,
         AppResources.SettingsSimpleViewTitle,

@@ -23,7 +23,9 @@ public sealed record ThemePalette(
     RgbColor Emergency,
     RgbColor OnEmergency,
     RgbColor EmergencyPressed,
-    RgbColor EmergencyStroke)
+    RgbColor EmergencyStroke,
+    RgbColor OngoingCallBanner,
+    RgbColor OnOngoingCallBanner)
 {
     /// <summary>Gets every resource key a palette defines, in declaration order.</summary>
     public static IReadOnlyList<string> Keys { get; } = new[]
@@ -34,7 +36,8 @@ public sealed record ThemePalette(
         ThemeColorKeys.Primary, ThemeColorKeys.OnPrimary, ThemeColorKeys.PrimaryPressed,
         ThemeColorKeys.SecondaryPressed, ThemeColorKeys.Danger, ThemeColorKeys.DisabledBackground,
         ThemeColorKeys.DisabledText, ThemeColorKeys.Emergency, ThemeColorKeys.OnEmergency,
-        ThemeColorKeys.EmergencyPressed, ThemeColorKeys.EmergencyStroke
+        ThemeColorKeys.EmergencyPressed, ThemeColorKeys.EmergencyStroke,
+        ThemeColorKeys.OngoingCallBanner, ThemeColorKeys.OnOngoingCallBanner
     };
 
     /// <summary>Creates a palette by looking up every key in <see cref="Keys"/>.</summary>
@@ -62,7 +65,9 @@ public sealed record ThemePalette(
             lookup(ThemeColorKeys.Emergency),
             lookup(ThemeColorKeys.OnEmergency),
             lookup(ThemeColorKeys.EmergencyPressed),
-            lookup(ThemeColorKeys.EmergencyStroke));
+            lookup(ThemeColorKeys.EmergencyStroke),
+            lookup(ThemeColorKeys.OngoingCallBanner),
+            lookup(ThemeColorKeys.OnOngoingCallBanner));
     }
 
     /// <summary>Gets the color stored for <paramref name="key"/>.</summary>
@@ -89,6 +94,8 @@ public sealed record ThemePalette(
         ThemeColorKeys.OnEmergency => OnEmergency,
         ThemeColorKeys.EmergencyPressed => EmergencyPressed,
         ThemeColorKeys.EmergencyStroke => EmergencyStroke,
+        ThemeColorKeys.OngoingCallBanner => OngoingCallBanner,
+        ThemeColorKeys.OnOngoingCallBanner => OnOngoingCallBanner,
         _ => throw new KeyNotFoundException($"'{key}' is not a palette key.")
     };
 

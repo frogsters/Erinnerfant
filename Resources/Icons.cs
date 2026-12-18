@@ -119,6 +119,15 @@ public static class Icons
     /// <summary>Phone handset, used for calls.</summary>
     public const string Call = "\ue0b0";
 
+    /// <summary>Phone handset down, used to hang up or reject a call (issue #134).</summary>
+    public const string CallEnd = "\ue0b1";
+
+    /// <summary>Dialpad grid, used to toggle the keypad during a call (issue #134).</summary>
+    public const string Dialpad = "\ue0bc";
+
+    /// <summary>Crossed-out microphone, used for mute during a call (issue #134).</summary>
+    public const string MicOff = "\ue02b";
+
     /// <summary>Arrow into a handset, used for incoming calls.</summary>
     public const string CallIncoming = "\ue0b5";
 

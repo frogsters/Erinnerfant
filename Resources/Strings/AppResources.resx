@@ -6020,6 +6020,42 @@
   <data name="SetupPermissionsDialerMissingHint" xml:space="preserve">
     <value>Lege Erinnerfant als Standard-Telefon-App fest, damit Anrufe direkt hier laufen und die Anrufliste übernommen wird.</value>
   </data>
+  <data name="SettingsButtonPresentationTitle" xml:space="preserve">
+    <value>Schaltflächen</value>
+  </data>
+  <data name="SettingsButtonPresentationHint" xml:space="preserve">
+    <value>Legt fest, wie Knöpfe in der App aussehen: Symbol mit kleinem Text, größeres Symbol mit Text oder nur großer Text. Annehmen und Auflegen zeigen immer ein kurzes Wort unter dem Symbol.</value>
+  </data>
+  <data name="ButtonPresentationIconWithLabel" xml:space="preserve">
+    <value>Symbol &amp; Text</value>
+  </data>
+  <data name="ButtonPresentationLargeIconWithLabel" xml:space="preserve">
+    <value>Großes Symbol</value>
+  </data>
+  <data name="ButtonPresentationTextOnly" xml:space="preserve">
+    <value>Nur Text</value>
+  </data>
+  <data name="OngoingCallBannerTitleFormat" xml:space="preserve">
+    <value>Du telefonierst mit {0}</value>
+  </data>
+  <data name="OngoingCallBannerAction" xml:space="preserve">
+    <value>Zurück zum Gespräch</value>
+  </data>
+  <data name="OngoingCallBannerActionWithDurationFormat" xml:space="preserve">
+    <value>Zurück zum Gespräch · {0}</value>
+  </data>
+  <data name="OngoingCallBannerDescriptionFormat" xml:space="preserve">
+    <value>Du telefonierst mit {0}. Tippen, um zum Gespräch zurückzukehren.</value>
+  </data>
+  <data name="InCallStatusActiveWithDurationFormat" xml:space="preserve">
+    <value>Du telefonierst · {0}</value>
+  </data>
+  <data name="InCallKeypadClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="InCallKeypadLabel" xml:space="preserve">
+    <value>Tasten</value>
+  </data>
   <data name="InfoHintDescriptionFormat" xml:space="preserve">
     <value>Erklärung: {0}</value>
   </data>

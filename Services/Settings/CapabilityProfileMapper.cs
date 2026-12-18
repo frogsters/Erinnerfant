@@ -72,6 +72,13 @@ public sealed class CapabilityProfileMapper : ICapabilityProfileMapper
 
         var showTamagotchi = !simpleView && contrast != ContrastMode.High;
 
+        // 6. Button presentation (issues #133, #134): Vision & PhoneExperience decide.
+        var buttonPresentation = profile.Vision == CapabilityLevel.StrongSupport
+            ? ButtonPresentation.TextOnly
+            : profile.Vision == CapabilityLevel.Independent && profile.PhoneExperience == CapabilityLevel.Independent
+                ? ButtonPresentation.IconWithLabel
+                : ButtonPresentation.LargeIconWithLabel;
+
         return current with
         {
             TextScale = textScale,
@@ -88,6 +95,7 @@ public sealed class CapabilityProfileMapper : ICapabilityProfileMapper
             InteractionMode = interactionMode,
             PlaceAddPermission = placeAddPermission,
             ShowTamagotchi = showTamagotchi,
+            ButtonPresentation = buttonPresentation,
         };
     }
 

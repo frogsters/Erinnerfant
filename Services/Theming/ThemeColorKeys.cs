@@ -65,6 +65,12 @@ public static class ThemeColorKeys
     /// <summary>Outline of the help button, keeping it visible against the page.</summary>
     public const string EmergencyStroke = "EmergencyStroke";
 
+    /// <summary>Green fill of the ongoing-call status banner (issues #133, #134).</summary>
+    public const string OngoingCallBanner = "OngoingCallBanner";
+
+    /// <summary>Text and icons on <see cref="OngoingCallBanner"/>.</summary>
+    public const string OnOngoingCallBanner = "OnOngoingCallBanner";
+
     /// <summary>
     /// Brush resources for brush-typed properties such as <c>Border.Stroke</c>, mapped to the color they mirror.
     /// </summary>

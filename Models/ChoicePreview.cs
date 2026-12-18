@@ -32,6 +32,9 @@ public enum ChoicePreviewKind
 
     /// <summary>A mini start page header with or without Eli the elephant (issue #131).</summary>
     Mascot,
+
+    /// <summary>A mini button showing icon + small label, larger icon + label, or text only (issues #133, #134).</summary>
+    ButtonPresentation,
 }
 
 /// <summary>
@@ -59,7 +62,8 @@ public sealed record ChoicePreview(
     ChoicePreview? Alternate = null,
     double SampleFontSize = 16,
     double StrokeThickness = 1,
-    bool IsOn = false)
+    bool IsOn = false,
+    ButtonPresentation ButtonMode = ButtonPresentation.IconWithLabel)
 {
     /// <summary>Font size of the "Aa" sample at the normal text size.</summary>
     public const double BaseSampleFontSize = 20;
@@ -100,6 +104,15 @@ public sealed record ChoicePreview(
     /// <summary>Gets whether the mascot preview shows Eli.</summary>
     public bool ShowsMascot => Kind == ChoicePreviewKind.Mascot && IsOn;
 
+    /// <summary>Gets whether the button presentation preview shows a compact icon + small label.</summary>
+    public bool ShowsCompactButton => Kind == ChoicePreviewKind.ButtonPresentation && ButtonMode == ButtonPresentation.IconWithLabel;
+
+    /// <summary>Gets whether the button presentation preview shows a larger icon + label.</summary>
+    public bool ShowsLargeIconButton => Kind == ChoicePreviewKind.ButtonPresentation && ButtonMode == ButtonPresentation.LargeIconWithLabel;
+
+    /// <summary>Gets whether the button presentation preview shows text only.</summary>
+    public bool ShowsTextOnlyButton => Kind == ChoicePreviewKind.ButtonPresentation && ButtonMode == ButtonPresentation.TextOnly;
+
     /// <summary>Creates the mini phone preview of using Erinnerfant as the home screen (<paramref name="asHomeScreen"/>) or as a normal app.</summary>
     public static ChoicePreview ForHomeScreen(bool asHomeScreen) => new(ChoicePreviewKind.HomeScreen, IsOn: asHomeScreen);
 
@@ -114,6 +127,9 @@ public sealed record ChoicePreview(
 
     /// <summary>Creates the mini header preview with (<paramref name="shown"/>) or without Eli.</summary>
     public static ChoicePreview ForMascot(bool shown) => new(ChoicePreviewKind.Mascot, IsOn: shown);
+
+    /// <summary>Creates the mini button preview for <paramref name="mode"/>.</summary>
+    public static ChoicePreview ForButtonPresentation(ButtonPresentation mode) => new(ChoicePreviewKind.ButtonPresentation, ButtonMode: mode);
 
     /// <summary>Creates the phone wireframe preview of a help button style.</summary>
     public static ChoicePreview ForHelpButton(HelpButtonStyle style) => new(ChoicePreviewKind.HelpButton, HelpStyle: style);

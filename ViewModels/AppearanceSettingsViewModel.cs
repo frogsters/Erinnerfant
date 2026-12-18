@@ -113,6 +113,19 @@ public class AppearanceSettingsViewModel : ViewModelBase
             preferVisualCards: true));
 
         groups.Add(new(
+            AppResources.SettingsButtonPresentationTitle,
+            current.ButtonPresentation,
+            new Choice[]
+            {
+                new(AppResources.ButtonPresentationIconWithLabel, ButtonPresentation.IconWithLabel, Preview: ChoicePreview.ForButtonPresentation(ButtonPresentation.IconWithLabel)),
+                new(AppResources.ButtonPresentationLargeIconWithLabel, ButtonPresentation.LargeIconWithLabel, Preview: ChoicePreview.ForButtonPresentation(ButtonPresentation.LargeIconWithLabel)),
+                new(AppResources.ButtonPresentationTextOnly, ButtonPresentation.TextOnly, Preview: ChoicePreview.ForButtonPresentation(ButtonPresentation.TextOnly))
+            },
+            value => Save(s => s with { ButtonPresentation = (ButtonPresentation)value }),
+            AppResources.SettingsButtonPresentationHint,
+            preferVisualCards: true));
+
+        groups.Add(new(
             AppResources.SettingsCardToneTitle,
             current.MuteCardTones,
             new Choice[]

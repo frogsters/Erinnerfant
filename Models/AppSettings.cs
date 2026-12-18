@@ -105,6 +105,20 @@ public enum TamagotchiScene
     Desert = 1
 }
 
+/// <summary>How buttons across the app combine icons and labels (issues #133, #134).</summary>
+/// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
+public enum ButtonPresentation
+{
+    /// <summary>Icon with a small label below (default, both seeing and phone experience independent).</summary>
+    IconWithLabel = 0,
+
+    /// <summary>Larger icon with a label below or beside it (when seeing or phone experience needs support).</summary>
+    LargeIconWithLabel = 1,
+
+    /// <summary>Text only, large (when seeing needs strong support).</summary>
+    TextOnly = 2
+}
+
 /// <summary>How the reminder to note a finished phone call reaches the user (issue #33).</summary>
 /// <remarks>Values are fixed explicitly: new options are appended, so stored settings never change meaning.</remarks>
 public enum CallNoteReminderChannel
@@ -220,7 +234,8 @@ public sealed record AppSettings(
     InteractionMode InteractionMode = InteractionMode.Both,
     bool ShowOtherContacts = false,
     bool AllowContactEditing = false,
-    bool AutoReadGameInstructions = false)
+    bool AutoReadGameInstructions = false,
+    ButtonPresentation ButtonPresentation = ButtonPresentation.IconWithLabel)
 {
     /// <summary>The fewest check-ins per day.</summary>
     public const int MinCheckInsPerDay = 1;

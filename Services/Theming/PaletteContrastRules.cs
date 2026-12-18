@@ -31,7 +31,8 @@ public static class PaletteContrastRules
         new(ThemeColorKeys.Danger, ThemeColorKeys.PageBackground),
         new(ThemeColorKeys.Danger, ThemeColorKeys.Surface),
         new(ThemeColorKeys.OnEmergency, ThemeColorKeys.Emergency),
-        new(ThemeColorKeys.OnEmergency, ThemeColorKeys.EmergencyPressed)
+        new(ThemeColorKeys.OnEmergency, ThemeColorKeys.EmergencyPressed),
+        new(ThemeColorKeys.OnOngoingCallBanner, ThemeColorKeys.OngoingCallBanner)
     };
 
     /// <summary>Gets the outlines of interactive components (WCAG 1.4.11).</summary>

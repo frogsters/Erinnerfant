@@ -222,6 +222,39 @@
                     </Grid>
                 </Border>
 
+                <!-- Button presentation (issue #134): icon + small text, larger icon + text, or text only. -->
+                <Border Style="{StaticResource PreviewScreenFrame}"
+                        BackgroundColor="{DynamicResource Surface}"
+                        IsVisible="{Binding IsButtonPresentationPreview}">
+                    <Grid AutomationProperties.IsInAccessibleTree="False">
+                        <VerticalStackLayout Spacing="2" HorizontalOptions="Center" VerticalOptions="Center"
+                                             IsVisible="{Binding Preview.ShowsCompactButton}">
+                            <Border WidthRequest="24" HeightRequest="24" StrokeThickness="0" StrokeShape="RoundRectangle 12"
+                                    BackgroundColor="{DynamicResource SurfaceVariant}" HorizontalOptions="Center">
+                                <Label Style="{StaticResource IconLabel}" FontSize="14" TextColor="{DynamicResource Primary}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" Text="{x:Static res:Icons.VolumeUp}" />
+                            </Border>
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="4" WidthRequest="26" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Spacing="3" HorizontalOptions="Center" VerticalOptions="Center"
+                                             IsVisible="{Binding Preview.ShowsLargeIconButton}">
+                            <Border WidthRequest="30" HeightRequest="30" StrokeThickness="0" StrokeShape="RoundRectangle 15"
+                                    BackgroundColor="{DynamicResource SurfaceVariant}" HorizontalOptions="Center">
+                                <Label Style="{StaticResource IconLabel}" FontSize="18" TextColor="{DynamicResource Primary}"
+                                       HorizontalOptions="Center" VerticalOptions="Center" Text="{x:Static res:Icons.VolumeUp}" />
+                            </Border>
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="5" WidthRequest="34" HorizontalOptions="Center" />
+                        </VerticalStackLayout>
+                        <Border Padding="6,4" StrokeThickness="1" Stroke="{DynamicResource SurfaceStroke}"
+                                StrokeShape="RoundRectangle 8" BackgroundColor="{DynamicResource SurfaceVariant}"
+                                HorizontalOptions="Center" VerticalOptions="Center"
+                                IsVisible="{Binding Preview.ShowsTextOnlyButton}">
+                            <Label Text="Aa" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource OnSurface}"
+                                   HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                    </Grid>
+                </Border>
+
                 <HorizontalStackLayout Spacing="3"
                                        HorizontalOptions="Center">
                     <Label Style="{StaticResource IconLabel}"

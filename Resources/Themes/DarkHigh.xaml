@@ -27,6 +27,8 @@
     <Color x:Key="EmergencyPressed">#5C0000</Color>
     <Color x:Key="EmergencyStroke">#FFB4AB</Color>
     <Color x:Key="EmergencyText">#FFFFFF</Color>
+    <Color x:Key="OngoingCallBanner">#0E5A27</Color>
+    <Color x:Key="OnOngoingCallBanner">#FFFFFF</Color>
 
     <!-- Brush variants for Brush-typed properties such as Border.Stroke -->
     <SolidColorBrush x:Key="SurfaceStrokeBrush" Color="#FFFFFF" />

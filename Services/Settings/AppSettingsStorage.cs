@@ -100,6 +100,9 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.AutoReadGameInstructions"/> (added with the optional game briefing speech of issue #125).</summary>
     public const string AutoReadGameInstructionsKey = "settings.autoReadGameInstructions";
 
+    /// <summary>Key of <see cref="AppSettings.ButtonPresentation"/> (issues #133, #134).</summary>
+    public const string ButtonPresentationKey = "settings.buttonPresentation";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -136,7 +139,8 @@ public static class AppSettingsStorage
             [InteractionModeKey] = SettingsValueParser.ToStoredValue(settings.InteractionMode),
             [ShowOtherContactsKey] = SettingsValueParser.ToStoredValue(settings.ShowOtherContacts),
             [AllowContactEditingKey] = SettingsValueParser.ToStoredValue(settings.AllowContactEditing),
-            [AutoReadGameInstructionsKey] = SettingsValueParser.ToStoredValue(settings.AutoReadGameInstructions)
+            [AutoReadGameInstructionsKey] = SettingsValueParser.ToStoredValue(settings.AutoReadGameInstructions),
+            [ButtonPresentationKey] = SettingsValueParser.ToStoredValue(settings.ButtonPresentation)
         };
     }
 
@@ -182,7 +186,8 @@ public static class AppSettingsStorage
             Read(read, InteractionModeKey, interactionFallback, SettingsValueParser.TryParse, logger),
             Read(read, ShowOtherContactsKey, Defaults.ShowOtherContacts, SettingsValueParser.TryParseFlag, logger),
             Read(read, AllowContactEditingKey, Defaults.AllowContactEditing, SettingsValueParser.TryParseFlag, logger),
-            Read(read, AutoReadGameInstructionsKey, Defaults.AutoReadGameInstructions, SettingsValueParser.TryParseFlag, logger));
+            Read(read, AutoReadGameInstructionsKey, Defaults.AutoReadGameInstructions, SettingsValueParser.TryParseFlag, logger),
+            Read(read, ButtonPresentationKey, Defaults.ButtonPresentation, SettingsValueParser.TryParse, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

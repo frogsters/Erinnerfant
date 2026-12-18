@@ -72,6 +72,9 @@ public partial class ChoiceOptionViewModel : ObservableObject
     /// <summary>Gets whether this option shows the mini header of the Eli choice (issue #131).</summary>
     public bool IsMascotPreview => Preview?.Kind == ChoicePreviewKind.Mascot;
 
+    /// <summary>Gets whether this option shows a button presentation mode (issue #134).</summary>
+    public bool IsButtonPresentationPreview => Preview?.Kind == ChoicePreviewKind.ButtonPresentation;
+
     /// <summary>Gets a value indicating whether an icon is shown.</summary>
     public bool HasGlyph => Glyph is not null;
 

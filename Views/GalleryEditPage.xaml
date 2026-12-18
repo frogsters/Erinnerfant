@@ -134,6 +134,45 @@
                                     </HorizontalStackLayout>
                                 </Grid>
 
+                                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                     IsVisible="{Binding HasTags}">
+                                    <controls:WrapLayout HorizontalSpacing="6"
+                                                         VerticalSpacing="6"
+                                                         BindableLayout.ItemsSource="{Binding Tags}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:GalleryEditPhotoTagViewModel">
+                                                <Button Style="{StaticResource SecondaryButton}"
+                                                        MinimumHeightRequest="40"
+                                                        Padding="12,6"
+                                                        Text="{Binding DisplayText}"
+                                                        SemanticProperties.Description="{Binding RemoveDescription}"
+                                                        Command="{Binding RemoveCommand}" />
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </controls:WrapLayout>
+                                </VerticalStackLayout>
+
+                                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                     IsVisible="{Binding IsExcludedFromRiddle}">
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           FontAttributes="Bold"
+                                           Text="{x:Static strings:AppResources.GalleryEditExcludedFromRiddleBadge}" />
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            Text="{x:Static strings:AppResources.GalleryEditIncludeInRiddleButton}"
+                                            Command="{Binding IncludeInRiddleCommand}" />
+                                </VerticalStackLayout>
+
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="{DynamicResource SpacingXS}">
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            Text="{x:Static strings:AppResources.GalleryEditAddPersonTagButton}"
+                                            Command="{Binding AddPersonTagCommand}" />
+                                    <Button Grid.Column="1"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Text="{x:Static strings:AppResources.GalleryEditAddPlaceTagButton}"
+                                            Command="{Binding AddPlaceTagCommand}" />
+                                </Grid>
+
                                 <Grid ColumnDefinitions="*,*,*"
                                       ColumnSpacing="{DynamicResource SpacingXS}">
                                     <Button Style="{StaticResource SecondaryButton}"

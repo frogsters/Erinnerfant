@@ -18189,5 +18189,77 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("PictureRiddleBriefing", resourceCulture);
             }
         }
+        /// <summary>Looks up a localized string similar to GalleryEditAddPersonTagButton.</summary>
+        public static string GalleryEditAddPersonTagButton {
+            get {
+                return ResourceManager.GetString("GalleryEditAddPersonTagButton", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditAddPlaceTagButton.</summary>
+        public static string GalleryEditAddPlaceTagButton {
+            get {
+                return ResourceManager.GetString("GalleryEditAddPlaceTagButton", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditChoosePersonTitle.</summary>
+        public static string GalleryEditChoosePersonTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditChoosePersonTitle", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditChoosePlaceTitle.</summary>
+        public static string GalleryEditChoosePlaceTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditChoosePlaceTitle", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditNewPersonOption.</summary>
+        public static string GalleryEditNewPersonOption {
+            get {
+                return ResourceManager.GetString("GalleryEditNewPersonOption", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditNewPlaceOption.</summary>
+        public static string GalleryEditNewPlaceOption {
+            get {
+                return ResourceManager.GetString("GalleryEditNewPlaceOption", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditNewPersonMessage.</summary>
+        public static string GalleryEditNewPersonMessage {
+            get {
+                return ResourceManager.GetString("GalleryEditNewPersonMessage", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditNewPlaceMessage.</summary>
+        public static string GalleryEditNewPlaceMessage {
+            get {
+                return ResourceManager.GetString("GalleryEditNewPlaceMessage", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditTagAccept.</summary>
+        public static string GalleryEditTagAccept {
+            get {
+                return ResourceManager.GetString("GalleryEditTagAccept", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditRemoveTagDescriptionFormat.</summary>
+        public static string GalleryEditRemoveTagDescriptionFormat {
+            get {
+                return ResourceManager.GetString("GalleryEditRemoveTagDescriptionFormat", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditExcludedFromRiddleBadge.</summary>
+        public static string GalleryEditExcludedFromRiddleBadge {
+            get {
+                return ResourceManager.GetString("GalleryEditExcludedFromRiddleBadge", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to GalleryEditIncludeInRiddleButton.</summary>
+        public static string GalleryEditIncludeInRiddleButton {
+            get {
+                return ResourceManager.GetString("GalleryEditIncludeInRiddleButton", resourceCulture);
+            }
+        }
     }
 }

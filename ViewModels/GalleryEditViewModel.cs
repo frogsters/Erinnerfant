@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Data;
 using Erinnerfant.Models.Galleries;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
@@ -20,6 +21,11 @@ public sealed partial class GalleryEditViewModel : AdminViewModelBase
     private readonly IPhotoGalleryService _galleries;
     private readonly IPhotoPicker _picker;
     private readonly IDialogService _dialogs;
+    private readonly IPersonRepository? _people;
+    private readonly IContactRepository? _contacts;
+    private readonly IPlaceRepository? _places;
+    private readonly IPhotoViewRepository? _photoViews;
+    private readonly IPhotoViewTracker? _photoViewTracker;
     private Guid _galleryId;
     private PhotoGallery? _gallery;
     private bool _isLoading;
@@ -48,12 +54,22 @@ public sealed partial class GalleryEditViewModel : AdminViewModelBase
         IPhotoPicker picker,
         IDialogService dialogs,
         IAdminSessionService adminSession,
-        ILogger<GalleryEditViewModel> logger)
+        ILogger<GalleryEditViewModel> logger,
+        IPersonRepository? people = null,
+        IContactRepository? contacts = null,
+        IPlaceRepository? places = null,
+        IPhotoViewRepository? photoViews = null,
+        IPhotoViewTracker? photoViewTracker = null)
         : base(adminSession, logger)
     {
         _galleries = galleries;
         _picker = picker;
         _dialogs = dialogs;
+        _people = people;
+        _contacts = contacts;
+        _places = places;
+        _photoViews = photoViews;
+        _photoViewTracker = photoViewTracker;
     }
 
     /// <summary>Gets the photos in this gallery in display order.</summary>
@@ -167,11 +183,19 @@ public sealed partial class GalleryEditViewModel : AdminViewModelBase
             ShowInDashboardWidget = gallery.ShowInDashboardWidget;
 
             var items = await _galleries.GetPhotosAsync(gallery.Id);
+            var allTags = (await _galleries.GetAllPhotoTagsAsync()).ToLookup(t => t.PhotoId);
+            var excludedIds = _photoViews is null
+                ? new HashSet<Guid>()
+                : (await _photoViews.GetAllAsync()).Where(v => v.IsExcludedFromRiddle).Select(v => v.PhotoId).ToHashSet();
+
             Photos.Clear();
             for (var i = 0; i < items.Count; i++)
             {
                 var item = items[i];
                 var isCover = gallery.CoverPhotoId == item.Photo.Id || (!gallery.CoverPhotoId.HasValue && i == 0);
+                var photoTags = allTags[item.Photo.Id]
+                    .Select(t => new GalleryEditPhotoTagViewModel(t, RemoveTagAsync))
+                    .ToList();
                 Photos.Add(new GalleryEditPhotoViewModel(
                     item,
                     isCover,
@@ -180,7 +204,12 @@ public sealed partial class GalleryEditViewModel : AdminViewModelBase
                     editCaption: EditCaptionAsync,
                     setCover: SetCoverAsync,
                     move: MovePhotoAsync,
-                    delete: DeletePhotoAsync));
+                    delete: DeletePhotoAsync,
+                    tags: photoTags,
+                    isExcludedFromRiddle: excludedIds.Contains(item.Photo.Id),
+                    addPersonTag: id => AddTagAsync(id, GalleryPhotoTagKind.Person),
+                    addPlaceTag: id => AddTagAsync(id, GalleryPhotoTagKind.Place),
+                    includeInRiddle: IncludeInRiddleAsync));
             }
 
             HasNoPhotos = Photos.Count == 0;
@@ -230,6 +259,101 @@ public sealed partial class GalleryEditViewModel : AdminViewModelBase
         await ReloadInternalAsync();
     });
 
+    private Task AddTagAsync(Guid photoId, GalleryPhotoTagKind kind) => RunAdminAsync(async () =>
+    {
+        var suggestions = new List<(string Label, Guid? ReferenceId)>();
+        if (kind == GalleryPhotoTagKind.Person)
+        {
+            if (_people is not null)
+            {
+                var people = await _people.GetPeopleAsync();
+                suggestions.AddRange(people
+                    .Where(p => !string.IsNullOrWhiteSpace(p.Name))
+                    .Select(p => (p.Name.Trim(), (Guid?)p.Id)));
+            }
+
+            if (_contacts is not null)
+            {
+                var contacts = await _contacts.GetContactsAsync();
+                suggestions.AddRange(contacts
+                    .Where(c => !string.IsNullOrWhiteSpace(c.DisplayName))
+                    .Select(c => (c.DisplayName.Trim(), (Guid?)c.Id)));
+            }
+        }
+        else if (_places is not null)
+        {
+            var places = await _places.GetPlacesAsync();
+            suggestions.AddRange(places
+                .Where(p => !string.IsNullOrWhiteSpace(p.Name))
+                .Select(p => (p.Name.Trim(), (Guid?)p.Id)));
+        }
+
+        var distinct = suggestions
+            .GroupBy(s => s.Label, StringComparer.OrdinalIgnoreCase)
+            .Select(g => g.First())
+            .OrderBy(s => s.Label, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+
+        var newOption = kind == GalleryPhotoTagKind.Person
+            ? AppResources.GalleryEditNewPersonOption
+            : AppResources.GalleryEditNewPlaceOption;
+        var title = kind == GalleryPhotoTagKind.Person
+            ? AppResources.GalleryEditChoosePersonTitle
+            : AppResources.GalleryEditChoosePlaceTitle;
+
+        string? chosenLabel = null;
+        Guid? chosenRef = null;
+        if (distinct.Count > 0)
+        {
+            var options = distinct.Select(s => s.Label).Append(newOption).ToList();
+            var picked = await _dialogs.ChooseAsync(title, AppResources.CommonCancel, options);
+            if (string.IsNullOrWhiteSpace(picked))
+            {
+                return;
+            }
+
+            if (!string.Equals(picked, newOption, StringComparison.Ordinal))
+            {
+                var match = distinct.FirstOrDefault(s => string.Equals(s.Label, picked, StringComparison.OrdinalIgnoreCase));
+                chosenLabel = match.Label ?? picked;
+                chosenRef = match.ReferenceId;
+            }
+        }
+
+        if (chosenLabel is null)
+        {
+            var promptMsg = kind == GalleryPhotoTagKind.Person
+                ? AppResources.GalleryEditNewPersonMessage
+                : AppResources.GalleryEditNewPlaceMessage;
+            var entered = await _dialogs.PromptAsync(title, promptMsg, AppResources.GalleryEditTagAccept, AppResources.CommonCancel);
+            if (string.IsNullOrWhiteSpace(entered))
+            {
+                return;
+            }
+
+            chosenLabel = entered.Trim();
+        }
+
+        await _galleries.AddPhotoTagAsync(photoId, kind, chosenLabel, chosenRef);
+        await ReloadInternalAsync();
+    });
+
+    private Task RemoveTagAsync(Guid tagId) => RunAdminAsync(async () =>
+    {
+        await _galleries.RemovePhotoTagAsync(tagId);
+        await ReloadInternalAsync();
+    });
+
+    private Task IncludeInRiddleAsync(Guid photoId) => RunAdminAsync(async () =>
+    {
+        if (_photoViewTracker is not null)
+        {
+            await _photoViewTracker.IncludeInRiddleAsync(photoId);
+        }
+
+        await ReloadInternalAsync();
+    });
+
     private Task DeletePhotoAsync(Guid photoId) => RunAdminAsync(async () =>
     {
         var confirmed = await _dialogs.ConfirmAsync(
@@ -255,6 +379,9 @@ public sealed partial class GalleryEditPhotoViewModel
     private readonly Func<Guid, Task> _setCover;
     private readonly Func<Guid, int, Task> _move;
     private readonly Func<Guid, Task> _delete;
+    private readonly Func<Guid, Task>? _addPersonTag;
+    private readonly Func<Guid, Task>? _addPlaceTag;
+    private readonly Func<Guid, Task>? _includeInRiddle;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="GalleryEditPhotoViewModel"/> class.
@@ -267,7 +394,12 @@ public sealed partial class GalleryEditPhotoViewModel
         Func<GalleryPhotoItem, Task> editCaption,
         Func<Guid, Task> setCover,
         Func<Guid, int, Task> move,
-        Func<Guid, Task> delete)
+        Func<Guid, Task> delete,
+        IReadOnlyList<GalleryEditPhotoTagViewModel>? tags = null,
+        bool isExcludedFromRiddle = false,
+        Func<Guid, Task>? addPersonTag = null,
+        Func<Guid, Task>? addPlaceTag = null,
+        Func<Guid, Task>? includeInRiddle = null)
     {
         _item = item;
         IsCover = isCover;
@@ -277,6 +409,11 @@ public sealed partial class GalleryEditPhotoViewModel
         _setCover = setCover;
         _move = move;
         _delete = delete;
+        Tags = tags ?? [];
+        IsExcludedFromRiddle = isExcludedFromRiddle;
+        _addPersonTag = addPersonTag;
+        _addPlaceTag = addPlaceTag;
+        _includeInRiddle = includeInRiddle;
     }
 
     /// <summary>Gets the photo identifier.</summary>
@@ -305,6 +442,15 @@ public sealed partial class GalleryEditPhotoViewModel
     /// <summary>Gets a value indicating whether this photo can move down.</summary>
     public bool CanMoveDown { get; }
 
+    /// <summary>Gets the person and place tags attached to this photo (issue #140).</summary>
+    public IReadOnlyList<GalleryEditPhotoTagViewModel> Tags { get; }
+
+    /// <summary>Gets a value indicating whether the photo has at least one tag.</summary>
+    public bool HasTags => Tags.Count > 0;
+
+    /// <summary>Gets a value indicating whether the photo was excluded from the picture riddle via "Kenne ich nicht".</summary>
+    public bool IsExcludedFromRiddle { get; }
+
     [RelayCommand]
     private Task EditCaptionAsync() => _editCaption(_item);
 
@@ -319,4 +465,49 @@ public sealed partial class GalleryEditPhotoViewModel
 
     [RelayCommand]
     private Task DeleteAsync() => _delete(Id);
+
+    [RelayCommand]
+    private Task AddPersonTagAsync() => _addPersonTag?.Invoke(Id) ?? Task.CompletedTask;
+
+    [RelayCommand]
+    private Task AddPlaceTagAsync() => _addPlaceTag?.Invoke(Id) ?? Task.CompletedTask;
+
+    [RelayCommand]
+    private Task IncludeInRiddleAsync() => _includeInRiddle?.Invoke(Id) ?? Task.CompletedTask;
+}
+
+/// <summary>One removable person or place tag chip inside <see cref="GalleryEditPhotoViewModel"/> (issue #140).</summary>
+public sealed partial class GalleryEditPhotoTagViewModel
+{
+    private readonly Func<Guid, Task> _remove;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="GalleryEditPhotoTagViewModel"/> class.
+    /// </summary>
+    public GalleryEditPhotoTagViewModel(GalleryPhotoTag tag, Func<Guid, Task> remove)
+    {
+        ArgumentNullException.ThrowIfNull(tag);
+        Id = tag.Id;
+        Kind = tag.Kind;
+        Label = tag.Label;
+        _remove = remove;
+    }
+
+    /// <summary>Gets the tag identifier.</summary>
+    public Guid Id { get; }
+
+    /// <summary>Gets whether the tag names a person or a place.</summary>
+    public GalleryPhotoTagKind Kind { get; }
+
+    /// <summary>Gets the tag label.</summary>
+    public string Label { get; }
+
+    /// <summary>Gets the chip caption including a clear remove indicator.</summary>
+    public string DisplayText => $"{Label}  ×";
+
+    /// <summary>Gets the accessibility description for removing this tag.</summary>
+    public string RemoveDescription => string.Format(CultureInfo.CurrentCulture, AppResources.GalleryEditRemoveTagDescriptionFormat, Label);
+
+    [RelayCommand]
+    private Task RemoveAsync() => _remove(Id);
 }

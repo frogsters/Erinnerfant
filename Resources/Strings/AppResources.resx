@@ -6122,4 +6122,40 @@
   <data name="PictureRiddleBriefing" xml:space="preserve">
     <value>Eli zeigt dir Fotos aus deinen Galerien, die du schon kennst. Tippe einfach auf die passende Antwort. Wenn du ein Bild nicht erkennst, tippe auf „Kenne ich nicht“.</value>
   </data>
+  <data name="GalleryEditAddPersonTagButton" xml:space="preserve">
+    <value>+ Person</value>
+  </data>
+  <data name="GalleryEditAddPlaceTagButton" xml:space="preserve">
+    <value>+ Ort</value>
+  </data>
+  <data name="GalleryEditChoosePersonTitle" xml:space="preserve">
+    <value>Person auswählen</value>
+  </data>
+  <data name="GalleryEditChoosePlaceTitle" xml:space="preserve">
+    <value>Ort auswählen</value>
+  </data>
+  <data name="GalleryEditNewPersonOption" xml:space="preserve">
+    <value>Neuen Namen eingeben …</value>
+  </data>
+  <data name="GalleryEditNewPlaceOption" xml:space="preserve">
+    <value>Neuen Ort eingeben …</value>
+  </data>
+  <data name="GalleryEditNewPersonMessage" xml:space="preserve">
+    <value>Wie heißt die Person auf dem Bild?</value>
+  </data>
+  <data name="GalleryEditNewPlaceMessage" xml:space="preserve">
+    <value>Wo wurde das Bild aufgenommen?</value>
+  </data>
+  <data name="GalleryEditTagAccept" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="GalleryEditRemoveTagDescriptionFormat" xml:space="preserve">
+    <value>{0} entfernen</value>
+  </data>
+  <data name="GalleryEditExcludedFromRiddleBadge" xml:space="preserve">
+    <value>Im Bilderrätsel ausgeblendet</value>
+  </data>
+  <data name="GalleryEditIncludeInRiddleButton" xml:space="preserve">
+    <value>Wieder im Bilderrätsel zeigen</value>
+  </data>
 </root>

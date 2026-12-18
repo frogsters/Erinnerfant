@@ -53,9 +53,10 @@ public static class ContactBookBuilder
     private static List<ContactBookEntry> BuildOthers(IReadOnlyList<ContactBookEntry> appContacts, IReadOnlyList<PhonebookEntry> addressBook)
     {
         var appIds = appContacts.Select(e => e.DeviceContactId).ToHashSet(StringComparer.Ordinal);
-        var appNumbers = appContacts.SelectMany(e => e.PhoneNumbers).ToList();
+        var appNumbers = new PhoneNumberIndex();
+        appNumbers.AddRange(appContacts.SelectMany(e => e.PhoneNumbers));
         var candidates = addressBook
-            .Where(e => !appIds.Contains(e.Id) && !e.PhoneNumbers.Any(n => appNumbers.Any(a => PhoneNumberMatcher.AreSame(a, n))))
+            .Where(e => !appIds.Contains(e.Id) && !e.PhoneNumbers.Any(appNumbers.Contains))
             .Select(e => new ContactBookEntry(e.Id, null, e.DisplayName, DistinctNumbers(e.PhoneNumbers), null, e.PhotoUri))
             .Where(e => e.PhoneNumbers.Count > 0)
             .ToList();
@@ -70,11 +71,12 @@ public static class ContactBookBuilder
             }
         }
 
-        var namedNumbers = named.SelectMany(e => e.PhoneNumbers).ToList();
+        var namedNumbers = new PhoneNumberIndex();
+        namedNumbers.AddRange(named.SelectMany(e => e.PhoneNumbers));
         var nameless = new List<ContactBookEntry>();
         foreach (var entry in candidates.Where(e => !e.HasName))
         {
-            var coveredByName = entry.PhoneNumbers.All(n => namedNumbers.Any(o => PhoneNumberMatcher.AreSame(o, n)));
+            var coveredByName = entry.PhoneNumbers.All(namedNumbers.Contains);
             if (!coveredByName && seen.Add("#" + NumbersKey(entry)))
             {
                 nameless.Add(entry);
@@ -117,10 +119,12 @@ public static class ContactBookBuilder
     private static List<string> DistinctNumbers(IEnumerable<string> numbers)
     {
         var result = new List<string>();
+        var seen = new PhoneNumberIndex(includeExactText: true);
         foreach (var number in numbers.Where(n => !string.IsNullOrWhiteSpace(n)).Select(n => n.Trim()))
         {
-            if (!result.Any(n => string.Equals(n, number, StringComparison.Ordinal) || PhoneNumberMatcher.AreSame(n, number)))
+            if (!seen.Contains(number))
             {
+                seen.Add(number);
                 result.Add(number);
             }
         }

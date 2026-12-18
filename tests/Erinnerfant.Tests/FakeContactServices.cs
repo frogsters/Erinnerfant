@@ -15,7 +15,7 @@ internal sealed class FakeDeviceContactReader : IDeviceContactReader
 
     public int ReadCount { get; private set; }
 
-    public Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(bool includeEmails = true, CancellationToken cancellationToken = default)
     {
         ReadCount++;
         if (ThrowOnRead)

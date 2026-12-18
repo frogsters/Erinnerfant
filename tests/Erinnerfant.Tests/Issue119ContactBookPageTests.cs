@@ -200,16 +200,27 @@ public sealed class Issue119ContactBookViewModelTests
         vm.Activate();
 
         _settings.Save(_settings.Current with { ShowOtherContacts = true });
+        await WaitUntilAsync(() => vm.Others.Count == 2);
         Assert.Equal(2, vm.Others.Count);
 
         _book.Contents = ContactBookContents.Empty;
         _book.RaiseChanged();
+        await WaitUntilAsync(() => vm.Sections.Count == 0);
         Assert.Empty(vm.Sections);
 
         vm.Deactivate();
         _book.Contents = new ContactBookContents([new ContactBookGroup(ContactGroup.Family, [App("anna", "Anna Berger", ContactGroup.Family, "0664 1234567")])], []);
         _book.RaiseChanged();
         Assert.Empty(vm.Sections);
+    }
+
+    /// <summary>Reloads after a change run off the UI thread (issue #146), so their result arrives shortly afterwards.</summary>
+    private static async Task WaitUntilAsync(Func<bool> condition)
+    {
+        for (var i = 0; i < 200 && !condition(); i++)
+        {
+            await Task.Delay(10);
+        }
     }
 
     private async Task<ContactBookViewModel> LoadAsync()
@@ -494,9 +505,9 @@ public sealed class Issue119ContactsNavigationTests
         var bindings = page.Descendants().SelectMany(e => e.Attributes()).Select(a => a.Value).ToList();
 
         Assert.Contains("{Binding SearchText}", bindings);
-        Assert.Contains("{Binding Sections}", bindings);
-        Assert.Contains("{Binding Others}", bindings);
-        Assert.Contains("{Binding ShowOthers}", bindings);
+        // One virtualized list of headings, tiles and hints (issue #146).
+        Assert.Contains("{Binding Rows}", bindings);
+        Assert.Single(page.Descendants(), e => e.Name.LocalName == "CollectionView");
         Assert.Contains("{Binding CanAdd}", bindings);
         Assert.Contains("{Binding CanEdit}", bindings);
         Assert.Contains("{Binding CallCommand}", bindings);

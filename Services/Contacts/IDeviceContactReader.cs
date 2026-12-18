@@ -15,5 +15,8 @@ public interface IDeviceContactReader
     /// <param name="cancellationToken">Cancels the query.</param>
     /// <returns>The contacts; empty if the address book is unsupported or access is not granted.</returns>
     /// <exception cref="Exception">Reading failed, e.g. because the permission was withdrawn meanwhile.</exception>
-    Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(CancellationToken cancellationToken = default);
+    /// <param name="includeEmails">
+    /// Reads the e-mail addresses too; only the admin sync stores them, so the phonebook skips that query (issue #146).
+    /// </param>
+    Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(bool includeEmails = true, CancellationToken cancellationToken = default);
 }

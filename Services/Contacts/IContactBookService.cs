@@ -86,6 +86,12 @@ public interface IContactBookService
     /// <param name="cancellationToken">Cancels reading.</param>
     Task<ContactBookContents> GetAsync(bool includeOthers, bool refresh, CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Gets the Erinnerfant contacts by group from the database alone, without reading the address book (issue #146), so the
+    /// contacts page can show them while the address book is still being read. A missing photo is not looked up there.
+    /// </summary>
+    Task<ContactBookContents> GetStoredAsync(CancellationToken cancellationToken = default);
+
     /// <summary>Reads a contact for the editor. Never throws.</summary>
     /// <returns>The contact, or <c>null</c> if it does not exist or the address book cannot be read.</returns>
     Task<ContactBookContactDetails?> GetDetailsAsync(string deviceContactId);

@@ -29,6 +29,7 @@ public sealed class AndroidDeviceContactReader : IDeviceContactReader
     private const string DataColumn = "data1";
     private const string IsSuperPrimaryColumn = "is_super_primary";
 
+    // The small thumbnail comes first: decoding the full-size photo for every tile is slow with many contacts (issue #146).
     private static readonly string[] ContactProjection = [IdColumn, LookupKeyColumn, DisplayNameColumn, PhotoUriColumn, PhotoThumbUriColumn];
     private static readonly string[] DataProjection = [ContactIdColumn, DataColumn, IsSuperPrimaryColumn];
 
@@ -50,23 +51,25 @@ public sealed class AndroidDeviceContactReader : IDeviceContactReader
         ContextCompat.CheckSelfPermission(AndroidApplication.Context, Manifest.Permission.ReadContacts) == Permission.Granted;
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(CancellationToken cancellationToken = default)
+    public Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(bool includeEmails = true, CancellationToken cancellationToken = default)
     {
         if (!HasAccess)
         {
             return Task.FromResult<IReadOnlyList<DeviceContact>>(Array.Empty<DeviceContact>());
         }
 
-        return Task.Run(() => Query(cancellationToken), cancellationToken);
+        return Task.Run(() => Query(includeEmails, cancellationToken), cancellationToken);
     }
 
-    private IReadOnlyList<DeviceContact> Query(CancellationToken cancellationToken)
+    private IReadOnlyList<DeviceContact> Query(bool includeEmails, CancellationToken cancellationToken)
     {
         var resolver = AndroidApplication.Context.ContentResolver
             ?? throw new InvalidOperationException("No content resolver available.");
 
         var phones = ReadData(resolver, ContactsContract.CommonDataKinds.Phone.ContentUri!, cancellationToken);
-        var emails = ReadData(resolver, ContactsContract.CommonDataKinds.Email.ContentUri!, cancellationToken);
+        var emails = includeEmails
+            ? ReadData(resolver, ContactsContract.CommonDataKinds.Email.ContentUri!, cancellationToken)
+            : [];
 
         var contacts = new List<DeviceContact>();
         using var cursor = resolver.Query(ContactsContract.Contacts.ContentUri!, ContactProjection, null, null, null);
@@ -85,7 +88,7 @@ public sealed class AndroidDeviceContactReader : IDeviceContactReader
                 GetString(cursor, 2) ?? string.Empty,
                 phones.TryGetValue(id, out var numbers) ? numbers.Select(n => n.Value).ToList() : [],
                 emails.TryGetValue(id, out var addresses) ? addresses.OrderByDescending(a => a.IsPrimary).First().Value : null,
-                GetString(cursor, 3) ?? GetString(cursor, 4)));
+                GetString(cursor, 4) ?? GetString(cursor, 3)));
         }
 
         _logger.LogDebug("Read {Count} contacts from the address book", contacts.Count);

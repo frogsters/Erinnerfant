@@ -219,7 +219,19 @@ public static class MauiProgram
         builder.Services.AddSingleton<IContactPermissionService, UnsupportedContactPermissionService>();
         builder.Services.AddSingleton<IDeviceContactWriter, UnsupportedDeviceContactWriter>();
 #endif
-        builder.Services.AddSingleton<IPhonebookService, PhonebookService>();
+        builder.Services.AddSingleton<IPhonebookCacheRepository, PhonebookCacheRepository>();
+#if ANDROID
+        builder.Services.AddSingleton<IDeviceContactChangeReader, Platforms.Android.Services.Contacts.AndroidDeviceContactChangeReader>();
+#else
+        builder.Services.AddSingleton<IDeviceContactChangeReader, UnsupportedDeviceContactChangeReader>();
+#endif
+        builder.Services.AddSingleton<IPhonebookService>(services => new PhonebookService(
+            services.GetRequiredService<IDeviceContactReader>(),
+            services.GetRequiredService<IDeviceContactWriter>(),
+            services.GetRequiredService<IContactPermissionService>(),
+            services.GetRequiredService<IPhonebookCacheRepository>(),
+            services.GetRequiredService<IDeviceContactChangeReader>(),
+            services.GetRequiredService<ILogger<PhonebookService>>()));
         builder.Services.AddSingleton<IPendingDialCoordinator, PendingDialCoordinator>();
         builder.Services.AddSingleton<IContactCallTracker, ContactCallTracker>();
         builder.Services.AddSingleton<IContactReminderService, ContactReminderService>();

@@ -73,7 +73,7 @@ public sealed class ContactSyncService : IContactSyncService
 
         try
         {
-            var deviceContacts = await _reader.ReadContactsAsync(cancellationToken);
+            var deviceContacts = await _reader.ReadContactsAsync(cancellationToken: cancellationToken);
             var result = await MergeAsync(deviceContacts);
             _logger.LogInformation(
                 "Contacts synced: {Added} added, {Updated} updated, {Deactivated} deactivated, {Reactivated} reactivated",

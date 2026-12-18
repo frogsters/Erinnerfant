@@ -32,6 +32,8 @@ public sealed partial class ContactBookViewModel : ViewModelBase
     private readonly IUiDispatcher _dispatcher;
     private ContactBookContents _contents = ContactBookContents.Empty;
     private bool _isActive;
+    private bool _hasLoaded;
+    private int _reloadVersion;
 
     [ObservableProperty]
     private string searchText = string.Empty;
@@ -90,6 +92,12 @@ public sealed partial class ContactBookViewModel : ViewModelBase
     /// <summary>Gets the tiles of the other address book entries.</summary>
     public ObservableCollection<ContactBookItemViewModel> Others { get; } = new();
 
+    /// <summary>
+    /// Gets all rows of the page in display order, for the virtualized list (issue #146): hints, group headings, contact
+    /// tiles, and the other contacts if the admin allows them.
+    /// </summary>
+    public ObservableCollection<ContactBookRowViewModel> Rows { get; } = new();
+
     /// <summary>Gets a value indicating whether the add button is shown.</summary>
     public bool CanAdd => CanEdit;
 
@@ -119,15 +127,18 @@ public sealed partial class ContactBookViewModel : ViewModelBase
         _settings.Changed -= OnSettingsChanged;
     }
 
-    /// <summary>Reads the contacts, the address book again included.</summary>
+    /// <summary>
+    /// Reads the contacts when the page appears. The address book is only read again if nothing was read yet in this
+    /// process; changes made in the app empty that cache themselves (issue #146).
+    /// </summary>
     [RelayCommand]
-    private Task LoadAsync() => RunSafeAsync(() => ReloadAsync(refresh: true));
+    private Task LoadAsync() => RunSafeAsync(() => ReloadAsync(refresh: false));
 
     [RelayCommand]
     private Task GrantAccessAsync() => RunSafeAsync(async () =>
     {
         await _book.RequestReadAccessAsync();
-        await ReloadAsync(refresh: true);
+        await ReloadAsync(refresh: false);
     });
 
     [RelayCommand]
@@ -139,6 +150,8 @@ public sealed partial class ContactBookViewModel : ViewModelBase
 
     private async Task ReloadAsync(bool refresh)
     {
+        var ui = SynchronizationContext.Current;
+        var version = ++_reloadVersion;
         var settings = _settings.Current;
         ShowOthers = settings.ShowOtherContacts;
         CanEdit = settings.AllowContactEditing && _book.CanEdit;
@@ -146,42 +159,202 @@ public sealed partial class ContactBookViewModel : ViewModelBase
         IsLoading = true;
         try
         {
-            _contents = await _book.GetAsync(ShowOthers, refresh);
+            if (!_hasLoaded)
+            {
+                // The Erinnerfant contacts come from the database and show at once, before the address book is read.
+                var stored = await _book.GetStoredAsync().ConfigureAwait(false);
+                var storedView = await Task.Run(() => BuildView(stored, SearchText)).ConfigureAwait(false);
+                await ResumeOnAsync(ui).ConfigureAwait(false);
+                if (version == _reloadVersion && !_hasLoaded)
+                {
+                    Apply(storedView);
+                }
+            }
+
+            var contents = await _book.GetAsync(ShowOthers, refresh).ConfigureAwait(false);
+            var view = await Task.Run(() => BuildView(contents, SearchText)).ConfigureAwait(false);
+            await ResumeOnAsync(ui).ConfigureAwait(false);
+            if (version != _reloadVersion)
+            {
+                return;
+            }
+
+            _contents = contents;
+            _hasLoaded = true;
+            Apply(view);
         }
         finally
         {
-            IsLoading = false;
+            await ResumeOnAsync(ui).ConfigureAwait(false);
+            if (version == _reloadVersion)
+            {
+                IsLoading = false;
+            }
         }
-
-        Show();
     }
 
-    private void Show()
+    private void Show() => Apply(BuildView(_contents, SearchText));
+
+    /// <summary>Filters and formats the contents for the current search, off the UI thread.</summary>
+    private ContactBookView BuildView(ContactBookContents contents, string query)
     {
-        var query = SearchText;
-        Sections.Clear();
-        foreach (var group in _contents.Groups)
+        var sections = new List<ContactBookSectionViewModel>();
+        foreach (var group in contents.Groups)
         {
             var found = ContactPickerSearch.Find(group.Entries, query, Math.Max(1, group.Entries.Count)).Contacts;
             if (found.Count > 0)
             {
-                Sections.Add(new ContactBookSectionViewModel(ContactPresentation.GetGroupTitle(group.Group), found.Select(CreateItem).ToList()));
+                sections.Add(new ContactBookSectionViewModel(ContactPresentation.GetGroupTitle(group.Group), found.Select(CreateItem).ToList()));
             }
         }
 
-        var others = ContactPickerSearch.Find(_contents.Others, query, MaxOtherResults);
-        Others.Clear();
-        foreach (var entry in others.Contacts)
-        {
-            Others.Add(CreateItem(entry));
-        }
+        var others = ContactPickerSearch.Find(contents.Others, query, MaxOtherResults);
+        var otherItems = others.Contacts.Select(CreateItem).ToList();
 
         var isSearching = !string.IsNullOrWhiteSpace(query);
-        HasMoreOthers = others.HasMore;
-        HasNoAppContacts = !isSearching && _contents.Groups.Count == 0;
-        HasNoOtherContacts = !isSearching && ShowOthers && !NeedsPermission && _contents.Others.Count == 0;
-        HasNoMatches = isSearching && Sections.Count == 0 && Others.Count == 0;
+        return new ContactBookView(
+            sections,
+            otherItems,
+            others.HasMore,
+            !isSearching && contents.Groups.Count == 0,
+            !isSearching && ShowOthers && !NeedsPermission && contents.Others.Count == 0,
+            isSearching && sections.Count == 0 && otherItems.Count == 0);
     }
+
+    /// <summary>Puts a prepared view into the bound collections; runs on the UI thread.</summary>
+    private void Apply(ContactBookView view)
+    {
+        Sections.Clear();
+        foreach (var section in view.Sections)
+        {
+            Sections.Add(section);
+        }
+
+        Others.Clear();
+        foreach (var item in view.Others)
+        {
+            Others.Add(item);
+        }
+
+        HasMoreOthers = view.HasMoreOthers;
+        HasNoAppContacts = view.HasNoAppContacts;
+        HasNoOtherContacts = view.HasNoOtherContacts;
+        HasNoMatches = view.HasNoMatches;
+        UpdateRows(view);
+    }
+
+    /// <summary>Builds the flat list of rows and applies only the differences, so unchanged tiles keep their views.</summary>
+    private void UpdateRows(ContactBookView view)
+    {
+        var rows = new List<ContactBookRowViewModel>();
+        if (HasNoAppContacts)
+        {
+            rows.Add(ContactBookRowViewModel.Message(AppResources.ContactBookEmpty));
+        }
+
+        if (HasNoMatches)
+        {
+            rows.Add(ContactBookRowViewModel.Message(AppResources.ContactBookNoMatches));
+        }
+
+        foreach (var section in view.Sections)
+        {
+            rows.Add(ContactBookRowViewModel.Header(section.Title));
+            rows.AddRange(section.Items.Select(ContactBookRowViewModel.Contact));
+        }
+
+        if (ShowOthers)
+        {
+            rows.Add(ContactBookRowViewModel.Header(AppResources.ContactBookOthersTitle));
+            if (NeedsPermission)
+            {
+                rows.Add(ContactBookRowViewModel.Permission());
+            }
+
+            if (HasNoOtherContacts)
+            {
+                rows.Add(ContactBookRowViewModel.Message(AppResources.ContactBookOthersEmpty));
+            }
+
+            rows.AddRange(view.Others.Select(ContactBookRowViewModel.Contact));
+            if (HasMoreOthers)
+            {
+                rows.Add(ContactBookRowViewModel.Message(AppResources.ContactBookMoreResults));
+            }
+        }
+
+        var index = 0;
+        while (index < rows.Count)
+        {
+            if (index < Rows.Count && SameRow(Rows[index], rows[index]))
+            {
+                index++;
+                continue;
+            }
+
+            var existing = -1;
+            for (var j = index + 1; j < Rows.Count && j < index + 20; j++)
+            {
+                if (SameRow(Rows[j], rows[index]))
+                {
+                    existing = j;
+                    break;
+                }
+            }
+
+            if (existing >= 0)
+            {
+                while (Rows.Count > index && !SameRow(Rows[index], rows[index]))
+                {
+                    Rows.RemoveAt(index);
+                }
+            }
+            else
+            {
+                Rows.Insert(index, rows[index]);
+            }
+
+            index++;
+        }
+
+        while (Rows.Count > rows.Count)
+        {
+            Rows.RemoveAt(Rows.Count - 1);
+        }
+    }
+
+    /// <summary>Rows are the same if they show the same contact, or the same kind and text.</summary>
+    private static bool SameRow(ContactBookRowViewModel left, ContactBookRowViewModel right) =>
+        left.Kind == right.Kind
+        && left.Text == right.Text
+        && (left.Item is null && right.Item is null
+            || left.Item is { } a && right.Item is { } b
+            && a.Entry.DeviceContactId == b.Entry.DeviceContactId
+            && a.Title == b.Title
+            && a.Detail == b.Detail
+            && a.PhotoUri == b.PhotoUri
+            && a.CanEdit == b.CanEdit);
+
+    /// <summary>Continues on <paramref name="context"/> if the work left it.</summary>
+    private static Task ResumeOnAsync(SynchronizationContext? context)
+    {
+        if (context is null || context == SynchronizationContext.Current)
+        {
+            return Task.CompletedTask;
+        }
+
+        var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        context.Post(_ => completion.SetResult(), null);
+        return completion.Task;
+    }
+
+    private sealed record ContactBookView(
+        IReadOnlyList<ContactBookSectionViewModel> Sections,
+        IReadOnlyList<ContactBookItemViewModel> Others,
+        bool HasMoreOthers,
+        bool HasNoAppContacts,
+        bool HasNoOtherContacts,
+        bool HasNoMatches);
 
     private ContactBookItemViewModel CreateItem(ContactBookEntry entry)
     {

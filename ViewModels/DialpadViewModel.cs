@@ -67,9 +67,17 @@ public sealed partial class DialpadViewModel : ViewModelBase
     /// </summary>
     public async Task LoadAsync()
     {
+        _uiContext ??= SynchronizationContext.Current;
+        if (!_observing)
+        {
+            // A cached phonebook may be updated in the background (issue #146); the lookup then uses the new entries.
+            _observing = true;
+            _phonebook.Changed += OnPhonebookChanged;
+        }
+
         try
         {
-            _entries = _phonebook.HasReadAccess ? await _phonebook.GetEntriesAsync(refresh: true) : [];
+            _entries = _phonebook.HasReadAccess ? await _phonebook.GetEntriesAsync().ConfigureAwait(false) : [];
         }
         catch (Exception ex)
         {
@@ -77,8 +85,33 @@ public sealed partial class DialpadViewModel : ViewModelBase
             _entries = [];
         }
 
+        if (_uiContext is { } ui && ui != SynchronizationContext.Current)
+        {
+            ui.Post(_ => UpdateLookup(), null);
+            return;
+        }
+
         UpdateLookup();
     }
+
+    private bool _observing;
+    private SynchronizationContext? _uiContext;
+
+    private void OnPhonebookChanged(object? sender, EventArgs e)
+    {
+        if (_uiContext is { } ui && ui != SynchronizationContext.Current)
+        {
+            ui.Post(_ => ReloadAfterChange(), null);
+            return;
+        }
+
+        ReloadAfterChange();
+    }
+
+    private void ReloadAfterChange() =>
+        _ = LoadAsync().ContinueWith(
+            t => Logger.LogWarning(t.Exception, "Updating the dialpad after a phonebook change failed"),
+            TaskContinuationOptions.OnlyOnFaulted);
 
     /// <summary>Shows <paramref name="text"/> on the dialpad, keeping only the characters a number can have.</summary>
     public void SetNumber(string? text) => Number = DialRequest.ToDialpadText(text);

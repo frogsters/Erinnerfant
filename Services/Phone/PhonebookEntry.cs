@@ -49,10 +49,12 @@ public sealed class PhonebookEntry : IContactSearchable
     {
         ArgumentNullException.ThrowIfNull(contact);
         var numbers = new List<string>();
+        var seen = new PhoneNumberIndex(includeExactText: true);
         foreach (var number in contact.PhoneNumbers.Where(n => !string.IsNullOrWhiteSpace(n)).Select(n => n.Trim()))
         {
-            if (!numbers.Any(n => string.Equals(n, number, StringComparison.Ordinal) || PhoneNumberMatcher.AreSame(n, number)))
+            if (!seen.Contains(number))
             {
+                seen.Add(number);
                 numbers.Add(number);
             }
         }

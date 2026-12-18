@@ -12,6 +12,6 @@ public sealed class UnsupportedDeviceContactReader : IDeviceContactReader
     public bool HasAccess => false;
 
     /// <inheritdoc />
-    public Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(CancellationToken cancellationToken = default) =>
+    public Task<IReadOnlyList<DeviceContact>> ReadContactsAsync(bool includeEmails = true, CancellationToken cancellationToken = default) =>
         Task.FromResult<IReadOnlyList<DeviceContact>>(Array.Empty<DeviceContact>());
 }

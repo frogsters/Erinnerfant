@@ -36,6 +36,9 @@ internal sealed class FakeContactBookService : IContactBookService
         return Task.FromResult(GrantRead);
     }
 
+    public Task<ContactBookContents> GetStoredAsync(CancellationToken cancellationToken = default) =>
+        Task.FromResult(Contents with { Others = [] });
+
     public Task<ContactBookContents> GetAsync(bool includeOthers, bool refresh, CancellationToken cancellationToken = default)
     {
         Requested.Add(includeOthers);

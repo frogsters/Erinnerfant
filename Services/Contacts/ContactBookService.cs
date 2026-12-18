@@ -16,6 +16,7 @@ public sealed class ContactBookService : IContactBookService
     private readonly IContactFavoritesService _favorites;
     private readonly IEmergencySettingsStore _emergency;
     private readonly ILogger<ContactBookService> _logger;
+    private bool _ownChange;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ContactBookService"/> class.
@@ -32,6 +33,15 @@ public sealed class ContactBookService : IContactBookService
         _favorites = favorites;
         _emergency = emergency;
         _logger = logger;
+
+        // A background update of the cached phonebook (issue #146) changes what the contacts page shows.
+        _phonebook.Changed += (_, _) =>
+        {
+            if (!_ownChange)
+            {
+                Changed?.Invoke(this, EventArgs.Empty);
+            }
+        };
     }
 
     /// <inheritdoc />
@@ -50,17 +60,29 @@ public sealed class ContactBookService : IContactBookService
     public Task<bool> RequestReadAccessAsync() => _phonebook.RequestReadAccessAsync();
 
     /// <inheritdoc />
+    public async Task<ContactBookContents> GetStoredAsync(CancellationToken cancellationToken = default)
+    {
+        var stored = await _contacts.GetContactsAsync().ConfigureAwait(false);
+        var numbers = await _contacts.GetAllPhoneNumbersAsync().ConfigureAwait(false);
+        return await Task.Run(() => ContactBookBuilder.Build(stored, numbers, [], includeOthers: false), cancellationToken)
+            .ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<ContactBookContents> GetAsync(bool includeOthers, bool refresh, CancellationToken cancellationToken = default)
     {
-        var stored = await _contacts.GetContactsAsync();
-        var numbers = await _contacts.GetAllPhoneNumbersAsync();
+        var stored = await _contacts.GetContactsAsync().ConfigureAwait(false);
+        var numbers = await _contacts.GetAllPhoneNumbersAsync().ConfigureAwait(false);
         var needsAddressBookForPhotos = !includeOthers
             && stored.Any(c => c.IsActive && c.Group is not null && string.IsNullOrWhiteSpace(c.PhotoUri));
         IReadOnlyList<PhonebookEntry> addressBook = (includeOthers || needsAddressBookForPhotos)
             && _phonebook.IsSupported && _phonebook.HasReadAccess
-            ? await _phonebook.GetEntriesAsync(refresh, cancellationToken)
+            ? await _phonebook.GetEntriesAsync(refresh, cancellationToken).ConfigureAwait(false)
             : [];
-        return ContactBookBuilder.Build(stored, numbers, addressBook, includeOthers);
+
+        // Building the page compares and sorts every contact, which stays off the UI thread (issue #146).
+        return await Task.Run(() => ContactBookBuilder.Build(stored, numbers, addressBook, includeOthers), cancellationToken)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
@@ -110,7 +132,16 @@ public sealed class ContactBookService : IContactBookService
 
         // The address book comes first: without its id there is nothing to link the Erinnerfant contact to, and a refused
         // permission leaves everything as it was, with the entered values still in the editor.
-        var written = await _phonebook.SaveAsync(deviceContactId, addressBookDraft);
+        _ownChange = true;
+        PhonebookSaveResult written;
+        try
+        {
+            written = await _phonebook.SaveAsync(deviceContactId, addressBookDraft);
+        }
+        finally
+        {
+            _ownChange = false;
+        }
         if (!written.Succeeded)
         {
             return new ContactBookSaveResult(Map(written.Status), written.Error);
@@ -160,7 +191,16 @@ public sealed class ContactBookService : IContactBookService
             return ContactBookChangeStatus.Failed;
         }
 
-        var status = await _phonebook.DeleteAsync(deviceContactId);
+        _ownChange = true;
+        PhonebookChangeStatus status;
+        try
+        {
+            status = await _phonebook.DeleteAsync(deviceContactId);
+        }
+        finally
+        {
+            _ownChange = false;
+        }
         if (status is not (PhonebookChangeStatus.Done or PhonebookChangeStatus.NotFound))
         {
             return Map(status);

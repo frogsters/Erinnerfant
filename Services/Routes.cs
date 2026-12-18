@@ -195,6 +195,9 @@ public static class Routes
     /// <summary>Built-in senior-friendly article and news-site view with preview image and domain restriction (issue #123).</summary>
     public const string NewsArticle = "NewsArticlePage";
 
+    /// <summary>In-app page showing a public web document such as the privacy policy without leaving the app (issue #145).</summary>
+    public const string DocumentViewer = "DocumentViewerPage";
+
     /// <summary>Sub-page listing all Android permissions and system roles with their live status (admin tier, issue #124).</summary>
     public const string PermissionsSettings = "PermissionsSettingsPage";
 

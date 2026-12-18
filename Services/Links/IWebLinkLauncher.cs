@@ -1,6 +1,6 @@
 namespace Erinnerfant.Services.Links;
 
-/// <summary>Opens public web pages, such as the privacy policy, in the browser of the device (issue #102).</summary>
+/// <summary>Opens public web pages in the browser of the device (issue #102).</summary>
 public interface IWebLinkLauncher
 {
     /// <summary>Opens <paramref name="uri"/> in the browser.</summary>

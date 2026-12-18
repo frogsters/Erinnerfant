@@ -197,6 +197,13 @@ public sealed partial class GameScaffoldViewModel : ObservableObject
             {
                 // Back behaves like the cancel button of "Wer spielt?".
                 await _client.CancelPlayerPickerAsync();
+                return;
+            }
+
+            if (!_client.IsPlaying)
+            {
+                // The first "Wer spielt?" cannot be cancelled: back leaves the game, as before.
+                await _leave();
             }
 
             return;

@@ -7,7 +7,8 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.ReactionTestPage"
              x:DataType="vm:ReactionTestViewModel"
-             Title="{x:Static strings:AppResources.ReactionTestTitle}">
+             Title="{x:Static strings:AppResources.ReactionTestTitle}"
+             Shell.NavBarIsVisible="False">
 
     <!--
         "Blitzschnell" of issue #47 on the summer meadow, in the shared game layout of issue #36: the game name and the
@@ -16,24 +17,17 @@
         player is chosen.
     -->
 
-    <Shell.BackButtonBehavior>
-        <BackButtonBehavior Command="{Binding LeaveCommand}" />
-    </Shell.BackButtonBehavior>
-
-    <Shell.TitleView>
-        <controls:GameHeaderView x:Name="GameHeader"
-                                 GameName="{x:Static strings:AppResources.ReactionTestTitle}" />
-    </Shell.TitleView>
-
-    <Grid>
-        <Image Source="{Binding BackgroundFile}"
-               Aspect="AspectFill"
-               AutomationProperties.IsInAccessibleTree="False" />
-
+    <Grid SafeAreaEdges="All">
+        <controls:GameScaffoldView Scaffold="{Binding Scaffold}">
+            <controls:GameScaffoldView.BackgroundContent>
+                <Image Source="{Binding BackgroundFile}"
+                       Aspect="AspectFill"
+                       AutomationProperties.IsInAccessibleTree="False" />
+            </controls:GameScaffoldView.BackgroundContent>
+            <controls:GameScaffoldView.GameContent>
         <Grid x:Name="GameLayout"
-              Style="{StaticResource GamePageGrid}"
-              RowDefinitions="Auto,*,Auto"
-              SafeAreaEdges="All">
+              RowDefinitions="Auto,*"
+              RowSpacing="{DynamicResource SpacingS}">
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding ErrorMessage}"
@@ -81,14 +75,11 @@
                         IsVisible="{Binding IsPlaying}">
                     <Grid RowDefinitions="Auto,Auto,Auto"
                           RowSpacing="{DynamicResource SpacingXS}">
-                        <Label Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding LevelText}" />
-                        <Label Grid.Row="1"
-                               FontSize="{DynamicResource FontSizeSubheadline}"
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
                                FontAttributes="Bold"
                                Text="{Binding PromptText}"
                                SemanticProperties.HeadingLevel="Level2" />
-                        <Label Grid.Row="2"
+                        <Label Grid.Row="1"
                                FontSize="{DynamicResource FontSizeBody}"
                                Text="{Binding FeedbackText}"
                                IsVisible="{Binding HasFeedback}" />
@@ -158,22 +149,9 @@
                 </Border>
             </Grid>
 
-            <!-- The unified footer: the progress of the round and "Beenden". -->
-            <Grid x:Name="GameFooter"
-                  Grid.Row="2"
-                  Style="{StaticResource GameFooterGrid}"
-                  ColumnDefinitions="*,*"
-                  IsVisible="{Binding IsPlaying}">
-                <Label x:Name="ProgressLabel"
-                       Style="{StaticResource GameFooterProgressLabel}"
-                       Text="{Binding ProgressText}" />
-                <Button Grid.Column="1"
-                        Style="{StaticResource GameFooterSecondaryButton}"
-                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
-                        Command="{Binding EndGameCommand}" />
-            </Grid>
         </Grid>
+            </controls:GameScaffoldView.GameContent>
+        </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
                                    SafeAreaEdges="All"

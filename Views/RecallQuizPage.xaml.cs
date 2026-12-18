@@ -14,7 +14,6 @@ public partial class RecallQuizPage : ContentPage
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
-        GameHeader.BindingContext = viewModel.PlayerBar;
     }
 
     /// <inheritdoc />
@@ -34,8 +33,8 @@ public partial class RecallQuizPage : ContentPage
     /// <inheritdoc />
     protected override bool OnBackButtonPressed()
     {
-        // The system back button asks like the back arrow of the title bar before a running round is left.
-        _viewModel.LeaveCommand.Execute(null);
+        // The system back button opens the pause overlay of the shared game frame while a round runs (issue #136).
+        _ = _viewModel.Scaffold.HandleBackAsync();
         return true;
     }
 }

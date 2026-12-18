@@ -12,28 +12,31 @@ public class GameLayoutMarkupTests
     {
         { "ImagePuzzlePage", ["PlayingArea", "FinishedArea", "GameFooter"] },
         { "FindHugoPage", ["PlayArea", "StatusCard", "FlipButton", "ResultCard", "GameFooter"] },
-        { "DiceQuizPage", ["MemorizeCard", "AnswerCard", "ManualAnswerEntry", "CollectedAnswer", "SubmitAnswerButton", "GameFooter"] },
-        { "StroopPage", ["PlayArea", "StatusCard", "StartLights", "WordCard", "ColorButtons", "GameFooter"] },
-        { "ReactionTestPage", ["PlayArea", "StatusCard", "ReactionBoard", "Board", "GameFooter"] },
-        { "SimonSaysPage", ["PlayArea", "StatusCard", "SimonPads", "Pad0", "Pad3", "ResultCard", "GameFooter"] },
-        { "DrawingPage", ["PlayArea", "StatusCard", "DrawingCanvas", "DrawingButtons", "ResultCard", "GameFooter"] },
-        { "RecallQuizPage", ["PlayArea", "StatusCard", "AnswerOptions", "FeedbackArea", "ResultCard", "GameFooter"] },
+        { "DiceQuizPage", ["MemorizeCard", "AnswerCard", "ManualAnswerEntry", "CollectedAnswer", "SubmitAnswerButton"] },
+        { "StroopPage", ["PlayArea", "StatusCard", "StartLights", "WordCard", "ColorButtons"] },
+        { "ReactionTestPage", ["PlayArea", "StatusCard", "ReactionBoard", "Board"] },
+        { "SimonSaysPage", ["PlayArea", "StatusCard", "SimonPads", "Pad0", "Pad3", "ResultCard"] },
+        { "DrawingPage", ["PlayArea", "StatusCard", "DrawingCanvas", "DrawingButtons", "ResultCard"] },
+        { "RecallQuizPage", ["PlayArea", "StatusCard", "AnswerOptions", "FeedbackArea", "ResultCard"] },
     };
 
     public static TheoryData<string> GamePages() => new() { "ImagePuzzlePage", "FindHugoPage", "DiceQuizPage", "StroopPage", "SimonSaysPage", "ReactionTestPage", "DrawingPage", "RecallQuizPage" };
 
     [Theory]
     [MemberData(nameof(GamePages))]
-    public void GamePage_UsesTheCompactThreeRowGameLayout(string page)
+    public void GamePage_PutsTheGameAreaInsideTheSharedGameFrame(string page)
     {
-        var layout = Named(Load(page), "GameLayout");
+        // Issue #136: the shared game frame provides header, game area and footer; the game area holds notices and the game.
+        var root = Load(page);
+        var scaffold = Assert.Single(root.Descendants(), e => e.Name.LocalName == "GameScaffoldView");
+        var layout = Named(root, "GameLayout");
         var rows = layout.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal))
             .Select(e => (string?)e.Attribute("Grid.Row") ?? "0").Distinct().Order(StringComparer.Ordinal);
 
-        Assert.Equal("Auto,*,Auto", (string?)layout.Attribute("RowDefinitions"));
-        Assert.Equal("{StaticResource GamePageGrid}", (string?)layout.Attribute("Style"));
-        Assert.Equal(["0", "1", "2"], rows);
-        Assert.Equal("2", (string?)Named(Load(page), "GameFooter").Attribute("Grid.Row"));
+        Assert.Equal("GameScaffoldView.GameContent", layout.Parent!.Name.LocalName);
+        Assert.Same(scaffold, layout.Parent!.Parent);
+        Assert.Equal("Auto,*", (string?)layout.Attribute("RowDefinitions"));
+        Assert.Equal(["0", "1"], rows);
     }
 
     [Theory]
@@ -56,12 +59,20 @@ public class GameLayoutMarkupTests
     [MemberData(nameof(GamePages))]
     public void GameFooter_UsesTheCompactButtonStyles(string page)
     {
-        var footer = Named(Load(page), "GameFooter");
+        // Issue #136: only games with their own action have a footer; it lives in the footer slot of the game frame.
+        var root = Load(page);
+        var footers = root.Descendants().Where(e => e.Parent?.Name.LocalName == "GameScaffoldView.FooterContent").ToList();
+        if (page is "DiceQuizPage" or "StroopPage" or "SimonSaysPage" or "ReactionTestPage" or "RecallQuizPage")
+        {
+            Assert.Empty(footers);
+            return;
+        }
+
+        var footer = Assert.Single(footers);
         var styles = footer.Elements().Select(e => (string?)e.Attribute("Style")).ToList();
 
         Assert.NotEmpty(styles);
-        Assert.All(styles, s => Assert.StartsWith("{StaticResource GameFooter", s, StringComparison.Ordinal));
-        Assert.Equal("{StaticResource GameFooterGrid}", (string?)footer.Attribute("Style"));
+        Assert.All(styles, st => Assert.StartsWith("{StaticResource GameFooter", st, StringComparison.Ordinal));
     }
 
     [Fact]
@@ -72,8 +83,10 @@ public class GameLayoutMarkupTests
         var flip = Named(root, "FlipButton");
         var board = Assert.Single(elements, e => e.Name.LocalName == "FindHugoBoardView").Parent!;
 
-        Assert.Contains(Named(root, "StatusCard"), flip.Ancestors());
-        Assert.True(elements.IndexOf(flip) < elements.IndexOf(board));
+        // Issue #136: "Karten umdrehen" moved into the footer of the game frame.
+        Assert.Contains(Named(root, "GameFooter"), flip.Ancestors());
+        Assert.Equal("GameScaffoldView.FooterContent", Named(root, "GameFooter").Parent!.Name.LocalName);
+        Assert.True(elements.IndexOf(board) < elements.IndexOf(flip));
         Assert.Equal("1", (string?)board.Attribute("Grid.Row"));
         Assert.Equal("Auto,*,Auto", (string?)Named(root, "PlayArea").Attribute("RowDefinitions"));
     }

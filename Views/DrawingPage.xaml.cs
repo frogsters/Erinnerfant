@@ -14,7 +14,6 @@ public partial class DrawingPage : ContentPage
     {
         InitializeComponent();
         BindingContext = viewModel;
-        GameHeader.BindingContext = viewModel.PlayerBar;
     }
 
     /// <inheritdoc />
@@ -40,10 +39,10 @@ public partial class DrawingPage : ContentPage
     /// <inheritdoc />
     protected override bool OnBackButtonPressed()
     {
-        // The system back button asks like the back arrow of the title bar before a running round is left.
+        // The system back button opens the pause overlay of the shared game frame while a round runs (issue #136).
         if (BindingContext is DrawingViewModel vm)
         {
-            vm.LeaveCommand.Execute(null);
+            _ = vm.Scaffold.HandleBackAsync();
             return true;
         }
 

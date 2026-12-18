@@ -8,7 +8,6 @@ namespace Erinnerfant.Controls;
 /// Shared game frame in the "One Eli Stil" (issue #136, docs/DESIGN.md §13): fixed-height header, game area, optional
 /// footer and the help and pause overlays. The header height depends only on the text size.
 /// </summary>
-[ContentProperty(nameof(GameContent))]
 public partial class GameScaffoldView : ContentView
 {
     /// <summary>Identifies the <see cref="Scaffold"/> property.</summary>
@@ -31,7 +30,12 @@ public partial class GameScaffoldView : ContentView
     public static readonly BindableProperty HeaderHeightProperty = BindableProperty.Create(
         nameof(HeaderHeight), typeof(double), typeof(GameScaffoldView), 64d);
 
+    /// <summary>Identifies the <see cref="ShowsFooter"/> property.</summary>
+    public static readonly BindableProperty ShowsFooterProperty = BindableProperty.Create(
+        nameof(ShowsFooter), typeof(bool), typeof(GameScaffoldView), false);
+
     private ISettingsService? _settings;
+    private GameScaffoldViewModel? _boundScaffold;
 
     /// <summary>Initializes a new instance of the <see cref="GameScaffoldView"/> class.</summary>
     public GameScaffoldView()
@@ -76,6 +80,13 @@ public partial class GameScaffoldView : ContentView
         private set => SetValue(HeaderHeightProperty, value);
     }
 
+    /// <summary>Gets a value indicating whether the footer takes space: it has visible game actions or exit actions.</summary>
+    public bool ShowsFooter
+    {
+        get => (bool)GetValue(ShowsFooterProperty);
+        private set => SetValue(ShowsFooterProperty, value);
+    }
+
     /// <summary>Returns the fixed header height for a text size (docs/DESIGN.md 13.2).</summary>
     public static double HeaderHeightFor(TextScale scale) => scale switch
     {
@@ -87,6 +98,18 @@ public partial class GameScaffoldView : ContentView
     private static void OnScaffoldChanged(BindableObject bindable, object? oldValue, object? newValue)
     {
         var view = (GameScaffoldView)bindable;
+        if (view._boundScaffold is not null)
+        {
+            view._boundScaffold.PropertyChanged -= view.OnScaffoldPropertyChanged;
+        }
+
+        view._boundScaffold = newValue as GameScaffoldViewModel;
+        if (view._boundScaffold is not null)
+        {
+            view._boundScaffold.PropertyChanged += view.OnScaffoldPropertyChanged;
+        }
+
+        view.UpdateFooterVisibility();
         // Only the scaffold's own parts get the scaffold state; the game area and the game's footer keep the game.
         foreach (var part in new Element[] { view.Header, view.ExitActions, view.HelpOverlay, view.PauseOverlay })
         {
@@ -97,8 +120,26 @@ public partial class GameScaffoldView : ContentView
     private static void OnGameContentChanged(BindableObject bindable, object? oldValue, object? newValue) =>
         ((GameScaffoldView)bindable).GameAreaHost.Content = (View?)newValue;
 
-    private static void OnFooterContentChanged(BindableObject bindable, object? oldValue, object? newValue) =>
-        ((GameScaffoldView)bindable).FooterHost.Content = (View?)newValue;
+    private static void OnFooterContentChanged(BindableObject bindable, object? oldValue, object? newValue)
+    {
+        var view = (GameScaffoldView)bindable;
+        if (oldValue is View oldView)
+        {
+            oldView.PropertyChanged -= view.OnFooterContentPropertyChanged;
+            oldView.ChildAdded -= view.OnFooterChildChanged;
+            oldView.ChildRemoved -= view.OnFooterChildChanged;
+        }
+
+        view.FooterHost.Content = (View?)newValue;
+        if (newValue is View newView)
+        {
+            newView.PropertyChanged += view.OnFooterContentPropertyChanged;
+            newView.ChildAdded += view.OnFooterChildChanged;
+            newView.ChildRemoved += view.OnFooterChildChanged;
+        }
+
+        view.UpdateFooterVisibility();
+    }
 
     private static void OnBackgroundContentChanged(BindableObject bindable, object? oldValue, object? newValue) =>
         ((GameScaffoldView)bindable).BackgroundHost.Content = (View?)newValue;
@@ -120,6 +161,32 @@ public partial class GameScaffoldView : ContentView
         {
             _settings.Changed -= OnSettingsChanged;
         }
+    }
+
+    private void OnScaffoldPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is null or nameof(GameScaffoldViewModel.ShowsExitActionsInFooter))
+        {
+            UpdateFooterVisibility();
+        }
+    }
+
+    private void OnFooterContentPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is null or nameof(IsVisible))
+        {
+            UpdateFooterVisibility();
+        }
+    }
+
+    private void OnFooterChildChanged(object? sender, ElementEventArgs e) => UpdateFooterVisibility();
+
+    private void UpdateFooterVisibility()
+    {
+        var content = FooterContent;
+        var hasGameActions = content is not null && content.IsVisible
+            && (content is not Layout layout || layout.Children.OfType<View>().Any(child => child.IsVisible));
+        ShowsFooter = hasGameActions || _boundScaffold?.ShowsExitActionsInFooter == true;
     }
 
     private void OnSettingsChanged(object? sender, AppSettings settings) =>

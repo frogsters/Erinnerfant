@@ -107,6 +107,7 @@
             <!-- Footer: the game's own actions, then the exit actions for less experienced users. -->
             <VerticalStackLayout x:Name="GameFooter"
                                  Grid.Row="3"
+                                 IsVisible="{Binding ShowsFooter, Source={x:Reference ScaffoldRoot}}"
                                  Spacing="{DynamicResource SpacingS}"
                                  Padding="12,0,12,8">
                 <ContentPresenter x:Name="FooterHost" />

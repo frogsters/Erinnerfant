@@ -227,8 +227,9 @@ public sealed class BackNavigationTests
     {
         var source = ReadSource("CodeBehind", "Views", page + ".xaml.cs");
 
+        // Issue #136: the Android back button goes through the shared game frame, which opens the pause overlay while a round runs.
         Assert.Contains("protected override bool OnBackButtonPressed()", source, StringComparison.Ordinal);
-        Assert.Contains("LeaveCommand.Execute(null)", source, StringComparison.Ordinal);
+        Assert.Contains("Scaffold.HandleBackAsync()", source, StringComparison.Ordinal);
     }
 
     [Theory]

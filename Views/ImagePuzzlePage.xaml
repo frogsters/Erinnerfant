@@ -24,6 +24,7 @@
                        Aspect="AspectFill"
                        AutomationProperties.IsInAccessibleTree="False" />
             </controls:GameScaffoldView.BackgroundContent>
+            <controls:GameScaffoldView.GameContent>
         <Grid x:Name="GameLayout"
               RowDefinitions="Auto,*"
               RowSpacing="{DynamicResource SpacingS}">
@@ -179,17 +180,18 @@
         </Grid>
 
             <!-- Footer: "Drehen" on levels with rotation; "Später weiter" and "Beenden" live in the pause overlay. -->
-            <controls:GameScaffoldView.FooterContent>
-                <Grid x:Name="GameFooter"
-                      IsVisible="{Binding IsPlaying}">
-                    <Button Style="{StaticResource GameFooterIconButton}"
-                            HorizontalOptions="Center"
-                            Text="{x:Static res:Icons.RotateRight}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.PuzzleRotateDescription}"
-                            Command="{Binding RotateCommand}"
-                            IsVisible="{Binding AllowsRotation}" />
-                </Grid>
-            </controls:GameScaffoldView.FooterContent>
+            </controls:GameScaffoldView.GameContent>
+                <controls:GameScaffoldView.FooterContent>
+                    <Grid x:Name="GameFooter"
+                          IsVisible="{Binding IsPlaying}">
+                        <Button Style="{StaticResource GameFooterIconButton}"
+                                HorizontalOptions="Center"
+                                Text="{x:Static res:Icons.RotateRight}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleRotateDescription}"
+                                Command="{Binding RotateCommand}"
+                                IsVisible="{Binding AllowsRotation}" />
+                    </Grid>
+                </controls:GameScaffoldView.FooterContent>
         </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"

@@ -37,6 +37,7 @@
                        Aspect="AspectFill"
                        AutomationProperties.IsInAccessibleTree="False" />
             </controls:GameScaffoldView.BackgroundContent>
+            <controls:GameScaffoldView.GameContent>
         <Grid x:Name="GameLayout"
               RowDefinitions="Auto,*"
               RowSpacing="{DynamicResource SpacingS}">
@@ -216,6 +217,7 @@
             </Grid>
 
         </Grid>
+            </controls:GameScaffoldView.GameContent>
         </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"

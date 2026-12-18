@@ -24,6 +24,7 @@
                        Aspect="AspectFill"
                        AutomationProperties.IsInAccessibleTree="False" />
             </controls:GameScaffoldView.BackgroundContent>
+            <controls:GameScaffoldView.GameContent>
         <Grid x:Name="GameLayout"
               RowDefinitions="Auto,*"
               RowSpacing="{DynamicResource SpacingS}">
@@ -152,17 +153,18 @@
         </Grid>
 
             <!-- Footer: "Karten umdrehen" on levels with manual flip; "Später weiter" and "Beenden" live in the pause overlay. -->
-            <controls:GameScaffoldView.FooterContent>
-                <Grid x:Name="GameFooter"
-                      IsVisible="{Binding IsPlaying}">
-                    <Button x:Name="FlipButton"
-                            Style="{StaticResource GameFooterButton}"
-                            Text="{x:Static strings:AppResources.FindHugoFlipButton}"
-                            SemanticProperties.Description="{x:Static strings:AppResources.FindHugoFlipDescription}"
-                            Command="{Binding FlipCardsCommand}"
-                            IsVisible="{Binding CanFlipByHand}" />
-                </Grid>
-            </controls:GameScaffoldView.FooterContent>
+            </controls:GameScaffoldView.GameContent>
+                <controls:GameScaffoldView.FooterContent>
+                    <Grid x:Name="GameFooter"
+                          IsVisible="{Binding IsPlaying}">
+                        <Button x:Name="FlipButton"
+                                Style="{StaticResource GameFooterButton}"
+                                Text="{x:Static strings:AppResources.FindHugoFlipButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.FindHugoFlipDescription}"
+                                Command="{Binding FlipCardsCommand}"
+                                IsVisible="{Binding CanFlipByHand}" />
+                    </Grid>
+                </controls:GameScaffoldView.FooterContent>
         </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"

@@ -7,7 +7,8 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.SimonSaysPage"
              x:DataType="vm:SimonSaysViewModel"
-             Title="{x:Static strings:AppResources.SimonSaysTitle}">
+             Title="{x:Static strings:AppResources.SimonSaysTitle}"
+             Shell.NavBarIsVisible="False">
 
     <!--
         "Klangfolge" (Simon-Says) of issue #46 in the music garden, in the shared game layout of issue #36: the game name
@@ -29,24 +30,17 @@
         </Style>
     </ContentPage.Resources>
 
-    <Shell.BackButtonBehavior>
-        <BackButtonBehavior Command="{Binding LeaveCommand}" />
-    </Shell.BackButtonBehavior>
-
-    <Shell.TitleView>
-        <controls:GameHeaderView x:Name="GameHeader"
-                                 GameName="{x:Static strings:AppResources.SimonSaysTitle}" />
-    </Shell.TitleView>
-
-    <Grid>
-        <Image Source="{Binding BackgroundFile}"
-               Aspect="AspectFill"
-               AutomationProperties.IsInAccessibleTree="False" />
-
+    <Grid SafeAreaEdges="All">
+        <controls:GameScaffoldView Scaffold="{Binding Scaffold}">
+            <controls:GameScaffoldView.BackgroundContent>
+                <Image Source="{Binding BackgroundFile}"
+                       Aspect="AspectFill"
+                       AutomationProperties.IsInAccessibleTree="False" />
+            </controls:GameScaffoldView.BackgroundContent>
+            <controls:GameScaffoldView.GameContent>
         <Grid x:Name="GameLayout"
-              Style="{StaticResource GamePageGrid}"
-              RowDefinitions="Auto,*,Auto"
-              SafeAreaEdges="All">
+              RowDefinitions="Auto,*"
+              RowSpacing="{DynamicResource SpacingS}">
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding ErrorMessage}"
@@ -105,10 +99,6 @@
                                Text="{Binding PromptText}"
                                VerticalOptions="Center"
                                SemanticProperties.HeadingLevel="Level2" />
-                        <Label Grid.Column="2"
-                               Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding LevelText}"
-                               VerticalOptions="Center" />
                     </Grid>
                 </Border>
 
@@ -231,22 +221,9 @@
                 </Border>
             </Grid>
 
-            <!-- The unified footer: the progress of the round and "Beenden". -->
-            <Grid x:Name="GameFooter"
-                  Grid.Row="2"
-                  Style="{StaticResource GameFooterGrid}"
-                  ColumnDefinitions="*,*"
-                  IsVisible="{Binding IsPlaying}">
-                <Label x:Name="ProgressLabel"
-                       Style="{StaticResource GameFooterProgressLabel}"
-                       Text="{Binding ProgressText}" />
-                <Button Grid.Column="1"
-                        Style="{StaticResource GameFooterSecondaryButton}"
-                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
-                        Command="{Binding EndGameCommand}" />
-            </Grid>
         </Grid>
+            </controls:GameScaffoldView.GameContent>
+        </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
                                    SafeAreaEdges="All"

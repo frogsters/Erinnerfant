@@ -56,17 +56,16 @@ public class GameHeaderTests
 
     [Theory]
     [MemberData(nameof(GamePages))]
-    public void GamePage_ShowsTheSharedHeaderInTheTitleBarInsteadOfAPlayerBar(string page, string title)
+    public void GamePage_ShowsTheSharedGameFrameHeaderWithoutAPlayerChip(string page, string title)
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", $"{page}.xaml")).Root!;
-        var titleView = Assert.Single(root.Elements(), e => e.Name.LocalName == "Shell.TitleView");
-        var header = Assert.Single(titleView.Elements());
+        // Issue #136: the game frame draws its own header; the Shell bar and the player chip are gone.
+        var scaffold = Assert.Single(root.Descendants(), e => e.Name.LocalName == "GameScaffoldView");
 
-        Assert.Equal("GameHeaderView", header.Name.LocalName);
-        Assert.Equal("GameHeader", (string?)header.Attribute(X + "Name"));
-        Assert.Equal($"{{x:Static strings:AppResources.{title}}}", (string?)header.Attribute("GameName"));
-        Assert.DoesNotContain(root.Descendants(), e => e.Name.LocalName == "PlayerBar");
-        Assert.Contains("GameHeader.BindingContext = viewModel.PlayerBar;", File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind", "Views", $"{page}.xaml.cs")), StringComparison.Ordinal);
+        Assert.Equal("False", (string?)root.Attribute("Shell.NavBarIsVisible"));
+        Assert.DoesNotContain(root.Descendants(), e => e.Name.LocalName is "Shell.TitleView" or "GameHeaderView" or "PlayerBar");
+        Assert.Equal("{Binding Scaffold}", (string?)scaffold.Attribute("Scaffold"));
+        Assert.DoesNotContain("GameHeader.BindingContext", File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind", "Views", $"{page}.xaml.cs")), StringComparison.Ordinal);
     }
 
     [Fact]

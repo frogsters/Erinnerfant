@@ -14,19 +14,22 @@ public class GamesMarkupTests
         var root = Content("ImagePuzzlePage.xaml");
         var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
 
-        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("GameScaffoldView", layers[0].Name.LocalName);
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding PlayerPicker}", (string?)layers[^1].Attribute("BindingContext"));
     }
 
     [Fact]
-    public void PuzzlePage_OffersLaterRotateAndEndOnlyWhilePlaying()
+    public void PuzzlePage_OffersRotateInTheFooterOnlyWhilePlaying()
     {
+        // Issue #136: "Später weiter" and "Beenden" live in the pause overlay (and, depending on "Handy-Erfahrung", in the scaffold footer).
         var footer = Assert.Single(Content("ImagePuzzlePage.xaml").Descendants(), e => (string?)e.Attribute(X + "Name") == "GameFooter");
         var commands = footer.Elements().Select(e => (string?)e.Attribute("Command")).ToList();
+        var elements = Content("ImagePuzzlePage.xaml").Descendants().ToList();
 
         Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
-        Assert.Equal(["{Binding ContinueLaterCommand}", "{Binding RotateCommand}", "{Binding EndGameCommand}"], commands);
+        Assert.Equal(["{Binding RotateCommand}"], commands);
+        Assert.DoesNotContain(elements, e => (string?)e.Attribute("Command") is "{Binding ContinueLaterCommand}" or "{Binding EndGameCommand}");
     }
 
     [Fact]
@@ -93,7 +96,9 @@ public class GamesMarkupTests
         Assert.Equal("{Binding ShowsVisualItems}", Named("ItemTable", "IsVisible"));
         Assert.Equal("{Binding IsAnswering}", Named("AnswerCard", "IsVisible"));
         Assert.Equal("{Binding IsFinished}", Named("ResultCard", "IsVisible"));
-        Assert.Equal("{Binding IsPlaying}", Named("GameFooter", "IsVisible"));
+        Assert.Equal("WrapLayout", Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "ItemTable").Name.LocalName);
+        Assert.Equal("WrapLayout", Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "AnswerOptions").Name.LocalName);
+        Assert.DoesNotContain(elements, e => e.Name.LocalName == "FlexLayout");
         Assert.Contains(elements, e => e.Name.LocalName == "DiceQuizItemView");
         Assert.Contains(elements, e => e.Name.LocalName == "MicrophoneIconButton" && (string?)e.Attribute("Command") == "{Binding SpeakCommand}");
         Assert.Contains(elements, e => (string?)e.Attribute("Command") == "{Binding ReplaySoundCommand}");
@@ -123,13 +128,15 @@ public class GamesMarkupTests
     public void GamePages_AskBeforeTheBackButtonLeavesARunningRound(string page)
     {
         var root = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", page)).Root!;
-        var behavior = Assert.Single(root.Descendants(), e => e.Name.LocalName == "BackButtonBehavior");
+        var scaffold = Assert.Single(root.Descendants(), e => e.Name.LocalName == "GameScaffoldView");
         var codeBehind = File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath("CodeBehind", "Views", page + ".cs"));
 
-        Assert.Equal("Shell.BackButtonBehavior", behavior.Parent!.Name.LocalName);
-        Assert.Equal("{Binding LeaveCommand}", (string?)behavior.Attribute("Command"));
+        // Issue #136: back opens the pause overlay of the shared game frame while a round runs.
+        Assert.DoesNotContain(root.Descendants(), e => e.Name.LocalName == "BackButtonBehavior");
+        Assert.Equal("{Binding Scaffold}", (string?)scaffold.Attribute("Scaffold"));
+        Assert.Equal("False", (string?)root.Attribute("Shell.NavBarIsVisible"));
         Assert.Contains("protected override bool OnBackButtonPressed()", codeBehind, StringComparison.Ordinal);
-        Assert.Contains("LeaveCommand.Execute(null)", codeBehind, StringComparison.Ordinal);
+        Assert.Contains("Scaffold.HandleBackAsync()", codeBehind, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -307,19 +314,19 @@ public class GamesMarkupTests
     }
 
     [Fact]
-    public void StroopPage_FollowsTheGameFrameWithGantryWordColorButtonsAndProgressFooter()
+    public void StroopPage_FollowsTheGameFrameWithGantryWordColorButtonsAndStatusPill()
     {
         var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "StroopPage.xaml")).Root!;
         var root = Content("StroopPage.xaml");
         var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
         var elements = root.Descendants().ToList();
         XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
-        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameScaffoldView");
         var buttons = Named("ColorButtons").Elements().Where(e => e.Name.LocalName == "Button").ToList();
-        var footer = Named("GameFooter");
 
-        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
-        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("{Binding Scaffold}", (string?)header.Attribute("Scaffold"));
+        Assert.DoesNotContain(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        Assert.Equal("GameScaffoldView", layers[0].Name.LocalName);
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
         Assert.Equal("StroopStartLightsView", Named("StartLights").Name.LocalName);
@@ -330,29 +337,27 @@ public class GamesMarkupTests
         Assert.All(buttons, b => Assert.Equal("{Binding ChooseColorCommand}", (string?)b.Attribute("Command")));
         Assert.All(buttons, b => Assert.StartsWith("{Binding ColorOptions[", (string?)b.Attribute("SemanticProperties.Description"), StringComparison.Ordinal));
         Assert.All(buttons, b => Assert.Null(b.Attribute("IsEnabled")));
-        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
-        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
-        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        // Issue #136: the progress moved into the status pill; "Beenden" lives in the pause overlay.
+        Assert.DoesNotContain(elements, e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
         Assert.True(elements.IndexOf(Named("StartLights")) < elements.IndexOf(Named("WordCard")));
         Assert.True(elements.IndexOf(Named("WordCard")) < elements.IndexOf(Named("ColorButtons")));
     }
 
     [Fact]
-    public void SimonSaysPage_FollowsTheGameFrameWithFourLitPadsAndProgressFooter()
+    public void SimonSaysPage_FollowsTheGameFrameWithFourLitPadsAndStatusPill()
     {
         var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "SimonSaysPage.xaml")).Root!;
         var root = Content("SimonSaysPage.xaml");
         var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
         var elements = root.Descendants().ToList();
         XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
-        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameScaffoldView");
         var pads = Named("SimonPads").Elements().Where(e => e.Name.LocalName == "Button").ToList();
-        var footer = Named("GameFooter");
 
-        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
-        Assert.Equal("{x:Static strings:AppResources.SimonSaysTitle}", (string?)header.Attribute("GameName"));
-        Assert.Equal("Image", layers[0].Name.LocalName);
-        Assert.Equal("{Binding BackgroundFile}", (string?)layers[0].Attribute("Source"));
+        Assert.Equal("{Binding Scaffold}", (string?)header.Attribute("Scaffold"));
+        Assert.DoesNotContain(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        Assert.Equal("GameScaffoldView", layers[0].Name.LocalName);
+        Assert.Equal("{Binding BackgroundFile}", (string?)page.Descendants().Single(e => e.Name.LocalName == "Image").Attribute("Source"));
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
         Assert.Equal("*,*", (string?)Named("SimonPads").Attribute("ColumnDefinitions"));
@@ -371,27 +376,25 @@ public class GamesMarkupTests
             Assert.Null(pad.Attribute("IsEnabled"));
         }
 
-        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
-        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
-        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        // Issue #136: the progress moved into the status pill; "Beenden" lives in the pause overlay.
+        Assert.DoesNotContain(elements, e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
         Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(Named("SimonPads")));
     }
 
     [Fact]
-    public void ReactionTestPage_FollowsTheGameFrameWithTheDarkBoardAndProgressFooter()
+    public void ReactionTestPage_FollowsTheGameFrameWithTheDarkBoardAndStatusPill()
     {
         var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "ReactionTestPage.xaml")).Root!;
         var root = Content("ReactionTestPage.xaml");
         var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
         var elements = root.Descendants().ToList();
         XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
-        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameScaffoldView");
         var board = Named("Board");
-        var footer = Named("GameFooter");
 
-        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
-        Assert.Equal("{x:Static strings:AppResources.ReactionTestTitle}", (string?)header.Attribute("GameName"));
-        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("{Binding Scaffold}", (string?)header.Attribute("Scaffold"));
+        Assert.DoesNotContain(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        Assert.Equal("GameScaffoldView", layers[0].Name.LocalName);
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
         Assert.Equal("ReactionBoardView", board.Name.LocalName);
@@ -402,27 +405,26 @@ public class GamesMarkupTests
         Assert.Equal("{Binding IsTargetVisible}", (string?)board.Attribute("IsTargetVisible"));
         Assert.Equal("{Binding IsFlashVisible}", (string?)board.Attribute("IsFlashVisible"));
         Assert.Equal("{Binding BoardDescription}", (string?)board.Attribute("SemanticProperties.Description"));
-        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
-        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
-        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        // Issue #136: the progress moved into the status pill; "Beenden" lives in the pause overlay.
+        Assert.DoesNotContain(elements, e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
         Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(Named("ReactionBoard")));
     }
 
     [Fact]
-    public void DrawingPage_FollowsTheGameFrameWithSquareSheetDrawingButtonsAndProgressFooter()
+    public void DrawingPage_FollowsTheGameFrameWithSquareSheetDrawingButtonsAndStatusPill()
     {
         var page = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views", "DrawingPage.xaml")).Root!;
         var root = Content("DrawingPage.xaml");
         var layers = root.Elements().Where(e => !e.Name.LocalName.Contains('.', StringComparison.Ordinal)).ToList();
         var elements = root.Descendants().ToList();
         XElement Named(string name) => Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == name);
-        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        var header = Assert.Single(page.Descendants(), e => e.Name.LocalName == "GameScaffoldView");
         var canvas = Named("DrawingCanvas");
         var buttons = Named("DrawingButtons").Elements().Where(e => e.Name.LocalName == "Button").ToList();
-        var footer = Named("GameFooter");
 
-        Assert.Equal("Shell.TitleView", header.Parent!.Name.LocalName);
-        Assert.Equal("Image", layers[0].Name.LocalName);
+        Assert.Equal("{Binding Scaffold}", (string?)header.Attribute("Scaffold"));
+        Assert.DoesNotContain(page.Descendants(), e => e.Name.LocalName == "GameHeaderView");
+        Assert.Equal("GameScaffoldView", layers[0].Name.LocalName);
         Assert.Equal("PlayerPickerView", layers[^1].Name.LocalName);
         Assert.Equal("{Binding IsBriefing}", (string?)Named("BriefingCard").Attribute("IsVisible"));
         Assert.Equal("DrawingCanvasView", canvas.Name.LocalName);
@@ -432,11 +434,11 @@ public class GamesMarkupTests
         Assert.Equal("{Binding CanvasDescription}", (string?)canvas.Attribute("SemanticProperties.Description"));
         Assert.Equal(["{Binding ClearCommand}", "{Binding FinishCommand}"], buttons.Select(b => (string?)b.Attribute("Command")));
         Assert.All(buttons, b => Assert.NotNull(b.Attribute("SemanticProperties.Description")));
-        Assert.Equal("{Binding IsPlaying}", (string?)footer.Attribute("IsVisible"));
-        Assert.Equal("{Binding ProgressText}", (string?)Named("ProgressLabel").Attribute("Text"));
-        Assert.Contains(footer.Elements(), e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
+        // Issue #136: the progress moved into the status pill; "Beenden" lives in the pause overlay.
+        Assert.DoesNotContain(elements, e => (string?)e.Attribute("Command") == "{Binding EndGameCommand}");
         Assert.True(elements.IndexOf(Named("StatusCard")) < elements.IndexOf(canvas));
-        Assert.True(elements.IndexOf(canvas) < elements.IndexOf(Named("DrawingButtons")));
+        Assert.Equal("GameScaffoldView.FooterContent", Named("DrawingButtons").Parent!.Name.LocalName);
+        Assert.Equal("{Binding IsDrawing}", (string?)Named("DrawingButtons").Attribute("IsVisible"));
     }
 
     private static XElement Content(string page) =>

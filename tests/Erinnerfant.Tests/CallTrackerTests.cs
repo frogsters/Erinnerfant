@@ -30,7 +30,7 @@ public sealed class CallTrackerTests : IAsyncLifetime
         var callLog = new CallLogService(
             history, _notifications, _db.Calls, _db.Database, _db.People, _features,
             new ContactCallTracker(_db.Contacts, _db.Calls, history, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance),
-            _time, NullLogger<CallLogService>.Instance, _missedCalls);
+            _time, NullLogger<CallLogService>.Instance, _missedCalls, new NoCallbackSuggestions());
         _tracker = new CallTracker(_store, callLog, _db.Contacts, _features, _missedCalls, _time, NullLogger<CallTracker>.Instance);
     }
 

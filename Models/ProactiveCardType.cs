@@ -37,5 +37,8 @@ public enum ProactiveCardType
     MorningRoutine = 9,
 
     /// <summary>A nudge while the elephant is sad or grumpy, naming the weakest activity (issue #90).</summary>
-    MoodHint = 10
+    MoodHint = 10,
+
+    /// <summary>A suggestion to call back after a missed call or an unanswered outgoing call (issue #153).</summary>
+    Callback = 11
 }

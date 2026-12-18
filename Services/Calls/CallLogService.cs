@@ -46,6 +46,7 @@ public sealed class CallLogService : ICallLogService
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CallLogService> _logger;
     private readonly IMissedCallNoticeService _missedCalls;
+    private readonly ICallbackSuggestionService _callbacks;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CallLogService"/> class.
@@ -60,7 +61,8 @@ public sealed class CallLogService : ICallLogService
         IContactCallTracker contactCalls,
         TimeProvider timeProvider,
         ILogger<CallLogService> logger,
-        IMissedCallNoticeService missedCalls)
+        IMissedCallNoticeService missedCalls,
+        ICallbackSuggestionService callbacks)
     {
         _reader = reader;
         _notifications = notifications;
@@ -72,6 +74,7 @@ public sealed class CallLogService : ICallLogService
         _timeProvider = timeProvider;
         _logger = logger;
         _missedCalls = missedCalls;
+        _callbacks = callbacks;
     }
 
     private DateTime UtcNow => _timeProvider.GetUtcNow().UtcDateTime;
@@ -106,7 +109,7 @@ public sealed class CallLogService : ICallLogService
         var entries = await _reader.GetRecentCallsAsync(CheckedEntryCount, cancellationToken);
         await RecordContactCallsAsync(entries);
         var newest = entries
-            .Where(e => e.IsCompletedConversation)
+            .Where(IsWorthANote)
             .MaxBy(e => e.TimestampUtc);
         if (newest is null || UtcNow - newest.EndedAtUtc > NotificationWindow)
         {
@@ -157,7 +160,7 @@ public sealed class CallLogService : ICallLogService
         }
 
         var entries = (await _reader.GetRecentCallsAsync(RecentEntryCount, cancellationToken))
-            .Where(e => e.IsCompletedConversation)
+            .Where(IsWorthANote)
             .OrderByDescending(e => e.TimestampUtc)
             .ToList();
         if (entries.Count == 0)
@@ -371,10 +374,39 @@ public sealed class CallLogService : ICallLogService
             var result = await CheckForNewCallAsync();
             _logger.LogDebug("Pending call check: {Status}", result.Status);
             await SyncCallHistoryAsync();
+            await RecordUnansweredDetectedCallsAsync();
+            await _callbacks.RefreshAsync();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Checking for a pending call failed");
+        }
+    }
+
+    /// <summary>
+    /// Without the device call log, stores the missed and unanswered calls the app detected itself, so callback
+    /// suggestions (issue #153) see them too. Does nothing while the device call log is imported, which already has them.
+    /// </summary>
+    private async Task RecordUnansweredDetectedCallsAsync()
+    {
+        if (_reader.IsUsingDeviceCallLog)
+        {
+            return;
+        }
+
+        var entries = (await _reader.GetRecentCallsAsync(HistoryImportCount))
+            .Where(e => e.Direction != CallDirection.Unknown && !e.IsCompletedConversation)
+            .ToList();
+        if (entries.Count == 0)
+        {
+            return;
+        }
+
+        var existing = await _calls.GetByExternalIdsAsync(entries.Select(e => e.ExternalCallId));
+        var people = await _people.GetPeopleAsync();
+        foreach (var entry in entries.Where(e => !existing.ContainsKey(e.ExternalCallId)))
+        {
+            await _calls.TryAddAsync(CallRecord.FromEntry(entry, MatchPerson(people, entry.ContactName)?.Id));
         }
     }
 
@@ -414,6 +446,10 @@ public sealed class CallLogService : ICallLogService
 
         return false;
     }
+
+    /// <summary>A conversation gets a note or note reminder unless it was very short (issue #153).</summary>
+    private static bool IsWorthANote(CallLogEntry entry) =>
+        entry.IsCompletedConversation && !CallRules.IsShortConversation(CallRules.GetOutcome(entry), entry.DurationSeconds);
 
     private Task RecordContactCallsAsync(IEnumerable<CallLogEntry> entries) =>
         _contactCalls.RecordCallsAsync(entries.Where(e => e.IsCompletedConversation).Select(ContactCall.FromEntry));

@@ -485,5 +485,11 @@ Martin approved the games spec with these decisions:
 
 1. **Player chip:** the player chip is removed from the header. "Spieler wechseln" is offered in the pause overlay and
    in the start overlay ("Wer spielt?").
-2. **"Später weiter" / "Beenden":** both move from the footer into the pause overlay, which is opened by the back arrow
-   in the header and by the Android back button.
+2. **"Später weiter" / "Beenden":** both always live in the pause overlay, which is opened by the back arrow in the
+   header and by the Android back button; the pause stays available for everyone. Whether they are **also** shown as
+   buttons in the game footer depends on the capability assessment area **Handy-Erfahrung**:
+   - most experienced level (`PhoneExperience = Independent`): only in the pause overlay;
+   - the other two levels (`SomeSupport`, `StrongSupport`) and installations without a saved assessment: also in the
+     footer, following `ButtonPresentation`.
+
+   The rule lives in one place, `IGameExitPlacementPolicy` (`Services/Quiz`), and the scaffold reads it.

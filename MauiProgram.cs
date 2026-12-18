@@ -441,6 +441,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<ISettingsService, PreferencesSettingsService>();
         builder.Services.AddSingleton<ICapabilityProfileMapper, CapabilityProfileMapper>();
         builder.Services.AddSingleton<ICapabilityProfileStore, PreferencesCapabilityProfileStore>();
+        builder.Services.AddSingleton<Erinnerfant.Services.Quiz.IGameExitPlacementPolicy, Erinnerfant.Services.Quiz.GameExitPlacementPolicy>();
         builder.Services.AddSingleton<IDashboardWidgetSettingsService, PreferencesDashboardWidgetSettingsService>();
         builder.Services.AddSingleton<IDashboardSectionOrderService, PreferencesDashboardSectionOrderService>();
         builder.Services.AddSingleton<IBottomNavigationService, PreferencesBottomNavigationService>();

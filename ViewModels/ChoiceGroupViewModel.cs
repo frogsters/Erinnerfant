@@ -19,13 +19,18 @@ public sealed class ChoiceGroupViewModel
     /// Whether the options may be shown side by side in a single row. Only admin settings opt in; the group falls back
     /// to the vertical list unless it has <see cref="MinSegments"/> to <see cref="MaxSegments"/> options.
     /// </param>
+    /// <param name="preferVisualCards">
+    /// Whether the options are shown as visual selection cards with a graphical preview (issue #126), side by side when
+    /// there are 3 to 5 of them. Takes precedence over <paramref name="preferSegmentedRow"/>.
+    /// </param>
     public ChoiceGroupViewModel(
         string title,
         object selected,
         IEnumerable<Choice> choices,
         Action<object> onSelected,
         string? hint = null,
-        bool preferSegmentedRow = false)
+        bool preferSegmentedRow = false,
+        bool preferVisualCards = false)
     {
         Title = title;
         Hint = hint;
@@ -33,7 +38,9 @@ public sealed class ChoiceGroupViewModel
         Options = choices
             .Select(c => new ChoiceOptionViewModel(c, Select) { IsSelected = c.Value.Equals(selected) })
             .ToList();
-        UsesSegmentedRow = preferSegmentedRow && Options.Count is >= MinSegments and <= MaxSegments;
+        UsesSegmentedRow = !preferVisualCards && preferSegmentedRow && Options.Count is >= MinSegments and <= MaxSegments;
+        UsesVisualCards = preferVisualCards && Options.All(o => o.Preview is not null);
+        VisualColumnCount = Options.Count is >= MinSegments and <= MaxSegments ? Options.Count : 1;
     }
 
     /// <summary>The fewest options a segmented row is used for; two options stay a vertical list.</summary>
@@ -57,8 +64,18 @@ public sealed class ChoiceGroupViewModel
     /// <summary>Gets whether the options are shown side by side in a single row (admin settings with 3 to 5 options).</summary>
     public bool UsesSegmentedRow { get; }
 
-    /// <summary>Gets whether the options are shown one per line, which is the layout for everything but a segmented row.</summary>
-    public bool UsesVerticalList => !UsesSegmentedRow;
+    /// <summary>Gets whether the options are shown as visual selection cards with a graphical preview (issue #126).</summary>
+    public bool UsesVisualCards { get; }
+
+    /// <summary>
+    /// Gets the number of visual cards per row: all options side by side for 3 to 5 options, otherwise one card per line.
+    /// </summary>
+    public int VisualColumnCount { get; }
+
+    /// <summary>
+    /// Gets whether the options are shown one per line, which is the layout for everything but a segmented row or visual cards.
+    /// </summary>
+    public bool UsesVerticalList => !UsesSegmentedRow && !UsesVisualCards;
 
     private void Select(ChoiceOptionViewModel chosen)
     {

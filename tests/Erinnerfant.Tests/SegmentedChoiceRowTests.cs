@@ -56,13 +56,15 @@ public class SegmentedChoiceRowTests
     }
 
     [Fact]
-    public void AppearancePage_ShowsThemeContrastTextSizeAndHelpButtonAsRows()
+    public void AppearancePage_ShowsThemeContrastTextSizeAndHelpButtonAsVisualCardsInsteadOfRows()
     {
         var groups = CreateAppearance().Groups;
 
+        // Since issue #126 these four settings use visual selection cards with graphical previews.
         Assert.Equal(
             SegmentedAppearanceTitles.Order(),
-            groups.Where(g => g.UsesSegmentedRow).Select(g => g.Title).Order());
+            groups.Where(g => g.UsesVisualCards).Select(g => g.Title).Order());
+        Assert.DoesNotContain(groups, g => g.UsesSegmentedRow);
     }
 
     [Fact]

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:models="clr-namespace:Erinnerfant.Models"
+             x:Class="Erinnerfant.Controls.PreviewSwatchView"
+             x:DataType="models:ChoicePreview">
+
+    <ContentView.Resources>
+        <controls:HexColorConverter x:Key="HexColor" />
+    </ContentView.Resources>
+
+    <!--
+        One look of a theme or contrast preview (issue #126) in the fixed colors of the previewed palette: the page
+        background, a card with its outline, two text lines and an accent dot.
+    -->
+    <ContentView.Content>
+        <Border BackgroundColor="{Binding Background, Converter={StaticResource HexColor}}"
+                StrokeThickness="0"
+                Padding="5"
+                AutomationProperties.IsInAccessibleTree="False">
+            <Border BackgroundColor="{Binding Surface, Converter={StaticResource HexColor}}"
+                    Stroke="{Binding Stroke, Converter={StaticResource HexColor}}"
+                    StrokeThickness="{Binding StrokeThickness}"
+                    StrokeShape="RoundRectangle 5"
+                    Padding="4,5">
+                <VerticalStackLayout Spacing="3"
+                                     VerticalOptions="Center">
+                    <BoxView HeightRequest="4"
+                             WidthRequest="26"
+                             HorizontalOptions="Start"
+                             CornerRadius="2"
+                             Color="{Binding Text, Converter={StaticResource HexColor}}" />
+                    <BoxView HeightRequest="3"
+                             WidthRequest="18"
+                             HorizontalOptions="Start"
+                             CornerRadius="1.5"
+                             Opacity="0.7"
+                             Color="{Binding Text, Converter={StaticResource HexColor}}" />
+                    <Border HeightRequest="8"
+                            WidthRequest="16"
+                            HorizontalOptions="Start"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 4"
+                            BackgroundColor="{Binding Accent, Converter={StaticResource HexColor}}" />
+                </VerticalStackLayout>
+            </Border>
+        </Border>
+    </ContentView.Content>
+</ContentView>

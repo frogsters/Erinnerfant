@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 
 namespace Erinnerfant.ViewModels;
@@ -25,6 +26,7 @@ public partial class ChoiceOptionViewModel : ObservableObject
         ShortTitle = choice.ShortTitle ?? choice.Title;
         Value = choice.Value;
         Glyph = choice.Glyph;
+        Preview = choice.Preview;
         _select = select;
     }
 
@@ -39,6 +41,21 @@ public partial class ChoiceOptionViewModel : ObservableObject
 
     /// <summary>Gets the optional icon glyph.</summary>
     public string? Glyph { get; }
+
+    /// <summary>Gets the graphical preview of this option on a visual selection card (issue #126), or <see langword="null"/>.</summary>
+    public ChoicePreview? Preview { get; }
+
+    /// <summary>Gets whether this option shows the phone wireframe of a help button style.</summary>
+    public bool IsHelpButtonPreview => Preview?.Kind == ChoicePreviewKind.HelpButton;
+
+    /// <summary>Gets whether this option shows a mini screen in the colors of a theme.</summary>
+    public bool IsThemePreview => Preview?.Kind == ChoicePreviewKind.Theme;
+
+    /// <summary>Gets whether this option shows a mini card of a contrast level.</summary>
+    public bool IsContrastPreview => Preview?.Kind == ChoicePreviewKind.Contrast;
+
+    /// <summary>Gets whether this option shows the stepped "Aa" sample of a text size.</summary>
+    public bool IsTextSizePreview => Preview?.Kind == ChoicePreviewKind.TextSize;
 
     /// <summary>Gets a value indicating whether an icon is shown.</summary>
     public bool HasGlyph => Glyph is not null;

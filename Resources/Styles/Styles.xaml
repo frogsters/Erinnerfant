@@ -1007,7 +1007,7 @@
 
 
     <!--
-        One UI style settings (issue #74): rounded group cards whose rows have a colored round icon, a bold title and a
+        One UI style settings (issues #74, #126): rounded group cards whose rows have a colored round icon, a bold title and a
         gray subtitle, separated by thin dividers inside the card only. All colors come from the active palette.
     -->
     <Style x:Key="SettingsGroupCard" TargetType="Border">
@@ -1015,6 +1015,69 @@
         <Setter Property="StrokeThickness" Value="0" />
         <Setter Property="StrokeShape" Value="RoundRectangle 26" />
         <Setter Property="Padding" Value="0,6" />
+    </Style>
+
+    <!--
+        Visual selection cards (issue #126): preview above the caption, neutral outline until selected. The phone frame and
+        its placeholder blocks stay muted, so only the red help button stands out.
+    -->
+    <Style x:Key="VisualChoiceCardBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 14" />
+        <Setter Property="Padding" Value="5,8,5,6" />
+        <Setter Property="Margin" Value="3,0" />
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource ButtonMinHeight}" />
+    </Style>
+
+    <Style x:Key="PreviewPhoneFrame" TargetType="Border">
+        <Setter Property="WidthRequest" Value="54" />
+        <Setter Property="HeightRequest" Value="92" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="Padding" Value="3" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="Stroke" Value="{DynamicResource TextSecondary}" />
+        <Setter Property="StrokeThickness" Value="1.5" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 8" />
+    </Style>
+
+    <Style x:Key="PreviewPlaceholderBlock" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{DynamicResource DisabledBackground}" />
+        <Setter Property="StrokeThickness" Value="0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 2" />
+    </Style>
+
+    <Style x:Key="PreviewScreenFrame" TargetType="Border">
+        <Setter Property="HeightRequest" Value="64" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 6" />
+    </Style>
+
+    <Style x:Key="PreviewSampleLabel" TargetType="Label">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
+    </Style>
+
+    <Style x:Key="VisualChoiceCaptionLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
+        <Setter Property="HorizontalTextAlignment" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="LineBreakMode" Value="TailTruncation" />
+    </Style>
+
+    <!-- Subtle header above each thematic settings card (issue #126), in the One UI style. -->
+    <Style x:Key="SettingsSectionHeaderLabel" TargetType="Label" BasedOn="{StaticResource SettingsEntrySubtitleLabel}">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+        <Setter Property="Margin" Value="16,0,16,0" />
     </Style>
 
     <Style x:Key="SettingsEntryRow" TargetType="Grid">

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Controls.ChoiceOptionsView"
@@ -19,6 +20,17 @@
                         IsVisible="{Binding UsesSegmentedRow}"
                         BindableLayout.ItemsSource="{Binding Options}"
                         BindableLayout.ItemTemplate="{StaticResource ChoiceSegmentTemplate}" />
+
+            <!-- Visual settings (issue #126): selection cards with a graphical preview, side by side in equal columns. -->
+            <controls:UniformColumnGrid ColumnCount="{Binding VisualColumnCount}"
+                                        IsVisible="{Binding UsesVisualCards}"
+                                        BindableLayout.ItemsSource="{Binding Options}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ChoiceOptionViewModel">
+                        <controls:VisualChoiceCard />
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </controls:UniformColumnGrid>
         </Grid>
     </ContentView.Content>
 </ContentView>

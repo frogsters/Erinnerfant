@@ -1,3 +1,5 @@
+using Erinnerfant.Models;
+
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
@@ -7,4 +9,6 @@ namespace Erinnerfant.ViewModels;
 /// <param name="Value">Value reported when the choice is selected.</param>
 /// <param name="Glyph">Optional icon glyph from <see cref="Resources.Icons"/>.</param>
 /// <param name="ShortTitle">Optional compact caption for tight layouts such as a segmented row; defaults to the title.</param>
-public sealed record Choice(string Title, object Value, string? Glyph = null, string? ShortTitle = null);
+/// <param name="Preview">Optional graphical preview shown on a visual selection card (issue #126).</param>
+public sealed record Choice(string Title, object Value, string? Glyph = null, string? ShortTitle = null,
+    ChoicePreview? Preview = null);

@@ -10,7 +10,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model for the appearance settings (theme, contrast, simple view, interaction level, colors, text size, the alert tone of the proactive
-/// cards, the help button style, the automatic reading of game briefings and the elephant of the start page).
+/// cards, the help button style (with phone previews), the automatic reading of game briefings and the elephant of the start page).
 /// Changes are saved immediately and applied live by the theme service.
 /// </summary>
 public class AppearanceSettingsViewModel : ViewModelBase
@@ -42,23 +42,23 @@ public class AppearanceSettingsViewModel : ViewModelBase
                 current.Theme,
                 new Choice[]
                 {
-                    new(AppResources.ThemeSystem, ThemeMode.System, ShortTitle: AppResources.ThemeSystemShort),
-                    new(AppResources.ThemeLight, ThemeMode.Light),
-                    new(AppResources.ThemeDark, ThemeMode.Dark)
+                    new(AppResources.ThemeSystem, ThemeMode.System, ShortTitle: AppResources.ThemeSystemShort, Preview: ChoicePreview.ForTheme(ThemeMode.System)),
+                    new(AppResources.ThemeLight, ThemeMode.Light, Preview: ChoicePreview.ForTheme(ThemeMode.Light)),
+                    new(AppResources.ThemeDark, ThemeMode.Dark, Preview: ChoicePreview.ForTheme(ThemeMode.Dark))
                 },
                 value => Save(s => s with { Theme = (ThemeMode)value }),
-                preferSegmentedRow: true),
+                preferVisualCards: true),
             new(
                 AppResources.SettingsContrastTitle,
                 current.Contrast,
                 new Choice[]
                 {
-                    new(AppResources.ContrastSystem, ContrastMode.System, ShortTitle: AppResources.ContrastSystemShort),
-                    new(AppResources.ContrastNormal, ContrastMode.Normal),
-                    new(AppResources.ContrastHigh, ContrastMode.High)
+                    new(AppResources.ContrastSystem, ContrastMode.System, ShortTitle: AppResources.ContrastSystemShort, Preview: ChoicePreview.ForContrast(ContrastMode.System)),
+                    new(AppResources.ContrastNormal, ContrastMode.Normal, Preview: ChoicePreview.ForContrast(ContrastMode.Normal)),
+                    new(AppResources.ContrastHigh, ContrastMode.High, Preview: ChoicePreview.ForContrast(ContrastMode.High))
                 },
                 value => Save(s => s with { Contrast = (ContrastMode)value }),
-                preferSegmentedRow: true),
+                preferVisualCards: true),
             new(
                 AppResources.SettingsSimpleViewTitle,
                 current.SimpleView,
@@ -102,14 +102,14 @@ public class AppearanceSettingsViewModel : ViewModelBase
             current.TextScale,
             new Choice[]
             {
-                new(AppResources.TextScaleExtraSmall, TextScale.ExtraSmall, ShortTitle: AppResources.TextScaleExtraSmallShort),
-                new(AppResources.TextScaleSmall, TextScale.Small, ShortTitle: AppResources.TextScaleSmallShort),
-                new(AppResources.TextScaleNormal, TextScale.Normal, ShortTitle: AppResources.TextScaleNormalShort),
-                new(AppResources.TextScaleLarge, TextScale.Large, ShortTitle: AppResources.TextScaleLargeShort),
-                new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge, ShortTitle: AppResources.TextScaleExtraLargeShort)
+                new(AppResources.TextScaleExtraSmall, TextScale.ExtraSmall, ShortTitle: AppResources.TextScaleExtraSmallShort, Preview: ChoicePreview.ForTextScale(TextScale.ExtraSmall)),
+                new(AppResources.TextScaleSmall, TextScale.Small, ShortTitle: AppResources.TextScaleSmallShort, Preview: ChoicePreview.ForTextScale(TextScale.Small)),
+                new(AppResources.TextScaleNormal, TextScale.Normal, ShortTitle: AppResources.TextScaleNormalShort, Preview: ChoicePreview.ForTextScale(TextScale.Normal)),
+                new(AppResources.TextScaleLarge, TextScale.Large, ShortTitle: AppResources.TextScaleLargeShort, Preview: ChoicePreview.ForTextScale(TextScale.Large)),
+                new(AppResources.TextScaleExtraLarge, TextScale.ExtraLarge, ShortTitle: AppResources.TextScaleExtraLargeShort, Preview: ChoicePreview.ForTextScale(TextScale.ExtraLarge))
             },
             value => Save(s => s with { TextScale = (TextScale)value }),
-            preferSegmentedRow: true));
+            preferVisualCards: true));
 
         groups.Add(new(
             AppResources.SettingsCardToneTitle,
@@ -127,13 +127,13 @@ public class AppearanceSettingsViewModel : ViewModelBase
             current.HelpButtonStyle,
             new Choice[]
             {
-                new(AppResources.HelpButtonProminent, HelpButtonStyle.Prominent, ShortTitle: AppResources.HelpButtonProminentShort),
-                new(AppResources.HelpButtonCompact, HelpButtonStyle.Compact, ShortTitle: AppResources.HelpButtonCompactShort),
-                new(AppResources.HelpButtonHidden, HelpButtonStyle.Hidden, ShortTitle: AppResources.HelpButtonHiddenShort)
+                new(AppResources.HelpButtonProminent, HelpButtonStyle.Prominent, ShortTitle: AppResources.HelpButtonProminentShort, Preview: ChoicePreview.ForHelpButton(HelpButtonStyle.Prominent)),
+                new(AppResources.HelpButtonCompact, HelpButtonStyle.Compact, ShortTitle: AppResources.HelpButtonCompactShort, Preview: ChoicePreview.ForHelpButton(HelpButtonStyle.Compact)),
+                new(AppResources.HelpButtonHidden, HelpButtonStyle.Hidden, ShortTitle: AppResources.HelpButtonHiddenShort, Preview: ChoicePreview.ForHelpButton(HelpButtonStyle.Hidden))
             },
             value => Save(s => s with { HelpButtonStyle = (HelpButtonStyle)value }),
             AppResources.SettingsHelpButtonHint,
-            preferSegmentedRow: true));
+            preferVisualCards: true));
 
         groups.Add(new(
             AppResources.SettingsAutoReadGameInstructionsTitle,

@@ -1,6 +1,7 @@
 # Design Guidelines
 
 Design rules for the whole Erinnerfant app, inspired by Samsung One UI ([#133](https://github.com/frogsters/Erinnerfant/issues/133)).
+We call this design system the **„One Eli Stil“**.
 Erinnerfant is a digital companion for older people. Screens should be calm, readable and easy to tap, and they should
 look the same everywhere: the call screen, the start page, contacts, galleries, settings and games.
 
@@ -328,3 +329,159 @@ Checklist per screen:
 - [ ] Texts in Du, plain words, short; jargon guard green
 - [ ] No \`FlexLayout\`; no \`BindingContext\` + \`IsVisible\` on the same grid child
 
+## 13. Games – „One Eli Stil“
+
+We call our One UI-inspired design system the **„One Eli Stil“**: the calm, rounded One UI layout of this document,
+with Eli the elephant as the warm companion of the app. Games get one shared frame in this style
+([#136](https://github.com/frogsters/Erinnerfant/issues/136)). The frame is presentation only; game rules, scoring,
+levels, saving open games and read-aloud stay as they are.
+
+Status: proposal for Martin's direction check. No game has been changed yet.
+
+### 13.1 Shared game frame (`GameScaffoldView`)
+
+Every game page is built from the same control, `Controls/GameScaffoldView`. A game puts its own board into the game
+area and tells the scaffold what to show in the header, footer and overlays.
+
+```text
++----------------------------------+
+| (←)  Finde Hugo     (Stufe 2) (?) |  HEADER, fixed height
++----------------------------------+
+|                                  |
+|                                  |
+|          GAME AREA               |  flexible, remaining space
+|       (board / cards /           |
+|        question / canvas)        |
+|                                  |
+|                                  |
++----------------------------------+
+|        [ Karten umdrehen ]       |  FOOTER, optional, only if needed
++----------------------------------+
+```
+
+The scaffold hides the Shell navigation bar on game pages and draws its own header, so the header looks the same on
+every game and in every state. It has three zones and one overlay layer:
+
+| Zone | Height | Content |
+|---|---|---|
+| Header | fixed | Back, game title, optional status pill, "?" |
+| Game area | flexible (`*` row) | The game itself, plus short notices (error, hint) at its top |
+| Footer | fixed when shown, otherwise no space | At most two game actions |
+| Overlay layer | covers the page | Start / player and level, help, pause, result |
+
+### 13.2 Header
+
+- **Fixed height:** 64 dp at ExtraSmall to Normal, 72 dp at Large, 80 dp at ExtraLarge. The height depends only on the
+  text size, never on the game or the state (briefing, playing, result). The status pill and the title stay on one line.
+- **Layout, left to right:**
+  1. **Back** – round icon button with the left arrow, 48 dp touch target. It opens the pause overlay while a round is
+     running (see 13.5) and leaves at once on the briefing or result.
+  2. **Game title** – `FontSizeBody`, bold, heading. It keeps the game's own name, e.g. **„Finde Hugo“**. It stays on one
+     line at the tier size and is never cut off with "…"; if space is tight, the status pill is shortened first.
+  3. **Status pill** (optional) – a compact rounded chip with one short value: level or round ("Stufe 2", "Runde 3/5"),
+     progress ("Frage 2 von 4") or time where the game has a clock. It is hidden when the game has nothing to show.
+  4. **"?" help** – round icon button, opens the help overlay with the game's briefing text and "Vorlesen".
+- The **player** ("Wer spielt?") is no longer a chip in the header. The player can be changed from the pause overlay
+  and from the start overlay.
+- The header uses `Surface` with a thin `SurfaceStroke` line below, in all four palettes.
+
+### 13.3 Game area
+
+- Uses all space between header and footer. Boards, card tables and canvases scale to fit; they keep their aspect ratio
+  and are never distorted.
+- **No scrolling while playing** wherever the game allows it. Only content that is long by nature may scroll inside the
+  game area: the sound review of "Durchgerüttelt" and long result lists. Header and footer never scroll away.
+- Safe margins: `GamePagePadding` on the sides, at least `SpacingS` above and below.
+- Short instructions that belong to the task (e.g. "Finde den roten Kreis") sit at the top of the game area as a
+  `PromptLabel`, not in the header. Longer explanations stay behind "?".
+- Font sizes follow the text size tier. Game pieces (cards, pads, colour buttons) keep at least 48 dp and grow with the
+  available space, not with the font.
+- The decorative game backgrounds stay as they are; they follow the existing rules for simple view and high contrast.
+
+### 13.4 Footer
+
+- Shown **only** when the game needs an action during play that is not part of the board itself. Otherwise the footer
+  takes no space and the game area uses it.
+- At most **two** actions. The main action is on the right.
+- Actions follow `ButtonPresentation` (`ActionButton`). Universal actions may stay icon-only with a description.
+- Height at least 56 dp (`ButtonMinHeight`), plus safe area at the bottom.
+- "Später weiter" and "Beenden" are **not** footer buttons any more; they move into the pause overlay.
+- Progress that is shown in the footer today (Stroop, Simon, reaction, drawing, recall quiz) moves into the status pill.
+
+| Footer shown for | Actions |
+|---|---|
+| Bilder-Puzzle | "Später weiter" is moved to pause; "Drehen" (icon, only on levels with rotation) stays as the one footer action |
+| Finde Hugo | "Karten umdrehen" (only on levels with manual flip) |
+| Durchgerüttelt | "Weiter" while memorising; "Antworten" / "Überspringen" while answering |
+| Malstunde | "Nochmal zeichnen", "Fertig" |
+| Erinnerungs-Quiz | "Weiter" after an answer |
+| Startampel, Klangfolge, Blitzschnell | none |
+
+### 13.5 Overlays and bottom sheets
+
+Overlays cover the page or slide up from the bottom (`BottomSheetView`, 28 dp top corners). They never push the game
+area around. Each has a visible way to close; the back gesture closes the top overlay first.
+
+| Overlay | When | Content | Actions |
+|---|---|---|---|
+| Start: "Wer spielt?" | Before a round, when the player is not chosen yet | Existing `PlayerPickerView`: main user with photo or guest, level choice with the recommended level preselected (#56) | Choose player |
+| Start: briefing | After the player is chosen, before the round | Game name, two or three sentences, automatic read-aloud if enabled (#125) | "Vorlesen", "Los geht's" |
+| Help "?" | Any time | The briefing text of the current level | "Vorlesen", "Schließen" |
+| Pause | Back button or leaving the page during a round | "Pause" with Eli | "Weiterspielen", "Später weiter" (only games that save open games), "Spieler wechseln", "Beenden" |
+| Result: "Geschafft!" | Round finished | Eli, praise, points, personal best, guest note; game-specific review (solved picture, face-up cards, sound samples) stays in the game area behind the sheet or above it | "Nächste Stufe" / "Nächste Runde" (if available), "Nochmal", "Zurück zu den Spielen" |
+
+Rules:
+
+- The leave questions stay as they are today: saved games ask "Spiel wirklich verlassen?" (`GameLeaveConfirmation`),
+  short rounds say that they are not saved. They appear inside the pause overlay instead of a system dialog.
+- The result overlay does not hide a result that is part of the game (e.g. the solved picture); the game area keeps it
+  visible above the sheet where possible.
+- Texts are short, in Du, and praise without pressure ("Gut gemacht!").
+
+### 13.6 How the existing games map into the frame
+
+All eight games already share the layout of #36: `GameHeaderView` in the Shell title bar (game name, player chip),
+a status card at the top of the content, the board in the middle, a footer and the `PlayerPickerView` overlay.
+Today there is no "?" button; the briefing is a card in the game area.
+
+| Game (page) | Header pill | Game area | Footer | Overlays / quirks |
+|---|---|---|---|---|
+| Bilder-Puzzle (`ImagePuzzlePage`) | Level, "3 von 9", time ("Noch m:ss" on timed levels, otherwise "Zeit m:ss") | Reference picture (helper levels) on top, puzzle board | "Drehen" only on levels with rotation | Briefing → start overlay; result with solved picture → "Geschafft!"; "Später weiter" saves the open game; low time turns red |
+| Finde Hugo (`FindHugoPage`) | Level, elapsed search time | Status prompt ("Merke dir …" with countdown on timed preview), card table, scattered on higher levels | "Karten umdrehen" on manual-flip levels | Keeps its name; cards stay face up above the result; "Später weiter" saves the open game |
+| Durchgerüttelt (`DiceQuizPage`) | Level, memorising countdown "noch n s", question progress | Items to remember (dice, colours, animal sounds), questions with answer chips, typed or spoken answer | "Weiter" (memorising), "Antworten" / "Überspringen" (answering) | Uses `FlexLayout` twice today – replace with `UniformColumnGrid`; microphone stays; result may scroll (sound review); "Später weiter" saves the open game |
+| Startampel (`StroopPage`) | Level, progress (from footer) | Prompt, starting gantry lights, colour word, four colour buttons | none | Colour buttons are part of the game and keep their colours and names; short round, not saved |
+| Klangfolge (`SimonSaysPage`) | Level, progress (from footer) | Prompt with speaker while listening, four pads | none | Needs no reading; pads keep colour, shape and tone; short round, not saved |
+| Blitzschnell (`ReactionTestPage`) | Level, progress (from footer) | Prompt, dark reaction board with red target | none | Reaction timing is part of the game; board stays high contrast; short round, not saved |
+| Malstunde (`DrawingPage`) | Level, elements drawn (from footer) | Prompt, square drawing canvas | "Nochmal zeichnen", "Fertig" | Result keeps the drawing over the template; short round, not saved |
+| Erinnerungs-Quiz (`RecallQuizPage`) | Progress (from footer) | Instruction with read-aloud, question, two to four answer buttons | "Weiter" after an answer | Reached from the games menu and from the morning review; result: "Fertig", "Nochmal" |
+
+Not part of the game frame: the games menu (`GamesPage`) and the morning review (`MorningRoutinePage`), which leads to
+the Erinnerungs-Quiz.
+
+### 13.7 Accessibility and senior ergonomics
+
+- Touch targets at least 48 dp; header buttons 48 dp, footer buttons at least 56 dp.
+- Header buttons and icon-only actions have a `SemanticProperties.Description`; the title is a heading.
+- Light, dark and high contrast palettes; colour is never the only signal (Stroop and Simon pads also carry names or
+  shapes).
+- No new timers or countdowns. Existing clocks stay only where they belong to the game (timed puzzle levels, Hugo
+  preview, Durchgerüttelt memorising, reaction test) and are shown calmly in the status pill.
+- No pressure: leaving never loses a saved game; results praise, never scold.
+- Warm Du-tone, plain words, short labels; Eli appears in the pause and result overlays.
+- Screen readers announce overlay titles when an overlay opens.
+
+### 13.8 MAUI XAML constraints
+
+- Never set `BindingContext` and `IsVisible` on the same element inside a grid; put the visibility on a wrapper.
+- No `FlexLayout`. Use `Grid`, `UniformColumnGrid` or `VerticalStackLayout`. The two `FlexLayout`s in
+  `DiceQuizPage.xaml` are replaced during its migration.
+- Overlay visibility lives on the overlay itself or on a wrapper, not on an element with its own `BindingContext`
+  (the existing `PlayerPickerOverlay` sets `BindingContext`; its visibility stays inside the control).
+- Sizes, colours, radii and spacings come from resources with `DynamicResource` / `StaticResource`.
+
+### 13.9 Open points for the direction check
+
+1. **Player chip:** proposal – remove it from the header; "Spieler wechseln" is offered in the pause overlay and the
+   start overlay. Alternative: keep a small player chip in the header.
+2. **"Später weiter" / "Beenden":** proposal – move them from the footer into the pause overlay opened by Back.
+   Alternative: keep "Beenden" in the footer.

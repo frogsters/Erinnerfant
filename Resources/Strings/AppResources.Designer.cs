@@ -16435,5 +16435,60 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("AutoReadGameInstructionsOn", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Person & Startseite.
+        /// </summary>
+        public static string SettingsSectionPerson {
+            get {
+                return ResourceManager.GetString("SettingsSectionPerson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alltag & Inhalte.
+        /// </summary>
+        public static string SettingsSectionEveryday {
+            get {
+                return ResourceManager.GetString("SettingsSectionEveryday", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auswertungen.
+        /// </summary>
+        public static string SettingsSectionEvaluations {
+            get {
+                return ResourceManager.GetString("SettingsSectionEvaluations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sicherheit & Gerät.
+        /// </summary>
+        public static string SettingsSectionSecurity {
+            get {
+                return ResourceManager.GetString("SettingsSectionSecurity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Einrichtung & Test.
+        /// </summary>
+        public static string SettingsSectionSetup {
+            get {
+                return ResourceManager.GetString("SettingsSectionSetup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aa.
+        /// </summary>
+        public static string SettingsPreviewSampleText {
+            get {
+                return ResourceManager.GetString("SettingsPreviewSampleText", resourceCulture);
+            }
+        }
+        
     }
 }

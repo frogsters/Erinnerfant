@@ -5519,4 +5519,22 @@
   <data name="AutoReadGameInstructionsOn" xml:space="preserve">
     <value>Ein</value>
   </data>
+  <data name="SettingsSectionPerson" xml:space="preserve">
+    <value>Person &amp; Startseite</value>
+  </data>
+  <data name="SettingsSectionEveryday" xml:space="preserve">
+    <value>Alltag &amp; Inhalte</value>
+  </data>
+  <data name="SettingsSectionEvaluations" xml:space="preserve">
+    <value>Auswertungen</value>
+  </data>
+  <data name="SettingsSectionSecurity" xml:space="preserve">
+    <value>Sicherheit &amp; Gerät</value>
+  </data>
+  <data name="SettingsSectionSetup" xml:space="preserve">
+    <value>Einrichtung &amp; Test</value>
+  </data>
+  <data name="SettingsPreviewSampleText" xml:space="preserve">
+    <value>Aa</value>
+  </data>
 </root>

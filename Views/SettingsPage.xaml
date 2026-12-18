@@ -32,29 +32,30 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <!-- One UI style overview (issue #74): one rounded card with one row per settings group. -->
-            <Border Style="{StaticResource SettingsGroupCard}">
-                <VerticalStackLayout Spacing="0"
-                                     BindableLayout.ItemsSource="{Binding Groups}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:SettingsEntryViewModel">
-                            <controls:SettingsEntryView />
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-            </Border>
+            <!-- Separate thematic One UI cards (issue #126), each with a subtle header; rows open their area directly. -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingL}"
+                                 BindableLayout.ItemsSource="{Binding Sections}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:SettingsSectionViewModel">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                            <Label Style="{StaticResource SettingsSectionHeaderLabel}"
+                                   SemanticProperties.HeadingLevel="Level2"
+                                   Text="{Binding Title}" />
 
-            <!-- Own section below the groups (issue #117): starts the whole setup assistant again. -->
-            <Border Style="{StaticResource SettingsGroupCard}">
-                <VerticalStackLayout Spacing="0"
-                                     BindableLayout.ItemsSource="{Binding SetupEntries}">
-                    <BindableLayout.ItemTemplate>
-                        <DataTemplate x:DataType="vm:SettingsEntryViewModel">
-                            <controls:SettingsEntryView />
-                        </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
-            </Border>
+                            <Border Style="{StaticResource SettingsGroupCard}">
+                                <VerticalStackLayout Spacing="0"
+                                                     BindableLayout.ItemsSource="{Binding Entries}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:SettingsEntryViewModel">
+                                            <controls:SettingsEntryView />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

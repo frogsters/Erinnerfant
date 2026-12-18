@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.PermissionOverview;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
@@ -10,14 +11,17 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// View model of the settings start page (issue #74): one One UI style entry per settings group. A group opens its own
-/// page with its settings areas. Groups whose areas all belong to disabled features are hidden, and every group opens
-/// only while the admin tier is unlocked. A separate section below the groups starts the setup assistant again (issue #117).
+/// View model of the settings start page: five separate thematic One UI style cards (issue #126), each with a subtle
+/// header and one row per existing settings area. The former single-area groups (profile, games, training, demo) and the
+/// setup assistant open their page directly. A group row opens its group page, unless only one of its areas is
+/// available, in which case it opens that area directly. Rows of disabled features are hidden, an empty card is hidden,
+/// and every row opens only while the admin tier is unlocked.
 /// </summary>
 public partial class SettingsViewModel : AdminViewModelBase
 {
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
+    private readonly IPermissionsOverviewService? _permissions;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SettingsViewModel"/> class.
@@ -26,49 +30,115 @@ public partial class SettingsViewModel : AdminViewModelBase
         IAdminSessionService adminSession,
         IFeatureFlagService features,
         INavigationService navigation,
-        ILogger<SettingsViewModel> logger)
+        ILogger<SettingsViewModel> logger,
+        IPermissionsOverviewService? permissions = null)
         : base(adminSession, logger)
     {
         _features = features;
         _navigation = navigation;
+        _permissions = permissions;
     }
 
-    /// <summary>Gets the entries of the available settings groups.</summary>
-    public ObservableCollection<SettingsEntryViewModel> Groups { get; } = new();
+    /// <summary>Gets the thematic cards that still have an available row.</summary>
+    public ObservableCollection<SettingsSectionViewModel> Sections { get; } = new();
 
-    /// <summary>Gets the entries of the setup section below the groups.</summary>
-    public ObservableCollection<SettingsEntryViewModel> SetupEntries { get; } = new();
-
-    /// <summary>Shows the groups that still have an available settings area; called whenever the page appears.</summary>
+    /// <summary>Shows the available cards and rows; called whenever the page appears.</summary>
     [RelayCommand]
-    private void Load()
+    private async Task LoadAsync()
     {
         ErrorMessage = null;
         try
         {
-            var groups = SettingsGroupCatalog.Groups
-                .Select(group => (Group: group, Areas: SettingsGroupAreas.Available(group, _features)))
-                .Where(g => g.Areas.Count > 0)
-                .ToList();
-
-            Groups.Clear();
-            for (var i = 0; i < groups.Count; i++)
+            var sections = new List<SettingsSectionViewModel>();
+            foreach (var section in SettingsGroupCatalog.Sections)
             {
-                var (group, areas) = groups[i];
-                Groups.Add(new SettingsEntryViewModel(
-                    SettingsTexts.Get(group.TitleKey),
-                    SettingsEntryViewModel.JoinKeywords(areas.Select(a => SettingsTexts.Get(a.TitleKey))),
-                    group.Glyph,
-                    () => OpenGroupAsync(group.Id),
-                    showsDivider: i < groups.Count - 1));
+                var rows = section.Items.Select(CreateRow).Where(row => row is not null).Select(row => row!).ToList();
+                if (rows.Count == 0)
+                {
+                    continue;
+                }
+
+                var entries = new ObservableCollection<SettingsEntryViewModel>();
+                for (var i = 0; i < rows.Count; i++)
+                {
+                    entries.Add(rows[i].ToEntry(showsDivider: i < rows.Count - 1));
+                }
+
+                sections.Add(new SettingsSectionViewModel(SettingsTexts.Get(section.TitleKey), entries, rows));
             }
 
-            SettingsGroupAreas.Fill(SetupEntries, SettingsGroupCatalog.SetupSection, OpenAreaAsync);
+            Sections.Clear();
+            foreach (var section in sections)
+            {
+                Sections.Add(section);
+            }
+
+            await ShowPermissionsSummaryAsync();
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Loading the settings groups failed");
+            Logger.LogError(ex, "Loading the settings sections failed");
             ErrorMessage = AppResources.ErrorGeneric;
+        }
+    }
+
+    private SettingsRow? CreateRow(SettingsSectionItem item)
+    {
+        switch (item)
+        {
+            case SettingsAreaItem area when FeatureRoutes.IsAvailable(area.Area.Route, _features):
+                return new SettingsRow(
+                    SettingsTexts.Get(area.Area.TitleKey),
+                    SettingsTexts.Get(area.Area.DescriptionKey),
+                    area.Area.Glyph,
+                    () => OpenAreaAsync(area.Area),
+                    area.Area);
+
+            case SettingsGroupItem group:
+                var areas = SettingsGroupAreas.Available(group.Group, _features);
+                if (areas.Count == 0)
+                {
+                    return null;
+                }
+
+                var keywords = SettingsEntryViewModel.JoinKeywords(areas.Select(a => SettingsTexts.Get(a.TitleKey)));
+                return areas.Count == 1
+                    ? new SettingsRow(SettingsTexts.Get(group.Group.TitleKey), keywords, group.Group.Glyph, () => OpenAreaAsync(areas[0]), areas[0])
+                    : new SettingsRow(SettingsTexts.Get(group.Group.TitleKey), keywords, group.Group.Glyph, () => OpenGroupAsync(group.Group.Id), null);
+
+            default:
+                return null;
+        }
+    }
+
+    /// <summary>Replaces the description of the permissions row with the live summary "X von Y erteilt" (issue #124).</summary>
+    private async Task ShowPermissionsSummaryAsync()
+    {
+        if (_permissions is null || !_permissions.IsSupported)
+        {
+            return;
+        }
+
+        foreach (var section in Sections)
+        {
+            var index = section.Rows.FindIndex(r => r.Area?.Route == Routes.PermissionsSettings);
+            if (index < 0)
+            {
+                continue;
+            }
+
+            try
+            {
+                var summary = PermissionsSettingsViewModel.FormatSummary(await _permissions.GetStatusesAsync());
+                var row = section.Rows[index];
+                section.Entries[index] = row.ToEntry(section.Entries[index].ShowsDivider, summary);
+            }
+            catch (Exception ex)
+            {
+                Logger.LogWarning(ex, "Reading the permissions summary failed");
+            }
+
+            return;
         }
     }
 
@@ -79,6 +149,47 @@ public partial class SettingsViewModel : AdminViewModelBase
     private Task OpenAreaAsync(SettingsAreaDefinition area) => RunAdminAsync(
         () => SettingsGroupAreas.OpenAsync(_navigation, area),
         nameof(OpenAreaAsync));
+}
+
+/// <summary>One thematic card of the settings start page (issue #126): a header and the rows of one rounded card.</summary>
+public sealed class SettingsSectionViewModel
+{
+    internal SettingsSectionViewModel(
+        string title,
+        ObservableCollection<SettingsEntryViewModel> entries,
+        List<SettingsRow> rows)
+    {
+        Title = title;
+        Entries = entries;
+        Rows = rows;
+    }
+
+    /// <summary>Gets the header above the card.</summary>
+    public string Title { get; }
+
+    /// <summary>Gets the rows of the card.</summary>
+    public ObservableCollection<SettingsEntryViewModel> Entries { get; }
+
+    /// <summary>Gets the rows with their target area, parallel to <see cref="Entries"/>.</summary>
+    internal List<SettingsRow> Rows { get; }
+}
+
+/// <summary>A resolved row of a settings card before it becomes a <see cref="SettingsEntryViewModel"/>.</summary>
+/// <param name="Title">Bold title.</param>
+/// <param name="Subtitle">Gray subtitle.</param>
+/// <param name="Glyph">Icon glyph.</param>
+/// <param name="Open">Opens the row.</param>
+/// <param name="Area">The area the row opens directly, or <see langword="null"/> for a group page.</param>
+internal sealed record SettingsRow(
+    string Title,
+    string Subtitle,
+    string Glyph,
+    Func<Task> Open,
+    SettingsAreaDefinition? Area)
+{
+    /// <summary>Creates the row view model, optionally with another subtitle such as the permissions summary.</summary>
+    public SettingsEntryViewModel ToEntry(bool showsDivider, string? subtitle = null) =>
+        new(Title, subtitle ?? Subtitle, Glyph, Open, showsDivider);
 }
 
 /// <summary>Filters the areas of a settings group by the enabled features.</summary>

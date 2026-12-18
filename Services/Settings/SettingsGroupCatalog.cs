@@ -2,32 +2,33 @@ using Erinnerfant.Resources;
 
 namespace Erinnerfant.Services.Settings;
 
-/// <summary>Identifiers of the settings groups of the admin overview (issue #74).</summary>
+/// <summary>Identifiers of the settings groups that still have their own page (issues #74, #126).</summary>
 public static class SettingsGroups
 {
-    /// <summary>Start page and appearance.</summary>
+    /// <summary>Start page and appearance; the only group with more than one area since issue #126.</summary>
     public const string StartAndAppearance = "start";
-
-    /// <summary>Contents and everyday life.</summary>
-    public const string Contents = "contents";
-
-    /// <summary>Profile information, shown as the first group like the profile card of One UI (issue #83).</summary>
-    public const string Profile = "profile";
-
-    /// <summary>Game metrics.</summary>
-    public const string Games = "games";
-
-    /// <summary>Training metrics.</summary>
-    public const string Training = "training";
-
-    /// <summary>Security and system.</summary>
-    public const string Security = "security";
-
-    /// <summary>Developer and demo.</summary>
-    public const string Demo = "demo";
 
     /// <summary>Query key carrying the group identifier to the group page.</summary>
     public const string QueryKey = "group";
+}
+
+/// <summary>Identifiers of the thematic cards of the admin settings overview (issue #126).</summary>
+public static class SettingsSections
+{
+    /// <summary>Person and start page.</summary>
+    public const string PersonAndStart = "person";
+
+    /// <summary>Everyday life and contents.</summary>
+    public const string Everyday = "everyday";
+
+    /// <summary>Evaluations of games and training.</summary>
+    public const string Evaluations = "evaluations";
+
+    /// <summary>Security and device.</summary>
+    public const string Security = "security";
+
+    /// <summary>Setup and test.</summary>
+    public const string SetupAndTest = "setup";
 }
 
 /// <summary>One existing settings area that a group lists.</summary>
@@ -43,82 +44,123 @@ public sealed record SettingsAreaDefinition(
     string Glyph,
     IReadOnlyDictionary<string, object>? Query = null);
 
-/// <summary>One group of the admin settings overview.</summary>
+/// <summary>One group of the admin settings.</summary>
 /// <param name="Id">Group identifier, see <see cref="SettingsGroups"/>.</param>
 /// <param name="TitleKey">Resource name of the group title.</param>
 /// <param name="Glyph">Icon glyph from <see cref="Icons"/>.</param>
 /// <param name="Areas">Existing settings areas of the group, in display order.</param>
 public sealed record SettingsGroupDefinition(string Id, string TitleKey, string Glyph, IReadOnlyList<SettingsAreaDefinition> Areas);
 
+/// <summary>One row of a thematic settings card: either an existing area opened directly or a group.</summary>
+public abstract record SettingsSectionItem;
+
+/// <summary>A row that opens one existing settings area directly.</summary>
+/// <param name="Area">The area to open.</param>
+public sealed record SettingsAreaItem(SettingsAreaDefinition Area) : SettingsSectionItem;
+
 /// <summary>
-/// The groups of the admin settings in the One UI style (issue #74): every existing settings area belongs to exactly
-/// one group, and a group opens its areas on its own page. Since issue #83 the profile information forms the first
-/// group and the metrics are split into a games group and a training group, both opening the key figure page with
-/// their section.
+/// A row that opens a group page; if only one area of the group is available, it opens that area directly instead, so
+/// no group page with a single row appears (issue #126).
+/// </summary>
+/// <param name="Group">The group.</param>
+public sealed record SettingsGroupItem(SettingsGroupDefinition Group) : SettingsSectionItem;
+
+/// <summary>One thematic card of the admin settings overview.</summary>
+/// <param name="Id">Section identifier, see <see cref="SettingsSections"/>.</param>
+/// <param name="TitleKey">Resource name of the section header.</param>
+/// <param name="Items">Rows of the card, in display order.</param>
+public sealed record SettingsSectionDefinition(string Id, string TitleKey, IReadOnlyList<SettingsSectionItem> Items);
+
+/// <summary>
+/// The admin settings in the One UI style. Since issue #126 the overview shows five separate thematic cards (person and
+/// start page, everyday life and contents, evaluations, security and device, setup and test). Every existing settings
+/// area belongs to exactly one card and opens directly, except <em>Startseite &amp; Darstellung</em>, whose two areas
+/// keep their own group page. The profile, the feature switches, the setup assistant and the demo area therefore no
+/// longer pass through a group page with a single row.
 /// </summary>
 public static class SettingsGroupCatalog
 {
-    /// <summary>Gets all groups in display order.</summary>
+    private static readonly SettingsAreaDefinition Profile =
+        new(Routes.AdminProfile, "SettingsTileProfile", "SettingsTileProfileHint", Icons.Person);
+
+    private static readonly SettingsAreaDefinition Features =
+        new(Routes.FeatureSettings, "SettingsTileFeatures", "SettingsTileFeaturesHint", Icons.Features);
+
+    private static readonly SettingsAreaDefinition GameMetrics = new(
+        Routes.AdminDashboard,
+        "SettingsTileGameMetrics",
+        "SettingsTileGameMetricsHint",
+        Icons.Games,
+        AdminMetricsSections.Query(AdminMetricsSections.Games));
+
+    private static readonly SettingsAreaDefinition TrainingMetrics = new(
+        Routes.AdminDashboard,
+        "SettingsTileTrainingMetrics",
+        "SettingsTileTrainingMetricsHint",
+        Icons.Metrics,
+        AdminMetricsSections.Query(AdminMetricsSections.Training));
+
+    private static readonly SettingsAreaDefinition Setup =
+        new(Routes.Setup, "SettingsTileSetup", "SettingsTileSetupHint", Icons.Setup);
+
+    private static readonly SettingsAreaDefinition Demo =
+        new(Routes.DemoSettings, "SettingsTileDemo", "SettingsTileDemoHint", Icons.PlayCircle);
+
+    /// <summary>Gets the groups that have their own page, in display order.</summary>
     public static IReadOnlyList<SettingsGroupDefinition> Groups { get; } =
     [
-        new(SettingsGroups.Profile, "SettingsGroupProfile", Icons.Person,
-        [
-            new(Routes.AdminProfile, "SettingsTileProfile", "SettingsTileProfileHint", Icons.Person),
-        ]),
         new(SettingsGroups.StartAndAppearance, "SettingsGroupStart", Icons.Home,
         [
             new(Routes.AppearanceSettings, "SettingsTileAppearance", "SettingsTileAppearanceHint", Icons.Settings),
             new(Routes.DashboardWidgetSettings, "SettingsTileDashboard", "SettingsTileDashboardHint", Icons.Home),
         ]),
-        new(SettingsGroups.Contents, "SettingsGroupContents", Icons.Contacts,
+    ];
+
+    /// <summary>Gets the thematic cards of the overview in display order.</summary>
+    public static IReadOnlyList<SettingsSectionDefinition> Sections { get; } =
+    [
+        new(SettingsSections.PersonAndStart, "SettingsSectionPerson", 
         [
-            new(Routes.Contacts, "SettingsTileContacts", "SettingsTileContactsHint", Icons.Contacts),
-            new(Routes.Places, "SettingsTilePlaces", "SettingsTilePlacesHint", Icons.Place),
-            new(Routes.QuickLaunchSettings, "SettingsTileQuickLaunch", "SettingsTileQuickLaunchHint", Icons.Apps),
-            new(Routes.PhotoSettings, "SettingsTilePhotos", "SettingsTilePhotosHint", Icons.PhotoLibrary),
-            new(Routes.ProactiveSettings, "SettingsTileProactive", "SettingsTileProactiveHint", Icons.Notifications),
-            new(Routes.NewsSettings, "SettingsTileNews", "SettingsTileNewsHint", Icons.RssFeed),
-            new(Routes.FeatureSettings, "SettingsTileFeatures", "SettingsTileFeaturesHint", Icons.Features),
+            new SettingsAreaItem(Profile),
+            new SettingsGroupItem(Groups[0]),
+            new SettingsAreaItem(Features),
         ]),
-        new(SettingsGroups.Games, "SettingsGroupGames", Icons.Games,
+        new(SettingsSections.Everyday, "SettingsSectionEveryday",
         [
-            new(
-                Routes.AdminDashboard,
-                "SettingsTileGameMetrics",
-                "SettingsTileGameMetricsHint",
-                Icons.Games,
-                AdminMetricsSections.Query(AdminMetricsSections.Games)),
+            new SettingsAreaItem(new(Routes.Contacts, "SettingsTileContacts", "SettingsTileContactsHint", Icons.Contacts)),
+            new SettingsAreaItem(new(Routes.Places, "SettingsTilePlaces", "SettingsTilePlacesHint", Icons.Place)),
+            new SettingsAreaItem(new(Routes.PhotoSettings, "SettingsTilePhotos", "SettingsTilePhotosHint", Icons.PhotoLibrary)),
+            new SettingsAreaItem(new(Routes.NewsSettings, "SettingsTileNews", "SettingsTileNewsHint", Icons.RssFeed)),
+            new SettingsAreaItem(new(Routes.QuickLaunchSettings, "SettingsTileQuickLaunch", "SettingsTileQuickLaunchHint", Icons.Apps)),
+            new SettingsAreaItem(new(Routes.ProactiveSettings, "SettingsTileProactive", "SettingsTileProactiveHint", Icons.Notifications)),
         ]),
-        new(SettingsGroups.Training, "SettingsGroupTraining", Icons.Metrics,
+        new(SettingsSections.Evaluations, "SettingsSectionEvaluations",
         [
-            new(
-                Routes.AdminDashboard,
-                "SettingsTileTrainingMetrics",
-                "SettingsTileTrainingMetricsHint",
-                Icons.Metrics,
-                AdminMetricsSections.Query(AdminMetricsSections.Training)),
+            new SettingsAreaItem(GameMetrics),
+            new SettingsAreaItem(TrainingMetrics),
         ]),
-        new(SettingsGroups.Security, "SettingsGroupSecurity", Icons.Security,
+        new(SettingsSections.Security, "SettingsSectionSecurity",
         [
-            new(Routes.SecuritySettings, "SettingsTileSecurity", "SettingsTileSecurityHint", Icons.Security),
-            new(Routes.EmergencySettings, "SettingsTileEmergency", "SettingsTileEmergencyHint", Icons.Emergency),
-            new(Routes.KioskSettings, "SettingsTileKiosk", "SettingsTileKioskHint", Icons.Kiosk),
-            new(Routes.PermissionsSettings, "SettingsTilePermissions", "SettingsTilePermissionsHint", Icons.Security),
+            new SettingsAreaItem(new(Routes.SecuritySettings, "SettingsTileSecurity", "SettingsTileSecurityHint", Icons.Security)),
+            new SettingsAreaItem(new(Routes.EmergencySettings, "SettingsTileEmergency", "SettingsTileEmergencyHint", Icons.Emergency)),
+            new SettingsAreaItem(new(Routes.KioskSettings, "SettingsTileKiosk", "SettingsTileKioskHint", Icons.Kiosk)),
+            new SettingsAreaItem(new(Routes.PermissionsSettings, "SettingsTilePermissions", "SettingsTilePermissionsHint", Icons.Security)),
         ]),
-        new(SettingsGroups.Demo, "SettingsGroupDemo", Icons.PlayCircle,
+        new(SettingsSections.SetupAndTest, "SettingsSectionSetup",
         [
-            new(Routes.DemoSettings, "SettingsTileDemo", "SettingsTileDemoHint", Icons.PlayCircle),
+            new SettingsAreaItem(Setup),
+            new SettingsAreaItem(Demo),
         ]),
     ];
 
-    /// <summary>
-    /// Gets the areas of the own section below the groups (issue #117); for now only the entry starting the whole setup
-    /// assistant again.
-    /// </summary>
-    public static IReadOnlyList<SettingsAreaDefinition> SetupSection { get; } =
-    [
-        new(Routes.Setup, "SettingsTileSetup", "SettingsTileSetupHint", Icons.Setup),
-    ];
+    /// <summary>Gets every existing settings area reachable from the overview, once per row and metrics section.</summary>
+    public static IEnumerable<SettingsAreaDefinition> AllAreas =>
+        Sections.SelectMany(s => s.Items).SelectMany(item => item switch
+        {
+            SettingsAreaItem area => [area.Area],
+            SettingsGroupItem group => group.Group.Areas,
+            _ => [],
+        });
 
     /// <summary>Finds the group with <paramref name="id"/>, or <see langword="null"/>.</summary>
     public static SettingsGroupDefinition? Find(string? id) =>

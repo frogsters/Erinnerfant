@@ -21,18 +21,29 @@ public class SettingsMarkupTests
     }
 
     [Fact]
-    public void SettingsPage_ShowsTheGroupsInOneRoundedCardWithTheSharedEntry()
+    public void SettingsPage_ShowsSeparateThematicCardsWithHeadersAndTheSharedEntry()
     {
-        var cards = Descendants(Page).Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsGroupCard}").ToList();
+        var elements = Descendants(Page);
+        var sections = Assert.Single(elements, e => (string?)e.Attribute("BindableLayout.ItemsSource") == "{Binding Sections}");
+        var cards = sections.Descendants().Where(e => (string?)e.Attribute("Style") == "{StaticResource SettingsGroupCard}").ToList();
 
-        // The groups come first; the setup assistant has its own card below them (issue #117).
-        Assert.Equal(2, cards.Count);
-        Assert.Equal(["{Binding Groups}", "{Binding SetupEntries}"], cards.Select(card =>
+        // One rounded card per thematic section, below its subtle header (issue #126).
+        Assert.Single(cards);
+        var header = Assert.Single(sections.Descendants(), e => (string?)e.Attribute("Style") == "{StaticResource SettingsSectionHeaderLabel}");
+        Assert.Equal("{Binding Title}", (string?)header.Attribute("Text"));
+        var list = Assert.Single(cards[0].Descendants(), e => e.Attribute("BindableLayout.ItemsSource") is not null);
+        Assert.Equal("{Binding Entries}", (string?)list.Attribute("BindableLayout.ItemsSource"));
+        Assert.Single(list.Descendants(), e => e.Name.LocalName == "SettingsEntryView");
+        Assert.DoesNotContain("{Binding SetupEntries}", elements.Select(e => (string?)e.Attribute("BindableLayout.ItemsSource")));
+    }
+
+    [Fact]
+    public void SettingsPage_AvoidsBindingContextWithIsVisibleOnGridChildren()
+    {
+        foreach (var child in Descendants(Page).Where(e => e.Name.LocalName == "Grid").SelectMany(g => g.Elements()))
         {
-            var list = Assert.Single(card.Descendants(), e => e.Attribute("BindableLayout.ItemsSource") is not null);
-            Assert.Single(list.Descendants(), e => e.Name.LocalName == "SettingsEntryView");
-            return (string?)list.Attribute("BindableLayout.ItemsSource");
-        }));
+            Assert.False(child.Attribute("BindingContext") is not null && child.Attribute("IsVisible") is not null);
+        }
     }
 
     [Fact]

@@ -228,18 +228,17 @@ public sealed class PermissionsOverviewTests
     }
 
     [Fact]
-    public async Task SettingsGroup_ShowsTheLivePermissionsSummary()
+    public async Task SettingsOverview_ShowsTheLivePermissionsSummary()
     {
         var platform = new FakePermissionPlatform();
         platform.States[AppPermissionId.SendSms] = AppPermissionGrantState.Denied;
-        var group = new SettingsGroupViewModel(
+        var overview = new SettingsViewModel(
             new FakeAdminSession(), new FakeFeatureFlagService(), new FakeNavigation(),
-            NullLogger<SettingsGroupViewModel>.Instance, CreateService(platform));
-        group.ApplyQuery(new Dictionary<string, object> { [SettingsGroups.QueryKey] = SettingsGroups.Security });
+            NullLogger<SettingsViewModel>.Instance, CreateService(platform));
 
-        await group.LoadCommand.ExecuteAsync(null);
+        await overview.LoadCommand.ExecuteAsync(null);
 
-        var row = group.Entries.Single(e => e.Title == AppResources.SettingsTilePermissions);
+        var row = overview.Sections.SelectMany(s => s.Entries).Single(e => e.Title == AppResources.SettingsTilePermissions);
         Assert.Equal("17 von 18 erteilt · 1 fehlen", row.Subtitle);
         Assert.True(AdminRoutes.Contains(Routes.PermissionsSettings));
     }

@@ -39,27 +39,37 @@ public sealed class Issue83AdminMetricsSplitTests
         return viewModel;
     }
 
-    [Fact]
-    public void Catalog_StartsWithTheProfileAndSplitsGamesAndTraining()
+    private SettingsViewModel Overview()
     {
-        Assert.Equal(
-            [SettingsGroups.Profile, SettingsGroups.StartAndAppearance, SettingsGroups.Contents, SettingsGroups.Games, SettingsGroups.Training, SettingsGroups.Security, SettingsGroups.Demo],
-            SettingsGroupCatalog.Groups.Select(g => g.Id));
-        Assert.Equal(SettingsGroupCatalog.Groups.Count, SettingsGroupCatalog.Groups.Select(g => g.Id).Distinct().Count());
-
-        Assert.Equal([Routes.AdminProfile], SettingsGroupCatalog.Find(SettingsGroups.Profile)!.Areas.Select(a => a.Route));
-        Assert.Equal(["Spiele-Kennzahlen"], Group(SettingsGroups.Games).Entries.Select(e => e.Title));
-        Assert.Equal(["Trainings-Kennzahlen"], Group(SettingsGroups.Training).Entries.Select(e => e.Title));
-        Assert.Equal(["Profilangaben"], Group(SettingsGroups.Profile).Entries.Select(e => e.Title));
-        Assert.Equal("Spiele", AppResources.SettingsGroupGames);
+        var viewModel = new SettingsViewModel(_session, new FakeFeatureFlagService(), _navigation, NullLogger<SettingsViewModel>.Instance);
+        viewModel.LoadCommand.Execute(null);
+        return viewModel;
     }
 
     [Fact]
-    public async Task GamesAndTrainingEntries_OpenTheKeyFigurePageOnTheirOwnSection()
+    public void Catalog_StartsWithThePersonCardAndCombinesGamesAndTrainingInTheEvaluations()
     {
-        await Group(SettingsGroups.Games).Entries[0].OpenCommand.ExecuteAsync(null);
-        await Group(SettingsGroups.Training).Entries[0].OpenCommand.ExecuteAsync(null);
-        await Group(SettingsGroups.Profile).Entries[0].OpenCommand.ExecuteAsync(null);
+        Assert.Equal([SettingsGroups.StartAndAppearance], SettingsGroupCatalog.Groups.Select(g => g.Id));
+        Assert.Equal(
+            [SettingsSections.PersonAndStart, SettingsSections.Everyday, SettingsSections.Evaluations, SettingsSections.Security, SettingsSections.SetupAndTest],
+            SettingsGroupCatalog.Sections.Select(s => s.Id));
+
+        var overview = Overview();
+        Assert.Equal("Profilangaben", overview.Sections[0].Entries[0].Title);
+        var evaluations = overview.Sections.Single(s => s.Title == AppResources.SettingsSectionEvaluations);
+        Assert.Equal(["Spiele-Kennzahlen", "Trainings-Kennzahlen"], evaluations.Entries.Select(e => e.Title));
+        Assert.Equal("Auswertungen", AppResources.SettingsSectionEvaluations);
+    }
+
+    [Fact]
+    public async Task GamesTrainingAndProfileEntries_OpenTheirPagesDirectlyFromTheOverview()
+    {
+        var overview = Overview();
+        var rows = overview.Sections.SelectMany(s => s.Entries).ToList();
+
+        await rows.Single(e => e.Title == "Spiele-Kennzahlen").OpenCommand.ExecuteAsync(null);
+        await rows.Single(e => e.Title == "Trainings-Kennzahlen").OpenCommand.ExecuteAsync(null);
+        await rows.Single(e => e.Title == "Profilangaben").OpenCommand.ExecuteAsync(null);
 
         Assert.Equal(3, _navigation.Pushed.Count);
         Assert.Equal(Routes.AdminDashboard, _navigation.Pushed[0].Route);

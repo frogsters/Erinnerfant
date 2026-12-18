@@ -164,8 +164,11 @@
                 </CollectionView>
             </Grid>
 
+            <!-- The keys, call and backspace belong to the dialpad, which no longer is the context of the whole dialpad grid (issue #151). -->
             <Grid x:Name="KeypadGrid"
                   Grid.Row="2"
+                  BindingContext="{Binding Dialpad}"
+                  x:DataType="vm:DialpadViewModel"
                   ColumnDefinitions="*,*,*"
                   RowDefinitions="Auto,Auto,Auto,Auto,Auto"
                   ColumnSpacing="{DynamicResource SpacingM}"

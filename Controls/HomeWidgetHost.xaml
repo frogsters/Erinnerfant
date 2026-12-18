@@ -126,7 +126,6 @@
                                    Text="{Binding Glyph}"
                                    AutomationProperties.IsInAccessibleTree="False" />
                             <Label Grid.Column="1"
-                                   Style="{StaticResource BodyLabel}"
                                    VerticalOptions="Center"
                                    MaxLines="2"
                                    LineBreakMode="TailTruncation"

@@ -660,8 +660,7 @@
                                                                        TextColor="{DynamicResource Primary}"
                                                                        Text="{Binding Glyph}" />
                                                                 <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
-                                                                    <Label Style="{StaticResource BodyLabel}"
-                                                                           FontAttributes="Bold"
+                                                                    <Label FontAttributes="Bold"
                                                                            Text="{Binding Title}" />
                                                                     <Label Style="{StaticResource SecondaryLabel}"
                                                                            MaxLines="2"
@@ -734,7 +733,6 @@
                                                            VerticalOptions="Center"
                                                            Text="{Binding PositionText}" />
                                                     <Label Grid.Column="1"
-                                                           Style="{StaticResource BodyLabel}"
                                                            VerticalOptions="Center"
                                                            Text="{Binding DisplayName}" />
                                                     <Button Grid.Column="2"
@@ -786,8 +784,7 @@
                                                                TextColor="{DynamicResource Primary}"
                                                                Text="{Binding Glyph}" />
                                                         <Label Grid.Column="1"
-                                                               Style="{StaticResource BodyLabel}"
-                                                               VerticalOptions="Center"
+                                                                   VerticalOptions="Center"
                                                                Text="{Binding Label}" />
                                                         <Label Grid.Column="2"
                                                                FontFamily="{x:Static res:Icons.FontAlias}"

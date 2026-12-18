@@ -6321,7 +6321,7 @@
     <value>Externe Apps</value>
   </data>
   <data name="HomeWidgetCatIcons" xml:space="preserve">
-    <value>App-Symbole (Kiosk)</value>
+    <value>App-Symbole</value>
   </data>
   <data name="HomeWidgetClockTimeDateTitle" xml:space="preserve">
     <value>Uhr mit Datum</value>
@@ -6447,7 +6447,7 @@
     <value>App-Symbol</value>
   </data>
   <data name="HomeWidgetIconAppDesc" xml:space="preserve">
-    <value>Einfaches großes Symbol für eine interne App – ideal im Kioskmodus.</value>
+    <value>Einfaches großes Symbol für eine interne App – ideal, wenn die App fixiert ist.</value>
   </data>
   <data name="HomeWidgetSizeSmall" xml:space="preserve">
     <value>Klein</value>
@@ -6468,10 +6468,10 @@
     <value>Kopfbereich mit Eli, Hilfe, Hinweise und Heute bleiben immer fest oben.</value>
   </data>
   <data name="HomeWidgetSettingsActiveWidgetsTitle" xml:space="preserve">
-    <value>Widgets auf der Startseite</value>
+    <value>Kacheln auf der Startseite</value>
   </data>
   <data name="HomeWidgetSettingsAddButton" xml:space="preserve">
-    <value>Widget hinzufügen</value>
+    <value>Kachel hinzufügen</value>
   </data>
   <data name="HomeWidgetSettingsConfigureButton" xml:space="preserve">
     <value>Einstellen</value>
@@ -6486,13 +6486,13 @@
     <value>Bereits vorhanden</value>
   </data>
   <data name="HomeWidgetSettingsCatalogTitle" xml:space="preserve">
-    <value>Widget hinzufügen</value>
+    <value>Kachel hinzufügen</value>
   </data>
   <data name="HomeWidgetSettingsCatalogClose" xml:space="preserve">
     <value>Schließen</value>
   </data>
   <data name="HomeWidgetSettingsConfigTitle" xml:space="preserve">
-    <value>Widget einstellen</value>
+    <value>Kachel einstellen</value>
   </data>
   <data name="HomeWidgetSettingsConfigDone" xml:space="preserve">
     <value>Fertig</value>

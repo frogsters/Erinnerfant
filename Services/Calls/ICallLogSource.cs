@@ -23,7 +23,10 @@ public interface ICallLogSource
     /// </summary>
     bool HasAccess { get; }
 
-    /// <summary>Requests the <c>READ_CALL_LOG</c> runtime permission. Never throws.</summary>
+    /// <summary>
+    /// Requests the <c>READ_CALL_LOG</c> runtime permission. Never throws. Does not show the system dialog and returns
+    /// <c>false</c> while the app is not the default phone app (<c>ROLE_DIALER</c>), as required by Google Play policy.
+    /// </summary>
     /// <returns><c>true</c> if the permission is granted afterwards.</returns>
     Task<bool> RequestPermissionAsync();
 

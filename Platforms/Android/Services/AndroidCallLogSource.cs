@@ -59,6 +59,13 @@ public sealed class AndroidCallLogSource : ICallLogSource
     /// <inheritdoc />
     public async Task<bool> RequestPermissionAsync()
     {
+        // Google Play policy: never ask for READ_CALL_LOG unless Erinnerfant currently holds ROLE_DIALER (issue #148).
+        if (!_dialer.IsDefaultDialer)
+        {
+            _logger.LogInformation("Call log permission not requested: Erinnerfant is not the default phone app");
+            return false;
+        }
+
         if (IsPermissionGranted)
         {
             return true;

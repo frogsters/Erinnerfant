@@ -6180,3 +6180,6 @@
     <value>Wieder im Bilderrätsel zeigen</value>
   </data>
 </root>
+  <data name="PermissionCallLogNeedsDialerHint" xml:space="preserve">
+    <value>Erst Erinnerfant als Telefon-App festlegen</value>
+  </data>

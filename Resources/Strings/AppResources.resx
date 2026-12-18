@@ -50,6 +50,9 @@
   <data name="NavStart" xml:space="preserve">
     <value>Start</value>
   </data>
+  <data name="SettingsHomeButtonDescription" xml:space="preserve">
+    <value>Zur Startseite</value>
+  </data>
   <data name="NavLogEvent" xml:space="preserve">
     <value>Protokoll</value>
   </data>

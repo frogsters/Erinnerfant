@@ -74,6 +74,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Zur Startseite.
+        /// </summary>
+        public static string SettingsHomeButtonDescription {
+            get {
+                return ResourceManager.GetString("SettingsHomeButtonDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start.
         /// </summary>
         public static string NavStart {

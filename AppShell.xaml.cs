@@ -5,6 +5,8 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Home;
+using Erinnerfant.Services.Home.Maui;
+using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Phone;
 using Erinnerfant.ViewModels;
@@ -105,6 +107,12 @@ public partial class AppShell : Shell
         Navigated += (_, e) =>
         {
             flyout.UpdateSelection(CurrentState?.Location?.OriginalString);
+
+            // Every settings page offers the "Start" action in its header (issue #147).
+            if (AdminRoutes.RequiresAdmin(e.Current?.Location?.OriginalString) && CurrentPage is { } currentPage)
+            {
+                SettingsHomeHeader.Attach(currentPage, home);
+            }
             _back.OnNavigated(e.Current?.Location?.OriginalString);
 
             // Issue #52: choosing the "Start" tab always shows the start page itself, not a sub-page left open earlier.
@@ -118,6 +126,9 @@ public partial class AppShell : Shell
         ApplyBottomNavigation();
 
         // The shell lives as long as the app, so the subscriptions do not outlive it.
+        // A home press that arrived before the shell was shown is carried out now (issue #147).
+        Loaded += (_, _) => _ = home.ApplyPendingHomeAsync();
+
         _features.FlagsChanged += (_, _) => MainThread.BeginInvokeOnMainThread(UpdateTabVisibility);
         _bottomNavigation.Changed += (_, _) => MainThread.BeginInvokeOnMainThread(ApplyBottomNavigation);
     }

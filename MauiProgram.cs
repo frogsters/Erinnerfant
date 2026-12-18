@@ -511,6 +511,7 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardPlacesViewModel>();
         builder.Services.AddTransient<DashboardListsViewModel>();
         builder.Services.AddTransient<DashboardAppointmentsViewModel>();
+        builder.Services.AddTransient<DashboardGalleryWidgetViewModel>();
         builder.Services.AddTransient<DashboardAppsViewModel>();
         builder.Services.AddTransient<DashboardTamagotchiViewModel>();
         builder.Services.AddTransient<DashboardEngagementViewModel>();

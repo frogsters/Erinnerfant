@@ -56,6 +56,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardPlacesViewModel places,
         DashboardListsViewModel lists,
         DashboardAppointmentsViewModel appointments,
+        DashboardGalleryWidgetViewModel galleryPhotos,
         DashboardAppsViewModel apps,
         DashboardTamagotchiViewModel tamagotchi,
         DashboardEngagementViewModel engagement,
@@ -83,8 +84,9 @@ public partial class MainViewModel : ViewModelBase
         Places = places;
         Lists = lists;
         Appointments = appointments;
+        GalleryPhotos = galleryPhotos;
         Apps = apps;
-        TrackSectionVisibility(contacts, places, lists, appointments, apps);
+        TrackSectionVisibility(contacts, places, lists, appointments, galleryPhotos, apps);
         Tamagotchi = tamagotchi;
         Engagement = engagement;
         _menus = menus;
@@ -142,6 +144,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardSection.Places => Places.IsAvailable,
         DashboardSection.Lists => Lists.IsAvailable,
         DashboardSection.Appointments => Appointments.IsAvailable,
+        DashboardSection.GalleryPhotos => GalleryPhotos.IsAvailable,
         DashboardSection.Apps => Apps.IsSectionVisible,
         _ => false
     };
@@ -188,6 +191,9 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the optional appointments widget of the start page (issue #100).</summary>
     public DashboardAppointmentsViewModel Appointments { get; }
 
+    /// <summary>Gets the configurable rotating memory photos widget of the start page (issue #128).</summary>
+    public DashboardGalleryWidgetViewModel GalleryPhotos { get; }
+
     /// <summary>Gets the quick-launch apps with their drawer (issue #38).</summary>
     public DashboardAppsViewModel Apps { get; }
 
@@ -208,6 +214,7 @@ public partial class MainViewModel : ViewModelBase
         Places.Activate();
         Lists.Activate();
         Appointments.Activate();
+        GalleryPhotos.Activate();
         Apps.Activate();
         UpdateTamagotchiLayout();
         TaskBar.Activate();
@@ -233,6 +240,7 @@ public partial class MainViewModel : ViewModelBase
         Places.Deactivate();
         Lists.Deactivate();
         Appointments.Deactivate();
+        GalleryPhotos.Deactivate();
         Apps.Deactivate();
         Appearance.Deactivate();
     }
@@ -280,6 +288,7 @@ public partial class MainViewModel : ViewModelBase
             Places.LoadCommand.ExecuteAsync(null),
             Lists.LoadCommand.ExecuteAsync(null),
             Appointments.LoadCommand.ExecuteAsync(null),
+            GalleryPhotos.LoadCommand.ExecuteAsync(null),
             Apps.LoadCommand.ExecuteAsync(null),
             Tamagotchi.LoadCommand.ExecuteAsync(null),
             weather);

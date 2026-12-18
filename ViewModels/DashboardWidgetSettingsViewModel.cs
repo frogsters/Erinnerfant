@@ -57,6 +57,9 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
     private bool showPlacesSection = true;
 
     [ObservableProperty]
+    private bool showGalleryWidget = true;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasSelectedContacts))]
     private bool hasNoSelectedContacts = true;
 
@@ -111,6 +114,7 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
         ShowAppointmentsWidget = current.ShowAppointmentsWidget;
         ShowListsSection = current.ShowListsSection;
         ShowPlacesSection = current.ShowPlacesSection;
+        ShowGalleryWidget = current.ShowGalleryWidget;
         IsPlacesAvailable = _features.IsEnabled(FeatureNames.Places);
         IsListsAvailable = _features.IsEnabled(FeatureNames.Lists);
         IsAppointmentsAvailable = _features.IsEnabled(FeatureNames.Appointments);
@@ -234,6 +238,14 @@ public partial class DashboardWidgetSettingsViewModel : AdminViewModelBase
         if (value != _widgets.Current.ShowPlacesSection)
         {
             Save(s => s with { ShowPlacesSection = value });
+        }
+    }
+
+    partial void OnShowGalleryWidgetChanged(bool value)
+    {
+        if (value != _widgets.Current.ShowGalleryWidget)
+        {
+            Save(s => s with { ShowGalleryWidget = value });
         }
     }
 

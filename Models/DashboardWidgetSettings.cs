@@ -45,4 +45,10 @@ public sealed record DashboardWidgetSettings
     /// default and never shown in the kiosk mode.
     /// </summary>
     public bool ShowPhoneTile { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the rotating memory photos widget is shown on the start page (issue #128); on by default,
+    /// and hidden automatically when no widget-enabled gallery photos exist.
+    /// </summary>
+    public bool ShowGalleryWidget { get; init; } = true;
 }

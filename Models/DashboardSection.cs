@@ -19,5 +19,8 @@ public enum DashboardSection
     Apps,
 
     /// <summary>The optional appointments widget (issue #100); off until the admin switches it on.</summary>
-    Appointments
+    Appointments,
+
+    /// <summary>The configurable rotating memory photos widget (issue #128); hidden automatically when no photos exist.</summary>
+    GalleryPhotos
 }

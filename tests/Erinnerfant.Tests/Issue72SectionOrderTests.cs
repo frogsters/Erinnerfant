@@ -15,7 +15,7 @@ public class Issue72SectionOrderTests
     [Fact]
     public void Default_IsTheFormerOrderOfTheStartPage()
     {
-        Assert.Equal([DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Lists, DashboardSection.Apps, DashboardSection.Appointments], DashboardSectionOrder.Default);
+        Assert.Equal([DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Lists, DashboardSection.Apps, DashboardSection.Appointments, DashboardSection.GalleryPhotos], DashboardSectionOrder.Default);
     }
 
     [Theory]
@@ -32,15 +32,15 @@ public class Issue72SectionOrderTests
     {
         var order = DashboardSectionOrder.Parse("Apps, Telescope,Apps,1,Lists", NullLogger.Instance);
 
-        Assert.Equal([DashboardSection.Apps, DashboardSection.Lists, DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Appointments], order);
+        Assert.Equal([DashboardSection.Apps, DashboardSection.Lists, DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Appointments, DashboardSection.GalleryPhotos], order);
     }
 
     [Fact]
     public void FormatAndParse_RoundTrip()
     {
-        IReadOnlyList<DashboardSection> order = [DashboardSection.Lists, DashboardSection.Apps, DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Appointments];
+        IReadOnlyList<DashboardSection> order = [DashboardSection.Lists, DashboardSection.Apps, DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Appointments, DashboardSection.GalleryPhotos];
 
-        Assert.Equal("Lists,Apps,Contacts,Places,Appointments", DashboardSectionOrder.Format(order));
+        Assert.Equal("Lists,Apps,Contacts,Places,Appointments,GalleryPhotos", DashboardSectionOrder.Format(order));
         Assert.Equal(order, DashboardSectionOrder.Parse(DashboardSectionOrder.Format(order), NullLogger.Instance));
     }
 
@@ -49,10 +49,10 @@ public class Issue72SectionOrderTests
     {
         var order = DashboardSectionOrder.Default;
 
-        Assert.Equal([DashboardSection.Contacts, DashboardSection.Lists, DashboardSection.Places, DashboardSection.Apps, DashboardSection.Appointments], DashboardSectionOrder.Move(order, DashboardSection.Lists, -1));
-        Assert.Equal([DashboardSection.Apps, DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Lists, DashboardSection.Appointments], DashboardSectionOrder.Move(order, DashboardSection.Apps, -10));
+        Assert.Equal([DashboardSection.Contacts, DashboardSection.Lists, DashboardSection.Places, DashboardSection.Apps, DashboardSection.Appointments, DashboardSection.GalleryPhotos], DashboardSectionOrder.Move(order, DashboardSection.Lists, -1));
+        Assert.Equal([DashboardSection.Apps, DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Lists, DashboardSection.Appointments, DashboardSection.GalleryPhotos], DashboardSectionOrder.Move(order, DashboardSection.Apps, -10));
         Assert.Equal(order, DashboardSectionOrder.Move(order, DashboardSection.Contacts, -1));
-        Assert.Equal(order, DashboardSectionOrder.Move(order, DashboardSection.Appointments, 1));
+        Assert.Equal(order, DashboardSectionOrder.Move(order, DashboardSection.GalleryPhotos, 1));
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public class Issue72SectionOrderTests
 
         service.Save([DashboardSection.Apps, DashboardSection.Contacts]);
 
-        Assert.Equal("Apps,Contacts,Places,Lists,Appointments", store[DashboardSectionOrder.StorageKey]);
+        Assert.Equal("Apps,Contacts,Places,Lists,Appointments,GalleryPhotos", store[DashboardSectionOrder.StorageKey]);
         Assert.Equal(service.Current, changed);
         Assert.True(service.IsCustom);
         Assert.Equal(service.Current, new InMemorySectionOrderService(store).Current);
@@ -92,11 +92,12 @@ public class Issue72SectionOrderTests
         Assert.Equal(0, layout.ContactsRow);
         Assert.Equal(3, layout.AppsRow);
         Assert.Equal(4, layout.AppointmentsRow);
+        Assert.Equal(5, layout.GalleryPhotosRow);
 
-        service.Save([DashboardSection.Apps, DashboardSection.Lists, DashboardSection.Places, DashboardSection.Contacts, DashboardSection.Appointments]);
+        service.Save([DashboardSection.Apps, DashboardSection.Lists, DashboardSection.Places, DashboardSection.Contacts, DashboardSection.Appointments, DashboardSection.GalleryPhotos]);
         layout.Refresh();
 
-        Assert.Equal([0, 1, 2, 3, 4], new[] { layout.AppsRow, layout.ListsRow, layout.PlacesRow, layout.ContactsRow, layout.AppointmentsRow });
+        Assert.Equal([0, 1, 2, 3, 4, 5], new[] { layout.AppsRow, layout.ListsRow, layout.PlacesRow, layout.ContactsRow, layout.AppointmentsRow, layout.GalleryPhotosRow });
         Assert.Equal(0, layout.RowOf(DashboardSection.Apps));
     }
 
@@ -111,7 +112,7 @@ public class Issue72SectionOrderTests
 
         editor.Items.Single(i => i.Section == DashboardSection.Apps).MoveUpCommand.Execute(null);
 
-        Assert.Equal([DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Apps, DashboardSection.Lists, DashboardSection.Appointments], service.Current);
+        Assert.Equal([DashboardSection.Contacts, DashboardSection.Places, DashboardSection.Apps, DashboardSection.Lists, DashboardSection.Appointments, DashboardSection.GalleryPhotos], service.Current);
         Assert.Equal(DashboardSection.Apps, editor.Items[2].Section);
         Assert.Equal("3", editor.Items[2].PositionText);
         Assert.True(editor.IsCustom);
@@ -129,8 +130,8 @@ public class Issue72SectionOrderTests
         var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Views/MainPage.xaml")).Descendants().ToList();
         var grid = Assert.Single(elements, e => (string?)e.Attribute(X + "Name") == "DashboardSections");
 
-        Assert.Equal("Auto,Auto,Auto,Auto,Auto", (string?)grid.Attribute("RowDefinitions"));
-        foreach (var (section, row) in new[] { ("ContactsSection", "ContactsRow"), ("PlacesSection", "PlacesRow"), ("ListsSection", "ListsRow"), ("AppsSection", "AppsRow"), ("AppointmentsSection", "AppointmentsRow") })
+        Assert.Equal("Auto,Auto,Auto,Auto,Auto,Auto", (string?)grid.Attribute("RowDefinitions"));
+        foreach (var (section, row) in new[] { ("ContactsSection", "ContactsRow"), ("PlacesSection", "PlacesRow"), ("ListsSection", "ListsRow"), ("AppsSection", "AppsRow"), ("AppointmentsSection", "AppointmentsRow"), ("GalleryPhotosSection", "GalleryPhotosRow") })
         {
             var layout = Assert.Single(grid.Elements(), e => (string?)e.Attribute(X + "Name") == section);
             Assert.Equal($"{{Binding SectionLayout.{row}}}", (string?)layout.Attribute("Grid.Row"));

@@ -143,6 +143,18 @@
                                 IsToggled="{Binding ShowPlacesSection, Mode=TwoWay}"
                                 SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetShowPlacesSwitch}" />
                     </Grid>
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="{DynamicResource SpacingSM}"
+                          MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                        <Label VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.DashboardWidgetGalleryTitle}" />
+                        <Switch Grid.Column="1"
+                                VerticalOptions="Center"
+                                IsToggled="{Binding ShowGalleryWidget, Mode=TwoWay}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.DashboardWidgetGalleryTitle}" />
+                    </Grid>
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.DashboardWidgetGalleryHint}" />
                 </VerticalStackLayout>
 
                 <!--

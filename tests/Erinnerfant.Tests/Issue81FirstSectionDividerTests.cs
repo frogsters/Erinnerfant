@@ -49,7 +49,8 @@ public sealed class Issue81FirstSectionDividerTests
         [DashboardSection.Places] = layout.PlacesShowsDivider,
         [DashboardSection.Lists] = layout.ListsShowsDivider,
         [DashboardSection.Apps] = layout.AppsShowsDivider,
-        [DashboardSection.Appointments] = layout.AppointmentsShowsDivider
+        [DashboardSection.Appointments] = layout.AppointmentsShowsDivider,
+        [DashboardSection.GalleryPhotos] = layout.GalleryPhotosShowsDivider
     };
 
     [Fact]
@@ -59,11 +60,12 @@ public sealed class Issue81FirstSectionDividerTests
         layout.TrackVisibility(_ => true);
 
         Assert.Equal(
-            new Dictionary<DashboardSection, bool> { [DashboardSection.Contacts] = false, [DashboardSection.Places] = true, [DashboardSection.Lists] = true, [DashboardSection.Apps] = true, [DashboardSection.Appointments] = true },
+            new Dictionary<DashboardSection, bool> { [DashboardSection.Contacts] = false, [DashboardSection.Places] = true, [DashboardSection.Lists] = true, [DashboardSection.Apps] = true, [DashboardSection.Appointments] = true, [DashboardSection.GalleryPhotos] = true },
             Dividers(layout));
     }
 
     [Theory]
+    [InlineData(DashboardSection.GalleryPhotos)]
     [InlineData(DashboardSection.Appointments)]
     [InlineData(DashboardSection.Apps)]
     [InlineData(DashboardSection.Lists)]
@@ -155,7 +157,7 @@ public sealed class Issue81FirstSectionDividerTests
         var bound = headers.Select(h => (string?)h.Attribute("ShowsDivider")).Where(v => v is not null).ToList();
 
         Assert.Equal(
-            ["{Binding SectionLayout.ContactsShowsDivider}", "{Binding SectionLayout.PlacesShowsDivider}", "{Binding SectionLayout.ListsShowsDivider}", "{Binding SectionLayout.AppointmentsShowsDivider}", "{Binding SectionLayout.AppsShowsDivider}"],
+            ["{Binding SectionLayout.ContactsShowsDivider}", "{Binding SectionLayout.PlacesShowsDivider}", "{Binding SectionLayout.ListsShowsDivider}", "{Binding SectionLayout.AppointmentsShowsDivider}", "{Binding SectionLayout.GalleryPhotosShowsDivider}", "{Binding SectionLayout.AppsShowsDivider}"],
             bound);
 
         // The drawer headers keep their line: they are not beneath the task bar.

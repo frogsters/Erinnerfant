@@ -29,7 +29,13 @@ public sealed partial class DashboardSectionLayoutViewModel : ObservableObject
     private int appointmentsRow;
 
     [ObservableProperty]
+    private int galleryPhotosRow;
+
+    [ObservableProperty]
     private bool appointmentsShowsDivider = true;
+
+    [ObservableProperty]
+    private bool galleryPhotosShowsDivider = true;
 
     [ObservableProperty]
     private bool contactsShowsDivider = true;
@@ -60,6 +66,7 @@ public sealed partial class DashboardSectionLayoutViewModel : ObservableObject
         DashboardSection.Lists => ListsRow,
         DashboardSection.Apps => AppsRow,
         DashboardSection.Appointments => AppointmentsRow,
+        DashboardSection.GalleryPhotos => GalleryPhotosRow,
         _ => throw new ArgumentOutOfRangeException(nameof(section), section, null)
     };
 
@@ -83,11 +90,13 @@ public sealed partial class DashboardSectionLayoutViewModel : ObservableObject
         ListsShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.Lists, first);
         AppsShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.Apps, first);
         AppointmentsShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.Appointments, first);
+        GalleryPhotosShowsDivider = DashboardSectionDividers.ShowsDivider(DashboardSection.GalleryPhotos, first);
         ContactsRow = Row(order, DashboardSection.Contacts);
         PlacesRow = Row(order, DashboardSection.Places);
         ListsRow = Row(order, DashboardSection.Lists);
         AppsRow = Row(order, DashboardSection.Apps);
         AppointmentsRow = Row(order, DashboardSection.Appointments);
+        GalleryPhotosRow = Row(order, DashboardSection.GalleryPhotos);
     }
 
     private static int Row(IReadOnlyList<DashboardSection> order, DashboardSection section)

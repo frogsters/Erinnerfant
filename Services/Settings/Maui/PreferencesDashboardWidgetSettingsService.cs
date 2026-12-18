@@ -39,13 +39,14 @@ public sealed class PreferencesDashboardWidgetSettingsService : IDashboardWidget
 
         _current = settings;
         _logger.LogInformation(
-            "Start page widgets saved: {ContactCount} contacts and {PlaceCount} places chosen, phone tile {PhoneTile}, appointments {Appointments}, lists {Lists}, places {Places}",
+            "Start page widgets saved: {ContactCount} contacts and {PlaceCount} places chosen, phone tile {PhoneTile}, appointments {Appointments}, lists {Lists}, places {Places}, gallery {Gallery}",
             settings.SelectedContactIds.Count,
             settings.SelectedPlaceIds.Count,
             settings.ShowPhoneTile,
             settings.ShowAppointmentsWidget,
             settings.ShowListsSection,
-            settings.ShowPlacesSection);
+            settings.ShowPlacesSection,
+            settings.ShowGalleryWidget);
         Changed?.Invoke(this, settings);
     }
 }

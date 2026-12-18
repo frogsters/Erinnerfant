@@ -31,6 +31,9 @@ public static class DashboardWidgetSettingsStorage
     /// <summary>Key of <see cref="DashboardWidgetSettings.ShowPlacesSection"/>.</summary>
     public const string ShowPlacesSectionKey = "dashboard.showPlaces";
 
+    /// <summary>Key of <see cref="DashboardWidgetSettings.ShowGalleryWidget"/> (issue #128).</summary>
+    public const string ShowGalleryWidgetKey = "dashboard.showGalleryPhotos";
+
     /// <summary>Key of <see cref="DashboardWidgetSettings.ContactFavoritesMigrated"/> (added with the favorites of issue #119).</summary>
     public const string ContactFavoritesMigratedKey = "dashboard.contactFavoritesMigrated";
 
@@ -50,6 +53,7 @@ public static class DashboardWidgetSettingsStorage
             [ShowAppointmentsWidgetKey] = SettingsValueParser.ToStoredValue(settings.ShowAppointmentsWidget),
             [ShowListsSectionKey] = SettingsValueParser.ToStoredValue(settings.ShowListsSection),
             [ShowPlacesSectionKey] = SettingsValueParser.ToStoredValue(settings.ShowPlacesSection),
+            [ShowGalleryWidgetKey] = SettingsValueParser.ToStoredValue(settings.ShowGalleryWidget),
             [ContactFavoritesMigratedKey] = SettingsValueParser.ToStoredValue(settings.ContactFavoritesMigrated)
         };
     }
@@ -70,6 +74,7 @@ public static class DashboardWidgetSettingsStorage
             ShowAppointmentsWidget = ReadFlag(read, ShowAppointmentsWidgetKey, Defaults.ShowAppointmentsWidget, logger),
             ShowListsSection = ReadFlag(read, ShowListsSectionKey, Defaults.ShowListsSection, logger),
             ShowPlacesSection = ReadFlag(read, ShowPlacesSectionKey, Defaults.ShowPlacesSection, logger),
+            ShowGalleryWidget = ReadFlag(read, ShowGalleryWidgetKey, Defaults.ShowGalleryWidget, logger),
             ContactFavoritesMigrated = ReadFlag(read, ContactFavoritesMigratedKey, Defaults.ContactFavoritesMigrated, logger)
         };
     }

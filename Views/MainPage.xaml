@@ -281,7 +281,7 @@
 
                     <!-- The sections in the order chosen by the admin (issue #72); hidden sections take no room. -->
                     <Grid x:Name="DashboardSections"
-                          RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
                         <!-- Contact widgets as a list or a grid whose columns follow the text size (settings "Startseite"); a tap calls, a long press opens the menu. -->
                         <VerticalStackLayout x:Name="ContactsSection"
                                              Grid.Row="{Binding SectionLayout.ContactsRow}"
@@ -553,6 +553,45 @@
                                                 </Grid>
                                             </DataTemplate>
                                         </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!--
+                            Memory photos widget (issue #128), configurable in settings "Startseite": displays a randomly
+                            rotating photo from widget-enabled curated galleries with its short caption and gallery title.
+                            Hidden cleanly when disabled or when no photos are available. Tapping opens the photo in the viewer.
+                        -->
+                        <VerticalStackLayout x:Name="GalleryPhotosSection"
+                                             Grid.Row="{Binding SectionLayout.GalleryPhotosRow}"
+                                             Spacing="{DynamicResource SpacingSM}"
+                                             IsVisible="{Binding GalleryPhotos.IsAvailable}">
+                            <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardGalleryTitle}"
+                                                ShowsDivider="{Binding SectionLayout.GalleryPhotosShowsDivider}" />
+                            <Border Style="{StaticResource DashboardTileBorder}"
+                                    Padding="0"
+                                    SemanticProperties.Description="{Binding GalleryPhotos.AccessibleText}"
+                                    SemanticProperties.Hint="{x:Static strings:AppResources.DashboardGalleryHint}">
+                                <Border.Behaviors>
+                                    <controls:PressBehavior Command="{Binding GalleryPhotos.OpenCurrentPhotoCommand}" />
+                                </Border.Behaviors>
+                                <VerticalStackLayout Spacing="0">
+                                    <Image Source="{Binding GalleryPhotos.CurrentPhotoPath}"
+                                           HeightRequest="220"
+                                           Aspect="AspectFill"
+                                           AutomationProperties.IsInAccessibleTree="False" />
+                                    <VerticalStackLayout Padding="{DynamicResource CardPadding}"
+                                                         Spacing="4">
+                                        <Label Style="{StaticResource CardTitleLabel}"
+                                               Text="{Binding GalleryPhotos.CurrentCaption}"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation"
+                                               IsVisible="{Binding GalleryPhotos.HasCaption}" />
+                                        <Label Style="{StaticResource CardDetailLabel}"
+                                               Text="{Binding GalleryPhotos.CurrentGalleryTitle}"
+                                               MaxLines="1"
+                                               LineBreakMode="TailTruncation" />
                                     </VerticalStackLayout>
                                 </VerticalStackLayout>
                             </Border>

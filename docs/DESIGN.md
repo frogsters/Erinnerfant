@@ -494,3 +494,20 @@ Martin approved the games spec with these decisions:
      footer, following `ButtonPresentation`.
 
    The rule lives in one place, `IGameExitPlacementPolicy` (`Services/Quiz`), and the scaffold reads it.
+
+### 13.10 Implementation notes (issue #136)
+
+- `Controls/GameScaffoldView` draws the header, the game area (`GameContent`), the optional footer (`FooterContent`)
+  and the help and pause overlays. Its state is `GameScaffoldViewModel` (`vm.Scaffold`); the eight game view models
+  connect to it in `ViewModels/GameScaffoldClients.cs` through `IGameScaffoldClient`.
+- The status pill joins level, progress and time with " · ". The time of timed puzzle levels is shown there; the low-time
+  warning stays in red above the board.
+- The footer collapses when it has neither visible game actions nor exit actions. "Karten umdrehen" (Finde Hugo) moved
+  into the footer. The two `FlexLayout`s of Durchgerüttelt are replaced by `Controls/WrapLayout`.
+- Deviations from 13.5, kept small on purpose:
+  - The start briefing and the result are still cards in the game area (read aloud as before), not overlays. They appear
+    before a round or after it, so nothing of the running game is covered.
+  - The earlier leave questions ("Spiel wirklich verlassen?" / "Runde wirklich verlassen?") are replaced by the pause
+    overlay, whose text says whether the game stays saved. "Beenden" still asks for the optional reason as before.
+  - In Durchgerüttelt "Weiter", "Antworten" and "Überspringen" stay inside their cards instead of moving to the footer.
+  - Back on the first "Wer spielt?" (which cannot be cancelled) leaves the game, as before.

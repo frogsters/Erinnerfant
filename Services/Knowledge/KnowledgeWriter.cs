@@ -1,5 +1,6 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.Models.Galleries;
 using Erinnerfant.Models.Knowledge;
 using Erinnerfant.Models.Quiz;
@@ -18,6 +19,7 @@ public sealed class KnowledgeWriter : IKnowledgeWriter
 
     private readonly IKnowledgeRepository _repository;
     private readonly TimeProvider _timeProvider;
+    private readonly ISettingsService _settings;
     private readonly ILogger<KnowledgeWriter> _logger;
 
     /// <summary>
@@ -26,10 +28,12 @@ public sealed class KnowledgeWriter : IKnowledgeWriter
     public KnowledgeWriter(
         IKnowledgeRepository repository,
         TimeProvider timeProvider,
+        ISettingsService settings,
         ILogger<KnowledgeWriter> logger)
     {
         _repository = repository;
         _timeProvider = timeProvider;
+        _settings = settings;
         _logger = logger;
     }
 
@@ -72,7 +76,7 @@ public sealed class KnowledgeWriter : IKnowledgeWriter
     {
         ArgumentNullException.ThrowIfNull(call);
         var displayName = NormalizeOptional(personName) ?? NormalizeOptional(call.ContactName);
-        if (call.IsExcludedFromScoring || displayName is null || CallRules.IsShortConversation(call))
+        if (call.IsExcludedFromScoring || displayName is null || call.Direction == CallDirection.Blocked || CallRules.IsShortConversation(call, _settings.Current.ShortCallSeconds))
         {
             await RemoveAsync(KnowledgeSourceKind.Calls, call.Id, cancellationToken).ConfigureAwait(false);
             return;

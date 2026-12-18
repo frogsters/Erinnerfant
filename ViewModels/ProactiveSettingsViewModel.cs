@@ -21,6 +21,7 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
     private static readonly int[] CallSeconds = [30, 45, 60, 90, 120];
     private static readonly int[] TripMinutes = [2, 5, 10, 15];
     private static readonly int[] TripMeters = [1000, 2000, 3000, 5000];
+    private static readonly int[] ShortCallSeconds = [.. CallRules.ShortCallChoices];
     private static readonly int[] MorningMinutes = [420, 450, 480, 510, 540, 570, 600];
 
     private readonly ISettingsService _settings;
@@ -48,6 +49,24 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
         _battery = battery;
         _batteryExempt = battery?.IsIgnoringBatteryOptimizations() ?? false;
         var current = settings.Current;
+        CallGroups =
+        [
+            Group(
+                AppResources.SettingsShortCallTitle,
+                current.ShortCallSeconds,
+                ShortCallSeconds,
+                AppResources.SettingsSecondsFormat,
+                AppResources.SettingsSecondsShortFormat,
+                seconds => seconds,
+                (s, value) => s with { ShortCallSeconds = value },
+                AppResources.SettingsShortCallHint),
+            new ChoiceGroupViewModel(
+                AppResources.SettingsCallbackUnknownTitle,
+                current.CallbackForUnknownNumbers,
+                [new Choice(AppResources.KioskOff, false), new Choice(AppResources.KioskOn, true)],
+                value => Save(s => s with { CallbackForUnknownNumbers = (bool)value }),
+                AppResources.SettingsCallbackUnknownHint)
+        ];
 
         ReminderGroup = new ChoiceGroupViewModel(
             AppResources.CallReminderChannelTitle,
@@ -171,6 +190,12 @@ public partial class ProactiveSettingsViewModel : AdminViewModelBase
 
     /// <summary>Gets the switches of the gentle impulses (issue #37): check-ins, greeting, vibration and quiet hours.</summary>
     public IReadOnlyList<ChoiceGroupViewModel> EngagementGroups { get; }
+
+    /// <summary>
+    /// Gets the call settings of issue #155: the length below which an answered call is ignored, and whether unknown
+    /// numbers get callback cards.
+    /// </summary>
+    public IReadOnlyList<ChoiceGroupViewModel> CallGroups { get; }
 
     /// <summary>Gets how the reminder to note a finished call is delivered (issue #33).</summary>
     public ChoiceGroupViewModel ReminderGroup { get; }

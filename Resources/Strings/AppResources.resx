@@ -6218,4 +6218,22 @@
   <data name="CallbackCardText" xml:space="preserve">
     <value>Tippe auf die Karte, um anzurufen.</value>
   </data>
+  <data name="SettingsShortCallTitle" xml:space="preserve">
+    <value>Kurze Anrufe ausblenden</value>
+  </data>
+  <data name="SettingsShortCallHint" xml:space="preserve">
+    <value>Angenommene eingehende und ausgehende Anrufe, die kürzer sind als diese Zeit, erscheinen nicht im Tagebuch und im Heute-Bereich. Für sie gibt es keine Frage „Worum ging es?“ und nehmen keine Rückruf-Aufgabe zurück. Mit 0 Sekunden zählt jeder angenommene Anruf.</value>
+  </data>
+  <data name="SettingsCallbackUnknownTitle" xml:space="preserve">
+    <value>Rückruf-Hinweise auch für unbekannte Nummern</value>
+  </data>
+  <data name="SettingsCallbackUnknownHint" xml:space="preserve">
+    <value>Ist das aus, gibt es Rückruf-Aufgaben nur für Nummern aus deinen Kontakten. Blockierte Anrufe und Anrufe, die als Spam stumm geschaltet wurden, bekommen nie eine Rückruf-Aufgabe.</value>
+  </data>
+  <data name="DefaultDialerHintTitle" xml:space="preserve">
+    <value>Erinnerfant als Standard-Telefon-App</value>
+  </data>
+  <data name="DefaultDialerHintText" xml:space="preserve">
+    <value>Lege Erinnerfant als Standard-Telefon-App fest. Dann sieht Erinnerfant die ganze Anrufliste, und das Tagebuch, der Heute-Bereich und die Rückruf-Aufgaben werden vollständig. Du kannst das jederzeit wieder ändern.</value>
+  </data>
 </root>

@@ -100,6 +100,12 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.AutoReadGameInstructions"/> (added with the optional game briefing speech of issue #125).</summary>
     public const string AutoReadGameInstructionsKey = "settings.autoReadGameInstructions";
 
+    /// <summary>Key of <see cref="AppSettings.ShortCallSeconds"/> (issue #155).</summary>
+    public const string ShortCallSecondsKey = "settings.shortCallSeconds";
+
+    /// <summary>Key of <see cref="AppSettings.CallbackForUnknownNumbers"/> (issue #155).</summary>
+    public const string CallbackForUnknownNumbersKey = "settings.callbackForUnknownNumbers";
+
     /// <summary>Key of <see cref="AppSettings.ButtonPresentation"/> (issues #133, #134).</summary>
     public const string ButtonPresentationKey = "settings.buttonPresentation";
 
@@ -140,7 +146,9 @@ public static class AppSettingsStorage
             [ShowOtherContactsKey] = SettingsValueParser.ToStoredValue(settings.ShowOtherContacts),
             [AllowContactEditingKey] = SettingsValueParser.ToStoredValue(settings.AllowContactEditing),
             [AutoReadGameInstructionsKey] = SettingsValueParser.ToStoredValue(settings.AutoReadGameInstructions),
-            [ButtonPresentationKey] = SettingsValueParser.ToStoredValue(settings.ButtonPresentation)
+            [ButtonPresentationKey] = SettingsValueParser.ToStoredValue(settings.ButtonPresentation),
+            [ShortCallSecondsKey] = SettingsValueParser.ToStoredValue(settings.ShortCallSeconds),
+            [CallbackForUnknownNumbersKey] = SettingsValueParser.ToStoredValue(settings.CallbackForUnknownNumbers)
         };
     }
 
@@ -187,7 +195,9 @@ public static class AppSettingsStorage
             Read(read, ShowOtherContactsKey, Defaults.ShowOtherContacts, SettingsValueParser.TryParseFlag, logger),
             Read(read, AllowContactEditingKey, Defaults.AllowContactEditing, SettingsValueParser.TryParseFlag, logger),
             Read(read, AutoReadGameInstructionsKey, Defaults.AutoReadGameInstructions, SettingsValueParser.TryParseFlag, logger),
-            Read(read, ButtonPresentationKey, Defaults.ButtonPresentation, SettingsValueParser.TryParse, logger));
+            Read(read, ButtonPresentationKey, Defaults.ButtonPresentation, SettingsValueParser.TryParse, logger),
+            Read(read, ShortCallSecondsKey, Defaults.ShortCallSeconds, InRange(CallRules.IsValidShortCallSeconds), logger),
+            Read(read, CallbackForUnknownNumbersKey, Defaults.CallbackForUnknownNumbers, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

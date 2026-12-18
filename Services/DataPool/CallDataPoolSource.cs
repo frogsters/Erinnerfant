@@ -3,6 +3,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.DataPool;
@@ -18,6 +19,7 @@ public sealed class CallDataPoolSource : IDataPoolSource
     private readonly IContactRepository _contacts;
     private readonly IFeatureFlagService _features;
     private readonly TimeProvider _timeProvider;
+    private readonly ISettingsService _settings;
     private readonly ILogger<CallDataPoolSource> _logger;
 
     /// <summary>
@@ -29,6 +31,7 @@ public sealed class CallDataPoolSource : IDataPoolSource
         IContactRepository contacts,
         IFeatureFlagService features,
         TimeProvider timeProvider,
+        ISettingsService settings,
         ILogger<CallDataPoolSource> logger)
     {
         _calls = calls;
@@ -36,6 +39,7 @@ public sealed class CallDataPoolSource : IDataPoolSource
         _contacts = contacts;
         _features = features;
         _timeProvider = timeProvider;
+        _settings = settings;
         _logger = logger;
     }
 
@@ -51,15 +55,8 @@ public sealed class CallDataPoolSource : IDataPoolSource
         var zone = _timeProvider.LocalTimeZone;
         var calls = (await _calls.GetBetweenAsync(range.GetStartUtc(zone), range.GetEndUtc(zone)))
             // Very short conversations are dialing mistakes or "I'll call back" and are left out of the diary (issue #153).
-            .Where(call => !CallRules.IsShortConversation(call))
+            .Where(call => call.Direction != CallDirection.Blocked && !CallRules.IsShortConversation(call, _settings.Current.ShortCallSeconds))
             .ToList();
-        if (calls.Count == 0)
-        {
-            return [];
-        }
-
-        // Very short conversations are dialing mistakes or "I'll call back" and are left out of the diary (issue #153).
-        calls = calls.Where(call => !CallRules.IsShortConversation(call)).ToList();
         if (calls.Count == 0)
         {
             return [];

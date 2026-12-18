@@ -82,7 +82,7 @@ public sealed class ScoringExclusionTests : IAsyncLifetime
         await _db.Calls.SaveAsync(excluded);
         var features = new FakeFeatureFlagService();
         var service = new ScoringExclusionService(_db.ScoringExclusions, NullLogger<ScoringExclusionService>.Instance);
-        var source = new CallDataPoolSource(_db.Calls, _db.People, _db.Contacts, features, _time, NullLogger<CallDataPoolSource>.Instance);
+        var source = new CallDataPoolSource(_db.Calls, _db.People, _db.Contacts, features, _time, new FakeSettingsService(), NullLogger<CallDataPoolSource>.Instance);
         var entry = (await source.GetEntriesAsync(DataPoolRange.ForDay(Day))).Single(e => e.SourceEntityId == excluded.Id);
 
         Assert.True(service.CanExclude(entry));

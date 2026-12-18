@@ -21,7 +21,7 @@ public sealed class GalleryPhotoTagTests
             var galleryRepo = new PhotoGalleryRepository(db.Provider);
             var tagRepo = new GalleryPhotoTagRepository(db.Provider);
             var knowledgeRepo = new KnowledgeRepository(db.Provider);
-            var writer = new KnowledgeWriter(knowledgeRepo, TimeProvider.System, NullLogger<KnowledgeWriter>.Instance);
+            var writer = new KnowledgeWriter(knowledgeRepo, TimeProvider.System, new FakeSettingsService(), NullLogger<KnowledgeWriter>.Instance);
             var service = new PhotoGalleryService(
                 galleryRepo,
                 new GalleryStorageOptions(tempDir),

@@ -254,7 +254,7 @@ public sealed class DataPoolSourcesTests : IAsyncLifetime
     }
 
     private CallDataPoolSource CallSource() =>
-        new(_db.Calls, _db.People, _db.Contacts, _features, _time, NullLogger<CallDataPoolSource>.Instance);
+        new(_db.Calls, _db.People, _db.Contacts, _features, _time, new FakeSettingsService(), NullLogger<CallDataPoolSource>.Instance);
 
     private static Event NewEvent(string title, DateOnly day, DateTime? loggedAtUtc) => new()
     {

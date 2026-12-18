@@ -79,6 +79,25 @@
                     Text="{x:Static strings:AppResources.ScoringRecordsOpen}"
                     Command="{Binding OpenRecordsCommand}" />
 
+            <!-- Short calls and callback cards (issue #155). -->
+            <VerticalStackLayout Spacing="{DynamicResource SpacingL}"
+                                 BindableLayout.ItemsSource="{Binding CallGroups}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ChoiceGroupViewModel">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                                <Label Style="{StaticResource SubheadlineLabel}"
+                                       SemanticProperties.HeadingLevel="Level2"
+                                       VerticalOptions="Center"
+                                       Text="{Binding Title}" />
+                                <controls:InfoHintView Grid.Column="1" Title="{Binding Title}" Text="{Binding Hint}" IsVisible="{Binding HasHint}" />
+                            </Grid>
+                            <controls:ChoiceOptionsView />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
             <!-- Call reminder (issue #33); start tone and demo mode live in the demo area (issue #73). -->
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
                                  BindingContext="{Binding ReminderGroup}"

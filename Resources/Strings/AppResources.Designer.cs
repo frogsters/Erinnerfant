@@ -18441,5 +18441,59 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Kurze Anrufe ausblenden.
+        /// </summary>
+        public static string SettingsShortCallTitle {
+            get {
+                return ResourceManager.GetString("SettingsShortCallTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Angenommene eingehende und ausgehende Anrufe, die kürzer sind als diese Zeit, erscheinen nicht im Tagebuch und im Heute-Bereich. Sie bekommen keine Frage „Worum ging es?“ und nehmen keine Rückruf-Aufgabe zurück. Mit 0 Sekunden zählt jeder angenommene Anruf..
+        /// </summary>
+        public static string SettingsShortCallHint {
+            get {
+                return ResourceManager.GetString("SettingsShortCallHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rückruf-Hinweise auch für unbekannte Nummern.
+        /// </summary>
+        public static string SettingsCallbackUnknownTitle {
+            get {
+                return ResourceManager.GetString("SettingsCallbackUnknownTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ist das aus, gibt es Rückruf-Aufgaben nur für Nummern aus deinen Kontakten. Blockierte Anrufe und Anrufe, die als Spam stumm geschaltet wurden, bekommen nie eine Rückruf-Aufgabe..
+        /// </summary>
+        public static string SettingsCallbackUnknownHint {
+            get {
+                return ResourceManager.GetString("SettingsCallbackUnknownHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant als Standard-Telefon-App.
+        /// </summary>
+        public static string DefaultDialerHintTitle {
+            get {
+                return ResourceManager.GetString("DefaultDialerHintTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lege Erinnerfant als Standard-Telefon-App fest. Dann sieht Erinnerfant die ganze Anrufliste, und das Tagebuch, der Heute-Bereich und die Rückruf-Aufgaben werden vollständig. Du kannst das jederzeit wieder ändern..
+        /// </summary>
+        public static string DefaultDialerHintText {
+            get {
+                return ResourceManager.GetString("DefaultDialerHintText", resourceCulture);
+            }
+        }
+        
 }
 }

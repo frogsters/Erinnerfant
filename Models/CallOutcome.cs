@@ -37,6 +37,23 @@ public static class CallRules
     /// </summary>
     public const int ShortCallThresholdSeconds = 15;
 
+    /// <summary>The thresholds, in seconds, the caregiver can choose for short calls (issue #155); <c>0</c> keeps every call.</summary>
+    public static readonly IReadOnlyList<int> ShortCallChoices = [0, 10, 15, 30, 60];
+
+    /// <summary>Gets a value indicating whether <paramref name="seconds"/> is one of <see cref="ShortCallChoices"/>.</summary>
+    public static bool IsValidShortCallSeconds(int seconds) => ShortCallChoices.Contains(seconds);
+
+    /// <summary>
+    /// Gets a value indicating whether a call is a real conversation: answered in either direction, and not shorter than
+    /// <paramref name="shortCallSeconds"/>. Only such calls withdraw a callback card (issue #155).
+    /// </summary>
+    public static bool IsRealConversation(CallRecord call, int shortCallSeconds)
+    {
+        ArgumentNullException.ThrowIfNull(call);
+        var outcome = GetOutcome(call);
+        return IsConversation(outcome) && !IsShortConversation(outcome, call.DurationSeconds, shortCallSeconds);
+    }
+
     /// <summary>Gets the outcome of a detected or logged call.</summary>
     /// <param name="direction">The stored direction.</param>
     /// <param name="durationSeconds">The talk time in seconds; <c>0</c> for calls that did not connect.</param>
@@ -80,14 +97,24 @@ public static class CallRules
     /// Gets a value indicating whether an answered call was shorter than <see cref="ShortCallThresholdSeconds"/>.
     /// Calls that were not answered and manual calls are never short calls.
     /// </summary>
-    public static bool IsShortConversation(CallOutcome outcome, int durationSeconds) =>
+    public static bool IsShortConversation(
+        CallOutcome outcome,
+        int durationSeconds,
+        int shortCallSeconds = ShortCallThresholdSeconds) =>
         outcome is CallOutcome.IncomingAnswered or CallOutcome.OutgoingAnswered
-        && durationSeconds < ShortCallThresholdSeconds;
+        && durationSeconds < shortCallSeconds;
 
     /// <summary>Gets a value indicating whether a recorded call is a short answered call.</summary>
     public static bool IsShortConversation(CallRecord call)
     {
         ArgumentNullException.ThrowIfNull(call);
         return IsShortConversation(GetOutcome(call), call.DurationSeconds);
+    }
+
+    /// <summary>Gets a value indicating whether a recorded call is an answered call shorter than <paramref name="shortCallSeconds"/>.</summary>
+    public static bool IsShortConversation(CallRecord call, int shortCallSeconds)
+    {
+        ArgumentNullException.ThrowIfNull(call);
+        return IsShortConversation(GetOutcome(call), call.DurationSeconds, shortCallSeconds);
     }
 }

@@ -42,7 +42,7 @@ public sealed class Issue132DialerCallHistoryTests : IAsyncLifetime
             new ContactCallTracker(_db.Contacts, _db.Calls, _history, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance),
             _time,
             NullLogger<CallLogService>.Instance,
-            _missedCalls, new NoCallbackSuggestions());
+            _missedCalls, new NoCallbackSuggestions(), new FakeSettingsService());
     }
 
     public Task InitializeAsync() => _features.InitializeAsync();

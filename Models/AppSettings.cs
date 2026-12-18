@@ -235,7 +235,9 @@ public sealed record AppSettings(
     bool ShowOtherContacts = false,
     bool AllowContactEditing = false,
     bool AutoReadGameInstructions = false,
-    ButtonPresentation ButtonPresentation = ButtonPresentation.IconWithLabel)
+    ButtonPresentation ButtonPresentation = ButtonPresentation.IconWithLabel,
+    int ShortCallSeconds = CallRules.ShortCallThresholdSeconds,
+    bool CallbackForUnknownNumbers = false)
 {
     /// <summary>The fewest check-ins per day.</summary>
     public const int MinCheckInsPerDay = 1;

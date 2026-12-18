@@ -3,6 +3,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Calls;
@@ -47,6 +48,7 @@ public sealed class CallLogService : ICallLogService
     private readonly ILogger<CallLogService> _logger;
     private readonly IMissedCallNoticeService _missedCalls;
     private readonly ICallbackSuggestionService _callbacks;
+    private readonly ISettingsService _settings;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CallLogService"/> class.
@@ -62,7 +64,8 @@ public sealed class CallLogService : ICallLogService
         TimeProvider timeProvider,
         ILogger<CallLogService> logger,
         IMissedCallNoticeService missedCalls,
-        ICallbackSuggestionService callbacks)
+        ICallbackSuggestionService callbacks,
+        ISettingsService settings)
     {
         _reader = reader;
         _notifications = notifications;
@@ -75,6 +78,7 @@ public sealed class CallLogService : ICallLogService
         _logger = logger;
         _missedCalls = missedCalls;
         _callbacks = callbacks;
+        _settings = settings;
     }
 
     private DateTime UtcNow => _timeProvider.GetUtcNow().UtcDateTime;
@@ -448,8 +452,8 @@ public sealed class CallLogService : ICallLogService
     }
 
     /// <summary>A conversation gets a note or note reminder unless it was very short (issue #153).</summary>
-    private static bool IsWorthANote(CallLogEntry entry) =>
-        entry.IsCompletedConversation && !CallRules.IsShortConversation(CallRules.GetOutcome(entry), entry.DurationSeconds);
+    private bool IsWorthANote(CallLogEntry entry) =>
+        entry.IsCompletedConversation && !CallRules.IsShortConversation(CallRules.GetOutcome(entry), entry.DurationSeconds, _settings.Current.ShortCallSeconds);
 
     private Task RecordContactCallsAsync(IEnumerable<CallLogEntry> entries) =>
         _contactCalls.RecordCallsAsync(entries.Where(e => e.IsCompletedConversation).Select(ContactCall.FromEntry));

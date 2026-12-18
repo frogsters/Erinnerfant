@@ -51,7 +51,7 @@ public sealed class KnowledgeServicesTests
         await using var db = new TestDatabase();
         var repo = new KnowledgeRepository(db.Provider);
         var now = new DateTimeOffset(2026, 12, 18, 12, 0, 0, TimeSpan.Zero);
-        var writer = new KnowledgeWriter(repo, new FakeTimeProvider(now), NullLogger<KnowledgeWriter>.Instance);
+        var writer = new KnowledgeWriter(repo, new FakeTimeProvider(now), new FakeSettingsService(), NullLogger<KnowledgeWriter>.Instance);
 
         var evt = new Event { Id = Guid.NewGuid(), Date = now.UtcDateTime.Date, LoggedAtUtc = now.UtcDateTime, Title = "Kaffee mit Anna" };
         await writer.WriteEventAsync(evt, "Anna");
@@ -144,7 +144,7 @@ public sealed class KnowledgeServicesTests
         var repo = new KnowledgeRepository(db.Provider);
         var now = new DateTimeOffset(2026, 12, 18, 12, 0, 0, TimeSpan.Zero);
         var clock = new FakeTimeProvider(now);
-        var writer = new KnowledgeWriter(repo, clock, NullLogger<KnowledgeWriter>.Instance);
+        var writer = new KnowledgeWriter(repo, clock, new FakeSettingsService(), NullLogger<KnowledgeWriter>.Instance);
 
         await writer.WritePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Anna", Relationship = "Tochter" });
         await writer.WritePersonAsync(new Person { Id = Guid.NewGuid(), Name = "Peter", Relationship = "Sohn" });

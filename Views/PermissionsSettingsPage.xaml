@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.PermissionsSettingsPage"
+             x:Name="PermissionsPage"
+             controls:SystemFontScaling.IsEnabled="False"
+             x:DataType="vm:PermissionsSettingsViewModel"
+             Title="{x:Static strings:AppResources.PermissionsSettingsTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Settings pages always use the fixed "Sehr klein" text size and spacing. -->
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PermissionsIntro}"
+                   IsVisible="{Binding IsSupported}" />
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.PermissionsUnsupported}"
+                   IsVisible="{Binding IsUnsupported}" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   FontAttributes="Bold"
+                   Text="{Binding SummaryText}"
+                   IsVisible="{Binding IsSupported}" />
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingL}"
+                                 BindableLayout.ItemsSource="{Binding Groups}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:PermissionGroupViewModel">
+                        <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   SemanticProperties.HeadingLevel="Level2"
+                                   Text="{Binding Title}" />
+                            <Border Style="{StaticResource SettingsGroupCard}">
+                                <VerticalStackLayout Spacing="0"
+                                                     BindableLayout.ItemsSource="{Binding Rows}">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:PermissionRowViewModel">
+                                            <VerticalStackLayout Padding="16,12"
+                                                                 Spacing="6"
+                                                                 SemanticProperties.Description="{Binding AccessibleName}">
+                                                <Grid ColumnDefinitions="*,Auto"
+                                                      ColumnSpacing="{DynamicResource SpacingS}">
+                                                    <Label Grid.Column="0"
+                                                           Text="{Binding Title}"
+                                                           FontAttributes="Bold"
+                                                           VerticalOptions="Center" />
+                                                    <Border Grid.Column="1"
+                                                            Padding="10,3"
+                                                            StrokeThickness="1"
+                                                            StrokeShape="RoundRectangle 12"
+                                                            Stroke="{DynamicResource SurfaceStroke}"
+                                                            VerticalOptions="Center">
+                                                        <Label Text="{Binding StatusText}"
+                                                               FontAttributes="Bold"
+                                                               TextColor="{DynamicResource TextSecondary}">
+                                                            <Label.Triggers>
+                                                                <DataTrigger TargetType="Label"
+                                                                             Binding="{Binding IsGranted}"
+                                                                             Value="True">
+                                                                    <Setter Property="TextColor" Value="{DynamicResource Primary}" />
+                                                                </DataTrigger>
+                                                                <DataTrigger TargetType="Label"
+                                                                             Binding="{Binding IsMissing}"
+                                                                             Value="True">
+                                                                    <Setter Property="TextColor" Value="{DynamicResource Danger}" />
+                                                                </DataTrigger>
+                                                            </Label.Triggers>
+                                                        </Label>
+                                                    </Border>
+                                                </Grid>
+                                                <Label Style="{StaticResource SecondaryLabel}"
+                                                       Text="{Binding Description}" />
+                                                <Label Style="{StaticResource SecondaryLabel}"
+                                                       FontAttributes="Italic"
+                                                       Text="{Binding FeatureHint}"
+                                                       IsVisible="{Binding HasFeatureHint}" />
+                                                <Button Style="{StaticResource SecondaryButton}"
+                                                        Text="{Binding ActionText}"
+                                                        Command="{Binding Source={x:Reference PermissionsPage}, Path=BindingContext.RunActionCommand}"
+                                                        CommandParameter="{Binding .}"
+                                                        IsVisible="{Binding ShowsAction}"
+                                                        HorizontalOptions="Start" />
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </Border>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 IsVisible="{Binding IsSupported}">
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.PermissionsAppInfoButton}"
+                        Command="{Binding OpenAppSettingsCommand}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.PermissionsAppInfoHint}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

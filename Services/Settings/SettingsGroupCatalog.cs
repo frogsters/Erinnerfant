@@ -103,6 +103,7 @@ public static class SettingsGroupCatalog
             new(Routes.SecuritySettings, "SettingsTileSecurity", "SettingsTileSecurityHint", Icons.Security),
             new(Routes.EmergencySettings, "SettingsTileEmergency", "SettingsTileEmergencyHint", Icons.Emergency),
             new(Routes.KioskSettings, "SettingsTileKiosk", "SettingsTileKioskHint", Icons.Kiosk),
+            new(Routes.PermissionsSettings, "SettingsTilePermissions", "SettingsTilePermissionsHint", Icons.Security),
         ]),
         new(SettingsGroups.Demo, "SettingsGroupDemo", Icons.PlayCircle,
         [

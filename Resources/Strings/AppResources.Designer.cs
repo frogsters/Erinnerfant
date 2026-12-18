@@ -15869,5 +15869,527 @@ namespace Erinnerfant.Resources.Strings {
         public static string NewsArticlePreviewImageDescription {
             get { return ResourceManager.GetString("NewsArticlePreviewImageDescription", resourceCulture); }
         }
-    }
+            /// <summary>
+        ///   Looks up a localized string similar to Berechtigungen.
+        /// </summary>
+        public static string SettingsTilePermissions {
+            get {
+                return ResourceManager.GetString("SettingsTilePermissions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Android-Berechtigungen und Systemfreigaben an einem Ort.
+        /// </summary>
+        public static string SettingsTilePermissionsHint {
+            get {
+                return ResourceManager.GetString("SettingsTilePermissionsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Berechtigungen.
+        /// </summary>
+        public static string PermissionsSettingsTitle {
+            get {
+                return ResourceManager.GetString("PermissionsSettingsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hier sehen Sie alle Android-Berechtigungen und Systemfreigaben, die Erinnerfant .
+        /// </summary>
+        public static string PermissionsIntro {
+            get {
+                return ResourceManager.GetString("PermissionsIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Übersicht gibt es nur auf Android-Geräten..
+        /// </summary>
+        public static string PermissionsUnsupported {
+            get {
+                return ResourceManager.GetString("PermissionsUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} erteilt.
+        /// </summary>
+        public static string PermissionsSummaryFormat {
+            get {
+                return ResourceManager.GetString("PermissionsSummaryFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1} erteilt · {2} fehlen.
+        /// </summary>
+        public static string PermissionsSummaryMissingFormat {
+            get {
+                return ResourceManager.GetString("PermissionsSummaryMissingFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alle {0} erteilt.
+        /// </summary>
+        public static string PermissionsSummaryAllGranted {
+            get {
+                return ResourceManager.GetString("PermissionsSummaryAllGranted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Laufzeit-Berechtigungen.
+        /// </summary>
+        public static string PermissionsRuntimeGroup {
+            get {
+                return ResourceManager.GetString("PermissionsRuntimeGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sonderrechte &amp; Systemrollen.
+        /// </summary>
+        public static string PermissionsSpecialGroup {
+            get {
+                return ResourceManager.GetString("PermissionsSpecialGroup", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erteilt.
+        /// </summary>
+        public static string PermissionStatusGranted {
+            get {
+                return ResourceManager.GetString("PermissionStatusGranted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fehlt.
+        /// </summary>
+        public static string PermissionStatusDenied {
+            get {
+                return ResourceManager.GetString("PermissionStatusDenied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teilweise.
+        /// </summary>
+        public static string PermissionStatusPartial {
+            get {
+                return ResourceManager.GetString("PermissionStatusPartial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optional.
+        /// </summary>
+        public static string PermissionStatusOptional {
+            get {
+                return ResourceManager.GetString("PermissionStatusOptional", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nicht nötig.
+        /// </summary>
+        public static string PermissionStatusNotRequired {
+            get {
+                return ResourceManager.GetString("PermissionStatusNotRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nicht verfügbar.
+        /// </summary>
+        public static string PermissionStatusUnsupported {
+            get {
+                return ResourceManager.GetString("PermissionStatusUnsupported", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die zugehörige Funktion ist derzeit ausgeschaltet..
+        /// </summary>
+        public static string PermissionFeatureInactiveHint {
+            get {
+                return ResourceManager.GetString("PermissionFeatureInactiveHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Optional – Erinnerfant funktioniert auch ohne..
+        /// </summary>
+        public static string PermissionOptionalRoleHint {
+            get {
+                return ResourceManager.GetString("PermissionOptionalRoleHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erteilen.
+        /// </summary>
+        public static string PermissionGrantButton {
+            get {
+                return ResourceManager.GetString("PermissionGrantButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Einstellungen öffnen.
+        /// </summary>
+        public static string PermissionOpenSettingsButton {
+            get {
+                return ResourceManager.GetString("PermissionOpenSettingsButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Android App-Info öffnen.
+        /// </summary>
+        public static string PermissionsAppInfoButton {
+            get {
+                return ResourceManager.GetString("PermissionsAppInfoButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In der App-Info finden Sie unter „Berechtigungen“ alle Freigaben von Erinnerfant.
+        /// </summary>
+        public static string PermissionsAppInfoHint {
+            get {
+                return ResourceManager.GetString("PermissionsAppInfoHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigungen.
+        /// </summary>
+        public static string PermissionNotificationsTitle {
+            get {
+                return ResourceManager.GetString("PermissionNotificationsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant Erinnerungen, Wecker-Hinweise und Anrufnotizen anzeigen kann..
+        /// </summary>
+        public static string PermissionNotificationsDescription {
+            get {
+                return ResourceManager.GetString("PermissionNotificationsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte lesen.
+        /// </summary>
+        public static string PermissionContactsReadTitle {
+            get {
+                return ResourceManager.GetString("PermissionContactsReadTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant Namen und Fotos aus dem Adressbuch des Telefons anzeigen kann..
+        /// </summary>
+        public static string PermissionContactsReadDescription {
+            get {
+                return ResourceManager.GetString("PermissionContactsReadDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte bearbeiten.
+        /// </summary>
+        public static string PermissionContactsWriteTitle {
+            get {
+                return ResourceManager.GetString("PermissionContactsWriteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Kontakte im Telefonbuch von Erinnerfant angelegt, geändert und gelöscht we.
+        /// </summary>
+        public static string PermissionContactsWriteDescription {
+            get {
+                return ResourceManager.GetString("PermissionContactsWriteDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Direkt anrufen.
+        /// </summary>
+        public static string PermissionCallPhoneTitle {
+            get {
+                return ResourceManager.GetString("PermissionCallPhoneTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit ein Anruf nach dem Tippen auf einen Kontakt oder den Hilfe-Knopf sofort st.
+        /// </summary>
+        public static string PermissionCallPhoneDescription {
+            get {
+                return ResourceManager.GetString("PermissionCallPhoneDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufe erkennen.
+        /// </summary>
+        public static string PermissionPhoneStateTitle {
+            get {
+                return ResourceManager.GetString("PermissionPhoneStateTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant beantwortete und verpasste Anrufe für das Tagebuch und die Anr.
+        /// </summary>
+        public static string PermissionPhoneStateDescription {
+            get {
+                return ResourceManager.GetString("PermissionPhoneStateDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notfall-SMS.
+        /// </summary>
+        public static string PermissionSendSmsTitle {
+            get {
+                return ResourceManager.GetString("PermissionSendSmsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit der Hilfe-Knopf im Notfall eine SMS mit dem Standort an die eingetragenen .
+        /// </summary>
+        public static string PermissionSendSmsDescription {
+            get {
+                return ResourceManager.GetString("PermissionSendSmsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kalendertermine.
+        /// </summary>
+        public static string PermissionCalendarTitle {
+            get {
+                return ResourceManager.GetString("PermissionCalendarTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant Termine aus dem Kalender des Telefons anzeigen kann..
+        /// </summary>
+        public static string PermissionCalendarDescription {
+            get {
+                return ResourceManager.GetString("PermissionCalendarDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standort.
+        /// </summary>
+        public static string PermissionLocationTitle {
+            get {
+                return ResourceManager.GetString("PermissionLocationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant Orte erkennt und im Notfall den Standort mitschicken kann..
+        /// </summary>
+        public static string PermissionLocationDescription {
+            get {
+                return ResourceManager.GetString("PermissionLocationDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standort im Hintergrund.
+        /// </summary>
+        public static string PermissionBackgroundLocationTitle {
+            get {
+                return ResourceManager.GetString("PermissionBackgroundLocationTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Orte und Fahrten auch erkannt werden, wenn Erinnerfant nicht geöffnet ist..
+        /// </summary>
+        public static string PermissionBackgroundLocationDescription {
+            get {
+                return ResourceManager.GetString("PermissionBackgroundLocationDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mikrofon.
+        /// </summary>
+        public static string PermissionMicrophoneTitle {
+            get {
+                return ResourceManager.GetString("PermissionMicrophoneTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Gesprochenes mit dem Mikrofon-Knopf als Text eingegeben werden kann..
+        /// </summary>
+        public static string PermissionMicrophoneDescription {
+            get {
+                return ResourceManager.GetString("PermissionMicrophoneDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bluetooth.
+        /// </summary>
+        public static string PermissionBluetoothTitle {
+            get {
+                return ResourceManager.GetString("PermissionBluetoothTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant das verbundene Auto erkennt und Fahrten den Orten zuordnen kan.
+        /// </summary>
+        public static string PermissionBluetoothDescription {
+            get {
+                return ResourceManager.GetString("PermissionBluetoothDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Genaue Wecker &amp; Erinnerungen.
+        /// </summary>
+        public static string PermissionExactAlarmTitle {
+            get {
+                return ResourceManager.GetString("PermissionExactAlarmTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Wecker und Erinnerungen auf die Minute genau läuten. Ohne diese Freigabe k.
+        /// </summary>
+        public static string PermissionExactAlarmDescription {
+            get {
+                return ResourceManager.GetString("PermissionExactAlarmDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wecker über dem Sperrbildschirm.
+        /// </summary>
+        public static string PermissionFullScreenTitle {
+            get {
+                return ResourceManager.GetString("PermissionFullScreenTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit ein klingelnder Wecker auch bei gesperrtem Bildschirm als Vollbild erschei.
+        /// </summary>
+        public static string PermissionFullScreenDescription {
+            get {
+                return ResourceManager.GetString("PermissionFullScreenDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Akku-Optimierung.
+        /// </summary>
+        public static string PermissionBatteryTitle {
+            get {
+                return ResourceManager.GetString("PermissionBatteryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Android Erinnerfant im Hintergrund nicht anhält. Erinnerfant sollte auf „N.
+        /// </summary>
+        public static string PermissionBatteryDescription {
+            get {
+                return ResourceManager.GetString("PermissionBatteryDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Benachrichtigungszugriff.
+        /// </summary>
+        public static string PermissionNotificationAccessTitle {
+            get {
+                return ResourceManager.GetString("PermissionNotificationAccessTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant Hinweise anderer Apps, z. B. verpasste Anrufe der Telefon-App,.
+        /// </summary>
+        public static string PermissionNotificationAccessDescription {
+            get {
+                return ResourceManager.GetString("PermissionNotificationAccessDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard-Telefon-App.
+        /// </summary>
+        public static string PermissionDefaultDialerTitle {
+            get {
+                return ResourceManager.GetString("PermissionDefaultDialerTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Anrufe direkt in der einfachen Telefonansicht von Erinnerfant laufen..
+        /// </summary>
+        public static string PermissionDefaultDialerDescription {
+            get {
+                return ResourceManager.GetString("PermissionDefaultDialerDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anruferkennung für andere Telefon-Apps.
+        /// </summary>
+        public static string PermissionCallScreeningTitle {
+            get {
+                return ResourceManager.GetString("PermissionCallScreeningTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant auch Anrufe erkennt, die über eine andere Telefon-App laufen..
+        /// </summary>
+        public static string PermissionCallScreeningDescription {
+            get {
+                return ResourceManager.GetString("PermissionCallScreeningDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kiosk-Start-App.
+        /// </summary>
+        public static string PermissionHomeLauncherTitle {
+            get {
+                return ResourceManager.GetString("PermissionHomeLauncherTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit die Start-Taste des Geräts immer zu Erinnerfant zurückführt..
+        /// </summary>
+        public static string PermissionHomeLauncherDescription {
+            get {
+                return ResourceManager.GetString("PermissionHomeLauncherDescription", resourceCulture);
+            }
+        }
+        
+}
 }

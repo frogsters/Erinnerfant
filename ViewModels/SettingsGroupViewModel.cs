@@ -4,6 +4,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Services.PermissionOverview;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
@@ -17,6 +18,7 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
 {
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
+    private readonly IPermissionsOverviewService? _permissions;
     private string? _groupId;
 
     /// <summary>
@@ -26,11 +28,13 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
         IAdminSessionService adminSession,
         IFeatureFlagService features,
         INavigationService navigation,
-        ILogger<SettingsGroupViewModel> logger)
+        ILogger<SettingsGroupViewModel> logger,
+        IPermissionsOverviewService? permissions = null)
         : base(adminSession, logger)
     {
         _features = features;
         _navigation = navigation;
+        _permissions = permissions;
     }
 
     /// <summary>Gets the title of the group shown in the page header.</summary>
@@ -51,7 +55,7 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
 
     /// <summary>Shows the available areas of the chosen group; called whenever the page appears.</summary>
     [RelayCommand]
-    private void Load()
+    private async Task LoadAsync()
     {
         ErrorMessage = null;
         try
@@ -67,12 +71,40 @@ public partial class SettingsGroupViewModel : AdminViewModelBase
 
             Title = SettingsTexts.Get(group.TitleKey);
             OnPropertyChanged(nameof(Title));
-            SettingsGroupAreas.Fill(Entries, SettingsGroupAreas.Available(group, _features), OpenAsync);
+            var areas = SettingsGroupAreas.Available(group, _features);
+            SettingsGroupAreas.Fill(Entries, areas, OpenAsync);
+            await ShowPermissionsSummaryAsync(areas);
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Loading the settings group failed");
             ErrorMessage = AppResources.ErrorGeneric;
+        }
+    }
+
+    /// <summary>Replaces the description of the permissions row with the live summary "X von Y erteilt" (issue #124).</summary>
+    private async Task ShowPermissionsSummaryAsync(IReadOnlyList<SettingsAreaDefinition> areas)
+    {
+        var index = areas.ToList().FindIndex(a => a.Route == Routes.PermissionsSettings);
+        if (_permissions is null || !_permissions.IsSupported || index < 0)
+        {
+            return;
+        }
+
+        try
+        {
+            var summary = PermissionsSettingsViewModel.FormatSummary(await _permissions.GetStatusesAsync());
+            var area = areas[index];
+            Entries[index] = new SettingsEntryViewModel(
+                SettingsTexts.Get(area.TitleKey),
+                summary,
+                area.Glyph,
+                () => OpenAsync(area),
+                showsDivider: index < areas.Count - 1);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Reading the permissions summary failed");
         }
     }
 

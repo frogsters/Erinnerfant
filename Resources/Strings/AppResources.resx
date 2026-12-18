@@ -5330,4 +5330,178 @@
   <data name="NewsArticlePreviewImageDescription" xml:space="preserve">
     <value>Vorschaubild zum Artikel</value>
   </data>
+  <data name="SettingsTilePermissions" xml:space="preserve">
+    <value>Berechtigungen</value>
+  </data>
+  <data name="SettingsTilePermissionsHint" xml:space="preserve">
+    <value>Alle Android-Berechtigungen und Systemfreigaben an einem Ort</value>
+  </data>
+  <data name="PermissionsSettingsTitle" xml:space="preserve">
+    <value>Berechtigungen</value>
+  </data>
+  <data name="PermissionsIntro" xml:space="preserve">
+    <value>Hier sehen Sie alle Android-Berechtigungen und Systemfreigaben, die Erinnerfant verwendet, mit ihrem aktuellen Stand. Mit dem Knopf neben einem Eintrag erteilen Sie die Berechtigung oder öffnen die passende Android-Einstellung.</value>
+  </data>
+  <data name="PermissionsUnsupported" xml:space="preserve">
+    <value>Diese Übersicht gibt es nur auf Android-Geräten.</value>
+  </data>
+  <data name="PermissionsSummaryFormat" xml:space="preserve">
+    <value>{0} von {1} erteilt</value>
+  </data>
+  <data name="PermissionsSummaryMissingFormat" xml:space="preserve">
+    <value>{0} von {1} erteilt · {2} fehlen</value>
+  </data>
+  <data name="PermissionsSummaryAllGranted" xml:space="preserve">
+    <value>Alle {0} erteilt</value>
+  </data>
+  <data name="PermissionsRuntimeGroup" xml:space="preserve">
+    <value>Laufzeit-Berechtigungen</value>
+  </data>
+  <data name="PermissionsSpecialGroup" xml:space="preserve">
+    <value>Sonderrechte &amp; Systemrollen</value>
+  </data>
+  <data name="PermissionStatusGranted" xml:space="preserve">
+    <value>Erteilt</value>
+  </data>
+  <data name="PermissionStatusDenied" xml:space="preserve">
+    <value>Fehlt</value>
+  </data>
+  <data name="PermissionStatusPartial" xml:space="preserve">
+    <value>Teilweise</value>
+  </data>
+  <data name="PermissionStatusOptional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="PermissionStatusNotRequired" xml:space="preserve">
+    <value>Nicht nötig</value>
+  </data>
+  <data name="PermissionStatusUnsupported" xml:space="preserve">
+    <value>Nicht verfügbar</value>
+  </data>
+  <data name="PermissionFeatureInactiveHint" xml:space="preserve">
+    <value>Die zugehörige Funktion ist derzeit ausgeschaltet.</value>
+  </data>
+  <data name="PermissionOptionalRoleHint" xml:space="preserve">
+    <value>Optional – Erinnerfant funktioniert auch ohne.</value>
+  </data>
+  <data name="PermissionGrantButton" xml:space="preserve">
+    <value>Erteilen</value>
+  </data>
+  <data name="PermissionOpenSettingsButton" xml:space="preserve">
+    <value>Einstellungen öffnen</value>
+  </data>
+  <data name="PermissionsAppInfoButton" xml:space="preserve">
+    <value>Android App-Info öffnen</value>
+  </data>
+  <data name="PermissionsAppInfoHint" xml:space="preserve">
+    <value>In der App-Info finden Sie unter „Berechtigungen“ alle Freigaben von Erinnerfant.</value>
+  </data>
+  <data name="PermissionNotificationsTitle" xml:space="preserve">
+    <value>Benachrichtigungen</value>
+  </data>
+  <data name="PermissionNotificationsDescription" xml:space="preserve">
+    <value>Damit Erinnerfant Erinnerungen, Wecker-Hinweise und Anrufnotizen anzeigen kann.</value>
+  </data>
+  <data name="PermissionContactsReadTitle" xml:space="preserve">
+    <value>Kontakte lesen</value>
+  </data>
+  <data name="PermissionContactsReadDescription" xml:space="preserve">
+    <value>Damit Erinnerfant Namen und Fotos aus dem Adressbuch des Telefons anzeigen kann.</value>
+  </data>
+  <data name="PermissionContactsWriteTitle" xml:space="preserve">
+    <value>Kontakte bearbeiten</value>
+  </data>
+  <data name="PermissionContactsWriteDescription" xml:space="preserve">
+    <value>Damit Kontakte im Telefonbuch von Erinnerfant angelegt, geändert und gelöscht werden können.</value>
+  </data>
+  <data name="PermissionCallPhoneTitle" xml:space="preserve">
+    <value>Direkt anrufen</value>
+  </data>
+  <data name="PermissionCallPhoneDescription" xml:space="preserve">
+    <value>Damit ein Anruf nach dem Tippen auf einen Kontakt oder den Hilfe-Knopf sofort startet.</value>
+  </data>
+  <data name="PermissionPhoneStateTitle" xml:space="preserve">
+    <value>Anrufe erkennen</value>
+  </data>
+  <data name="PermissionPhoneStateDescription" xml:space="preserve">
+    <value>Damit Erinnerfant beantwortete und verpasste Anrufe für das Tagebuch und die Anrufnotizen erkennt.</value>
+  </data>
+  <data name="PermissionSendSmsTitle" xml:space="preserve">
+    <value>Notfall-SMS</value>
+  </data>
+  <data name="PermissionSendSmsDescription" xml:space="preserve">
+    <value>Damit der Hilfe-Knopf im Notfall eine SMS mit dem Standort an die eingetragenen Personen senden kann.</value>
+  </data>
+  <data name="PermissionCalendarTitle" xml:space="preserve">
+    <value>Kalendertermine</value>
+  </data>
+  <data name="PermissionCalendarDescription" xml:space="preserve">
+    <value>Damit Erinnerfant Termine aus dem Kalender des Telefons anzeigen kann.</value>
+  </data>
+  <data name="PermissionLocationTitle" xml:space="preserve">
+    <value>Standort</value>
+  </data>
+  <data name="PermissionLocationDescription" xml:space="preserve">
+    <value>Damit Erinnerfant Orte erkennt und im Notfall den Standort mitschicken kann.</value>
+  </data>
+  <data name="PermissionBackgroundLocationTitle" xml:space="preserve">
+    <value>Standort im Hintergrund</value>
+  </data>
+  <data name="PermissionBackgroundLocationDescription" xml:space="preserve">
+    <value>Damit Orte und Fahrten auch erkannt werden, wenn Erinnerfant nicht geöffnet ist. Dafür „Immer zulassen“ wählen.</value>
+  </data>
+  <data name="PermissionMicrophoneTitle" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="PermissionMicrophoneDescription" xml:space="preserve">
+    <value>Damit Gesprochenes mit dem Mikrofon-Knopf als Text eingegeben werden kann.</value>
+  </data>
+  <data name="PermissionBluetoothTitle" xml:space="preserve">
+    <value>Bluetooth</value>
+  </data>
+  <data name="PermissionBluetoothDescription" xml:space="preserve">
+    <value>Damit Erinnerfant das verbundene Auto erkennt und Fahrten den Orten zuordnen kann.</value>
+  </data>
+  <data name="PermissionExactAlarmTitle" xml:space="preserve">
+    <value>Genaue Wecker &amp; Erinnerungen</value>
+  </data>
+  <data name="PermissionExactAlarmDescription" xml:space="preserve">
+    <value>Damit Wecker und Erinnerungen auf die Minute genau läuten. Ohne diese Freigabe können sie einige Minuten zu spät kommen.</value>
+  </data>
+  <data name="PermissionFullScreenTitle" xml:space="preserve">
+    <value>Wecker über dem Sperrbildschirm</value>
+  </data>
+  <data name="PermissionFullScreenDescription" xml:space="preserve">
+    <value>Damit ein klingelnder Wecker auch bei gesperrtem Bildschirm als Vollbild erscheint.</value>
+  </data>
+  <data name="PermissionBatteryTitle" xml:space="preserve">
+    <value>Akku-Optimierung</value>
+  </data>
+  <data name="PermissionBatteryDescription" xml:space="preserve">
+    <value>Damit Android Erinnerfant im Hintergrund nicht anhält. Erinnerfant sollte auf „Nicht eingeschränkt“ stehen.</value>
+  </data>
+  <data name="PermissionNotificationAccessTitle" xml:space="preserve">
+    <value>Benachrichtigungszugriff</value>
+  </data>
+  <data name="PermissionNotificationAccessDescription" xml:space="preserve">
+    <value>Damit Erinnerfant Hinweise anderer Apps, z. B. verpasste Anrufe der Telefon-App, anzeigen kann.</value>
+  </data>
+  <data name="PermissionDefaultDialerTitle" xml:space="preserve">
+    <value>Standard-Telefon-App</value>
+  </data>
+  <data name="PermissionDefaultDialerDescription" xml:space="preserve">
+    <value>Damit Anrufe direkt in der einfachen Telefonansicht von Erinnerfant laufen.</value>
+  </data>
+  <data name="PermissionCallScreeningTitle" xml:space="preserve">
+    <value>Anruferkennung für andere Telefon-Apps</value>
+  </data>
+  <data name="PermissionCallScreeningDescription" xml:space="preserve">
+    <value>Damit Erinnerfant auch Anrufe erkennt, die über eine andere Telefon-App laufen.</value>
+  </data>
+  <data name="PermissionHomeLauncherTitle" xml:space="preserve">
+    <value>Kiosk-Start-App</value>
+  </data>
+  <data name="PermissionHomeLauncherDescription" xml:space="preserve">
+    <value>Damit die Start-Taste des Geräts immer zu Erinnerfant zurückführt.</value>
+  </data>
 </root>

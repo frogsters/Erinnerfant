@@ -386,6 +386,12 @@ public static class MauiProgram
         builder.Services.AddSingleton<Erinnerfant.Services.Power.IBatteryOptimizationService, Erinnerfant.Services.Power.UnsupportedBatteryOptimizationService>();
 #endif
 #if ANDROID
+        builder.Services.AddSingleton<Erinnerfant.Services.PermissionOverview.IPermissionPlatform, Platforms.Android.Services.PermissionOverview.AndroidPermissionPlatform>();
+#else
+        builder.Services.AddSingleton<Erinnerfant.Services.PermissionOverview.IPermissionPlatform, Erinnerfant.Services.PermissionOverview.UnsupportedPermissionPlatform>();
+#endif
+        builder.Services.AddSingleton<Erinnerfant.Services.PermissionOverview.IPermissionsOverviewService, Erinnerfant.Services.PermissionOverview.PermissionsOverviewService>();
+#if ANDROID
         builder.Services.AddSingleton<IAudioClipPlayer, Platforms.Android.Services.Quiz.AndroidAudioClipPlayer>();
 #else
         builder.Services.AddSingleton<IAudioClipPlayer, UnsupportedAudioClipPlayer>();
@@ -518,6 +524,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppearanceSettingsViewModel>();
         builder.Services.AddTransient<DashboardWidgetSettingsViewModel>();
         builder.Services.AddTransient<KioskSettingsViewModel>();
+        builder.Services.AddTransient<PermissionsSettingsViewModel>();
         builder.Services.AddTransient<InCallViewModel>();
         builder.Services.AddTransient<DialpadViewModel>();
         builder.Services.AddTransient<PhoneViewModel>();
@@ -580,6 +587,7 @@ public static class MauiProgram
         builder.Services.AddTransient<AppearanceSettingsPage>();
         builder.Services.AddTransient<DashboardWidgetSettingsPage>();
         builder.Services.AddTransient<KioskSettingsPage>();
+        builder.Services.AddTransient<PermissionsSettingsPage>();
         builder.Services.AddTransient<QuickLaunchSettingsPage>();
         builder.Services.AddTransient<NewsSettingsPage>();
         builder.Services.AddTransient<NewsPage>();

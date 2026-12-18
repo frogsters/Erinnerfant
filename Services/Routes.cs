@@ -194,4 +194,7 @@ public static class Routes
 
     /// <summary>Built-in senior-friendly article and news-site view with preview image and domain restriction (issue #123).</summary>
     public const string NewsArticle = "NewsArticlePage";
+
+    /// <summary>Sub-page listing all Android permissions and system roles with their live status (admin tier, issue #124).</summary>
+    public const string PermissionsSettings = "PermissionsSettingsPage";
 }

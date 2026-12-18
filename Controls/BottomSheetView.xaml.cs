@@ -9,7 +9,7 @@ public partial class BottomSheetView : ContentView
 {
     /// <summary>Backing store for <see cref="SheetContent"/>.</summary>
     public static readonly BindableProperty SheetContentProperty = BindableProperty.Create(
-        nameof(SheetContent), typeof(View), typeof(BottomSheetView));
+        nameof(SheetContent), typeof(View), typeof(BottomSheetView), propertyChanged: OnSheetContentChanged);
 
     /// <summary>Backing store for <see cref="CloseCommand"/>.</summary>
     public static readonly BindableProperty CloseCommandProperty = BindableProperty.Create(
@@ -33,5 +33,15 @@ public partial class BottomSheetView : ContentView
     {
         get => (ICommand?)GetValue(CloseCommandProperty);
         set => SetValue(CloseCommandProperty, value);
+    }
+
+    private static void OnSheetContentChanged(BindableObject bindable, object? oldValue, object? newValue)
+    {
+        var sheet = (BottomSheetView)bindable;
+        sheet.SheetHost.Children.Clear();
+        if (newValue is View content)
+        {
+            sheet.SheetHost.Children.Add(content);
+        }
     }
 }

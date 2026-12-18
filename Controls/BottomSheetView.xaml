@@ -26,7 +26,8 @@
                      Color="{DynamicResource SurfaceStroke}"
                      HorizontalOptions="Center"
                      AutomationProperties.IsInAccessibleTree="False" />
-            <ContentPresenter Content="{Binding SheetContent, Source={x:Reference Root}}" />
+            <!-- A Grid, not a ContentPresenter: a ContentPresenter does not pass the BindingContext on to its content (issue #137). -->
+            <Grid x:Name="SheetHost" />
             <Button Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.InCallKeypadClose}"
                     Command="{Binding CloseCommand, Source={x:Reference Root}}" />

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.DocumentViewerPage"
+             x:DataType="vm:DocumentViewerViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          SafeAreaEdges="All">
+        <!-- Fixed header with the round back arrow and the title, as in the game header (DESIGN.md, #133). -->
+        <Border Grid.Row="0"
+                BackgroundColor="{DynamicResource Surface}"
+                Stroke="{DynamicResource SurfaceStroke}"
+                StrokeThickness="0,0,0,1"
+                Padding="8,4">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="{DynamicResource SpacingS}"
+                  MinimumHeightRequest="56">
+                <Border Grid.Column="0"
+                        WidthRequest="48"
+                        HeightRequest="48"
+                        StrokeThickness="0"
+                        BackgroundColor="Transparent"
+                        StrokeShape="RoundRectangle 24"
+                        VerticalOptions="Center"
+                        SemanticProperties.Description="{x:Static strings:AppResources.CommonBack}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnBackTapped" />
+                    </Border.GestureRecognizers>
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.ChevronLeft}"
+                           FontSize="32"
+                           TextColor="{DynamicResource TextPrimary}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                </Border>
+
+                <Label Grid.Column="1"
+                       FontSize="{DynamicResource FontSizeBody}"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource TextPrimary}"
+                       Text="{Binding Title}"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation"
+                       VerticalOptions="Center"
+                       SemanticProperties.HeadingLevel="Level1" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1"
+              RowDefinitions="Auto,*">
+            <Border Grid.Row="0"
+                    Style="{StaticResource CardBorder}"
+                    Margin="12,8,12,0"
+                    IsVisible="{Binding HasNavigationNotice}">
+                <Label Style="{StaticResource CardDetailLabel}"
+                       Text="{Binding NavigationNotice}" />
+            </Border>
+
+            <Grid Grid.Row="1">
+                <WebView x:Name="DocumentWebView"
+                         IsVisible="{Binding ShowWebView}"
+                         Navigating="OnWebViewNavigating"
+                         Navigated="OnWebViewNavigated" />
+
+                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                     HorizontalOptions="Center"
+                                     VerticalOptions="Center"
+                                     IsVisible="{Binding IsLoading}">
+                    <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                       Color="{DynamicResource Primary}" />
+                    <Label Style="{StaticResource CardDetailLabel}"
+                           HorizontalTextAlignment="Center"
+                           Text="{x:Static strings:AppResources.DocumentViewerLoading}" />
+                </VerticalStackLayout>
+
+                <Border Style="{StaticResource CardBorder}"
+                        Margin="{DynamicResource SpacingM}"
+                        VerticalOptions="Center"
+                        IsVisible="{Binding HasLoadError}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding ErrorTitle}" />
+                        <Label Style="{StaticResource CardDetailLabel}"
+                               Text="{Binding ErrorHint}" />
+                        <Button Style="{StaticResource PrimaryButton}"
+                                Text="{x:Static strings:AppResources.DocumentViewerRetryButton}"
+                                Command="{Binding RetryCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Back stays reachable at the bottom, within thumb reach (DESIGN.md section 2). -->
+        <Grid Grid.Row="2"
+              Padding="{DynamicResource PagePadding}">
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.CommonBack}"
+                    Clicked="OnBackClicked" />
+        </Grid>
+    </Grid>
+</ContentPage>

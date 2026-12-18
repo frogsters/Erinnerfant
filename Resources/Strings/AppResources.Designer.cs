@@ -1433,7 +1433,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Datenschutzerklärung im Browser öffnen.
+        ///   Looks up a localized string similar to Datenschutzerklärung in der App anzeigen.
         /// </summary>
         public static string NavPrivacyPolicyDescription {
             get {
@@ -1447,6 +1447,69 @@ namespace Erinnerfant.Resources.Strings {
         public static string PrivacyPolicyOpenFailed {
             get {
                 return ResourceManager.GetString("PrivacyPolicyOpenFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einen Moment, die Seite wird geladen ….
+        /// </summary>
+        public static string DocumentViewerLoading {
+            get {
+                return ResourceManager.GetString("DocumentViewerLoading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Gerade keine Internetverbindung.
+        /// </summary>
+        public static string DocumentViewerOfflineTitle {
+            get {
+                return ResourceManager.GetString("DocumentViewerOfflineTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Seite braucht Internet. Schau bitte nach, ob du verbunden bist, und versuch es dann noch einmal..
+        /// </summary>
+        public static string DocumentViewerOfflineHint {
+            get {
+                return ResourceManager.GetString("DocumentViewerOfflineHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Seite konnte nicht geladen werden.
+        /// </summary>
+        public static string DocumentViewerErrorTitle {
+            get {
+                return ResourceManager.GetString("DocumentViewerErrorTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal..
+        /// </summary>
+        public static string DocumentViewerErrorHint {
+            get {
+                return ResourceManager.GetString("DocumentViewerErrorHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal versuchen.
+        /// </summary>
+        public static string DocumentViewerRetryButton {
+            get {
+                return ResourceManager.GetString("DocumentViewerRetryButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dieser Link führt woanders hin und bleibt deshalb geschlossen. Du bist weiterhin in Erinnerfant..
+        /// </summary>
+        public static string DocumentViewerLinkBlocked {
+            get {
+                return ResourceManager.GetString("DocumentViewerLinkBlocked", resourceCulture);
             }
         }
 

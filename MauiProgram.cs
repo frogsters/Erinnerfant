@@ -188,6 +188,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IMapLauncher, MauiMapLauncher>();
         builder.Services.AddSingleton(Browser.Default);
         builder.Services.AddSingleton<IWebLinkLauncher, MauiWebLinkLauncher>();
+        builder.Services.AddSingleton<IDocumentViewer, DocumentViewer>();
         builder.Services.AddSingleton(Launcher.Default);
         builder.Services.AddSingleton<IEmailLauncher, MauiEmailLauncher>();
 
@@ -561,6 +562,7 @@ public static class MauiProgram
         builder.Services.AddTransient<NewsSettingsViewModel>();
         builder.Services.AddTransient<NewsViewModel>();
         builder.Services.AddTransient<NewsArticleViewModel>();
+        builder.Services.AddTransient<DocumentViewerViewModel>();
         builder.Services.AddTransient<PhotoSettingsViewModel>();
         builder.Services.AddTransient<GalleryManagementViewModel>();
         builder.Services.AddTransient<GalleryEditViewModel>();
@@ -623,6 +625,7 @@ public static class MauiProgram
         builder.Services.AddTransient<NewsSettingsPage>();
         builder.Services.AddTransient<NewsPage>();
         builder.Services.AddTransient<NewsArticlePage>();
+        builder.Services.AddTransient<DocumentViewerPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<GalleryManagementPage>();
         builder.Services.AddTransient<GalleryEditPage>();

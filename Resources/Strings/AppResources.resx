@@ -501,10 +501,31 @@
     <value>Datenschutzerklärung</value>
   </data>
   <data name="NavPrivacyPolicyDescription" xml:space="preserve">
-    <value>Datenschutzerklärung im Browser öffnen</value>
+    <value>Datenschutzerklärung in der App anzeigen</value>
   </data>
   <data name="PrivacyPolicyOpenFailed" xml:space="preserve">
     <value>Die Datenschutzerklärung konnte nicht geöffnet werden. Du findest sie unter {0}</value>
+  </data>
+  <data name="DocumentViewerLoading" xml:space="preserve">
+    <value>Einen Moment, die Seite wird geladen …</value>
+  </data>
+  <data name="DocumentViewerOfflineTitle" xml:space="preserve">
+    <value>Gerade keine Internetverbindung</value>
+  </data>
+  <data name="DocumentViewerOfflineHint" xml:space="preserve">
+    <value>Die Seite braucht Internet. Schau bitte nach, ob du verbunden bist, und versuch es dann noch einmal.</value>
+  </data>
+  <data name="DocumentViewerErrorTitle" xml:space="preserve">
+    <value>Die Seite konnte nicht geladen werden</value>
+  </data>
+  <data name="DocumentViewerErrorHint" xml:space="preserve">
+    <value>Das hat gerade nicht geklappt. Versuch es bitte gleich noch einmal.</value>
+  </data>
+  <data name="DocumentViewerRetryButton" xml:space="preserve">
+    <value>Nochmal versuchen</value>
+  </data>
+  <data name="DocumentViewerLinkBlocked" xml:space="preserve">
+    <value>Dieser Link führt woanders hin und bleibt deshalb geschlossen. Du bist weiterhin in Erinnerfant.</value>
   </data>
   <data name="SecurityTitle" xml:space="preserve">
     <value>Sicherheit &amp; PIN</value>

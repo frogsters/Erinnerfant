@@ -47,7 +47,7 @@ public sealed class ImagePuzzleEngine : IImagePuzzleEngine
         // Games kept with a contact photo (before 1.11.1) continue with a built-in photo, as contact photos are too small.
         var photo = string.IsNullOrWhiteSpace(session.PhotoSource) || session.PhotoKind == PuzzlePhotoKind.ContactPhoto
             ? GameArt.PickBuiltInPhoto(session.Seed / (double)int.MaxValue)
-            : new PuzzlePhoto(session.PhotoSource, session.PhotoKind);
+            : new PuzzlePhoto(session.PhotoSource, session.PhotoKind, session.PhotoCaption);
         return new ImagePuzzleRound(parameters, session.Seed, photo, board);
     }
 }

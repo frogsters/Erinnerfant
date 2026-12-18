@@ -30,6 +30,7 @@ public sealed record ImagePuzzleRound(ImagePuzzleLevel Level, int Seed, PuzzlePh
         Seed = Seed,
         PhotoSource = Photo.Source,
         PhotoKind = Photo.Kind,
+        PhotoCaption = Photo.Caption,
         BoardState = Board.SaveState(),
         Moves = Board.Moves,
         ElapsedSeconds = Math.Max(0, elapsed.TotalSeconds),

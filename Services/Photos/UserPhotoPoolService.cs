@@ -1,5 +1,6 @@
 using Erinnerfant.Models.Photos;
 using Erinnerfant.Services.Contacts;
+using Erinnerfant.Services.Galleries;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
@@ -19,6 +20,7 @@ public sealed class UserPhotoPoolService : IUserPhotoPoolService
     private readonly IPickedPhotoStore _picked;
     private readonly IContactService _contacts;
     private readonly IImageSizeReader _sizes;
+    private readonly IPhotoGalleryService? _galleries;
     private readonly ILogger<UserPhotoPoolService> _logger;
 
     /// <summary>
@@ -29,12 +31,14 @@ public sealed class UserPhotoPoolService : IUserPhotoPoolService
         IPickedPhotoStore picked,
         IContactService contacts,
         IImageSizeReader sizes,
-        ILogger<UserPhotoPoolService> logger)
+        ILogger<UserPhotoPoolService> logger,
+        IPhotoGalleryService? galleries = null)
     {
         _settings = settings;
         _picked = picked;
         _contacts = contacts;
         _sizes = sizes;
+        _galleries = galleries;
         _logger = logger;
     }
 
@@ -72,7 +76,7 @@ public sealed class UserPhotoPoolService : IUserPhotoPoolService
                 }
             }
 
-            photos.Add(new PoolPhoto(candidate.Source, PoolPhotoKind.OwnPhoto, AddedAt: candidate.AddedAt));
+            photos.Add(new PoolPhoto(candidate.Source, PoolPhotoKind.OwnPhoto, AddedAt: candidate.AddedAt, Caption: candidate.Caption));
         }
 
         if (request.FillWithPlaceholders && request.MinimumSide <= BundledPhotos.PlaceholderSide)
@@ -133,6 +137,28 @@ public sealed class UserPhotoPoolService : IUserPhotoPoolService
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             _logger.LogError(ex, "Reading the picked photos for the photo pool failed");
+        }
+
+        if (_galleries is not null)
+        {
+            try
+            {
+                var galleryPhotos = await _galleries.GetGamePhotosAsync(cancellationToken).ConfigureAwait(false);
+                foreach (var item in galleryPhotos)
+                {
+                    var caption = string.IsNullOrWhiteSpace(item.Photo.Caption) ? null : item.Photo.Caption.Trim();
+                    candidates.Add(new PhotoCandidate(
+                        item.FilePath,
+                        Path.GetFileName(item.FilePath),
+                        null,
+                        new DateTimeOffset(DateTime.SpecifyKind(item.Photo.AddedAtUtc, DateTimeKind.Utc)),
+                        Caption: caption));
+                }
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException)
+            {
+                _logger.LogError(ex, "Reading the game-enabled gallery photos for the photo pool failed");
+            }
         }
 
         return PhotoPoolSelector.SelectNewest(candidates, limit);

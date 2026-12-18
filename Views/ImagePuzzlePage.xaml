@@ -169,6 +169,10 @@
                         Style="{StaticResource CardBorder}"
                         IsVisible="{Binding IsFinished}">
                     <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label x:Name="SolvedPhotoCaptionLabel"
+                               Style="{StaticResource CardTitleLabel}"
+                               Text="{Binding PhotoCaption}"
+                               IsVisible="{Binding HasPhotoCaption}" />
                         <Label Style="{StaticResource HeadlineLabel}"
                                Text="{Binding ResultTitle}"
                                SemanticProperties.HeadingLevel="Level1" />

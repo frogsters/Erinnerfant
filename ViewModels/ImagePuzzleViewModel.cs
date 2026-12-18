@@ -128,6 +128,10 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
     private bool isGuestResult;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPhotoCaption))]
+    private string? photoCaption;
+
+    [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNotice))]
     private string? noticeText;
 
@@ -193,6 +197,9 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets a value indicating whether a notice is shown.</summary>
     public bool HasNotice => !string.IsNullOrEmpty(NoticeText);
+
+    /// <summary>Gets a value indicating whether the solved gallery photo carries a personal description (issue #128).</summary>
+    public bool HasPhotoCaption => !string.IsNullOrWhiteSpace(PhotoCaption);
 
     /// <summary>Gets a value indicating whether the selected piece can be turned.</summary>
     public bool CanRotate => AllowsRotation && SelectedPiece is not null && IsPlaying;
@@ -578,6 +585,7 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
         _isFinishing = false;
         PlayerBar.Player = player;
         PhotoFile = await _images.GetPhotoFileAsync(round.Photo);
+        PhotoCaption = null;
 
         var level = round.Level;
         GridSize = level.GridSize;
@@ -657,6 +665,9 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
             : string.Format(culture, AppResources.PuzzleTimeUpFormat, board.CorrectCount, board.PieceCount, points);
         IsNewPersonalBest = outcome.IsNewPersonalBest;
         IsGuestResult = !_roundPlayer.IsMainUser;
+        PhotoCaption = isCompleted && !string.IsNullOrWhiteSpace(_round.Photo.Caption)
+            ? _round.Photo.Caption.Trim()
+            : null;
         Stage = PuzzleStage.Finished;
         OnPropertyChanged(nameof(CanRotate));
 

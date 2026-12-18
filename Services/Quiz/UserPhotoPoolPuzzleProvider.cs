@@ -27,7 +27,7 @@ public sealed class UserPhotoPoolPuzzleProvider : IPuzzlePhotoCandidateProvider
         var photos = await _pool.GetOwnPhotosAsync(request, cancellationToken).ConfigureAwait(false);
         return photos
             .Where(p => p.Kind is PoolPhotoKind.OwnPhoto or PoolPhotoKind.PlaceholderPhoto)
-            .Select(p => new PuzzlePhoto(p.Source, p.Kind == PoolPhotoKind.OwnPhoto ? PuzzlePhotoKind.DiaryPhoto : PuzzlePhotoKind.BuiltIn))
+            .Select(p => new PuzzlePhoto(p.Source, p.Kind == PoolPhotoKind.OwnPhoto ? PuzzlePhotoKind.DiaryPhoto : PuzzlePhotoKind.BuiltIn, p.Caption))
             .ToList();
     }
 }

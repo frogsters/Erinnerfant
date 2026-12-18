@@ -31,6 +31,9 @@ public class GameSession
     /// <summary>Gets or sets the kind of the puzzle photo, see <see cref="PuzzlePhotoKind"/>.</summary>
     public PuzzlePhotoKind PhotoKind { get; set; }
 
+    /// <summary>Gets or sets the optional personal description of a curated gallery photo (issue #128).</summary>
+    public string? PhotoCaption { get; set; }
+
     /// <summary>Gets or sets the game-specific state, e.g. the piece positions of the puzzle board.</summary>
     public string BoardState { get; set; } = string.Empty;
 

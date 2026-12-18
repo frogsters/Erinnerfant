@@ -6222,7 +6222,7 @@
     <value>Kurze Anrufe ausblenden</value>
   </data>
   <data name="SettingsShortCallHint" xml:space="preserve">
-    <value>Angenommene eingehende und ausgehende Anrufe, die kürzer sind als diese Zeit, erscheinen nicht im Tagebuch und im Heute-Bereich. Für sie gibt es keine Frage „Worum ging es?“ und nehmen keine Rückruf-Aufgabe zurück. Mit 0 Sekunden zählt jeder angenommene Anruf.</value>
+    <value>Angenommene eingehende und ausgehende Anrufe, die kürzer sind als diese Zeit, erscheinen nicht im Tagebuch und im Heute-Bereich. Für sie gibt es keine Frage „Worum ging es?“, und sie nehmen keine Rückruf-Aufgabe zurück. Mit 0 Sekunden zählt jeder angenommene Anruf.</value>
   </data>
   <data name="SettingsCallbackUnknownTitle" xml:space="preserve">
     <value>Rückruf-Hinweise auch für unbekannte Nummern</value>

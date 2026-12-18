@@ -5471,6 +5471,9 @@
   <data name="PermissionCallLogDescription" xml:space="preserve">
     <value>Damit Erinnerfant als Standard-Telefon-App die vollständige Anrufliste für Tagebuch, verpasste Anrufe und Kontakt-Erinnerungen lesen kann. Ohne Telefon-App-Rolle wird das Protokoll nie gelesen.</value>
   </data>
+  <data name="PermissionCallLogNeedsDialerHint" xml:space="preserve">
+    <value>Erst Erinnerfant als Telefon-App festlegen</value>
+  </data>
   <data name="PermissionSendSmsTitle" xml:space="preserve">
     <value>Notfall-SMS</value>
   </data>
@@ -6183,6 +6186,3 @@
     <value>Wieder im Bilderrätsel zeigen</value>
   </data>
 </root>
-  <data name="PermissionCallLogNeedsDialerHint" xml:space="preserve">
-    <value>Erst Erinnerfant als Telefon-App festlegen</value>
-  </data>

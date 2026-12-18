@@ -17918,6 +17918,15 @@ namespace Erinnerfant.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Damit Erinnerfant als Standard-Telefon-App die vollständige Anrufliste ...
         /// </summary>
+        public static string PermissionCallLogNeedsDialerHint {
+            get {
+                return ResourceManager.GetString("PermissionCallLogNeedsDialerHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant als Standard-Telefon-App die vollständige Anrufliste für Tagebuch, verpasste Anrufe und Kontakt-Erinnerungen lesen kann. Ohne Telefon-App-Rolle wird das Protokoll nie gelesen.
+        /// </summary>
         public static string PermissionCallLogDescription {
             get {
                 return ResourceManager.GetString("PermissionCallLogDescription", resourceCulture);
@@ -18335,12 +18344,3 @@ namespace Erinnerfant.Resources.Strings {
         }
     }
 }
-        public static string PermissionCallLogNeedsDialerHint {
-            get {
-                return ResourceManager.GetString("PermissionCallLogNeedsDialerHint", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Damit Erinnerfant als Standard-Telefon-App die vollständige Anrufliste für Tagebuch, verpasste Anrufe und Kontakt-Erinnerungen lesen kann. Ohne Telefon-App-Rolle wird das Protokoll nie gelesen.
-        /// </summary>

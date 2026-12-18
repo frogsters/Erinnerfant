@@ -37,10 +37,12 @@ public sealed partial class PhoneViewModel : ViewModelBase
         IFeatureFlagService features,
         INavigationService navigation,
         IUiDispatcher dispatcher,
-        ILogger<PhoneViewModel> logger)
+        ILogger<PhoneViewModel> logger,
+        OngoingCallBannerViewModel? ongoingCallBanner = null)
         : base(logger)
     {
         Dialpad = dialpad;
+        OngoingCallBanner = ongoingCallBanner;
         _defaultDialer = defaultDialer;
         _pendingDials = pendingDials;
         _features = features;
@@ -50,6 +52,9 @@ public sealed partial class PhoneViewModel : ViewModelBase
 
     /// <summary>Gets the dialpad.</summary>
     public DialpadViewModel Dialpad { get; }
+
+    /// <summary>Gets the green status banner shown while a phone call is running (issue #134).</summary>
+    public OngoingCallBannerViewModel? OngoingCallBanner { get; }
 
     /// <summary>Shows a waiting dialing request and follows new ones and the default phone app until <see cref="Deactivate"/>.</summary>
     public void Activate()

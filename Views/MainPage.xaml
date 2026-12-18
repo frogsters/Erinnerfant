@@ -104,6 +104,17 @@
             -->
             <VerticalStackLayout x:Name="ContentStack"
                                  Spacing="0">
+                <!-- Ongoing-call banner (issue #134): green full-width bar at the very top while a call is active. -->
+                <controls:StatusBannerView x:Name="OngoingCallBanner"
+                                           Icon="{x:Static res:Icons.Call}"
+                                           Title="{Binding OngoingCallBanner.Title}"
+                                           Subtitle="{Binding OngoingCallBanner.Subtitle}"
+                                           AccessibleDescription="{Binding OngoingCallBanner.AccessibleDescription}"
+                                           BannerBackgroundColor="{DynamicResource OngoingCallBanner}"
+                                           BannerForegroundColor="{DynamicResource OnOngoingCallBanner}"
+                                           TapCommand="{Binding OngoingCallBanner.ReturnToCallCommand}"
+                                           IsVisible="{Binding OngoingCallBanner.IsVisible}" />
+
                 <!--
                     Missed-call hint (issue #116): full width in the app color at the very top of the content, only while a missed
                     call is open, because many seniors never open the notification shade. No name and no number; a tap opens the

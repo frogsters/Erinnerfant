@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             x:Class="Erinnerfant.Controls.BottomSheetView"
+             x:Name="Root">
+
+    <!--
+        Reusable bottom-anchored sheet (docs/DESIGN.md §4, issue #134): 28 dp top corners, drag handle,
+        swipe-down to close and an explicit "Schließen" button.
+    -->
+    <Border VerticalOptions="End"
+            BackgroundColor="{DynamicResource Surface}"
+            Stroke="{DynamicResource SurfaceStroke}"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 28,28,0,0"
+            Padding="16,10,16,20">
+        <Border.GestureRecognizers>
+            <SwipeGestureRecognizer Direction="Down"
+                                    Command="{Binding CloseCommand, Source={x:Reference Root}}" />
+        </Border.GestureRecognizers>
+        <VerticalStackLayout Spacing="12">
+            <BoxView WidthRequest="40"
+                     HeightRequest="4"
+                     CornerRadius="2"
+                     Color="{DynamicResource SurfaceStroke}"
+                     HorizontalOptions="Center"
+                     AutomationProperties.IsInAccessibleTree="False" />
+            <ContentPresenter Content="{Binding SheetContent, Source={x:Reference Root}}" />
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.InCallKeypadClose}"
+                    Command="{Binding CloseCommand, Source={x:Reference Root}}" />
+        </VerticalStackLayout>
+    </Border>
+</ContentView>

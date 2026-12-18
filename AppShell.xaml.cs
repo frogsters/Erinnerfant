@@ -6,6 +6,7 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Navigation;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.ViewModels;
 using Erinnerfant.Views;
 using Microsoft.Extensions.Logging;
@@ -33,6 +34,7 @@ public partial class AppShell : Shell
         IHomeNavigationService home,
         IBackNavigationCoordinator back,
         IBottomNavigationService bottomNavigation,
+        IInCallNavigator inCallNavigator,
         ILogger<AppShell> logger)
     {
         InitializeComponent();
@@ -89,6 +91,16 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.GalleryViewer, typeof(GalleryViewerPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };
+        Navigating += (_, e) =>
+        {
+            var target = e.Target?.Location?.OriginalString;
+            if (target is not null
+                && target.Contains(Routes.PhoneTab, StringComparison.OrdinalIgnoreCase)
+                && inCallNavigator.TryOpenRunningCall())
+            {
+                e.Cancel();
+            }
+        };
         Navigated += (_, e) =>
         {
             flyout.UpdateSelection(CurrentState?.Location?.OriginalString);

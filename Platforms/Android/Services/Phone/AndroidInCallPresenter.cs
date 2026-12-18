@@ -14,7 +14,7 @@ namespace Erinnerfant.Platforms.Android.Services.Phone;
 /// call screen over the lock screen; while Erinnerfant is in use, e.g. in the kiosk mode, the screen opens at once. An
 /// outgoing or answered call opens the call screen directly and keeps a notification leading back to it.
 /// </summary>
-public sealed class AndroidInCallPresenter
+public sealed class AndroidInCallPresenter : IInCallNavigator
 {
     private readonly IOngoingCallService _calls;
     private readonly IPhoneNumberFormatter _formatter;
@@ -33,6 +33,30 @@ public sealed class AndroidInCallPresenter
         _calls = calls;
         _formatter = formatter;
         _logger = logger;
+    }
+
+    /// <inheritdoc />
+    public bool TryOpenRunningCall()
+    {
+        var call = _calls.Current;
+        if (call is null || call.IsEnding)
+        {
+            return false;
+        }
+
+        var callId = call.Id;
+        _handler.Post(() =>
+        {
+            try
+            {
+                Open(AndroidApplication.Context, callId);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Re-opening the running call screen failed");
+            }
+        });
+        return true;
     }
 
     /// <summary>Starts following the calls; called by the in-call service, idempotent.</summary>

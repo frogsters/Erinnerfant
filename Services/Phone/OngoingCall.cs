@@ -40,7 +40,8 @@ public sealed record OngoingCall(
     bool IsIncoming,
     PhoneCallState State,
     DateTime AddedAtUtc,
-    DateTime? ConnectedAtUtc = null)
+    DateTime? ConnectedAtUtc = null,
+    string? PhotoUri = null)
 {
     /// <summary>Gets a value indicating whether the call has ended or is ending.</summary>
     public bool IsEnding => State is PhoneCallState.Disconnecting or PhoneCallState.Disconnected;

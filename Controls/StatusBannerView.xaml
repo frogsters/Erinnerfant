@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             x:Class="Erinnerfant.Controls.StatusBannerView"
+             x:Name="Root">
+
+    <!--
+        Reusable full-width status banner (docs/DESIGN.md §4 & §9, issue #134): minimum 56 dp height,
+        icon on the left, title + subtitle in the middle, chevron on the right.
+    -->
+    <Grid MinimumHeightRequest="56"
+          BackgroundColor="{Binding BannerBackgroundColor, Source={x:Reference Root}}"
+          SemanticProperties.Description="{Binding AccessibleDescription, Source={x:Reference Root}}">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding TapCommand, Source={x:Reference Root}}" />
+        </Grid.GestureRecognizers>
+        <Grid ColumnDefinitions="Auto,*,Auto"
+              ColumnSpacing="{DynamicResource SpacingSM}"
+              Padding="20,10">
+            <Label Style="{StaticResource IconLabel}"
+                   FontSize="24"
+                   VerticalOptions="Center"
+                   TextColor="{Binding BannerForegroundColor, Source={x:Reference Root}}"
+                   Text="{Binding Icon, Source={x:Reference Root}}"
+                   AutomationProperties.IsInAccessibleTree="False" />
+            <VerticalStackLayout Grid.Column="1"
+                                 Spacing="2"
+                                 VerticalOptions="Center">
+                <Label FontSize="{DynamicResource FontSizeBody}"
+                       FontAttributes="Bold"
+                       LineBreakMode="WordWrap"
+                       TextColor="{Binding BannerForegroundColor, Source={x:Reference Root}}"
+                       Text="{Binding Title, Source={x:Reference Root}}" />
+                <Label FontSize="{DynamicResource FontSizeCaption}"
+                       LineBreakMode="WordWrap"
+                       TextColor="{Binding BannerForegroundColor, Source={x:Reference Root}}"
+                       Text="{Binding Subtitle, Source={x:Reference Root}}"
+                       IsVisible="{Binding HasSubtitle, Source={x:Reference Root}}" />
+            </VerticalStackLayout>
+            <Label Grid.Column="2"
+                   Style="{StaticResource IconLabel}"
+                   FontSize="22"
+                   VerticalOptions="Center"
+                   TextColor="{Binding BannerForegroundColor, Source={x:Reference Root}}"
+                   Text="{x:Static res:Icons.ChevronRight}"
+                   AutomationProperties.IsInAccessibleTree="False" />
+        </Grid>
+    </Grid>
+</ContentView>

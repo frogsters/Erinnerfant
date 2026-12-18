@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Erinnerfant.Controls.ActionButton"
+             x:Name="Root">
+
+    <!--
+        Reusable One UI-style action button (docs/DESIGN.md §4, issue #134).
+        Respects ButtonPresentation: IconWithLabel, LargeIconWithLabel, or TextOnly.
+        When AlwaysShowLabel is true (e.g. answer/hang-up), the round icon + short label stays visible in every mode.
+    -->
+    <Grid SemanticProperties.Description="{Binding EffectiveAccessibleName, Source={x:Reference Root}}">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding Command, Source={x:Reference Root}}"
+                                  CommandParameter="{Binding CommandParameter, Source={x:Reference Root}}" />
+        </Grid.GestureRecognizers>
+
+        <!-- Icon + label mode (standard or large) -->
+        <VerticalStackLayout Spacing="6"
+                             HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             IsVisible="{Binding ShowIconLayout, Source={x:Reference Root}}">
+            <Border WidthRequest="{Binding CircleDiameter, Source={x:Reference Root}}"
+                    HeightRequest="{Binding CircleDiameter, Source={x:Reference Root}}"
+                    StrokeThickness="1"
+                    Stroke="{DynamicResource SurfaceStroke}"
+                    StrokeShape="{Binding CircleShape, Source={x:Reference Root}}"
+                    BackgroundColor="{Binding EffectiveFillColor, Source={x:Reference Root}}"
+                    HorizontalOptions="Center">
+                <Label Style="{StaticResource IconLabel}"
+                       Text="{Binding Icon, Source={x:Reference Root}}"
+                       FontSize="{Binding IconFontSize, Source={x:Reference Root}}"
+                       TextColor="{Binding EffectiveForegroundColor, Source={x:Reference Root}}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       AutomationProperties.IsInAccessibleTree="False" />
+            </Border>
+            <Label Text="{Binding Label, Source={x:Reference Root}}"
+                   FontSize="{Binding LabelFontSize, Source={x:Reference Root}}"
+                   FontAttributes="Bold"
+                   TextColor="{DynamicResource TextPrimary}"
+                   HorizontalTextAlignment="Center"
+                   LineBreakMode="WordWrap"
+                   MaxLines="2"
+                   IsVisible="{Binding ShowLabelUnderIcon, Source={x:Reference Root}}" />
+        </VerticalStackLayout>
+
+        <!-- Text-only mode -->
+        <Border MinimumHeightRequest="56"
+                Padding="16,12"
+                StrokeThickness="1"
+                Stroke="{DynamicResource SurfaceStroke}"
+                StrokeShape="RoundRectangle 20"
+                BackgroundColor="{Binding EffectiveFillColor, Source={x:Reference Root}}"
+                IsVisible="{Binding ShowTextOnlyLayout, Source={x:Reference Root}}">
+            <Label Text="{Binding Label, Source={x:Reference Root}}"
+                   FontSize="{DynamicResource FontSizeBody}"
+                   FontAttributes="Bold"
+                   TextColor="{Binding EffectiveForegroundColor, Source={x:Reference Root}}"
+                   HorizontalTextAlignment="Center"
+                   VerticalOptions="Center"
+                   LineBreakMode="WordWrap"
+                   MaxLines="2" />
+        </Border>
+    </Grid>
+</ContentView>

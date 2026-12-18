@@ -14,17 +14,27 @@
     </ContentPage.Resources>
 
     <!-- Daily page of the user: it follows the chosen text size, unlike the settings pages (issues #97, #119). -->
-    <Grid RowDefinitions="Auto,Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
           RowSpacing="{DynamicResource SpacingM}"
           Padding="{DynamicResource PagePadding}"
           SafeAreaEdges="All">
 
-        <Label Style="{StaticResource ErrorLabel}"
+        <controls:StatusBannerView Icon="{x:Static res:Icons.Call}"
+                                   Title="{Binding OngoingCallBanner.Title}"
+                                   Subtitle="{Binding OngoingCallBanner.Subtitle}"
+                                   AccessibleDescription="{Binding OngoingCallBanner.AccessibleDescription}"
+                                   BannerBackgroundColor="{DynamicResource OngoingCallBanner}"
+                                   BannerForegroundColor="{DynamicResource OnOngoingCallBanner}"
+                                   TapCommand="{Binding OngoingCallBanner.ReturnToCallCommand}"
+                                   IsVisible="{Binding OngoingCallBanner.IsVisible}" />
+
+        <Label Grid.Row="1"
+               Style="{StaticResource ErrorLabel}"
                Text="{Binding ErrorMessage}"
                IsVisible="{Binding HasError}" />
 
         <!-- Not the default phone app: calls still work, but ring in the other app. -->
-        <Border Grid.Row="1"
+        <Border Grid.Row="2"
                 Style="{StaticResource CardBorder}"
                 IsVisible="{Binding ShowDefaultDialerBanner}">
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
@@ -45,7 +55,7 @@
         </Border>
 
         <!-- The full contacts page (issue #119): a compact entry, so the keys keep their room. -->
-        <Button Grid.Row="2"
+        <Button Grid.Row="3"
                 Style="{StaticResource SecondaryButton}"
                 HorizontalOptions="End"
                 Text="{x:Static strings:AppResources.PhoneAllContactsButton}"
@@ -54,7 +64,7 @@
 
         <!-- Dialpad: number and matching contacts above, the keys at the bottom edge for one-handed typing. -->
         <!-- Only the context comes from the page: any other binding on this element would resolve against the dialpad. -->
-        <Grid Grid.Row="3"
+        <Grid Grid.Row="4"
               RowDefinitions="*,Auto"
               RowSpacing="{DynamicResource SpacingM}"
               MaximumWidthRequest="480"

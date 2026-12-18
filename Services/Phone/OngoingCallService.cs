@@ -103,7 +103,9 @@ public sealed class OngoingCallService : IOngoingCallService
         var isNew = false;
         try
         {
-            var name = string.IsNullOrWhiteSpace(contactName) ? _phonebook.FindByNumber(number)?.DisplayName : contactName.Trim();
+            var contact = _phonebook.FindByNumber(number);
+            var name = string.IsNullOrWhiteSpace(contactName) ? contact?.DisplayName : contactName.Trim();
+            var photoUri = contact?.PhotoUri;
             var now = _time.GetUtcNow().UtcDateTime;
             lock (_gate)
             {
@@ -116,7 +118,8 @@ public sealed class OngoingCallService : IOngoingCallService
                     isIncoming,
                     state,
                     before?.AddedAtUtc ?? now,
-                    connectedAt);
+                    connectedAt,
+                    photoUri ?? before?.PhotoUri);
             }
         }
         catch (Exception ex)

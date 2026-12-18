@@ -51,6 +51,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardAppearanceViewModel appearance,
         DashboardTaskBarViewModel taskBar,
         DashboardMissedCallsViewModel missedCalls,
+        OngoingCallBannerViewModel ongoingCallBanner,
         DashboardSectionLayoutViewModel sectionLayout,
         DashboardContactsViewModel contacts,
         DashboardPlacesViewModel places,
@@ -79,6 +80,7 @@ public partial class MainViewModel : ViewModelBase
         Appearance = appearance;
         TaskBar = taskBar;
         MissedCalls = missedCalls;
+        OngoingCallBanner = ongoingCallBanner;
         SectionLayout = sectionLayout;
         Contacts = contacts;
         Places = places;
@@ -175,6 +177,9 @@ public partial class MainViewModel : ViewModelBase
 
     /// <summary>Gets the missed-call hint at the top of the start page (issue #116).</summary>
     public DashboardMissedCallsViewModel MissedCalls { get; }
+
+    /// <summary>Gets the green status banner shown while a phone call is running (issue #134).</summary>
+    public OngoingCallBannerViewModel OngoingCallBanner { get; }
 
     /// <summary>Gets the rows of the sections in the order chosen by the admin (issue #72).</summary>
     public DashboardSectionLayoutViewModel SectionLayout { get; }

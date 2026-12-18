@@ -8,6 +8,7 @@ using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Theming;
 using Erinnerfant.Services.Threading;
@@ -30,6 +31,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     private readonly IContactFavoritesService _favorites;
     private readonly IFeatureFlagService _features;
     private readonly IPhoneCallLauncher _phone;
+    private readonly IInCallNavigator _inCallNavigator;
     private readonly INavigationService _navigation;
     private readonly WidgetActionMenuViewModel _menus;
     private readonly IDashboardWidgetSettingsService _widgets;
@@ -51,13 +53,15 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         TimeProvider time,
         ISettingsService settings,
         IUiDispatcher dispatcher,
-        ILogger<DashboardContactsViewModel> logger)
+        ILogger<DashboardContactsViewModel> logger,
+        IInCallNavigator? inCallNavigator = null)
         : base(logger, settings, dispatcher, ResponsiveGridColumns.Contacts)
     {
         _contacts = contacts;
         _contactCache = contactCache;
         _favorites = favorites;
         _features = features;
+        _inCallNavigator = inCallNavigator ?? new UnsupportedInCallNavigator();
         _phone = phone;
         _navigation = navigation;
         _menus = menus;
@@ -180,7 +184,9 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
             ? ContactAvatarViewModel.CreatePhoneTile(AppResources.DashboardPhoneTileLabel, OpenPhoneAsync, _menus)
             : null;
 
-    private Task OpenPhoneAsync() => RunSafeAsync(() => _navigation.GoToAsync(Routes.PhoneTab));
+    private Task OpenPhoneAsync() => RunSafeAsync(() => _inCallNavigator.TryOpenRunningCall()
+        ? Task.CompletedTask
+        : _navigation.GoToAsync(Routes.PhoneTab));
 
     private Task CallContactAsync(Guid id) => RunSafeAsync(async () =>
     {

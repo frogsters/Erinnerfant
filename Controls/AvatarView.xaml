@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             x:Class="Erinnerfant.Controls.AvatarView"
+             x:Name="Root">
+
+    <ContentView.Resources>
+        <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
+    </ContentView.Resources>
+
+    <!--
+        Reusable circular contact avatar (docs/DESIGN.md §4, issue #134): shows the contact photo if available,
+        otherwise 1–2 initials on a calm name-derived background, or a person silhouette for unknown callers.
+    -->
+    <Border WidthRequest="{Binding AvatarSize, Source={x:Reference Root}}"
+            HeightRequest="{Binding AvatarSize, Source={x:Reference Root}}"
+            StrokeThickness="1"
+            Stroke="{DynamicResource SurfaceStroke}"
+            BackgroundColor="{Binding FallbackBackgroundColor, Source={x:Reference Root}}"
+            StrokeShape="{Binding CircleShape, Source={x:Reference Root}}"
+            AutomationProperties.IsInAccessibleTree="False">
+        <Grid>
+            <Label Style="{StaticResource IconLabel}"
+                   Text="{x:Static res:Icons.Person}"
+                   FontSize="{Binding IconFontSize, Source={x:Reference Root}}"
+                   TextColor="{DynamicResource OnSurface}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   IsVisible="{Binding ShowSilhouette, Source={x:Reference Root}}" />
+            <Label Text="{Binding Initials, Source={x:Reference Root}}"
+                   FontSize="{Binding InitialsFontSize, Source={x:Reference Root}}"
+                   FontAttributes="Bold"
+                   TextColor="#FFFFFF"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"
+                   IsVisible="{Binding ShowInitials, Source={x:Reference Root}}" />
+            <Image Aspect="AspectFill"
+                   Source="{Binding PhotoUri, Source={x:Reference Root}, Converter={StaticResource AvatarImageSource}}"
+                   IsVisible="{Binding HasPhoto, Source={x:Reference Root}}" />
+        </Grid>
+    </Border>
+</ContentView>

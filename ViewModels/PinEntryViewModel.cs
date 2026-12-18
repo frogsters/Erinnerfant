@@ -243,6 +243,17 @@ public partial class PinEntryViewModel : ViewModelBase
     private Task CancelAsync() => CanCancel ? _navigation.GoBackAsync() : Task.CompletedTask;
 
     /// <summary>
+    /// Opens the return route in place of the PIN page, so the PIN page does not stay on the stack of the page it was
+    /// pushed on (issue #147). An absolute route would only switch the visible page and leave the PIN page underneath,
+    /// which would show up again when the user returns to that page.
+    /// </summary>
+    private async Task OpenReturnRouteAsync()
+    {
+        await _navigation.GoBackAsync();
+        await _navigation.GoToAsync(_returnRoute);
+    }
+
+    /// <summary>
     /// Submits every complete entry one after the other. Only one check runs at a time; digits typed meanwhile
     /// collect in <see cref="_entered"/> and are submitted next if they form a whole PIN.
     /// </summary>
@@ -291,7 +302,7 @@ public partial class PinEntryViewModel : ViewModelBase
             case PinEntryMode.UnlockAdmin:
                 if (ShowVerificationResult(await _adminSession.UnlockAsync(pin)))
                 {
-                    await _navigation.GoToAsync(_returnRoute);
+                    await OpenReturnRouteAsync();
                     return true;
                 }
 
@@ -334,7 +345,7 @@ public partial class PinEntryViewModel : ViewModelBase
         switch (result)
         {
             case PinChangeResult.Saved when _mode == PinEntryMode.CreateAdminPin:
-                await _navigation.GoToAsync(_returnRoute);
+                await OpenReturnRouteAsync();
                 return true;
             case PinChangeResult.Saved:
                 await _navigation.GoBackAsync();

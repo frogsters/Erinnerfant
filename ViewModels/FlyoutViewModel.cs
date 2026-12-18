@@ -6,7 +6,6 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Home;
-using Erinnerfant.Services.Links;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
@@ -14,14 +13,13 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model of the flyout menu: the enabled daily functions for everyone, the admin pages only while
-/// the admin tier is unlocked, and the privacy policy and the caregiver access at the bottom.
+/// the admin tier is unlocked, and the caregiver access at the bottom.
 /// </summary>
 public partial class FlyoutViewModel : ObservableObject
 {
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
-    private readonly IDocumentViewer _documents;
     private readonly IDialogService _dialogs;
     private readonly ILogger<FlyoutViewModel> _logger;
     private readonly IHomeNavigationService _homeNavigation;
@@ -41,14 +39,12 @@ public partial class FlyoutViewModel : ObservableObject
         IFeatureFlagService features,
         INavigationService navigation,
         IHomeNavigationService home,
-        IDocumentViewer documents,
         IDialogService dialogs,
         ILogger<FlyoutViewModel> logger)
     {
         _adminSession = adminSession;
         _features = features;
         _navigation = navigation;
-        _documents = documents;
         _dialogs = dialogs;
         _logger = logger;
         _homeNavigation = home;
@@ -121,20 +117,6 @@ public partial class FlyoutViewModel : ObservableObject
         catch (Exception ex)
         {
             _logger.LogError(ex, "Switching the caregiver mode failed");
-        }
-    }
-
-    /// <summary>Shows the public privacy policy on the in-app document page, so a pinned kiosk mode stays closed (issue #145).</summary>
-    [RelayCommand]
-    private async Task OpenPrivacyPolicyAsync()
-    {
-        try
-        {
-            await _documents.ShowAsync(AppLinks.PrivacyPolicy, AppResources.NavPrivacyPolicy);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Showing the privacy policy failed");
         }
     }
 

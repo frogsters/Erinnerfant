@@ -21,7 +21,7 @@ public partial class FlyoutViewModel : ObservableObject
     private readonly IAdminSessionService _adminSession;
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
-    private readonly IWebLinkLauncher _webLinks;
+    private readonly IDocumentViewer _documents;
     private readonly IDialogService _dialogs;
     private readonly ILogger<FlyoutViewModel> _logger;
     private readonly IReadOnlyList<NavigationItemViewModel> _userItems;
@@ -40,14 +40,14 @@ public partial class FlyoutViewModel : ObservableObject
         IFeatureFlagService features,
         INavigationService navigation,
         IHomeNavigationService home,
-        IWebLinkLauncher webLinks,
+        IDocumentViewer documents,
         IDialogService dialogs,
         ILogger<FlyoutViewModel> logger)
     {
         _adminSession = adminSession;
         _features = features;
         _navigation = navigation;
-        _webLinks = webLinks;
+        _documents = documents;
         _dialogs = dialogs;
         _logger = logger;
 
@@ -120,19 +120,13 @@ public partial class FlyoutViewModel : ObservableObject
         }
     }
 
-    /// <summary>Opens the public privacy policy; if no browser opens it, tells where to find it.</summary>
+    /// <summary>Shows the public privacy policy on the in-app document page, so a pinned kiosk mode stays closed (issue #145).</summary>
     [RelayCommand]
     private async Task OpenPrivacyPolicyAsync()
     {
         try
         {
-            if (!await _webLinks.OpenAsync(AppLinks.PrivacyPolicy))
-            {
-                await _dialogs.AlertAsync(
-                    AppResources.NavPrivacyPolicy,
-                    string.Format(AppResources.Culture, AppResources.PrivacyPolicyOpenFailed, AppLinks.PrivacyPolicy),
-                    AppResources.CommonClose);
-            }
+            await _documents.ShowAsync(AppLinks.PrivacyPolicy, AppResources.NavPrivacyPolicy);
         }
         catch (Exception ex)
         {

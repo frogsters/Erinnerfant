@@ -45,7 +45,7 @@ public sealed class CallLogService : ICallLogService
     private readonly IContactCallTracker _contactCalls;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CallLogService> _logger;
-    private readonly IMissedCallNoticeService? _missedCalls;
+    private readonly IMissedCallNoticeService _missedCalls;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CallLogService"/> class.
@@ -60,7 +60,7 @@ public sealed class CallLogService : ICallLogService
         IContactCallTracker contactCalls,
         TimeProvider timeProvider,
         ILogger<CallLogService> logger,
-        IMissedCallNoticeService? missedCalls = null)
+        IMissedCallNoticeService missedCalls)
     {
         _reader = reader;
         _notifications = notifications;
@@ -346,7 +346,7 @@ public sealed class CallLogService : ICallLogService
             {
                 imported++;
                 existingInRange.Add(record);
-                if (entry.Direction == CallDirection.Missed && _missedCalls is not null
+                if (entry.Direction == CallDirection.Missed
                     && nowUtc - entry.TimestampUtc <= MissedCallBannerWindow)
                 {
                     _missedCalls.RecordMissedCall(entry.TimestampUtc);

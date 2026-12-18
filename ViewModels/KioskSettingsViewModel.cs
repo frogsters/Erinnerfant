@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
+using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Security;
@@ -19,6 +20,8 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
     private readonly ISettingsService _settings;
     private readonly IKioskService _kiosk;
     private readonly IDefaultDialerService _defaultDialer;
+    private readonly ICallLogSource? _callLogSource;
+    private readonly ICallLogService? _callLog;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="KioskSettingsViewModel"/> class.
@@ -28,12 +31,16 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
         IKioskService kiosk,
         IDefaultDialerService defaultDialer,
         IAdminSessionService adminSession,
-        ILogger<KioskSettingsViewModel> logger)
+        ILogger<KioskSettingsViewModel> logger,
+        ICallLogSource? callLogSource = null,
+        ICallLogService? callLog = null)
         : base(adminSession, logger)
     {
         _settings = settings;
         _kiosk = kiosk;
         _defaultDialer = defaultDialer;
+        _callLogSource = callLogSource;
+        _callLog = callLog;
         var current = settings.Current;
 
         StartGroup = new(
@@ -81,6 +88,39 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
 
     /// <summary>Gets a value indicating whether the device lets apps become the default phone app.</summary>
     public bool IsDialerRoleSupported => _defaultDialer.IsSupported;
+
+    /// <summary>Gets a value indicating whether Erinnerfant currently holds <c>ROLE_DIALER</c>.</summary>
+    public bool IsDefaultDialer => _defaultDialer.IsDefaultDialer;
+
+    /// <summary>Gets a value indicating whether the phone-app role is mandatory because the app is set to pin on start (issue #132).</summary>
+    public bool IsDialerRequired => _settings.Current.StartInKioskMode;
+
+    /// <summary>Gets a value indicating whether the mandatory phone-app role is still missing.</summary>
+    public bool NeedsRequiredDialer => IsDialerRoleSupported && IsDialerRequired && !IsDefaultDialer;
+
+    /// <summary>Gets a value indicating whether the "Erinnerfant als Telefon-App verwenden" switch can be toggled.</summary>
+    public bool CanTogglePhoneAppSwitch => !IsDialerRequired || !IsDefaultDialer;
+
+    /// <summary>Gets or sets the switch for using Erinnerfant as the device phone app (issue #132).</summary>
+    public bool UseAsPhoneApp
+    {
+        get => _defaultDialer.IsDefaultDialer;
+        set
+        {
+            if (value == _defaultDialer.IsDefaultDialer)
+            {
+                return;
+            }
+
+            if (!value && IsDialerRequired)
+            {
+                OnPropertyChanged(nameof(UseAsPhoneApp));
+                return;
+            }
+
+            _ = ChangeDefaultDialerCommand.ExecuteAsync(null);
+        }
+    }
 
     /// <summary>Gets whether Erinnerfant is the default phone app, as a sentence.</summary>
     public string DialerStatusText =>
@@ -136,7 +176,18 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
         }
         else
         {
-            await _defaultDialer.RequestDefaultDialerAsync();
+            if (await _defaultDialer.RequestDefaultDialerAsync())
+            {
+                if (_callLogSource is { IsSupported: true, IsPermissionGranted: false })
+                {
+                    await _callLogSource.RequestPermissionAsync();
+                }
+
+                if (_callLog is not null)
+                {
+                    await _callLog.SyncCallHistoryAsync();
+                }
+            }
         }
 
         NotifyStateChanged();
@@ -183,6 +234,11 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
         OnPropertyChanged(nameof(ToggleButtonText));
         OnPropertyChanged(nameof(CanChooseHome));
         OnPropertyChanged(nameof(HomeStatusText));
+        OnPropertyChanged(nameof(IsDefaultDialer));
+        OnPropertyChanged(nameof(IsDialerRequired));
+        OnPropertyChanged(nameof(NeedsRequiredDialer));
+        OnPropertyChanged(nameof(CanTogglePhoneAppSwitch));
+        OnPropertyChanged(nameof(UseAsPhoneApp));
         OnPropertyChanged(nameof(DialerStatusText));
         OnPropertyChanged(nameof(DialerButtonText));
     }

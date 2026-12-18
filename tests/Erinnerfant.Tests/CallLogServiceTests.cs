@@ -23,7 +23,8 @@ public sealed class CallLogServiceTests : IAsyncLifetime
         _service = new CallLogService(
             _reader, _notifications, _db.Calls, _db.Database, _db.People, _features,
             new ContactCallTracker(_db.Contacts, _db.Calls, _reader, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance),
-            _time, NullLogger<CallLogService>.Instance);
+            _time, NullLogger<CallLogService>.Instance,
+            new MissedCallNoticeService(new FakeMissedCallNoticeStore(), new Services.Apps.UnsupportedActiveNotificationSource(), _time, NullLogger<MissedCallNoticeService>.Instance));
     }
 
     public Task InitializeAsync() => _features.InitializeAsync();

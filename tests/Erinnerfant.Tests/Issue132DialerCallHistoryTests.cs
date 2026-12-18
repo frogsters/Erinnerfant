@@ -2,6 +2,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Features;
+using Erinnerfant.ViewModels;
 using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
@@ -190,6 +191,71 @@ public sealed class Issue132DialerCallHistoryTests : IAsyncLifetime
         Assert.Equal("calllog:200", notified.Call.ExternalCallId);
         var allRecords = await _db.Calls.GetSinceAsync(Now.UtcDateTime.AddDays(-2));
         Assert.Equal(2, allRecords.Count);
+    }
+
+    [Fact]
+    public async Task KioskSettings_PhoneAppIsOptionalNormally_AndMandatoryWhenPinned()
+    {
+        var settings = new FakeSettingsService();
+        var kiosk = new FakeKioskService();
+        var dialer = new FakeDefaultDialerService();
+        var session = new FakeAdminSession();
+        var vm = new KioskSettingsViewModel(settings, kiosk, dialer, session, NullLogger<KioskSettingsViewModel>.Instance, _callLogSource, _service);
+
+        // Normal mode: optional, not required.
+        Assert.False(vm.IsDialerRequired);
+        Assert.False(vm.NeedsRequiredDialer);
+        Assert.True(vm.CanTogglePhoneAppSwitch);
+
+        // Enable pinning ("App beim Öffnen fixieren"): dialer role becomes mandatory.
+        vm.StartGroup.Options.Single(o => (bool)o.Value).SelectCommand.Execute(null);
+        Assert.True(vm.IsDialerRequired);
+        Assert.True(vm.NeedsRequiredDialer);
+
+        // Granting ROLE_DIALER clears NeedsRequiredDialer and locks the switch on while pinned.
+        await vm.ChangeDefaultDialerCommand.ExecuteAsync(null);
+        Assert.True(vm.IsDefaultDialer);
+        Assert.False(vm.NeedsRequiredDialer);
+        Assert.False(vm.CanTogglePhoneAppSwitch);
+        Assert.True(_callLogSource.IsPermissionGranted);
+    }
+
+    [Fact]
+    public async Task Setup_PhoneAppIsOptionalInNormalMode_AndMandatoryWhenPinned()
+    {
+        var settings = new FakeSettingsService();
+        var kiosk = new FakeKioskService();
+        var dialer = new FakeDefaultDialerService();
+        var nav = new FakeNavigation();
+        var vm = new SetupViewModel(
+            _db.People, settings, kiosk, nav, _time, NullLogger<SetupViewModel>.Instance,
+            defaultDialer: dialer, callLogSource: _callLogSource, callLog: _service);
+
+        // Normal mode: optional, off by default.
+        vm.HomeScreenCards.Single(c => c.Mode == HomeScreenMode.None).SelectCommand.Execute(null);
+        Assert.False(vm.IsDialerRequired);
+        Assert.False(vm.UseAsPhoneApp);
+        Assert.True(vm.CanToggleUseAsPhoneApp);
+        Assert.False(vm.NeedsDialerRole);
+
+        // Caregiver can opt in voluntarily in normal mode.
+        vm.UseAsPhoneApp = true;
+        Assert.True(vm.NeedsDialerRole);
+
+        // Switching to pinned mode ("App fixieren"): mandatory and locked on.
+        vm.UseAsPhoneApp = false;
+        vm.HomeScreenCards.Single(c => c.Mode == HomeScreenMode.Kiosk).SelectCommand.Execute(null);
+        Assert.True(vm.IsDialerRequired);
+        Assert.True(vm.UseAsPhoneApp);
+        Assert.False(vm.CanToggleUseAsPhoneApp);
+        Assert.True(vm.NeedsDialerRole);
+
+        // Requesting ROLE_DIALER inside setup grants role + requests READ_CALL_LOG.
+        await vm.RequestDefaultDialerCommand.ExecuteAsync(null);
+        Assert.True(vm.IsDefaultDialer);
+        Assert.False(vm.NeedsDialerRole);
+        Assert.True(vm.ShowsDialerReady);
+        Assert.True(_callLogSource.IsPermissionGranted);
     }
 
     private static CallLogEntry Entry(string id, string number, string name, CallDirection direction, int durationSeconds, double hoursAgo) =>

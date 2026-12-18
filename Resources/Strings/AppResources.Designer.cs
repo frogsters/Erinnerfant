@@ -17852,6 +17852,96 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
 
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant als Telefon-App verwenden.
+        /// </summary>
+        public static string KioskPhoneUseSwitchTitle {
+            get {
+                return ResourceManager.GetString("KioskPhoneUseSwitchTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beim Fixieren der App nötig, damit Anrufe in Erinnerfant bleiben..
+        /// </summary>
+        public static string KioskPhoneRequiredNotice {
+            get {
+                return ResourceManager.GetString("KioskPhoneRequiredNotice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant als Telefon-App verwenden.
+        /// </summary>
+        public static string SetupPhoneAppTitle {
+            get {
+                return ResourceManager.GetString("SetupPhoneAppTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Als Standard-Telefon-App zeigt Erinnerfant Anrufe direkt in der einfachen Telefonansicht ....
+        /// </summary>
+        public static string SetupPhoneAppHint {
+            get {
+                return ResourceManager.GetString("SetupPhoneAppHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beim Fixieren der App nötig, damit Anrufe in Erinnerfant bleiben..
+        /// </summary>
+        public static string SetupPhoneAppRequiredNotice {
+            get {
+                return ResourceManager.GetString("SetupPhoneAppRequiredNotice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Optional: Zeigt Anrufe direkt in Erinnerfant und übernimmt die Anrufliste..
+        /// </summary>
+        public static string SetupPhoneAppOptionalNotice {
+            get {
+                return ResourceManager.GetString("SetupPhoneAppOptionalNotice", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Als Telefon-App festlegen.
+        /// </summary>
+        public static string SetupPhoneAppSetButton {
+            get {
+                return ResourceManager.GetString("SetupPhoneAppSetButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant ist als Telefon-App eingerichtet..
+        /// </summary>
+        public static string SetupPhoneAppReadyStatus {
+            get {
+                return ResourceManager.GetString("SetupPhoneAppReadyStatus", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon-App noch nicht festgelegt.
+        /// </summary>
+        public static string SetupPermissionsDialerMissingTitle {
+            get {
+                return ResourceManager.GetString("SetupPermissionsDialerMissingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Lege Erinnerfant als Standard-Telefon-App fest ....
+        /// </summary>
+        public static string SetupPermissionsDialerMissingHint {
+            get {
+                return ResourceManager.GetString("SetupPermissionsDialerMissingHint", resourceCulture);
+            }
+        }
+
         public static string InfoHintDescriptionFormat {
             get {
                 return ResourceManager.GetString("InfoHintDescriptionFormat", resourceCulture);

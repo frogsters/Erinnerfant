@@ -92,7 +92,22 @@
                 </Grid>
                 <Border Style="{StaticResource CardBorder}">
                     <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
-                        <Label Text="{Binding DialerStatusText}" />
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="{DynamicResource SpacingSM}"
+                              MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                            <Label VerticalOptions="Center"
+                                   Text="{x:Static strings:AppResources.KioskPhoneUseSwitchTitle}" />
+                            <Switch Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    IsToggled="{Binding UseAsPhoneApp, Mode=TwoWay}"
+                                    IsEnabled="{Binding CanTogglePhoneAppSwitch}"
+                                    SemanticProperties.Description="{x:Static strings:AppResources.KioskPhoneUseSwitchTitle}" />
+                        </Grid>
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{Binding DialerStatusText}" />
+                        <Label Style="{StaticResource ErrorLabel}"
+                               Text="{x:Static strings:AppResources.KioskPhoneRequiredNotice}"
+                               IsVisible="{Binding NeedsRequiredDialer}" />
                         <Button Style="{StaticResource SecondaryButton}"
                                 Text="{Binding DialerButtonText}"
                                 Command="{Binding ChangeDefaultDialerCommand}" />

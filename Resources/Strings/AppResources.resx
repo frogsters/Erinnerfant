@@ -5103,7 +5103,13 @@
     <value>Standard-Telefon-App</value>
   </data>
   <data name="KioskPhoneHint" xml:space="preserve">
-    <value>Als Standard-Telefon-App zeigt Erinnerfant eingehende und laufende Anrufe mit einer eigenen großen Anruf-Oberfläche, auch wenn die App fixiert ist. Zurückstellen geht jederzeit hier oder in den Android-Einstellungen unter Standard-Apps.</value>
+    <value>Als Standard-Telefon-App zeigt Erinnerfant eingehende und laufende Anrufe mit einer eigenen großen Anruf-Oberfläche, auch wenn die App fixiert ist, und übernimmt die Anrufliste ins Tagebuch. Zurückstellen geht jederzeit hier oder in den Android-Einstellungen unter Standard-Apps.</value>
+  </data>
+  <data name="KioskPhoneUseSwitchTitle" xml:space="preserve">
+    <value>Erinnerfant als Telefon-App verwenden</value>
+  </data>
+  <data name="KioskPhoneRequiredNotice" xml:space="preserve">
+    <value>Beim Fixieren der App nötig, damit Anrufe in Erinnerfant bleiben.</value>
   </data>
   <data name="KioskPhoneIsDefault" xml:space="preserve">
     <value>Erinnerfant ist die Standard-Telefon-App.</value>
@@ -5989,6 +5995,30 @@
   </data>
   <data name="SetupPinAlreadySetKeep" xml:space="preserve">
     <value>PIN ist eingerichtet. Du musst nichts eingeben: Mit „Weiter“ behältst du deinen bisherigen Betreuer-PIN.</value>
+  </data>
+  <data name="SetupPhoneAppTitle" xml:space="preserve">
+    <value>Erinnerfant als Telefon-App verwenden</value>
+  </data>
+  <data name="SetupPhoneAppHint" xml:space="preserve">
+    <value>Als Standard-Telefon-App zeigt Erinnerfant Anrufe direkt in der einfachen Telefonansicht und übernimmt deine vollständige Anrufliste ins Tagebuch. Wenn die App fixiert ist, wird das gebraucht, damit Anrufe in Erinnerfant bleiben.</value>
+  </data>
+  <data name="SetupPhoneAppRequiredNotice" xml:space="preserve">
+    <value>Beim Fixieren der App nötig, damit Anrufe in Erinnerfant bleiben.</value>
+  </data>
+  <data name="SetupPhoneAppOptionalNotice" xml:space="preserve">
+    <value>Optional: Zeigt Anrufe direkt in Erinnerfant und übernimmt die Anrufliste.</value>
+  </data>
+  <data name="SetupPhoneAppSetButton" xml:space="preserve">
+    <value>Als Telefon-App festlegen</value>
+  </data>
+  <data name="SetupPhoneAppReadyStatus" xml:space="preserve">
+    <value>Erinnerfant ist als Telefon-App eingerichtet.</value>
+  </data>
+  <data name="SetupPermissionsDialerMissingTitle" xml:space="preserve">
+    <value>Telefon-App noch nicht festgelegt</value>
+  </data>
+  <data name="SetupPermissionsDialerMissingHint" xml:space="preserve">
+    <value>Lege Erinnerfant als Standard-Telefon-App fest, damit Anrufe direkt hier laufen und die Anrufliste übernommen wird.</value>
   </data>
   <data name="InfoHintDescriptionFormat" xml:space="preserve">
     <value>Erklärung: {0}</value>

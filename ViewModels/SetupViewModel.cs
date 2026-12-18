@@ -7,8 +7,10 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
+using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Links;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
@@ -67,6 +69,9 @@ public partial class SetupViewModel : ViewModelBase
     private readonly ISecurityService? _security;
     private readonly IEmailLauncher? _email;
     private readonly ISetupReonboardingStore? _reonboarding;
+    private readonly IDefaultDialerService? _defaultDialer;
+    private readonly ICallLogSource? _callLogSource;
+    private readonly ICallLogService? _callLog;
 
     private CapabilityProfile? _prefilledProfile;
     private bool _hasLoaded;
@@ -74,6 +79,7 @@ public partial class SetupViewModel : ViewModelBase
     private bool _isLoading;
     private bool _isBirthDateChosen;
     private bool _hasUserChosenHomeScreenMode;
+    private bool _useAsPhoneApp;
     private CapabilityProfile _profile;
     private HomeScreenMode _homeScreenMode;
     private AppSettings _previewSettings;
@@ -161,7 +167,10 @@ public partial class SetupViewModel : ViewModelBase
         IEmergencySettingsStore? emergencyStore = null,
         ISecurityService? security = null,
         IEmailLauncher? email = null,
-        ISetupReonboardingStore? reonboarding = null)
+        ISetupReonboardingStore? reonboarding = null,
+        IDefaultDialerService? defaultDialer = null,
+        ICallLogSource? callLogSource = null,
+        ICallLogService? callLog = null)
         : base(logger)
     {
         _people = people;
@@ -175,6 +184,10 @@ public partial class SetupViewModel : ViewModelBase
         _security = security;
         _email = email;
         _reonboarding = reonboarding;
+        _defaultDialer = defaultDialer;
+        _callLogSource = callLogSource;
+        _callLog = callLog;
+        _useAsPhoneApp = defaultDialer?.IsDefaultDialer == true;
 
         BirthDate = PlayerAge.SuggestedBirthDate(null, Today).ToDateTime(TimeOnly.MinValue);
         _isBirthDateChosen = false;
@@ -583,6 +596,51 @@ public partial class SetupViewModel : ViewModelBase
         }
     }
 
+    /// <summary>Gets a value indicating whether the device offers the default phone app role (issue #132).</summary>
+    public bool IsDialerRoleSupported => _defaultDialer?.IsSupported == true;
+
+    /// <summary>Gets a value indicating whether Erinnerfant currently holds <c>ROLE_DIALER</c>.</summary>
+    public bool IsDefaultDialer => _defaultDialer?.IsDefaultDialer == true;
+
+    /// <summary>Gets a value indicating whether the selected home screen mode pins the app and thus requires <c>ROLE_DIALER</c>.</summary>
+    public bool IsDialerRequired => SetupPresets.UsesKiosk(_homeScreenMode);
+
+    /// <summary>Gets a value indicating whether the phone-app switch can be turned off.</summary>
+    public bool CanToggleUseAsPhoneApp => !IsDialerRequired;
+
+    /// <summary>Gets or sets whether Erinnerfant should be used as the phone app (optional normally, mandatory when pinned).</summary>
+    public bool UseAsPhoneApp
+    {
+        get => IsDialerRequired || _useAsPhoneApp;
+        set
+        {
+            if (IsDialerRequired || _useAsPhoneApp == value)
+            {
+                return;
+            }
+
+            _useAsPhoneApp = value;
+            NotifyDialerStateChanged();
+        }
+    }
+
+    /// <summary>Gets a value indicating whether the phone-app role should be requested because it is wanted or required and still missing.</summary>
+    public bool NeedsDialerRole => IsDialerRoleSupported && UseAsPhoneApp && !IsDefaultDialer;
+
+    /// <summary>Gets a value indicating whether the ready status of the phone-app role is shown.</summary>
+    public bool ShowsDialerReady => IsDialerRoleSupported && UseAsPhoneApp && IsDefaultDialer;
+
+    /// <summary>Gets the short one-line subtext of the phone-app card in step 4.</summary>
+    public string SetupPhoneAppNotice => IsDialerRequired ? AppResources.SetupPhoneAppRequiredNotice : AppResources.SetupPhoneAppOptionalNotice;
+
+    /// <summary>Requests <c>ROLE_DIALER</c> right inside setup, then requests <c>READ_CALL_LOG</c> and syncs call history if granted.</summary>
+    [RelayCommand]
+    private Task RequestDefaultDialerAsync() => RunSafeAsync(async () =>
+    {
+        await EnsureDialerRoleIfRequestedAsync();
+        NotifyDialerStateChanged();
+    });
+
     /// <summary>Saves setup and jumps directly to the central Android permissions overview.</summary>
     [RelayCommand]
     private Task OpenPermissionsAsync() => RunSafeAsync(() => FinishAsync(openPermissions: true));
@@ -626,6 +684,41 @@ public partial class SetupViewModel : ViewModelBase
         RefreshHomeScreenCards();
     }
 
+    private void NotifyDialerStateChanged()
+    {
+        OnPropertyChanged(nameof(IsDefaultDialer));
+        OnPropertyChanged(nameof(IsDialerRequired));
+        OnPropertyChanged(nameof(CanToggleUseAsPhoneApp));
+        OnPropertyChanged(nameof(UseAsPhoneApp));
+        OnPropertyChanged(nameof(NeedsDialerRole));
+        OnPropertyChanged(nameof(ShowsDialerReady));
+        OnPropertyChanged(nameof(SetupPhoneAppNotice));
+    }
+
+    private async Task EnsureDialerRoleIfRequestedAsync()
+    {
+        if (_defaultDialer is null || !_defaultDialer.IsSupported)
+        {
+            return;
+        }
+
+        if (!_defaultDialer.IsDefaultDialer && !await _defaultDialer.RequestDefaultDialerAsync())
+        {
+            return;
+        }
+
+        _useAsPhoneApp = true;
+        if (_callLogSource is { IsSupported: true, IsPermissionGranted: false })
+        {
+            await _callLogSource.RequestPermissionAsync();
+        }
+
+        if (_callLog is not null)
+        {
+            await _callLog.SyncCallHistoryAsync();
+        }
+    }
+
     private void RefreshHomeScreenCards()
     {
         var suggested = _capabilityMapper.SuggestHomeScreenMode(_profile);
@@ -634,6 +727,8 @@ public partial class SetupViewModel : ViewModelBase
             card.IsSelected = card.Mode == _homeScreenMode;
             card.IsSuggested = card.Mode == suggested && suggested != HomeScreenMode.None;
         }
+
+        NotifyDialerStateChanged();
     }
 
     private bool ValidatePersonalStep()
@@ -740,6 +835,11 @@ public partial class SetupViewModel : ViewModelBase
         {
             await _navigation.PushAsync(Routes.PermissionsSettings);
             return;
+        }
+
+        if (NeedsDialerRole)
+        {
+            await EnsureDialerRoleIfRequestedAsync();
         }
 
         await _navigation.GoToAsync(Routes.Main);

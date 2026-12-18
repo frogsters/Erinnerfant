@@ -26,11 +26,11 @@ public sealed class CallTrackerTests : IAsyncLifetime
     {
         _features = new FeatureFlagService(_db.Features, new LocalPackageEntitlementProvider(), NullLogger<FeatureFlagService>.Instance);
         var history = new CallHistory(_store, _access);
+        _missedCalls = new MissedCallNoticeService(_missedCallStore, new UnsupportedActiveNotificationSource(), _time, NullLogger<MissedCallNoticeService>.Instance);
         var callLog = new CallLogService(
             history, _notifications, _db.Calls, _db.Database, _db.People, _features,
             new ContactCallTracker(_db.Contacts, _db.Calls, history, new FakeSettingsService(), _time, NullLogger<ContactCallTracker>.Instance),
-            _time, NullLogger<CallLogService>.Instance);
-        _missedCalls = new MissedCallNoticeService(_missedCallStore, new UnsupportedActiveNotificationSource(), _time, NullLogger<MissedCallNoticeService>.Instance);
+            _time, NullLogger<CallLogService>.Instance, _missedCalls);
         _tracker = new CallTracker(_store, callLog, _db.Contacts, _features, _missedCalls, _time, NullLogger<CallTracker>.Instance);
     }
 

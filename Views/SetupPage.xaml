@@ -377,6 +377,39 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
+                <Border Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding IsDialerRoleSupported}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                            <Label Style="{StaticResource SubheadlineLabel}"
+                                   VerticalOptions="Center"
+                                   Text="{x:Static strings:AppResources.SetupPhoneAppTitle}" />
+                            <controls:InfoHintView Grid.Column="1"
+                                                   Title="{x:Static strings:AppResources.SetupPhoneAppTitle}"
+                                                   Text="{x:Static strings:AppResources.SetupPhoneAppHint}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto"
+                              ColumnSpacing="{DynamicResource SpacingSM}"
+                              MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                            <Label VerticalOptions="Center"
+                                   Style="{StaticResource SecondaryLabel}"
+                                   Text="{Binding SetupPhoneAppNotice}" />
+                            <Switch Grid.Column="1"
+                                    VerticalOptions="Center"
+                                    IsToggled="{Binding UseAsPhoneApp, Mode=TwoWay}"
+                                    IsEnabled="{Binding CanToggleUseAsPhoneApp}"
+                                    SemanticProperties.Description="{x:Static strings:AppResources.SetupPhoneAppTitle}" />
+                        </Grid>
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.SetupPhoneAppReadyStatus}"
+                               IsVisible="{Binding ShowsDialerReady}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.SetupPhoneAppSetButton}"
+                                Command="{Binding RequestDefaultDialerCommand}"
+                                IsVisible="{Binding NeedsDialerRole}" />
+                    </VerticalStackLayout>
+                </Border>
+
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.KioskUnsupported}"
                        IsVisible="{Binding IsKioskUnsupported}" />
@@ -479,6 +512,19 @@
             <VerticalStackLayout x:Name="PermissionsStepPanel"
                                  Spacing="{DynamicResource SpacingM}"
                                  IsVisible="{Binding IsPermissionsStep}">
+                <Border Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding NeedsDialerRole}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{x:Static strings:AppResources.SetupPermissionsDialerMissingTitle}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.SetupPermissionsDialerMissingHint}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.SetupPhoneAppSetButton}"
+                                Command="{Binding RequestDefaultDialerCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
                 <Border Style="{StaticResource CardBorder}">
                     <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">

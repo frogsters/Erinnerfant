@@ -18,6 +18,9 @@ public partial class DiaryCallAccessViewModel : ViewModelBase
     private readonly ICallNotificationService _notifications;
     private readonly INavigationService _navigation;
 
+    /// <summary>Gets the recommendation to make Erinnerfant the default phone app (issue #155).</summary>
+    public DefaultDialerHintViewModel DialerHint { get; }
+
     [ObservableProperty]
     private bool needsPermission;
 
@@ -39,9 +42,11 @@ public partial class DiaryCallAccessViewModel : ViewModelBase
         ICallDetectionAccess access,
         ICallNotificationService notifications,
         INavigationService navigation,
-        ILogger<DiaryCallAccessViewModel> logger)
+        ILogger<DiaryCallAccessViewModel> logger,
+        DefaultDialerHintViewModel dialerHint)
         : base(logger)
     {
+        DialerHint = dialerHint;
         _callLog = callLog;
         _access = access;
         _notifications = notifications;
@@ -61,6 +66,7 @@ public partial class DiaryCallAccessViewModel : ViewModelBase
         NeedsPermission = _callLog.IsCallLogSupported && !hasAccess;
         NeedsNotificationPermission = hasAccess && !_notifications.CanNotify;
         NeedsCallScreening = hasAccess && !_access.IsCallScreeningRoleHeld;
+        DialerHint.Refresh();
     }
 
     /// <summary>

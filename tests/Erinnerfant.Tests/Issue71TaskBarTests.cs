@@ -230,7 +230,7 @@ public class Issue71TaskBarTests
         var cards = new FakeTaskCards { Open = 2 };
         var summary = CreateBar(cards, out var navigation);
         var feed = new CardFeedViewModel(cards, new FakeCardAlertCoordinator(), new FakePhoneCallLauncher(), navigation, new FakeDialogService(), new InlineUiDispatcher(), new FixedTimeProvider(Now), NullLogger<CardFeedViewModel>.Instance);
-        var tasks = new TasksViewModel(summary, feed);
+        var tasks = new TasksViewModel(summary, feed, TestDialerHint.Create());
 
         tasks.Activate();
         await tasks.LoadAsync();

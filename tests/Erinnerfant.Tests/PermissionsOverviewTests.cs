@@ -220,7 +220,7 @@ public sealed class PermissionsOverviewTests
         var platform = new FakePermissionPlatform();
         platform.States[AppPermissionId.SendSms] = AppPermissionGrantState.Denied;
         var session = new FakeAdminSession { IsAdminUnlocked = false };
-        var vm = new PermissionsSettingsViewModel(session, CreateService(platform), NullLogger<PermissionsSettingsViewModel>.Instance);
+        var vm = new PermissionsSettingsViewModel(session, CreateService(platform), NullLogger<PermissionsSettingsViewModel>.Instance, TestDialerHint.Create());
         await vm.RefreshCommand.ExecuteAsync(null);
 
         await vm.RunActionCommand.ExecuteAsync(vm.Groups[0].Rows.Single(r => r.Id == AppPermissionId.SendSms));
@@ -271,7 +271,7 @@ public sealed class PermissionsOverviewTests
         var callLog = (await service.GetStatusesAsync()).Single(s => s.Id == AppPermissionId.CallLog);
         Assert.True(callLog.NeedsDefaultDialerFirst);
 
-        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance);
+        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance, TestDialerHint.Create());
         await vm.RefreshCommand.ExecuteAsync(null);
         var row = vm.Groups.SelectMany(g => g.Rows).Single(r => r.Id == AppPermissionId.CallLog);
         Assert.Equal("Erst Erinnerfant als Telefon-App festlegen", row.FeatureHint);
@@ -290,7 +290,7 @@ public sealed class PermissionsOverviewTests
         var callLog = (await service.GetStatusesAsync()).Single(s => s.Id == AppPermissionId.CallLog);
         Assert.False(callLog.NeedsDefaultDialerFirst);
 
-        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance);
+        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance, TestDialerHint.Create());
         await vm.RefreshCommand.ExecuteAsync(null);
         var row = vm.Groups.SelectMany(g => g.Rows).Single(r => r.Id == AppPermissionId.CallLog);
         Assert.NotEqual(AppResources.PermissionCallLogNeedsDialerHint, row.FeatureHint);
@@ -303,7 +303,7 @@ public sealed class PermissionsOverviewTests
         var platform = new FakePermissionPlatform();
         platform.States[AppPermissionId.CallLog] = AppPermissionGrantState.Granted;
         var service = CreateService(platform, dialer: new FakeDefaultDialerService { IsDefaultDialer = false });
-        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance);
+        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance, TestDialerHint.Create());
         await vm.RefreshCommand.ExecuteAsync(null);
 
         var row = vm.Groups.SelectMany(g => g.Rows).Single(r => r.Id == AppPermissionId.CallLog);
@@ -359,7 +359,7 @@ public sealed class PermissionsOverviewTests
         IPermissionPlatform platform,
         FakeFeatureFlagService? features = null,
         FakeAppSettingsLauncher? launcher = null) =>
-        new(new FakeAdminSession(), CreateService(platform, features, launcher), NullLogger<PermissionsSettingsViewModel>.Instance);
+        new(new FakeAdminSession(), CreateService(platform, features, launcher), NullLogger<PermissionsSettingsViewModel>.Instance, TestDialerHint.Create());
 
     private sealed class FakePermissionPlatform : IPermissionPlatform
     {

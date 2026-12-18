@@ -9,11 +9,18 @@ public sealed class TasksViewModel
     /// <summary>
     /// Initializes a new instance of the <see cref="TasksViewModel"/> class.
     /// </summary>
-    public TasksViewModel(DashboardTaskBarViewModel summary, CardFeedViewModel feed)
+    public TasksViewModel(DashboardTaskBarViewModel summary, CardFeedViewModel feed, DefaultDialerHintViewModel dialerHint)
     {
         Summary = summary;
         Feed = feed;
+        DialerHint = dialerHint;
     }
+
+    /// <summary>
+    /// Gets the recommendation to make Erinnerfant the default phone app, so the callback tasks see the whole call log
+    /// (issue #155).
+    /// </summary>
+    public DefaultDialerHintViewModel DialerHint { get; }
 
     /// <summary>Gets the number of open tasks and the progress of today.</summary>
     public DashboardTaskBarViewModel Summary { get; }
@@ -26,6 +33,7 @@ public sealed class TasksViewModel
     {
         Summary.Activate();
         Feed.Activate();
+        DialerHint.Refresh();
     }
 
     /// <summary>Stops following card changes when the page is left.</summary>

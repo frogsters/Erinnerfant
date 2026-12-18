@@ -122,11 +122,16 @@ public partial class PermissionsSettingsViewModel : AdminViewModelBase
     public PermissionsSettingsViewModel(
         IAdminSessionService adminSession,
         IPermissionsOverviewService overview,
-        ILogger<PermissionsSettingsViewModel> logger)
+        ILogger<PermissionsSettingsViewModel> logger,
+        DefaultDialerHintViewModel dialerHint)
         : base(adminSession, logger)
     {
         _overview = overview;
+        DialerHint = dialerHint;
     }
+
+    /// <summary>Gets the recommendation to make Erinnerfant the default phone app (issue #155).</summary>
+    public DefaultDialerHintViewModel DialerHint { get; }
 
     /// <summary>Gets the groups of permissions in display order.</summary>
     public ObservableCollection<PermissionGroupViewModel> Groups { get; } = new();
@@ -141,6 +146,7 @@ public partial class PermissionsSettingsViewModel : AdminViewModelBase
     [RelayCommand]
     private Task RefreshAsync() => RunSafeAsync(async () =>
     {
+        DialerHint.Refresh();
         var statuses = await _overview.GetStatusesAsync();
         Groups.Clear();
         AddGroup(AppResources.PermissionsRuntimeGroup, statuses, AppPermissionCategory.Runtime);

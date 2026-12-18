@@ -32,6 +32,8 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
+            <controls:DefaultDialerHintView Hint="{Binding DialerHint}" />
+
             <Label Style="{StaticResource SubheadlineLabel}"
                    FontAttributes="Bold"
                    Text="{Binding SummaryText}"

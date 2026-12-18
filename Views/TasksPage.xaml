@@ -17,6 +17,7 @@
         <ScrollView Style="{StaticResource PageScrollView}"
                     Scrolled="OnScrolled">
             <VerticalStackLayout Style="{StaticResource PageLayout}">
+                <controls:DefaultDialerHintView Hint="{Binding DialerHint}" />
                 <VerticalStackLayout x:Name="TasksSummary"
                                      Style="{StaticResource TextGroupLayout}"
                                      SemanticProperties.Description="{Binding Summary.AccessibleText}">

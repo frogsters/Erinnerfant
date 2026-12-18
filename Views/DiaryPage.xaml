@@ -94,6 +94,7 @@
                     <!-- Filter "Telefonate": call detection setup and manual entry, formerly on the separate calls page -->
                     <VerticalStackLayout Style="{StaticResource ListLayout}"
                                          IsVisible="{Binding Timeline.IsCallsFilter}">
+                        <controls:DefaultDialerHintView Hint="{Binding CallAccess.DialerHint}" />
                         <Label Style="{StaticResource SecondaryLabel}"
                                Text="{x:Static strings:AppResources.CallLogManualOnlyHint}"
                                IsVisible="{Binding CallAccess.IsManualOnly}" />

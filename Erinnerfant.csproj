@@ -16,8 +16,8 @@
 
     <ApplicationTitle>Erinnerfant</ApplicationTitle>
     <ApplicationId>at.erinnerfant.app</ApplicationId>
-    <ApplicationDisplayVersion>1.27.21</ApplicationDisplayVersion>
-    <ApplicationVersion>62</ApplicationVersion>
+    <ApplicationDisplayVersion>1.27.22</ApplicationDisplayVersion>
+    <ApplicationVersion>63</ApplicationVersion>
 
     <!-- Explicit consistent versioning for all TFMs -->
     <Version>1.27.16</Version>

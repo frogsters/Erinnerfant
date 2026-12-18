@@ -102,7 +102,7 @@ public sealed class Issue94AgeComparisonTests
         var item = Assert.Single(viewModel.AgeGroups);
         Assert.Equal("70 bis 79 Jahre", item.Title);
         Assert.Equal(3, item.Lines.Count);
-        Assert.StartsWith("Score: Ø 60 · erwartet (Schätzung) 55–80", item.Lines[0], StringComparison.Ordinal);
+        Assert.StartsWith("Punkte: Ø 60 · erwartet (Schätzung) 55–80", item.Lines[0], StringComparison.Ordinal);
         Assert.Contains("im Vergleichsbereich", item.Lines[0], StringComparison.Ordinal);
         Assert.StartsWith("Genauigkeit: Ø 85 %", item.Lines[1], StringComparison.Ordinal);
         Assert.StartsWith("Zeit", item.Lines[2], StringComparison.Ordinal);

@@ -195,7 +195,7 @@
     <value>Einrichtungsassistent</value>
   </data>
   <data name="SettingsTileSetupHint" xml:space="preserve">
-    <value>Name, Darstellungspaket, Startbildschirm und Kioskmodus</value>
+    <value>Name, Fähigkeiten, Startbildschirm und App fixieren</value>
   </data>
   <data name="SettingsTileSecurity" xml:space="preserve">
     <value>PIN &amp; Personen</value>
@@ -579,7 +579,7 @@
     <value>Person hinzufügen</value>
   </data>
   <data name="RoleAdmin" xml:space="preserve">
-    <value>Betreuer (Admin)</value>
+    <value>Betreuer</value>
   </data>
   <data name="RoleUser" xml:space="preserve">
     <value>Nutzer</value>
@@ -1380,7 +1380,7 @@
     <value>Hilfe-Knopf</value>
   </data>
   <data name="EmergencySettingsIntro" xml:space="preserve">
-    <value>Der rote Hilfe-Knopf auf der Startseite sendet nach einer kurzen Wartezeit zum Abbrechen den aktuellen Standort an alle Personen mit der Rolle „Admin“.</value>
+    <value>Der rote Hilfe-Knopf auf der Startseite sendet nach einer kurzen Wartezeit zum Abbrechen den aktuellen Standort an alle Personen mit der Rolle „Betreuer“.</value>
   </data>
   <data name="EmergencyRecipientsTitle" xml:space="preserve">
     <value>Wer benachrichtigt wird</value>
@@ -1389,7 +1389,7 @@
     <value>Benachrichtigt werden: {0}</value>
   </data>
   <data name="EmergencyRecipientsNone" xml:space="preserve">
-    <value>Noch niemand: Lege unter „Sicherheit“ eine Person mit der Rolle „Admin“ an.</value>
+    <value>Noch niemand: Lege unter „Sicherheit“ eine Person mit der Rolle „Betreuer“ an.</value>
   </data>
   <data name="EmergencyPushNotConfigured" xml:space="preserve">
     <value>Hinweis: Für den Versand an die Angehörigen wird der Erinnerfant-Server benötigt, der noch nicht verfügbar ist. Bis dahin werden Hilferufe nur auf diesem Gerät gespeichert.</value>
@@ -2028,22 +2028,22 @@
     <value>Tippen ruft an. Lange drücken für weitere Möglichkeiten.</value>
   </data>
   <data name="SettingsTileKiosk" xml:space="preserve">
-    <value>Kioskmodus</value>
+    <value>App fixieren</value>
   </data>
   <data name="SettingsTileKioskHint" xml:space="preserve">
     <value>App anheften und Startbildschirm</value>
   </data>
   <data name="KioskSettingsTitle" xml:space="preserve">
-    <value>Kioskmodus</value>
+    <value>App fixieren und Startbildschirm</value>
   </data>
   <data name="KioskIntro" xml:space="preserve">
     <value>Für ein fest eingerichtetes Erinnerfant-Handy: Die App bleibt im Vordergrund und kann nicht versehentlich verlassen werden. Beide Möglichkeiten sind standardmäßig aus.</value>
   </data>
   <data name="KioskUnsupported" xml:space="preserve">
-    <value>Der Kioskmodus ist auf diesem Gerät nicht verfügbar.</value>
+    <value>Das Fixieren der App ist auf diesem Gerät nicht möglich.</value>
   </data>
   <data name="KioskStartTitle" xml:space="preserve">
-    <value>Im Kioskmodus starten</value>
+    <value>App beim Öffnen fixieren</value>
   </data>
   <data name="KioskStartHint" xml:space="preserve">
     <value>Beim Öffnen von Erinnerfant startet Android die Bildschirmfixierung („App anheften“). Android fragt einmal nach, ob die App angeheftet werden soll. Lösen: Zurück und Übersicht gleichzeitig gedrückt halten, bzw. bei Gestensteuerung vom unteren Rand nach oben wischen und halten. Tipp: In den Android-Einstellungen „Vor dem Loslösen nach PIN fragen“ einschalten.</value>
@@ -2055,22 +2055,22 @@
     <value>Ein</value>
   </data>
   <data name="KioskStatusActive" xml:space="preserve">
-    <value>Der Kioskmodus ist gerade aktiv.</value>
+    <value>Die App ist gerade fixiert.</value>
   </data>
   <data name="KioskStatusInactive" xml:space="preserve">
-    <value>Der Kioskmodus ist gerade nicht aktiv.</value>
+    <value>Die App ist gerade nicht fixiert.</value>
   </data>
   <data name="KioskStartNowButton" xml:space="preserve">
-    <value>Kioskmodus jetzt starten</value>
+    <value>App jetzt fixieren</value>
   </data>
   <data name="KioskStopNowButton" xml:space="preserve">
-    <value>Kioskmodus jetzt beenden</value>
+    <value>Fixierung jetzt lösen</value>
   </data>
   <data name="KioskExternalAppsHint" xml:space="preserve">
     <value>Bei Anrufen, Hilfe-Anrufen und Wegbeschreibungen wird die Fixierung kurz gelöst, weil Android angeheftet keine anderen Apps öffnet. Bei der Rückkehr fragt Android erneut nach dem Anheften.</value>
   </data>
   <data name="KioskLauncherTitle" xml:space="preserve">
-    <value>Als Startbildschirm (Launcher) erlauben</value>
+    <value>Erinnerfant als Startbildschirm verwenden</value>
   </data>
   <data name="KioskLauncherHint" xml:space="preserve">
     <value>Erinnerfant kann den normalen Startbildschirm ersetzen: Die Home-Taste führt dann immer zurück zur Startseite. Nach dem Einschalten unten „Standard-Startbildschirm wählen“ tippen und Erinnerfant auswählen. Beim Ausschalten kehrt Android zum bisherigen Startbildschirm zurück.</value>
@@ -2280,7 +2280,7 @@
     <value>Für diesen Zeitraum gibt es noch keinen Verlauf. Die Kurven füllen sich, sobald Anrufe, Wege, Tagebuch-Einträge oder Spiele erfasst werden.</value>
   </data>
   <data name="AdminDashboardHint" xml:space="preserve">
-    <value>Spielergebnisse zählen nie, nur die gespielte Zeit. Vom Admin ausgeschlossene Einträge sind nicht enthalten.</value>
+    <value>Spielergebnisse zählen nie, nur die gespielte Zeit. Von der Betreuungsperson ausgeschlossene Einträge sind nicht enthalten.</value>
   </data>
   <data name="AdminDashboardProfileTitle" xml:space="preserve">
     <value>Gesammelte Profil-Angaben aus „Durchgerüttelt“</value>
@@ -2421,7 +2421,7 @@
     <value>Fotos</value>
   </data>
   <data name="PhotoSettingsIntro" xml:space="preserve">
-    <value>Alle Spiele und Widgets holen ihre Bilder aus einem gemeinsamen Fotopool: zuerst die neuesten eigenen Fotos, Bildschirmfotos ausgenommen. Fehlen Fotos, springen mitgelieferte Bilder ein.</value>
+    <value>Alle Spiele und Bereiche holen ihre Bilder aus einem gemeinsamen Fotopool: zuerst die neuesten eigenen Fotos, Bildschirmfotos ausgenommen. Fehlen Fotos, springen mitgelieferte Bilder ein.</value>
   </data>
   <data name="PhotoSettingsOwnPhotosTitle" xml:space="preserve">
     <value>Eigene Fotos</value>
@@ -2895,10 +2895,10 @@
     <value>Wähle die Apps, die unter „Alle Apps“ erscheinen. Mit „Auf Startseite anzeigen“ legst du fest, welche davon als Favoriten direkt auf der Startseite stehen; mit den Pfeilen bestimmst du die Reihenfolge.</value>
   </data>
   <data name="QuickLaunchSettingsKioskHint" xml:space="preserve">
-    <value>Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Alle Apps“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist.</value>
+    <value>Solange die App fixiert ist, werden keine anderen Apps angeboten: „Meine Apps“ und „Alle Apps“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald die Fixierung gelöst ist.</value>
   </data>
   <data name="QuickLaunchSettingsKioskActiveHint" xml:space="preserve">
-    <value>Der Kioskmodus ist gerade aktiv – die gewählten Apps sind auf der Startseite ausgeblendet.</value>
+    <value>Die App ist gerade fixiert – die gewählten Apps sind auf der Startseite ausgeblendet.</value>
   </data>
   <data name="QuickLaunchSettingsBadgesTitle" xml:space="preserve">
     <value>Benachrichtigungen an den App-Symbolen</value>
@@ -2910,13 +2910,13 @@
     <value>Ein roter Kreis mit Zahl am App-Symbol zeigt, wie viele neue Benachrichtigungen eine App hat, z. B. neue WhatsApp-Nachrichten. Ab 10 steht „9+“. Erinnerfant liest dafür nur, welche App eine Benachrichtigung zeigt, nie ihren Inhalt. Auch der Hinweis auf verpasste Anrufe auf der Startseite nutzt diesen Zugriff.</value>
   </data>
   <data name="QuickLaunchSettingsBadgesAccessMissing" xml:space="preserve">
-    <value>Dafür braucht Erinnerfant den Benachrichtigungszugriff. Ohne ihn erscheinen keine Zahlen. Bei einer Testversion, die nicht aus dem Play Store kommt, zuerst in den App-Infos von Erinnerfant über ⋮ „Eingeschränkte Einstellungen zulassen“ wählen.</value>
+    <value>Dafür braucht Erinnerfant den Zugriff auf Benachrichtigungen. Ohne ihn erscheinen keine Zahlen. Bei einer Testversion, die nicht aus dem Play Store kommt, zuerst in den App-Infos von Erinnerfant über ⋮ „Eingeschränkte Einstellungen zulassen“ wählen.</value>
   </data>
   <data name="QuickLaunchSettingsBadgesAccessButton" xml:space="preserve">
-    <value>Benachrichtigungszugriff erlauben</value>
+    <value>Zugriff auf Benachrichtigungen erlauben</value>
   </data>
   <data name="QuickLaunchSettingsBadgesAccessGranted" xml:space="preserve">
-    <value>Der Benachrichtigungszugriff ist erlaubt.</value>
+    <value>Der Zugriff auf Benachrichtigungen ist erlaubt.</value>
   </data>
   <data name="QuickLaunchSettingsSelectedTitle" xml:space="preserve">
     <value>Freigegebene Apps und Reihenfolge</value>
@@ -3072,7 +3072,7 @@
     <value>Gruß zum Tagesausklang</value>
   </data>
   <data name="CheckInsPerDayTitle" xml:space="preserve">
-    <value>Anzahl der Check-ins pro Tag</value>
+    <value>Anzahl der Grüße pro Tag</value>
   </data>
   <data name="CheckInsPerDayHint" xml:space="preserve">
     <value>Wie viele sanfte Anregungen Erinnerfant am Tag zeigt, verteilt von vormittags bis abends und nie in den ruhigen Stunden.</value>
@@ -3084,7 +3084,7 @@
     <value>{0}</value>
   </data>
   <data name="CheckInsTitle" xml:space="preserve">
-    <value>Tägliche Check-ins</value>
+    <value>Tägliche Grüße</value>
   </data>
   <data name="CheckInsHint" xml:space="preserve">
     <value>Sanfte Anregungen am Vormittag, mittags, am Nachmittag und am Abend, mindestens anderthalb Stunden auseinander. Wie viele es sind, stellst du darunter ein.</value>
@@ -3114,7 +3114,7 @@
     <value>Ruhezeiten</value>
   </data>
   <data name="QuietHoursHint" xml:space="preserve">
-    <value>In dieser Zeit bleiben Hinweise, Check-ins und Begrüßung still.</value>
+    <value>In dieser Zeit bleiben Hinweise, Grüße und Begrüßung still.</value>
   </data>
   <data name="QuietHoursEarly" xml:space="preserve">
     <value>20:00 bis 08:00 Uhr</value>
@@ -3138,7 +3138,7 @@
     <value>Sanfte Impulse</value>
   </data>
   <data name="GentleImpulseChannelDescription" xml:space="preserve">
-    <value>Ruhige Check-ins über den Tag mit leisem Klang</value>
+    <value>Ruhige Grüße über den Tag mit leisem Klang</value>
   </data>
   <data name="DashboardWidgetContactsEmpty" xml:space="preserve">
     <value>Noch keine Favoriten: Die Startseite zeigt keine Kontakte.</value>
@@ -4233,7 +4233,7 @@
     <value>Karte mit den gespeicherten Orten</value>
   </data>
   <data name="PlacesAddPermissionTitle" xml:space="preserve">
-    <value>Neue Orte durch den Nutzer</value>
+    <value>Neue Orte selbst hinzufügen</value>
   </data>
   <data name="PlacesAddPermissionHint" xml:space="preserve">
     <value>Legt fest, ob in der Orte-Ansicht „Neuen Ort hinzufügen“ angeboten wird. „Automatisch“ erlaubt es in der normalen Darstellung und blendet es in der einfachen Darstellung aus.</value>
@@ -4311,7 +4311,7 @@
     <value>Trainings-Kennzahlen</value>
   </data>
   <data name="MetricCognitiveScore" xml:space="preserve">
-    <value>Score je Denkbereich (Punkte)</value>
+    <value>Punkte je Denkbereich</value>
   </data>
   <data name="MetricProfileStability" xml:space="preserve">
     <value>Profilstabilität in Prozent</value>
@@ -4518,7 +4518,7 @@
     <value>Bestleistung Ø</value>
   </data>
   <data name="MetricWindowTitle" xml:space="preserve">
-    <value>Zeitfenster für Score und Profilstabilität</value>
+    <value>Zeitraum für Punkte und Profilstabilität</value>
   </data>
   <data name="MetricWindow30" xml:space="preserve">
     <value>30 Tage</value>
@@ -4530,7 +4530,7 @@
     <value>365 Tage</value>
   </data>
   <data name="MetricDimensionTitle" xml:space="preserve">
-    <value>Denkbereich für den Score</value>
+    <value>Denkbereich für die Punkte</value>
   </data>
   <data name="MetricDimensionAll" xml:space="preserve">
     <value>Alle</value>
@@ -4587,13 +4587,13 @@
     <value>Vergleich mit der Altersgruppe</value>
   </data>
   <data name="AdminAgeHint" xml:space="preserve">
-    <value>Score, Genauigkeit und Zeit des Hauptnutzers im Zeitraum, verglichen mit der Altersgruppe zur Zeit der Runde. Die Erwartungswerte sind vorläufige Schätzungen ohne Quelle und keine geprüften Normwerte. Runden ohne bekanntes Alter zählen nicht mit.</value>
+    <value>Punkte, Genauigkeit und Zeit des Hauptnutzers im Zeitraum, verglichen mit der Altersgruppe zur Zeit der Runde. Die Erwartungswerte sind vorläufige Schätzungen ohne Quelle und keine geprüften Normwerte. Runden ohne bekanntes Alter zählen nicht mit.</value>
   </data>
   <data name="AdminAgeEmpty" xml:space="preserve">
     <value>Noch keine Runden mit bekanntem Alter im Zeitraum.</value>
   </data>
   <data name="AdminAgeScoreFormat" xml:space="preserve">
-    <value>Score: Ø {0} · erwartet (Schätzung) {1}–{2} · {3}</value>
+    <value>Punkte: Ø {0} · erwartet (Schätzung) {1}–{2} · {3}</value>
   </data>
   <data name="AdminAgeAccuracyFormat" xml:space="preserve">
     <value>Genauigkeit: Ø {0} % · erwartet (Schätzung) {1}–{2} % · {3}</value>
@@ -4623,7 +4623,7 @@
     <value>Telefon-Kachel</value>
   </data>
   <data name="DashboardWidgetPhoneTileHint" xml:space="preserve">
-    <value>Zeigt als letzte Kachel bei den Kontakten ein Telefon, das das Telefon mit Tastenfeld und Telefonbuch öffnet, auch im Kiosk-Modus.</value>
+    <value>Zeigt als letzte Kachel bei den Kontakten ein Telefon, das das Telefon mit Tastenfeld und Telefonbuch öffnet, auch wenn die App fixiert ist.</value>
   </data>
   <data name="DashboardWidgetPhoneTileSwitch" xml:space="preserve">
     <value>Telefon-Kachel bei den Kontakten anzeigen</value>
@@ -4635,7 +4635,7 @@
     <value>Untere Menüleiste</value>
   </data>
   <data name="BottomNavigationHint" xml:space="preserve">
-    <value>Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet Tastenfeld und Telefonbuch von Erinnerfant, auch im Kiosk-Modus. Die Änderung gilt sofort.</value>
+    <value>Start steht immer ganz links. Danach folgen bis zu vier Einträge in der Reihenfolge, die du hier festlegst. Mit weniger Einträgen verteilen sie sich gleichmäßig. Das Telefon öffnet Tastenfeld und Telefonbuch von Erinnerfant, auch wenn die App fixiert ist. Die Änderung gilt sofort.</value>
   </data>
   <data name="BottomNavigationStartEntry" xml:space="preserve">
     <value>Start (immer ganz links)</value>
@@ -4779,10 +4779,10 @@
     <value>Erlauben</value>
   </data>
   <data name="ClockAlarmPermissionKioskTitle" xml:space="preserve">
-    <value>Kiosk-Modus aktiv</value>
+    <value>App ist fixiert</value>
   </data>
   <data name="ClockAlarmPermissionKioskMessage" xml:space="preserve">
-    <value>Die Einstellungen lassen sich im Kiosk-Modus nicht öffnen. Bitte beende den Kiosk-Modus kurz und erteile die Erlaubnis dann.</value>
+    <value>Die Einstellungen lassen sich nicht öffnen, solange die App fixiert ist. Bitte löse die Fixierung kurz und erteile die Erlaubnis dann.</value>
   </data>
   <data name="AlarmRepeatOnce" xml:space="preserve">
     <value>Einmal</value>
@@ -4908,25 +4908,25 @@
     <value>Sehr große Schrift, einfache Darstellung mit hohem Kontrast. Nur der Drei-Punkte-Knopf öffnet das Zusatzmenü, langes Drücken zählt als normales Tippen. Der Hilfe-Streifen ist sichtbar.</value>
   </data>
   <data name="SetupHomeScreenTitle" xml:space="preserve">
-    <value>Startbildschirm und Kioskmodus</value>
+    <value>Startbildschirm und App fixieren</value>
   </data>
   <data name="SetupHomeScreenIntro" xml:space="preserve">
-    <value>Wie soll Erinnerfant auf diesem Gerät laufen? Das hängt vom Gerät ab und nicht vom Paket. Auch das lässt sich später unter „Kioskmodus“ ändern.</value>
+    <value>Wie soll Erinnerfant auf diesem Gerät laufen? Das hängt vom Gerät ab und nicht vom Paket. Auch das lässt sich später unter „App fixieren“ ändern.</value>
   </data>
   <data name="SetupHomeScreenLauncher" xml:space="preserve">
-    <value>Nur als Startbildschirm (Launcher)</value>
+    <value>Nur als Startbildschirm</value>
   </data>
   <data name="SetupHomeScreenLauncherHint" xml:space="preserve">
     <value>Erinnerfant wird zum Startbildschirm: Die Home-Taste führt immer zurück zu Erinnerfant. Nach „Fertig“ fragt Android, welche App der Startbildschirm sein soll. Dort Erinnerfant auswählen.</value>
   </data>
   <data name="SetupHomeScreenKiosk" xml:space="preserve">
-    <value>Nur im Kioskmodus</value>
+    <value>Nur App fixieren</value>
   </data>
   <data name="SetupHomeScreenKioskHint" xml:space="preserve">
     <value>Erinnerfant heftet den Bildschirm an, damit die App nicht versehentlich verlassen wird. Android bittet nach „Fertig“ einmal um Bestätigung.</value>
   </data>
   <data name="SetupHomeScreenBoth" xml:space="preserve">
-    <value>Startbildschirm und Kioskmodus</value>
+    <value>Startbildschirm und App fixieren</value>
   </data>
   <data name="SetupHomeScreenBothHint" xml:space="preserve">
     <value>Erinnerfant wird zum Startbildschirm und heftet zusätzlich den Bildschirm an. Das passt zu einem Gerät, das nur für Erinnerfant da ist. Nach „Fertig“ zuerst Erinnerfant als Startbildschirm auswählen.</value>
@@ -5100,7 +5100,7 @@
     <value>Standard-Telefon-App</value>
   </data>
   <data name="KioskPhoneHint" xml:space="preserve">
-    <value>Als Standard-Telefon-App zeigt Erinnerfant eingehende und laufende Anrufe mit einer eigenen großen Anruf-Oberfläche, auch im Kiosk-Modus. Zurückstellen geht jederzeit hier oder in den Android-Einstellungen unter Standard-Apps.</value>
+    <value>Als Standard-Telefon-App zeigt Erinnerfant eingehende und laufende Anrufe mit einer eigenen großen Anruf-Oberfläche, auch wenn die App fixiert ist. Zurückstellen geht jederzeit hier oder in den Android-Einstellungen unter Standard-Apps.</value>
   </data>
   <data name="KioskPhoneIsDefault" xml:space="preserve">
     <value>Erinnerfant ist die Standard-Telefon-App.</value>
@@ -5208,7 +5208,7 @@
     <value>Nachrichten</value>
   </data>
   <data name="SettingsTileNewsHint" xml:space="preserve">
-    <value>DACH-Nachrichtenquellen aktivieren und eigene RSS-Feeds verwalten</value>
+    <value>Nachrichtenquellen auswählen und eigene hinzufügen</value>
   </data>
   <data name="NewsPageTitle" xml:space="preserve">
     <value>Nachrichten</value>
@@ -5220,7 +5220,7 @@
     <value>Noch keine Nachrichtenquellen aktiv</value>
   </data>
   <data name="NewsNoSourcesEnabledHint" xml:space="preserve">
-    <value>Alle Nachrichtenquellen sind standardmäßig ausgeschaltet. Eine Betreuungsperson kann unter Einstellungen → Inhalte &amp; Alltag → Nachrichten Quellen aus Österreich, Deutschland, der Schweiz oder eigene RSS-Feeds aktivieren.</value>
+    <value>Alle Nachrichtenquellen sind standardmäßig ausgeschaltet. Eine Betreuungsperson kann unter Einstellungen → Inhalte &amp; Alltag → Nachrichten Quellen aus Österreich, Deutschland, der Schweiz oder eigene Nachrichtenquellen aktivieren.</value>
   </data>
   <data name="NewsNoArticlesHint" xml:space="preserve">
     <value>Gerade konnten keine Nachrichten geladen werden. Bitte versuche es später noch einmal.</value>
@@ -5244,7 +5244,7 @@
     <value>Nachrichtenquellen</value>
   </data>
   <data name="NewsSettingsTermsBanner" xml:space="preserve">
-    <value>Alle vorinstallierten Nachrichtenquellen sind standardmäßig ausgeschaltet. Wenn du eine Quelle einschaltest, nutzt du deren RSS-Feed eigenverantwortlich nach den Nutzungsbedingungen des Anbieters (bei vielen Quellen nur privat und nicht kommerziell). Artikel öffnen sich mit Quellenangabe und Direktlink zur Originalseite.</value>
+    <value>Alle vorinstallierten Nachrichtenquellen sind standardmäßig ausgeschaltet. Wenn du eine Quelle einschaltest, nutzt du sie eigenverantwortlich nach den Nutzungsbedingungen des Anbieters (bei vielen Quellen nur privat und nicht kommerziell). Artikel öffnen sich mit Quellenangabe und Direktlink zur Originalseite.</value>
   </data>
   <data name="NewsCountryAustria" xml:space="preserve">
     <value>Österreich</value>
@@ -5256,10 +5256,10 @@
     <value>Schweiz</value>
   </data>
   <data name="NewsCustomFeedsHeader" xml:space="preserve">
-    <value>Eigene RSS-Feeds</value>
+    <value>Eigene Nachrichtenquellen</value>
   </data>
   <data name="NewsCustomFeedsHint" xml:space="preserve">
-    <value>Füge eigene RSS- oder Atom-Feeds hinzu (https:// oder http://).</value>
+    <value>Füge eigene Nachrichtenquellen hinzu (https:// oder http://).</value>
   </data>
   <data name="NewsCustomFeedNameLabel" xml:space="preserve">
     <value>Name der Quelle</value>
@@ -5268,28 +5268,28 @@
     <value>z. B. Lokalzeitung</value>
   </data>
   <data name="NewsCustomFeedUrlLabel" xml:space="preserve">
-    <value>RSS-/Atom-Adresse</value>
+    <value>Adresse der Nachrichtenquelle</value>
   </data>
   <data name="NewsCustomFeedUrlPlaceholder" xml:space="preserve">
     <value>https://beispiel.at/rss.xml</value>
   </data>
   <data name="NewsAddCustomFeedButton" xml:space="preserve">
-    <value>Feed hinzufügen</value>
+    <value>Nachrichtenquelle hinzufügen</value>
   </data>
   <data name="NewsCustomFeedNameRequired" xml:space="preserve">
-    <value>Bitte gib einen Namen für den Feed ein.</value>
+    <value>Bitte gib einen Namen für die Nachrichtenquelle ein.</value>
   </data>
   <data name="NewsCustomFeedUrlInvalid" xml:space="preserve">
     <value>Bitte gib eine gültige Adresse mit https:// oder http:// ein.</value>
   </data>
   <data name="NewsCustomFeedsEmpty" xml:space="preserve">
-    <value>Noch keine eigenen RSS-Feeds eingetragen.</value>
+    <value>Noch keine eigenen Nachrichtenquellen eingetragen.</value>
   </data>
   <data name="NewsRemoveCustomFeedLabel" xml:space="preserve">
     <value>Entfernen</value>
   </data>
   <data name="NewsTermsDerStandard" xml:space="preserve">
-    <value>RSS-Teaser mit Quellenangabe „Artikel von derStandard.at“ und Direktlink ohne Weiterleitung.</value>
+    <value>Kurzvorschau mit Quellenangabe „Artikel von derStandard.at“ und Direktlink ohne Weiterleitung.</value>
   </data>
   <data name="NewsTermsNonCommercial" xml:space="preserve">
     <value>Nutzung laut Anbieter für private, nicht-kommerzielle Zwecke; Direktlink zum Originalartikel.</value>
@@ -5328,7 +5328,7 @@
     <value>Erneut versuchen</value>
   </data>
   <data name="NewsArticleExternalLinkBlocked" xml:space="preserve">
-    <value>Externe Links sind im Kioskmodus gesperrt.</value>
+    <value>Externe Links sind gesperrt, solange die App fixiert ist.</value>
   </data>
   <data name="NewsArticlePreviewImageDescription" xml:space="preserve">
     <value>Vorschaubild zum Artikel</value>
@@ -5484,7 +5484,7 @@
     <value>Damit Android Erinnerfant im Hintergrund nicht anhält. Erinnerfant sollte auf „Nicht eingeschränkt“ stehen.</value>
   </data>
   <data name="PermissionNotificationAccessTitle" xml:space="preserve">
-    <value>Benachrichtigungszugriff</value>
+    <value>Zugriff auf Benachrichtigungen</value>
   </data>
   <data name="PermissionNotificationAccessDescription" xml:space="preserve">
     <value>Damit Erinnerfant Hinweise anderer Apps, z. B. verpasste Anrufe der Telefon-App, anzeigen kann.</value>
@@ -5502,7 +5502,7 @@
     <value>Damit Erinnerfant auch Anrufe erkennt, die über eine andere Telefon-App laufen.</value>
   </data>
   <data name="PermissionHomeLauncherTitle" xml:space="preserve">
-    <value>Kiosk-Start-App</value>
+    <value>Erinnerfant als Startbildschirm</value>
   </data>
   <data name="PermissionHomeLauncherDescription" xml:space="preserve">
     <value>Damit die Start-Taste des Geräts immer zu Erinnerfant zurückführt.</value>
@@ -5583,7 +5583,7 @@
     <value>Erinnerungs-Galerien</value>
   </data>
   <data name="PhotoSettingsGalleriesHint" xml:space="preserve">
-    <value>Kurierte Fotoalben mit persönlichen Beschreibungen zu Personen, Orten, Lebensabschnitten oder Ereignissen. Jede Galerie lässt sich optional für Spiele und das Startseiten-Fotowidget freigeben.</value>
+    <value>Fotoalben mit persönlichen Beschreibungen zu Personen, Orten und Erlebnissen. Jede Galerie kannst du für Spiele und die Erinnerungsfotos auf der Startseite freigeben.</value>
   </data>
   <data name="PhotoSettingsGalleriesSummaryFormat" xml:space="preserve">
     <value>{0} Galerien, {1} Fotos</value>
@@ -5601,7 +5601,7 @@
     <value>Galerien verwalten</value>
   </data>
   <data name="GalleryManagementIntro" xml:space="preserve">
-    <value>Lege hier kurierte Foto-Galerien an, ordne sie und entscheide pro Galerie, ob ihre Fotos in Spielen oder im Startseiten-Fotowidget erscheinen dürfen.</value>
+    <value>Lege hier Foto-Galerien an, ordne sie und entscheide pro Galerie, ob ihre Fotos in Spielen oder bei den Erinnerungsfotos auf der Startseite erscheinen dürfen.</value>
   </data>
   <data name="GalleryManagementAddButton" xml:space="preserve">
     <value>Neue Galerie anlegen</value>
@@ -5670,7 +5670,7 @@
     <value>Auf Startseite zeigen</value>
   </data>
   <data name="GalleryEditShowInWidgetHint" xml:space="preserve">
-    <value>Fotos dieser Galerie werden im Startseiten-Fotowidget zufällig eingeblendet.</value>
+    <value>Fotos dieser Galerie werden bei den Erinnerungsfotos auf der Startseite zufällig eingeblendet.</value>
   </data>
   <data name="GalleryEditAddPhotosButton" xml:space="preserve">
     <value>Fotos hinzufügen</value>
@@ -5733,7 +5733,7 @@
     <value>Erinnerungsfotos auf der Startseite</value>
   </data>
   <data name="DashboardWidgetGalleryHint" xml:space="preserve">
-    <value>Zeigt zufällig wechselnde Fotos aus den dafür freigegebenen Galerien. Ohne freigegebene Fotos bleibt das Widget ausgeblendet.</value>
+    <value>Zeigt zufällig wechselnde Fotos aus den dafür freigegebenen Galerien. Ohne freigegebene Fotos bleibt dieser Bereich ausgeblendet.</value>
   </data>
   <data name="SettingsTileCapabilities" xml:space="preserve">
     <value>Fähigkeiten neu einschätzen</value>

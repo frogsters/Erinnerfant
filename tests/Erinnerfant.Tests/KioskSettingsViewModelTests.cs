@@ -141,10 +141,10 @@ public class KioskSettingsViewModelTests
     [Fact]
     public void Texts_AreGerman()
     {
-        Assert.Equal("Im Kioskmodus starten", AppResources.KioskStartTitle);
-        Assert.Equal("Als Startbildschirm (Launcher) erlauben", AppResources.KioskLauncherTitle);
+        Assert.Equal("App beim Öffnen fixieren", AppResources.KioskStartTitle);
+        Assert.Equal("Erinnerfant als Startbildschirm verwenden", AppResources.KioskLauncherTitle);
         Assert.Equal("Standard-Startbildschirm wählen", AppResources.KioskChooseHomeButton);
-        Assert.Equal("Kioskmodus jetzt beenden", AppResources.KioskStopNowButton);
+        Assert.Equal("Fixierung jetzt lösen", AppResources.KioskStopNowButton);
         Assert.Contains("App anheften", AppResources.KioskStartHint, StringComparison.Ordinal);
     }
 

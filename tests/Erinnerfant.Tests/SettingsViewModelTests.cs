@@ -69,7 +69,7 @@ public partial class SettingsViewModelTests
             ["Kontakte", "Orte", "Fotos", "Nachrichten", "Schnellstart", "Hinweise"],
             Section("Alltag & Inhalte").Entries.Select(e => e.Title));
         Assert.Equal(["Spiele-Kennzahlen", "Trainings-Kennzahlen"], Section("Auswertungen").Entries.Select(e => e.Title));
-        Assert.Equal(["PIN & Personen", "Notfall", "Kioskmodus", "Berechtigungen"], Section("Sicherheit & Gerät").Entries.Select(e => e.Title));
+        Assert.Equal(["PIN & Personen", "Notfall", "App fixieren", "Berechtigungen"], Section("Sicherheit & Gerät").Entries.Select(e => e.Title));
         Assert.Equal(["Einrichtungsassistent", "Fähigkeiten neu einschätzen", "Demo"], Section("Einrichtung & Test").Entries.Select(e => e.Title));
     }
 

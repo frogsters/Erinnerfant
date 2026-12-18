@@ -47,16 +47,16 @@ public static class HomeWidgetDefaultLayouts
                 (HomeWidgetTypes.AppointmentsUpcoming, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.ListsOpen, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.PlacesMyPlaces, HomeWidgetSize.Wide, null),
-                (HomeWidgetTypes.GalleriesRotatingPhotos, HomeWidgetSize.Large, null),
+                (HomeWidgetTypes.GalleriesRotatingPhotos, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.GamesOverview, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.NewsHeadlines, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.AppsQuickLaunch, HomeWidgetSize.Wide, null),
             },
             CapabilityLevel.StrongSupport => new (string TypeKey, HomeWidgetSize Size, string? Config)[]
             {
-                (HomeWidgetTypes.ContactsFavorites, HomeWidgetSize.Large, null),
+                (HomeWidgetTypes.ContactsFavorites, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.ListsOpen, HomeWidgetSize.Wide, null),
-                (HomeWidgetTypes.GalleriesRotatingPhotos, HomeWidgetSize.Large, null),
+                (HomeWidgetTypes.GalleriesRotatingPhotos, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.AppsQuickLaunch, HomeWidgetSize.Wide, null),
             },
             _ => new (string TypeKey, HomeWidgetSize Size, string? Config)[]
@@ -65,7 +65,7 @@ public static class HomeWidgetDefaultLayouts
                 (HomeWidgetTypes.ContactsFavorites, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.PlacesMyPlaces, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.ListsOpen, HomeWidgetSize.Wide, null),
-                (HomeWidgetTypes.GalleriesRotatingPhotos, HomeWidgetSize.Large, null),
+                (HomeWidgetTypes.GalleriesRotatingPhotos, HomeWidgetSize.Wide, null),
                 (HomeWidgetTypes.AppsQuickLaunch, HomeWidgetSize.Wide, null),
             },
         };

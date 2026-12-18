@@ -124,7 +124,7 @@ public sealed class HomeWidgetMigrationService : IHomeWidgetMigrationService
                     "{}"),
                 DashboardSection.GalleryPhotos => (
                     HomeWidgetTypes.GalleriesRotatingPhotos,
-                    HomeWidgetSize.Large,
+                    HomeWidgetSize.Wide,
                     settings.ShowGalleryWidget,
                     "{}"),
                 DashboardSection.Apps => (

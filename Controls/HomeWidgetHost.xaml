@@ -10,7 +10,7 @@
     <!-- 1. Simple large icon widget (app-icon replacement in kiosk mode, issue #149). -->
     <Border Style="{StaticResource CardBorder}"
             IsVisible="{Binding IsIconStyle}"
-            MinimumHeightRequest="108"
+            MinimumHeightRequest="{Binding CardMinimumHeight}"
             Padding="{DynamicResource CardPadding}"
             SemanticProperties.Description="{Binding AccessibleDescription}">
         <Border.GestureRecognizers>
@@ -38,7 +38,7 @@
     <!-- 2. Large KPI display widget (clock, next alarm, weather, next appointment, single gallery). -->
     <Border Style="{StaticResource CardBorder}"
             IsVisible="{Binding IsLargeDisplay}"
-            MinimumHeightRequest="108"
+            MinimumHeightRequest="{Binding CardMinimumHeight}"
             Padding="{DynamicResource CardPadding}"
             SemanticProperties.Description="{Binding AccessibleDescription}">
         <Border.GestureRecognizers>
@@ -78,7 +78,7 @@
     <!-- 3. Standard multi-line widget card (recent calls, tasks, diary, single list, games, news). -->
     <Border Style="{StaticResource CardBorder}"
             IsVisible="{Binding IsStandardCard}"
-            MinimumHeightRequest="88"
+            MinimumHeightRequest="{Binding CardMinimumHeight}"
             Padding="{DynamicResource CardPadding}"
             SemanticProperties.Description="{Binding AccessibleDescription}">
         <Border.GestureRecognizers>

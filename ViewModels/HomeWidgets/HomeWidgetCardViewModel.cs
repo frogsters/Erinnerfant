@@ -86,6 +86,12 @@ public partial class HomeWidgetCardViewModel : ObservableObject, IHomeWidgetView
     /// <summary>Gets a value indicating whether this widget renders as a standard card (neither icon-only nor large KPI).</summary>
     public bool IsStandardCard => !IsIconStyle && !IsLargeDisplay;
 
+    /// <summary>Gets a value indicating whether this widget uses the tall <see cref="HomeWidgetSize.Large"/> presentation.</summary>
+    public bool IsTall => Size == HomeWidgetSize.Large;
+
+    /// <summary>Gets the minimum card height in dp so <see cref="HomeWidgetSize.Large"/> cards are visibly taller than <see cref="HomeWidgetSize.Wide"/> cards.</summary>
+    public double CardMinimumHeight => IsIconStyle || IsLargeDisplay ? 116 : (IsTall ? 196 : 96);
+
     /// <summary>Gets a value indicating whether <see cref="PrimaryValue"/> is non-empty.</summary>
     public bool HasPrimaryValue => !string.IsNullOrWhiteSpace(PrimaryValue);
 

@@ -527,7 +527,7 @@ public sealed class DiaryRecentWidgetProvider : IHomeWidgetProvider
         AppResources.HomeWidgetDiaryRecentTitle,
         AppResources.HomeWidgetDiaryRecentDesc,
         Icons.Diary,
-        [HomeWidgetSize.Wide, HomeWidgetSize.Large],
+        [HomeWidgetSize.Wide],
         HomeWidgetSize.Wide,
         IsConfigurable: true,
         RequiredFeature: FeatureNames.Diary);
@@ -1030,7 +1030,7 @@ public sealed class NewsHeadlinesWidgetProvider : IHomeWidgetProvider
         AppResources.HomeWidgetNewsHeadlinesTitle,
         AppResources.HomeWidgetNewsHeadlinesDesc,
         Icons.RssFeed,
-        [HomeWidgetSize.Wide, HomeWidgetSize.Large],
+        [HomeWidgetSize.Wide],
         HomeWidgetSize.Wide,
         IsConfigurable: true);
 

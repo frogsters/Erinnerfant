@@ -6,6 +6,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Diary;
 using Erinnerfant.Services.Quiz;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
 using Microsoft.Extensions.Logging;
 
@@ -27,6 +28,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
     private readonly IPlayerService _players;
     private readonly IMorningRoutineService _morningRoutine;
     private readonly ITextToSpeechService _speech;
+    private readonly ISettingsService _settings;
     private readonly IQuizInvitationService _invitations;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
@@ -84,6 +86,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         IPlayerService players,
         IMorningRoutineService morningRoutine,
         ITextToSpeechService speech,
+        ISettingsService settings,
         IQuizInvitationService invitations,
         INavigationService navigation,
         IDialogService dialogs,
@@ -96,6 +99,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         _players = players;
         _morningRoutine = morningRoutine;
         _speech = speech;
+        _settings = settings;
         _invitations = invitations;
         _navigation = navigation;
         _dialogs = dialogs;
@@ -330,7 +334,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         BriefingText = launch.Source == QuizQuestionSourceKind.Diary ? AppResources.RecallQuizDiaryBriefing : AppResources.RecallQuizCatalogBriefing;
         UpdateProgress();
         Stage = RecallQuizStage.Briefing;
-        _ = SpeakAsync(BriefingText);
+        ReadBriefingAutomatically();
     }
 
     private void ShowPrompt()
@@ -408,6 +412,18 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
 
     private void UpdateProgress() =>
         ProgressText = string.Format(CultureInfo.CurrentCulture, AppResources.RecallQuizProgressFormat, Math.Min(_index + 1, _prompts.Count), _prompts.Count);
+
+    /// <summary>
+    /// Reads the briefing aloud when the round reaches it only if the admin enabled automatic reading of game
+    /// briefings (issue #125); the round never waits for it. The manual "Vorlesen" button works either way.
+    /// </summary>
+    private void ReadBriefingAutomatically()
+    {
+        if (_settings.Current.AutoReadGameInstructions)
+        {
+            _ = SpeakAsync(BriefingText);
+        }
+    }
 
     private async Task SpeakAsync(string text)
     {

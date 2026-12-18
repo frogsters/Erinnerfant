@@ -5,6 +5,7 @@ using Erinnerfant.Models.Quiz;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Quiz;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
 using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
@@ -33,6 +34,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
     private readonly IScoringEngine _scoring;
     private readonly IGameImageStore _images;
     private readonly ITextToSpeechService _speech;
+    private readonly ISettingsService _settings;
     private readonly IQuizInvitationService _invitations;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
@@ -117,6 +119,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         IPlayerService players,
         IGameImageStore images,
         ITextToSpeechService speech,
+        ISettingsService settings,
         IQuizInvitationService invitations,
         INavigationService navigation,
         IDialogService dialogs,
@@ -130,6 +133,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         _scoring = scoring;
         _images = images;
         _speech = speech;
+        _settings = settings;
         _invitations = invitations;
         _navigation = navigation;
         _dialogs = dialogs;
@@ -441,8 +445,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(Level));
         Stage = DrawingStage.Briefing;
 
-        // The short briefing is read aloud at every level start; the round never waits for it.
-        _ = SpeakBriefingAsync();
+        ReadBriefingAutomatically();
     }
 
     private void BeginMemorizing()
@@ -578,6 +581,18 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         {
             // The invitation card is a nice-to-have; the result stays on screen.
             Logger.LogError(ex, "Updating the game invitation failed");
+        }
+    }
+
+    /// <summary>
+    /// Reads the briefing aloud at a level start only if the admin enabled automatic reading of game briefings
+    /// (issue #125); the round never waits for it. The manual "Vorlesen" button works either way.
+    /// </summary>
+    private void ReadBriefingAutomatically()
+    {
+        if (_settings.Current.AutoReadGameInstructions)
+        {
+            _ = SpeakBriefingAsync();
         }
     }
 

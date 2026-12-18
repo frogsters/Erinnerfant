@@ -8,6 +8,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Matching;
 using Erinnerfant.Services.Quiz;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
 using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
@@ -32,6 +33,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
     private readonly IGameSessionRepository _sessions;
     private readonly IGameImageStore _images;
     private readonly ITextToSpeechService _speech;
+    private readonly ISettingsService _settings;
     private readonly IAudioClipPlayer _audio;
     private readonly IQuizInvitationService _invitations;
     private readonly INavigationService _navigation;
@@ -163,6 +165,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         IPlayerService players,
         IGameImageStore images,
         ITextToSpeechService speech,
+        ISettingsService settings,
         IAudioClipPlayer audio,
         IQuizInvitationService invitations,
         INavigationService navigation,
@@ -179,6 +182,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         _sessions = sessions;
         _images = images;
         _speech = speech;
+        _settings = settings;
         _audio = audio;
         _invitations = invitations;
         _navigation = navigation;
@@ -448,6 +452,18 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         }
     });
 
+    /// <summary>
+    /// Reads the briefing aloud when a level reaches it only if the admin enabled automatic reading of game briefings
+    /// (issue #125); the round never waits for it. The manual "Vorlesen" button works either way.
+    /// </summary>
+    private void ReadBriefingAutomatically()
+    {
+        if (_settings.Current.AutoReadGameInstructions)
+        {
+            _ = ReadBriefingAsync();
+        }
+    }
+
     [RelayCommand]
     private async Task ReadBriefingAsync()
     {
@@ -687,6 +703,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         AnswerText = string.Empty;
         OnPropertyChanged(nameof(Mode));
         Stage = DiceQuizStage.Briefing;
+        ReadBriefingAutomatically();
     }
 
     private async Task EnterPhaseAsync()

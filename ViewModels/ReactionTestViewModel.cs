@@ -5,6 +5,7 @@ using Erinnerfant.Models.Quiz;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Quiz;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
 using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
@@ -36,6 +37,7 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
     private readonly IGameImageStore _images;
     private readonly IAudioClipPlayer _audio;
     private readonly ITextToSpeechService _speech;
+    private readonly ISettingsService _settings;
     private readonly IQuizInvitationService _invitations;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
@@ -139,6 +141,7 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
         IGameImageStore images,
         IAudioClipPlayer audio,
         ITextToSpeechService speech,
+        ISettingsService settings,
         IQuizInvitationService invitations,
         INavigationService navigation,
         IDialogService dialogs,
@@ -153,6 +156,7 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
         _images = images;
         _audio = audio;
         _speech = speech;
+        _settings = settings;
         _invitations = invitations;
         _navigation = navigation;
         _dialogs = dialogs;
@@ -488,8 +492,7 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
         OnPropertyChanged(nameof(Level));
         Stage = ReactionTestStage.Briefing;
 
-        // The short briefing is read aloud at every level start; the round never waits for it.
-        _ = SpeakBriefingAsync();
+        ReadBriefingAutomatically();
     }
 
     private void BeginTrial()
@@ -737,6 +740,18 @@ public sealed partial class ReactionTestViewModel : ViewModelBase, IDisposable
         var tone = _tone;
         _tone = null;
         tone?.Cancel();
+    }
+
+    /// <summary>
+    /// Reads the briefing aloud at a level start only if the admin enabled automatic reading of game briefings
+    /// (issue #125); the round never waits for it. The manual "Vorlesen" button works either way.
+    /// </summary>
+    private void ReadBriefingAutomatically()
+    {
+        if (_settings.Current.AutoReadGameInstructions)
+        {
+            _ = SpeakBriefingAsync();
+        }
     }
 
     private async Task SpeakBriefingAsync()

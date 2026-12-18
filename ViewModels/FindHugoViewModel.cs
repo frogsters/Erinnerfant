@@ -7,6 +7,7 @@ using Erinnerfant.Models.Quiz;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Quiz;
+using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
 using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
@@ -36,6 +37,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
     private readonly IGameSessionRepository _sessions;
     private readonly IGameImageStore _images;
     private readonly ITextToSpeechService _speech;
+    private readonly ISettingsService _settings;
     private readonly IQuizInvitationService _invitations;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
@@ -132,6 +134,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         IPlayerService players,
         IGameImageStore images,
         ITextToSpeechService speech,
+        ISettingsService settings,
         IQuizInvitationService invitations,
         INavigationService navigation,
         IDialogService dialogs,
@@ -146,6 +149,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         _sessions = sessions;
         _images = images;
         _speech = speech;
+        _settings = settings;
         _invitations = invitations;
         _navigation = navigation;
         _dialogs = dialogs;
@@ -309,6 +313,18 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
             await SaveSessionAsync();
         }
     });
+
+    /// <summary>
+    /// Reads the briefing aloud when a level reaches it only if the admin enabled automatic reading of game briefings
+    /// (issue #125); the round never waits for it. The manual "Vorlesen" button works either way.
+    /// </summary>
+    private void ReadBriefingAutomatically()
+    {
+        if (_settings.Current.AutoReadGameInstructions)
+        {
+            _ = ReadBriefingAsync();
+        }
+    }
 
     /// <summary>Reads the briefing aloud, or stops reading.</summary>
     [RelayCommand]
@@ -495,6 +511,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
                     var restored = _engine.Restore(kept);
                     await ShowRoundAsync(restored, player, kept.Id, kept.StartedAtUtc, TimeSpan.FromSeconds(kept.ElapsedSeconds));
                     Stage = FindHugoStage.Briefing;
+                    ReadBriefingAutomatically();
                     return;
                 }
                 catch (FormatException ex)
@@ -525,6 +542,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         await ShowRoundAsync(round, player, Guid.NewGuid(), _timeProvider.GetUtcNow().UtcDateTime, TimeSpan.Zero);
         await SaveSessionAsync();
         Stage = FindHugoStage.Briefing;
+        ReadBriefingAutomatically();
     }
 
     private async Task ShowRoundAsync(FindHugoRound round, ActivePlayer player, Guid sessionId, DateTime startedAtUtc, TimeSpan searchTime)

@@ -6450,13 +6450,13 @@
     <value>Einfaches großes Symbol für eine interne App – ideal, wenn die App fixiert ist.</value>
   </data>
   <data name="HomeWidgetSizeSmall" xml:space="preserve">
-    <value>Klein</value>
+    <value>Halb</value>
   </data>
   <data name="HomeWidgetSizeWide" xml:space="preserve">
-    <value>Breit</value>
+    <value>Ganz</value>
   </data>
   <data name="HomeWidgetSizeLarge" xml:space="preserve">
-    <value>Groß</value>
+    <value>Ganz &amp; hoch</value>
   </data>
   <data name="HomeWidgetSettingsTitle" xml:space="preserve">
     <value>Startseite einrichten</value>
@@ -6595,5 +6595,14 @@
   </data>
   <data name="HomeWidgetPhotoCountOne" xml:space="preserve">
     <value>1 Foto</value>
+  </data>
+  <data name="HomeWidgetSettingsSizeFormat" xml:space="preserve">
+    <value>{0}: Größe {1}</value>
+  </data>
+  <data name="HomeWidgetSettingsSizeSelectedFormat" xml:space="preserve">
+    <value>{0}: Größe {1}, ausgewählt</value>
+  </data>
+  <data name="HomeWidgetSettingsPreviewEmptyHalf" xml:space="preserve">
+    <value>Freier Platz</value>
   </data>
 </root>

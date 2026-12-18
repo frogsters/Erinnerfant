@@ -17,7 +17,8 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels.HomeWidgets;
 
 /// <summary>
-/// One row in the caregiver live preview of the start page (issue #149).
+/// One row in the caregiver live preview of the start page (issues #149, #159).
+/// Exposes mutually exclusive shape flags so the preview renders real card geometry instead of a text list.
 /// </summary>
 public sealed class HomeWidgetPreviewRow
 {
@@ -31,23 +32,39 @@ public sealed class HomeWidgetPreviewRow
     /// <summary>Gets the primary (or sole) preview block.</summary>
     public HomeWidgetPreviewItem First { get; }
 
-    /// <summary>Gets the optional second paired small preview block.</summary>
+    /// <summary>Gets the optional second paired half-width preview block.</summary>
     public HomeWidgetPreviewItem? Second { get; }
 
-    /// <summary>Gets a value indicating whether two small blocks share this preview row.</summary>
+    /// <summary>Gets a value indicating whether two half-width blocks share this preview row side by side.</summary>
     public bool IsPaired => Second is not null;
 
-    /// <summary>Gets a value indicating whether a single full-width block fills this preview row.</summary>
+    /// <summary>Gets a value indicating whether a single half-width block stands alone in this row.</summary>
+    public bool IsLoneSmall => Second is null && First.IsSmall;
+
+    /// <summary>Gets a value indicating whether a single full-width standard-height block fills this row.</summary>
+    public bool IsSingleWide => Second is null && !First.IsSmall && !First.IsTall;
+
+    /// <summary>Gets a value indicating whether a single full-width tall block fills this row.</summary>
+    public bool IsSingleTall => Second is null && First.IsTall;
+
+    /// <summary>Gets a value indicating whether a single block occupies this preview row.</summary>
     public bool IsSingle => Second is null;
 }
 
 /// <summary>
-/// One block in the sticky caregiver live preview (issue #149).
+/// One block in the sticky caregiver live preview (issues #149, #159).
 /// </summary>
-public sealed record HomeWidgetPreviewItem(string Glyph, string Title, string SizeLabel, bool IsTall);
+public sealed record HomeWidgetPreviewItem(string Glyph, string Title, HomeWidgetSize Size)
+{
+    /// <summary>Gets a value indicating whether this preview block uses the half-width shape.</summary>
+    public bool IsSmall => Size == HomeWidgetSize.Small;
+
+    /// <summary>Gets a value indicating whether this preview block uses the tall full-width shape.</summary>
+    public bool IsTall => Size == HomeWidgetSize.Large;
+}
 
 /// <summary>
-/// One configurable widget entry in the caregiver's active widget list (issue #149).
+/// One configurable widget entry in the caregiver's active widget list (issues #149, #159).
 /// </summary>
 public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
 {
@@ -70,7 +87,7 @@ public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
         int index,
         int count,
         Func<HomeWidgetEditorItemViewModel, int, Task> onMove,
-        Func<HomeWidgetEditorItemViewModel, Task> onCycleSize,
+        Func<HomeWidgetEditorItemViewModel, HomeWidgetSize, Task> onSelectSize,
         Func<HomeWidgetEditorItemViewModel, bool, Task> onVisibilityChanged,
         Func<HomeWidgetEditorItemViewModel, Task> onConfigure,
         Func<HomeWidgetEditorItemViewModel, Task> onRemove)
@@ -82,17 +99,26 @@ public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
         isVisible = instance.IsVisible;
         _suppressVisibilityCallback = false;
 
+        EffectiveSize = ResolveEffectiveSize(instance.Size, descriptor);
         PositionText = (index + 1).ToString(CultureInfo.CurrentCulture);
         CanMoveUp = index > 0;
         CanMoveDown = index < count - 1;
-        CanCycleSize = descriptor.AllowedSizes.Count > 1;
+        ShowSizePicker = descriptor.AllowedSizes.Count > 1;
+        SupportsSmall = descriptor.AllowedSizes.Contains(HomeWidgetSize.Small);
+        SupportsWide = descriptor.AllowedSizes.Contains(HomeWidgetSize.Wide);
+        SupportsLarge = descriptor.AllowedSizes.Contains(HomeWidgetSize.Large);
+        IsSmallSelected = EffectiveSize == HomeWidgetSize.Small;
+        IsWideSelected = EffectiveSize == HomeWidgetSize.Wide;
+        IsLargeSelected = EffectiveSize == HomeWidgetSize.Large;
         IsConfigurable = descriptor.IsConfigurable;
-        SizeLabel = FormatSize(instance.Size);
+        SizeLabel = FormatSize(EffectiveSize);
         DetailText = BuildDetail(instance, descriptor);
 
         MoveUpCommand = new AsyncRelayCommand(() => onMove(this, -1), () => CanMoveUp);
         MoveDownCommand = new AsyncRelayCommand(() => onMove(this, +1), () => CanMoveDown);
-        CycleSizeCommand = new AsyncRelayCommand(() => onCycleSize(this), () => CanCycleSize);
+        SelectSmallCommand = new AsyncRelayCommand(() => onSelectSize(this, HomeWidgetSize.Small), () => SupportsSmall);
+        SelectWideCommand = new AsyncRelayCommand(() => onSelectSize(this, HomeWidgetSize.Wide), () => SupportsWide);
+        SelectLargeCommand = new AsyncRelayCommand(() => onSelectSize(this, HomeWidgetSize.Large), () => SupportsLarge);
         ConfigureCommand = new AsyncRelayCommand(() => onConfigure(this), () => IsConfigurable);
         RemoveCommand = new AsyncRelayCommand(() => onRemove(this));
     }
@@ -102,6 +128,9 @@ public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
 
     /// <summary>Gets the widget descriptor.</summary>
     public HomeWidgetDescriptor Descriptor { get; }
+
+    /// <summary>Gets the effective size normalized to <see cref="HomeWidgetDescriptor.AllowedSizes"/>.</summary>
+    public HomeWidgetSize EffectiveSize { get; }
 
     /// <summary>Gets the 1-based position label.</summary>
     public string PositionText { get; }
@@ -121,11 +150,41 @@ public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
     /// <summary>Gets a value indicating whether the widget can move down.</summary>
     public bool CanMoveDown { get; }
 
-    /// <summary>Gets a value indicating whether the widget supports more than one size.</summary>
-    public bool CanCycleSize { get; }
+    /// <summary>Gets a value indicating whether the visual size picker should be shown (hidden for single-size widgets).</summary>
+    public bool ShowSizePicker { get; }
+
+    /// <summary>Gets a value indicating whether half-width size is offered for this widget.</summary>
+    public bool SupportsSmall { get; }
+
+    /// <summary>Gets a value indicating whether full-width standard size is offered for this widget.</summary>
+    public bool SupportsWide { get; }
+
+    /// <summary>Gets a value indicating whether full-width tall size is offered for this widget.</summary>
+    public bool SupportsLarge { get; }
+
+    /// <summary>Gets a value indicating whether half-width size is currently selected.</summary>
+    public bool IsSmallSelected { get; }
+
+    /// <summary>Gets a value indicating whether full-width standard size is currently selected.</summary>
+    public bool IsWideSelected { get; }
+
+    /// <summary>Gets a value indicating whether full-width tall size is currently selected.</summary>
+    public bool IsLargeSelected { get; }
 
     /// <summary>Gets a value indicating whether the widget exposes caregiver settings.</summary>
     public bool IsConfigurable { get; }
+
+    /// <summary>Gets the settings gear button accessible description.</summary>
+    public string ConfigureDescription => $"{Title}: {AppResources.HomeWidgetSettingsConfigureButton}";
+
+    /// <summary>Gets the half-width size button accessible description.</summary>
+    public string SelectSmallDescription => FormatSizeDescription(Title, HomeWidgetSize.Small, IsSmallSelected);
+
+    /// <summary>Gets the full-width size button accessible description.</summary>
+    public string SelectWideDescription => FormatSizeDescription(Title, HomeWidgetSize.Wide, IsWideSelected);
+
+    /// <summary>Gets the tall full-width size button accessible description.</summary>
+    public string SelectLargeDescription => FormatSizeDescription(Title, HomeWidgetSize.Large, IsLargeSelected);
 
     /// <summary>Gets the move-up accessible description.</summary>
     public string MoveUpDescription => $"{Title}: {AppResources.HomeWidgetContactsMoveUp}";
@@ -142,14 +201,24 @@ public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
     /// <summary>Gets the command moving this widget one position down.</summary>
     public IAsyncRelayCommand MoveDownCommand { get; }
 
-    /// <summary>Gets the command cycling through <see cref="HomeWidgetDescriptor.AllowedSizes"/>.</summary>
-    public IAsyncRelayCommand CycleSizeCommand { get; }
+    /// <summary>Gets the command selecting <see cref="HomeWidgetSize.Small"/>.</summary>
+    public IAsyncRelayCommand SelectSmallCommand { get; }
+
+    /// <summary>Gets the command selecting <see cref="HomeWidgetSize.Wide"/>.</summary>
+    public IAsyncRelayCommand SelectWideCommand { get; }
+
+    /// <summary>Gets the command selecting <see cref="HomeWidgetSize.Large"/>.</summary>
+    public IAsyncRelayCommand SelectLargeCommand { get; }
 
     /// <summary>Gets the command opening instance configuration.</summary>
     public IAsyncRelayCommand ConfigureCommand { get; }
 
     /// <summary>Gets the command removing this widget instance.</summary>
     public IAsyncRelayCommand RemoveCommand { get; }
+
+    /// <summary>Resolves <paramref name="storedSize"/> to a size supported by <paramref name="descriptor"/>.</summary>
+    public static HomeWidgetSize ResolveEffectiveSize(HomeWidgetSize storedSize, HomeWidgetDescriptor descriptor) =>
+        descriptor.AllowedSizes.Contains(storedSize) ? storedSize : descriptor.DefaultSize;
 
     /// <summary>Formats a <see cref="HomeWidgetSize"/> as a localized German label.</summary>
     public static string FormatSize(HomeWidgetSize size) => size switch
@@ -158,6 +227,14 @@ public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
         HomeWidgetSize.Large => AppResources.HomeWidgetSizeLarge,
         _ => AppResources.HomeWidgetSizeWide
     };
+
+    private static string FormatSizeDescription(string title, HomeWidgetSize size, bool selected)
+    {
+        var format = selected
+            ? AppResources.HomeWidgetSettingsSizeSelectedFormat
+            : AppResources.HomeWidgetSettingsSizeFormat;
+        return string.Format(CultureInfo.CurrentCulture, format, title, FormatSize(size));
+    }
 
     partial void OnIsVisibleChanged(bool value)
     {
@@ -574,25 +651,14 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
         await PersistAndRefreshAsync();
     }
 
-    private async Task CycleSizeAsync(HomeWidgetEditorItemViewModel item)
+    private async Task SelectSizeAsync(HomeWidgetEditorItemViewModel item, HomeWidgetSize size)
     {
-        var sizes = item.Descriptor.AllowedSizes;
-        if (sizes.Count <= 1)
+        if (!item.Descriptor.AllowedSizes.Contains(size) || item.Instance.Size == size)
         {
             return;
         }
 
-        var currentIndex = -1;
-        for (var i = 0; i < sizes.Count; i++)
-        {
-            if (sizes[i] == item.Instance.Size)
-            {
-                currentIndex = i;
-                break;
-            }
-        }
-
-        item.Instance.Size = sizes[(currentIndex + 1) % sizes.Count];
+        item.Instance.Size = size;
         await PersistAndRefreshAsync();
     }
 
@@ -889,7 +955,7 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
                 i,
                 visibleKnown.Count,
                 MoveWidgetAsync,
-                CycleSizeAsync,
+                SelectSizeAsync,
                 ToggleVisibilityAsync,
                 OpenConfigAsync,
                 RemoveWidgetAsync));
@@ -905,7 +971,10 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
             .Where(x => x.Descriptor is not null)
             .ToList();
 
-        var arranged = HomeWidgetRowLayout.Arrange(visible, x => x.Instance.Size, _appSettings.Current.TextScale);
+        var arranged = HomeWidgetRowLayout.Arrange(
+            visible,
+            x => HomeWidgetEditorItemViewModel.ResolveEffectiveSize(x.Instance.Size, x.Descriptor!),
+            _appSettings.Current.TextScale);
         foreach (var row in arranged)
         {
             PreviewRows.Add(new HomeWidgetPreviewRow(
@@ -929,8 +998,7 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
         return new HomeWidgetPreviewItem(
             glyph,
             title,
-            HomeWidgetEditorItemViewModel.FormatSize(instance.Size),
-            instance.Size == HomeWidgetSize.Large);
+            HomeWidgetEditorItemViewModel.ResolveEffectiveSize(instance.Size, descriptor));
     }
 
     private void RebuildCatalog()

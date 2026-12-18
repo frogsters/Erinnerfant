@@ -19575,5 +19575,32 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("HomeWidgetPhotoCountOne", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: Größe {1}.
+        /// </summary>
+        public static string HomeWidgetSettingsSizeFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsSizeFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0}: Größe {1}, ausgewählt.
+        /// </summary>
+        public static string HomeWidgetSettingsSizeSelectedFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsSizeSelectedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Freier Platz.
+        /// </summary>
+        public static string HomeWidgetSettingsPreviewEmptyHalf {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsPreviewEmptyHalf", resourceCulture);
+            }
+        }
     }
 }

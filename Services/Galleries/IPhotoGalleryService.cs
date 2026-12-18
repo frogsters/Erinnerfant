@@ -52,4 +52,16 @@ public interface IPhotoGalleryService
 
     /// <summary>Gets all available photos from galleries where <see cref="PhotoGallery.ShowInDashboardWidget"/> is enabled.</summary>
     Task<IReadOnlyList<GalleryPhotoItem>> GetDashboardWidgetPhotosAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Gets all person and place tags attached to <paramref name="photoId"/> (issue #140).</summary>
+    Task<IReadOnlyList<GalleryPhotoTag>> GetPhotoTagsAsync(Guid photoId, CancellationToken cancellationToken = default);
+
+    /// <summary>Gets all person and place tags across all gallery photos (issue #140).</summary>
+    Task<IReadOnlyList<GalleryPhotoTag>> GetAllPhotoTagsAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>Adds a person or place tag to <paramref name="photoId"/> and updates the knowledge database (issue #140).</summary>
+    Task<GalleryPhotoTag?> AddPhotoTagAsync(Guid photoId, GalleryPhotoTagKind kind, string label, Guid? referenceId = null, CancellationToken cancellationToken = default);
+
+    /// <summary>Removes a person or place tag and updates the knowledge database (issue #140).</summary>
+    Task RemovePhotoTagAsync(Guid tagId, CancellationToken cancellationToken = default);
 }

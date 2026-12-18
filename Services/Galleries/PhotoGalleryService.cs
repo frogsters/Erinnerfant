@@ -1,5 +1,7 @@
 using Erinnerfant.Data;
 using Erinnerfant.Models.Galleries;
+using Erinnerfant.Models.Knowledge;
+using Erinnerfant.Services.Knowledge;
 using Erinnerfant.Services.Photos;
 using Microsoft.Extensions.Logging;
 
@@ -16,6 +18,8 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
     };
 
     private readonly IPhotoGalleryRepository _repository;
+    private readonly IGalleryPhotoTagRepository? _tags;
+    private readonly IKnowledgeWriter? _knowledge;
     private readonly GalleryStorageOptions _storage;
     private readonly TimeProvider _time;
     private readonly ILogger<PhotoGalleryService> _logger;
@@ -28,7 +32,9 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         IPhotoGalleryRepository repository,
         GalleryStorageOptions storage,
         TimeProvider time,
-        ILogger<PhotoGalleryService> logger)
+        ILogger<PhotoGalleryService> logger,
+        IGalleryPhotoTagRepository? tags = null,
+        IKnowledgeWriter? knowledge = null)
     {
         ArgumentNullException.ThrowIfNull(repository);
         ArgumentNullException.ThrowIfNull(storage);
@@ -38,6 +44,8 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         _storage = storage;
         _time = time;
         _logger = logger;
+        _tags = tags;
+        _knowledge = knowledge;
     }
 
     /// <inheritdoc />
@@ -129,6 +137,7 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         cancellationToken.ThrowIfCancellationRequested();
         gallery.Title = NormalizeTitle(gallery.Title);
         await _repository.SaveGalleryAsync(gallery).ConfigureAwait(false);
+        await SyncGalleryKnowledgeAsync(gallery, cancellationToken).ConfigureAwait(false);
         _logger.LogInformation(
             "Updated curated gallery '{Title}' ({GalleryId}): games={Games}, widget={Widget}",
             gallery.Title,
@@ -179,6 +188,18 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         cancellationToken.ThrowIfCancellationRequested();
         var photos = await _repository.GetPhotosAsync(galleryId).ConfigureAwait(false);
         await _repository.DeleteGalleryAsync(galleryId).ConfigureAwait(false);
+        foreach (var photo in photos)
+        {
+            if (_tags is not null)
+            {
+                await _tags.DeleteTagsForPhotoAsync(photo.Id, cancellationToken).ConfigureAwait(false);
+            }
+
+            if (_knowledge is not null)
+            {
+                await _knowledge.RemoveAsync(KnowledgeSourceKind.Galleries, photo.Id, cancellationToken).ConfigureAwait(false);
+            }
+        }
 
         await _fileGate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
@@ -266,6 +287,11 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
                 await _repository.SaveGalleryAsync(gallery).ConfigureAwait(false);
             }
 
+            foreach (var photo in addedPhotos)
+            {
+                await SyncPhotoKnowledgeAsync(gallery, photo, cancellationToken).ConfigureAwait(false);
+            }
+
             RaiseChanged();
         }
 
@@ -285,6 +311,12 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
 
         photo.Caption = (caption ?? string.Empty).Trim();
         await _repository.SavePhotoAsync(photo).ConfigureAwait(false);
+        var gallery = await _repository.GetGalleryAsync(photo.GalleryId).ConfigureAwait(false);
+        if (gallery is not null)
+        {
+            await SyncPhotoKnowledgeAsync(gallery, photo, cancellationToken).ConfigureAwait(false);
+        }
+
         RaiseChanged();
     }
 
@@ -355,6 +387,15 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
         }
 
         await _repository.DeletePhotoAsync(photoId).ConfigureAwait(false);
+        if (_tags is not null)
+        {
+            await _tags.DeleteTagsForPhotoAsync(photoId, cancellationToken).ConfigureAwait(false);
+        }
+
+        if (_knowledge is not null)
+        {
+            await _knowledge.RemoveAsync(KnowledgeSourceKind.Galleries, photoId, cancellationToken).ConfigureAwait(false);
+        }
 
         await _fileGate.WaitAsync(cancellationToken).ConfigureAwait(false);
         try
@@ -384,6 +425,119 @@ public sealed class PhotoGalleryService : IPhotoGalleryService
     /// <inheritdoc />
     public Task<IReadOnlyList<GalleryPhotoItem>> GetDashboardWidgetPhotosAsync(CancellationToken cancellationToken = default) =>
         GetFilteredPhotosAsync(g => g.ShowInDashboardWidget, cancellationToken);
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<GalleryPhotoTag>> GetPhotoTagsAsync(Guid photoId, CancellationToken cancellationToken = default)
+    {
+        if (_tags is null)
+        {
+            return [];
+        }
+
+        return await _tags.GetTagsForPhotoAsync(photoId, cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<GalleryPhotoTag>> GetAllPhotoTagsAsync(CancellationToken cancellationToken = default)
+    {
+        if (_tags is null)
+        {
+            return [];
+        }
+
+        return await _tags.GetAllTagsAsync(cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
+    public async Task<GalleryPhotoTag?> AddPhotoTagAsync(
+        Guid photoId,
+        GalleryPhotoTagKind kind,
+        string label,
+        Guid? referenceId = null,
+        CancellationToken cancellationToken = default)
+    {
+        if (_tags is null || string.IsNullOrWhiteSpace(label))
+        {
+            return null;
+        }
+
+        var photo = await _repository.GetPhotoAsync(photoId).ConfigureAwait(false);
+        if (photo is null)
+        {
+            return null;
+        }
+
+        var tag = await _tags.AddTagAsync(new GalleryPhotoTag
+        {
+            Id = Guid.NewGuid(),
+            PhotoId = photoId,
+            Kind = kind,
+            ReferenceId = referenceId,
+            Label = label.Trim(),
+            CreatedAtUtc = _time.GetUtcNow().UtcDateTime
+        }, cancellationToken).ConfigureAwait(false);
+
+        var gallery = await _repository.GetGalleryAsync(photo.GalleryId).ConfigureAwait(false);
+        if (gallery is not null)
+        {
+            await SyncPhotoKnowledgeAsync(gallery, photo, cancellationToken).ConfigureAwait(false);
+        }
+
+        RaiseChanged();
+        return tag;
+    }
+
+    /// <inheritdoc />
+    public async Task RemovePhotoTagAsync(Guid tagId, CancellationToken cancellationToken = default)
+    {
+        if (_tags is null)
+        {
+            return;
+        }
+
+        var existing = await _tags.GetTagAsync(tagId, cancellationToken).ConfigureAwait(false);
+        await _tags.DeleteTagAsync(tagId, cancellationToken).ConfigureAwait(false);
+        if (existing is not null)
+        {
+            var photo = await _repository.GetPhotoAsync(existing.PhotoId).ConfigureAwait(false);
+            var gallery = photo is null ? null : await _repository.GetGalleryAsync(photo.GalleryId).ConfigureAwait(false);
+            if (photo is not null && gallery is not null)
+            {
+                await SyncPhotoKnowledgeAsync(gallery, photo, cancellationToken).ConfigureAwait(false);
+            }
+        }
+
+        RaiseChanged();
+    }
+
+    private async Task SyncGalleryKnowledgeAsync(PhotoGallery gallery, CancellationToken cancellationToken)
+    {
+        if (_knowledge is null)
+        {
+            return;
+        }
+
+        var photos = await _repository.GetPhotosAsync(gallery.Id).ConfigureAwait(false);
+        foreach (var photo in photos)
+        {
+            await SyncPhotoKnowledgeAsync(gallery, photo, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    private async Task SyncPhotoKnowledgeAsync(PhotoGallery gallery, GalleryPhoto photo, CancellationToken cancellationToken)
+    {
+        if (_knowledge is null)
+        {
+            return;
+        }
+
+        var tags = _tags is null
+            ? []
+            : await _tags.GetTagsForPhotoAsync(photo.Id, cancellationToken).ConfigureAwait(false);
+        var personNames = tags.Where(t => t.Kind == GalleryPhotoTagKind.Person).Select(t => t.Label).ToList();
+        var placeNames = tags.Where(t => t.Kind == GalleryPhotoTagKind.Place).Select(t => t.Label).ToList();
+        await _knowledge.WriteGalleryPhotoAsync(gallery, photo, personNames, placeNames, cancellationToken).ConfigureAwait(false);
+    }
 
     private async Task<IReadOnlyList<GalleryPhotoItem>> GetFilteredPhotosAsync(
         Func<PhotoGallery, bool> predicate,

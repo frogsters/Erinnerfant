@@ -125,7 +125,7 @@
                         </VerticalStackLayout>
 
                         <controls:UniformColumnGrid x:Name="ImageAnswerOptions"
-                                                    Columns="2"
+                                                    ColumnCount="2"
                                                     ColumnSpacing="{DynamicResource SpacingS}"
                                                     RowSpacing="{DynamicResource SpacingS}"
                                                     IsVisible="{Binding ShowImageOptions}"

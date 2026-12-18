@@ -106,7 +106,7 @@ public sealed class Issue153CallGroupingTests : IAsyncLifetime
 
         var summary = new DiarySummaryBuilder().Build(Today, Today, entries);
 
-        Assert.Equal("Elisabeth hat angerufen, Du hast Anna angerufen und Du hast Ben angerufen, aber nicht erreicht.", summary.Text);
+        Assert.Equal("Elisabeth hat angerufen, du hast Anna angerufen und du hast Ben angerufen, aber nicht erreicht.", summary.Text);
     }
 
     [Fact]

@@ -70,7 +70,7 @@ public sealed class DiarySummaryBuilderTests
         var summary = _builder.Build(Today, Today, entries);
 
         Assert.Equal(
-            "Ein Termin, 2 Einträge, 2 Anrufe, ein Ortsbesuch und eine Fahrt, darunter „Blumen gegossen“, Termin „Arzt“ um 10:00 Uhr und Du hast Anna angerufen.",
+            "Ein Termin, 2 Einträge, 2 Anrufe, ein Ortsbesuch und eine Fahrt, darunter „Blumen gegossen“, Termin „Arzt“ um 10:00 Uhr und du hast Anna angerufen.",
             summary.Text);
         Assert.Equal(7, summary.EntryCount);
     }
@@ -195,5 +195,31 @@ public sealed class DiarySummaryBuilderTests
         Assert.EndsWith(".", text, StringComparison.Ordinal);
         Assert.Single(text, c => c == '.');
         Assert.True(char.IsUpper(text[0]) || char.IsDigit(text[0]));
+    }
+
+    [Fact]
+    public void Calls_WriteDuInLowerCaseInsideTheSentence()
+    {
+        var entries = new[]
+        {
+            Create(DataPoolSourceKind.Call, Today, "Elisabeth", 9, direction: CallDirection.Incoming),
+            Create(DataPoolSourceKind.Call, Today, "Anna", 11, direction: CallDirection.Outgoing) with { Duration = TimeSpan.FromMinutes(5) },
+            Create(DataPoolSourceKind.Call, Today, "Ben", 12, direction: CallDirection.Outgoing) with { Duration = TimeSpan.Zero }
+        };
+
+        var summary = _builder.Build(Today, Today, entries);
+
+        Assert.Equal("Elisabeth hat angerufen, du hast Anna angerufen und du hast Ben angerufen, aber nicht erreicht.", summary.Text);
+    }
+
+    [Fact]
+    public void Calls_KeepDuCapitalAtTheSentenceStart()
+    {
+        var entries = new[]
+        {
+            Create(DataPoolSourceKind.Call, Today, "Anna", 11, direction: CallDirection.Outgoing) with { Duration = TimeSpan.FromMinutes(5) }
+        };
+
+        Assert.Equal("Du hast Anna angerufen.", _builder.Build(Today, Today, entries).Text);
     }
 }

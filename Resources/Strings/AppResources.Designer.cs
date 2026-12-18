@@ -12189,7 +12189,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sie haben einen verpassten Anruf.
+        ///   Looks up a localized string similar to Anruf verpasst.
         /// </summary>
         public static string DashboardMissedCallsOne {
             get {
@@ -12198,7 +12198,7 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sie haben {0} verpasste Anrufe.
+        ///   Looks up a localized string similar to {0} Anrufe verpasst.
         /// </summary>
         public static string DashboardMissedCallsFormat {
             get {

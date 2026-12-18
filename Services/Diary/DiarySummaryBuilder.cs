@@ -40,7 +40,7 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
             ? string.Format(CultureInfo.InvariantCulture, AppResources.DiarySummaryHighlightsOnlyFormat, highlightText)
             : string.Format(CultureInfo.InvariantCulture, AppResources.DiarySummaryFormat, JoinList(FormatCounts(relevant)), highlightText);
 
-        return new DiarySummary(day, Capitalize(text), relevant.Count);
+        return new DiarySummary(day, Capitalize(LowercaseDuInsideSentence(text)), relevant.Count);
     }
 
     /// <summary>Gets the type of an entry; the order of the values is their importance.</summary>
@@ -214,6 +214,13 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
         var cut = trimmed.LastIndexOf(' ', MaxTitleLength - 1);
         return string.Concat(trimmed.AsSpan(0, cut > 0 ? cut : MaxTitleLength - 1).TrimEnd(), "…");
     }
+
+    /// <summary>
+    /// Writes "Du" in lower case when it stands inside the sentence, e.g. "Elisabeth hat angerufen und du hast Anna
+    /// angerufen" (issue #153). The first word is capitalized afterwards.
+    /// </summary>
+    internal static string LowercaseDuInsideSentence(string text) =>
+        System.Text.RegularExpressions.Regex.Replace(text, @"(?<!^)(?<![.!?]\s)\bDu\b", "du");
 
     private static string Capitalize(string text) =>
         text.Length == 0 ? text : string.Concat(char.ToUpperInvariant(text[0]).ToString(), text.AsSpan(1));

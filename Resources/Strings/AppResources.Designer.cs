@@ -17961,7 +17961,7 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Symbol & Text.
+        ///   Looks up a localized string similar to Symbol &amp; Text.
         /// </summary>
         public static string ButtonPresentationIconWithLabel {
             get {

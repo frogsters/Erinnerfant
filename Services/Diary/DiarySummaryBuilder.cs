@@ -33,7 +33,8 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
             return new DiarySummary(day, day >= today ? AppResources.DiarySummaryEmptyToday : AppResources.DiarySummaryEmptyDay, 0);
         }
 
-        var highlights = SelectHighlights(relevant, MaxHighlights).Select(FormatHighlight).ToList();
+        var highlights = SelectHighlights(GroupCallsByPerson(relevant).ToList(), MaxHighlights).Select(FormatHighlight).ToList();
+        relevant = CountCallsOncePerPerson(relevant);
         var highlightText = JoinList(highlights);
         var text = relevant.Count <= highlights.Count
             ? string.Format(CultureInfo.InvariantCulture, AppResources.DiarySummaryHighlightsOnlyFormat, highlightText)
@@ -50,6 +51,21 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
         DataPoolSourceKind.Place => entry.IsVehicleTrip ? SummaryCategory.Trip : SummaryCategory.Visit,
         _ => SummaryCategory.Event
     };
+
+    /// <summary>
+    /// Replaces the calls with one entry per person (issue #153), so the counts say e.g. "ein Anruf" when one person
+    /// called three times. Other entries stay unchanged.
+    /// </summary>
+    private static List<DataPoolEntry> CountCallsOncePerPerson(List<DataPoolEntry> entries) =>
+        entries
+            .Where(e => e.Kind != DataPoolSourceKind.Call)
+            .Concat(entries.Where(e => e.Kind == DataPoolSourceKind.Call).GroupBy(PersonKey).Select(g => g.First()))
+            .ToList();
+
+    private static string PersonKey(DataPoolEntry call) =>
+        call.RelatedContactId is { } contactId
+            ? contactId.ToString()
+            : "name:" + call.Title.Trim().ToUpperInvariant();
 
     /// <inheritdoc />
     public IReadOnlyList<DataPoolEntry> SelectHighlights(IReadOnlyList<DataPoolEntry> entries, int maxCount)
@@ -70,6 +86,58 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
 
         return picked.OrderBy(e => e.LocalTime).ToList();
     }
+
+    /// <summary>
+    /// Merges the calls of each person into one entry (issue #153), placed at the person's latest call, whose title
+    /// becomes the whole phrase shown in the summary, e.g. "Elisabeth hat angerufen".
+    /// </summary>
+    private static IEnumerable<DataPoolEntry> GroupCallsByPerson(IEnumerable<DataPoolEntry> entries)
+    {
+        var list = entries.ToList();
+        var grouped = list
+            .Where(e => e.Kind == DataPoolSourceKind.Call)
+            .GroupBy(PersonKey)
+            .Select(group =>
+            {
+                var calls = group.OrderBy(e => e.LocalTime).ToList();
+                var latest = calls[^1];
+                return latest with { Title = FormatCallGroup(calls), CallSummaryPhrase = true };
+            });
+        return list.Where(e => e.Kind != DataPoolSourceKind.Call).Concat(grouped);
+    }
+
+    /// <summary>Formats the calls of one person without a time, e.g. "Elisabeth hat 3× angerufen".</summary>
+    internal static string FormatCallGroup(IReadOnlyList<DataPoolEntry> calls)
+    {
+        var name = Shorten(calls[0].Title);
+        static CallOutcome Outcome(DataPoolEntry c) =>
+            CallRules.GetOutcome(c.CallDirection ?? CallDirection.Unknown, Seconds(c), c.IsManualCall);
+
+        var incoming = calls.Count(c => c.CallDirection is CallDirection.Incoming or CallDirection.Missed or CallDirection.Rejected);
+        if (incoming > 1)
+        {
+            return string.Format(CultureInfo.InvariantCulture, AppResources.TodayCallsFromPersonManyFormat, name, incoming);
+        }
+
+        if (incoming == 1)
+        {
+            return string.Format(CultureInfo.InvariantCulture, AppResources.TodayCallFromPersonFormat, name);
+        }
+
+        if (calls.Any(c => c.CallDirection == CallDirection.Outgoing || Outcome(c) == CallOutcome.Manual))
+        {
+            var template = calls.All(c => Outcome(c) == CallOutcome.OutgoingUnanswered)
+                ? AppResources.TodayCallToPersonUnansweredFormat
+                : AppResources.TodayCallToPersonFormat;
+            return string.Format(CultureInfo.InvariantCulture, template, name);
+        }
+
+        return string.Format(CultureInfo.InvariantCulture, AppResources.DiarySummaryCallOtherFormat, name);
+    }
+
+    // Without a known length an outgoing call counts as answered; only a stored length of zero means "not reached".
+    private static int Seconds(DataPoolEntry call) =>
+        call.Duration is { } d ? (int)d.TotalSeconds : call.CallDirection == CallDirection.Outgoing ? 1 : 0;
 
     private static IEnumerable<DataPoolEntry> RankWithinCategory(SummaryCategory category, IEnumerable<DataPoolEntry> entries) => category switch
     {
@@ -103,12 +171,13 @@ public sealed class DiarySummaryBuilder : IDiarySummaryBuilder
 
     private static string FormatHighlight(DataPoolEntry entry)
     {
-        var title = Shorten(entry.Title);
+        var title = entry.CallSummaryPhrase ? entry.Title : Shorten(entry.Title);
         var template = GetCategory(entry) switch
         {
             SummaryCategory.Appointment => entry.HasTimeOfDay
                 ? AppResources.DiarySummaryAppointmentAtFormat
                 : AppResources.DiarySummaryAppointmentFormat,
+            SummaryCategory.Call when entry.CallSummaryPhrase => "{0}",
             SummaryCategory.Call => entry.CallDirection switch
             {
                 CallDirection.Incoming => AppResources.DiarySummaryCallIncomingFormat,

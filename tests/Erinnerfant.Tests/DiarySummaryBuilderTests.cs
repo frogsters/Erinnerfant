@@ -50,7 +50,7 @@ public sealed class DiarySummaryBuilderTests
 
         var summary = _builder.Build(Today, Today, entries);
 
-        Assert.Equal("Termin „Arzt“ um 10:30 Uhr und Anruf von Anna.", summary.Text);
+        Assert.Equal("Termin „Arzt“ um 10:30 Uhr und Anna hat angerufen.", summary.Text);
     }
 
     [Fact]
@@ -70,7 +70,7 @@ public sealed class DiarySummaryBuilderTests
         var summary = _builder.Build(Today, Today, entries);
 
         Assert.Equal(
-            "Ein Termin, 2 Einträge, 2 Anrufe, ein Ortsbesuch und eine Fahrt, darunter „Blumen gegossen“, Termin „Arzt“ um 10:00 Uhr und Anruf bei Anna.",
+            "Ein Termin, 2 Einträge, 2 Anrufe, ein Ortsbesuch und eine Fahrt, darunter „Blumen gegossen“, Termin „Arzt“ um 10:00 Uhr und Du hast Anna angerufen.",
             summary.Text);
         Assert.Equal(7, summary.EntryCount);
     }
@@ -111,7 +111,7 @@ public sealed class DiarySummaryBuilderTests
 
         // The held call and the longest stay come first, then the earliest missed call; the short stay is left out.
         Assert.Equal(
-            "3 Anrufe und 2 Ortsbesuche, darunter verpasster Anruf von Clara, Anruf von Dora und Tochter besucht.",
+            "3 Anrufe und 2 Ortsbesuche, darunter Clara hat angerufen, Dora hat angerufen und Tochter besucht.",
             summary.Text);
     }
 
@@ -127,9 +127,9 @@ public sealed class DiarySummaryBuilderTests
     }
 
     [Theory]
-    [InlineData(CallDirection.Incoming, "Anruf von Eva")]
-    [InlineData(CallDirection.Outgoing, "Anruf bei Eva")]
-    [InlineData(CallDirection.Missed, "Verpasster Anruf von Eva")]
+    [InlineData(CallDirection.Incoming, "Eva hat angerufen")]
+    [InlineData(CallDirection.Outgoing, "Du hast Eva angerufen")]
+    [InlineData(CallDirection.Missed, "Eva hat angerufen")]
     [InlineData(CallDirection.Unknown, "Telefonat mit Eva")]
     public void Calls_AreNamedByTheirDirection(CallDirection direction, string expected)
     {

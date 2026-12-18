@@ -6197,4 +6197,25 @@
   <data name="GalleryEditIncludeInRiddleButton" xml:space="preserve">
     <value>Wieder im Bilderrätsel zeigen</value>
   </data>
+  <data name="TodayCallFromPersonFormat" xml:space="preserve">
+    <value>{0} hat angerufen</value>
+  </data>
+  <data name="TodayCallsFromPersonManyFormat" xml:space="preserve">
+    <value>{0} hat {1}× angerufen</value>
+  </data>
+  <data name="TodayCallToPersonFormat" xml:space="preserve">
+    <value>Du hast {0} angerufen</value>
+  </data>
+  <data name="TodayCallToPersonUnansweredFormat" xml:space="preserve">
+    <value>Du hast {0} angerufen, aber nicht erreicht</value>
+  </data>
+  <data name="CallbackCardRedialTitleFormat" xml:space="preserve">
+    <value>Willst du {0} nochmal anrufen?</value>
+  </data>
+  <data name="CallbackCardMissedTitleFormat" xml:space="preserve">
+    <value>{0} hat angerufen, magst du zurückrufen?</value>
+  </data>
+  <data name="CallbackCardText" xml:space="preserve">
+    <value>Tippe auf die Karte, um anzurufen.</value>
+  </data>
 </root>

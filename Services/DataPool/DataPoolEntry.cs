@@ -53,6 +53,12 @@ public sealed record DataPoolEntry
     /// <summary>Gets a value indicating whether a call was entered manually, so its length is unknown.</summary>
     public bool IsManualCall { get; init; }
 
+    /// <summary>
+    /// Gets a value indicating whether <see cref="Title"/> is already the full summary phrase of a person's calls,
+    /// e.g. "Elisabeth hat angerufen" (issue #153).
+    /// </summary>
+    public bool CallSummaryPhrase { get; init; }
+
     /// <summary>Gets the symbol of a visited place; <c>null</c> for other kinds.</summary>
     public PlaceIcon? PlaceIcon { get; init; }
 

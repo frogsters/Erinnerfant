@@ -18378,5 +18378,68 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("GalleryEditIncludeInRiddleButton", resourceCulture);
             }
         }
-    }
+            /// <summary>
+        ///   Looks up a localized string similar to {0} hat angerufen.
+        /// </summary>
+        public static string TodayCallFromPersonFormat {
+            get {
+                return ResourceManager.GetString("TodayCallFromPersonFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hat {1}× angerufen.
+        /// </summary>
+        public static string TodayCallsFromPersonManyFormat {
+            get {
+                return ResourceManager.GetString("TodayCallsFromPersonManyFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Du hast {0} angerufen.
+        /// </summary>
+        public static string TodayCallToPersonFormat {
+            get {
+                return ResourceManager.GetString("TodayCallToPersonFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Du hast {0} angerufen, aber nicht erreicht.
+        /// </summary>
+        public static string TodayCallToPersonUnansweredFormat {
+            get {
+                return ResourceManager.GetString("TodayCallToPersonUnansweredFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Willst du {0} nochmal anrufen?.
+        /// </summary>
+        public static string CallbackCardRedialTitleFormat {
+            get {
+                return ResourceManager.GetString("CallbackCardRedialTitleFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} hat angerufen, magst du zurückrufen?.
+        /// </summary>
+        public static string CallbackCardMissedTitleFormat {
+            get {
+                return ResourceManager.GetString("CallbackCardMissedTitleFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tippe auf die Karte, um anzurufen..
+        /// </summary>
+        public static string CallbackCardText {
+            get {
+                return ResourceManager.GetString("CallbackCardText", resourceCulture);
+            }
+        }
+        
+}
 }

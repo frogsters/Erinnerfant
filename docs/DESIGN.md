@@ -336,7 +336,7 @@ with Eli the elephant as the warm companion of the app. Games get one shared fra
 ([#136](https://github.com/frogsters/Erinnerfant/issues/136)). The frame is presentation only; game rules, scoring,
 levels, saving open games and read-aloud stay as they are.
 
-Status: proposal for Martin's direction check. No game has been changed yet.
+Status: approved by Martin ([#136](https://github.com/frogsters/Erinnerfant/issues/136)), with the decisions recorded in 13.9.
 
 ### 13.1 Shared game frame (`GameScaffoldView`)
 
@@ -479,9 +479,11 @@ the Erinnerungs-Quiz.
   (the existing `PlayerPickerOverlay` sets `BindingContext`; its visibility stays inside the control).
 - Sizes, colours, radii and spacings come from resources with `DynamicResource` / `StaticResource`.
 
-### 13.9 Open points for the direction check
+### 13.9 Decisions
 
-1. **Player chip:** proposal – remove it from the header; "Spieler wechseln" is offered in the pause overlay and the
-   start overlay. Alternative: keep a small player chip in the header.
-2. **"Später weiter" / "Beenden":** proposal – move them from the footer into the pause overlay opened by Back.
-   Alternative: keep "Beenden" in the footer.
+Martin approved the games spec with these decisions:
+
+1. **Player chip:** the player chip is removed from the header. "Spieler wechseln" is offered in the pause overlay and
+   in the start overlay ("Wer spielt?").
+2. **"Später weiter" / "Beenden":** both move from the footer into the pause overlay, which is opened by the back arrow
+   in the header and by the Android back button.

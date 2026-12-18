@@ -105,6 +105,14 @@ public sealed class ListRepository : IListRepository
     }
 
     /// <inheritdoc />
+    public async Task RestoreItemAsync(ListItem item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        var db = await _connectionProvider.GetConnectionAsync().ConfigureAwait(false);
+        await db.InsertOrReplaceAsync(item).ConfigureAwait(false);
+    }
+
+    /// <inheritdoc />
     public async Task<IReadOnlyList<ListItemTextUsage>> GetItemTextUsageAsync()
     {
         const string sql = """

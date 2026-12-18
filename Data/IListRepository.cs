@@ -38,6 +38,12 @@ public interface IListRepository
     Task DeleteItemAsync(Guid id);
 
     /// <summary>
+    /// Inserts a previously deleted entry again with its own id, state and position (issue #158); does nothing if an
+    /// entry with this id already exists.
+    /// </summary>
+    Task RestoreItemAsync(ListItem item);
+
+    /// <summary>
     /// Gets how often each entry text was used per list type, over active and finished lists.
     /// Texts are trimmed and grouped exactly; case-insensitive merging is left to the caller.
     /// </summary>

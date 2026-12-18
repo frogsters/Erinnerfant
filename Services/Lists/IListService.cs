@@ -58,6 +58,23 @@ public interface IListService
     Task DeleteItemAsync(Guid itemId);
 
     /// <summary>
+    /// Deletes an entry like <see cref="DeleteItemAsync"/> and returns it, so "Rückgängig" can restore it with
+    /// <see cref="RestoreItemAsync"/> (issue #158).
+    /// </summary>
+    /// <returns>The deleted entry with its state and position.</returns>
+    /// <exception cref="KeyNotFoundException">The entry or its list does not exist.</exception>
+    /// <exception cref="InvalidOperationException">The list has already been finished.</exception>
+    Task<ListItem> DeleteItemForUndoAsync(Guid itemId);
+
+    /// <summary>
+    /// Restores an entry deleted by <see cref="DeleteItemForUndoAsync"/> at its former position, with its checked state
+    /// and, if it was checked, its diary event (issue #158). Does nothing if the entry exists again.
+    /// </summary>
+    /// <exception cref="KeyNotFoundException">The list does not exist.</exception>
+    /// <exception cref="InvalidOperationException">The list has already been finished.</exception>
+    Task RestoreItemAsync(ListItem item);
+
+    /// <summary>
     /// Suggests entry texts for <paramref name="query"/> from entries of all lists, including finished ones.
     /// Entries still open in the list itself are not suggested. See <see cref="ListItemSuggestionRanker"/>
     /// for the ranking.

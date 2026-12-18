@@ -155,10 +155,41 @@ public sealed class ListService : IListService
     /// <inheritdoc />
     public async Task DeleteItemAsync(Guid itemId)
     {
+        await DeleteItemForUndoAsync(itemId);
+    }
+
+    /// <inheritdoc />
+    public async Task<ListItem> DeleteItemForUndoAsync(Guid itemId)
+    {
         var (item, _) = await GetChangeableItemAsync(itemId);
         await _repository.DeleteItemAsync(item.Id);
         await RunDiaryUpdateAsync(item.Id, () => DeleteListEventAsync(item.Id));
         _logger.LogInformation("Item {ItemId} deleted from list {ListId}", item.Id, item.ListId);
+        return item;
+    }
+
+    /// <inheritdoc />
+    public async Task RestoreItemAsync(ListItem item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        var list = await GetExistingListAsync(item.ListId);
+        if (!list.IsActive)
+        {
+            throw new InvalidOperationException($"List {list.Id} has already been finished.");
+        }
+
+        if (await _repository.GetItemAsync(item.Id) is not null)
+        {
+            return;
+        }
+
+        await _repository.RestoreItemAsync(item);
+        if (item.IsChecked)
+        {
+            await SyncListEventAsync(item);
+        }
+
+        _logger.LogInformation("Item {ItemId} restored in list {ListId}", item.Id, item.ListId);
     }
 
     /// <inheritdoc />

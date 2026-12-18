@@ -7,7 +7,8 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.DiceQuizPage"
              x:DataType="vm:DiceQuizViewModel"
-             Title="{x:Static strings:AppResources.DiceQuizTitle}">
+             Title="{x:Static strings:AppResources.DiceQuizTitle}"
+             Shell.NavBarIsVisible="False">
 
     <!--
         The "Durchgerüttelt" of issue #35 on the warm wood table, in the shared game layout of issue #36: the game name and
@@ -59,24 +60,16 @@
         </DataTemplate>
     </ContentPage.Resources>
 
-    <Shell.BackButtonBehavior>
-        <BackButtonBehavior Command="{Binding LeaveCommand}" />
-    </Shell.BackButtonBehavior>
-
-    <Shell.TitleView>
-        <controls:GameHeaderView x:Name="GameHeader"
-                                 GameName="{x:Static strings:AppResources.DiceQuizTitle}" />
-    </Shell.TitleView>
-
-    <Grid>
-        <Image Source="{Binding BackgroundFile}"
-               Aspect="AspectFill"
-               AutomationProperties.IsInAccessibleTree="False" />
-
+    <Grid SafeAreaEdges="All">
+        <controls:GameScaffoldView Scaffold="{Binding Scaffold}">
+            <controls:GameScaffoldView.BackgroundContent>
+                <Image Source="{Binding BackgroundFile}"
+                       Aspect="AspectFill"
+                       AutomationProperties.IsInAccessibleTree="False" />
+            </controls:GameScaffoldView.BackgroundContent>
         <Grid x:Name="GameLayout"
-              Style="{StaticResource GamePageGrid}"
-              RowDefinitions="Auto,*,Auto"
-              SafeAreaEdges="All">
+              RowDefinitions="Auto,*"
+              RowSpacing="{DynamicResource SpacingS}">
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding ErrorMessage}"
@@ -131,22 +124,14 @@
                     Padding="{DynamicResource ListItemPadding}"
                     IsVisible="{Binding IsMemorizing}">
                 <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="{DynamicResource SpacingS}">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
-                        <Label Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding LevelText}" />
-                        <Label Grid.Column="1"
-                               Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding TimeText}" />
-                    </Grid>
                     <Label Grid.Row="1"
                            FontSize="{DynamicResource FontSizeBody}"
                            Text="{Binding PromptText}" />
                     <ScrollView x:Name="MemorizeScroll" Grid.Row="2">
                         <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
                                              VerticalOptions="Center">
-                            <FlexLayout x:Name="ItemTable"
-                                        Wrap="Wrap"
-                                        JustifyContent="Center"
+                            <controls:WrapLayout x:Name="ItemTable"
+                                        CentersLines="True"
                                         IsVisible="{Binding ShowsVisualItems}"
                                         SemanticProperties.Description="{x:Static strings:AppResources.DiceQuizItemsDescription}"
                                         BindableLayout.ItemsSource="{Binding Items}">
@@ -171,7 +156,7 @@
                                         </VerticalStackLayout>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
-                            </FlexLayout>
+                            </controls:WrapLayout>
                             <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
                                                  IsVisible="{Binding ShowsSoundControls}">
                                 <Button Style="{StaticResource GameFooterButton}"
@@ -206,8 +191,6 @@
                                Text="{Binding FeedbackText}"
                                IsVisible="{Binding HasFeedback}"
                                SemanticProperties.Description="{Binding FeedbackText}" />
-                        <Label Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding QuestionProgressText}" />
                         <Label Style="{StaticResource SubheadlineLabel}"
                                Text="{Binding QuestionText}"
                                SemanticProperties.HeadingLevel="Level1" />
@@ -217,10 +200,7 @@
                     <ScrollView x:Name="AnswerOptionsScroll"
                                 Grid.Row="1"
                                 IsVisible="{Binding HasOptions}">
-                        <FlexLayout x:Name="AnswerOptions"
-                                    Wrap="Wrap"
-                                    JustifyContent="Start"
-                                    AlignContent="Start"
+                        <controls:WrapLayout x:Name="AnswerOptions"
                                     IsVisible="{Binding HasOptions}"
                                     BindableLayout.ItemsSource="{Binding Options}">
                             <BindableLayout.ItemTemplate>
@@ -230,7 +210,7 @@
                                             Command="{Binding ChooseCommand}" />
                                 </DataTemplate>
                             </BindableLayout.ItemTemplate>
-                        </FlexLayout>
+                        </controls:WrapLayout>
                     </ScrollView>
                     <VerticalStackLayout Grid.Row="2" Spacing="{DynamicResource SpacingS}">
                         <!-- The tapped or spoken answer shares the row with the keyboard field, which stays hidden while suggestions are shown. -->
@@ -344,23 +324,8 @@
                 </Border>
             </ScrollView>
 
-            <!-- Compact game buttons: keep for later, end. -->
-            <Grid x:Name="GameFooter"
-                  Grid.Row="2"
-                  Style="{StaticResource GameFooterGrid}"
-                  ColumnDefinitions="*,*"
-                  IsVisible="{Binding IsPlaying}">
-                <Button Style="{StaticResource GameFooterButton}"
-                        Text="{x:Static strings:AppResources.GameFooterLaterButton}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleLaterDescription}"
-                        Command="{Binding ContinueLaterCommand}" />
-                <Button Grid.Column="1"
-                        Style="{StaticResource GameFooterSecondaryButton}"
-                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
-                        Command="{Binding EndGameCommand}" />
-            </Grid>
         </Grid>
+        </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
                                    SafeAreaEdges="All"

@@ -128,7 +128,8 @@ public sealed partial class SimonSaysViewModel : ViewModelBase, IDisposable
         IDialogService dialogs,
         IUiDispatcher dispatcher,
         TimeProvider timeProvider,
-        ILogger<SimonSaysViewModel> logger)
+        ILogger<SimonSaysViewModel> logger,
+        IGameExitPlacementPolicy? exitPlacement = null)
         : base(logger)
     {
         _engine = engine;
@@ -146,6 +147,7 @@ public sealed partial class SimonSaysViewModel : ViewModelBase, IDisposable
         Pads = new ReadOnlyCollection<SimonSaysPadViewModel>(SimonSaysRound.Pads.Select(p => new SimonSaysPadViewModel(p)).ToList());
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.SimonSays, ct), logger);
+        AttachScaffold(exitPlacement);
     }
 
     /// <summary>Gets the persistent player bar.</summary>

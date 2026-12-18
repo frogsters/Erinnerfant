@@ -18056,5 +18056,54 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+    
+        /// <summary>Looks up a localized string similar to GameScaffoldHelpDescription.</summary>
+        public static string GameScaffoldHelpDescription {
+            get {
+                return ResourceManager.GetString("GameScaffoldHelpDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>Looks up a localized string similar to GameScaffoldHelpTitle.</summary>
+        public static string GameScaffoldHelpTitle {
+            get {
+                return ResourceManager.GetString("GameScaffoldHelpTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>Looks up a localized string similar to GameScaffoldHelpFallback.</summary>
+        public static string GameScaffoldHelpFallback {
+            get {
+                return ResourceManager.GetString("GameScaffoldHelpFallback", resourceCulture);
+            }
+        }
+
+        /// <summary>Looks up a localized string similar to GameScaffoldPauseTitle.</summary>
+        public static string GameScaffoldPauseTitle {
+            get {
+                return ResourceManager.GetString("GameScaffoldPauseTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>Looks up a localized string similar to GameScaffoldPauseSavedMessage.</summary>
+        public static string GameScaffoldPauseSavedMessage {
+            get {
+                return ResourceManager.GetString("GameScaffoldPauseSavedMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>Looks up a localized string similar to GameScaffoldPauseShortMessage.</summary>
+        public static string GameScaffoldPauseShortMessage {
+            get {
+                return ResourceManager.GetString("GameScaffoldPauseShortMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>Looks up a localized string similar to GameScaffoldSwitchPlayerButton.</summary>
+        public static string GameScaffoldSwitchPlayerButton {
+            get {
+                return ResourceManager.GetString("GameScaffoldSwitchPlayerButton", resourceCulture);
+            }
+        }
     }
 }

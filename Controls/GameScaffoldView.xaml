@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+                          x:Class="Erinnerfant.Controls.GameScaffoldView"
+             x:Name="ScaffoldRoot"
+             x:DataType="vm:GameScaffoldViewModel">
+
+    <!--
+        Shared game frame in the "One Eli Stil" (issue #136, docs/DESIGN.md §13): a fixed-height header with back,
+        game title, status pill and "?", the game area, an optional footer with the game's own actions and, depending
+        on "Handy-Erfahrung", "Später weiter" / "Beenden", and the help and pause overlays. The control keeps the
+        game's binding context; its own parts bind to the GameScaffoldViewModel given in Scaffold.
+    -->
+    <Grid>
+        <ContentPresenter x:Name="BackgroundHost" />
+
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <!-- Header -->
+            <Grid x:Name="Header"
+                  ColumnDefinitions="Auto,Auto,*,Auto"
+                  ColumnSpacing="{DynamicResource SpacingS}"
+                  Padding="8,0"
+                  BackgroundColor="{DynamicResource Surface}"
+                  HeightRequest="{Binding HeaderHeight, Source={x:Reference ScaffoldRoot}}">
+                <Border WidthRequest="48"
+                        HeightRequest="48"
+                        StrokeThickness="0"
+                        BackgroundColor="Transparent"
+                        StrokeShape="RoundRectangle 24"
+                        VerticalOptions="Center"
+                        SemanticProperties.Description="{x:Static strings:AppResources.CommonBack}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding BackCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Style="{StaticResource IconLabel}"
+                           Text="{x:Static res:Icons.ChevronLeft}"
+                           FontSize="32"
+                           TextColor="{DynamicResource TextPrimary}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                </Border>
+
+                <Label x:Name="TitleLabel"
+                       Grid.Column="1"
+                       FontSize="{DynamicResource FontSizeBody}"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource TextPrimary}"
+                       Text="{Binding GameTitle}"
+                       MaxLines="1"
+                       LineBreakMode="TailTruncation"
+                       VerticalOptions="Center"
+                       SemanticProperties.HeadingLevel="Level1" />
+
+                <Border x:Name="StatusPill"
+                        Grid.Column="2"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        Padding="12,6"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 18"
+                        BackgroundColor="{DynamicResource FocusBackground}"
+                        IsVisible="{Binding HasStatusText}">
+                    <Label FontSize="{DynamicResource FontSizeSecondary}"
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource TextPrimary}"
+                           Text="{Binding StatusText}"
+                           MaxLines="1"
+                           LineBreakMode="TailTruncation" />
+                </Border>
+
+                <Border Grid.Column="3"
+                        WidthRequest="48"
+                        HeightRequest="48"
+                        StrokeThickness="1"
+                        Stroke="{DynamicResource SurfaceStroke}"
+                        BackgroundColor="{DynamicResource Surface}"
+                        StrokeShape="RoundRectangle 24"
+                        VerticalOptions="Center"
+                        SemanticProperties.Description="{x:Static strings:AppResources.GameScaffoldHelpDescription}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenHelpCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="?"
+                           FontSize="{DynamicResource FontSizeSubheadline}"
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource TextPrimary}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           AutomationProperties.IsInAccessibleTree="False" />
+                </Border>
+            </Grid>
+            <BoxView Grid.Row="1"
+                     HeightRequest="1"
+                     Color="{DynamicResource SurfaceStroke}" />
+
+            <!-- Game area -->
+            <Grid Grid.Row="2"
+                  Padding="{DynamicResource GamePagePadding}">
+                <ContentPresenter x:Name="GameAreaHost" />
+            </Grid>
+
+            <!-- Footer: the game's own actions, then the exit actions for less experienced users. -->
+            <VerticalStackLayout x:Name="GameFooter"
+                                 Grid.Row="3"
+                                 Spacing="{DynamicResource SpacingS}"
+                                 Padding="12,0,12,8">
+                <ContentPresenter x:Name="FooterHost" />
+                <controls:UniformColumnGrid x:Name="ExitActions"
+                                            ColumnCount="2"
+                                            ColumnSpacing="{DynamicResource SpacingS}"
+                                            IsVisible="{Binding ShowsExitActionsInFooter}">
+                    <controls:ActionButton Icon="{x:Static res:Icons.PlayCircle}"
+                                           Label="{x:Static strings:AppResources.GameFooterLaterButton}"
+                                           AccessibleName="{x:Static strings:AppResources.PuzzleLaterDescription}"
+                                           Presentation="{Binding ButtonPresentation}"
+                                           Command="{Binding ContinueLaterCommand}"
+                                           IsVisible="{Binding ShowsContinueLaterInFooter}" />
+                    <controls:ActionButton Icon="{x:Static res:Icons.Close}"
+                                           Label="{x:Static strings:AppResources.PuzzleEndButton}"
+                                           AccessibleName="{x:Static strings:AppResources.PuzzleEndDescription}"
+                                           Presentation="{Binding ButtonPresentation}"
+                                           Command="{Binding EndGameCommand}" />
+                </controls:UniformColumnGrid>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Help overlay -->
+        <Grid x:Name="HelpOverlay"
+              BackgroundColor="{DynamicResource OverlayScrim}"
+              Padding="20"
+              IsVisible="{Binding IsHelpVisible}">
+            <Border Style="{StaticResource CardBorder}"
+                    VerticalOptions="Center"
+                    Padding="20">
+                <ScrollView>
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{x:Static strings:AppResources.GameScaffoldHelpTitle}"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeSubheadline}"
+                               Text="{Binding HelpText}" />
+                        <Grid ColumnDefinitions="*,*"
+                              ColumnSpacing="{DynamicResource SpacingM}">
+                            <controls:ActionButton Icon="{x:Static res:Icons.VolumeUp}"
+                                                   Label="{Binding ReadAloudText}"
+                                                   Presentation="{Binding ButtonPresentation}"
+                                                   Command="{Binding ReadAloudCommand}" />
+                            <controls:ActionButton Grid.Column="1"
+                                                   Icon="{x:Static res:Icons.Close}"
+                                                   Label="{x:Static strings:AppResources.CommonClose}"
+                                                   Presentation="{Binding ButtonPresentation}"
+                                                   Command="{Binding CloseHelpCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+
+        <!-- Pause overlay -->
+        <Grid x:Name="PauseOverlay"
+              BackgroundColor="{DynamicResource OverlayScrim}"
+              IsVisible="{Binding IsPauseVisible}">
+            <Border VerticalOptions="End"
+                    BackgroundColor="{DynamicResource Surface}"
+                    Stroke="{DynamicResource SurfaceStroke}"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 28,28,0,0"
+                    Padding="20,12,20,20">
+                <ScrollView>
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                        <BoxView WidthRequest="40"
+                                 HeightRequest="4"
+                                 CornerRadius="2"
+                                 Color="{DynamicResource SurfaceStroke}"
+                                 HorizontalOptions="Center"
+                                 AutomationProperties.IsInAccessibleTree="False" />
+                        <controls:ElephantMascotView WidthRequest="96"
+                                                     HeightRequest="88"
+                                                     HorizontalOptions="Center"
+                                                     IsAnimated="False" />
+                        <Label Style="{StaticResource HeadlineLabel}"
+                               Text="{x:Static strings:AppResources.GameScaffoldPauseTitle}"
+                               HorizontalTextAlignment="Center"
+                               SemanticProperties.HeadingLevel="Level1" />
+                        <Label FontSize="{DynamicResource FontSizeBody}"
+                               Text="{Binding PauseMessage}"
+                               HorizontalTextAlignment="Center" />
+                        <Button Style="{StaticResource PrimaryButton}"
+                                Text="{x:Static strings:AppResources.AbortKeepPlaying}"
+                                Command="{Binding ResumeCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.GameFooterLaterButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleLaterDescription}"
+                                Command="{Binding ContinueLaterCommand}"
+                                IsVisible="{Binding CanContinueLater}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.GameScaffoldSwitchPlayerButton}"
+                                Command="{Binding SwitchPlayerCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PuzzleEndButton}"
+                                SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
+                                Command="{Binding EndGameCommand}" />
+                    </VerticalStackLayout>
+                </ScrollView>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentView>

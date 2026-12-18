@@ -6059,4 +6059,25 @@
   <data name="InfoHintDescriptionFormat" xml:space="preserve">
     <value>Erklärung: {0}</value>
   </data>
+  <data name="GameScaffoldHelpDescription" xml:space="preserve">
+    <value>Hilfe zum Spiel</value>
+  </data>
+  <data name="GameScaffoldHelpTitle" xml:space="preserve">
+    <value>So geht das Spiel</value>
+  </data>
+  <data name="GameScaffoldHelpFallback" xml:space="preserve">
+    <value>Tippe auf „Wer spielt?“ und wähle, wer spielt. Danach erklärt dir Eli das Spiel.</value>
+  </data>
+  <data name="GameScaffoldPauseTitle" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="GameScaffoldPauseSavedMessage" xml:space="preserve">
+    <value>Dein Spiel bleibt gespeichert. Du kannst später weiterspielen.</value>
+  </data>
+  <data name="GameScaffoldPauseShortMessage" xml:space="preserve">
+    <value>Diese kurze Runde wird nicht gespeichert.</value>
+  </data>
+  <data name="GameScaffoldSwitchPlayerButton" xml:space="preserve">
+    <value>Spieler wechseln</value>
+  </data>
 </root>

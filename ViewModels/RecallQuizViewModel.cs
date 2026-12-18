@@ -91,7 +91,8 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         INavigationService navigation,
         IDialogService dialogs,
         TimeProvider timeProvider,
-        ILogger<RecallQuizViewModel> logger)
+        ILogger<RecallQuizViewModel> logger,
+        IGameExitPlacementPolicy? exitPlacement = null)
         : base(logger)
     {
         _sources = sources;
@@ -106,6 +107,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, () => Task.CompletedTask);
+        AttachScaffold(exitPlacement);
     }
 
     /// <summary>Gets the persistent player chip of the game header.</summary>

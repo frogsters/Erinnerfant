@@ -140,7 +140,8 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         IDialogService dialogs,
         IUiDispatcher dispatcher,
         TimeProvider timeProvider,
-        ILogger<FindHugoViewModel> logger)
+        ILogger<FindHugoViewModel> logger,
+        IGameExitPlacementPolicy? exitPlacement = null)
         : base(logger)
     {
         _engine = engine;
@@ -157,6 +158,7 @@ public sealed partial class FindHugoViewModel : ViewModelBase, IDisposable
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.FindHugo, ct), logger);
+        AttachScaffold(exitPlacement);
     }
 
     /// <summary>Gets the persistent player bar.</summary>

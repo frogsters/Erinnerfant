@@ -405,7 +405,8 @@ every game and in every state. It has three zones and one overlay layer:
 - At most **two** actions. The main action is on the right.
 - Actions follow `ButtonPresentation` (`ActionButton`). Universal actions may stay icon-only with a description.
 - Height at least 56 dp (`ButtonMinHeight`), plus safe area at the bottom.
-- "Später weiter" and "Beenden" are **not** footer buttons any more; they move into the pause overlay.
+- "Später weiter" and "Beenden" always live in the pause overlay. They are also footer buttons unless
+  "Handy-Erfahrung" is at the most experienced level (see 13.9).
 - Progress that is shown in the footer today (Stroop, Simon, reaction, drawing, recall quiz) moves into the status pill.
 
 | Footer shown for | Actions |

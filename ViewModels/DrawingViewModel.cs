@@ -125,7 +125,8 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         IDialogService dialogs,
         IUiDispatcher dispatcher,
         TimeProvider timeProvider,
-        ILogger<DrawingViewModel> logger)
+        ILogger<DrawingViewModel> logger,
+        IGameExitPlacementPolicy? exitPlacement = null)
         : base(logger)
     {
         _engine = engine;
@@ -141,6 +142,7 @@ public sealed partial class DrawingViewModel : ViewModelBase, IDisposable
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.Drawing, ct), logger);
+        AttachScaffold(exitPlacement);
         Sketch.StrokeCompleted += OnStrokeCompleted;
     }
 

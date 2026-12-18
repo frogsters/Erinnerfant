@@ -173,7 +173,8 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         IUiDispatcher dispatcher,
         VoiceInputViewModel voice,
         TimeProvider timeProvider,
-        ILogger<DiceQuizViewModel> logger)
+        ILogger<DiceQuizViewModel> logger,
+        IGameExitPlacementPolicy? exitPlacement = null)
         : base(logger)
     {
         _engine = engine;
@@ -192,6 +193,7 @@ public sealed partial class DiceQuizViewModel : ViewModelBase, IDisposable
         Voice = voice;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.DiceQuiz, ct), logger);
+        AttachScaffold(exitPlacement);
     }
 
     /// <summary>Gets the player bar.</summary>

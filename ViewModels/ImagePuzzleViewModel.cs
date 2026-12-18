@@ -152,7 +152,8 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
         IDialogService dialogs,
         IUiDispatcher dispatcher,
         TimeProvider timeProvider,
-        ILogger<ImagePuzzleViewModel> logger)
+        ILogger<ImagePuzzleViewModel> logger,
+        IGameExitPlacementPolicy? exitPlacement = null)
         : base(logger)
     {
         _engine = engine;
@@ -169,6 +170,7 @@ public sealed partial class ImagePuzzleViewModel : ViewModelBase, IDisposable
         _timeProvider = timeProvider;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, OnSwitchCancelledAsync, ct => adaptive.RecommendAsync(QuizType.ImagePuzzle, ct), logger);
+        AttachScaffold(exitPlacement);
     }
 
     /// <summary>Gets the persistent player bar.</summary>

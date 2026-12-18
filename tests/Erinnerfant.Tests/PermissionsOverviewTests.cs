@@ -4,6 +4,7 @@ using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.PermissionOverview;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.ViewModels;
@@ -259,6 +260,74 @@ public sealed class PermissionsOverviewTests
         Assert.Contains("Routes.PermissionsSettings", shell, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public async Task CallLogRow_WithoutTheDialerRole_AsksForTheRoleFirstInsteadOfTheCallLog()
+    {
+        var platform = new FakePermissionPlatform();
+        platform.States[AppPermissionId.CallLog] = AppPermissionGrantState.Denied;
+        var dialer = new FakeDefaultDialerService { IsDefaultDialer = false };
+        var service = CreateService(platform, dialer: dialer);
+
+        var callLog = (await service.GetStatusesAsync()).Single(s => s.Id == AppPermissionId.CallLog);
+        Assert.True(callLog.NeedsDefaultDialerFirst);
+
+        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance);
+        await vm.RefreshCommand.ExecuteAsync(null);
+        var row = vm.Groups.SelectMany(g => g.Rows).Single(r => r.Id == AppPermissionId.CallLog);
+        Assert.Equal("Erst Erinnerfant als Telefon-App festlegen", row.FeatureHint);
+        Assert.True(row.ShowsAction);
+        Assert.Equal(AppResources.PhoneDefaultBannerButton, row.ActionText);
+    }
+
+    [Fact]
+    public async Task CallLogRow_WithTheDialerRole_RequestsTheCallLogAsBefore()
+    {
+        var platform = new FakePermissionPlatform();
+        platform.States[AppPermissionId.CallLog] = AppPermissionGrantState.Denied;
+        var dialer = new FakeDefaultDialerService { IsDefaultDialer = true };
+        var service = CreateService(platform, dialer: dialer);
+
+        var callLog = (await service.GetStatusesAsync()).Single(s => s.Id == AppPermissionId.CallLog);
+        Assert.False(callLog.NeedsDefaultDialerFirst);
+
+        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance);
+        await vm.RefreshCommand.ExecuteAsync(null);
+        var row = vm.Groups.SelectMany(g => g.Rows).Single(r => r.Id == AppPermissionId.CallLog);
+        Assert.NotEqual(AppResources.PermissionCallLogNeedsDialerHint, row.FeatureHint);
+        Assert.Equal(AppResources.PermissionGrantButton, row.ActionText);
+    }
+
+    [Fact]
+    public async Task CallLogRow_PermissionGrantedButRoleLost_StillOffersTheRole()
+    {
+        var platform = new FakePermissionPlatform();
+        platform.States[AppPermissionId.CallLog] = AppPermissionGrantState.Granted;
+        var service = CreateService(platform, dialer: new FakeDefaultDialerService { IsDefaultDialer = false });
+        var vm = new PermissionsSettingsViewModel(new FakeAdminSession(), service, NullLogger<PermissionsSettingsViewModel>.Instance);
+        await vm.RefreshCommand.ExecuteAsync(null);
+
+        var row = vm.Groups.SelectMany(g => g.Rows).Single(r => r.Id == AppPermissionId.CallLog);
+        Assert.True(row.ShowsAction);
+        Assert.Equal(AppResources.PermissionCallLogNeedsDialerHint, row.FeatureHint);
+    }
+
+    [Fact]
+    public void AndroidCallLogRequest_ChecksTheDialerRoleBeforeShowingTheDialog()
+    {
+        var root = Path.GetDirectoryName(ManifestPath())!;
+        var source = File.ReadAllText(Path.Combine(root, "Services", "AndroidCallLogSource.cs"));
+        var request = source[source.IndexOf("public async Task<bool> RequestPermissionAsync()", StringComparison.Ordinal)..];
+        var guard = request.IndexOf("if (!_dialer.IsDefaultDialer)", StringComparison.Ordinal);
+        var dialog = request.IndexOf("Permissions.RequestAsync<ReadCallLogPermission>", StringComparison.Ordinal);
+        Assert.True(guard >= 0 && dialog > guard, "READ_CALL_LOG must only be requested while ROLE_DIALER is held (#148).");
+
+        var platform = File.ReadAllText(Path.Combine(root, "Services", "PermissionOverview", "AndroidPermissionPlatform.cs"));
+        var callLogCase = platform[platform.IndexOf("case AppPermissionId.CallLog:", StringComparison.Ordinal)..];
+        var role = callLogCase.IndexOf("_dialer.RequestDefaultDialerAsync()", StringComparison.Ordinal);
+        var permission = callLogCase.IndexOf("_callLogSource.RequestPermissionAsync()", StringComparison.Ordinal);
+        Assert.True(role >= 0 && permission > role, "The overview must ask for the phone app role before READ_CALL_LOG (#148).");
+    }
+
     private static List<string> DeclaredPermissions(XDocument manifest) => manifest.Descendants()
         .Where(e => e.Name.LocalName is "uses-permission" or "uses-permission-sdk-23")
         .Select(e => (string?)e.Attribute(AndroidNs + "name"))
@@ -281,9 +350,10 @@ public sealed class PermissionsOverviewTests
     private static PermissionsOverviewService CreateService(
         IPermissionPlatform platform,
         FakeFeatureFlagService? features = null,
-        FakeAppSettingsLauncher? launcher = null) =>
+        FakeAppSettingsLauncher? launcher = null,
+        IDefaultDialerService? dialer = null) =>
         new(platform, features ?? new FakeFeatureFlagService(), new FakeSettingsService(), new FakePlaceTrackingService(),
-            launcher ?? new FakeAppSettingsLauncher(), NullLogger<PermissionsOverviewService>.Instance);
+            launcher ?? new FakeAppSettingsLauncher(), NullLogger<PermissionsOverviewService>.Instance, dialer);
 
     private static PermissionsSettingsViewModel CreateViewModel(
         IPermissionPlatform platform,

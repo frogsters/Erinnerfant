@@ -2,6 +2,7 @@ using System.ComponentModel;
 using Erinnerfant.Controls;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Dashboard;
+using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Theming.Maui;
 using Erinnerfant.ViewModels;
 
@@ -16,12 +17,21 @@ namespace Erinnerfant.Views;
 /// padding of <c>ContentStack</c>, which follows their height at the top of the page, so a collapsing header never
 /// resizes the scroll view or moves the content.
 /// </remarks>
-public partial class MainPage : ContentPage
+public partial class MainPage : ContentPage, IDrawerDragHost
 {
     private const string HeaderAnimationName = "DashboardHeader";
     private const uint HeaderAnimationMilliseconds = 220;
     private const uint ActionMenuAnimationMilliseconds = 180;
     private const double ActionMenuSlideOffset = 24;
+    private const uint DrawerAnimationMilliseconds = 220;
+    private const double DrawerParallax = 0.2;
+    private const double DrawerScrimOpacity = 0.35;
+    private const string DrawerAnimationName = "AppDrawerSlide";
+
+    private readonly IDrawerDragInput _drawerDrag;
+    private double _drawerProgress;
+    private bool _drawerDragging;
+    private bool _drawerShown;
 
     private readonly MainViewModel _viewModel;
     private readonly SceneGroundResourceService _sceneGround;
@@ -30,8 +40,9 @@ public partial class MainPage : ContentPage
     /// <summary>
     /// Initializes a new instance of the <see cref="MainPage"/> class.
     /// </summary>
-    public MainPage(MainViewModel viewModel, SceneGroundResourceService sceneGround)
+    public MainPage(MainViewModel viewModel, SceneGroundResourceService sceneGround, IDrawerDragInput drawerDrag)
     {
+        _drawerDrag = drawerDrag;
         InitializeComponent();
         _sceneGround = sceneGround;
         sceneGround.Initialize();
@@ -46,6 +57,7 @@ public partial class MainPage : ContentPage
         viewModel.Header.PropertyChanged += OnHeaderChanged;
         viewModel.Tamagotchi.PropertyChanged += OnTamagotchiChanged;
         viewModel.Menus.PropertyChanged += OnMenusChanged;
+        viewModel.Apps.PropertyChanged += OnAppsChanged;
         HeaderPanel.SizeChanged += OnStickyTopSizeChanged;
         CompactHeader.SizeChanged += OnStickyTopSizeChanged;
         HelpPanel.SizeChanged += OnStickyTopSizeChanged;
@@ -74,6 +86,8 @@ public partial class MainPage : ContentPage
         base.OnAppearing();
         _ = _sceneGround.RefreshSceneAsync();
         _viewModel.Activate();
+        _drawerDrag.Attach(this);
+        ShowDrawer(_viewModel.Apps.IsDrawerOpen, animated: false);
         await _viewModel.LoadCommand.ExecuteAsync(null);
         await Task.WhenAll(Mascot.PlayEntranceAsync(), _viewModel.GreetAsync());
     }
@@ -107,6 +121,7 @@ public partial class MainPage : ContentPage
     /// <inheritdoc />
     protected override void OnDisappearing()
     {
+        _drawerDrag.Detach(this);
         Mascot.Stop();
         Visitors.Stop();
         _viewModel.Deactivate();
@@ -271,5 +286,127 @@ public partial class MainPage : ContentPage
         {
             SemanticScreenReader.Default.Announce(announcement);
         }
+    }
+
+    /// <inheritdoc />
+    bool IDrawerDragHost.IsDrawerOpen => _viewModel.Apps.IsDrawerOpen;
+
+    /// <inheritdoc />
+    bool IDrawerDragHost.CanMoveDrawer =>
+        !_viewModel.Menus.IsOpen
+        && !_viewModel.Lists.IsOverlayOpen
+        && (_viewModel.Apps.IsDrawerOpen || _viewModel.Apps.ShowDrawerButton);
+
+    /// <inheritdoc />
+    double IDrawerDragHost.DrawerWidth => Width > 0 ? Width : AppDrawer.Width;
+
+    /// <inheritdoc />
+    bool IDrawerDragHost.AnimationsEnabled => _viewModel.Appearance.AnimationsEnabled;
+
+    /// <inheritdoc />
+    void IDrawerDragHost.BeginDrawerDrag()
+    {
+        _drawerDragging = true;
+        AppDrawer.AbortAnimation(DrawerAnimationName);
+        if (!_viewModel.Apps.IsDrawerOpen)
+        {
+            // The closed drawer is hidden; show it off the right edge before it slides in.
+            ApplyDrawerProgress(0);
+            AppDrawer.IsVisible = true;
+        }
+    }
+
+    /// <inheritdoc />
+    void IDrawerDragHost.MoveDrawer(double progress) => ApplyDrawerProgress(progress);
+
+    /// <inheritdoc />
+    void IDrawerDragHost.EndDrawerDrag(bool open)
+    {
+        _drawerDragging = false;
+        if (open != _viewModel.Apps.IsDrawerOpen)
+        {
+            // The view model opens or closes the drawer; OnAppsChanged slides it to its place.
+            if (open)
+            {
+                _viewModel.Apps.OpenDrawerCommand.Execute(null);
+            }
+            else
+            {
+                _viewModel.Apps.CloseDrawerCommand.Execute(null);
+            }
+
+            return;
+        }
+
+        ShowDrawer(open, animated: true);
+    }
+
+    private void OnAppsChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(DashboardAppsViewModel.IsDrawerOpen) && !_drawerDragging)
+        {
+            ShowDrawer(_viewModel.Apps.IsDrawerOpen, animated: _drawerShown || _viewModel.Apps.IsDrawerOpen);
+        }
+    }
+
+    /// <summary>Slides the app drawer to <paramref name="open"/> or puts it there at once (issue #156).</summary>
+    private void ShowDrawer(bool open, bool animated)
+    {
+        AppDrawer.AbortAnimation(DrawerAnimationName);
+        var target = open ? 1 : 0;
+        if (open)
+        {
+            if (!_drawerShown)
+            {
+                ApplyDrawerProgress(0);
+            }
+
+            AppDrawer.IsVisible = true;
+            _drawerShown = true;
+        }
+
+        if (!animated || !_viewModel.Appearance.AnimationsEnabled || Math.Abs(_drawerProgress - target) < 0.001)
+        {
+            ApplyDrawerProgress(target);
+            FinishDrawer(open);
+            return;
+        }
+
+        // The remaining distance decides the duration, so a drawer released near its end does not crawl.
+        var duration = (uint)Math.Max(80, DrawerAnimationMilliseconds * Math.Abs(target - _drawerProgress));
+        var animation = new Animation(ApplyDrawerProgress, _drawerProgress, target, Easing.CubicOut);
+        animation.Commit(
+            AppDrawer,
+            DrawerAnimationName,
+            length: duration,
+            finished: (_, cancelled) =>
+            {
+                if (!cancelled)
+                {
+                    FinishDrawer(open);
+                }
+            });
+    }
+
+    private void FinishDrawer(bool open)
+    {
+        if (!open)
+        {
+            AppDrawer.IsVisible = false;
+            _drawerShown = false;
+        }
+    }
+
+    /// <summary>Places the drawer, the start page beneath it and the dimming for a progress from 0 (closed) to 1 (open).</summary>
+    private void ApplyDrawerProgress(double progress)
+    {
+        _drawerProgress = progress;
+        var width = ((IDrawerDragHost)this).DrawerWidth;
+        AppDrawer.TranslationX = (1 - progress) * width;
+        var shift = -DrawerParallax * progress * width;
+        ContentScroll.TranslationX = shift;
+        StickyTop.TranslationX = shift;
+        AppDrawerScrim.IsVisible = progress > 0;
+        AppDrawerScrim.Opacity = DrawerScrimOpacity * progress;
     }
 }

@@ -520,6 +520,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAdminSessionService, AdminSessionService>();
         builder.Services.AddSingleton<Erinnerfant.Services.Security.IExternalSystemUiGuard, Erinnerfant.Services.Security.ExternalSystemUiGuard>();
         builder.Services.AddSingleton<HorizontalSwipeService>();
+        builder.Services.AddSingleton<IDrawerDragInput, DrawerDragController>();
         builder.Services.AddSingleton<IHorizontalSwipeSource>(services => services.GetRequiredService<HorizontalSwipeService>());
         builder.Services.AddSingleton<IHorizontalSwipeInput>(services => services.GetRequiredService<HorizontalSwipeService>());
         builder.Services.AddSingleton<IUserLockService, UserLockService>();

@@ -29,6 +29,7 @@ public partial class MainViewModel : ViewModelBase
     private readonly WidgetActionMenuViewModel _menus;
     private readonly IDemoHintCycler _demoHints;
     private readonly IHorizontalSwipeSource _swipes;
+    private readonly IDrawerDragInput _drawerDrag;
     private readonly ISetupRequirementService _setupRequirement;
 
     [ObservableProperty]
@@ -64,11 +65,13 @@ public partial class MainViewModel : ViewModelBase
         WidgetActionMenuViewModel menus,
         IDemoHintCycler demoHints,
         IHorizontalSwipeSource swipes,
+        IDrawerDragInput drawerDrag,
         ILogger<MainViewModel> logger)
         : base(logger)
     {
         _demoHints = demoHints;
         _swipes = swipes;
+        _drawerDrag = drawerDrag;
 
         // The start page lives as long as the shell, so the subscription does not outlive it.
         _demoHints.Pulse += (_, _) => MainThread.BeginInvokeOnMainThread(async () => await RefreshDemoAsync());
@@ -308,11 +311,12 @@ public partial class MainViewModel : ViewModelBase
 
     /// <summary>
     /// Follows a swipe of the window while the start page is shown (issue #78): to the left opens the app drawer, to the right
-    /// closes it. Does nothing while the action sheet or a list overlay is open.
+    /// closes it. Does nothing while the action sheet or a list overlay is open. While the start page lets the drawer follow
+    /// the finger (issue #156), the drag decides on release and the finished swipe is ignored here.
     /// </summary>
     private void OnSwiped(object? sender, HorizontalSwipeDirection direction)
     {
-        if (_menus.IsOpen || Lists.IsOverlayOpen)
+        if (_drawerDrag.HasHost || _menus.IsOpen || Lists.IsOverlayOpen)
         {
             return;
         }

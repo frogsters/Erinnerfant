@@ -98,7 +98,8 @@
         <ScrollView x:Name="ContentScroll"
                     Scrolled="OnContentScrolled">
             <!--
-                A swipe to the left opens the app drawer, one to the right closes it (issue #78). It is recognized for the whole
+                A swipe to the left opens the app drawer, one to the right closes it (issue #78); the drawer follows the finger
+            (issue #156). It is recognized for the whole
                 window by IHorizontalSwipeSource: a swipe recognizer in here is not reliably triggered inside a ScrollView on
                 Android. The "Alle Apps" button remains the fallback.
             -->
@@ -987,8 +988,15 @@
             "Zurück" button (the system back button and a swipe to the right close it too), the live search bar, the row "Zuletzt genutzt" and every approved app from A to Z, all in the
             columns of the text size. Only apps the admin approved are offered. It is closed whenever the kiosk mode starts (issue #52).
         -->
+        <!-- Dims the start page while the app drawer slides over it (issue #156). -->
+        <BoxView x:Name="AppDrawerScrim"
+                 Color="Black"
+                 Opacity="0"
+                 IsVisible="False"
+                 InputTransparent="True" />
+
         <Grid x:Name="AppDrawer"
-              IsVisible="{Binding Apps.IsDrawerOpen}"
+              IsVisible="False"
               BackgroundColor="{DynamicResource PageBackground}"
               Padding="{DynamicResource SpacingM}"
               RowDefinitions="Auto,Auto,Auto,*"

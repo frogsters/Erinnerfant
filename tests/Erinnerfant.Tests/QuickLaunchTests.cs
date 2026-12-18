@@ -914,7 +914,8 @@ public sealed class QuickLaunchTests
         var page = Load("Views", "MainPage.xaml");
 
         var drawer = Named(page, "AppDrawer");
-        Assert.Equal("{Binding Apps.IsDrawerOpen}", (string?)drawer.Attribute("IsVisible"));
+        // The page shows and hides the drawer itself, so it can be visible while it slides in with the finger (issue #156).
+        Assert.Equal("False", (string?)drawer.Attribute("IsVisible"));
         Assert.Null(drawer.Attribute("Grid.RowSpan"));
         Assert.Equal("{DynamicResource PageBackground}", (string?)drawer.Attribute("BackgroundColor"));
         Assert.DoesNotContain(drawer.DescendantsAndSelf(), e => e.Attribute("MaximumHeightRequest") is not null);

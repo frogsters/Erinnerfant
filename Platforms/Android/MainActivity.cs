@@ -151,7 +151,18 @@ public class MainActivity : MauiAppCompatActivity
     {
         // The window sees every touch before the views do. The swipe into the app drawer is recognized here, because a swipe
         // recognizer inside a scroll view is not reliably triggered on Android (issue #78); the views still get all touches.
-        var handled = base.DispatchTouchEvent(e);
+        // While the drawer follows the finger (issue #156), the rest of the touch stays with the drawer instead.
+        var drawerTookTouch = false;
+        try
+        {
+            drawerTookTouch = FollowDrawerDrag(e);
+        }
+        catch (Exception ex) when (ex is not OutOfMemoryException)
+        {
+            GetService<ILoggerFactory>()?.CreateLogger<MainActivity>().LogError(ex, "Following the touch for the app drawer failed");
+        }
+
+        var handled = drawerTookTouch || base.DispatchTouchEvent(e);
         try
         {
             // Every new touch keeps an open caregiver mode alive (issue #109).
@@ -168,6 +179,47 @@ public class MainActivity : MauiAppCompatActivity
         }
 
         return handled;
+    }
+
+    /// <summary>
+    /// Offers the touch to the <see cref="IDrawerDragInput"/> before the views get it (issue #156). Returns <c>true</c> when
+    /// the drawer follows the finger and the views must not receive the event; when the drag starts, the views beneath get a
+    /// cancel so no tap, long press or scrolling follows.
+    /// </summary>
+    private bool FollowDrawerDrag(MotionEvent? e)
+    {
+        var density = Resources?.DisplayMetrics?.Density ?? 0;
+        if (e is null || density <= 0 || GetService<IDrawerDragInput>() is not { } input || !input.HasHost)
+        {
+            return false;
+        }
+
+        TouchPhase? phase = e.ActionMasked switch
+        {
+            MotionEventActions.Down => TouchPhase.Down,
+            MotionEventActions.Move => TouchPhase.Move,
+            MotionEventActions.Up => TouchPhase.Up,
+            MotionEventActions.PointerDown or MotionEventActions.Cancel => TouchPhase.Cancel,
+            _ => null
+        };
+        if (phase is not { } touchPhase)
+        {
+            return false;
+        }
+
+        var taken = input.Feed(touchPhase, e.RawX / density, e.RawY / density, e.EventTime, out var dragStarted);
+        if (dragStarted)
+        {
+            var cancel = MotionEvent.Obtain(e);
+            if (cancel is not null)
+            {
+                cancel.Action = MotionEventActions.Cancel;
+                base.DispatchTouchEvent(cancel);
+                cancel.Recycle();
+            }
+        }
+
+        return taken;
     }
 
     /// <inheritdoc />

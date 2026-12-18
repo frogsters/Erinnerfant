@@ -15,7 +15,7 @@ public class ProactiveCardMarkupTests
     public void Card_IsALightTileLikeTheListWidgetsWithTapAndLongPress()
     {
         var elements = Elements();
-        var card = Assert.Single(elements, e => e.Name.LocalName == "Border" && e.Parent?.Name.LocalName == "ContentView");
+        var card = Assert.Single(elements, e => e.Name.LocalName == "Border" && e.Parent?.Name.LocalName == "TaskSwipeHost.CardContent");
         var press = Assert.Single(elements, e => e.Name.LocalName == "PressBehavior");
         var more = Assert.Single(elements, e => e.Name.LocalName == "MoreActionsButton");
 

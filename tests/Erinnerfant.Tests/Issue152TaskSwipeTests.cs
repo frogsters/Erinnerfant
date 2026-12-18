@@ -47,37 +47,119 @@ public sealed class Issue152TaskSwipeTests
         Assert.Equal(TaskSwipeAction.None, TaskSwipe.Resolve(ProactiveCardSecondaryActions.None, -150, 0));
     }
 
-    [Fact]
-    public void Tracker_VerticalMovementFirst_NeverBecomesASwipe()
+    private static TaskSwipeDrag Drag(ProactiveCardSecondaryActions offered, params (double X, double Y)[] points)
     {
-        var tracker = new TaskSwipeTracker();
-        tracker.Press(200, 100, 200);
-        tracker.Move(205, 140);
-        tracker.Move(80, 150);
+        var drag = new TaskSwipeDrag();
+        drag.Press(300, 100, 300);
+        foreach (var (x, y) in points)
+        {
+            drag.Move(x, y, offered);
+        }
 
-        Assert.Equal(TaskSwipeAction.None, tracker.Release(60, 150, All));
+        return drag;
     }
 
     [Fact]
-    public void Tracker_CancelledTouch_IsNoSwipe()
+    public void Drag_HorizontalMovement_MakesTheCardFollowTheFinger()
     {
-        var tracker = new TaskSwipeTracker();
-        tracker.Press(200, 100, 200);
-        tracker.Cancel();
+        var drag = Drag(All, (260, 102), (180, 104));
 
-        Assert.Equal(TaskSwipeAction.None, tracker.Release(50, 100, All));
+        Assert.True(drag.IsDragging);
+        Assert.Equal(-120, drag.Offset);
+        Assert.Equal(TaskSwipeAction.Dismiss, drag.Release(All));
     }
 
     [Fact]
-    public void Tracker_HorizontalSwipe_GivesTheDirection()
+    public void Drag_ToTheRight_ParksTheCard()
     {
-        var tracker = new TaskSwipeTracker();
-        tracker.Press(200, 100, 200);
-        tracker.Move(120, 104);
-        Assert.Equal(TaskSwipeAction.Dismiss, tracker.Release(60, 106, All));
+        var drag = Drag(All, (340, 100), (420, 100));
 
-        tracker.Press(60, 100, 60);
-        Assert.Equal(TaskSwipeAction.Later, tracker.Release(200, 100, All));
+        Assert.Equal(120, drag.Offset);
+        Assert.Equal(TaskSwipeAction.Later, drag.Release(All));
+    }
+
+    [Fact]
+    public void Drag_ReleasedBeforeTheThreshold_SnapsBack()
+    {
+        var drag = Drag(All, (260, 100), (230, 100));
+
+        Assert.True(drag.IsDragging);
+        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+    }
+
+    [Fact]
+    public void Drag_VerticalMovementFirst_StaysScrollingEvenIfItTurnsSideways()
+    {
+        var drag = Drag(All, (302, 140), (150, 150));
+
+        Assert.Equal(TaskSwipeDragState.Scrolling, drag.State);
+        Assert.Equal(0, drag.Offset);
+        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+    }
+
+    [Fact]
+    public void Drag_DiagonalMovement_StaysScrolling()
+    {
+        var drag = Drag(All, (250, 140));
+
+        Assert.Equal(TaskSwipeDragState.Scrolling, drag.State);
+    }
+
+    [Fact]
+    public void Drag_SmallMovement_IsNotDecidedYet()
+    {
+        var drag = Drag(All, (295, 103));
+
+        Assert.Equal(TaskSwipeDragState.Undecided, drag.State);
+        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+    }
+
+    [Fact]
+    public void Drag_StartingAtTheLeftEdge_IsLeftToTheBackGesture()
+    {
+        var drag = new TaskSwipeDrag();
+        drag.Press(10, 100, 10);
+        drag.Move(200, 100, All);
+
+        Assert.False(drag.IsDragging);
+        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+    }
+
+    [Fact]
+    public void Drag_InADirectionTheCardDoesNotOffer_OnlyGivesWayALittleAndNeverCommits()
+    {
+        var drag = Drag(ProactiveCardSecondaryActions.Later, (200, 100), (0, 100));
+
+        Assert.True(drag.IsDragging);
+        Assert.Equal(-TaskSwipeDrag.MaxResistance, drag.Offset);
+        Assert.Equal(TaskSwipeAction.None, drag.Release(ProactiveCardSecondaryActions.Later));
+
+        var right = Drag(ProactiveCardSecondaryActions.Dismiss, (400, 100), (600, 100));
+        Assert.Equal(TaskSwipeDrag.MaxResistance, right.Offset);
+        Assert.Equal(TaskSwipeAction.None, right.Release(ProactiveCardSecondaryActions.Dismiss));
+    }
+
+    [Fact]
+    public void Drag_QuizInvitation_CanOnlyBeDraggedToTheRight()
+    {
+        var left = Drag(ProactiveCardSecondaryActions.Later, (150, 100));
+        Assert.True(left.Offset > -TaskSwipeDrag.MaxResistance - 0.01 && left.Offset < 0);
+        Assert.Equal(TaskSwipeAction.None, left.Release(ProactiveCardSecondaryActions.Later));
+
+        var right = Drag(ProactiveCardSecondaryActions.Later, (450, 100));
+        Assert.Equal(150, right.Offset);
+        Assert.Equal(TaskSwipeAction.Later, right.Release(ProactiveCardSecondaryActions.Later));
+    }
+
+    [Fact]
+    public void Drag_Cancelled_SnapsBackAndIgnoresLaterMoves()
+    {
+        var drag = Drag(All, (150, 100));
+        drag.Cancel();
+
+        Assert.Equal(0, drag.Offset);
+        Assert.Equal(TaskSwipeDragState.Undecided, drag.Move(100, 100, All));
+        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
     }
 
     [Fact]

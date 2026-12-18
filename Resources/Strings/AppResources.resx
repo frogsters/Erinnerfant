@@ -6251,4 +6251,349 @@
   <data name="DefaultDialerHintText" xml:space="preserve">
     <value>Lege Erinnerfant als Standard-Telefon-App fest. Dann sieht Erinnerfant die ganze Anrufliste, und das Tagebuch, der Heute-Bereich und die Rückruf-Aufgaben werden vollständig. Du kannst das jederzeit wieder ändern.</value>
   </data>
+  <data name="HomeWidgetIconPhone" xml:space="preserve">
+    <value>Telefon</value>
+  </data>
+  <data name="HomeWidgetIconContacts" xml:space="preserve">
+    <value>Kontakte</value>
+  </data>
+  <data name="HomeWidgetIconClock" xml:space="preserve">
+    <value>Uhr &amp; Wecker</value>
+  </data>
+  <data name="HomeWidgetIconDiary" xml:space="preserve">
+    <value>Tagebuch</value>
+  </data>
+  <data name="HomeWidgetIconTasks" xml:space="preserve">
+    <value>Aufgaben</value>
+  </data>
+  <data name="HomeWidgetIconAppointments" xml:space="preserve">
+    <value>Termine</value>
+  </data>
+  <data name="HomeWidgetIconLists" xml:space="preserve">
+    <value>Listen</value>
+  </data>
+  <data name="HomeWidgetIconPlaces" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="HomeWidgetIconGalleries" xml:space="preserve">
+    <value>Galerien</value>
+  </data>
+  <data name="HomeWidgetIconGames" xml:space="preserve">
+    <value>Spiele</value>
+  </data>
+  <data name="HomeWidgetIconNews" xml:space="preserve">
+    <value>Nachrichten</value>
+  </data>
+  <data name="HomeWidgetIconNote" xml:space="preserve">
+    <value>Notiz</value>
+  </data>
+  <data name="HomeWidgetCatClockAndWeather" xml:space="preserve">
+    <value>Uhr, Wecker &amp; Wetter</value>
+  </data>
+  <data name="HomeWidgetCatPhoneAndContacts" xml:space="preserve">
+    <value>Telefon &amp; Kontakte</value>
+  </data>
+  <data name="HomeWidgetCatTasks" xml:space="preserve">
+    <value>Aufgaben</value>
+  </data>
+  <data name="HomeWidgetCatDiary" xml:space="preserve">
+    <value>Tagebuch</value>
+  </data>
+  <data name="HomeWidgetCatAppointments" xml:space="preserve">
+    <value>Termine</value>
+  </data>
+  <data name="HomeWidgetCatLists" xml:space="preserve">
+    <value>Listen</value>
+  </data>
+  <data name="HomeWidgetCatPlaces" xml:space="preserve">
+    <value>Orte</value>
+  </data>
+  <data name="HomeWidgetCatGalleries" xml:space="preserve">
+    <value>Galerien &amp; Fotos</value>
+  </data>
+  <data name="HomeWidgetCatGames" xml:space="preserve">
+    <value>Spiele</value>
+  </data>
+  <data name="HomeWidgetCatNews" xml:space="preserve">
+    <value>Nachrichten</value>
+  </data>
+  <data name="HomeWidgetCatApps" xml:space="preserve">
+    <value>Externe Apps</value>
+  </data>
+  <data name="HomeWidgetCatIcons" xml:space="preserve">
+    <value>App-Symbole (Kiosk)</value>
+  </data>
+  <data name="HomeWidgetClockTimeDateTitle" xml:space="preserve">
+    <value>Uhr mit Datum</value>
+  </data>
+  <data name="HomeWidgetClockTimeDateDesc" xml:space="preserve">
+    <value>Große Uhrzeit, Wochentag und Datum.</value>
+  </data>
+  <data name="HomeWidgetClockNextAlarmTitle" xml:space="preserve">
+    <value>Nächster Wecker</value>
+  </data>
+  <data name="HomeWidgetClockNextAlarmDesc" xml:space="preserve">
+    <value>Zeigt den nächsten aktiven Wecker mit Restzeit.</value>
+  </data>
+  <data name="HomeWidgetWeatherCurrentTitle" xml:space="preserve">
+    <value>Wetter</value>
+  </data>
+  <data name="HomeWidgetWeatherCurrentDesc" xml:space="preserve">
+    <value>Aktuelles Wetter mit Temperatur und Ort.</value>
+  </data>
+  <data name="HomeWidgetContactsFavoritesTitle" xml:space="preserve">
+    <value>Favoriten-Kontakte</value>
+  </data>
+  <data name="HomeWidgetContactsFavoritesDesc" xml:space="preserve">
+    <value>Deine wichtigsten Kontakte mit Foto zum schnellen Anrufen.</value>
+  </data>
+  <data name="HomeWidgetPhoneRecentCallsTitle" xml:space="preserve">
+    <value>Letzte Anrufe</value>
+  </data>
+  <data name="HomeWidgetPhoneRecentCallsDesc" xml:space="preserve">
+    <value>Die letzten verpassten, ein- und ausgehenden Anrufe.</value>
+  </data>
+  <data name="HomeWidgetPhoneDialTitle" xml:space="preserve">
+    <value>Nummer wählen</value>
+  </data>
+  <data name="HomeWidgetPhoneDialDesc" xml:space="preserve">
+    <value>Große Kachel, die direkt das Telefon öffnet.</value>
+  </data>
+  <data name="HomeWidgetTasksOpenTitle" xml:space="preserve">
+    <value>Offene Aufgaben</value>
+  </data>
+  <data name="HomeWidgetTasksOpenDesc" xml:space="preserve">
+    <value>Anzahl und nächste offene Aufgaben auf einen Blick.</value>
+  </data>
+  <data name="HomeWidgetDiaryRecentTitle" xml:space="preserve">
+    <value>Letzte Tagebucheinträge</value>
+  </data>
+  <data name="HomeWidgetDiaryRecentDesc" xml:space="preserve">
+    <value>Die letzten Einträge von heute aus deinem Tagebuch.</value>
+  </data>
+  <data name="HomeWidgetAppointmentsUpcomingTitle" xml:space="preserve">
+    <value>Nächste Termine</value>
+  </data>
+  <data name="HomeWidgetAppointmentsUpcomingDesc" xml:space="preserve">
+    <value>Kommende Termine mit Restzeit.</value>
+  </data>
+  <data name="HomeWidgetAppointmentsNextTitle" xml:space="preserve">
+    <value>Nächster Termin</value>
+  </data>
+  <data name="HomeWidgetAppointmentsNextDesc" xml:space="preserve">
+    <value>Nur der allererste kommende Termin, groß dargestellt.</value>
+  </data>
+  <data name="HomeWidgetListsOpenTitle" xml:space="preserve">
+    <value>Offene Listen</value>
+  </data>
+  <data name="HomeWidgetListsOpenDesc" xml:space="preserve">
+    <value>Deine offenen Listen mit schnellem Abhaken.</value>
+  </data>
+  <data name="HomeWidgetListsSingleTitle" xml:space="preserve">
+    <value>Eine bestimmte Liste</value>
+  </data>
+  <data name="HomeWidgetListsSingleDesc" xml:space="preserve">
+    <value>Zeigt gezielt eine vom Betreuer gewählte Liste.</value>
+  </data>
+  <data name="HomeWidgetPlacesMyPlacesTitle" xml:space="preserve">
+    <value>Meine Orte</value>
+  </data>
+  <data name="HomeWidgetPlacesMyPlacesDesc" xml:space="preserve">
+    <value>Kacheln deiner wichtigsten gespeicherten Orte.</value>
+  </data>
+  <data name="HomeWidgetGalleriesRotatingTitle" xml:space="preserve">
+    <value>Erinnerungsfotos</value>
+  </data>
+  <data name="HomeWidgetGalleriesRotatingDesc" xml:space="preserve">
+    <value>Wechselnde Fotos mit Beschreibung aus deinen Galerien.</value>
+  </data>
+  <data name="HomeWidgetGalleriesSingleTitle" xml:space="preserve">
+    <value>Eine Galerie</value>
+  </data>
+  <data name="HomeWidgetGalleriesSingleDesc" xml:space="preserve">
+    <value>Titelbild und Name einer gewählten Galerie.</value>
+  </data>
+  <data name="HomeWidgetGamesContinueTitle" xml:space="preserve">
+    <value>Weiterspielen</value>
+  </data>
+  <data name="HomeWidgetGamesContinueDesc" xml:space="preserve">
+    <value>Zeigt ein angefangenes Spiel zum Weiterspielen.</value>
+  </data>
+  <data name="HomeWidgetGamesLaunchTitle" xml:space="preserve">
+    <value>Spiel starten</value>
+  </data>
+  <data name="HomeWidgetGamesLaunchDesc" xml:space="preserve">
+    <value>Startet direkt ein gewähltes Spiel oder ein zufälliges Spiel.</value>
+  </data>
+  <data name="HomeWidgetGamesOverviewTitle" xml:space="preserve">
+    <value>Spiele-Übersicht</value>
+  </data>
+  <data name="HomeWidgetGamesOverviewDesc" xml:space="preserve">
+    <value>Eine Auswahl deiner Spiele als große Kacheln.</value>
+  </data>
+  <data name="HomeWidgetNewsHeadlinesTitle" xml:space="preserve">
+    <value>Schlagzeilen</value>
+  </data>
+  <data name="HomeWidgetNewsHeadlinesDesc" xml:space="preserve">
+    <value>Aktuelle Überschriften aus deinen freigeschalteten Quellen.</value>
+  </data>
+  <data name="HomeWidgetAppsQuickLaunchTitle" xml:space="preserve">
+    <value>Meine Apps</value>
+  </data>
+  <data name="HomeWidgetAppsQuickLaunchDesc" xml:space="preserve">
+    <value>Deine Schnellstart-Apps (im App-Fixieren-Modus ausgeblendet).</value>
+  </data>
+  <data name="HomeWidgetIconAppTitle" xml:space="preserve">
+    <value>App-Symbol</value>
+  </data>
+  <data name="HomeWidgetIconAppDesc" xml:space="preserve">
+    <value>Einfaches großes Symbol für eine interne App – ideal im Kioskmodus.</value>
+  </data>
+  <data name="HomeWidgetSizeSmall" xml:space="preserve">
+    <value>Klein</value>
+  </data>
+  <data name="HomeWidgetSizeWide" xml:space="preserve">
+    <value>Breit</value>
+  </data>
+  <data name="HomeWidgetSizeLarge" xml:space="preserve">
+    <value>Groß</value>
+  </data>
+  <data name="HomeWidgetSettingsTitle" xml:space="preserve">
+    <value>Startseite einrichten</value>
+  </data>
+  <data name="HomeWidgetSettingsPreviewTitle" xml:space="preserve">
+    <value>Vorschau deiner Startseite</value>
+  </data>
+  <data name="HomeWidgetSettingsFixedTopHint" xml:space="preserve">
+    <value>Kopfbereich mit Eli, Hilfe, Hinweise und Heute bleiben immer fest oben.</value>
+  </data>
+  <data name="HomeWidgetSettingsActiveWidgetsTitle" xml:space="preserve">
+    <value>Widgets auf der Startseite</value>
+  </data>
+  <data name="HomeWidgetSettingsAddButton" xml:space="preserve">
+    <value>Widget hinzufügen</value>
+  </data>
+  <data name="HomeWidgetSettingsConfigureButton" xml:space="preserve">
+    <value>Einstellen</value>
+  </data>
+  <data name="HomeWidgetSettingsRemoveButton" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="HomeWidgetSettingsResetButton" xml:space="preserve">
+    <value>Standard wiederherstellen</value>
+  </data>
+  <data name="HomeWidgetSettingsAlreadyAdded" xml:space="preserve">
+    <value>Bereits vorhanden</value>
+  </data>
+  <data name="HomeWidgetSettingsCatalogTitle" xml:space="preserve">
+    <value>Widget hinzufügen</value>
+  </data>
+  <data name="HomeWidgetSettingsCatalogClose" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="HomeWidgetSettingsConfigTitle" xml:space="preserve">
+    <value>Widget einstellen</value>
+  </data>
+  <data name="HomeWidgetSettingsConfigDone" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="HomeWidgetSettingsMaxItemsLabel" xml:space="preserve">
+    <value>Anzahl angezeigter Einträge</value>
+  </data>
+  <data name="HomeWidgetSettingsSelectAppLabel" xml:space="preserve">
+    <value>Welche App soll das Symbol öffnen?</value>
+  </data>
+  <data name="HomeWidgetSettingsSelectListLabel" xml:space="preserve">
+    <value>Welche Liste soll angezeigt werden?</value>
+  </data>
+  <data name="HomeWidgetSettingsSelectGalleryLabel" xml:space="preserve">
+    <value>Welche Galerie soll angezeigt werden?</value>
+  </data>
+  <data name="HomeWidgetSettingsSelectGameLabel" xml:space="preserve">
+    <value>Welches Spiel soll gestartet werden?</value>
+  </data>
+  <data name="HomeWidgetSettingsRandomGame" xml:space="preserve">
+    <value>Zufälliges Spiel</value>
+  </data>
+  <data name="HomeWidgetSettingsFirstOpenList" xml:space="preserve">
+    <value>Erste offene Liste</value>
+  </data>
+  <data name="HomeWidgetSettingsFirstGallery" xml:space="preserve">
+    <value>Erste Galerie</value>
+  </data>
+  <data name="HomeWidgetContactsSortTitle" xml:space="preserve">
+    <value>Reihenfolge der Kontakte</value>
+  </data>
+  <data name="HomeWidgetContactsSortAutomaticHint" xml:space="preserve">
+    <value>Automatisch sortiert (Herzen, Sterne, letzter Anruf, Name).</value>
+  </data>
+  <data name="HomeWidgetContactsSortManualHint" xml:space="preserve">
+    <value>Von Hand sortiert. Mit den Pfeilen kannst du die Reihenfolge anpassen.</value>
+  </data>
+  <data name="HomeWidgetContactsSortAutoButton" xml:space="preserve">
+    <value>Automatisch sortieren</value>
+  </data>
+  <data name="HomeWidgetContactsMoveUp" xml:space="preserve">
+    <value>Nach oben</value>
+  </data>
+  <data name="HomeWidgetContactsMoveDown" xml:space="preserve">
+    <value>Nach unten</value>
+  </data>
+  <data name="CapabilityResetHomeTitle" xml:space="preserve">
+    <value>Startseite anpassen?</value>
+  </data>
+  <data name="CapabilityResetHomeMessage" xml:space="preserve">
+    <value>Soll die Startseite auf die Standardbelegung für die neue Fähigkeitsstufe zurückgesetzt werden? Deine bisherigen Anpassungen gehen dabei verloren.</value>
+  </data>
+  <data name="CapabilityResetHomeConfirm" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="CapabilityResetHomeKeep" xml:space="preserve">
+    <value>Beibehalten</value>
+  </data>
+  <data name="HomeWidgetResetDefaultTitle" xml:space="preserve">
+    <value>Standard wiederherstellen?</value>
+  </data>
+  <data name="HomeWidgetResetDefaultMessage" xml:space="preserve">
+    <value>Die Startseite wird auf die Standardbelegung deiner aktuellen Fähigkeitsstufe zurückgesetzt.</value>
+  </data>
+  <data name="HomeWidgetResetDefaultConfirm" xml:space="preserve">
+    <value>Zurücksetzen</value>
+  </data>
+  <data name="HomeWidgetResetDefaultCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="HomeWidgetNoAlarm" xml:space="preserve">
+    <value>Kein Wecker gestellt</value>
+  </data>
+  <data name="HomeWidgetNextAlarmInFormat" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="HomeWidgetOpenTasksCountFormat" xml:space="preserve">
+    <value>{0} offene Aufgaben</value>
+  </data>
+  <data name="HomeWidgetOpenTasksOne" xml:space="preserve">
+    <value>1 offene Aufgabe</value>
+  </data>
+  <data name="HomeWidgetDialAction" xml:space="preserve">
+    <value>Nummer wählen</value>
+  </data>
+  <data name="HomeWidgetOpenAllNews" xml:space="preserve">
+    <value>Alle Nachrichten</value>
+  </data>
+  <data name="HomeWidgetOpenAllGames" xml:space="preserve">
+    <value>Alle Spiele</value>
+  </data>
+  <data name="HomeWidgetOpenDiary" xml:space="preserve">
+    <value>Zum Tagebuch</value>
+  </data>
+  <data name="HomeWidgetOpenCalls" xml:space="preserve">
+    <value>Anrufliste öffnen</value>
+  </data>
+  <data name="HomeWidgetPhotoCountFormat" xml:space="preserve">
+    <value>{0} Fotos</value>
+  </data>
+  <data name="HomeWidgetPhotoCountOne" xml:space="preserve">
+    <value>1 Foto</value>
+  </data>
 </root>

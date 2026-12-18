@@ -18540,5 +18540,1040 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
-}
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon.
+        /// </summary>
+        public static string HomeWidgetIconPhone {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconPhone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kontakte.
+        /// </summary>
+        public static string HomeWidgetIconContacts {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconContacts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Uhr &amp; Wecker.
+        /// </summary>
+        public static string HomeWidgetIconClock {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconClock", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch.
+        /// </summary>
+        public static string HomeWidgetIconDiary {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconDiary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aufgaben.
+        /// </summary>
+        public static string HomeWidgetIconTasks {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconTasks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Termine.
+        /// </summary>
+        public static string HomeWidgetIconAppointments {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconAppointments", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Listen.
+        /// </summary>
+        public static string HomeWidgetIconLists {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconLists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte.
+        /// </summary>
+        public static string HomeWidgetIconPlaces {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconPlaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Galerien.
+        /// </summary>
+        public static string HomeWidgetIconGalleries {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconGalleries", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele.
+        /// </summary>
+        public static string HomeWidgetIconGames {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconGames", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nachrichten.
+        /// </summary>
+        public static string HomeWidgetIconNews {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconNews", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Notiz.
+        /// </summary>
+        public static string HomeWidgetIconNote {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconNote", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Uhr, Wecker &amp; Wetter.
+        /// </summary>
+        public static string HomeWidgetCatClockAndWeather {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatClockAndWeather", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Telefon &amp; Kontakte.
+        /// </summary>
+        public static string HomeWidgetCatPhoneAndContacts {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatPhoneAndContacts", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aufgaben.
+        /// </summary>
+        public static string HomeWidgetCatTasks {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatTasks", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Tagebuch.
+        /// </summary>
+        public static string HomeWidgetCatDiary {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatDiary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Termine.
+        /// </summary>
+        public static string HomeWidgetCatAppointments {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatAppointments", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Listen.
+        /// </summary>
+        public static string HomeWidgetCatLists {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatLists", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Orte.
+        /// </summary>
+        public static string HomeWidgetCatPlaces {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatPlaces", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Galerien &amp; Fotos.
+        /// </summary>
+        public static string HomeWidgetCatGalleries {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatGalleries", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele.
+        /// </summary>
+        public static string HomeWidgetCatGames {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatGames", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nachrichten.
+        /// </summary>
+        public static string HomeWidgetCatNews {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatNews", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Externe Apps.
+        /// </summary>
+        public static string HomeWidgetCatApps {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatApps", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App-Symbole (Kiosk).
+        /// </summary>
+        public static string HomeWidgetCatIcons {
+            get {
+                return ResourceManager.GetString("HomeWidgetCatIcons", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Uhr mit Datum.
+        /// </summary>
+        public static string HomeWidgetClockTimeDateTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetClockTimeDateTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Große Uhrzeit, Wochentag und Datum..
+        /// </summary>
+        public static string HomeWidgetClockTimeDateDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetClockTimeDateDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächster Wecker.
+        /// </summary>
+        public static string HomeWidgetClockNextAlarmTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetClockNextAlarmTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt den nächsten aktiven Wecker mit Restzeit..
+        /// </summary>
+        public static string HomeWidgetClockNextAlarmDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetClockNextAlarmDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wetter.
+        /// </summary>
+        public static string HomeWidgetWeatherCurrentTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetWeatherCurrentTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktuelles Wetter mit Temperatur und Ort..
+        /// </summary>
+        public static string HomeWidgetWeatherCurrentDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetWeatherCurrentDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Favoriten-Kontakte.
+        /// </summary>
+        public static string HomeWidgetContactsFavoritesTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsFavoritesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deine wichtigsten Kontakte mit Foto zum schnellen Anrufen..
+        /// </summary>
+        public static string HomeWidgetContactsFavoritesDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsFavoritesDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Anrufe.
+        /// </summary>
+        public static string HomeWidgetPhoneRecentCallsTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetPhoneRecentCallsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die letzten verpassten, ein- und ausgehenden Anrufe..
+        /// </summary>
+        public static string HomeWidgetPhoneRecentCallsDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetPhoneRecentCallsDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nummer wählen.
+        /// </summary>
+        public static string HomeWidgetPhoneDialTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetPhoneDialTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Große Kachel, die direkt das Telefon öffnet..
+        /// </summary>
+        public static string HomeWidgetPhoneDialDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetPhoneDialDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Offene Aufgaben.
+        /// </summary>
+        public static string HomeWidgetTasksOpenTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetTasksOpenTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anzahl und nächste offene Aufgaben auf einen Blick..
+        /// </summary>
+        public static string HomeWidgetTasksOpenDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetTasksOpenDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Letzte Tagebucheinträge.
+        /// </summary>
+        public static string HomeWidgetDiaryRecentTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetDiaryRecentTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die letzten Einträge von heute aus deinem Tagebuch..
+        /// </summary>
+        public static string HomeWidgetDiaryRecentDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetDiaryRecentDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächste Termine.
+        /// </summary>
+        public static string HomeWidgetAppointmentsUpcomingTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetAppointmentsUpcomingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kommende Termine mit Restzeit..
+        /// </summary>
+        public static string HomeWidgetAppointmentsUpcomingDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetAppointmentsUpcomingDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nächster Termin.
+        /// </summary>
+        public static string HomeWidgetAppointmentsNextTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetAppointmentsNextTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nur der allererste kommende Termin, groß dargestellt..
+        /// </summary>
+        public static string HomeWidgetAppointmentsNextDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetAppointmentsNextDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Offene Listen.
+        /// </summary>
+        public static string HomeWidgetListsOpenTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetListsOpenTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deine offenen Listen mit schnellem Abhaken..
+        /// </summary>
+        public static string HomeWidgetListsOpenDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetListsOpenDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eine bestimmte Liste.
+        /// </summary>
+        public static string HomeWidgetListsSingleTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetListsSingleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt gezielt eine vom Betreuer gewählte Liste..
+        /// </summary>
+        public static string HomeWidgetListsSingleDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetListsSingleDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Meine Orte.
+        /// </summary>
+        public static string HomeWidgetPlacesMyPlacesTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetPlacesMyPlacesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kacheln deiner wichtigsten gespeicherten Orte..
+        /// </summary>
+        public static string HomeWidgetPlacesMyPlacesDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetPlacesMyPlacesDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungsfotos.
+        /// </summary>
+        public static string HomeWidgetGalleriesRotatingTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetGalleriesRotatingTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wechselnde Fotos mit Beschreibung aus deinen Galerien..
+        /// </summary>
+        public static string HomeWidgetGalleriesRotatingDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetGalleriesRotatingDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eine Galerie.
+        /// </summary>
+        public static string HomeWidgetGalleriesSingleTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetGalleriesSingleTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Titelbild und Name einer gewählten Galerie..
+        /// </summary>
+        public static string HomeWidgetGalleriesSingleDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetGalleriesSingleDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Weiterspielen.
+        /// </summary>
+        public static string HomeWidgetGamesContinueTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetGamesContinueTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt ein angefangenes Spiel zum Weiterspielen..
+        /// </summary>
+        public static string HomeWidgetGamesContinueDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetGamesContinueDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiel starten.
+        /// </summary>
+        public static string HomeWidgetGamesLaunchTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetGamesLaunchTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startet direkt ein gewähltes Spiel oder ein zufälliges Spiel..
+        /// </summary>
+        public static string HomeWidgetGamesLaunchDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetGamesLaunchDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Spiele-Übersicht.
+        /// </summary>
+        public static string HomeWidgetGamesOverviewTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetGamesOverviewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Eine Auswahl deiner Spiele als große Kacheln..
+        /// </summary>
+        public static string HomeWidgetGamesOverviewDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetGamesOverviewDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schlagzeilen.
+        /// </summary>
+        public static string HomeWidgetNewsHeadlinesTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetNewsHeadlinesTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktuelle Überschriften aus deinen freigeschalteten Quellen..
+        /// </summary>
+        public static string HomeWidgetNewsHeadlinesDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetNewsHeadlinesDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Meine Apps.
+        /// </summary>
+        public static string HomeWidgetAppsQuickLaunchTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetAppsQuickLaunchTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Deine Schnellstart-Apps (im App-Fixieren-Modus ausgeblendet)..
+        /// </summary>
+        public static string HomeWidgetAppsQuickLaunchDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetAppsQuickLaunchDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App-Symbol.
+        /// </summary>
+        public static string HomeWidgetIconAppTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconAppTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einfaches großes Symbol für eine interne App – ideal im Kioskmodus..
+        /// </summary>
+        public static string HomeWidgetIconAppDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetIconAppDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Klein.
+        /// </summary>
+        public static string HomeWidgetSizeSmall {
+            get {
+                return ResourceManager.GetString("HomeWidgetSizeSmall", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Breit.
+        /// </summary>
+        public static string HomeWidgetSizeWide {
+            get {
+                return ResourceManager.GetString("HomeWidgetSizeWide", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Groß.
+        /// </summary>
+        public static string HomeWidgetSizeLarge {
+            get {
+                return ResourceManager.GetString("HomeWidgetSizeLarge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startseite einrichten.
+        /// </summary>
+        public static string HomeWidgetSettingsTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Vorschau deiner Startseite.
+        /// </summary>
+        public static string HomeWidgetSettingsPreviewTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsPreviewTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kopfbereich mit Eli, Hilfe, Hinweise und Heute bleiben immer fest oben..
+        /// </summary>
+        public static string HomeWidgetSettingsFixedTopHint {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsFixedTopHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Widgets auf der Startseite.
+        /// </summary>
+        public static string HomeWidgetSettingsActiveWidgetsTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsActiveWidgetsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Widget hinzufügen.
+        /// </summary>
+        public static string HomeWidgetSettingsAddButton {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsAddButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Einstellen.
+        /// </summary>
+        public static string HomeWidgetSettingsConfigureButton {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsConfigureButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Entfernen.
+        /// </summary>
+        public static string HomeWidgetSettingsRemoveButton {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsRemoveButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard wiederherstellen.
+        /// </summary>
+        public static string HomeWidgetSettingsResetButton {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsResetButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bereits vorhanden.
+        /// </summary>
+        public static string HomeWidgetSettingsAlreadyAdded {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsAlreadyAdded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Widget hinzufügen.
+        /// </summary>
+        public static string HomeWidgetSettingsCatalogTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsCatalogTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Schließen.
+        /// </summary>
+        public static string HomeWidgetSettingsCatalogClose {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsCatalogClose", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Widget einstellen.
+        /// </summary>
+        public static string HomeWidgetSettingsConfigTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsConfigTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Fertig.
+        /// </summary>
+        public static string HomeWidgetSettingsConfigDone {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsConfigDone", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anzahl angezeigter Einträge.
+        /// </summary>
+        public static string HomeWidgetSettingsMaxItemsLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsMaxItemsLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche App soll das Symbol öffnen?.
+        /// </summary>
+        public static string HomeWidgetSettingsSelectAppLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsSelectAppLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Liste soll angezeigt werden?.
+        /// </summary>
+        public static string HomeWidgetSettingsSelectListLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsSelectListLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welche Galerie soll angezeigt werden?.
+        /// </summary>
+        public static string HomeWidgetSettingsSelectGalleryLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsSelectGalleryLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Welches Spiel soll gestartet werden?.
+        /// </summary>
+        public static string HomeWidgetSettingsSelectGameLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsSelectGameLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zufälliges Spiel.
+        /// </summary>
+        public static string HomeWidgetSettingsRandomGame {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsRandomGame", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erste offene Liste.
+        /// </summary>
+        public static string HomeWidgetSettingsFirstOpenList {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsFirstOpenList", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erste Galerie.
+        /// </summary>
+        public static string HomeWidgetSettingsFirstGallery {
+            get {
+                return ResourceManager.GetString("HomeWidgetSettingsFirstGallery", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Reihenfolge der Kontakte.
+        /// </summary>
+        public static string HomeWidgetContactsSortTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsSortTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatisch sortiert (Herzen, Sterne, letzter Anruf, Name)..
+        /// </summary>
+        public static string HomeWidgetContactsSortAutomaticHint {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsSortAutomaticHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Von Hand sortiert. Mit den Pfeilen kannst du die Reihenfolge anpassen..
+        /// </summary>
+        public static string HomeWidgetContactsSortManualHint {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsSortManualHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Automatisch sortieren.
+        /// </summary>
+        public static string HomeWidgetContactsSortAutoButton {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsSortAutoButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nach oben.
+        /// </summary>
+        public static string HomeWidgetContactsMoveUp {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsMoveUp", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nach unten.
+        /// </summary>
+        public static string HomeWidgetContactsMoveDown {
+            get {
+                return ResourceManager.GetString("HomeWidgetContactsMoveDown", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Startseite anpassen?.
+        /// </summary>
+        public static string CapabilityResetHomeTitle {
+            get {
+                return ResourceManager.GetString("CapabilityResetHomeTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Soll die Startseite auf die Standardbelegung für die neue Fähigkeitsstufe zurückgesetzt werden? Deine bisherigen Anpassungen gehen dabei verloren..
+        /// </summary>
+        public static string CapabilityResetHomeMessage {
+            get {
+                return ResourceManager.GetString("CapabilityResetHomeMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurücksetzen.
+        /// </summary>
+        public static string CapabilityResetHomeConfirm {
+            get {
+                return ResourceManager.GetString("CapabilityResetHomeConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Beibehalten.
+        /// </summary>
+        public static string CapabilityResetHomeKeep {
+            get {
+                return ResourceManager.GetString("CapabilityResetHomeKeep", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Standard wiederherstellen?.
+        /// </summary>
+        public static string HomeWidgetResetDefaultTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetResetDefaultTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Die Startseite wird auf die Standardbelegung deiner aktuellen Fähigkeitsstufe zurückgesetzt..
+        /// </summary>
+        public static string HomeWidgetResetDefaultMessage {
+            get {
+                return ResourceManager.GetString("HomeWidgetResetDefaultMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurücksetzen.
+        /// </summary>
+        public static string HomeWidgetResetDefaultConfirm {
+            get {
+                return ResourceManager.GetString("HomeWidgetResetDefaultConfirm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abbrechen.
+        /// </summary>
+        public static string HomeWidgetResetDefaultCancel {
+            get {
+                return ResourceManager.GetString("HomeWidgetResetDefaultCancel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Wecker gestellt.
+        /// </summary>
+        public static string HomeWidgetNoAlarm {
+            get {
+                return ResourceManager.GetString("HomeWidgetNoAlarm", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to in {0}.
+        /// </summary>
+        public static string HomeWidgetNextAlarmInFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetNextAlarmInFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} offene Aufgaben.
+        /// </summary>
+        public static string HomeWidgetOpenTasksCountFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetOpenTasksCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 offene Aufgabe.
+        /// </summary>
+        public static string HomeWidgetOpenTasksOne {
+            get {
+                return ResourceManager.GetString("HomeWidgetOpenTasksOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nummer wählen.
+        /// </summary>
+        public static string HomeWidgetDialAction {
+            get {
+                return ResourceManager.GetString("HomeWidgetDialAction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Nachrichten.
+        /// </summary>
+        public static string HomeWidgetOpenAllNews {
+            get {
+                return ResourceManager.GetString("HomeWidgetOpenAllNews", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Alle Spiele.
+        /// </summary>
+        public static string HomeWidgetOpenAllGames {
+            get {
+                return ResourceManager.GetString("HomeWidgetOpenAllGames", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zum Tagebuch.
+        /// </summary>
+        public static string HomeWidgetOpenDiary {
+            get {
+                return ResourceManager.GetString("HomeWidgetOpenDiary", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufliste öffnen.
+        /// </summary>
+        public static string HomeWidgetOpenCalls {
+            get {
+                return ResourceManager.GetString("HomeWidgetOpenCalls", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos.
+        /// </summary>
+        public static string HomeWidgetPhotoCountFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetPhotoCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Foto.
+        /// </summary>
+        public static string HomeWidgetPhotoCountOne {
+            get {
+                return ResourceManager.GetString("HomeWidgetPhotoCountOne", resourceCulture);
+            }
+        }
+    }
 }

@@ -1,5 +1,6 @@
 using Erinnerfant.Models;
 using Erinnerfant.Models.Galleries;
+using Erinnerfant.Models.HomeWidgets;
 using Erinnerfant.Models.Knowledge;
 using Erinnerfant.Models.Quiz;
 using Microsoft.Extensions.Logging;
@@ -88,6 +89,7 @@ public sealed class SqliteConnectionProvider : ISqliteConnectionProvider, IAsync
             await connection.CreateTableAsync<KnowledgeEntry>().ConfigureAwait(false);
             await connection.CreateTableAsync<PhonebookCacheEntry>().ConfigureAwait(false);
             await connection.CreateTableAsync<PhonebookCacheState>().ConfigureAwait(false);
+            await connection.CreateTableAsync<HomeWidgetInstance>().ConfigureAwait(false);
             await BackfillPersonRolesAsync(connection).ConfigureAwait(false);
             await BackfillScoringExclusionAsync(connection).ConfigureAwait(false);
             await BackfillManualLevelAsync(connection).ConfigureAwait(false);

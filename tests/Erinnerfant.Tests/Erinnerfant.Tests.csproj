@@ -16,6 +16,7 @@
     <Compile Include="..\..\Models\Photos\*.cs" Link="Linked\Models\Photos\%(Filename)%(Extension)" />
     <Compile Include="..\..\Models\Galleries\*.cs" Link="Linked\Models\Galleries\%(Filename)%(Extension)" />
     <Compile Include="..\..\Models\Knowledge\*.cs" Link="Linked\Models\Knowledge\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Models\HomeWidgets\*.cs" Link="Linked\Models\HomeWidgets\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Galleries\*.cs" Link="Linked\Services\Galleries\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Knowledge\*.cs" Link="Linked\Services\Knowledge\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Photos\*.cs" Link="Linked\Services\Photos\%(Filename)%(Extension)" />
@@ -43,6 +44,7 @@
     <Compile Include="..\..\Services\Threading\*.cs" Link="Linked\Services\Threading\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Weather\*.cs" Link="Linked\Services\Weather\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Dashboard\*.cs" Link="Linked\Services\Dashboard\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\HomeWidgets\*.cs" Link="Linked\Services\HomeWidgets\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Kiosk\*.cs" Link="Linked\Services\Kiosk\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Links\*.cs" Link="Linked\Services\Links\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Apps\*.cs" Link="Linked\Services\Apps\%(Filename)%(Extension)" />

@@ -72,7 +72,7 @@ public sealed class Issue149CaregiverEditorAndCapabilityTests
             if (confirmReset)
             {
                 Assert.DoesNotContain(after, w => w.TypeKey == HomeWidgetTypes.IconApp);
-                Assert.Contains(after, w => w.TypeKey == HomeWidgetTypes.ContactsFavorites && w.Size == HomeWidgetSize.Large);
+                Assert.Contains(after, w => w.TypeKey == HomeWidgetTypes.ContactsFavorites && w.Size == HomeWidgetSize.Wide);
             }
             else
             {
@@ -106,6 +106,161 @@ public sealed class Issue149CaregiverEditorAndCapabilityTests
         Assert.DoesNotContain(elements, e => e.Name.LocalName == "ContentPresenter");
         Assert.DoesNotContain(elements, e =>
             e.Attribute("BindingContext") is not null && e.Attribute("IsVisible") is not null);
+    }
+
+    [Fact]
+    public void EditorItem_HidesSizePickerForSingleSizeWidgets_AndShowsOnlyAllowedSizes()
+    {
+        var singleDesc = new HomeWidgetDescriptor(
+            HomeWidgetTypes.ContactsFavorites,
+            HomeWidgetCategory.PhoneAndContacts,
+            "Favoriten-Kontakte",
+            "Beschreibung",
+            "icon",
+            [HomeWidgetSize.Wide],
+            HomeWidgetSize.Wide,
+            IsConfigurable: true);
+
+        // Even if an older stored row still has Large, EffectiveSize normalizes to Wide.
+        var singleInstance = new HomeWidgetInstance
+        {
+            TypeKey = HomeWidgetTypes.ContactsFavorites,
+            Size = HomeWidgetSize.Large
+        };
+
+        var singleItem = new HomeWidgetEditorItemViewModel(
+            singleInstance,
+            singleDesc,
+            0,
+            2,
+            (_, _) => Task.CompletedTask,
+            (_, _) => Task.CompletedTask,
+            (_, _) => Task.CompletedTask,
+            _ => Task.CompletedTask,
+            _ => Task.CompletedTask);
+
+        Assert.False(singleItem.ShowSizePicker);
+        Assert.Equal(HomeWidgetSize.Wide, singleItem.EffectiveSize);
+        Assert.True(singleItem.IsWideSelected);
+        Assert.False(singleItem.SupportsSmall);
+        Assert.False(singleItem.SupportsLarge);
+        Assert.Contains(AppResources.HomeWidgetSettingsConfigureButton, singleItem.ConfigureDescription, StringComparison.Ordinal);
+
+        var tallDesc = new HomeWidgetDescriptor(
+            HomeWidgetTypes.TasksOpen,
+            HomeWidgetCategory.Tasks,
+            "Offene Aufgaben",
+            "Beschreibung",
+            "icon",
+            [HomeWidgetSize.Wide, HomeWidgetSize.Large],
+            HomeWidgetSize.Wide);
+
+        HomeWidgetSize? selected = null;
+        var tallItem = new HomeWidgetEditorItemViewModel(
+            new HomeWidgetInstance { TypeKey = HomeWidgetTypes.TasksOpen, Size = HomeWidgetSize.Wide },
+            tallDesc,
+            1,
+            2,
+            (_, _) => Task.CompletedTask,
+            (_, s) =>
+            {
+                selected = s;
+                return Task.CompletedTask;
+            },
+            (_, _) => Task.CompletedTask,
+            _ => Task.CompletedTask,
+            _ => Task.CompletedTask);
+
+        Assert.True(tallItem.ShowSizePicker);
+        Assert.False(tallItem.SupportsSmall);
+        Assert.True(tallItem.SupportsWide);
+        Assert.True(tallItem.SupportsLarge);
+        Assert.True(tallItem.IsWideSelected);
+        Assert.False(tallItem.IsLargeSelected);
+
+        tallItem.SelectLargeCommand.Execute(null);
+        Assert.Equal(HomeWidgetSize.Large, selected);
+    }
+
+    [Fact]
+    public void PreviewRow_ExposesMutuallyExclusiveTrueToShapeFlags()
+    {
+        var wideRow = new HomeWidgetPreviewRow(new HomeWidgetPreviewItem("g", "Termine", HomeWidgetSize.Wide));
+        Assert.True(wideRow.IsSingleWide);
+        Assert.False(wideRow.IsSingleTall);
+        Assert.False(wideRow.IsLoneSmall);
+        Assert.False(wideRow.IsPaired);
+
+        var tallRow = new HomeWidgetPreviewRow(new HomeWidgetPreviewItem("g", "Aufgaben", HomeWidgetSize.Large));
+        Assert.True(tallRow.IsSingleTall);
+        Assert.False(tallRow.IsSingleWide);
+        Assert.False(tallRow.IsLoneSmall);
+        Assert.False(tallRow.IsPaired);
+
+        var loneSmallRow = new HomeWidgetPreviewRow(new HomeWidgetPreviewItem("g", "Uhr", HomeWidgetSize.Small));
+        Assert.True(loneSmallRow.IsLoneSmall);
+        Assert.False(loneSmallRow.IsSingleWide);
+        Assert.False(loneSmallRow.IsSingleTall);
+        Assert.False(loneSmallRow.IsPaired);
+
+        var pairedRow = new HomeWidgetPreviewRow(
+            new HomeWidgetPreviewItem("g1", "Uhr", HomeWidgetSize.Small),
+            new HomeWidgetPreviewItem("g2", "Wetter", HomeWidgetSize.Small));
+        Assert.True(pairedRow.IsPaired);
+        Assert.False(pairedRow.IsLoneSmall);
+        Assert.False(pairedRow.IsSingleWide);
+        Assert.False(pairedRow.IsSingleTall);
+    }
+
+    [Fact]
+    public void DashboardWidgetSettingsPageXaml_UsesUniform56DpRoundIconButtons_VisualSizePicker_AndNoSwipe()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Erinnerfant.csproj")))
+        {
+            dir = dir.Parent;
+        }
+
+        var path = Path.Combine(dir!.FullName, "Views", "DashboardWidgetSettingsPage.xaml");
+        var text = File.ReadAllText(path);
+        var doc = XDocument.Load(path);
+        var elements = doc.Descendants().ToList();
+
+        // No swipe deletion in the caregiver editor (issue #159).
+        Assert.DoesNotContain(elements, e => e.Name.LocalName is "SwipeGestureRecognizer" or "SwipeView");
+
+        // Uniform 56 dp round icon buttons for gear, up, down, trash.
+        Assert.Contains("Style=\"{StaticResource EditorRoundIconButton}\"", text, StringComparison.Ordinal);
+        Assert.Contains("Icons.Settings", text, StringComparison.Ordinal);
+        Assert.Contains("ConfigureDescription", text, StringComparison.Ordinal);
+
+        // Visual size picker replaces the old cycling text button.
+        Assert.Contains("ShowSizePicker", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("CycleSizeCommand", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void MainPageXaml_PlacesBottomHomeWidgetsInsidePaddedPageLayout_AndUsesUnifiedCardFrame()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Erinnerfant.csproj")))
+        {
+            dir = dir.Parent;
+        }
+
+        var mainPath = Path.Combine(dir!.FullName, "Views", "MainPage.xaml");
+        var mainDoc = XDocument.Load(mainPath);
+        XNamespace x = "http://schemas.microsoft.com/winfx/2009/xaml";
+
+        var bottomWidgets = mainDoc.Descendants().First(e => (string?)e.Attribute(x + "Name") == "BottomHomeWidgets");
+        var parentStack = bottomWidgets.Parent;
+        Assert.NotNull(parentStack);
+        Assert.Equal("VerticalStackLayout", parentStack!.Name.LocalName);
+        Assert.Equal("{StaticResource PageLayout}", (string?)parentStack.Attribute("Style"));
+
+        var hostText = File.ReadAllText(Path.Combine(dir.FullName, "Controls", "HomeWidgetHost.xaml"));
+        Assert.Contains("Style=\"{StaticResource HomeWidgetCardBorder}\"", hostText, StringComparison.Ordinal);
+        Assert.DoesNotContain("Style=\"{StaticResource CardBorder}\"", hostText, StringComparison.Ordinal);
     }
 
     private sealed class RecordingDialogService : IDialogService

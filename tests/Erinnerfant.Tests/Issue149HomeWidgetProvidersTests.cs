@@ -111,6 +111,44 @@ public sealed class Issue149HomeWidgetProvidersTests
             e.Attribute("BindingContext") is not null && e.Attribute("IsVisible") is not null);
     }
 
+    [Fact]
+    public void HomeWidgetCardViewModel_MakesLargeCardsVisiblyTallerThanWideCards()
+    {
+        var wideCard = new HomeWidgetCardViewModel(
+            new HomeWidgetInstance { TypeKey = HomeWidgetTypes.TasksOpen, Size = HomeWidgetSize.Wide },
+            NullLogger.Instance);
+        var largeCard = new HomeWidgetCardViewModel(
+            new HomeWidgetInstance { TypeKey = HomeWidgetTypes.TasksOpen, Size = HomeWidgetSize.Large },
+            NullLogger.Instance);
+
+        Assert.False(wideCard.IsTall);
+        Assert.True(largeCard.IsTall);
+        Assert.True(largeCard.CardMinimumHeight > wideCard.CardMinimumHeight + 50);
+    }
+
+    [Fact]
+    public void ClassicAndItemCountProviders_DoNotOfferDuplicateLargeSize()
+    {
+        var features = new AllEnabledFeatures();
+        var classicProviders = new IHomeWidgetProvider[]
+        {
+            new ContactsFavoritesWidgetProvider(features, NullLogger<ContactsFavoritesWidgetProvider>.Instance),
+            new PlacesMyPlacesWidgetProvider(features, NullLogger<PlacesMyPlacesWidgetProvider>.Instance),
+            new ListsOpenWidgetProvider(features, NullLogger<ListsOpenWidgetProvider>.Instance),
+            new AppointmentsUpcomingWidgetProvider(features, NullLogger<AppointmentsUpcomingWidgetProvider>.Instance),
+            new GalleriesRotatingPhotosWidgetProvider(features, NullLogger<GalleriesRotatingPhotosWidgetProvider>.Instance),
+            new AppsQuickLaunchWidgetProvider(features, NullLogger<AppsQuickLaunchWidgetProvider>.Instance),
+            new GamesContinueWidgetProvider(features, NullLogger<GamesContinueWidgetProvider>.Instance),
+        };
+
+        foreach (var provider in classicProviders)
+        {
+            Assert.Single(provider.Descriptor.AllowedSizes);
+            Assert.Equal(HomeWidgetSize.Wide, provider.Descriptor.AllowedSizes[0]);
+            Assert.Equal(HomeWidgetSize.Wide, provider.Descriptor.DefaultSize);
+        }
+    }
+
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

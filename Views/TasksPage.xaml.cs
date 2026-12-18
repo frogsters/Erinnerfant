@@ -31,6 +31,7 @@ public partial class TasksPage : ContentPage
     protected override void OnDisappearing()
     {
         _viewModel.Deactivate();
+        _viewModel.Feed.DismissUndo();
         base.OnDisappearing();
     }
 

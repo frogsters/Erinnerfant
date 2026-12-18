@@ -15,6 +15,7 @@ public sealed partial class ProactiveCardViewModel
 {
     private readonly Func<ProactiveCardViewModel, Task> _runPrimary;
     private readonly Func<ProactiveCardViewModel, Task> _showActions;
+    private readonly Func<ProactiveCardViewModel, TaskSwipeAction, Task>? _swipe;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ProactiveCardViewModel"/> class.
@@ -22,12 +23,18 @@ public sealed partial class ProactiveCardViewModel
     /// <param name="card">The card data.</param>
     /// <param name="runPrimary">Runs the main action of the card.</param>
     /// <param name="showActions">Offers the secondary actions of the card.</param>
-    public ProactiveCardViewModel(ProactiveCard card, Func<ProactiveCardViewModel, Task> runPrimary, Func<ProactiveCardViewModel, Task> showActions)
+    /// <param name="swipe">Runs the action of a finished swipe (issue #152); without it the card cannot be swiped.</param>
+    public ProactiveCardViewModel(
+        ProactiveCard card,
+        Func<ProactiveCardViewModel, Task> runPrimary,
+        Func<ProactiveCardViewModel, Task> showActions,
+        Func<ProactiveCardViewModel, TaskSwipeAction, Task>? swipe = null)
     {
         ArgumentNullException.ThrowIfNull(card);
         Card = card;
         _runPrimary = runPrimary;
         _showActions = showActions;
+        _swipe = swipe;
     }
 
     /// <summary>Gets the card data.</summary>
@@ -71,6 +78,14 @@ public sealed partial class ProactiveCardViewModel
 
     /// <summary>Gets a value indicating whether secondary actions exist; otherwise the three-dot button is hidden.</summary>
     public bool HasSecondaryActions => Card.SecondaryActions != ProactiveCardSecondaryActions.None;
+
+    /// <summary>Gets the actions the card offers besides its main action; decides which swipe directions work.</summary>
+    public ProactiveCardSecondaryActions OfferedActions => Card.SecondaryActions;
+
+    /// <summary>Gets a value indicating whether the card can be swiped in at least one direction.</summary>
+    public bool CanSwipe => _swipe is not null
+        && (Card.SecondaryActions.HasFlag(ProactiveCardSecondaryActions.Dismiss)
+            || Card.SecondaryActions.HasFlag(ProactiveCardSecondaryActions.Later));
 
     /// <summary>Gets the secondary actions command, or <c>null</c> without secondary actions so the three-dot button hides.</summary>
     public ICommand? SecondaryCommand => HasSecondaryActions ? ShowActionsCommand : null;
@@ -118,6 +133,20 @@ public sealed partial class ProactiveCardViewModel
     /// <summary>Main action, run on tap.</summary>
     [RelayCommand]
     private Task RunPrimaryAsync() => _runPrimary(this);
+
+    /// <summary>Swipe to the left: hides the card, if it offers "Ausblenden".</summary>
+    [RelayCommand]
+    private Task SwipeLeftAsync() => SwipeAsync(TaskSwipeAction.Dismiss);
+
+    /// <summary>Swipe to the right: parks the card, if it offers "Später erinnern".</summary>
+    [RelayCommand]
+    private Task SwipeRightAsync() => SwipeAsync(TaskSwipeAction.Later);
+
+    private Task SwipeAsync(TaskSwipeAction action)
+    {
+        var flag = action == TaskSwipeAction.Dismiss ? ProactiveCardSecondaryActions.Dismiss : ProactiveCardSecondaryActions.Later;
+        return _swipe is not null && Card.SecondaryActions.HasFlag(flag) ? _swipe(this, action) : Task.CompletedTask;
+    }
 
     /// <summary>Secondary actions of the long press and the three-dot button.</summary>
     [RelayCommand]

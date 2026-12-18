@@ -4691,6 +4691,42 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Ausgeblendet: {0}.
+        /// </summary>
+        public static string TasksUndoDismissedFormat {
+            get {
+                return ResourceManager.GetString("TasksUndoDismissedFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf später verschoben: {0}.
+        /// </summary>
+        public static string TasksUndoLaterFormat {
+            get {
+                return ResourceManager.GetString("TasksUndoLaterFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rückgängig.
+        /// </summary>
+        public static string TasksUndoButton {
+            get {
+                return ResourceManager.GetString("TasksUndoButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Rückgängig, die Aufgabe wieder anzeigen.
+        /// </summary>
+        public static string TasksUndoButtonDescription {
+            get {
+                return ResourceManager.GetString("TasksUndoButtonDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Schließen.
         /// </summary>
         public static string CommonClose {

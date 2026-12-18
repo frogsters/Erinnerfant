@@ -19,6 +19,10 @@
             SemanticProperties.Description="{Binding AccessibleText}"
             SemanticProperties.Hint="{Binding AccessibleHint}">
         <Border.Behaviors>
+            <!-- Swipe left hides the task, swipe right parks it (issue #152); the card is only used on the tasks page. -->
+            <controls:TaskSwipeBehavior SwipeLeftCommand="{Binding SwipeLeftCommand}"
+                                        SwipeRightCommand="{Binding SwipeRightCommand}"
+                                        OfferedActions="{Binding OfferedActions}" />
             <controls:PressBehavior Command="{Binding RunPrimaryCommand}"
                                     LongPressCommand="{Binding SecondaryCommand}" />
         </Border.Behaviors>

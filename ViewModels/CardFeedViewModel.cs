@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Models;
@@ -20,6 +21,9 @@ namespace Erinnerfant.ViewModels;
 /// </remarks>
 public sealed partial class CardFeedViewModel : ViewModelBase
 {
+    /// <summary>How long the "Rückgängig" bar stays after a swipe (issue #152).</summary>
+    public static readonly TimeSpan UndoDuration = TimeSpan.FromSeconds(7);
+
     private readonly ICardService _cards;
     private readonly ICardAlertCoordinator _alerts;
     private readonly IPhoneCallLauncher _phone;
@@ -27,8 +31,13 @@ public sealed partial class CardFeedViewModel : ViewModelBase
     private readonly IDialogService _dialogs;
     private readonly IUiDispatcher _dispatcher;
     private readonly CardFeedBuffer _buffer;
+    private readonly TimeProvider _time;
+    private readonly object _undoLock = new();
     private int _refreshVersion;
     private bool _isActive;
+    private ITimer? _undoTimer;
+    private (Guid CardId, TaskSwipeAction Action)? _undo;
+    private int _undoVersion;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CardFeedViewModel"/> class.
@@ -50,6 +59,7 @@ public sealed partial class CardFeedViewModel : ViewModelBase
         _navigation = navigation;
         _dialogs = dialogs;
         _dispatcher = dispatcher;
+        _time = timeProvider;
         _buffer = new CardFeedBuffer(timeProvider, dispatcher.Post);
         _buffer.Flushed += (_, cards) => Show(cards);
         _buffer.ScrollingChanged += (_, isScrolling) => _ = _alerts.SetFeedScrollingAsync(isScrolling);
@@ -60,6 +70,12 @@ public sealed partial class CardFeedViewModel : ViewModelBase
 
     /// <summary>Gets a value indicating whether any card is shown.</summary>
     public bool HasCards => Cards.Count > 0;
+
+    /// <summary>Gets a value indicating whether the "Rückgängig" bar is shown after a swipe (issue #152).</summary>
+    public bool IsUndoVisible => _undo is not null;
+
+    /// <summary>Gets the text of the "Rückgängig" bar, e.g. "Ausgeblendet: Anna Huber".</summary>
+    public string UndoText { get; private set; } = string.Empty;
 
     /// <summary>Starts following card changes, e.g. while the tasks tab is shown.</summary>
     public void Activate()
@@ -129,7 +145,7 @@ public sealed partial class CardFeedViewModel : ViewModelBase
         Cards.Clear();
         foreach (var card in cards)
         {
-            Cards.Add(new ProactiveCardViewModel(card, RunPrimaryAsync, ShowActionsAsync));
+            Cards.Add(new ProactiveCardViewModel(card, RunPrimaryAsync, ShowActionsAsync, SwipeAsync));
         }
 
         OnPropertyChanged(nameof(HasCards));
@@ -142,6 +158,87 @@ public sealed partial class CardFeedViewModel : ViewModelBase
             _phone,
             _navigation,
             () => card.HasSecondaryActions ? ChooseActionAsync(card) : Task.CompletedTask));
+
+    /// <summary>
+    /// A swipe on a card (issue #152): to the left hides it, to the right parks it, each only if the card offers that
+    /// action. The action runs at once and the "Rückgängig" bar offers to restore the card for <see cref="UndoDuration"/>.
+    /// </summary>
+    private Task SwipeAsync(ProactiveCardViewModel card, TaskSwipeAction action) => RunSafeAsync(async () =>
+    {
+        switch (action)
+        {
+            case TaskSwipeAction.Dismiss:
+                await _cards.DismissAsync(card.Id);
+                break;
+            case TaskSwipeAction.Later:
+                await _cards.ParkAsync(card.Id);
+                break;
+            default:
+                return;
+        }
+
+        Logger.LogInformation("Card {CardId} swiped: {Action}", card.Id, action);
+        ShowUndo(card.Id, card.Title, action);
+    });
+
+    private void ShowUndo(Guid cardId, string title, TaskSwipeAction action)
+    {
+        lock (_undoLock)
+        {
+            _undoTimer?.Dispose();
+            _undo = (cardId, action);
+            var version = ++_undoVersion;
+            _undoTimer = _time.CreateTimer(_ => _dispatcher.Post(() => HideUndo(version)), null, UndoDuration, Timeout.InfiniteTimeSpan);
+        }
+
+        var format = action == TaskSwipeAction.Dismiss ? AppResources.TasksUndoDismissedFormat : AppResources.TasksUndoLaterFormat;
+        UndoText = string.Format(CultureInfo.CurrentCulture, format, title);
+        NotifyUndo();
+    }
+
+    private void HideUndo(int? version = null)
+    {
+        lock (_undoLock)
+        {
+            if (version is { } v && v != _undoVersion)
+            {
+                return;
+            }
+
+            _undoTimer?.Dispose();
+            _undoTimer = null;
+            _undo = null;
+        }
+
+        NotifyUndo();
+    }
+
+    private void NotifyUndo()
+    {
+        OnPropertyChanged(nameof(IsUndoVisible));
+        OnPropertyChanged(nameof(UndoText));
+    }
+
+    /// <summary>Restores the card of the last swipe and hides the "Rückgängig" bar.</summary>
+    [RelayCommand]
+    private Task UndoAsync() => RunSafeAsync(async () =>
+    {
+        (Guid CardId, TaskSwipeAction Action)? undo;
+        lock (_undoLock)
+        {
+            undo = _undo;
+        }
+
+        HideUndo();
+        if (undo is { } u)
+        {
+            var restored = await _cards.RestoreAsync(u.CardId);
+            Logger.LogInformation("Undo of {Action} on card {CardId}: restored {Restored}", u.Action, u.CardId, restored);
+        }
+    });
+
+    /// <summary>Hides the "Rückgängig" bar, e.g. when the page is left; the swipe itself stays.</summary>
+    public void DismissUndo() => HideUndo();
 
     private Task ShowActionsAsync(ProactiveCardViewModel card) => RunSafeAsync(() => ChooseActionAsync(card));
 

@@ -12,7 +12,8 @@
         Tasks page of the bottom navigation (issue #71): how many tasks are open with the progress of today, then every
         open hint card, oldest first. A tap on a card does it; long press or the three dots offer "Später" and "Weglegen".
     -->
-    <Grid SafeAreaEdges="All">
+    <Grid SafeAreaEdges="All"
+          RowDefinitions="*,Auto">
         <ScrollView Style="{StaticResource PageScrollView}"
                     Scrolled="OnScrolled">
             <VerticalStackLayout Style="{StaticResource PageLayout}">
@@ -58,5 +59,36 @@
                 </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
+
+        <!--
+            "Rückgängig" after a swipe (issue #152): stays for a few seconds at the bottom, within thumb reach, with a
+            large button that brings the task back.
+        -->
+        <Border x:Name="UndoBar"
+                Grid.Row="1"
+                Style="{StaticResource CardBorder}"
+                Margin="{DynamicResource SpacingM},0,{DynamicResource SpacingM},{DynamicResource SpacingSM}"
+                Padding="{DynamicResource SpacingM},{DynamicResource SpacingSM}"
+                BackgroundColor="{DynamicResource Primary}"
+                IsVisible="{Binding Feed.IsUndoVisible}">
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="{DynamicResource SpacingSM}">
+                <Label VerticalOptions="Center"
+                       Text="{Binding Feed.UndoText}"
+                       TextColor="{DynamicResource OnPrimary}"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation"
+                       SemanticProperties.Description="{Binding Feed.UndoText}" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.TasksUndoButton}"
+                        Command="{Binding Feed.UndoCommand}"
+                        BackgroundColor="{DynamicResource OnPrimary}"
+                        TextColor="{DynamicResource Primary}"
+                        FontAttributes="Bold"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.TasksUndoButtonDescription}" />
+            </Grid>
+        </Border>
     </Grid>
 </ContentPage>

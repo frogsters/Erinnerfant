@@ -1586,6 +1586,18 @@
   <data name="CardActionDismiss" xml:space="preserve">
     <value>Ausblenden</value>
   </data>
+  <data name="TasksUndoDismissedFormat" xml:space="preserve">
+    <value>Ausgeblendet: {0}</value>
+  </data>
+  <data name="TasksUndoLaterFormat" xml:space="preserve">
+    <value>Auf später verschoben: {0}</value>
+  </data>
+  <data name="TasksUndoButton" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="TasksUndoButtonDescription" xml:space="preserve">
+    <value>Rückgängig, die Aufgabe wieder anzeigen</value>
+  </data>
   <data name="CommonClose" xml:space="preserve">
     <value>Schließen</value>
   </data>

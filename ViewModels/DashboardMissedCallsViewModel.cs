@@ -9,7 +9,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.ViewModels;
 
 /// <summary>
-/// The missed-call hint at the top of the start page (issue #116): "Sie haben einen verpassten Anruf" or "Sie haben 3 verpasste
+/// The missed-call hint at the top of the start page (issue #116): "Anruf verpasst" or "3 Anrufe verpasst
 /// Anrufe", never with a name or a number, because many seniors do not open the notification shade. A tap opens the call list
 /// of the phone app and clears the hint; when else it disappears is decided by <see cref="IMissedCallNoticeService"/>.
 /// </summary>

@@ -4086,10 +4086,10 @@
     <value>Tippen öffnet die Liste aller Aufgaben</value>
   </data>
   <data name="DashboardMissedCallsOne" xml:space="preserve">
-    <value>Du hast einen verpassten Anruf</value>
+    <value>Anruf verpasst</value>
   </data>
   <data name="DashboardMissedCallsFormat" xml:space="preserve">
-    <value>Du hast {0} verpasste Anrufe</value>
+    <value>{0} Anrufe verpasst</value>
   </data>
   <data name="DashboardMissedCallsAction" xml:space="preserve">
     <value>Tippen zeigt die Anrufliste</value>

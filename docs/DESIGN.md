@@ -250,7 +250,7 @@ Banners sit at the very top of the start page, full width, like the existing mis
 | Banner | Colour | Text (Du) | Tap |
 |---|---|---|---|
 | Ongoing call | green (call green) with white text / icon | "Du telefonierst mit Elisabeth · Zurück zum Gespräch" | Opens the call screen |
-| Missed calls | \`Primary\` with \`OnPrimary\` | "Du hast einen verpassten Anruf" / "Du hast 3 verpasste Anrufe" | Opens the call list |
+| Missed calls | \`Primary\` with \`OnPrimary\` | "Anruf verpasst" / "3 Anrufe verpasst" | Opens the call list |
 | Action needed (permission, not default phone app) | \`Surface\` with \`Danger\` outline and icon | Short statement + what to do | Opens the fix |
 
 Rules:

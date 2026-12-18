@@ -135,10 +135,10 @@ public sealed class MissedCallNoticeTests
 
         notice.RecordMissedCall(Start.UtcDateTime);
         Assert.True(vm.IsVisible);
-        Assert.Equal("Du hast einen verpassten Anruf", vm.Text);
+        Assert.Equal("Anruf verpasst", vm.Text);
 
         notice.RecordMissedCall(Start.UtcDateTime.AddMinutes(1));
-        Assert.Equal("Du hast 2 verpasste Anrufe", vm.Text);
+        Assert.Equal("2 Anrufe verpasst", vm.Text);
 
         await vm.OpenCommand.ExecuteAsync(null);
 

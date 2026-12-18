@@ -91,6 +91,7 @@ public sealed class AppAccessCoordinator
         {
             _window.Stopped -= OnWindowStopped;
             _window.Resumed -= OnWindowResumed;
+            _window.Activated -= OnWindowActivated;
         }
 
         if (_shell is null)
@@ -102,6 +103,7 @@ public sealed class AppAccessCoordinator
         _window = new Window(new ContentPage());
         _window.Stopped += OnWindowStopped;
         _window.Resumed += OnWindowResumed;
+        _window.Activated += OnWindowActivated;
         _ = ShowInitialPageAsync();
         return _window;
     }
@@ -178,8 +180,22 @@ public sealed class AppAccessCoordinator
     private void OnWindowStopped(object? sender, EventArgs e)
     {
         _wasStopped = true;
+
+        // A permission dialog, role request or system settings page opened by the app itself also stops the window.
+        // Locking then would send the caregiver from the permissions overview to the start page (issue #150).
+        var externalUi = _services.GetService<IExternalSystemUiGuard>();
+        if (externalUi?.IsPending == true)
+        {
+            _logger.LogInformation("Admin tier stays unlocked: the app opened a system screen itself");
+            return;
+        }
+
         _adminSession.Lock(AdminLockReason.AppBackgrounded);
     }
+
+    /// <summary>The app is in the foreground again (also after a pause without a stop), so a pending system screen is over.</summary>
+    private void OnWindowActivated(object? sender, EventArgs e) =>
+        _services.GetService<IExternalSystemUiGuard>()?.End();
 
     private async void OnWindowResumed(object? sender, EventArgs e)
     {

@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>Guards the three steps of the setup assistant and what it stores at the end (issue #117).</summary>
+/// <summary>Guards the 7-step caregiver setup assistant and what it stores at the end (issues #117, #129).</summary>
 public sealed class SetupAssistantTests : IAsyncLifetime
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 17, 10, 0, 0, TimeSpan.Zero);
@@ -22,58 +22,49 @@ public sealed class SetupAssistantTests : IAsyncLifetime
     Task IAsyncLifetime.DisposeAsync() => _db.DisposeAsync().AsTask();
 
     [Fact]
-    public void FirstStart_BeginsWithThePersonalStepAndTheDefaultChoices()
+    public void FirstStart_BeginsWithTheWelcomeStepAndTheDefaultChoices()
     {
         var setup = CreateSetup();
 
-        Assert.True(setup.IsPersonalStep);
+        Assert.True(setup.IsWelcomeStep);
         Assert.False(setup.CanGoBack);
-        Assert.Equal("Schritt 1 von 3", setup.StepCaption);
-        Assert.Equal(DisplayPackage.LightlySupported, setup.Package);
+        Assert.Equal("Schritt 1 von 7", setup.StepCaption);
+        Assert.Equal(5, setup.CapabilityAreas.Count);
+        Assert.Equal(4, setup.HomeScreenCards.Count);
         Assert.Equal(HomeScreenMode.None, setup.HomeScreenMode);
-        Assert.False(setup.IsFineTuned);
-    }
-
-    [Fact]
-    public void Packages_AreOfferedFromStillFitToStronglySupported()
-    {
-        var setup = CreateSetup();
-
-        Assert.Equal(
-            ["Noch fit", "Leicht unterstützt", "Deutlich unterstützt", "Stark unterstützt"],
-            setup.PackageGroup.Options.Select(o => o.Title));
-        Assert.Equal(4, setup.HomeScreenGroup.Options.Count);
     }
 
     [Fact]
     public async Task Back_KeepsTheChoicesMadeSoFar()
     {
         var setup = CreateSetup();
-        await CompletePersonalStepAsync(setup);
-        Select(setup.PackageGroup, DisplayPackage.StronglySupported);
+        await AdvanceToCapabilitiesAsync(setup);
+        setup.CapabilityAreas[0].Select(CapabilityLevel.StrongSupport); // Vision
 
-        await setup.NextCommand.ExecuteAsync(null);
+        await setup.AcceptCapabilitiesCommand.ExecuteAsync(null);
         Assert.True(setup.IsHomeScreenStep);
-        Assert.Equal("Fertig", setup.NextButtonText);
-        Assert.True(setup.TryGoBack());
-        Assert.True(setup.TryGoBack());
+
+        Assert.True(setup.TryGoBack()); // Capabilities
+        Assert.True(setup.TryGoBack()); // Personal
+        Assert.True(setup.TryGoBack()); // Welcome
         Assert.False(setup.TryGoBack());
 
-        Assert.True(setup.IsPersonalStep);
-        Assert.Equal(DisplayPackage.StronglySupported, setup.Package);
+        Assert.True(setup.IsWelcomeStep);
+        Assert.Equal(CapabilityLevel.StrongSupport, setup.CapabilityProfile.Vision);
         Assert.Equal("Maria", setup.UserName);
     }
 
     [Fact]
-    public async Task Finish_StoresThePackageAndTheHomeScreenModeAndOpensTheStartPage()
+    public async Task Finish_StoresTheCapabilityProfileAndHomeScreenModeAndOpensTheStartPage()
     {
         var setup = CreateSetup();
-        await CompletePersonalStepAsync(setup);
-        Select(setup.PackageGroup, DisplayPackage.ClearlySupported);
-        await setup.NextCommand.ExecuteAsync(null);
-        Select(setup.HomeScreenGroup, HomeScreenMode.Kiosk);
+        await AdvanceToCapabilitiesAsync(setup);
+        setup.CapabilityAreas[0].Select(CapabilityLevel.SomeSupport);   // Vision -> Large
+        setup.CapabilityAreas[3].Select(CapabilityLevel.StrongSupport); // Memory -> SimpleView + ButtonOnly
+        await setup.AcceptCapabilitiesCommand.ExecuteAsync(null);
+        SelectHomeScreen(setup, HomeScreenMode.Kiosk);
 
-        await setup.NextCommand.ExecuteAsync(null);
+        await FinishFromHomeScreenAsync(setup);
 
         Assert.Equal(TextScale.Large, _settings.Current.TextScale);
         Assert.True(_settings.Current.SimpleView);
@@ -90,11 +81,11 @@ public sealed class SetupAssistantTests : IAsyncLifetime
     public async Task LauncherAndKiosk_OpenTheHomeChoiceAndPinOnTheReturn()
     {
         var setup = CreateSetup();
-        await CompletePersonalStepAsync(setup);
-        await setup.NextCommand.ExecuteAsync(null);
-        Select(setup.HomeScreenGroup, HomeScreenMode.LauncherAndKiosk);
+        await AdvanceToCapabilitiesAsync(setup);
+        await setup.AcceptCapabilitiesCommand.ExecuteAsync(null);
+        SelectHomeScreen(setup, HomeScreenMode.LauncherAndKiosk);
 
-        await setup.NextCommand.ExecuteAsync(null);
+        await FinishFromHomeScreenAsync(setup);
 
         Assert.Equal(1, _kiosk.HomeSettingsOpened);
         Assert.True(_kiosk.StartRequested);
@@ -106,11 +97,11 @@ public sealed class SetupAssistantTests : IAsyncLifetime
     {
         _kiosk.IsDefaultHomeApp = true;
         var setup = CreateSetup();
-        await CompletePersonalStepAsync(setup);
-        await setup.NextCommand.ExecuteAsync(null);
-        Select(setup.HomeScreenGroup, HomeScreenMode.Launcher);
+        await AdvanceToCapabilitiesAsync(setup);
+        await setup.AcceptCapabilitiesCommand.ExecuteAsync(null);
+        SelectHomeScreen(setup, HomeScreenMode.Launcher);
 
-        await setup.NextCommand.ExecuteAsync(null);
+        await FinishFromHomeScreenAsync(setup);
 
         Assert.True(_settings.Current.EnableHomeLauncher);
         Assert.Equal(0, _kiosk.HomeSettingsOpened);
@@ -124,48 +115,48 @@ public sealed class SetupAssistantTests : IAsyncLifetime
         _kiosk.LockState = KioskLockState.Pinned;
         var setup = CreateSetup();
         Assert.Equal(HomeScreenMode.Kiosk, setup.HomeScreenMode);
-        await CompletePersonalStepAsync(setup);
-        await setup.NextCommand.ExecuteAsync(null);
-        Select(setup.HomeScreenGroup, HomeScreenMode.None);
+        await AdvanceToCapabilitiesAsync(setup);
+        await setup.AcceptCapabilitiesCommand.ExecuteAsync(null);
+        SelectHomeScreen(setup, HomeScreenMode.None);
 
-        await setup.NextCommand.ExecuteAsync(null);
+        await FinishFromHomeScreenAsync(setup);
 
         Assert.False(_settings.Current.StartInKioskMode);
         Assert.Equal(1, _kiosk.StopCalls);
     }
 
     [Fact]
-    public void Rerun_PreselectsTheCurrentPackageOrFlagsFineTunedSettings()
-    {
-        _settings.Save(SetupPresets.ApplyPackage(new AppSettings(), DisplayPackage.StillFit));
-        Assert.Equal(DisplayPackage.StillFit, CreateSetup().Package);
-
-        _settings.Save(_settings.Current with { TextScale = TextScale.ExtraSmall });
-        Assert.True(CreateSetup().IsFineTuned);
-    }
-
-    [Fact]
     public async Task LeavingHalfway_StoresNothing()
     {
         var setup = CreateSetup();
-        await CompletePersonalStepAsync(setup);
-        Select(setup.PackageGroup, DisplayPackage.StronglySupported);
-        await setup.NextCommand.ExecuteAsync(null);
+        await AdvanceToCapabilitiesAsync(setup);
+        setup.CapabilityAreas[0].Select(CapabilityLevel.StrongSupport);
+        await setup.AcceptCapabilitiesCommand.ExecuteAsync(null);
 
         Assert.Null(await _db.People.GetPrimaryPersonAsync());
         Assert.Equal(new AppSettings(), _settings.Current);
         Assert.Empty(_navigation.Visited);
     }
 
-    private static void Select(ChoiceGroupViewModel group, object value) =>
-        group.Options.Single(o => o.Value.Equals(value)).SelectCommand.Execute(null);
+    private static void SelectHomeScreen(SetupViewModel setup, HomeScreenMode mode) =>
+        setup.HomeScreenCards.Single(c => c.Mode == mode).SelectCommand.Execute(null);
 
-    private static async Task CompletePersonalStepAsync(SetupViewModel setup)
+    private static async Task AdvanceToCapabilitiesAsync(SetupViewModel setup)
     {
+        await setup.NextCommand.ExecuteAsync(null); // 1 -> 2
+        Assert.True(setup.IsPersonalStep);
         setup.UserName = "Maria";
         setup.BirthDate = new DateTime(1948, 3, 1);
-        await setup.NextCommand.ExecuteAsync(null);
-        Assert.True(setup.IsPackageStep);
+        await setup.NextCommand.ExecuteAsync(null); // 2 -> 3
+        Assert.True(setup.IsCapabilitiesStep);
+    }
+
+    private static async Task FinishFromHomeScreenAsync(SetupViewModel setup)
+    {
+        await setup.NextCommand.ExecuteAsync(null); // 4 -> 5
+        await setup.NextCommand.ExecuteAsync(null); // 5 -> 6
+        await setup.NextCommand.ExecuteAsync(null); // 6 -> 7
+        await setup.NextCommand.ExecuteAsync(null); // 7 -> finish
     }
 
     private SetupViewModel CreateSetup() =>

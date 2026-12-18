@@ -151,6 +151,7 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
     {
         var navigation = new FakeNavigation();
         var setup = Setup(navigation);
+        await setup.NextCommand.ExecuteAsync(null); // Welcome -> Personal
         setup.UserName = "Maria";
 
         await setup.NextCommand.ExecuteAsync(null);
@@ -161,11 +162,13 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
 
         setup.BirthDate = new DateTime(1948, 3, 1);
         await setup.NextCommand.ExecuteAsync(null);
-        Assert.Equal(2, setup.CurrentStep);
+        Assert.Equal(SetupViewModel.CapabilitiesStep, setup.CurrentStep);
         Assert.Null(await _db.People.GetPrimaryPersonAsync());
 
-        await setup.NextCommand.ExecuteAsync(null);
-        await setup.NextCommand.ExecuteAsync(null);
+        for (var i = 0; i < 5; i++)
+        {
+            await setup.NextCommand.ExecuteAsync(null);
+        }
 
         var person = await _db.People.GetPrimaryPersonAsync();
         Assert.Equal(new DateTime(1948, 3, 1), person!.BirthDate);
@@ -178,6 +181,7 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
     {
         var navigation = new FakeNavigation();
         var setup = Setup(navigation);
+        await setup.NextCommand.ExecuteAsync(null); // Welcome -> Personal
         setup.UserName = "Maria";
         setup.BirthDate = new DateTime(2026, 1, 1);
 
@@ -195,6 +199,7 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
         var setup = Setup(navigation);
 
         await setup.LoadCommand.ExecuteAsync(null);
+        await setup.NextCommand.ExecuteAsync(null); // Welcome -> Personal
 
         Assert.Equal(new DateTime(1948, 7, 1), setup.BirthDate);
         Assert.False(setup.IsBirthDateChosen);
@@ -210,9 +215,10 @@ public sealed class Issue94BirthDateTests : IAsyncLifetime
         var setup = Setup(navigation);
 
         await setup.LoadCommand.ExecuteAsync(null);
-        await setup.NextCommand.ExecuteAsync(null);
-        await setup.NextCommand.ExecuteAsync(null);
-        await setup.NextCommand.ExecuteAsync(null);
+        for (var i = 0; i < SetupViewModel.StepCount; i++)
+        {
+            await setup.NextCommand.ExecuteAsync(null);
+        }
 
         Assert.Equal(new DateTime(1948, 3, 1), setup.BirthDate);
         Assert.Equal(Routes.Main, Assert.Single(navigation.Visited));

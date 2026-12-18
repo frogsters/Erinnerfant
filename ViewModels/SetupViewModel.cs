@@ -720,9 +720,9 @@ public partial class SetupViewModel : ViewModelBase
 
     private static string HelpStyleLabel(HelpButtonStyle style) => style switch
     {
-        HelpButtonStyle.Compact => AppResources.HelpButtonStyleCompact,
-        HelpButtonStyle.Hidden => AppResources.HelpButtonStyleHidden,
-        _ => AppResources.HelpButtonStyleProminent,
+        HelpButtonStyle.Compact => AppResources.HelpButtonCompact,
+        HelpButtonStyle.Hidden => AppResources.HelpButtonHidden,
+        _ => AppResources.HelpButtonProminent,
     };
 }
 

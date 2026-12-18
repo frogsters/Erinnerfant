@@ -70,7 +70,7 @@ public partial class SettingsViewModelTests
             Section("Alltag & Inhalte").Entries.Select(e => e.Title));
         Assert.Equal(["Spiele-Kennzahlen", "Trainings-Kennzahlen"], Section("Auswertungen").Entries.Select(e => e.Title));
         Assert.Equal(["PIN & Personen", "Notfall", "Kioskmodus", "Berechtigungen"], Section("Sicherheit & Gerät").Entries.Select(e => e.Title));
-        Assert.Equal(["Einrichtungsassistent", "Demo"], Section("Einrichtung & Test").Entries.Select(e => e.Title));
+        Assert.Equal(["Einrichtungsassistent", "Fähigkeiten neu einschätzen", "Demo"], Section("Einrichtung & Test").Entries.Select(e => e.Title));
     }
 
     [Fact]
@@ -79,9 +79,10 @@ public partial class SettingsViewModelTests
         var areas = AdminRoutes.All.Except(DetailPages).Order(StringComparer.Ordinal);
         var listed = SettingsGroupCatalog.AllAreas.Select(a => a.Route).ToList();
 
-        // The key figure page is shared by the games and the training row, each opening it on its own section (issue #83).
-        Assert.Equal(listed.Distinct().Count() + 1, listed.Count);
+        // AdminDashboard (games/training, issue #83) and Setup (full assistant / capability reassessment, issue #129) each appear twice with distinct query parameters.
+        Assert.Equal(listed.Distinct().Count() + 2, listed.Count);
         Assert.Equal(2, listed.Count(r => r == Routes.AdminDashboard));
+        Assert.Equal(2, listed.Count(r => r == Routes.Setup));
         Assert.Equal(areas, listed.Distinct().Order(StringComparer.Ordinal));
     }
 
@@ -111,7 +112,7 @@ public partial class SettingsViewModelTests
         await LoadAsync();
 
         Assert.Equal(5, _viewModel.Sections.Count);
-        Assert.Equal(17, _viewModel.Sections.Sum(s => s.Entries.Count));
+        Assert.Equal(18, _viewModel.Sections.Sum(s => s.Entries.Count));
     }
 
     [Theory]

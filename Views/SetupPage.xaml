@@ -154,7 +154,8 @@
                                                         StrokeShape="RoundRectangle 10"
                                                         StrokeThickness="1.5"
                                                         Stroke="{DynamicResource Divider}"
-                                                        BackgroundColor="{DynamicResource Surface}">
+                                                        BackgroundColor="{DynamicResource Surface}"
+                                                SemanticProperties.Description="{Binding Label}">
                                                     <Border.Triggers>
                                                         <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
                                                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
@@ -299,7 +300,8 @@
                         <DataTemplate x:DataType="vm:HomeScreenCardViewModel">
                             <Border Style="{StaticResource CardBorder}"
                                     StrokeThickness="1.5"
-                                    Stroke="{DynamicResource Divider}">
+                                    Stroke="{DynamicResource Divider}"
+                                        SemanticProperties.Description="{Binding Title}">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
                                         <Setter Property="Stroke" Value="{DynamicResource Primary}" />

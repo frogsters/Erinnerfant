@@ -6,7 +6,7 @@ The full product concept (vision, target group, MVP scope, data model, later fea
 
 ## Features
 
-- Setup assistant on the first start (in caregiver mode): name and date of birth, one of four display packages and launcher or kiosk mode; it can be started again from the settings (see [Setup Assistant](#setup-assistant))
+- 7-step caregiver setup assistant on the first start: welcome with Eli Elefant & feedback link, name & date of birth, 5-area capability assessment with live mini start-page preview, visual home-screen/kiosk cards, optional emergency contact & caregiver PIN, and permissions overview; can be re-run (or capability-only via **Fähigkeiten neu einschätzen**) from settings (see [Setup Assistant](#setup-assistant))
 - Daily event log ("Was war heute wichtig?", opened with "Notiz" from the Today panel of the start page) – text or German speech input via a compact microphone icon inside the text box
 - Diary ("Tagebuch") as its own entry of the bottom navigation bar: a calm timeline of the day with logged events, appointments, places and calls, a short look back at yesterday, arrow buttons and swipes to page through the days and a large **Heute** button (see [Diary](#diary))
 - Calm start page (dashboard): a header in the app color with a large clock, the date and the weather that collapses while scrolling, a sticky help strip beneath it (or a compact SOS icon button in the title bar), a task bar in the accent color with the open tasks that is itself the progress bar, favorite contacts as round avatars, place tiles with subtle pictures, and a full-width Today panel with a rule-based summary of today and the buttons "Notiz" and "Tagebuch" (see [Start Page](#start-page))
@@ -132,22 +132,17 @@ tools/android-smoke-test.sh bin/Release/net10.0-android/publish/at.erinnerfant.a
 
 ## Setup Assistant
 
-The setup assistant ([#117](https://github.com/frogsters/Erinnerfant/issues/117)) replaces the former name-only setup. The start page opens it when the name or the date of birth of the primary person is missing, which is the case on a new installation; the caregiver unlocks it with the admin PIN or creates it first. Installations that are already set up are not sent through it again after an update. It has three steps and stores nothing before **Fertig**, so a setup left halfway is offered again on the next start:
+The 7-step caregiver setup assistant ([#117](https://github.com/frogsters/Erinnerfant/issues/117), redesigned in [#129](https://github.com/frogsters/Erinnerfant/issues/129)) replaces the earlier 3-step setup. The start page opens it when the name or date of birth of the primary person is missing (new installations only; existing installations are never forced through setup again). Nothing is persisted until the final step (or when explicitly choosing **Einzeln anpassen** / **Berechtigungen jetzt prüfen**):
 
-1. **Persönliche Angaben:** name and exact date of birth.
-2. **Darstellung:** one of four packages. A package is only a starting point; every value stays adjustable in the settings, and values it does not mention (theme, colors, metrics) stay unchanged. The current package is preselected; settings that were fine-tuned afterwards match none, which the step points out.
+1. **Willkommen:** Introduces Erinnerfant and **Eli Elefant** as a calm daily companion, notes that setup takes ~5 minutes for a caregiver/relative, and provides a direct **Anregung senden** button (`mailto:erinnerfant@zdlry.app`).
+2. **Name & Geburtsdatum:** Name and plausible exact date of birth of the primary person.
+3. **Fähigkeiten-Einschätzung:** Five everyday areas (*Sehen*, *Hören*, *Feinmotorik*, *Orientierung & Gedächtnis*, *Handy-Erfahrung*), each with three friendly everyday statements (`CapabilityProfile` / `CapabilityProfileMapper`). A live mini start-page preview updates immediately as choices change, with **Passt so** (continue) or **Einzeln anpassen** (save & jump to settings).
+4. **Startbildschirm-Modus:** Four visual mini-phone cards (*Normale App*, *Als Startbildschirm*, *App im Vordergrund halten*, *Beides*) with a smart **Empfohlen** badge derived from the capability profile.
+5. **Notfallkontakt & Hilfeknopf (skippable):** Optional emergency contact name, phone number and automatic direct call toggle.
+6. **Betreuer-PIN (skippable):** Optional 4-digit caregiver PIN with confirmation.
+7. **Berechtigungen & Start:** Summary of helpful Android permissions with **Berechtigungen jetzt prüfen** or **Los geht’s**, which starts the chosen launcher/kiosk mode and opens the start page.
 
-   | Package | Text size | View | Interaction | Contrast | Help strip |
-   | --- | --- | --- | --- | --- | --- |
-   | Noch fit | Klein | normal, with elephant | Beides | unchanged | visible |
-   | Leicht unterstützt | Normal | normal, with elephant | Beides | unchanged | visible |
-   | Deutlich unterstützt | Groß | simple | Einfach | unchanged | visible |
-   | Stark unterstützt | Sehr groß | simple | Einfach | high | visible |
-
-   "Unchanged" keeps the device-controlled or normal contrast; only a previous high contrast goes back to the device setting. "Sehr klein" stays unused, so the settings can still go smaller.
-3. **Startbildschirm und Kioskmodus:** launcher only, kiosk mode only, both, or neither, each with a short explanation. After **Fertig** Android asks right away: for the launcher it opens the choice of the default home app (and pins on the return when the kiosk mode is chosen too), for the kiosk mode alone it asks to confirm the screen pinning.
-
-`SetupPresets` (`Services/Settings`) holds the packages and home screen modes. The settings start page shows the entry **Einrichtungsassistent** in the card **Einrichtung & Test**, which starts the whole assistant again.
+`CapabilityProfileMapper` (`Services/Settings`) maps the 5-area profile onto existing `AppSettings` (persisted via `ICapabilityProfileStore`). In settings under **Einrichtung & Test**, caregivers can re-run the full **Einrichtungsassistent** or jump directly into **Fähigkeiten neu einschätzen** (`Setup?mode=capabilities`).
 
 ## Appearance and Accessibility
 

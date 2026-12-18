@@ -7,7 +7,8 @@
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Views.FindHugoPage"
              x:DataType="vm:FindHugoViewModel"
-             Title="{x:Static strings:AppResources.FindHugoTitle}">
+             Title="{x:Static strings:AppResources.FindHugoTitle}"
+             Shell.NavBarIsVisible="False">
 
     <!--
         "Finde Hugo" of issue #28 on the warm wood table, in the shared game layout of issue #36: the game name and the
@@ -16,24 +17,16 @@
         "Wer spielt?" covers everything until a player is chosen.
     -->
 
-    <Shell.BackButtonBehavior>
-        <BackButtonBehavior Command="{Binding LeaveCommand}" />
-    </Shell.BackButtonBehavior>
-
-    <Shell.TitleView>
-        <controls:GameHeaderView x:Name="GameHeader"
-                                 GameName="{x:Static strings:AppResources.FindHugoTitle}" />
-    </Shell.TitleView>
-
-    <Grid>
-        <Image Source="{Binding BackgroundFile}"
-               Aspect="AspectFill"
-               AutomationProperties.IsInAccessibleTree="False" />
-
+    <Grid SafeAreaEdges="All">
+        <controls:GameScaffoldView Scaffold="{Binding Scaffold}">
+            <controls:GameScaffoldView.BackgroundContent>
+                <Image Source="{Binding BackgroundFile}"
+                       Aspect="AspectFill"
+                       AutomationProperties.IsInAccessibleTree="False" />
+            </controls:GameScaffoldView.BackgroundContent>
         <Grid x:Name="GameLayout"
-              Style="{StaticResource GamePageGrid}"
-              RowDefinitions="Auto,*,Auto"
-              SafeAreaEdges="All">
+              RowDefinitions="Auto,*"
+              RowSpacing="{DynamicResource SpacingS}">
             <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding ErrorMessage}"
@@ -93,27 +86,11 @@
                           RowDefinitions="Auto,Auto,Auto"
                           ColumnSpacing="{DynamicResource SpacingSM}"
                           RowSpacing="{DynamicResource SpacingXS}">
-                        <Label Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding LevelText}"
-                               VerticalOptions="Center" />
-                        <Label Grid.Column="1"
-                               Style="{StaticResource CardTitleLabel}"
-                               Text="{Binding TimeText}"
-                               VerticalOptions="Center" />
-                        <Label Grid.Row="1"
-                               Grid.ColumnSpan="2"
+                        <Label Grid.ColumnSpan="2"
                                FontSize="{DynamicResource FontSizeBody}"
                                FontAttributes="Bold"
                                Text="{Binding PromptText}"
                                SemanticProperties.HeadingLevel="Level2" />
-                        <Button x:Name="FlipButton"
-                                Grid.Row="2"
-                                Grid.ColumnSpan="2"
-                                Style="{StaticResource GameFooterButton}"
-                                Text="{x:Static strings:AppResources.FindHugoFlipButton}"
-                                SemanticProperties.Description="{x:Static strings:AppResources.FindHugoFlipDescription}"
-                                Command="{Binding FlipCardsCommand}"
-                                IsVisible="{Binding CanFlipByHand}" />
                     </Grid>
                 </Border>
 
@@ -172,23 +149,21 @@
                 </Border>
             </Grid>
 
-            <!-- Compact game buttons: keep for later, end. -->
-            <Grid x:Name="GameFooter"
-                  Grid.Row="2"
-                  Style="{StaticResource GameFooterGrid}"
-                  ColumnDefinitions="*,*"
-                  IsVisible="{Binding IsPlaying}">
-                <Button Style="{StaticResource GameFooterButton}"
-                        Text="{x:Static strings:AppResources.GameFooterLaterButton}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleLaterDescription}"
-                        Command="{Binding ContinueLaterCommand}" />
-                <Button Grid.Column="1"
-                        Style="{StaticResource GameFooterSecondaryButton}"
-                        Text="{x:Static strings:AppResources.PuzzleEndButton}"
-                        SemanticProperties.Description="{x:Static strings:AppResources.PuzzleEndDescription}"
-                        Command="{Binding EndGameCommand}" />
-            </Grid>
         </Grid>
+
+            <!-- Footer: "Karten umdrehen" on levels with manual flip; "Später weiter" and "Beenden" live in the pause overlay. -->
+            <controls:GameScaffoldView.FooterContent>
+                <Grid x:Name="GameFooter"
+                      IsVisible="{Binding IsPlaying}">
+                    <Button x:Name="FlipButton"
+                            Style="{StaticResource GameFooterButton}"
+                            Text="{x:Static strings:AppResources.FindHugoFlipButton}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.FindHugoFlipDescription}"
+                            Command="{Binding FlipCardsCommand}"
+                            IsVisible="{Binding CanFlipByHand}" />
+                </Grid>
+            </controls:GameScaffoldView.FooterContent>
+        </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"
                                    SafeAreaEdges="All"

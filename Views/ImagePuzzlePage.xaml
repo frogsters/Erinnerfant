@@ -190,7 +190,6 @@
                             IsVisible="{Binding AllowsRotation}" />
                 </Grid>
             </controls:GameScaffoldView.FooterContent>
-        </Grid>
         </controls:GameScaffoldView>
 
         <controls:PlayerPickerView x:Name="PlayerPickerOverlay"

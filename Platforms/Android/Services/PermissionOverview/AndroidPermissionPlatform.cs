@@ -227,6 +227,13 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
                 await _callDetection.RequestCallStateAccessAsync().ConfigureAwait(false);
                 break;
             case AppPermissionId.CallLog:
+                // Google Play policy: READ_CALL_LOG is only asked while Erinnerfant holds ROLE_DIALER (issue #148). Without the
+                // role the action asks for the phone app role first and continues only if it was granted.
+                if (!_dialer.IsDefaultDialer && !await _dialer.RequestDefaultDialerAsync().ConfigureAwait(false))
+                {
+                    return;
+                }
+
                 await _callLogSource.RequestPermissionAsync().ConfigureAwait(false);
                 break;
             case AppPermissionId.SendSms:

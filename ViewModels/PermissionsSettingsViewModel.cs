@@ -54,19 +54,31 @@ public sealed partial class PermissionRowViewModel : ObservableObject
     /// <summary>Gets a value indicating whether the badge shows the neutral style (partly, optional, unavailable).</summary>
     public bool IsNeutral => !IsGranted && !IsMissing;
 
-    /// <summary>Gets the note shown when the related function is switched off or the entry is an optional role.</summary>
-    public string? FeatureHint => !_status.IsFeatureActive
+    /// <summary>
+    /// Gets the note shown when the related function is switched off, the entry is an optional role, or the call log may not
+    /// be requested before Erinnerfant is the default phone app (issue #148).
+    /// </summary>
+    public string? FeatureHint => NeedsDefaultDialerFirst
+        ? AppResources.PermissionCallLogNeedsDialerHint
+        : !_status.IsFeatureActive
         ? AppResources.PermissionFeatureInactiveHint
         : _status.Definition.IsOptional && !_status.IsGranted ? AppResources.PermissionOptionalRoleHint : null;
 
     /// <summary>Gets a value indicating whether <see cref="FeatureHint"/> is shown.</summary>
     public bool HasFeatureHint => FeatureHint is not null;
 
+    /// <summary>
+    /// Gets a value indicating whether the call log row first needs Erinnerfant as the default phone app (issue #148).
+    /// </summary>
+    public bool NeedsDefaultDialerFirst => _status.NeedsDefaultDialerFirst;
+
     /// <summary>Gets a value indicating whether the action button is shown.</summary>
-    public bool ShowsAction => !_status.IsGranted && _status.IsApplicable;
+    public bool ShowsAction => (!_status.IsGranted || NeedsDefaultDialerFirst) && _status.IsApplicable;
 
     /// <summary>Gets the action button text.</summary>
-    public string ActionText => _status.CanRequestDirectly
+    public string ActionText => NeedsDefaultDialerFirst
+        ? AppResources.PhoneDefaultBannerButton
+        : _status.CanRequestDirectly
         ? AppResources.PermissionGrantButton
         : AppResources.PermissionOpenSettingsButton;
 

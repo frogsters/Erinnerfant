@@ -9,11 +9,16 @@ namespace Erinnerfant.Services.PermissionOverview;
 /// <param name="State">Grant state on this device.</param>
 /// <param name="IsFeatureActive">Whether the app function using it is switched on.</param>
 /// <param name="CanRequestDirectly">Whether the action shows the Android permission dialog instead of opening system settings.</param>
+/// <param name="NeedsDefaultDialerFirst">
+/// Whether <c>READ_CALL_LOG</c> may not be requested yet because Erinnerfant is not the default phone app (<c>ROLE_DIALER</c>);
+/// the action then asks for the phone app role first (issue #148).
+/// </param>
 public sealed record AppPermissionStatus(
     AppPermissionDefinition Definition,
     AppPermissionGrantState State,
     bool IsFeatureActive,
-    bool CanRequestDirectly)
+    bool CanRequestDirectly,
+    bool NeedsDefaultDialerFirst = false)
 {
     /// <summary>Gets the identifier of the entry.</summary>
     public AppPermissionId Id => Definition.Id;

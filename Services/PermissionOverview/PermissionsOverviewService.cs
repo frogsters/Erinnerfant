@@ -1,6 +1,7 @@
 using Erinnerfant.Models.PermissionOverview;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Places;
+using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
@@ -17,6 +18,7 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
     private readonly ISettingsService _settings;
     private readonly IPlaceTrackingService _tracking;
     private readonly IAppSettingsLauncher _appSettings;
+    private readonly IDefaultDialerService _dialer;
     private readonly ILogger<PermissionsOverviewService> _logger;
 
     /// <summary>
@@ -28,13 +30,15 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
         ISettingsService settings,
         IPlaceTrackingService tracking,
         IAppSettingsLauncher appSettings,
-        ILogger<PermissionsOverviewService> logger)
+        ILogger<PermissionsOverviewService> logger,
+        IDefaultDialerService? dialer = null)
     {
         _platform = platform;
         _features = features;
         _settings = settings;
         _tracking = tracking;
         _appSettings = appSettings;
+        _dialer = dialer ?? new UnsupportedDefaultDialerService();
         _logger = logger;
     }
 
@@ -61,7 +65,12 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
                 state = AppPermissionGrantState.Denied;
             }
 
-            result.Add(new AppPermissionStatus(definition, state, IsFeatureActive(definition.Id, trackingEnabled), canRequest));
+            result.Add(new AppPermissionStatus(
+                definition,
+                state,
+                IsFeatureActive(definition.Id, trackingEnabled),
+                canRequest,
+                NeedsDefaultDialerFirst(definition.Id, state)));
         }
 
         return result;
@@ -82,6 +91,27 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
 
     /// <inheritdoc />
     public Task<bool> OpenAppSettingsAsync() => _appSettings.OpenAsync();
+
+    /// <summary>
+    /// <c>READ_CALL_LOG</c> is only requested while Erinnerfant holds <c>ROLE_DIALER</c> (Google Play policy, issue #148).
+    /// </summary>
+    private bool NeedsDefaultDialerFirst(AppPermissionId id, AppPermissionGrantState state)
+    {
+        if (id != AppPermissionId.CallLog || state is AppPermissionGrantState.Unsupported || !_dialer.IsSupported)
+        {
+            return false;
+        }
+
+        try
+        {
+            return !_dialer.IsDefaultDialer;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Reading the default phone app role failed");
+            return true;
+        }
+    }
 
     private bool IsFeatureActive(AppPermissionId id, bool trackingEnabled)
     {

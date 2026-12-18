@@ -80,6 +80,9 @@ public static class MauiProgram
             .UseMauiCommunityToolkit()
             .UseSkiaSharp()
             .ConfigureFonts(fonts => fonts.AddFont("MaterialIconsOutlined-Regular.otf", Icons.FontAlias));
+#if ANDROID
+        builder.ConfigureMauiHandlers(handlers => handlers.AddHandler<Controls.TaskSwipeHost, Platforms.Android.Controls.TaskSwipeHostHandler>());
+#endif
 
 #if DEBUG
         builder.Logging.AddDebug();

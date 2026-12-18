@@ -2,6 +2,8 @@
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
              x:Class="Erinnerfant.Controls.ProactiveCardView"
              x:DataType="vm:ProactiveCardViewModel">
@@ -15,14 +17,60 @@
         initials or type icon on the left, a bold title and the description, and the three-dot button on the right.
         A tap does the task; a long press or the three-dot button offer "Später" and "Weglegen".
     -->
+    <!--
+        Swipe (issue #152): the card follows the finger. Behind it, the cue on the right says "Ausblenden" while the card
+        moves left, the cue on the left says "Später erinnern" while it moves right. The cues are decorative.
+    -->
+    <controls:TaskSwipeHost SwipeLeftCommand="{Binding SwipeLeftCommand}"
+                            SwipeRightCommand="{Binding SwipeRightCommand}"
+                            OfferedActions="{Binding OfferedActions}">
+        <controls:TaskSwipeHost.DismissBackground>
+            <Border BackgroundColor="{DynamicResource Emergency}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20,0"
+                    AutomationProperties.IsInAccessibleTree="False">
+                <HorizontalStackLayout HorizontalOptions="End"
+                                       VerticalOptions="Center"
+                                       Spacing="{DynamicResource SpacingS}">
+                    <Label Style="{StaticResource IconLabel}"
+                           FontSize="24"
+                           VerticalOptions="Center"
+                           TextColor="{DynamicResource OnEmergency}"
+                           Text="{x:Static res:Icons.Hide}" />
+                    <Label VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource OnEmergency}"
+                           Text="{x:Static strings:AppResources.CardActionDismiss}" />
+                </HorizontalStackLayout>
+            </Border>
+        </controls:TaskSwipeHost.DismissBackground>
+        <controls:TaskSwipeHost.LaterBackground>
+            <Border BackgroundColor="{DynamicResource Primary}"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16"
+                    Padding="20,0"
+                    AutomationProperties.IsInAccessibleTree="False">
+                <HorizontalStackLayout HorizontalOptions="Start"
+                                       VerticalOptions="Center"
+                                       Spacing="{DynamicResource SpacingS}">
+                    <Label Style="{StaticResource IconLabel}"
+                           FontSize="24"
+                           VerticalOptions="Center"
+                           TextColor="{DynamicResource OnPrimary}"
+                           Text="{x:Static res:Icons.Snooze}" />
+                    <Label VerticalOptions="Center"
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource OnPrimary}"
+                           Text="{x:Static strings:AppResources.CardActionLater}" />
+                </HorizontalStackLayout>
+            </Border>
+        </controls:TaskSwipeHost.LaterBackground>
+        <controls:TaskSwipeHost.CardContent>
     <Border Style="{StaticResource DashboardTileBorder}"
             SemanticProperties.Description="{Binding AccessibleText}"
             SemanticProperties.Hint="{Binding AccessibleHint}">
         <Border.Behaviors>
-            <!-- Swipe left hides the task, swipe right parks it (issue #152); the card is only used on the tasks page. -->
-            <controls:TaskSwipeBehavior SwipeLeftCommand="{Binding SwipeLeftCommand}"
-                                        SwipeRightCommand="{Binding SwipeRightCommand}"
-                                        OfferedActions="{Binding OfferedActions}" />
             <controls:PressBehavior Command="{Binding RunPrimaryCommand}"
                                     LongPressCommand="{Binding SecondaryCommand}" />
         </Border.Behaviors>
@@ -76,4 +124,6 @@
                                         Description="{Binding MoreActionsDescription}" />
         </Grid>
     </Border>
+        </controls:TaskSwipeHost.CardContent>
+    </controls:TaskSwipeHost>
 </ContentView>

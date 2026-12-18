@@ -14,6 +14,8 @@
     <Compile Include="..\..\Models\Quiz\*.cs" Link="Linked\Models\Quiz\%(Filename)%(Extension)" />
     <Compile Include="..\..\Models\PermissionOverview\*.cs" Link="Linked\Models\PermissionOverview\%(Filename)%(Extension)" />
     <Compile Include="..\..\Models\Photos\*.cs" Link="Linked\Models\Photos\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Models\Galleries\*.cs" Link="Linked\Models\Galleries\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\Galleries\*.cs" Link="Linked\Services\Galleries\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Photos\*.cs" Link="Linked\Services\Photos\%(Filename)%(Extension)" />
     <Compile Include="..\..\Data\*.cs" Link="Linked\Data\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Calls\*.cs" Link="Linked\Services\Calls\%(Filename)%(Extension)" />

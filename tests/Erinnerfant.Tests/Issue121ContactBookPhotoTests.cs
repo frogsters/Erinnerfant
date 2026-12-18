@@ -146,8 +146,8 @@ public sealed class Issue121ContactBookPhotoTests : IAsyncLifetime
         var contactBookPage = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "Markup", "Views", "ContactBookPage.xaml"));
         var contactBookBindings = contactBookPage.Descendants().SelectMany(e => e.Attributes()).Select(a => a.Value).ToList();
         Assert.Contains("{StaticResource ContactListAvatarBorder}", contactBookBindings);
-        Assert.Contains("{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}", contactBookBindings);
-        Assert.Contains("{Binding HasPhoto}", contactBookBindings);
+        Assert.Contains("{Binding Item.PhotoUri, Converter={StaticResource AvatarImageSource}}", contactBookBindings);
+        Assert.Contains("{Binding Item.HasPhoto}", contactBookBindings);
         Assert.Contains("{x:Static res:Icons.Person}", contactBookBindings);
 
         var phonePage = XDocument.Load(Path.Combine(AppContext.BaseDirectory, "Markup", "Views", "PhonePage.xaml"));

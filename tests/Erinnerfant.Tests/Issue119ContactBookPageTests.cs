@@ -509,7 +509,7 @@ public sealed class Issue119ContactsNavigationTests
         Assert.Contains("{Binding Rows}", bindings);
         Assert.Single(page.Descendants(), e => e.Name.LocalName == "CollectionView");
         Assert.Contains("{Binding CanAdd}", bindings);
-        Assert.Contains("{Binding CanEdit}", bindings);
-        Assert.Contains("{Binding CallCommand}", bindings);
+        Assert.Contains("{Binding Item.CanEdit}", bindings);
+        Assert.Contains("{Binding Item.CallCommand}", bindings);
     }
 }

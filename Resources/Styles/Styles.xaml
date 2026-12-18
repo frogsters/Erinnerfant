@@ -1075,6 +1075,11 @@
         <Setter Property="LineBreakMode" Value="TailTruncation" />
     </Style>
 
+    <Style x:Key="SettingsEntrySubtitleLabel" TargetType="Label">
+        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
+        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
+    </Style>
+
     <!-- Subtle header above each thematic settings card (issue #126), in the One UI style. -->
     <Style x:Key="SettingsSectionHeaderLabel" TargetType="Label" BasedOn="{StaticResource SettingsEntrySubtitleLabel}">
         <Setter Property="FontAttributes" Value="Bold" />
@@ -1106,11 +1111,6 @@
         <Setter Property="FontSize" Value="{DynamicResource FontSizeBody}" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="TextColor" Value="{DynamicResource TextPrimary}" />
-    </Style>
-
-    <Style x:Key="SettingsEntrySubtitleLabel" TargetType="Label">
-        <Setter Property="FontSize" Value="{DynamicResource FontSizeCaption}" />
-        <Setter Property="TextColor" Value="{DynamicResource TextSecondary}" />
     </Style>
 
     <Style x:Key="SettingsEntryDivider" TargetType="BoxView">

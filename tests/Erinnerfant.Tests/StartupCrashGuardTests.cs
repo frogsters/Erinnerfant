@@ -69,6 +69,40 @@ public sealed partial class StartupCrashGuardTests
         Assert.True(used.Count == 0, "Theme keys must be bound with DynamicResource:\n" + string.Join('\n', used));
     }
 
+    [Fact]
+    public void AppWideStyles_DefineEveryStaticResourceBeforeItIsUsed()
+    {
+        // A {StaticResource} inside a resource dictionary only finds keys declared above it. A forward reference
+        // throws a XamlParseException in App.InitializeComponent, so the app closes right at start (issue #135).
+        XNamespace x = "http://schemas.microsoft.com/winfx/2009/xaml";
+        var declaredAt = new Dictionary<string, int>();
+        var uses = new List<(int Position, string Key)>();
+        var position = 0;
+
+        foreach (var element in XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Styles", "Styles.xaml")).Descendants())
+        {
+            position++;
+            if ((string?)element.Attribute(x + "Key") is { } key)
+            {
+                declaredAt.TryAdd(key, position);
+            }
+
+            var texts = element.Attributes().Select(a => a.Value).Append(element.Nodes().OfType<XText>().Aggregate(string.Empty, (t, n) => t + n.Value));
+            foreach (var text in texts)
+            {
+                uses.AddRange(StaticResourceUse().Matches(text).Select(m => (position, m.Groups[1].Value)));
+            }
+        }
+
+        var problems = uses
+            .Where(u => declaredAt.TryGetValue(u.Key, out var declared) && declared > u.Position)
+            .Select(u => $"{{StaticResource {u.Key}}} is used before it is declared")
+            .Distinct()
+            .ToList();
+
+        Assert.True(problems.Count == 0, "Move the declaration above its first use:\n" + string.Join('\n', problems));
+    }
+
     private static IEnumerable<string> MarkupFiles()
     {
         var root = Path.Combine(AppContext.BaseDirectory, "Markup");

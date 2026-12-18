@@ -10,7 +10,7 @@ namespace Erinnerfant.ViewModels;
 
 /// <summary>
 /// View model for the appearance settings (theme, contrast, simple view, interaction level, colors, text size, the alert tone of the proactive
-/// cards, the help button style and the elephant of the start page).
+/// cards, the help button style, the automatic reading of game briefings and the elephant of the start page).
 /// Changes are saved immediately and applied live by the theme service.
 /// </summary>
 public class AppearanceSettingsViewModel : ViewModelBase
@@ -134,6 +134,17 @@ public class AppearanceSettingsViewModel : ViewModelBase
             value => Save(s => s with { HelpButtonStyle = (HelpButtonStyle)value }),
             AppResources.SettingsHelpButtonHint,
             preferSegmentedRow: true));
+
+        groups.Add(new(
+            AppResources.SettingsAutoReadGameInstructionsTitle,
+            current.AutoReadGameInstructions,
+            new Choice[]
+            {
+                new(AppResources.AutoReadGameInstructionsOff, false),
+                new(AppResources.AutoReadGameInstructionsOn, true)
+            },
+            value => Save(s => s with { AutoReadGameInstructions = (bool)value }),
+            AppResources.SettingsAutoReadGameInstructionsHint));
 
         groups.Add(new(
             AppResources.SettingsTamagotchiTitle,

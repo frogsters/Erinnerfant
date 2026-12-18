@@ -97,6 +97,9 @@ public static class AppSettingsStorage
     /// <summary>Key of <see cref="AppSettings.AllowContactEditing"/> (added with the contacts page of issue #119).</summary>
     public const string AllowContactEditingKey = "settings.allowContactEditing";
 
+    /// <summary>Key of <see cref="AppSettings.AutoReadGameInstructions"/> (added with the optional game briefing speech of issue #125).</summary>
+    public const string AutoReadGameInstructionsKey = "settings.autoReadGameInstructions";
+
     private static readonly AppSettings Defaults = new();
 
     /// <summary>Gets the values to store for <paramref name="settings"/>.</summary>
@@ -132,7 +135,8 @@ public static class AppSettingsStorage
             [PlaceAddPermissionKey] = SettingsValueParser.ToStoredValue(settings.PlaceAddPermission),
             [InteractionModeKey] = SettingsValueParser.ToStoredValue(settings.InteractionMode),
             [ShowOtherContactsKey] = SettingsValueParser.ToStoredValue(settings.ShowOtherContacts),
-            [AllowContactEditingKey] = SettingsValueParser.ToStoredValue(settings.AllowContactEditing)
+            [AllowContactEditingKey] = SettingsValueParser.ToStoredValue(settings.AllowContactEditing),
+            [AutoReadGameInstructionsKey] = SettingsValueParser.ToStoredValue(settings.AutoReadGameInstructions)
         };
     }
 
@@ -177,7 +181,8 @@ public static class AppSettingsStorage
             Read(read, PlaceAddPermissionKey, Defaults.PlaceAddPermission, SettingsValueParser.TryParse, logger),
             Read(read, InteractionModeKey, interactionFallback, SettingsValueParser.TryParse, logger),
             Read(read, ShowOtherContactsKey, Defaults.ShowOtherContacts, SettingsValueParser.TryParseFlag, logger),
-            Read(read, AllowContactEditingKey, Defaults.AllowContactEditing, SettingsValueParser.TryParseFlag, logger));
+            Read(read, AllowContactEditingKey, Defaults.AllowContactEditing, SettingsValueParser.TryParseFlag, logger),
+            Read(read, AutoReadGameInstructionsKey, Defaults.AutoReadGameInstructions, SettingsValueParser.TryParseFlag, logger));
     }
 
     private delegate bool Parser<T>(string stored, out T value);

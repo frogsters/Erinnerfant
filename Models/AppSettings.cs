@@ -184,6 +184,10 @@ public enum CallNoteReminderChannel
 /// <param name="GentleHaptics">Whether gentle impulses come with a short, soft vibration (issue #37).</param>
 /// <param name="QuietHours">The quiet hours of all hints, check-ins and greetings (issue #37).</param>
 /// <param name="MorningRoutine">Whether a calm morning invitation offers the diary review with a recall quiz (issue #49).</param>
+/// <param name="AutoReadGameInstructions">
+/// Whether the games read their short briefing aloud by themselves at every level start; off by default, the
+/// "Vorlesen" button of every game stays available either way (issue #125).
+/// </param>
 /// <param name="MorningRoutineMinutes">
 /// The local time of the morning invitation in minutes after midnight, by default 08:30 (issue #49).
 /// </param>
@@ -215,7 +219,8 @@ public sealed record AppSettings(
     PlaceAddPermission PlaceAddPermission = PlaceAddPermission.Automatic,
     InteractionMode InteractionMode = InteractionMode.Both,
     bool ShowOtherContacts = false,
-    bool AllowContactEditing = false)
+    bool AllowContactEditing = false,
+    bool AutoReadGameInstructions = false)
 {
     /// <summary>The fewest check-ins per day.</summary>
     public const int MinCheckInsPerDay = 1;

@@ -16391,5 +16391,40 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
-}
+        /// <summary>
+        ///   Looks up a localized string similar to Spielanleitungen automatisch vorlesen.
+        /// </summary>
+        public static string SettingsAutoReadGameInstructionsTitle {
+            get {
+                return ResourceManager.GetString("SettingsAutoReadGameInstructionsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ist die Option eingeschaltet, liest jedes Spiel seine kurze Anleitung zu Beginn jeder Stufe von selbst vor. Ausgeschaltet liest kein Spiel ungefragt vor; der Knopf „Vorlesen“ bleibt in jedem Spiel verfügbar..
+        /// </summary>
+        public static string SettingsAutoReadGameInstructionsHint {
+            get {
+                return ResourceManager.GetString("SettingsAutoReadGameInstructionsHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aus.
+        /// </summary>
+        public static string AutoReadGameInstructionsOff {
+            get {
+                return ResourceManager.GetString("AutoReadGameInstructionsOff", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Ein.
+        /// </summary>
+        public static string AutoReadGameInstructionsOn {
+            get {
+                return ResourceManager.GetString("AutoReadGameInstructionsOn", resourceCulture);
+            }
+        }
+    }
 }

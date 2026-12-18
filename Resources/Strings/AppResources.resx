@@ -5504,4 +5504,16 @@
   <data name="PermissionHomeLauncherDescription" xml:space="preserve">
     <value>Damit die Start-Taste des Geräts immer zu Erinnerfant zurückführt.</value>
   </data>
+  <data name="SettingsAutoReadGameInstructionsTitle" xml:space="preserve">
+    <value>Spielanleitungen automatisch vorlesen</value>
+  </data>
+  <data name="SettingsAutoReadGameInstructionsHint" xml:space="preserve">
+    <value>Ist die Option eingeschaltet, liest jedes Spiel seine kurze Anleitung zu Beginn jeder Stufe von selbst vor. Ausgeschaltet liest kein Spiel ungefragt vor; der Knopf „Vorlesen“ bleibt in jedem Spiel verfügbar.</value>
+  </data>
+  <data name="AutoReadGameInstructionsOff" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="AutoReadGameInstructionsOn" xml:space="preserve">
+    <value>Ein</value>
+  </data>
 </root>

@@ -2,6 +2,7 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Proactive;
@@ -223,7 +224,16 @@ public sealed class AppAccessCoordinator
             {
                 if (_shell is not null && mustLeave(_shell.CurrentState?.Location?.OriginalString))
                 {
-                    await _shell.GoToAsync($"//{Routes.Main}");
+                    // The home navigation empties every stack, so the start page itself appears and not a page left under
+                    // it, e.g. the PIN page of the caregiver area (issue #147).
+                    if (_services.GetService<IHomeNavigationService>() is { } home)
+                    {
+                        await home.GoHomeAsync();
+                    }
+                    else
+                    {
+                        await _shell.GoToAsync($"//{Routes.Main}");
+                    }
                 }
             }
             catch (Exception ex)

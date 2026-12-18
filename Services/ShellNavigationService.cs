@@ -1,3 +1,4 @@
+using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Navigation;
 using Microsoft.Extensions.Logging;
 
@@ -9,14 +10,16 @@ namespace Erinnerfant.Services;
 public sealed class ShellNavigationService : INavigationService
 {
     private readonly INavigationHistory _history;
+    private readonly IServiceProvider _services;
     private readonly ILogger<ShellNavigationService> _logger;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="ShellNavigationService"/> class.
     /// </summary>
-    public ShellNavigationService(INavigationHistory history, ILogger<ShellNavigationService> logger)
+    public ShellNavigationService(INavigationHistory history, IServiceProvider services, ILogger<ShellNavigationService> logger)
     {
         _history = history;
+        _services = services;
         _logger = logger;
     }
 
@@ -50,6 +53,13 @@ public sealed class ShellNavigationService : INavigationService
             && shell.Navigation.NavigationStack.Count <= 1
             && _history.TakeBackTarget(shell.CurrentState?.Location?.OriginalString) is { } target)
         {
+            // Back to the start page goes through the home navigation, which empties every stack (issue #147).
+            if (string.Equals(target, Routes.Main, StringComparison.Ordinal)
+                && _services.GetService<IHomeNavigationService>() is { } home)
+            {
+                return home.GoHomeAsync();
+            }
+
             return NavigateAsync($"//{target}", parameters: null);
         }
 

@@ -1,4 +1,5 @@
 using Erinnerfant.Services;
+using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -14,6 +15,7 @@ public sealed class BackNavigationTests
     private readonly NavigationHistory _history = new();
     private readonly FakeNavigation _navigation = new();
     private readonly FakeUserLock _lock = new();
+    private readonly FakeHomeNavigation _home = new();
 
     // Locations
 
@@ -166,7 +168,10 @@ public sealed class BackNavigationTests
         coordinator.OnNavigated("//DiaryPage");
 
         Assert.True(coordinator.TryHandleBack("//DiaryPage"));
-        Assert.Equal([Routes.Main], _navigation.Visited);
+
+        // Back to the start page goes through the home navigation, which empties every stack (issue #147).
+        Assert.Equal(1, _home.HomeCount);
+        Assert.Empty(_navigation.Visited);
     }
 
     [Fact]
@@ -284,10 +289,23 @@ public sealed class BackNavigationTests
     }
 
     private BackNavigationCoordinator CreateCoordinator() =>
-        new(_history, _navigation, _lock, NullLogger<BackNavigationCoordinator>.Instance);
+        new(_history, _navigation, _home, _lock, NullLogger<BackNavigationCoordinator>.Instance);
 
     private static string ReadSource(params string[] parts) =>
         File.ReadAllText(EdgeToEdgeConfigurationTests.MarkupPath(parts));
+
+    private sealed class FakeHomeNavigation : IHomeNavigationService
+    {
+        public int HomeCount { get; private set; }
+
+        public Task GoHomeAsync()
+        {
+            HomeCount++;
+            return Task.CompletedTask;
+        }
+
+        public Task ApplyPendingHomeAsync() => Task.CompletedTask;
+    }
 
     private sealed class FakeNavigation : INavigationService
     {

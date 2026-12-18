@@ -24,6 +24,7 @@ public partial class FlyoutViewModel : ObservableObject
     private readonly IDocumentViewer _documents;
     private readonly IDialogService _dialogs;
     private readonly ILogger<FlyoutViewModel> _logger;
+    private readonly IHomeNavigationService _homeNavigation;
     private readonly IReadOnlyList<NavigationItemViewModel> _userItems;
     private readonly IReadOnlyList<NavigationItemViewModel> _adminItems;
     private string? _currentRoute;
@@ -50,10 +51,11 @@ public partial class FlyoutViewModel : ObservableObject
         _documents = documents;
         _dialogs = dialogs;
         _logger = logger;
+        _homeNavigation = home;
 
         _userItems = new[]
         {
-            new NavigationItemViewModel(Routes.Main, AppResources.NavStart, Icons.Home, _ => home.GoHomeAsync()),
+            new NavigationItemViewModel(Routes.Main, AppResources.NavStart, Icons.Home, _ => _homeNavigation.GoHomeAsync()),
             new NavigationItemViewModel(Routes.Tasks, AppResources.NavTasks, Icons.Tasks, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.Diary, AppResources.NavDiary, Icons.Diary, navigation.GoToAsync),
             new NavigationItemViewModel(Routes.LogEvent, AppResources.NavLogEvent, Icons.LogEvent, navigation.GoToAsync),
@@ -107,7 +109,9 @@ public partial class FlyoutViewModel : ObservableObject
             if (_adminSession.IsAdminUnlocked)
             {
                 _adminSession.Lock(AdminLockReason.Exited);
-                await _navigation.GoToAsync(Routes.Main);
+
+                // Locking already leaves the admin pages; the home navigation also empties every stack (issue #147).
+                await _homeNavigation.GoHomeAsync();
             }
             else
             {

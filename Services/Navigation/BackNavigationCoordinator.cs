@@ -1,3 +1,4 @@
+using Erinnerfant.Services.Home;
 using Erinnerfant.Services.Security;
 using Microsoft.Extensions.Logging;
 
@@ -10,6 +11,7 @@ public sealed class BackNavigationCoordinator : IBackNavigationCoordinator
 {
     private readonly INavigationHistory _history;
     private readonly INavigationService _navigation;
+    private readonly IHomeNavigationService _home;
     private readonly IUserLockService _userLock;
     private readonly ILogger<BackNavigationCoordinator> _logger;
 
@@ -19,11 +21,13 @@ public sealed class BackNavigationCoordinator : IBackNavigationCoordinator
     public BackNavigationCoordinator(
         INavigationHistory history,
         INavigationService navigation,
+        IHomeNavigationService home,
         IUserLockService userLock,
         ILogger<BackNavigationCoordinator> logger)
     {
         _history = history;
         _navigation = navigation;
+        _home = home;
         _userLock = userLock;
         _logger = logger;
     }
@@ -46,8 +50,17 @@ public sealed class BackNavigationCoordinator : IBackNavigationCoordinator
         }
 
         _logger.LogInformation("Back from {Location} returns to {Route}", currentLocation, target);
-        _ = NavigateAsync(target);
+
+        // The start page is always shown clean: every stack is emptied, so no page left under it (e.g. the PIN page of
+        // the caregiver area) appears instead of the start page (issue #147).
+        _ = string.Equals(target, Routes.Main, StringComparison.Ordinal) ? GoHomeAsync() : NavigateAsync(target);
         return true;
+    }
+
+    private async Task GoHomeAsync()
+    {
+        // Never throws.
+        await _home.GoHomeAsync();
     }
 
     private async Task NavigateAsync(string route)

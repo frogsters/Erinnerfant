@@ -72,7 +72,7 @@ public sealed class KnowledgeWriter : IKnowledgeWriter
     {
         ArgumentNullException.ThrowIfNull(call);
         var displayName = NormalizeOptional(personName) ?? NormalizeOptional(call.ContactName);
-        if (call.IsExcludedFromScoring || displayName is null)
+        if (call.IsExcludedFromScoring || displayName is null || CallRules.IsShortConversation(call))
         {
             await RemoveAsync(KnowledgeSourceKind.Calls, call.Id, cancellationToken).ConfigureAwait(false);
             return;

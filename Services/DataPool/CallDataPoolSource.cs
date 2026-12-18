@@ -49,7 +49,17 @@ public sealed class CallDataPoolSource : IDataPoolSource
     public async Task<IReadOnlyList<DataPoolEntry>> GetEntriesAsync(DataPoolRange range, CancellationToken cancellationToken = default)
     {
         var zone = _timeProvider.LocalTimeZone;
-        var calls = await _calls.GetBetweenAsync(range.GetStartUtc(zone), range.GetEndUtc(zone));
+        var calls = (await _calls.GetBetweenAsync(range.GetStartUtc(zone), range.GetEndUtc(zone)))
+            // Very short conversations are dialing mistakes or "I'll call back" and are left out of the diary (issue #153).
+            .Where(call => !CallRules.IsShortConversation(call))
+            .ToList();
+        if (calls.Count == 0)
+        {
+            return [];
+        }
+
+        // Very short conversations are dialing mistakes or "I'll call back" and are left out of the diary (issue #153).
+        calls = calls.Where(call => !CallRules.IsShortConversation(call)).ToList();
         if (calls.Count == 0)
         {
             return [];
@@ -70,7 +80,7 @@ public sealed class CallDataPoolSource : IDataPoolSource
                     TimestampUtc = DateTime.SpecifyKind(call.TimestampUtc, DateTimeKind.Utc),
                     LocalTime = DataPoolTime.ToLocal(call.TimestampUtc, zone),
                     Title = CallerNames.Resolve(personName, contact?.DisplayName ?? call.ContactName, call.PhoneNumber),
-                    Duration = call.DurationSeconds > 0 ? TimeSpan.FromSeconds(call.DurationSeconds) : null,
+                    Duration = CallDuration(call),
                     RelatedContactId = contact?.Id,
                     RelatedCallId = call.Id,
                     CallDirection = call.Direction,
@@ -83,6 +93,15 @@ public sealed class CallDataPoolSource : IDataPoolSource
     }
 
     /// <summary>Loads the contacts of the calls; naming callers is optional, so a failure only costs the names.</summary>
+    /// <summary>
+    /// Talk time of a call; <see cref="TimeSpan.Zero"/> for an outgoing call that was not answered, <c>null</c> if unknown
+    /// (manual calls), so the summary can tell "nicht erreicht" apart (issue #153).
+    /// </summary>
+    private static TimeSpan? CallDuration(CallRecord call) =>
+        call.DurationSeconds > 0 ? TimeSpan.FromSeconds(call.DurationSeconds)
+        : !call.IsManual && call.Direction == CallDirection.Outgoing ? TimeSpan.Zero
+        : null;
+
     private async Task<ContactLookup> LoadContactsAsync(IReadOnlyList<CallRecord> calls)
     {
         if (!_features.IsEnabled(FeatureNames.Contacts))

@@ -57,6 +57,21 @@ public partial class ChoiceOptionViewModel : ObservableObject
     /// <summary>Gets whether this option shows the stepped "Aa" sample of a text size.</summary>
     public bool IsTextSizePreview => Preview?.Kind == ChoicePreviewKind.TextSize;
 
+    /// <summary>Gets whether this option shows the mini phone of the home screen choice (issue #131).</summary>
+    public bool IsHomeScreenPreview => Preview?.Kind == ChoicePreviewKind.HomeScreen;
+
+    /// <summary>Gets whether this option shows the mini phone of the pinning choice (issue #131).</summary>
+    public bool IsPinningPreview => Preview?.Kind == ChoicePreviewKind.Pinning;
+
+    /// <summary>Gets whether this option shows the mini start page of the simple view choice (issue #131).</summary>
+    public bool IsStartPageLookPreview => Preview?.Kind == ChoicePreviewKind.StartPageLook;
+
+    /// <summary>Gets whether this option shows the mini briefing of the read-aloud choice (issue #131).</summary>
+    public bool IsReadAloudPreview => Preview?.Kind == ChoicePreviewKind.ReadAloud;
+
+    /// <summary>Gets whether this option shows the mini header of the Eli choice (issue #131).</summary>
+    public bool IsMascotPreview => Preview?.Kind == ChoicePreviewKind.Mascot;
+
     /// <summary>Gets a value indicating whether an icon is shown.</summary>
     public bool HasGlyph => Glyph is not null;
 

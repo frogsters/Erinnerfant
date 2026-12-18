@@ -39,15 +39,17 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
         StartGroup = new(
             AppResources.KioskStartTitle,
             current.StartInKioskMode,
-            OnOffChoices(),
+            PinningChoices(),
             value => Save(s => s with { StartInKioskMode = (bool)value }),
-            AppResources.KioskStartHint);
+            AppResources.KioskStartHint,
+            preferVisualCards: true);
         LauncherGroup = new(
             AppResources.KioskLauncherTitle,
             current.EnableHomeLauncher,
-            OnOffChoices(),
+            HomeScreenChoices(),
             value => Save(s => s with { EnableHomeLauncher = (bool)value }),
-            AppResources.KioskLauncherHint);
+            AppResources.KioskLauncherHint,
+            preferVisualCards: true);
     }
 
     /// <summary>Gets the choice whether the app starts in kiosk mode.</summary>
@@ -140,11 +142,17 @@ public partial class KioskSettingsViewModel : AdminViewModelBase
         NotifyStateChanged();
     });
 
-    private static Choice[] OnOffChoices() => new Choice[]
-    {
-        new(AppResources.KioskOff, false),
-        new(AppResources.KioskOn, true)
-    };
+    private static Choice[] PinningChoices() =>
+    [
+        new(AppResources.KioskOff, false, Preview: ChoicePreview.ForPinning(false)),
+        new(AppResources.KioskOn, true, Preview: ChoicePreview.ForPinning(true)),
+    ];
+
+    private static Choice[] HomeScreenChoices() =>
+    [
+        new(AppResources.KioskOff, false, Preview: ChoicePreview.ForHomeScreen(false)),
+        new(AppResources.KioskOn, true, Preview: ChoicePreview.ForHomeScreen(true)),
+    ];
 
     private void Save(Func<AppSettings, AppSettings> change)
     {

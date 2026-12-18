@@ -5,7 +5,8 @@ using Erinnerfant.Resources.Strings;
 namespace Erinnerfant.Tests;
 
 /// <summary>
-/// Guards the calmer settings of issue #131: plain terms instead of jargon and explanations behind the "?" info button.
+/// Guards the calmer settings of issue #131: plain terms instead of jargon, explanations behind the "?" info button,
+/// and visual selection cards for further settings.
 /// </summary>
 public sealed class Issue131SettingsTests
 {
@@ -58,6 +59,21 @@ public sealed class Issue131SettingsTests
         Assert.Contains("Text=\"?\"", source, StringComparison.Ordinal);
         Assert.Contains("SemanticProperties.Description=\"{Binding AccessibleName}\"", source, StringComparison.Ordinal);
         Assert.Contains("WidthRequest=\"48\"", source, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void NewVisualPreviews_DescribeTheirState()
+    {
+        Assert.True(ChoicePreview.ForHomeScreen(true).ShowsHomeScreen);
+        Assert.True(ChoicePreview.ForHomeScreen(false).ShowsOtherApps);
+        Assert.True(ChoicePreview.ForPinning(true).ShowsPin);
+        Assert.True(ChoicePreview.ForPinning(false).ShowsUnpinned);
+        Assert.True(ChoicePreview.ForStartPageLook(false).ShowsPictures);
+        Assert.True(ChoicePreview.ForStartPageLook(true).ShowsPlainRows);
+        Assert.True(ChoicePreview.ForReadAloud(true).ShowsSpeaker);
+        Assert.False(ChoicePreview.ForReadAloud(false).ShowsSpeaker);
+        Assert.True(ChoicePreview.ForMascot(true).ShowsMascot);
+        Assert.False(ChoicePreview.ForMascot(false).ShowsMascot);
     }
 
     private static Dictionary<string, string> Texts() =>

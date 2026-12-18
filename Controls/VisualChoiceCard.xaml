@@ -103,6 +103,125 @@
                            Text="{x:Static strings:AppResources.SettingsPreviewSampleText}" />
                 </Border>
 
+                <!-- Home screen (issue #131): other app icons around a normal app, or the home bar above the start page. -->
+                <Border Style="{StaticResource PreviewPhoneFrame}"
+                        IsVisible="{Binding IsHomeScreenPreview}">
+                    <Grid RowDefinitions="*,Auto"
+                          RowSpacing="3"
+                          AutomationProperties.IsInAccessibleTree="False">
+                        <controls:UniformColumnGrid ColumnCount="3"
+                                                    IsVisible="{Binding Preview.ShowsOtherApps}">
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" Margin="2" HeightRequest="12" />
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" Margin="2" HeightRequest="12" />
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" Margin="2" HeightRequest="12" />
+                            <Border Margin="2" HeightRequest="12" StrokeThickness="0" StrokeShape="RoundRectangle 3" BackgroundColor="{DynamicResource Primary}" />
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" Margin="2" HeightRequest="12" />
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" Margin="2" HeightRequest="12" />
+                        </controls:UniformColumnGrid>
+                        <VerticalStackLayout Spacing="3"
+                                             IsVisible="{Binding Preview.ShowsHomeScreen}">
+                            <Border HeightRequest="8" StrokeThickness="0" StrokeShape="RoundRectangle 2" BackgroundColor="{DynamicResource Primary}" />
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="14" />
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="14" />
+                        </VerticalStackLayout>
+                        <Grid Grid.Row="1"
+                              IsVisible="{Binding Preview.ShowsHomeScreen}">
+                            <Border HeightRequest="4" WidthRequest="18" StrokeThickness="0" StrokeShape="RoundRectangle 2" HorizontalOptions="Center" BackgroundColor="{DynamicResource Primary}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Pinning (issue #131): a phone with a lock when the app is kept in the foreground. -->
+                <Border Style="{StaticResource PreviewPhoneFrame}"
+                        IsVisible="{Binding IsPinningPreview}">
+                    <Grid RowDefinitions="Auto,*,Auto"
+                          RowSpacing="3"
+                          AutomationProperties.IsInAccessibleTree="False">
+                        <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="7" />
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="3">
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" />
+                            <Border Grid.Column="1" Style="{StaticResource PreviewPlaceholderBlock}" />
+                        </Grid>
+                        <Label Grid.Row="2"
+                               Style="{StaticResource IconLabel}"
+                               FontSize="16"
+                               TextColor="{DynamicResource Primary}"
+                               HorizontalOptions="Center"
+                               Text="{x:Static res:Icons.Lock}"
+                               IsVisible="{Binding Preview.ShowsPin}" />
+                        <Border Grid.Row="2"
+                                Style="{StaticResource PreviewPlaceholderBlock}"
+                                HeightRequest="6"
+                                IsVisible="{Binding Preview.ShowsUnpinned}" />
+                    </Grid>
+                </Border>
+
+                <!-- Start page look (issue #131): pictures and a color band, or calm plain rows. -->
+                <Border Style="{StaticResource PreviewPhoneFrame}"
+                        IsVisible="{Binding IsStartPageLookPreview}">
+                    <Grid RowDefinitions="Auto,*,*"
+                          RowSpacing="3"
+                          AutomationProperties.IsInAccessibleTree="False">
+                        <Border HeightRequest="9"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 2"
+                                BackgroundColor="{DynamicResource Primary}"
+                                IsVisible="{Binding Preview.ShowsPictures}" />
+                        <Border HeightRequest="9"
+                                Style="{StaticResource PreviewPlaceholderBlock}"
+                                IsVisible="{Binding Preview.ShowsPlainRows}" />
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="3">
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" BackgroundColor="{DynamicResource Primary}" Opacity="0.35" IsVisible="{Binding Preview.ShowsPictures}" />
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" IsVisible="{Binding Preview.ShowsPlainRows}" />
+                            <Border Grid.Column="1" Style="{StaticResource PreviewPlaceholderBlock}" BackgroundColor="{DynamicResource Primary}" Opacity="0.35" IsVisible="{Binding Preview.ShowsPictures}" />
+                            <Border Grid.Column="1" Style="{StaticResource PreviewPlaceholderBlock}" IsVisible="{Binding Preview.ShowsPlainRows}" />
+                        </Grid>
+                        <Border Grid.Row="2" Style="{StaticResource PreviewPlaceholderBlock}" />
+                    </Grid>
+                </Border>
+
+                <!-- Read-aloud (issue #131): a mini briefing with or without the speaker. -->
+                <Border Style="{StaticResource PreviewScreenFrame}"
+                        BackgroundColor="{DynamicResource Surface}"
+                        IsVisible="{Binding IsReadAloudPreview}">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="4" RowSpacing="4"
+                          AutomationProperties.IsInAccessibleTree="False">
+                        <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="5" WidthRequest="30" HorizontalOptions="Start" />
+                        <Border Grid.Row="1" Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="5" />
+                        <Border Grid.Row="2" Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="5" WidthRequest="22" HorizontalOptions="Start" />
+                        <Label Grid.Column="1" Grid.RowSpan="3"
+                               Style="{StaticResource IconLabel}"
+                               FontSize="20"
+                               TextColor="{DynamicResource Primary}"
+                               VerticalOptions="Center"
+                               Text="{x:Static res:Icons.VolumeUp}"
+                               IsVisible="{Binding Preview.ShowsSpeaker}" />
+                    </Grid>
+                </Border>
+
+                <!-- Eli (issue #131): the start page header with or without the elephant. -->
+                <Border Style="{StaticResource PreviewScreenFrame}"
+                        IsVisible="{Binding IsMascotPreview}">
+                    <Grid RowDefinitions="Auto,*" RowSpacing="3"
+                          AutomationProperties.IsInAccessibleTree="False">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="3">
+                            <VerticalStackLayout Spacing="3" VerticalOptions="Center">
+                                <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="5" WidthRequest="22" HorizontalOptions="Start" />
+                                <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="4" WidthRequest="14" HorizontalOptions="Start" />
+                            </VerticalStackLayout>
+                            <controls:ElephantMascotView Grid.Column="1"
+                                                         WidthRequest="26"
+                                                         HeightRequest="26"
+                                                         IsAnimated="False"
+                                                         IsVisible="{Binding Preview.ShowsMascot}" />
+                        </Grid>
+                        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="3">
+                            <Border Style="{StaticResource PreviewPlaceholderBlock}" />
+                            <Border Grid.Column="1" Style="{StaticResource PreviewPlaceholderBlock}" />
+                        </Grid>
+                    </Grid>
+                </Border>
+
                 <HorizontalStackLayout Spacing="3"
                                        HorizontalOptions="Center">
                     <Label Style="{StaticResource IconLabel}"

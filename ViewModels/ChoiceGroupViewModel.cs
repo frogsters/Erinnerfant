@@ -40,7 +40,7 @@ public sealed class ChoiceGroupViewModel
             .ToList();
         UsesSegmentedRow = !preferVisualCards && preferSegmentedRow && Options.Count is >= MinSegments and <= MaxSegments;
         UsesVisualCards = preferVisualCards && Options.All(o => o.Preview is not null);
-        VisualColumnCount = Options.Count is >= MinSegments and <= MaxSegments ? Options.Count : 1;
+        VisualColumnCount = Options.Count is >= 2 and <= MaxSegments ? Options.Count : 1;
     }
 
     /// <summary>The fewest options a segmented row is used for; two options stay a vertical list.</summary>

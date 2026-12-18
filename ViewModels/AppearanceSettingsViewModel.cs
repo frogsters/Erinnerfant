@@ -64,11 +64,12 @@ public class AppearanceSettingsViewModel : ViewModelBase
                 current.SimpleView,
                 new Choice[]
                 {
-                    new(AppResources.SimpleViewOff, false),
-                    new(AppResources.SimpleViewOn, true)
+                    new(AppResources.SimpleViewOff, false, Preview: ChoicePreview.ForStartPageLook(false)),
+                    new(AppResources.SimpleViewOn, true, Preview: ChoicePreview.ForStartPageLook(true))
                 },
                 value => Save(s => s with { SimpleView = (bool)value }),
-                AppResources.SettingsSimpleViewHint),
+                AppResources.SettingsSimpleViewHint,
+                preferVisualCards: true),
             new(
                 AppResources.SettingsInteractionModeTitle,
                 current.InteractionMode,
@@ -140,22 +141,24 @@ public class AppearanceSettingsViewModel : ViewModelBase
             current.AutoReadGameInstructions,
             new Choice[]
             {
-                new(AppResources.AutoReadGameInstructionsOff, false),
-                new(AppResources.AutoReadGameInstructionsOn, true)
+                new(AppResources.AutoReadGameInstructionsOff, false, Preview: ChoicePreview.ForReadAloud(false)),
+                new(AppResources.AutoReadGameInstructionsOn, true, Preview: ChoicePreview.ForReadAloud(true))
             },
             value => Save(s => s with { AutoReadGameInstructions = (bool)value }),
-            AppResources.SettingsAutoReadGameInstructionsHint));
+            AppResources.SettingsAutoReadGameInstructionsHint,
+            preferVisualCards: true));
 
         groups.Add(new(
             AppResources.SettingsTamagotchiTitle,
             current.ShowTamagotchi,
             new Choice[]
             {
-                new(AppResources.TamagotchiShow, true),
-                new(AppResources.TamagotchiHide, false)
+                new(AppResources.TamagotchiShow, true, Preview: ChoicePreview.ForMascot(true)),
+                new(AppResources.TamagotchiHide, false, Preview: ChoicePreview.ForMascot(false))
             },
             value => Save(s => s with { ShowTamagotchi = (bool)value }),
-            AppResources.SettingsTamagotchiHint));
+            AppResources.SettingsTamagotchiHint,
+            preferVisualCards: true));
 
         groups.Add(new(
             AppResources.SettingsTamagotchiGrumpyTitle,

@@ -17,6 +17,21 @@ public enum ChoicePreviewKind
 
     /// <summary>A stepped "Aa" sample of a text size.</summary>
     TextSize,
+
+    /// <summary>A mini phone as a normal app among other apps, or as the home screen (issue #131).</summary>
+    HomeScreen,
+
+    /// <summary>A mini phone with or without the pin that keeps the app in the foreground (issue #131).</summary>
+    Pinning,
+
+    /// <summary>A mini start page with pictures and color, or the calm simple view (issue #131).</summary>
+    StartPageLook,
+
+    /// <summary>A mini game briefing with or without the speaker of automatic read-aloud (issue #131).</summary>
+    ReadAloud,
+
+    /// <summary>A mini start page header with or without Eli the elephant (issue #131).</summary>
+    Mascot,
 }
 
 /// <summary>
@@ -43,7 +58,8 @@ public sealed record ChoicePreview(
     string Accent = "#1D5BBF",
     ChoicePreview? Alternate = null,
     double SampleFontSize = 16,
-    double StrokeThickness = 1)
+    double StrokeThickness = 1,
+    bool IsOn = false)
 {
     /// <summary>Font size of the "Aa" sample at the normal text size.</summary>
     public const double BaseSampleFontSize = 20;
@@ -59,6 +75,45 @@ public sealed record ChoicePreview(
 
     /// <summary>Gets whether the small red help button in the header is drawn.</summary>
     public bool ShowsCompactHelp => Kind == ChoicePreviewKind.HelpButton && HelpStyle == HelpButtonStyle.Compact;
+
+    /// <summary>Gets whether the home screen preview shows the home bar and the Erinnerfant start page.</summary>
+    public bool ShowsHomeScreen => Kind == ChoicePreviewKind.HomeScreen && IsOn;
+
+    /// <summary>Gets whether the home screen preview shows other app icons around a normal app.</summary>
+    public bool ShowsOtherApps => Kind == ChoicePreviewKind.HomeScreen && !IsOn;
+
+    /// <summary>Gets whether the pinning preview shows the pin.</summary>
+    public bool ShowsPin => Kind == ChoicePreviewKind.Pinning && IsOn;
+
+    /// <summary>Gets whether the pinning preview shows the app without a pin.</summary>
+    public bool ShowsUnpinned => Kind == ChoicePreviewKind.Pinning && !IsOn;
+
+    /// <summary>Gets whether the start page preview shows the plain rows of the simple view.</summary>
+    public bool ShowsPlainRows => Kind == ChoicePreviewKind.StartPageLook && IsOn;
+
+    /// <summary>Gets whether the start page preview shows pictures and the color band of the normal view.</summary>
+    public bool ShowsPictures => Kind == ChoicePreviewKind.StartPageLook && !IsOn;
+
+    /// <summary>Gets whether the read-aloud preview shows the speaker.</summary>
+    public bool ShowsSpeaker => Kind == ChoicePreviewKind.ReadAloud && IsOn;
+
+    /// <summary>Gets whether the mascot preview shows Eli.</summary>
+    public bool ShowsMascot => Kind == ChoicePreviewKind.Mascot && IsOn;
+
+    /// <summary>Creates the mini phone preview of using Erinnerfant as the home screen (<paramref name="asHomeScreen"/>) or as a normal app.</summary>
+    public static ChoicePreview ForHomeScreen(bool asHomeScreen) => new(ChoicePreviewKind.HomeScreen, IsOn: asHomeScreen);
+
+    /// <summary>Creates the mini phone preview of pinning the app (<paramref name="pinned"/>) or leaving it unpinned.</summary>
+    public static ChoicePreview ForPinning(bool pinned) => new(ChoicePreviewKind.Pinning, IsOn: pinned);
+
+    /// <summary>Creates the mini start page preview of the simple view (<paramref name="simple"/>) or the normal view.</summary>
+    public static ChoicePreview ForStartPageLook(bool simple) => new(ChoicePreviewKind.StartPageLook, IsOn: simple);
+
+    /// <summary>Creates the mini briefing preview with (<paramref name="readsAloud"/>) or without automatic read-aloud.</summary>
+    public static ChoicePreview ForReadAloud(bool readsAloud) => new(ChoicePreviewKind.ReadAloud, IsOn: readsAloud);
+
+    /// <summary>Creates the mini header preview with (<paramref name="shown"/>) or without Eli.</summary>
+    public static ChoicePreview ForMascot(bool shown) => new(ChoicePreviewKind.Mascot, IsOn: shown);
 
     /// <summary>Creates the phone wireframe preview of a help button style.</summary>
     public static ChoicePreview ForHelpButton(HelpButtonStyle style) => new(ChoicePreviewKind.HelpButton, HelpStyle: style);

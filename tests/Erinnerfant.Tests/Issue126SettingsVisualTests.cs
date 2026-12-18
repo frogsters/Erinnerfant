@@ -90,13 +90,13 @@ public class Issue126SettingsVisualTests
     }
 
     [Fact]
-    public void OtherAppearanceGroups_StayTextChoicesAndKeepTheAutoReadSetting()
+    public void OtherAppearanceGroups_StayTextChoicesUnlessTheyHaveAPreview()
     {
         var groups = CreateViewModel().Groups;
 
         Assert.All(groups.Where(g => !g.UsesVisualCards), g => Assert.All(g.Options, o => Assert.Null(o.Preview)));
         var autoRead = groups.Single(g => g.Title == AppResources.SettingsAutoReadGameInstructionsTitle);
-        Assert.True(autoRead.UsesVerticalList);
+        Assert.True(autoRead.UsesVisualCards);
         Assert.False((bool)autoRead.Options.Single(o => o.IsSelected).Value);
     }
 

@@ -15,7 +15,10 @@ public class SegmentedChoiceRowTests
         AppResources.SettingsThemeTitle,
         AppResources.SettingsContrastTitle,
         AppResources.SettingsTextScaleTitle,
-        AppResources.SettingsHelpButtonTitle
+        AppResources.SettingsHelpButtonTitle,
+        AppResources.SettingsSimpleViewTitle,
+        AppResources.SettingsAutoReadGameInstructionsTitle,
+        AppResources.SettingsTamagotchiTitle
     ];
 
     private readonly FakeSettingsService _settings = new();
@@ -56,11 +59,11 @@ public class SegmentedChoiceRowTests
     }
 
     [Fact]
-    public void AppearancePage_ShowsThemeContrastTextSizeAndHelpButtonAsVisualCardsInsteadOfRows()
+    public void AppearancePage_ShowsVisualSettingsAsVisualCardsInsteadOfRows()
     {
         var groups = CreateAppearance().Groups;
 
-        // Since issue #126 these four settings use visual selection cards with graphical previews.
+        // Since issue #126 four settings use visual selection cards; issue #131 adds the simple view, read-aloud and Eli.
         Assert.Equal(
             SegmentedAppearanceTitles.Order(),
             groups.Where(g => g.UsesVisualCards).Select(g => g.Title).Order());
@@ -68,14 +71,15 @@ public class SegmentedChoiceRowTests
     }
 
     [Fact]
-    public void AppearancePage_KeepsEveryTwoOptionGroupVertical_IncludingTheSimpleView()
+    public void AppearancePage_KeepsTwoOptionGroupsWithoutPreviewVertical()
     {
         var groups = CreateAppearance().Groups;
 
         var simpleView = groups.Single(g => g.Title == AppResources.SettingsSimpleViewTitle);
         Assert.Equal(2, simpleView.Options.Count);
-        Assert.All(groups.Where(g => g.Options.Count == 2), g => Assert.True(g.UsesVerticalList));
-        Assert.True(simpleView.UsesVerticalList);
+        Assert.All(groups.Where(g => g.Options.Count == 2 && !g.UsesVisualCards), g => Assert.True(g.UsesVerticalList));
+        Assert.True(simpleView.UsesVisualCards);
+        Assert.Equal(2, simpleView.VisualColumnCount);
     }
 
     [Fact]
@@ -135,12 +139,14 @@ public class SegmentedChoiceRowTests
     }
 
     [Fact]
-    public void KioskPage_KeepsItsTwoOptionGroupsVertical()
+    public void KioskPage_ShowsItsTwoOptionGroupsAsVisualCards()
     {
         var viewModel = new KioskSettingsViewModel(_settings, new FakeKioskService(), new FakeDefaultDialerService(), new FakeAdminSession(), NullLogger<KioskSettingsViewModel>.Instance);
 
-        Assert.True(viewModel.StartGroup.UsesVerticalList);
-        Assert.True(viewModel.LauncherGroup.UsesVerticalList);
+        // Since issue #131 both on/off groups show visual selection cards side by side.
+        Assert.True(viewModel.StartGroup.UsesVisualCards);
+        Assert.True(viewModel.LauncherGroup.UsesVisualCards);
+        Assert.Equal(2, viewModel.StartGroup.VisualColumnCount);
     }
 
     [Fact]

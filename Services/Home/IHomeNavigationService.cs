@@ -11,4 +11,10 @@ public interface IHomeNavigationService
     /// user tier is locked, so the lock screen is never bypassed, and never throws.
     /// </summary>
     Task GoHomeAsync();
+
+    /// <summary>
+    /// Runs a home request that arrived before the shell was shown, e.g. a home press that recreated the activity
+    /// (issue #147). Does nothing without such a request, and never throws.
+    /// </summary>
+    Task ApplyPendingHomeAsync();
 }

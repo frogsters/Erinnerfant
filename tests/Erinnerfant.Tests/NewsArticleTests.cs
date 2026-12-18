@@ -273,6 +273,8 @@ public sealed class NewsArticleTests
             HomeCount++;
             return Task.CompletedTask;
         }
+
+        public Task ApplyPendingHomeAsync() => Task.CompletedTask;
     }
 
     private sealed class StubWebLinkLauncher : IWebLinkLauncher

@@ -18,6 +18,7 @@ public sealed class HomeNavigationService : IHomeNavigationService
     private readonly IUserLockService _userLock;
     private readonly ILogger<HomeNavigationService> _logger;
     private int _running;
+    private int _pending;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="HomeNavigationService"/> class.
@@ -35,6 +36,17 @@ public sealed class HomeNavigationService : IHomeNavigationService
     }
 
     /// <inheritdoc />
+    public Task ApplyPendingHomeAsync()
+    {
+        if (Interlocked.Exchange(ref _pending, 0) == 0)
+        {
+            return Task.CompletedTask;
+        }
+
+        return GoHomeAsync();
+    }
+
+    /// <inheritdoc />
     public async Task GoHomeAsync()
     {
         if (_userLock.IsLocked)
@@ -43,9 +55,12 @@ public sealed class HomeNavigationService : IHomeNavigationService
             return;
         }
 
-        // Before the shell is shown (e.g. a cold start by the home button) there is nothing to reset.
+        // Before the shell is shown (e.g. a cold start by the home button) nothing can be reset yet. The request is kept
+        // and run by ApplyPendingHomeAsync once the shell is shown, because the restored shell may show another page.
         if (_stacks.CurrentLocation is null)
         {
+            Volatile.Write(ref _pending, 1);
+            _logger.LogInformation("Home request kept until the shell is shown");
             return;
         }
 

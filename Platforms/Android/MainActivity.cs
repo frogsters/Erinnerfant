@@ -58,10 +58,17 @@ public class MainActivity : MauiAppCompatActivity
         {
             ForwardCallNoteRequest(Intent);
             ForwardCardLaunchRequest(Intent);
-            ForwardHomeButton(Intent);
             ForwardSharedPhotos(Intent);
             ForwardDialRequest(Intent);
         }
+        else
+        {
+            _homeIntents.Restore(savedInstanceState.GetStringArray(HandledHomeIntentsKey));
+        }
+
+        // A home press is handled even when the activity is recreated with a saved state, but each intent only once
+        // (issue #147).
+        ForwardHomeButton(Intent);
     }
 
     /// <inheritdoc />
@@ -231,6 +238,17 @@ public class MainActivity : MauiAppCompatActivity
     private static T? GetService<T>()
         where T : class => IPlatformApplication.Current?.Services.GetService<T>();
 
+    private const string HandledHomeIntentsKey = "at.erinnerfant.app.handled_home_intents";
+
+    private static readonly HomeIntentTracker _homeIntents = new();
+
+    /// <inheritdoc />
+    protected override void OnSaveInstanceState(Bundle outState)
+    {
+        base.OnSaveInstanceState(outState);
+        outState.PutStringArray(HandledHomeIntentsKey, _homeIntents.Save());
+    }
+
     /// <summary>
     /// Shows the start page when the home button was pressed while Erinnerfant is the home app. Other launches, such as the
     /// notification, an app icon or the recent apps list, keep the page the user left.
@@ -242,6 +260,14 @@ public class MainActivity : MauiAppCompatActivity
         {
             return;
         }
+
+        // Consume the intent: the same intent must not reset the app again after the activity is recreated.
+        if (!_homeIntents.TryMarkHandled(HomeIntentTracker.KeyOf(Java.Lang.JavaSystem.IdentityHashCode(intent), intent.Action)))
+        {
+            return;
+        }
+
+        intent.RemoveCategory(Intent.CategoryHome);
 
         // Never throws; the activity must not wait for the navigation.
         _ = GetService<IHomeNavigationService>()?.GoHomeAsync();

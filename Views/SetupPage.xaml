@@ -159,14 +159,14 @@
                                                 <Border Padding="12,10"
                                                         StrokeShape="RoundRectangle 10"
                                                         StrokeThickness="1.5"
-                                                        Stroke="{DynamicResource Divider}"
+                                                        Stroke="{DynamicResource SurfaceStrokeBrush}"
                                                         BackgroundColor="{DynamicResource Surface}"
                                                 SemanticProperties.Description="{Binding Label}">
                                                     <Border.Triggers>
                                                         <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
                                                             <Setter Property="Stroke" Value="{DynamicResource Primary}" />
                                                             <Setter Property="StrokeThickness" Value="2.5" />
-                                                            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}" />
+                                                            <Setter Property="BackgroundColor" Value="{DynamicResource FocusBackground}" />
                                                         </DataTrigger>
                                                     </Border.Triggers>
                                                     <Border.GestureRecognizers>
@@ -214,7 +214,7 @@
                             <VerticalStackLayout Spacing="6">
                                 <!-- Mini header -->
                                 <Grid ColumnDefinitions="*,Auto"
-                                      BackgroundColor="{DynamicResource SurfaceVariant}"
+                                      BackgroundColor="{DynamicResource FocusBackground}"
                                       Padding="6,4">
                                     <Label Text="09:30"
                                            FontSize="{Binding PreviewSampleFontSize}"
@@ -258,7 +258,7 @@
                                     <Border HeightRequest="30"
                                             StrokeShape="RoundRectangle 6"
                                             StrokeThickness="0"
-                                            BackgroundColor="{DynamicResource SurfaceVariant}"
+                                            BackgroundColor="{DynamicResource FocusBackground}"
                                             Padding="4">
                                         <Label Text="Aa"
                                                FontSize="{Binding PreviewSampleFontSize}"
@@ -269,7 +269,7 @@
                                             HeightRequest="30"
                                             StrokeShape="RoundRectangle 6"
                                             StrokeThickness="0"
-                                            BackgroundColor="{DynamicResource SurfaceVariant}"
+                                            BackgroundColor="{DynamicResource FocusBackground}"
                                             Padding="4">
                                         <Label Text="Aa"
                                                FontSize="{Binding PreviewSampleFontSize}"
@@ -306,13 +306,13 @@
                         <DataTemplate x:DataType="vm:HomeScreenCardViewModel">
                             <Border Style="{StaticResource CardBorder}"
                                     StrokeThickness="1.5"
-                                    Stroke="{DynamicResource Divider}"
+                                    Stroke="{DynamicResource SurfaceStrokeBrush}"
                                         SemanticProperties.Description="{Binding Title}">
                                 <Border.Triggers>
                                     <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
                                         <Setter Property="Stroke" Value="{DynamicResource Primary}" />
                                         <Setter Property="StrokeThickness" Value="2.5" />
-                                        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}" />
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource FocusBackground}" />
                                     </DataTrigger>
                                 </Border.Triggers>
                                 <Border.GestureRecognizers>

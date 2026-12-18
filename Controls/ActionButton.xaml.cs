@@ -170,7 +170,7 @@ public partial class ActionButton : ContentView
         }
         else
         {
-            EffectiveFillColor = ResolveColor("SurfaceVariant", Color.FromArgb("#E8EEF5"));
+            EffectiveFillColor = ResolveColor("FocusBackground", Color.FromArgb("#E8EEF5"));
             EffectiveForegroundColor = ResolveColor("OnSurface", Color.FromArgb("#111111"));
         }
 

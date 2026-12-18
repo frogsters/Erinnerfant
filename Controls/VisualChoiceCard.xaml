@@ -230,7 +230,7 @@
                         <VerticalStackLayout Spacing="2" HorizontalOptions="Center" VerticalOptions="Center"
                                              IsVisible="{Binding Preview.ShowsCompactButton}">
                             <Border WidthRequest="24" HeightRequest="24" StrokeThickness="0" StrokeShape="RoundRectangle 12"
-                                    BackgroundColor="{DynamicResource SurfaceVariant}" HorizontalOptions="Center">
+                                    BackgroundColor="{DynamicResource FocusBackground}" HorizontalOptions="Center">
                                 <Label Style="{StaticResource IconLabel}" FontSize="14" TextColor="{DynamicResource Primary}"
                                        HorizontalOptions="Center" VerticalOptions="Center" Text="{x:Static res:Icons.VolumeUp}" />
                             </Border>
@@ -239,14 +239,14 @@
                         <VerticalStackLayout Spacing="3" HorizontalOptions="Center" VerticalOptions="Center"
                                              IsVisible="{Binding Preview.ShowsLargeIconButton}">
                             <Border WidthRequest="30" HeightRequest="30" StrokeThickness="0" StrokeShape="RoundRectangle 15"
-                                    BackgroundColor="{DynamicResource SurfaceVariant}" HorizontalOptions="Center">
+                                    BackgroundColor="{DynamicResource FocusBackground}" HorizontalOptions="Center">
                                 <Label Style="{StaticResource IconLabel}" FontSize="18" TextColor="{DynamicResource Primary}"
                                        HorizontalOptions="Center" VerticalOptions="Center" Text="{x:Static res:Icons.VolumeUp}" />
                             </Border>
                             <Border Style="{StaticResource PreviewPlaceholderBlock}" HeightRequest="5" WidthRequest="34" HorizontalOptions="Center" />
                         </VerticalStackLayout>
                         <Border Padding="6,4" StrokeThickness="1" Stroke="{DynamicResource SurfaceStroke}"
-                                StrokeShape="RoundRectangle 8" BackgroundColor="{DynamicResource SurfaceVariant}"
+                                StrokeShape="RoundRectangle 8" BackgroundColor="{DynamicResource FocusBackground}"
                                 HorizontalOptions="Center" VerticalOptions="Center"
                                 IsVisible="{Binding Preview.ShowsTextOnlyButton}">
                             <Label Text="Aa" FontSize="14" FontAttributes="Bold" TextColor="{DynamicResource OnSurface}"

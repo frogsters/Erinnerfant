@@ -38,6 +38,7 @@ using Erinnerfant.Services.Network.Maui;
 using Erinnerfant.Services.Notifications;
 using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Galleries;
+using Erinnerfant.Services.Knowledge;
 using Erinnerfant.Services.Photos;
 using Erinnerfant.Services.Photos.Maui;
 using Erinnerfant.Services.Places;
@@ -388,7 +389,13 @@ public static class MauiProgram
         builder.Services.AddSingleton<IQuestionCatalogAssetReader, MauiQuestionCatalogAssetReader>();
         builder.Services.AddSingleton<IQuestionCatalogService, QuestionCatalogService>();
         builder.Services.AddSingleton<IQuizQuestionSource, CatalogQuestionSource>();
+        builder.Services.AddSingleton<IKnowledgeRepository, KnowledgeRepository>();
+        builder.Services.AddSingleton<IKnowledgeStateStore, PreferencesKnowledgeStateStore>();
+        builder.Services.AddSingleton<IKnowledgeWriter, KnowledgeWriter>();
+        builder.Services.AddSingleton<IKnowledgeCleanupService, KnowledgeCleanupService>();
+        builder.Services.AddSingleton<IKnowledgeBackfillService, KnowledgeBackfillService>();
         builder.Services.AddSingleton<IQuizQuestionSource, DiaryQuestionSource>();
+        builder.Services.AddSingleton<IQuizQuestionSource, KnowledgeQuestionSource>();
         builder.Services.AddSingleton<IQuizQuestionSourceResolver, QuizQuestionSourceResolver>();
         builder.Services.AddSingleton<IMorningRoutineService, MorningRoutineService>();
 #if ANDROID

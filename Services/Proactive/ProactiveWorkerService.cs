@@ -2,6 +2,7 @@ using Erinnerfant.Data;
 using Erinnerfant.Models;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.DataPool;
+using Erinnerfant.Services.Knowledge;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
@@ -26,6 +27,8 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
     private readonly ISettingsService _settings;
     private readonly ProactiveWorkerOptions _options;
     private readonly TimeProvider _timeProvider;
+    private readonly IKnowledgeCleanupService? _knowledgeCleanup;
+    private readonly IKnowledgeBackfillService? _knowledgeBackfill;
     private readonly ILogger<ProactiveWorkerService> _logger;
     private readonly SemaphoreSlim _runLock = new(1, 1);
 
@@ -39,7 +42,9 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
         ISettingsService settings,
         ProactiveWorkerOptions options,
         TimeProvider timeProvider,
-        ILogger<ProactiveWorkerService> logger)
+        ILogger<ProactiveWorkerService> logger,
+        IKnowledgeCleanupService? knowledgeCleanup = null,
+        IKnowledgeBackfillService? knowledgeBackfill = null)
     {
         ArgumentNullException.ThrowIfNull(producers);
         _producers = producers.OrderBy(p => p.Priority).ToList();
@@ -49,6 +54,8 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
         _options = options;
         _timeProvider = timeProvider;
         _logger = logger;
+        _knowledgeCleanup = knowledgeCleanup;
+        _knowledgeBackfill = knowledgeBackfill;
     }
 
     /// <inheritdoc />
@@ -87,6 +94,15 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
         var dayStartUtc = DataPoolTime.ToUtc(today.ToDateTime(TimeOnly.MinValue), _timeProvider.LocalTimeZone);
 
         await _deliveries.PurgeBeforeAsync(nowUtc - _options.DeliveryRetention).ConfigureAwait(false);
+        if (_knowledgeBackfill is not null)
+        {
+            await _knowledgeBackfill.RunIfNeededAsync(cancellationToken).ConfigureAwait(false);
+        }
+
+        if (_knowledgeCleanup is not null)
+        {
+            await _knowledgeCleanup.RunIfDueAsync(cancellationToken).ConfigureAwait(false);
+        }
         var recent = await _deliveries.GetSinceAsync(Min(nowUtc - _options.RotationWindow, dayStartUtc)).ConfigureAwait(false);
         var dismissedToday = (await _cards.GetDismissedSinceAsync(dayStartUtc).ConfigureAwait(false))
             .Select(c => c.CardType)

@@ -5870,6 +5870,9 @@
   <data name="SetupPreviewHelpLabel" xml:space="preserve">
     <value>HILFE</value>
   </data>
+  <data name="SetupCustomizeLaterHint" xml:space="preserve">
+    <value>Du möchtest etwas einzeln anpassen? Das geht jederzeit im Betreuer-Bereich unter Einstellungen.</value>
+  </data>
   <data name="SetupPreviewSummaryFormat" xml:space="preserve">
     <value>Schrift: {0} · Ansicht: {1} · Hilfeknopf: {2}</value>
   </data>
@@ -5878,12 +5881,6 @@
   </data>
   <data name="SetupPreviewViewNormal" xml:space="preserve">
     <value>Lebendig</value>
-  </data>
-  <data name="SetupPreviewFitsButton" xml:space="preserve">
-    <value>Passt so</value>
-  </data>
-  <data name="SetupPreviewCustomizeButton" xml:space="preserve">
-    <value>Einzeln anpassen</value>
   </data>
   <data name="SetupCapabilitiesSaveButton" xml:space="preserve">
     <value>Einschätzung übernehmen</value>

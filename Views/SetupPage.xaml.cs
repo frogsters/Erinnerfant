@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using Erinnerfant.ViewModels;
 
 namespace Erinnerfant.Views;
@@ -17,6 +18,7 @@ public partial class SetupPage : ContentPage
         InitializeComponent();
         _viewModel = viewModel;
         BindingContext = viewModel;
+        _viewModel.PropertyChanged += OnViewModelPropertyChanged;
     }
 
     /// <inheritdoc />
@@ -28,4 +30,21 @@ public partial class SetupPage : ContentPage
 
     /// <inheritdoc />
     protected override bool OnBackButtonPressed() => _viewModel.TryGoBack() || base.OnBackButtonPressed();
+
+    private async void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName != nameof(SetupViewModel.CurrentStep))
+        {
+            return;
+        }
+
+        try
+        {
+            await StepScroll.ScrollToAsync(0, 0, animated: false);
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine(ex);
+        }
+    }
 }

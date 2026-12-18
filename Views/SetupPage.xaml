@@ -20,13 +20,20 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <ScrollView Style="{StaticResource PageScrollView}">
-        <VerticalStackLayout Style="{StaticResource PageLayout}">
+    <Grid RowDefinitions="Auto,*,Auto"
+          SafeAreaEdges="All">
+
+        <!-- Sticky header: step progress, step title and, on step 3, the live preview -->
+        <VerticalStackLayout x:Name="StickyHeader"
+                             Grid.Row="0"
+                             Style="{StaticResource PageLayout}"
+                             Padding="16,12,16,8"
+                             Spacing="{DynamicResource SpacingS}"
+                             BackgroundColor="{DynamicResource PageBackground}">
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <!-- Progress indicator -->
             <VerticalStackLayout Spacing="4"
                                  IsVisible="{Binding ShowsProgress}">
                 <Label Style="{StaticResource SecondaryLabel}"
@@ -39,6 +46,114 @@
                    SemanticProperties.HeadingLevel="Level1"
                    Text="{Binding StepTitle}" />
 
+        <!-- Mini phone preview of the resulting start page -->
+        <Border Style="{StaticResource CardBorder}"
+                 IsVisible="{Binding IsCapabilitiesStep}">
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                    <Border WidthRequest="132"
+                            HorizontalOptions="Start"
+                            Padding="8"
+                            StrokeShape="RoundRectangle 18"
+                            StrokeThickness="2"
+                            Stroke="{DynamicResource TextSecondary}"
+                            BackgroundColor="{DynamicResource Surface}">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding PreviewIsHighContrast}" Value="True">
+                                <Setter Property="Stroke" Value="{DynamicResource TextPrimary}" />
+                                <Setter Property="StrokeThickness" Value="3" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <VerticalStackLayout Spacing="6">
+                            <!-- Mini header -->
+                            <Grid ColumnDefinitions="*,Auto"
+                                  BackgroundColor="{DynamicResource FocusBackground}"
+                                  Padding="6,4">
+                                <Label Text="09:30"
+                                       FontSize="{Binding PreviewSampleFontSize}"
+                                       FontAttributes="Bold"
+                                       VerticalOptions="Center" />
+                                <Border Grid.Column="1"
+                                        BackgroundColor="#D32F2F"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 6"
+                                        Padding="6,2"
+                                        IsVisible="{Binding PreviewHelpCompact}">
+                                    <Label Text="SOS"
+                                           TextColor="White"
+                                           FontSize="10"
+                                           FontAttributes="Bold" />
+                                </Border>
+                            </Grid>
+
+                            <!-- Eli badge when active -->
+                            <Label Style="{StaticResource SecondaryLabel}"
+                                   FontSize="11"
+                                   HorizontalTextAlignment="Center"
+                                   Text="{x:Static strings:AppResources.SetupPreviewEliBadge}"
+                                   IsVisible="{Binding PreviewShowsEli}" />
+
+                            <!-- Prominent red help strip -->
+                            <Border BackgroundColor="#D32F2F"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 6"
+                                    Padding="6,4"
+                                    IsVisible="{Binding PreviewHelpProminent}">
+                                <Label Text="{x:Static strings:AppResources.SetupPreviewHelpLabel}"
+                                       TextColor="White"
+                                       FontSize="11"
+                                       FontAttributes="Bold"
+                                       HorizontalTextAlignment="Center" />
+                            </Border>
+
+                            <!-- Mini tile rows -->
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                <Border HeightRequest="30"
+                                        StrokeShape="RoundRectangle 6"
+                                        StrokeThickness="0"
+                                        BackgroundColor="{DynamicResource FocusBackground}"
+                                        Padding="4">
+                                    <Label Text="Aa"
+                                           FontSize="{Binding PreviewSampleFontSize}"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                                <Border Grid.Column="1"
+                                        HeightRequest="30"
+                                        StrokeShape="RoundRectangle 6"
+                                        StrokeThickness="0"
+                                        BackgroundColor="{DynamicResource FocusBackground}"
+                                        Padding="4">
+                                    <Label Text="Aa"
+                                           FontSize="{Binding PreviewSampleFontSize}"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center" />
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="{DynamicResource SpacingXS}"
+                                     VerticalOptions="Center">
+                <Label Style="{StaticResource SubheadlineLabel}"
+                       Text="{x:Static strings:AppResources.SetupPreviewTitle}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       VerticalOptions="Start"
+                       Text="{Binding PreviewSummaryText}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+        </VerticalStackLayout>
+
+        <!-- Scrollable step content -->
+        <ScrollView x:Name="StepScroll"
+                    Grid.Row="1"
+                    Style="{StaticResource PageScrollView}"
+                    SafeAreaEdges="None">
+            <VerticalStackLayout Style="{StaticResource PageLayout}"
+                                 Padding="16,4,16,16">
             <!-- STEP 1: Willkommen -->
             <VerticalStackLayout x:Name="WelcomeStepPanel"
                                  Spacing="{DynamicResource SpacingM}"
@@ -192,105 +307,6 @@
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
 
-                <!-- Mini phone preview of the resulting start page -->
-                <Border Style="{StaticResource CardBorder}">
-                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
-                        <Label Style="{StaticResource SubheadlineLabel}"
-                               Text="{x:Static strings:AppResources.SetupPreviewTitle}" />
-
-                        <Border WidthRequest="176"
-                                HorizontalOptions="Center"
-                                Padding="8"
-                                StrokeShape="RoundRectangle 18"
-                                StrokeThickness="2"
-                                Stroke="{DynamicResource TextSecondary}"
-                                BackgroundColor="{DynamicResource Surface}">
-                            <Border.Triggers>
-                                <DataTrigger TargetType="Border" Binding="{Binding PreviewIsHighContrast}" Value="True">
-                                    <Setter Property="Stroke" Value="{DynamicResource TextPrimary}" />
-                                    <Setter Property="StrokeThickness" Value="3" />
-                                </DataTrigger>
-                            </Border.Triggers>
-                            <VerticalStackLayout Spacing="6">
-                                <!-- Mini header -->
-                                <Grid ColumnDefinitions="*,Auto"
-                                      BackgroundColor="{DynamicResource FocusBackground}"
-                                      Padding="6,4">
-                                    <Label Text="09:30"
-                                           FontSize="{Binding PreviewSampleFontSize}"
-                                           FontAttributes="Bold"
-                                           VerticalOptions="Center" />
-                                    <Border Grid.Column="1"
-                                            BackgroundColor="#D32F2F"
-                                            StrokeThickness="0"
-                                            StrokeShape="RoundRectangle 6"
-                                            Padding="6,2"
-                                            IsVisible="{Binding PreviewHelpCompact}">
-                                        <Label Text="SOS"
-                                               TextColor="White"
-                                               FontSize="10"
-                                               FontAttributes="Bold" />
-                                    </Border>
-                                </Grid>
-
-                                <!-- Eli badge when active -->
-                                <Label Style="{StaticResource SecondaryLabel}"
-                                       FontSize="11"
-                                       HorizontalTextAlignment="Center"
-                                       Text="{x:Static strings:AppResources.SetupPreviewEliBadge}"
-                                       IsVisible="{Binding PreviewShowsEli}" />
-
-                                <!-- Prominent red help strip -->
-                                <Border BackgroundColor="#D32F2F"
-                                        StrokeThickness="0"
-                                        StrokeShape="RoundRectangle 6"
-                                        Padding="6,4"
-                                        IsVisible="{Binding PreviewHelpProminent}">
-                                    <Label Text="{x:Static strings:AppResources.SetupPreviewHelpLabel}"
-                                           TextColor="White"
-                                           FontSize="11"
-                                           FontAttributes="Bold"
-                                           HorizontalTextAlignment="Center" />
-                                </Border>
-
-                                <!-- Mini tile rows -->
-                                <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-                                    <Border HeightRequest="30"
-                                            StrokeShape="RoundRectangle 6"
-                                            StrokeThickness="0"
-                                            BackgroundColor="{DynamicResource FocusBackground}"
-                                            Padding="4">
-                                        <Label Text="Aa"
-                                               FontSize="{Binding PreviewSampleFontSize}"
-                                               HorizontalOptions="Center"
-                                               VerticalOptions="Center" />
-                                    </Border>
-                                    <Border Grid.Column="1"
-                                            HeightRequest="30"
-                                            StrokeShape="RoundRectangle 6"
-                                            StrokeThickness="0"
-                                            BackgroundColor="{DynamicResource FocusBackground}"
-                                            Padding="4">
-                                        <Label Text="Aa"
-                                               FontSize="{Binding PreviewSampleFontSize}"
-                                               HorizontalOptions="Center"
-                                               VerticalOptions="Center" />
-                                    </Border>
-                                </Grid>
-                            </VerticalStackLayout>
-                        </Border>
-
-                        <Label Style="{StaticResource SecondaryLabel}"
-                               HorizontalTextAlignment="Center"
-                               Text="{Binding PreviewSummaryText}" />
-
-                        <Button Text="{Binding CapabilitiesAcceptButtonText}"
-                                Command="{Binding AcceptCapabilitiesCommand}" />
-                        <Button Style="{StaticResource SecondaryButton}"
-                                Text="{x:Static strings:AppResources.SetupPreviewCustomizeButton}"
-                                Command="{Binding CustomizeSettingsCommand}" />
-                    </VerticalStackLayout>
-                </Border>
             </VerticalStackLayout>
 
             <!-- STEP 4: Startbildschirm-Modus (4 grafische Karten) -->
@@ -454,6 +470,11 @@
                             IsToggled="{Binding EmergencyAutoCall, Mode=TwoWay}"
                             SemanticProperties.Description="{x:Static strings:AppResources.SetupEmergencyAutoCallLabel}" />
                 </Grid>
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.SetupSkipButton}"
+                        Command="{Binding SkipStepCommand}"
+                        IsVisible="{Binding CanSkipStep}" />
+
             </VerticalStackLayout>
 
             <!-- STEP 6: Betreuer-PIN (überspringbar) -->
@@ -506,6 +527,11 @@
                            Placeholder="{x:Static strings:AppResources.SetupPinConfirmPlaceholder}" />
                 </Border>
                 </VerticalStackLayout>
+                <Button Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.SetupSkipButton}"
+                        Command="{Binding SkipStepCommand}"
+                        IsVisible="{Binding CanSkipStep}" />
+
             </VerticalStackLayout>
 
             <!-- STEP 7: Berechtigungen & Start -->
@@ -542,20 +568,37 @@
                                 Command="{Binding OpenPermissionsCommand}" />
                     </VerticalStackLayout>
                 </Border>
-            </VerticalStackLayout>
+                <Border Style="{StaticResource CardBorder}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Settings}"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Style="{StaticResource SecondaryLabel}"
+                               VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.SetupCustomizeLaterHint}" />
+                    </Grid>
+                </Border>
 
-            <!-- Shared navigation footer -->
-            <Button Text="{Binding NextButtonText}"
-                    Command="{Binding NextCommand}"
-                    IsVisible="{Binding ShowsDefaultNextButton}" />
-            <Button Style="{StaticResource SecondaryButton}"
-                    Text="{x:Static strings:AppResources.SetupSkipButton}"
-                    Command="{Binding SkipStepCommand}"
-                    IsVisible="{Binding CanSkipStep}" />
-            <Button Style="{StaticResource SecondaryButton}"
+            </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Fixed navigation footer: Zurück and Weiter side by side on every step -->
+        <Grid x:Name="NavigationFooter"
+              Grid.Row="2"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="{DynamicResource SpacingS}"
+              Padding="16,8,16,12"
+              BackgroundColor="{DynamicResource PageBackground}">
+            <Button Grid.Column="0"
+                    Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.CommonBack}"
                     Command="{Binding BackCommand}"
                     IsVisible="{Binding CanGoBack}" />
-        </VerticalStackLayout>
-    </ScrollView>
+            <Button Grid.Column="1"
+                    Text="{Binding NextButtonText}"
+                    Command="{Binding NextCommand}" />
+        </Grid>
+    </Grid>
 </ContentPage>

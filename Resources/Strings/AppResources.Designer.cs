@@ -17481,20 +17481,11 @@ namespace Erinnerfant.Resources.Strings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Passt so.
+        ///   Looks up a localized string similar to Du möchtest etwas einzeln anpassen? Das geht jederzeit im Betreuer-Bereich unter Einstellungen..
         /// </summary>
-        public static string SetupPreviewFitsButton {
+        public static string SetupCustomizeLaterHint {
             get {
-                return ResourceManager.GetString("SetupPreviewFitsButton", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Einzeln anpassen.
-        /// </summary>
-        public static string SetupPreviewCustomizeButton {
-            get {
-                return ResourceManager.GetString("SetupPreviewCustomizeButton", resourceCulture);
+                return ResourceManager.GetString("SetupCustomizeLaterHint", resourceCulture);
             }
         }
         

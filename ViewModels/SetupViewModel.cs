@@ -136,7 +136,6 @@ public partial class SetupViewModel : ViewModelBase
         nameof(CanSkipStep),
         nameof(KeepsExistingAdminPin),
         nameof(ShowsAdminPinEntry),
-        nameof(ShowsDefaultNextButton),
         nameof(NextButtonText))]
     private int currentStep = WelcomeStep;
 
@@ -144,8 +143,7 @@ public partial class SetupViewModel : ViewModelBase
     [NotifyPropertyChangedFor(
         nameof(ShowsProgress),
         nameof(CanGoBack),
-        nameof(ShowsDefaultNextButton),
-        nameof(CapabilitiesAcceptButtonText))]
+        nameof(NextButtonText))]
     private bool isCapabilityOnlyMode;
 
     [ObservableProperty]
@@ -367,18 +365,15 @@ public partial class SetupViewModel : ViewModelBase
     /// <summary>Gets a value indicating whether the caregiver PIN entry fields are shown.</summary>
     public bool ShowsAdminPinEntry => !KeepsExistingAdminPin;
 
-    /// <summary>Gets a value indicating whether the shared footer Next button is shown (Step 3 has its own Fit/Customize buttons).</summary>
-    public bool ShowsDefaultNextButton => !IsCapabilitiesStep;
-
-    /// <summary>Gets the caption of the primary footer button.</summary>
-    public string NextButtonText => CurrentStep == PermissionsStep
-        ? AppResources.SetupStartAppButton
-        : AppResources.SetupContinueButton;
-
-    /// <summary>Gets the caption of the Step 3 accept button.</summary>
-    public string CapabilitiesAcceptButtonText => IsCapabilityOnlyMode
+    /// <summary>
+    /// Gets the caption of the primary footer button: "Weiter" on every step, "Los geht's" on the last step and
+    /// "Einschätzung übernehmen" when only the capability assessment is re-run from the settings.
+    /// </summary>
+    public string NextButtonText => IsCapabilityOnlyMode
         ? AppResources.SetupCapabilitiesSaveButton
-        : AppResources.SetupPreviewFitsButton;
+        : CurrentStep == PermissionsStep
+            ? AppResources.SetupStartAppButton
+            : AppResources.SetupContinueButton;
 
     /// <summary>Gets a short readable summary of the live preview settings.</summary>
     public string PreviewSummaryText => string.Format(
@@ -522,20 +517,6 @@ public partial class SetupViewModel : ViewModelBase
 
         RefreshHomeScreenCards();
         CurrentStep = HomeScreenStep;
-    });
-
-    /// <summary>Saves the mapped capability settings and jumps to appearance settings for fine-tuning.</summary>
-    [RelayCommand]
-    private Task CustomizeSettingsAsync() => RunSafeAsync(async () =>
-    {
-        if (IsReonboardingMode)
-        {
-            MarkReonboardingDone();
-        }
-
-        _capabilityStore?.Save(_profile);
-        _settings.Save(_capabilityMapper.Apply(_settings.Current, _profile));
-        await _navigation.PushAsync(Routes.AppearanceSettings);
     });
 
     /// <summary>Advances to the next step or finishes setup on the final step.</summary>

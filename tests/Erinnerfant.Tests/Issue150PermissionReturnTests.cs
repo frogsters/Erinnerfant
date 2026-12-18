@@ -24,16 +24,14 @@ public sealed class Issue150PermissionReturnTests
     }
 
     [Fact]
-    public void BackgroundLock_IsSkippedWhileASystemScreenOpenedByTheAppIsPending()
+    public void Backgrounding_DoesNotLockTheCaregiverArea()
     {
+        // Since issue #157 the caregiver area only locks after inactivity or when the caregiver ends it, so returning
+        // from a permission dialog or system settings page (#150) always leads back to the settings page.
         var source = Read("AppAccessCoordinator.cs");
-        var stopped = Between(source, "private void OnWindowStopped(", "private void OnWindowActivated(");
 
-        Assert.Contains("externalUi?.IsPending == true", stopped, StringComparison.Ordinal);
-        Assert.True(
-            stopped.IndexOf("return;", StringComparison.Ordinal)
-            < stopped.IndexOf("_adminSession.Lock(AdminLockReason.AppBackgrounded)", StringComparison.Ordinal),
-            "The pending system screen must be checked before the caregiver area is locked.");
+        Assert.DoesNotContain("_adminSession.Lock(", source, StringComparison.Ordinal);
+        Assert.Contains("_adminSession.CheckInactivity();", Between(source, "private void OnWindowActivated(", "private async void OnWindowResumed("), StringComparison.Ordinal);
     }
 
     [Fact]

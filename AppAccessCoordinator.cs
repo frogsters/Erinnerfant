@@ -16,7 +16,7 @@ namespace Erinnerfant;
 /// <summary>
 /// Enforces the two-tier security concept and the feature flags in the UI: blocks admin routes while
 /// the admin tier is locked and pages of disabled features, leaves such pages when they become
-/// unavailable, locks the admin tier when the app goes to the background and shows the optional
+/// unavailable, locks the admin tier on return from the background if it was idle too long and shows the optional
 /// user-tier lock screen on start and on return from the background. It also opens the call note page
 /// requested by the "Worum ging es?" notification, the target of a tapped card notification and the phone page for a dialing
 /// request of another app (issue #97) once the shell is shown and unlocked, and keeps the location tracking in line with the feature, the switch and the permissions. It
@@ -181,21 +181,18 @@ public sealed class AppAccessCoordinator
     {
         _wasStopped = true;
 
-        // A permission dialog, role request or system settings page opened by the app itself also stops the window.
-        // Locking then would send the caregiver from the permissions overview to the start page (issue #150).
-        var externalUi = _services.GetService<IExternalSystemUiGuard>();
-        if (externalUi?.IsPending == true)
-        {
-            _logger.LogInformation("Admin tier stays unlocked: the app opened a system screen itself");
-            return;
-        }
-
-        _adminSession.Lock(AdminLockReason.AppBackgrounded);
+        // Going to the background or closing the app does not lock the caregiver area; it only ends after
+        // AdminSessionService.InactivityTimeout without input or when the caregiver ends it (issue #157).
     }
 
     /// <summary>The app is in the foreground again (also after a pause without a stop), so a pending system screen is over.</summary>
-    private void OnWindowActivated(object? sender, EventArgs e) =>
+    private void OnWindowActivated(object? sender, EventArgs e)
+    {
         _services.GetService<IExternalSystemUiGuard>()?.End();
+
+        // Timers may not run while the app is in the background, so the idle time is checked again on return (issue #157).
+        _adminSession.CheckInactivity();
+    }
 
     private async void OnWindowResumed(object? sender, EventArgs e)
     {

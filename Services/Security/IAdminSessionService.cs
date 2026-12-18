@@ -30,4 +30,10 @@ public interface IAdminSessionService
 
     /// <summary>Locks the admin tier; does nothing if it is already locked.</summary>
     void Lock(AdminLockReason reason);
+
+    /// <summary>
+    /// Locks the admin tier if nobody touched the app for <see cref="AdminSessionService.InactivityTimeout"/>, e.g. while
+    /// the app was in the background and its timer did not run; does nothing otherwise (issue #157).
+    /// </summary>
+    void CheckInactivity();
 }

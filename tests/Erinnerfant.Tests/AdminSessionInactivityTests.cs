@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Erinnerfant.Tests;
 
-/// <summary>The caregiver mode stays open while it is used and ends after five idle minutes (issue #109).</summary>
+/// <summary>The caregiver mode stays open while it is used and ends after three idle minutes (issues #109, #157).</summary>
 public sealed class AdminSessionInactivityTests
 {
     private const string AdminPin = "2580";
@@ -50,13 +50,13 @@ public sealed class AdminSessionInactivityTests
     public async Task Idle_CountsFromTheLastActivity()
     {
         await _session.CreateAdminPinAndUnlockAsync(AdminPin);
-        _time.Advance(TimeSpan.FromMinutes(4));
+        _time.Advance(TimeSpan.FromMinutes(2));
         _activity.ReportActivity();
 
         _time.Advance(TimeSpan.FromMinutes(1));
         Assert.True(_session.IsAdminUnlocked);
 
-        _time.Advance(TimeSpan.FromMinutes(4));
+        _time.Advance(TimeSpan.FromMinutes(2));
         Assert.False(_session.IsAdminUnlocked);
     }
 
@@ -84,5 +84,61 @@ public sealed class AdminSessionInactivityTests
 
         Assert.False(_session.IsAdminUnlocked);
         Assert.Equal(1, changes);
+    }
+
+    [Fact]
+    public void Timeout_IsThreeMinutes()
+    {
+        Assert.Equal(TimeSpan.FromMinutes(3), AdminSessionService.InactivityTimeout);
+    }
+
+    [Fact]
+    public async Task CheckInactivity_AfterIdleTimeInTheBackground_Locks()
+    {
+        await _session.CreateAdminPinAndUnlockAsync(AdminPin);
+
+        // Timers do not fire while the device sleeps; the check on return still sees the idle time.
+        _time.Jump(TimeSpan.FromMinutes(3) + TimeSpan.FromSeconds(1));
+        Assert.True(_session.IsAdminUnlocked);
+
+        _session.CheckInactivity();
+        Assert.False(_session.IsAdminUnlocked);
+    }
+
+    [Fact]
+    public async Task CheckInactivity_WithinTheTimeout_KeepsTheSessionOpen()
+    {
+        await _session.CreateAdminPinAndUnlockAsync(AdminPin);
+
+        _time.Jump(TimeSpan.FromMinutes(2));
+        _session.CheckInactivity();
+
+        Assert.True(_session.IsAdminUnlocked);
+    }
+
+    [Fact]
+    public async Task CheckInactivity_AfterRecentActivity_KeepsTheSessionOpen()
+    {
+        await _session.CreateAdminPinAndUnlockAsync(AdminPin);
+        _time.Jump(TimeSpan.FromMinutes(2));
+        _activity.ReportActivity();
+
+        _time.Jump(TimeSpan.FromMinutes(2));
+        _session.CheckInactivity();
+
+        Assert.True(_session.IsAdminUnlocked);
+    }
+
+    [Fact]
+    public void CheckInactivity_WhenLocked_DoesNothing()
+    {
+        var changes = 0;
+        _session.StateChanged += (_, _) => changes++;
+
+        _time.Jump(TimeSpan.FromMinutes(10));
+        _session.CheckInactivity();
+
+        Assert.False(_session.IsAdminUnlocked);
+        Assert.Equal(0, changes);
     }
 }

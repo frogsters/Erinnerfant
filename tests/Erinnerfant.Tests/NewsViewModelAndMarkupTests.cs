@@ -137,6 +137,10 @@ public sealed class NewsViewModelAndMarkupTests
         public Task<PinVerificationResult> UnlockAsync(string adminPin) => throw new NotSupportedException();
         public Task<PinChangeResult> CreateAdminPinAndUnlockAsync(string adminPin) => throw new NotSupportedException();
         public void Lock(AdminLockReason reason) => IsAdminUnlocked = false;
+
+        public void CheckInactivity()
+        {
+        }
     }
 
     private sealed class InMemoryNewsSettingsService : INewsSettingsService

@@ -111,14 +111,12 @@ public sealed class AdminSessionServiceTests
         Assert.DoesNotContain(typeof(IBiometricAuthService), parameterTypes);
     }
 
-    [Theory]
-    [InlineData(AdminLockReason.Exited)]
-    [InlineData(AdminLockReason.AppBackgrounded)]
-    public async Task Lock_LocksUnlockedSession(AdminLockReason reason)
+    [Fact]
+    public async Task Lock_LocksUnlockedSession()
     {
         await _session.CreateAdminPinAndUnlockAsync(AdminPin);
 
-        _session.Lock(reason);
+        _session.Lock(AdminLockReason.Exited);
 
         Assert.False(_session.IsAdminUnlocked);
         Assert.Equal(2, _stateChanges);
@@ -127,7 +125,7 @@ public sealed class AdminSessionServiceTests
     [Fact]
     public void Lock_AlreadyLocked_RaisesNoEvent()
     {
-        _session.Lock(AdminLockReason.AppBackgrounded);
+        _session.Lock(AdminLockReason.Exited);
 
         Assert.False(_session.IsAdminUnlocked);
         Assert.Equal(0, _stateChanges);
@@ -137,7 +135,7 @@ public sealed class AdminSessionServiceTests
     public async Task UnlockAgainAfterLock_RequiresAdminPin()
     {
         await _session.CreateAdminPinAndUnlockAsync(AdminPin);
-        _session.Lock(AdminLockReason.AppBackgrounded);
+        _session.Lock(AdminLockReason.Exited);
 
         Assert.False((await _session.UnlockAsync("9999")).Succeeded);
         Assert.False(_session.IsAdminUnlocked);

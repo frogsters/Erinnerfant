@@ -26,6 +26,10 @@ internal sealed class FakeAdminSession : IAdminSessionService
     public Task<PinChangeResult> CreateAdminPinAndUnlockAsync(string adminPin) => throw new NotSupportedException();
 
     public void Lock(AdminLockReason reason) => IsAdminUnlocked = false;
+
+    public void CheckInactivity()
+    {
+    }
 }
 
 internal sealed class FakeNavigation : INavigationService

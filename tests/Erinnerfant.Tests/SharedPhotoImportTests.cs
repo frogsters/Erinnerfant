@@ -156,5 +156,9 @@ public class SharedPhotoImportTests
         public Task<PinChangeResult> CreateAdminPinAndUnlockAsync(string adminPin) => throw new NotSupportedException();
 
         public void Lock(AdminLockReason reason) => SetUnlocked(false);
+
+        public void CheckInactivity()
+        {
+        }
     }
 }

@@ -4,13 +4,13 @@ namespace Erinnerfant.Services.Security;
 
 /// <summary>
 /// In-memory <see cref="IAdminSessionService"/> backed by the admin PIN of <see cref="ISecurityService"/>. The session
-/// stays unlocked until the caregiver ends it, the app goes to the background or nobody touches the app for
-/// <see cref="InactivityTimeout"/>.
+/// stays unlocked until the caregiver ends it or nobody touches the app for <see cref="InactivityTimeout"/>. Closing or
+/// backgrounding the app does not lock it; the inactivity time keeps running in the background (issue #157).
 /// </summary>
 public sealed class AdminSessionService : IAdminSessionService, IDisposable
 {
-    /// <summary>Time without any interaction after which the admin tier locks itself (issue #109).</summary>
-    public static readonly TimeSpan InactivityTimeout = TimeSpan.FromMinutes(5);
+    /// <summary>Time without any interaction after which the admin tier locks itself (issues #109, #157).</summary>
+    public static readonly TimeSpan InactivityTimeout = TimeSpan.FromMinutes(3);
 
     private readonly ISecurityService _security;
     private readonly IUserActivityMonitor _activity;
@@ -85,6 +85,15 @@ public sealed class AdminSessionService : IAdminSessionService, IDisposable
     }
 
     /// <inheritdoc />
+    public void CheckInactivity()
+    {
+        if (_isAdminUnlocked && IdleTime() >= InactivityTimeout)
+        {
+            Lock(AdminLockReason.Inactive);
+        }
+    }
+
+    /// <inheritdoc />
     public void Dispose()
     {
         lock (_gate)
@@ -119,6 +128,8 @@ public sealed class AdminSessionService : IAdminSessionService, IDisposable
         return true;
     }
 
+    private TimeSpan IdleTime() => _timeProvider.GetUtcNow() - _activity.LastActivity;
+
     /// <summary>
     /// Locks once the last interaction is <see cref="InactivityTimeout"/> ago; otherwise checks again when it would be.
     /// Touches only update a timestamp, so the timer is not restarted for every one of them.
@@ -127,7 +138,7 @@ public sealed class AdminSessionService : IAdminSessionService, IDisposable
     {
         try
         {
-            var idle = _timeProvider.GetUtcNow() - _activity.LastActivity;
+            var idle = IdleTime();
             if (idle >= InactivityTimeout)
             {
                 Lock(AdminLockReason.Inactive);

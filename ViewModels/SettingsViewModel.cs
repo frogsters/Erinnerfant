@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Links;
 using Erinnerfant.Services.PermissionOverview;
 using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Settings;
@@ -22,6 +23,7 @@ public partial class SettingsViewModel : AdminViewModelBase
     private readonly IFeatureFlagService _features;
     private readonly INavigationService _navigation;
     private readonly IPermissionsOverviewService? _permissions;
+    private readonly IDocumentViewer? _documents;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SettingsViewModel"/> class.
@@ -31,12 +33,14 @@ public partial class SettingsViewModel : AdminViewModelBase
         IFeatureFlagService features,
         INavigationService navigation,
         ILogger<SettingsViewModel> logger,
-        IPermissionsOverviewService? permissions = null)
+        IPermissionsOverviewService? permissions = null,
+        IDocumentViewer? documents = null)
         : base(adminSession, logger)
     {
         _features = features;
         _navigation = navigation;
         _permissions = permissions;
+        _documents = documents;
     }
 
     /// <summary>Gets the thematic cards that still have an available row.</summary>
@@ -106,6 +110,15 @@ public partial class SettingsViewModel : AdminViewModelBase
                     ? new SettingsRow(SettingsTexts.Get(group.Group.TitleKey), keywords, group.Group.Glyph, () => OpenAreaAsync(areas[0]), areas[0])
                     : new SettingsRow(SettingsTexts.Get(group.Group.TitleKey), keywords, group.Group.Glyph, () => OpenGroupAsync(group.Group.Id), null);
 
+            case SettingsDocumentItem document:
+                var title = SettingsTexts.Get(document.TitleKey);
+                return new SettingsRow(
+                    title,
+                    SettingsTexts.Get(document.DescriptionKey),
+                    document.Glyph,
+                    () => OpenDocumentAsync(document.Document, title),
+                    null);
+
             default:
                 return null;
         }
@@ -145,6 +158,16 @@ public partial class SettingsViewModel : AdminViewModelBase
     private Task OpenGroupAsync(string groupId) => RunAdminAsync(
         () => _navigation.PushAsync(Routes.SettingsGroup, new Dictionary<string, object> { [SettingsGroups.QueryKey] = groupId }),
         nameof(OpenGroupAsync));
+
+    private Task OpenDocumentAsync(Uri document, string title) => RunAdminAsync(
+        async () =>
+        {
+            if (_documents is not null)
+            {
+                await _documents.ShowAsync(document, title);
+            }
+        },
+        nameof(OpenDocumentAsync));
 
     private Task OpenAreaAsync(SettingsAreaDefinition area) => RunAdminAsync(
         () => SettingsGroupAreas.OpenAsync(_navigation, area),

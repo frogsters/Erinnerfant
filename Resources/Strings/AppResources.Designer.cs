@@ -1460,6 +1460,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Wie Erinnerfant mit deinen Daten umgeht.
+        /// </summary>
+        public static string SettingsTilePrivacyHint {
+            get {
+                return ResourceManager.GetString("SettingsTilePrivacyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Einen Moment, die Seite wird geladen ….
         /// </summary>
         public static string DocumentViewerLoading {

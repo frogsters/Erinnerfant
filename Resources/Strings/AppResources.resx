@@ -509,6 +509,9 @@
   <data name="PrivacyPolicyOpenFailed" xml:space="preserve">
     <value>Die Datenschutzerklärung konnte nicht geöffnet werden. Du findest sie unter {0}</value>
   </data>
+  <data name="SettingsTilePrivacyHint" xml:space="preserve">
+    <value>Wie Erinnerfant mit deinen Daten umgeht</value>
+  </data>
   <data name="DocumentViewerLoading" xml:space="preserve">
     <value>Einen Moment, die Seite wird geladen …</value>
   </data>

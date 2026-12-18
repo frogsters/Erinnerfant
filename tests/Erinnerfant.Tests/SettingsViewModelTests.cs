@@ -70,7 +70,7 @@ public partial class SettingsViewModelTests
             Section("Alltag & Inhalte").Entries.Select(e => e.Title));
         Assert.Equal(["Spiele-Kennzahlen", "Trainings-Kennzahlen"], Section("Auswertungen").Entries.Select(e => e.Title));
         Assert.Equal(["PIN & Personen", "Notfall", "App fixieren", "Berechtigungen"], Section("Sicherheit & Gerät").Entries.Select(e => e.Title));
-        Assert.Equal(["Einrichtungsassistent", "Fähigkeiten neu einschätzen", "Demo"], Section("Einrichtung & Test").Entries.Select(e => e.Title));
+        Assert.Equal(["Einrichtungsassistent", "Fähigkeiten neu einschätzen", "Demo", "Datenschutzerklärung"], Section("Einrichtung & Test").Entries.Select(e => e.Title));
     }
 
     [Fact]
@@ -112,7 +112,7 @@ public partial class SettingsViewModelTests
         await LoadAsync();
 
         Assert.Equal(5, _viewModel.Sections.Count);
-        Assert.Equal(18, _viewModel.Sections.Sum(s => s.Entries.Count));
+        Assert.Equal(19, _viewModel.Sections.Sum(s => s.Entries.Count));
     }
 
     [Theory]

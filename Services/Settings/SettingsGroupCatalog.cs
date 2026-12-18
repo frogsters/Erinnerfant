@@ -1,4 +1,5 @@
 using Erinnerfant.Resources;
+using Erinnerfant.Services.Links;
 
 namespace Erinnerfant.Services.Settings;
 
@@ -64,6 +65,16 @@ public sealed record SettingsAreaItem(SettingsAreaDefinition Area) : SettingsSec
 /// </summary>
 /// <param name="Group">The group.</param>
 public sealed record SettingsGroupItem(SettingsGroupDefinition Group) : SettingsSectionItem;
+
+/// <summary>
+/// A row that shows a public web document, such as the privacy policy, on the in-app document page instead of opening a
+/// settings page (issue #145).
+/// </summary>
+/// <param name="Document">The HTTP(S) document to show.</param>
+/// <param name="TitleKey">Resource name of the row title, also used as the document page title.</param>
+/// <param name="DescriptionKey">Resource name of the short description.</param>
+/// <param name="Glyph">Icon glyph from <see cref="Icons"/>.</param>
+public sealed record SettingsDocumentItem(Uri Document, string TitleKey, string DescriptionKey, string Glyph) : SettingsSectionItem;
 
 /// <summary>One thematic card of the admin settings overview.</summary>
 /// <param name="Id">Section identifier, see <see cref="SettingsSections"/>.</param>
@@ -158,6 +169,11 @@ public static class SettingsGroupCatalog
             new SettingsAreaItem(Setup),
             new SettingsAreaItem(CapabilityAssessment),
             new SettingsAreaItem(Demo),
+            new SettingsDocumentItem(
+                AppLinks.PrivacyPolicy,
+                "NavPrivacyPolicy",
+                "SettingsTilePrivacyHint",
+                Icons.Security),
         ]),
     ];
 

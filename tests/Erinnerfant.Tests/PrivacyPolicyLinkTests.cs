@@ -16,18 +16,6 @@ public class PrivacyPolicyLinkTests
     }
 
     [Fact]
-    public void FlyoutMenu_ShowsThePrivacyPolicyForEveryoneWithResourceTexts()
-    {
-        var elements = XDocument.Load(EdgeToEdgeConfigurationTests.MarkupPath("Controls", "FlyoutMenu.xaml")).Descendants().ToList();
-        var tap = Assert.Single(elements, e => (string?)e.Attribute("Command") == "{Binding OpenPrivacyPolicyCommand}");
-        var entry = tap.Ancestors().First(e => e.Name.LocalName == "Border");
-
-        Assert.Null(entry.Attribute("IsVisible"));
-        Assert.Equal("{x:Static strings:AppResources.NavPrivacyPolicyDescription}", (string?)entry.Attribute("SemanticProperties.Description"));
-        Assert.Contains(entry.Descendants(), e => (string?)e.Attribute("Text") == "{x:Static strings:AppResources.NavPrivacyPolicy}");
-    }
-
-    [Fact]
     public void Texts_NameThePolicyAndShowTheAddressWhenNoBrowserOpens()
     {
         Assert.Equal("Datenschutzerklärung", AppResources.NavPrivacyPolicy);

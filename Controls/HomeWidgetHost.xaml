@@ -60,7 +60,9 @@
                        LineBreakMode="TailTruncation"
                        Text="{Binding Title}" />
             </Grid>
-            <Label Style="{StaticResource HeadlineLabel}"
+            <Label Style="{StaticResource SubheadlineLabel}"
+                   FontSize="{DynamicResource FontSizeTitle}"
+                   FontAttributes="Bold"
                    IsVisible="{Binding HasPrimaryValue}"
                    MaxLines="2"
                    LineBreakMode="TailTruncation"

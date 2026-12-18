@@ -539,10 +539,10 @@
             address book with hundreds of entries; a tap on a contact adds or removes it without losing the search.
         -->
         <Grid Grid.RowSpan="2"
-              IsVisible="{Binding ContactPicker.IsOpen}">
+              BindingContext="{Binding ContactPicker}">
         <Grid x:Name="ContactPickerOverlay"
-              BindingContext="{Binding ContactPicker}"
               x:DataType="vm:DashboardContactPickerViewModel"
+              IsVisible="{Binding IsOpen}"
               BackgroundColor="{StaticResource OverlayScrim}">
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding CloseCommand}" />
@@ -772,7 +772,8 @@
                                         <BindableLayout.ItemTemplate>
                                             <DataTemplate x:DataType="hw:HomeWidgetPickerChoiceViewModel">
                                                 <Border Style="{StaticResource CardBorder}"
-                                                        Padding="12,10">
+                                                        Padding="12,10"
+                                                        SemanticProperties.Description="{Binding Label}">
                                                     <Border.GestureRecognizers>
                                                         <TapGestureRecognizer Command="{Binding SelectCommand}" />
                                                     </Border.GestureRecognizers>
@@ -815,7 +816,7 @@
                                                 Text="-"
                                                 Command="{Binding DecreaseItemCountCommand}" />
                                         <Label Grid.Column="1"
-                                               Style="{StaticResource HeadlineLabel}"
+                                               Style="{StaticResource SubheadlineLabel}"
                                                HorizontalOptions="Center"
                                                VerticalOptions="Center"
                                                Text="{Binding ConfiguredItemCount}" />

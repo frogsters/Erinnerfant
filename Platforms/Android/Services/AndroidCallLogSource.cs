@@ -126,6 +126,10 @@ public sealed class AndroidCallLogSource : ICallLogSource
             var durationCol = cursor.GetColumnIndex(CallLog.Calls.Duration);
             var typeCol = cursor.GetColumnIndex(CallLog.Calls.Type);
             var dateCol = cursor.GetColumnIndex(CallLog.Calls.Date);
+            // Optional columns (issue #155): the missed reason exists from API 31 on; a missing column reads as "not silenced".
+            var missedReasonCol = OperatingSystem.IsAndroidVersionAtLeast(31)
+                ? cursor.GetColumnIndex(CallLog.Calls.MissedReason)
+                : -1;
 
             var entries = new List<CallLogEntry>();
             while (entries.Count < maxCount && cursor.MoveToNext())
@@ -154,6 +158,9 @@ public sealed class AndroidCallLogSource : ICallLogSource
                     ContactName = string.IsNullOrWhiteSpace(cachedName) ? null : cachedName,
                     DurationSeconds = duration,
                     Direction = AndroidCallLogTypes.ToDirection((int)callType),
+                    IsScreeningSilenced = missedReasonCol >= 0
+                        && !cursor.IsNull(missedReasonCol)
+                        && AndroidCallLogTypes.IsScreeningSilenced(cursor.GetLong(missedReasonCol)),
                     TimestampUtc = DateTimeOffset.FromUnixTimeMilliseconds(dateMs).UtcDateTime,
                 });
             }

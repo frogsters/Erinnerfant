@@ -38,6 +38,12 @@ public class CallRecord
     [Indexed]
     public DateTime TimestampUtc { get; set; }
 
+    /// <summary>
+    /// Gets or sets a value indicating whether the call was silenced by a call screening service or spam
+    /// filter, from the missed reason of the device call log (issue #155).
+    /// </summary>
+    public bool IsScreeningSilenced { get; set; }
+
     /// <summary>Gets or sets the person the call was with, or <c>null</c> if no known person matches.</summary>
     public Guid? PersonId { get; set; }
 
@@ -71,7 +77,8 @@ public class CallRecord
             DurationSeconds = entry.DurationSeconds,
             Direction = entry.Direction,
             TimestampUtc = entry.TimestampUtc,
-            PersonId = personId
+            PersonId = personId,
+            IsScreeningSilenced = entry.IsScreeningSilenced
         };
     }
 }

@@ -30,7 +30,11 @@ public static class CallbackPlanner
     /// <summary>Plans the callback suggestions from the recorded calls.</summary>
     /// <param name="calls">The recorded calls, in any order.</param>
     /// <param name="nowUtc">The current time in UTC.</param>
-    public static IReadOnlyList<CallbackSuggestion> Plan(IEnumerable<CallRecord> calls, DateTime nowUtc)
+    /// <param name="shortCallSeconds">Answered calls shorter than this are not real conversations and do not withdraw a suggestion.</param>
+    public static IReadOnlyList<CallbackSuggestion> Plan(
+        IEnumerable<CallRecord> calls,
+        DateTime nowUtc,
+        int shortCallSeconds = CallRules.ShortCallThresholdSeconds)
     {
         ArgumentNullException.ThrowIfNull(calls);
         var result = new List<CallbackSuggestion>();
@@ -44,7 +48,7 @@ public static class CallbackPlanner
             }
 
             var talkedLater = ordered.Any(c =>
-                c.TimestampUtc > trigger.TimestampUtc && CallRules.IsConversation(CallRules.GetOutcome(c)));
+                c.TimestampUtc > trigger.TimestampUtc && CallRules.IsRealConversation(c, shortCallSeconds));
             if (!talkedLater)
             {
                 result.Add(new CallbackSuggestion(group.Key, trigger, ReasonOf(trigger)!.Value));
@@ -54,13 +58,25 @@ public static class CallbackPlanner
         return result;
     }
 
-    /// <summary>Gets the reason a call suggests a callback, or <c>null</c> if it does not.</summary>
-    public static CallbackReason? ReasonOf(CallRecord call) => CallRules.GetOutcome(call) switch
+    /// <summary>
+    /// Gets the reason a call suggests a callback, or <c>null</c> if it does not. Blocked calls and calls silenced by
+    /// call screening or spam filtering never suggest a callback (issue #155).
+    /// </summary>
+    public static CallbackReason? ReasonOf(CallRecord call)
     {
-        CallOutcome.OutgoingUnanswered => CallbackReason.OutgoingUnanswered,
-        CallOutcome.Missed => CallbackReason.Missed,
-        _ => null
-    };
+        ArgumentNullException.ThrowIfNull(call);
+        if (call.Direction == CallDirection.Blocked || call.IsScreeningSilenced)
+        {
+            return null;
+        }
+
+        return CallRules.GetOutcome(call) switch
+        {
+            CallOutcome.OutgoingUnanswered => CallbackReason.OutgoingUnanswered,
+            CallOutcome.Missed => CallbackReason.Missed,
+            _ => null
+        };
+    }
 
     /// <summary>Gets a stable key of the person of a call: the person, else the number, else the contact name.</summary>
     public static string PersonKey(CallRecord call)

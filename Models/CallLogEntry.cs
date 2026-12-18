@@ -24,6 +24,12 @@ public sealed record CallLogEntry
     public DateTime TimestampUtc { get; init; }
 
     /// <summary>
+    /// Gets a value indicating whether the call was silenced by a call screening service or spam
+    /// filter, from the missed reason of the device call log (issue #155).
+    /// </summary>
+    public bool IsScreeningSilenced { get; init; }
+
+    /// <summary>
     /// Gets a value indicating whether a conversation took place, i.e. an answered or made call with
     /// talk time; only such calls are worth a note.
     /// </summary>

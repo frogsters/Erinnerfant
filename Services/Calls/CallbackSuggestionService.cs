@@ -1,10 +1,12 @@
 using System.Globalization;
 using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Services.Contacts;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Features;
+using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.Services.Calls;
@@ -34,6 +36,8 @@ public sealed class CallbackSuggestionService : ICallbackSuggestionService
     private readonly IFeatureFlagService _features;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CallbackSuggestionService> _logger;
+    private readonly ISettingsService _settings;
+    private readonly IContactRepository _contacts;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CallbackSuggestionService"/> class.
@@ -44,7 +48,9 @@ public sealed class CallbackSuggestionService : ICallbackSuggestionService
         ICardService cards,
         IFeatureFlagService features,
         TimeProvider timeProvider,
-        ILogger<CallbackSuggestionService> logger)
+        ILogger<CallbackSuggestionService> logger,
+        ISettingsService settings,
+        IContactRepository contacts)
     {
         _calls = calls;
         _people = people;
@@ -52,6 +58,8 @@ public sealed class CallbackSuggestionService : ICallbackSuggestionService
         _features = features;
         _timeProvider = timeProvider;
         _logger = logger;
+        _settings = settings;
+        _contacts = contacts;
     }
 
     /// <summary>Gets the source key of the callback card of a suggestion.</summary>
@@ -72,9 +80,13 @@ public sealed class CallbackSuggestionService : ICallbackSuggestionService
 
             var nowUtc = _timeProvider.GetUtcNow().UtcDateTime;
             var calls = await _calls.GetSinceAsync(nowUtc - CallbackPlanner.SuggestionWindow).ConfigureAwait(false);
-            var suggestions = CallbackPlanner.Plan(calls, nowUtc)
+            var suggestions = CallbackPlanner.Plan(calls, nowUtc, _settings.Current.ShortCallSeconds)
                 .Where(s => !string.IsNullOrWhiteSpace(s.Trigger.PhoneNumber))
                 .ToList();
+            if (!_settings.Current.CallbackForUnknownNumbers && suggestions.Count > 0)
+            {
+                suggestions = await KeepKnownNumbersAsync(suggestions).ConfigureAwait(false);
+            }
             var people = suggestions.Count > 0 ? await _people.GetPeopleAsync().ConfigureAwait(false) : [];
 
             // Retire first, so an older card of the same person is gone before the new one appears.
@@ -99,6 +111,28 @@ public sealed class CallbackSuggestionService : ICallbackSuggestionService
         {
             _logger.LogError(ex, "Refreshing the callback suggestions failed");
         }
+    }
+
+    /// <summary>
+    /// Keeps the suggestions whose number is in the contacts (issue #155). If the contacts cannot be read, no suggestion
+    /// for an unchecked number is shown.
+    /// </summary>
+    private async Task<List<CallbackSuggestion>> KeepKnownNumbersAsync(List<CallbackSuggestion> suggestions)
+    {
+        var keys = suggestions
+            .Select(s => PhoneNumberMatcher.GetMatchKey(s.Trigger.PhoneNumber))
+            .OfType<string>()
+            .Distinct()
+            .ToList();
+        var known = keys.Count == 0
+            ? new HashSet<string>()
+            : (await _contacts.FindPhoneNumbersAsync(keys).ConfigureAwait(false))
+                .Select(n => PhoneNumberMatcher.GetMatchKey(n.Number))
+                .OfType<string>()
+                .ToHashSet();
+        return suggestions
+            .Where(s => PhoneNumberMatcher.GetMatchKey(s.Trigger.PhoneNumber) is { } key && known.Contains(key))
+            .ToList();
     }
 
     /// <summary>Builds the callback card.</summary>

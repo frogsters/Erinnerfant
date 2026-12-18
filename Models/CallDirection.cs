@@ -18,5 +18,8 @@ public enum CallDirection
     Unknown,
 
     /// <summary>An incoming call the user declined (issue #153); stored separately from <see cref="Missed"/> since then.</summary>
-    Rejected
+    Rejected,
+
+    /// <summary>A call blocked by the device, e.g. a blocked or spam number (issue #155).</summary>
+    Blocked
 }

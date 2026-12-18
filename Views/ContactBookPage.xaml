@@ -14,8 +14,9 @@
         <ResourceDictionary>
             <controls:AvatarImageSourceConverter x:Key="AvatarImageSource" />
 
-            <!-- A contact tile: tapping it calls; the edit button only shows while the admin allows editing. -->
-            <DataTemplate x:Key="ContactBookItemTemplate" x:DataType="vm:ContactBookItemViewModel">
+            <!-- A contact tile: tapping it calls; the edit button only shows while the admin allows editing.
+                 The row is a ContactBookRowViewModel, so the tile binds the contact through Item (issue #151). -->
+            <DataTemplate x:Key="ContactBookItemTemplate" x:DataType="vm:ContactBookRowViewModel">
                 <Border Style="{StaticResource ListItemBorder}"
                         Margin="0,0,0,6">
                     <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="{DynamicResource SpacingM}">
@@ -26,39 +27,39 @@
                                        VerticalOptions="Center"
                                        Text="{x:Static res:Icons.Person}"
                                        AutomationProperties.IsInAccessibleTree="False" />
-                                <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
+                                <Image Source="{Binding Item.PhotoUri, Converter={StaticResource AvatarImageSource}}"
                                        Aspect="AspectFill"
-                                       IsVisible="{Binding HasPhoto}"
+                                       IsVisible="{Binding Item.HasPhoto}"
                                        AutomationProperties.IsInAccessibleTree="False" />
                             </Grid>
                         </Border>
                         <VerticalStackLayout Grid.Column="1"
                                              Style="{StaticResource TextGroupLayout}"
                                              VerticalOptions="Center"
-                                             SemanticProperties.Description="{Binding CallDescription}">
+                                             SemanticProperties.Description="{Binding Item.CallDescription}">
                             <VerticalStackLayout.GestureRecognizers>
-                                <TapGestureRecognizer Command="{Binding CallCommand}" />
+                                <TapGestureRecognizer Command="{Binding Item.CallCommand}" />
                             </VerticalStackLayout.GestureRecognizers>
                             <Label Style="{StaticResource CardTitleLabel}"
-                                   Text="{Binding Title}" />
+                                   Text="{Binding Item.Title}" />
                             <Label Style="{StaticResource CardDetailLabel}"
-                                   Text="{Binding Detail}"
-                                   IsVisible="{Binding HasDetail}" />
+                                   Text="{Binding Item.Detail}"
+                                   IsVisible="{Binding Item.HasDetail}" />
                         </VerticalStackLayout>
                         <Button Grid.Column="2"
                                 Style="{StaticResource IconButton}"
                                 VerticalOptions="Center"
                                 Text="{x:Static res:Icons.Edit}"
-                                SemanticProperties.Description="{Binding EditDescription}"
-                                Command="{Binding EditCommand}"
-                                IsVisible="{Binding CanEdit}" />
+                                SemanticProperties.Description="{Binding Item.EditDescription}"
+                                Command="{Binding Item.EditCommand}"
+                                IsVisible="{Binding Item.CanEdit}" />
                         <Button Grid.Column="3"
                                 Style="{StaticResource CallButton}"
                                 WidthRequest="{StaticResource PinKeySize}"
                                 VerticalOptions="Center"
                                 Text="{x:Static res:Icons.Call}"
-                                SemanticProperties.Description="{Binding CallDescription}"
-                                Command="{Binding CallCommand}" />
+                                SemanticProperties.Description="{Binding Item.CallDescription}"
+                                Command="{Binding Item.CallCommand}" />
                     </Grid>
                 </Border>
             </DataTemplate>

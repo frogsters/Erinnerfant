@@ -187,6 +187,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IMapLauncher, MauiMapLauncher>();
         builder.Services.AddSingleton(Browser.Default);
         builder.Services.AddSingleton<IWebLinkLauncher, MauiWebLinkLauncher>();
+        builder.Services.AddSingleton(Launcher.Default);
         builder.Services.AddSingleton<IEmailLauncher, MauiEmailLauncher>();
 
         // The start page weather sends only a coarse position to Open-Meteo, which needs no API key (issue #29).

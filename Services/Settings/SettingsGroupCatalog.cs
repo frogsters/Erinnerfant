@@ -103,6 +103,13 @@ public static class SettingsGroupCatalog
     private static readonly SettingsAreaDefinition Setup =
         new(Routes.Setup, "SettingsTileSetup", "SettingsTileSetupHint", Icons.Setup);
 
+    private static readonly SettingsAreaDefinition CapabilityAssessment = new(
+        Routes.Setup,
+        "SettingsTileCapabilities",
+        "SettingsTileCapabilitiesHint",
+        Icons.Visibility,
+        new Dictionary<string, object> { ["mode"] = "capabilities" });
+
     private static readonly SettingsAreaDefinition Demo =
         new(Routes.DemoSettings, "SettingsTileDemo", "SettingsTileDemoHint", Icons.PlayCircle);
 
@@ -149,6 +156,7 @@ public static class SettingsGroupCatalog
         new(SettingsSections.SetupAndTest, "SettingsSectionSetup",
         [
             new SettingsAreaItem(Setup),
+            new SettingsAreaItem(CapabilityAssessment),
             new SettingsAreaItem(Demo),
         ]),
     ];

@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
@@ -20,24 +21,87 @@
     </ContentPage.Resources>
 
     <ScrollView Style="{StaticResource PageScrollView}">
-        <VerticalStackLayout Style="{StaticResource PageLayout}"
-                             VerticalOptions="Center">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
+            <!-- Progress indicator -->
+            <VerticalStackLayout Spacing="4"
+                                 IsVisible="{Binding ShowsProgress}">
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{Binding StepCaption}" />
+                <ProgressBar Progress="{Binding StepProgress}"
+                             ProgressColor="{DynamicResource Primary}" />
+            </VerticalStackLayout>
+
             <Label Style="{StaticResource HeadlineLabel}"
                    SemanticProperties.HeadingLevel="Level1"
-                   Text="{x:Static strings:AppResources.SetupHeadline}" />
-
-            <!-- Setup assistant (issue #117): one step at a time, the choices are stored after the last step. -->
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{Binding StepCaption}" />
-            <Label Style="{StaticResource SubheadlineLabel}"
-                   SemanticProperties.HeadingLevel="Level2"
                    Text="{Binding StepTitle}" />
 
-            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+            <!-- STEP 1: Willkommen -->
+            <VerticalStackLayout x:Name="WelcomeStepPanel"
+                                 Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsWelcomeStep}">
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                         HorizontalOptions="Center">
+                        <controls:ElephantMascotView WidthRequest="128"
+                                                     HeightRequest="128"
+                                                     HorizontalOptions="Center"
+                                                     IsAnimated="False"
+                                                     SemanticProperties.Description="{x:Static strings:AppResources.SetupWelcomeEliDescription}" />
+                        <Label Text="{x:Static strings:AppResources.SetupWelcomeIntro}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Appointments}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" VerticalOptions="Center" Text="{x:Static strings:AppResources.SetupWelcomeBulletAppointments}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.PhotoLibrary}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" VerticalOptions="Center" Text="{x:Static strings:AppResources.SetupWelcomeBulletPeople}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Games}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" VerticalOptions="Center" Text="{x:Static strings:AppResources.SetupWelcomeBulletGames}" />
+                        </Grid>
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}" Text="{x:Static res:Icons.Family}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" VerticalOptions="Center" Text="{x:Static strings:AppResources.SetupWelcomeBulletFamily}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Text="{x:Static strings:AppResources.SetupWelcomeFamilyNote}" />
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.SetupWelcomeCaregiverHint}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.SetupWelcomeFeedbackButton}"
+                                Command="{Binding SendFeedbackCommand}">
+                            <Button.ImageSource>
+                                <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                                 Glyph="{x:Static res:Icons.MailOutline}"
+                                                 Color="{DynamicResource TextPrimary}"
+                                                 Size="20" />
+                            </Button.ImageSource>
+                        </Button>
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{Binding FeedbackStatus}"
+                               IsVisible="{Binding HasFeedbackStatus}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- STEP 2: Name und Geburtsdatum -->
+            <VerticalStackLayout x:Name="PersonalStepPanel"
+                                 Spacing="{DynamicResource SpacingM}"
                                  IsVisible="{Binding IsPersonalStep}">
                 <Label Text="{Binding StatusMessage}" />
 
@@ -59,42 +123,373 @@
                        Text="{x:Static strings:AppResources.SetupBirthDateHint}" />
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
-                                 IsVisible="{Binding IsPackageStep}">
-                <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                     BindingContext="{Binding PackageGroup}"
-                                     x:DataType="vm:ChoiceGroupViewModel">
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           Text="{Binding Hint}" />
-                    <controls:ChoiceOptionsView />
-                </VerticalStackLayout>
-                <Border Style="{StaticResource CardBorder}">
-                    <Label Text="{Binding PackageDescription}" />
-                </Border>
+            <!-- STEP 3: Fähigkeiten-Einschätzung -->
+            <VerticalStackLayout x:Name="CapabilitiesStepPanel"
+                                 Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsCapabilitiesStep}">
                 <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.SetupPackageCustomHint}"
-                       IsVisible="{Binding IsFineTuned}" />
+                       Text="{x:Static strings:AppResources.SetupCapabilitiesIntro}" />
+
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                     BindableLayout.ItemsSource="{Binding CapabilityAreas}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CapabilityAreaViewModel">
+                            <Border Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingS}">
+                                        <Label Style="{StaticResource IconLabel}"
+                                               Text="{Binding Glyph}"
+                                               VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                                               Style="{StaticResource SubheadlineLabel}"
+                                               VerticalOptions="Center"
+                                               Text="{Binding Title}" />
+                                    </Grid>
+
+                                    <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                         BindableLayout.ItemsSource="{Binding Options}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:CapabilityOptionViewModel">
+                                                <Border Padding="12,10"
+                                                        StrokeShape="RoundRectangle 10"
+                                                        StrokeThickness="1.5"
+                                                        Stroke="{DynamicResource Divider}"
+                                                        BackgroundColor="{DynamicResource Surface}">
+                                                    <Border.Triggers>
+                                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                            <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                                            <Setter Property="StrokeThickness" Value="2.5" />
+                                                            <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}" />
+                                                        </DataTrigger>
+                                                    </Border.Triggers>
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                                                    </Border.GestureRecognizers>
+                                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{DynamicResource SpacingS}">
+                                                        <Label VerticalOptions="Center"
+                                                               Text="{Binding Label}" />
+                                                        <Label Grid.Column="1"
+                                                               Style="{StaticResource IconLabel}"
+                                                               Text="{x:Static res:Icons.CheckCircle}"
+                                                               TextColor="{DynamicResource Primary}"
+                                                               VerticalOptions="Center"
+                                                               IsVisible="{Binding IsSelected}" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <!-- Mini phone preview of the resulting start page -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{x:Static strings:AppResources.SetupPreviewTitle}" />
+
+                        <Border WidthRequest="176"
+                                HorizontalOptions="Center"
+                                Padding="8"
+                                StrokeShape="RoundRectangle 18"
+                                StrokeThickness="2"
+                                Stroke="{DynamicResource TextSecondary}"
+                                BackgroundColor="{DynamicResource Surface}">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding PreviewIsHighContrast}" Value="True">
+                                    <Setter Property="Stroke" Value="{DynamicResource TextPrimary}" />
+                                    <Setter Property="StrokeThickness" Value="3" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <VerticalStackLayout Spacing="6">
+                                <!-- Mini header -->
+                                <Grid ColumnDefinitions="*,Auto"
+                                      BackgroundColor="{DynamicResource SurfaceVariant}"
+                                      Padding="6,4">
+                                    <Label Text="09:30"
+                                           FontSize="{Binding PreviewSampleFontSize}"
+                                           FontAttributes="Bold"
+                                           VerticalOptions="Center" />
+                                    <Border Grid.Column="1"
+                                            BackgroundColor="#D32F2F"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 6"
+                                            Padding="6,2"
+                                            IsVisible="{Binding PreviewHelpCompact}">
+                                        <Label Text="SOS"
+                                               TextColor="White"
+                                               FontSize="10"
+                                               FontAttributes="Bold" />
+                                    </Border>
+                                </Grid>
+
+                                <!-- Eli badge when active -->
+                                <Label Style="{StaticResource SecondaryLabel}"
+                                       FontSize="11"
+                                       HorizontalTextAlignment="Center"
+                                       Text="{x:Static strings:AppResources.SetupPreviewEliBadge}"
+                                       IsVisible="{Binding PreviewShowsEli}" />
+
+                                <!-- Prominent red help strip -->
+                                <Border BackgroundColor="#D32F2F"
+                                        StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 6"
+                                        Padding="6,4"
+                                        IsVisible="{Binding PreviewHelpProminent}">
+                                    <Label Text="{x:Static strings:AppResources.SetupPreviewHelpLabel}"
+                                           TextColor="White"
+                                           FontSize="11"
+                                           FontAttributes="Bold"
+                                           HorizontalTextAlignment="Center" />
+                                </Border>
+
+                                <!-- Mini tile rows -->
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                                    <Border HeightRequest="30"
+                                            StrokeShape="RoundRectangle 6"
+                                            StrokeThickness="0"
+                                            BackgroundColor="{DynamicResource SurfaceVariant}"
+                                            Padding="4">
+                                        <Label Text="Aa"
+                                               FontSize="{Binding PreviewSampleFontSize}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                                    </Border>
+                                    <Border Grid.Column="1"
+                                            HeightRequest="30"
+                                            StrokeShape="RoundRectangle 6"
+                                            StrokeThickness="0"
+                                            BackgroundColor="{DynamicResource SurfaceVariant}"
+                                            Padding="4">
+                                        <Label Text="Aa"
+                                               FontSize="{Binding PreviewSampleFontSize}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center" />
+                                    </Border>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               HorizontalTextAlignment="Center"
+                               Text="{Binding PreviewSummaryText}" />
+
+                        <Button Text="{Binding CapabilitiesAcceptButtonText}"
+                                Command="{Binding AcceptCapabilitiesCommand}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.SetupPreviewCustomizeButton}"
+                                Command="{Binding CustomizeSettingsCommand}" />
+                    </VerticalStackLayout>
+                </Border>
             </VerticalStackLayout>
 
-            <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+            <!-- STEP 4: Startbildschirm-Modus (4 grafische Karten) -->
+            <VerticalStackLayout x:Name="HomeScreenStepPanel"
+                                 Spacing="{DynamicResource SpacingM}"
                                  IsVisible="{Binding IsHomeScreenStep}">
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.SetupHomeModeIntro}" />
+
                 <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
-                                     BindingContext="{Binding HomeScreenGroup}"
-                                     x:DataType="vm:ChoiceGroupViewModel">
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           Text="{Binding Hint}" />
-                    <controls:ChoiceOptionsView />
+                                     BindableLayout.ItemsSource="{Binding HomeScreenCards}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:HomeScreenCardViewModel">
+                            <Border Style="{StaticResource CardBorder}"
+                                    StrokeThickness="1.5"
+                                    Stroke="{DynamicResource Divider}">
+                                <Border.Triggers>
+                                    <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                        <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                        <Setter Property="StrokeThickness" Value="2.5" />
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource SurfaceVariant}" />
+                                    </DataTrigger>
+                                </Border.Triggers>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="64,*,Auto" ColumnSpacing="{DynamicResource SpacingSM}">
+                                    <!-- Mini phone pseudo-screenshot -->
+                                    <Border WidthRequest="56"
+                                            HeightRequest="76"
+                                            Padding="4"
+                                            StrokeShape="RoundRectangle 10"
+                                            StrokeThickness="1.5"
+                                            Stroke="{DynamicResource TextSecondary}"
+                                            BackgroundColor="{DynamicResource Surface}">
+                                        <Grid RowDefinitions="Auto,*,Auto" RowSpacing="3">
+                                            <BoxView HeightRequest="6"
+                                                     CornerRadius="3"
+                                                     Color="{DynamicResource Primary}"
+                                                     IsVisible="{Binding ShowsLauncherBar}" />
+                                            <Label Grid.Row="1"
+                                                   Style="{StaticResource IconLabel}"
+                                                   Text="{Binding Glyph}"
+                                                   FontSize="22"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                            <Label Grid.Row="2"
+                                                   Style="{StaticResource IconLabel}"
+                                                   Text="{x:Static res:Icons.Kiosk}"
+                                                   FontSize="12"
+                                                   TextColor="{DynamicResource Primary}"
+                                                   HorizontalOptions="Center"
+                                                   IsVisible="{Binding ShowsPinBadge}" />
+                                        </Grid>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center"
+                                                         Spacing="4">
+                                        <HorizontalStackLayout Spacing="6">
+                                            <Label Style="{StaticResource SubheadlineLabel}"
+                                                   Text="{Binding Title}" />
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{DynamicResource Primary}"
+                                                   VerticalOptions="Center"
+                                                   Text="{x:Static strings:AppResources.SetupHomeModeSuggestedBadge}"
+                                                   IsVisible="{Binding IsSuggested}" />
+                                        </HorizontalStackLayout>
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               Text="{Binding Description}" />
+                                    </VerticalStackLayout>
+
+                                    <Label Grid.Column="2"
+                                           Style="{StaticResource IconLabel}"
+                                           Text="{x:Static res:Icons.CheckCircle}"
+                                           TextColor="{DynamicResource Primary}"
+                                           VerticalOptions="Center"
+                                           IsVisible="{Binding IsSelected}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
-                <Border Style="{StaticResource CardBorder}">
-                    <Label Text="{Binding HomeScreenDescription}" />
-                </Border>
+
                 <Label Style="{StaticResource SecondaryLabel}"
                        Text="{x:Static strings:AppResources.KioskUnsupported}"
                        IsVisible="{Binding IsKioskUnsupported}" />
             </VerticalStackLayout>
 
+            <!-- STEP 5: Notfallkontakt & Hilfeknopf (überspringbar) -->
+            <VerticalStackLayout x:Name="EmergencyStepPanel"
+                                 Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsEmergencyStep}">
+                <Border Style="{StaticResource CardBorder}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Emergency}"
+                               TextColor="#D32F2F"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.SetupEmergencyIntro}" />
+                    </Grid>
+                </Border>
+
+                <Label Text="{x:Static strings:AppResources.SetupEmergencyNameLabel}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding EmergencyContactName}"
+                           Placeholder="{x:Static strings:AppResources.SetupEmergencyNamePlaceholder}" />
+                </Border>
+
+                <Label Text="{x:Static strings:AppResources.SetupEmergencyPhoneLabel}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding EmergencyPhoneNumber}"
+                           Keyboard="Telephone"
+                           Placeholder="{x:Static strings:AppResources.SetupEmergencyPhonePlaceholder}" />
+                </Border>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="{DynamicResource SpacingSM}"
+                      MinimumHeightRequest="{StaticResource ButtonMinHeight}">
+                    <Label VerticalOptions="Center"
+                           Text="{x:Static strings:AppResources.SetupEmergencyAutoCallLabel}" />
+                    <Switch Grid.Column="1"
+                            VerticalOptions="Center"
+                            IsToggled="{Binding EmergencyAutoCall, Mode=TwoWay}"
+                            SemanticProperties.Description="{x:Static strings:AppResources.SetupEmergencyAutoCallLabel}" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!-- STEP 6: Betreuer-PIN (überspringbar) -->
+            <VerticalStackLayout x:Name="AdminPinStepPanel"
+                                 Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsAdminPinStep}">
+                <Border Style="{StaticResource CardBorder}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Label Style="{StaticResource IconLabel}"
+                               Text="{x:Static res:Icons.Lock}"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               VerticalOptions="Center"
+                               Text="{x:Static strings:AppResources.SetupPinIntro}" />
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource CardBorder}"
+                        IsVisible="{Binding HasExistingAdminPin}">
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.SetupPinAlreadySet}" />
+                </Border>
+
+                <Label Style="{StaticResource ErrorLabel}"
+                       Text="{Binding PinErrorMessage}"
+                       IsVisible="{Binding HasPinError}" />
+
+                <Label Text="{x:Static strings:AppResources.SetupPinLabel}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding AdminPin}"
+                           Keyboard="Numeric"
+                           MaxLength="4"
+                           IsPassword="True"
+                           Placeholder="{x:Static strings:AppResources.SetupPinPlaceholder}" />
+                </Border>
+
+                <Label Text="{x:Static strings:AppResources.SetupPinConfirmLabel}" />
+                <Border Style="{StaticResource InputBorder}">
+                    <Entry Text="{Binding AdminPinConfirm}"
+                           Keyboard="Numeric"
+                           MaxLength="4"
+                           IsPassword="True"
+                           Placeholder="{x:Static strings:AppResources.SetupPinConfirmPlaceholder}" />
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- STEP 7: Berechtigungen & Start -->
+            <VerticalStackLayout x:Name="PermissionsStepPanel"
+                                 Spacing="{DynamicResource SpacingM}"
+                                 IsVisible="{Binding IsPermissionsStep}">
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                            <Label Style="{StaticResource IconLabel}"
+                                   Text="{x:Static res:Icons.Security}"
+                                   VerticalOptions="Center" />
+                            <Label Grid.Column="1"
+                                   VerticalOptions="Center"
+                                   Text="{x:Static strings:AppResources.SetupPermissionsIntro}" />
+                        </Grid>
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.SetupPermissionsHint}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.SetupPermissionsOpenButton}"
+                                Command="{Binding OpenPermissionsCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!-- Shared navigation footer -->
             <Button Text="{Binding NextButtonText}"
-                    Command="{Binding NextCommand}" />
+                    Command="{Binding NextCommand}"
+                    IsVisible="{Binding ShowsDefaultNextButton}" />
+            <Button Style="{StaticResource SecondaryButton}"
+                    Text="{x:Static strings:AppResources.SetupSkipButton}"
+                    Command="{Binding SkipStepCommand}"
+                    IsVisible="{Binding CanSkipStep}" />
             <Button Style="{StaticResource SecondaryButton}"
                     Text="{x:Static strings:AppResources.CommonBack}"
                     Command="{Binding BackCommand}"

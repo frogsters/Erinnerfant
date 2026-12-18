@@ -17084,5 +17084,716 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Fähigkeiten neu einschätzen.
+        /// </summary>
+        public static string SettingsTileCapabilities {
+            get {
+                return ResourceManager.GetString("SettingsTileCapabilities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schriftgröße, Kontrast, Tasten und Hinweise anhand der 5 Alltagsbereiche neu anpassen.
+        /// </summary>
+        public static string SettingsTileCapabilitiesHint {
+            get {
+                return ResourceManager.GetString("SettingsTileCapabilitiesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Willkommen bei Erinnerfant.
+        /// </summary>
+        public static string SetupWelcomeTitle {
+            get {
+                return ResourceManager.GetString("SetupWelcomeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eli der Elefant begrüßt dich freundlich.
+        /// </summary>
+        public static string SetupWelcomeEliDescription {
+            get {
+                return ResourceManager.GetString("SetupWelcomeEliDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant ist dein ruhiger digitaler Begleiter im Alter – für einen entspannten, sicheren Alltag:.
+        /// </summary>
+        public static string SetupWelcomeIntro {
+            get {
+                return ResourceManager.GetString("SetupWelcomeIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Termine und sanfte Erinnerungen im Blick.
+        /// </summary>
+        public static string SetupWelcomeBulletAppointments {
+            get {
+                return ResourceManager.GetString("SetupWelcomeBulletAppointments", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vertraute Gesichter, Fotos und wichtige Orte.
+        /// </summary>
+        public static string SetupWelcomeBulletPeople {
+            get {
+                return ResourceManager.GetString("SetupWelcomeBulletPeople", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kleine Denkspiele ohne Druck.
+        /// </summary>
+        public static string SetupWelcomeBulletGames {
+            get {
+                return ResourceManager.GetString("SetupWelcomeBulletGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schneller Draht zur Familie und Hilfe auf Knopfdruck.
+        /// </summary>
+        public static string SetupWelcomeBulletFamily {
+            get {
+                return ResourceManager.GetString("SetupWelcomeBulletFamily", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entwickelt aus eigener Erfahrung in der Familie – Ideen und Anregungen sind jederzeit willkommen..
+        /// </summary>
+        public static string SetupWelcomeFamilyNote {
+            get {
+                return ResourceManager.GetString("SetupWelcomeFamilyNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Am besten richtet eine vertraute Person oder ein Betreuer die App gemeinsam mit dir ein – das dauert etwa 5 Minuten..
+        /// </summary>
+        public static string SetupWelcomeCaregiverHint {
+            get {
+                return ResourceManager.GetString("SetupWelcomeCaregiverHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anregung senden.
+        /// </summary>
+        public static string SetupWelcomeFeedbackButton {
+            get {
+                return ResourceManager.GetString("SetupWelcomeFeedbackButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anregung zu Erinnerfant.
+        /// </summary>
+        public static string SetupFeedbackSubject {
+            get {
+                return ResourceManager.GetString("SetupFeedbackSubject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auf diesem Gerät wurde keine E-Mail-App gefunden. Schreib uns gern an erinnerfant@zdlry.app..
+        /// </summary>
+        public static string SetupFeedbackFailed {
+            get {
+                return ResourceManager.GetString("SetupFeedbackFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wie heißt du und wann hast du Geburtstag? So kann Eli dich persönlich begrüßen und die Denkspiele passend abstimmen..
+        /// </summary>
+        public static string SetupPersonalIntro {
+            get {
+                return ResourceManager.GetString("SetupPersonalIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Was tut dir gut?.
+        /// </summary>
+        public static string SetupCapabilitiesTitle {
+            get {
+                return ResourceManager.GetString("SetupCapabilitiesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wähle in jedem der 5 Bereiche die Aussage, die im Alltag am besten passt. Daraus stellen wir Schrift, Kontrast, Tasten und Hinweise automatisch ein..
+        /// </summary>
+        public static string SetupCapabilitiesIntro {
+            get {
+                return ResourceManager.GetString("SetupCapabilitiesIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sehen.
+        /// </summary>
+        public static string SetupCapVisionTitle {
+            get {
+                return ResourceManager.GetString("SetupCapVisionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ich lese normale Schrift gut.
+        /// </summary>
+        public static string SetupCapVisionL0 {
+            get {
+                return ResourceManager.GetString("SetupCapVisionL0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Größere Schrift hilft mir.
+        /// </summary>
+        public static string SetupCapVisionL1 {
+            get {
+                return ResourceManager.GetString("SetupCapVisionL1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sehr große Schrift und starker Kontrast sind am besten.
+        /// </summary>
+        public static string SetupCapVisionL2 {
+            get {
+                return ResourceManager.GetString("SetupCapVisionL2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hören.
+        /// </summary>
+        public static string SetupCapHearingTitle {
+            get {
+                return ResourceManager.GetString("SetupCapHearingTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ich höre Töne und Stimmen gut.
+        /// </summary>
+        public static string SetupCapHearingL0 {
+            get {
+                return ResourceManager.GetString("SetupCapHearingL0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Klare Töne und vorgelesene Spielanleitungen helfen mir.
+        /// </summary>
+        public static string SetupCapHearingL1 {
+            get {
+                return ResourceManager.GetString("SetupCapHearingL1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lieber ruhig mit Lesen und sanfter Vibration.
+        /// </summary>
+        public static string SetupCapHearingL2 {
+            get {
+                return ResourceManager.GetString("SetupCapHearingL2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Hände &amp; Fingerfertigkeit.
+        /// </summary>
+        public static string SetupCapDexterityTitle {
+            get {
+                return ResourceManager.GetString("SetupCapDexterityTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ich tippe sicher, auch auf kleinere Felder.
+        /// </summary>
+        public static string SetupCapDexterityL0 {
+            get {
+                return ResourceManager.GetString("SetupCapDexterityL0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Große Tasten und klare Abstände sind angenehmer.
+        /// </summary>
+        public static string SetupCapDexterityL1 {
+            get {
+                return ResourceManager.GetString("SetupCapDexterityL1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Besonders große Tasten und einfaches Antippen helfen mir.
+        /// </summary>
+        public static string SetupCapDexterityL2 {
+            get {
+                return ResourceManager.GetString("SetupCapDexterityL2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gedächtnis &amp; Orientierung.
+        /// </summary>
+        public static string SetupCapMemoryTitle {
+            get {
+                return ResourceManager.GetString("SetupCapMemoryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ich finde mich gut zurecht und mag eine lebendige Startseite.
+        /// </summary>
+        public static string SetupCapMemoryL0 {
+            get {
+                return ResourceManager.GetString("SetupCapMemoryL0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sanfte Erinnerungen und eine ruhige Übersicht helfen mir.
+        /// </summary>
+        public static string SetupCapMemoryL1 {
+            get {
+                return ResourceManager.GetString("SetupCapMemoryL1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eine ganz klare, ruhige Startseite gibt mir Sicherheit.
+        /// </summary>
+        public static string SetupCapMemoryL2 {
+            get {
+                return ResourceManager.GetString("SetupCapMemoryL2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erfahrung mit dem Handy.
+        /// </summary>
+        public static string SetupCapPhoneTitle {
+            get {
+                return ResourceManager.GetString("SetupCapPhoneTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ich nutze mein Handy routiniert.
+        /// </summary>
+        public static string SetupCapPhoneL0 {
+            get {
+                return ResourceManager.GetString("SetupCapPhoneL0", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mit den wichtigsten Funktionen komme ich zurecht.
+        /// </summary>
+        public static string SetupCapPhoneL1 {
+            get {
+                return ResourceManager.GetString("SetupCapPhoneL1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Das Handy soll so einfach wie möglich sein.
+        /// </summary>
+        public static string SetupCapPhoneL2 {
+            get {
+                return ResourceManager.GetString("SetupCapPhoneL2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vorschau deiner Startseite.
+        /// </summary>
+        public static string SetupPreviewTitle {
+            get {
+                return ResourceManager.GetString("SetupPreviewTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eli ist dabei.
+        /// </summary>
+        public static string SetupPreviewEliBadge {
+            get {
+                return ResourceManager.GetString("SetupPreviewEliBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HILFE.
+        /// </summary>
+        public static string SetupPreviewHelpLabel {
+            get {
+                return ResourceManager.GetString("SetupPreviewHelpLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Schrift: {0} · Ansicht: {1} · Hilfeknopf: {2}.
+        /// </summary>
+        public static string SetupPreviewSummaryFormat {
+            get {
+                return ResourceManager.GetString("SetupPreviewSummaryFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Besonders ruhig.
+        /// </summary>
+        public static string SetupPreviewViewSimple {
+            get {
+                return ResourceManager.GetString("SetupPreviewViewSimple", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lebendig.
+        /// </summary>
+        public static string SetupPreviewViewNormal {
+            get {
+                return ResourceManager.GetString("SetupPreviewViewNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Passt so.
+        /// </summary>
+        public static string SetupPreviewFitsButton {
+            get {
+                return ResourceManager.GetString("SetupPreviewFitsButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Einzeln anpassen.
+        /// </summary>
+        public static string SetupPreviewCustomizeButton {
+            get {
+                return ResourceManager.GetString("SetupPreviewCustomizeButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Einschätzung übernehmen.
+        /// </summary>
+        public static string SetupCapabilitiesSaveButton {
+            get {
+                return ResourceManager.GetString("SetupCapabilitiesSaveButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wie soll Erinnerfant laufen?.
+        /// </summary>
+        public static string SetupHomeModeTitle {
+            get {
+                return ResourceManager.GetString("SetupHomeModeTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wähle, ob Erinnerfant wie eine normale App startet oder fest als dein ruhiger Startbildschirm bleibt..
+        /// </summary>
+        public static string SetupHomeModeIntro {
+            get {
+                return ResourceManager.GetString("SetupHomeModeIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Normale App.
+        /// </summary>
+        public static string SetupHomeModeNoneTitle {
+            get {
+                return ResourceManager.GetString("SetupHomeModeNoneTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant liegt ganz normal neben deinen anderen Apps auf dem Handy..
+        /// </summary>
+        public static string SetupHomeModeNoneDesc {
+            get {
+                return ResourceManager.GetString("SetupHomeModeNoneDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Als Startbildschirm.
+        /// </summary>
+        public static string SetupHomeModeLauncherTitle {
+            get {
+                return ResourceManager.GetString("SetupHomeModeLauncherTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sobald du das Handy entsperrst, siehst du direkt deine ruhige Erinnerfant-Startseite..
+        /// </summary>
+        public static string SetupHomeModeLauncherDesc {
+            get {
+                return ResourceManager.GetString("SetupHomeModeLauncherDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to App im Vordergrund halten.
+        /// </summary>
+        public static string SetupHomeModeKioskTitle {
+            get {
+                return ResourceManager.GetString("SetupHomeModeKioskTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant bleibt fixiert, damit nichts versehentlich geschlossen wird..
+        /// </summary>
+        public static string SetupHomeModeKioskDesc {
+            get {
+                return ResourceManager.GetString("SetupHomeModeKioskDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Beides.
+        /// </summary>
+        public static string SetupHomeModeBothTitle {
+            get {
+                return ResourceManager.GetString("SetupHomeModeBothTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Startbildschirm und App fixieren gemeinsam – ideal für ein eigenes Senioren-Handy..
+        /// </summary>
+        public static string SetupHomeModeBothDesc {
+            get {
+                return ResourceManager.GetString("SetupHomeModeBothDesc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Empfohlen.
+        /// </summary>
+        public static string SetupHomeModeSuggestedBadge {
+            get {
+                return ResourceManager.GetString("SetupHomeModeSuggestedBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Notfallkontakt &amp; Hilfeknopf.
+        /// </summary>
+        public static string SetupEmergencyTitle {
+            get {
+                return ResourceManager.GetString("SetupEmergencyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Über den roten Hilfeknopf erreichst du schnell eine vertraute Person. Du kannst diesen Schritt auch später in den Einstellungen erledigen..
+        /// </summary>
+        public static string SetupEmergencyIntro {
+            get {
+                return ResourceManager.GetString("SetupEmergencyIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name des Notfallkontakts.
+        /// </summary>
+        public static string SetupEmergencyNameLabel {
+            get {
+                return ResourceManager.GetString("SetupEmergencyNameLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to z. B. Tochter Anna.
+        /// </summary>
+        public static string SetupEmergencyNamePlaceholder {
+            get {
+                return ResourceManager.GetString("SetupEmergencyNamePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Telefonnummer.
+        /// </summary>
+        public static string SetupEmergencyPhoneLabel {
+            get {
+                return ResourceManager.GetString("SetupEmergencyPhoneLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to z. B. +43 664 1234567.
+        /// </summary>
+        public static string SetupEmergencyPhonePlaceholder {
+            get {
+                return ResourceManager.GetString("SetupEmergencyPhonePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Beim Hilferuf automatisch anrufen.
+        /// </summary>
+        public static string SetupEmergencyAutoCallLabel {
+            get {
+                return ResourceManager.GetString("SetupEmergencyAutoCallLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Überspringen.
+        /// </summary>
+        public static string SetupSkipButton {
+            get {
+                return ResourceManager.GetString("SetupSkipButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Betreuer-PIN festlegen.
+        /// </summary>
+        public static string SetupPinTitle {
+            get {
+                return ResourceManager.GetString("SetupPinTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eine 4-stellige Betreuer-PIN schützt die Einstellungen davor, versehentlich verstellt zu werden. Du kannst sie auch später einrichten..
+        /// </summary>
+        public static string SetupPinIntro {
+            get {
+                return ResourceManager.GetString("SetupPinIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Eine Betreuer-PIN ist bereits eingerichtet. Du kannst sie unverändert lassen oder unten eine neue 4-stellige PIN vergeben..
+        /// </summary>
+        public static string SetupPinAlreadySet {
+            get {
+                return ResourceManager.GetString("SetupPinAlreadySet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 4-stellige Betreuer-PIN.
+        /// </summary>
+        public static string SetupPinLabel {
+            get {
+                return ResourceManager.GetString("SetupPinLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 4 Ziffern, z. B. 1234.
+        /// </summary>
+        public static string SetupPinPlaceholder {
+            get {
+                return ResourceManager.GetString("SetupPinPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PIN wiederholen.
+        /// </summary>
+        public static string SetupPinConfirmLabel {
+            get {
+                return ResourceManager.GetString("SetupPinConfirmLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmals eingeben.
+        /// </summary>
+        public static string SetupPinConfirmPlaceholder {
+            get {
+                return ResourceManager.GetString("SetupPinConfirmPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte gib genau 4 Ziffern ein..
+        /// </summary>
+        public static string SetupPinInvalidMessage {
+            get {
+                return ResourceManager.GetString("SetupPinInvalidMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Die beiden PIN-Eingaben stimmen noch nicht überein..
+        /// </summary>
+        public static string SetupPinMismatchMessage {
+            get {
+                return ResourceManager.GetString("SetupPinMismatchMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Berechtigungen &amp; Start.
+        /// </summary>
+        public static string SetupPermissionsTitle {
+            get {
+                return ResourceManager.GetString("SetupPermissionsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fast geschafft! Für Kontakte, Anrufe, Wecker oder Orte braucht Erinnerfant ein paar Android-Berechtigungen. Alle Freigaben findest du gesammelt an einem Ort..
+        /// </summary>
+        public static string SetupPermissionsIntro {
+            get {
+                return ResourceManager.GetString("SetupPermissionsIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Du kannst die Berechtigungen direkt jetzt ansehen oder jederzeit später unter Einstellungen → Sicherheit &amp; Gerät → Berechtigungen..
+        /// </summary>
+        public static string SetupPermissionsHint {
+            get {
+                return ResourceManager.GetString("SetupPermissionsHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Berechtigungen jetzt prüfen.
+        /// </summary>
+        public static string SetupPermissionsOpenButton {
+            get {
+                return ResourceManager.GetString("SetupPermissionsOpenButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Los geht’s.
+        /// </summary>
+        public static string SetupStartAppButton {
+            get {
+                return ResourceManager.GetString("SetupStartAppButton", resourceCulture);
+            }
+        }
+        
     }
 }

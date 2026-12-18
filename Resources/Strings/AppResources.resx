@@ -5735,4 +5735,241 @@
   <data name="DashboardWidgetGalleryHint" xml:space="preserve">
     <value>Zeigt zufällig wechselnde Fotos aus den dafür freigegebenen Galerien. Ohne freigegebene Fotos bleibt das Widget ausgeblendet.</value>
   </data>
+  <data name="SettingsTileCapabilities" xml:space="preserve">
+    <value>Fähigkeiten neu einschätzen</value>
+  </data>
+  <data name="SettingsTileCapabilitiesHint" xml:space="preserve">
+    <value>Schriftgröße, Kontrast, Tasten und Hinweise anhand der 5 Alltagsbereiche neu anpassen</value>
+  </data>
+  <data name="SetupWelcomeTitle" xml:space="preserve">
+    <value>Willkommen bei Erinnerfant</value>
+  </data>
+  <data name="SetupWelcomeEliDescription" xml:space="preserve">
+    <value>Eli der Elefant begrüßt dich freundlich</value>
+  </data>
+  <data name="SetupWelcomeIntro" xml:space="preserve">
+    <value>Erinnerfant ist dein ruhiger digitaler Begleiter im Alter – für einen entspannten, sicheren Alltag:</value>
+  </data>
+  <data name="SetupWelcomeBulletAppointments" xml:space="preserve">
+    <value>Termine und sanfte Erinnerungen im Blick</value>
+  </data>
+  <data name="SetupWelcomeBulletPeople" xml:space="preserve">
+    <value>Vertraute Gesichter, Fotos und wichtige Orte</value>
+  </data>
+  <data name="SetupWelcomeBulletGames" xml:space="preserve">
+    <value>Kleine Denkspiele ohne Druck</value>
+  </data>
+  <data name="SetupWelcomeBulletFamily" xml:space="preserve">
+    <value>Schneller Draht zur Familie und Hilfe auf Knopfdruck</value>
+  </data>
+  <data name="SetupWelcomeFamilyNote" xml:space="preserve">
+    <value>Entwickelt aus eigener Erfahrung in der Familie – Ideen und Anregungen sind jederzeit willkommen.</value>
+  </data>
+  <data name="SetupWelcomeCaregiverHint" xml:space="preserve">
+    <value>Am besten richtet eine vertraute Person oder ein Betreuer die App gemeinsam mit dir ein – das dauert etwa 5 Minuten.</value>
+  </data>
+  <data name="SetupWelcomeFeedbackButton" xml:space="preserve">
+    <value>Anregung senden</value>
+  </data>
+  <data name="SetupFeedbackSubject" xml:space="preserve">
+    <value>Anregung zu Erinnerfant</value>
+  </data>
+  <data name="SetupFeedbackFailed" xml:space="preserve">
+    <value>Auf diesem Gerät wurde keine E-Mail-App gefunden. Schreib uns gern an erinnerfant@zdlry.app.</value>
+  </data>
+  <data name="SetupPersonalIntro" xml:space="preserve">
+    <value>Wie heißt du und wann hast du Geburtstag? So kann Eli dich persönlich begrüßen und die Denkspiele passend abstimmen.</value>
+  </data>
+  <data name="SetupCapabilitiesTitle" xml:space="preserve">
+    <value>Was tut dir gut?</value>
+  </data>
+  <data name="SetupCapabilitiesIntro" xml:space="preserve">
+    <value>Wähle in jedem der 5 Bereiche die Aussage, die im Alltag am besten passt. Daraus stellen wir Schrift, Kontrast, Tasten und Hinweise automatisch ein.</value>
+  </data>
+  <data name="SetupCapVisionTitle" xml:space="preserve">
+    <value>Sehen</value>
+  </data>
+  <data name="SetupCapVisionL0" xml:space="preserve">
+    <value>Ich lese normale Schrift gut</value>
+  </data>
+  <data name="SetupCapVisionL1" xml:space="preserve">
+    <value>Größere Schrift hilft mir</value>
+  </data>
+  <data name="SetupCapVisionL2" xml:space="preserve">
+    <value>Sehr große Schrift und starker Kontrast sind am besten</value>
+  </data>
+  <data name="SetupCapHearingTitle" xml:space="preserve">
+    <value>Hören</value>
+  </data>
+  <data name="SetupCapHearingL0" xml:space="preserve">
+    <value>Ich höre Töne und Stimmen gut</value>
+  </data>
+  <data name="SetupCapHearingL1" xml:space="preserve">
+    <value>Klare Töne und vorgelesene Spielanleitungen helfen mir</value>
+  </data>
+  <data name="SetupCapHearingL2" xml:space="preserve">
+    <value>Lieber ruhig mit Lesen und sanfter Vibration</value>
+  </data>
+  <data name="SetupCapDexterityTitle" xml:space="preserve">
+    <value>Hände &amp; Fingerfertigkeit</value>
+  </data>
+  <data name="SetupCapDexterityL0" xml:space="preserve">
+    <value>Ich tippe sicher, auch auf kleinere Felder</value>
+  </data>
+  <data name="SetupCapDexterityL1" xml:space="preserve">
+    <value>Große Tasten und klare Abstände sind angenehmer</value>
+  </data>
+  <data name="SetupCapDexterityL2" xml:space="preserve">
+    <value>Besonders große Tasten und einfaches Antippen helfen mir</value>
+  </data>
+  <data name="SetupCapMemoryTitle" xml:space="preserve">
+    <value>Gedächtnis &amp; Orientierung</value>
+  </data>
+  <data name="SetupCapMemoryL0" xml:space="preserve">
+    <value>Ich finde mich gut zurecht und mag eine lebendige Startseite</value>
+  </data>
+  <data name="SetupCapMemoryL1" xml:space="preserve">
+    <value>Sanfte Erinnerungen und eine ruhige Übersicht helfen mir</value>
+  </data>
+  <data name="SetupCapMemoryL2" xml:space="preserve">
+    <value>Eine ganz klare, ruhige Startseite gibt mir Sicherheit</value>
+  </data>
+  <data name="SetupCapPhoneTitle" xml:space="preserve">
+    <value>Erfahrung mit dem Handy</value>
+  </data>
+  <data name="SetupCapPhoneL0" xml:space="preserve">
+    <value>Ich nutze mein Handy routiniert</value>
+  </data>
+  <data name="SetupCapPhoneL1" xml:space="preserve">
+    <value>Mit den wichtigsten Funktionen komme ich zurecht</value>
+  </data>
+  <data name="SetupCapPhoneL2" xml:space="preserve">
+    <value>Das Handy soll so einfach wie möglich sein</value>
+  </data>
+  <data name="SetupPreviewTitle" xml:space="preserve">
+    <value>Vorschau deiner Startseite</value>
+  </data>
+  <data name="SetupPreviewEliBadge" xml:space="preserve">
+    <value>Eli ist dabei</value>
+  </data>
+  <data name="SetupPreviewHelpLabel" xml:space="preserve">
+    <value>HILFE</value>
+  </data>
+  <data name="SetupPreviewSummaryFormat" xml:space="preserve">
+    <value>Schrift: {0} · Ansicht: {1} · Hilfeknopf: {2}</value>
+  </data>
+  <data name="SetupPreviewViewSimple" xml:space="preserve">
+    <value>Besonders ruhig</value>
+  </data>
+  <data name="SetupPreviewViewNormal" xml:space="preserve">
+    <value>Lebendig</value>
+  </data>
+  <data name="SetupPreviewFitsButton" xml:space="preserve">
+    <value>Passt so</value>
+  </data>
+  <data name="SetupPreviewCustomizeButton" xml:space="preserve">
+    <value>Einzeln anpassen</value>
+  </data>
+  <data name="SetupCapabilitiesSaveButton" xml:space="preserve">
+    <value>Einschätzung übernehmen</value>
+  </data>
+  <data name="SetupHomeModeTitle" xml:space="preserve">
+    <value>Wie soll Erinnerfant laufen?</value>
+  </data>
+  <data name="SetupHomeModeIntro" xml:space="preserve">
+    <value>Wähle, ob Erinnerfant wie eine normale App startet oder fest als dein ruhiger Startbildschirm bleibt.</value>
+  </data>
+  <data name="SetupHomeModeNoneTitle" xml:space="preserve">
+    <value>Normale App</value>
+  </data>
+  <data name="SetupHomeModeNoneDesc" xml:space="preserve">
+    <value>Erinnerfant liegt ganz normal neben deinen anderen Apps auf dem Handy.</value>
+  </data>
+  <data name="SetupHomeModeLauncherTitle" xml:space="preserve">
+    <value>Als Startbildschirm</value>
+  </data>
+  <data name="SetupHomeModeLauncherDesc" xml:space="preserve">
+    <value>Sobald du das Handy entsperrst, siehst du direkt deine ruhige Erinnerfant-Startseite.</value>
+  </data>
+  <data name="SetupHomeModeKioskTitle" xml:space="preserve">
+    <value>App im Vordergrund halten</value>
+  </data>
+  <data name="SetupHomeModeKioskDesc" xml:space="preserve">
+    <value>Erinnerfant bleibt fixiert, damit nichts versehentlich geschlossen wird.</value>
+  </data>
+  <data name="SetupHomeModeBothTitle" xml:space="preserve">
+    <value>Beides</value>
+  </data>
+  <data name="SetupHomeModeBothDesc" xml:space="preserve">
+    <value>Startbildschirm und App fixieren gemeinsam – ideal für ein eigenes Senioren-Handy.</value>
+  </data>
+  <data name="SetupHomeModeSuggestedBadge" xml:space="preserve">
+    <value>Empfohlen</value>
+  </data>
+  <data name="SetupEmergencyTitle" xml:space="preserve">
+    <value>Notfallkontakt &amp; Hilfeknopf</value>
+  </data>
+  <data name="SetupEmergencyIntro" xml:space="preserve">
+    <value>Über den roten Hilfeknopf erreichst du schnell eine vertraute Person. Du kannst diesen Schritt auch später in den Einstellungen erledigen.</value>
+  </data>
+  <data name="SetupEmergencyNameLabel" xml:space="preserve">
+    <value>Name des Notfallkontakts</value>
+  </data>
+  <data name="SetupEmergencyNamePlaceholder" xml:space="preserve">
+    <value>z. B. Tochter Anna</value>
+  </data>
+  <data name="SetupEmergencyPhoneLabel" xml:space="preserve">
+    <value>Telefonnummer</value>
+  </data>
+  <data name="SetupEmergencyPhonePlaceholder" xml:space="preserve">
+    <value>z. B. +43 664 1234567</value>
+  </data>
+  <data name="SetupEmergencyAutoCallLabel" xml:space="preserve">
+    <value>Beim Hilferuf automatisch anrufen</value>
+  </data>
+  <data name="SetupSkipButton" xml:space="preserve">
+    <value>Überspringen</value>
+  </data>
+  <data name="SetupPinTitle" xml:space="preserve">
+    <value>Betreuer-PIN festlegen</value>
+  </data>
+  <data name="SetupPinIntro" xml:space="preserve">
+    <value>Eine 4-stellige Betreuer-PIN schützt die Einstellungen davor, versehentlich verstellt zu werden. Du kannst sie auch später einrichten.</value>
+  </data>
+  <data name="SetupPinAlreadySet" xml:space="preserve">
+    <value>Eine Betreuer-PIN ist bereits eingerichtet. Du kannst sie unverändert lassen oder unten eine neue 4-stellige PIN vergeben.</value>
+  </data>
+  <data name="SetupPinLabel" xml:space="preserve">
+    <value>4-stellige Betreuer-PIN</value>
+  </data>
+  <data name="SetupPinPlaceholder" xml:space="preserve">
+    <value>4 Ziffern, z. B. 1234</value>
+  </data>
+  <data name="SetupPinConfirmLabel" xml:space="preserve">
+    <value>PIN wiederholen</value>
+  </data>
+  <data name="SetupPinConfirmPlaceholder" xml:space="preserve">
+    <value>Nochmals eingeben</value>
+  </data>
+  <data name="SetupPinInvalidMessage" xml:space="preserve">
+    <value>Bitte gib genau 4 Ziffern ein.</value>
+  </data>
+  <data name="SetupPinMismatchMessage" xml:space="preserve">
+    <value>Die beiden PIN-Eingaben stimmen noch nicht überein.</value>
+  </data>
+  <data name="SetupPermissionsTitle" xml:space="preserve">
+    <value>Berechtigungen &amp; Start</value>
+  </data>
+  <data name="SetupPermissionsIntro" xml:space="preserve">
+    <value>Fast geschafft! Für Kontakte, Anrufe, Wecker oder Orte braucht Erinnerfant ein paar Android-Berechtigungen. Alle Freigaben findest du gesammelt an einem Ort.</value>
+  </data>
+  <data name="SetupPermissionsHint" xml:space="preserve">
+    <value>Du kannst die Berechtigungen direkt jetzt ansehen oder jederzeit später unter Einstellungen → Sicherheit &amp; Gerät → Berechtigungen.</value>
+  </data>
+  <data name="SetupPermissionsOpenButton" xml:space="preserve">
+    <value>Berechtigungen jetzt prüfen</value>
+  </data>
+  <data name="SetupStartAppButton" xml:space="preserve">
+    <value>Los geht’s</value>
+  </data>
 </root>

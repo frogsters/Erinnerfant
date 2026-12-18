@@ -322,4 +322,19 @@ public static class Icons
 
     /// <summary>Material "open_in_new": open original article in browser (issue #120).</summary>
     public const string OpenInNew = "\ue89e";
+
+    /// <summary>Eye icon for vision capability (visibility).</summary>
+    public const string Visibility = "\ue8f4";
+
+    /// <summary>Ear icon for hearing capability (hearing).</summary>
+    public const string Hearing = "\ue023";
+
+    /// <summary>Hand/touch icon for dexterity capability (touch_app).</summary>
+    public const string TouchApp = "\ue913";
+
+    /// <summary>Smartphone icon for phone experience capability (smartphone).</summary>
+    public const string Smartphone = "\ue32c";
+
+    /// <summary>Mail icon for sending feedback (mail_outline).</summary>
+    public const string MailOutline = "\ue0e1";
 }

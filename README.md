@@ -148,6 +148,14 @@ The 7-step caregiver setup assistant ([#117](https://github.com/frogsters/Erinne
 
 `CapabilityProfileMapper` (`Services/Settings`) maps the 5-area profile onto existing `AppSettings` (persisted via `ICapabilityProfileStore`). In settings under **Einrichtung & Test**, caregivers can re-run the full **Einrichtungsassistent** or jump directly into **Fähigkeiten neu einschätzen** (`Setup?mode=capabilities`).
 
+## Call Screen & Ongoing-Call Banner (#134)
+
+- **Design guidelines** ([#133](https://github.com/frogsters/Erinnerfant/issues/133)): `docs/DESIGN.md` defines the binding One UI-inspired layout, button presentation modes, reusable controls (`ActionButton`, `AvatarView`, `BottomSheetView`, `StatusBannerView`), and status banner hierarchy.
+- **Button presentation (`ButtonPresentation`)**: derived from the capability assessment (`CapabilityProfileMapper` — both *Sehen* and *Handy-Erfahrung* independent → icon + small label; either needs support → larger icon + label; *Sehen* needs strong support → text-only) and editable via visual preview cards under **Startseite & Darstellung → Darstellung → Schaltflächen** (with `?` hint). Answer and hang-up always keep a short label under the round icon.
+- **Rebuilt call screen (`InCallActivity` / `InCallViewModel`)**: follows the app's light/dark theme and contrast palette (never forces dark in light mode); reading zone at the top with 96 dp circular avatar (contact photo, calm initials, or person silhouette), large wrapping caller name, phone number, and live status/duration; controls in thumb reach at the bottom with `3 → 2 → 1` toggle wrapping.
+- **Compact keypad bottom sheet**: opens as a rounded bottom sheet over only the lower action area so caller avatar, name, number and typed digits stay visible above; closes via **Schließen**, swipe down or Back without ever ending the call.
+- **Ongoing-call status banner**: while a call is running, a green `StatusBannerView` (*Du telefonierst mit \<Name\> · Zurück zum Gespräch*) appears at the top of the start page and phone page (`OngoingCallBannerViewModel`); tapping the banner, the start-page phone tile or the **Telefon** tab returns directly to the running call screen (`IInCallNavigator`), even while the app is pinned, and disappears as soon as the call ends.
+
 ## Settings: Less Text, More Pictures (#131)
 
 - **Explanations on demand:** settings pages and cards show short labels and at most one short line of subtext (mostly a status such as "Die App ist gerade fixiert."). Detailed explanations sit behind a discreet "?" button, the reusable `Controls/InfoHintView` (48 dp tap target, accessible name "Erklärung: <Einstellung>"). Tapping it opens a dialog via `IDialogService.AlertAsync` with the explanation, which is also announced to screen readers. The texts stay in `Resources/Strings/AppResources.resx`. Status lines and action instructions (missing permissions, blocked settings) remain visible.

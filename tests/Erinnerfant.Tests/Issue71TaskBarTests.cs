@@ -285,6 +285,8 @@ public class Issue71TaskBarTests
 
         public Task ParkAsync(Guid cardId, TimeSpan? duration = null) => Task.CompletedTask;
 
+        public Task<bool> RestoreAsync(Guid cardId) => Task.FromResult(false);
+
         public Task CompleteAsync(Guid cardId) => Task.CompletedTask;
 
         public Task<int> RetireAsync(ProactiveCardType cardType, IReadOnlyCollection<string> currentSourceKeys) => Task.FromResult(0);

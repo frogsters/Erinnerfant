@@ -211,6 +211,8 @@ public class Issue111OldOpenTaskMoodTests
 
         public Task ParkAsync(Guid cardId, TimeSpan? duration = null) => throw new NotSupportedException();
 
+        public Task<bool> RestoreAsync(Guid cardId) => throw new NotSupportedException();
+
         public Task CompleteAsync(Guid cardId) => throw new NotSupportedException();
 
         public Task<int> RetireAsync(ProactiveCardType cardType, IReadOnlyCollection<string> currentSourceKeys) => throw new NotSupportedException();

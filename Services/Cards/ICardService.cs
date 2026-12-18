@@ -61,6 +61,13 @@ public interface ICardService
     Task CompleteAsync(Guid cardId);
 
     /// <summary>
+    /// Takes back a dismiss or a "Later" (issue #152): a dismissed or parked card is shown again, at its original place.
+    /// Cards in any other state and unknown ids are left unchanged.
+    /// </summary>
+    /// <returns><c>true</c> if the card was restored.</returns>
+    Task<bool> RestoreAsync(Guid cardId);
+
+    /// <summary>
     /// Completes the open cards of <paramref name="cardType"/> whose source key is not in <paramref name="currentSourceKeys"/>,
     /// e.g. reminders that are no longer due.
     /// </summary>

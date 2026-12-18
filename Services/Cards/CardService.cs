@@ -82,6 +82,28 @@ public sealed class CardService : ICardService
     }
 
     /// <inheritdoc />
+    public async Task<bool> RestoreAsync(Guid cardId)
+    {
+        var card = await _repository.GetAsync(cardId).ConfigureAwait(false);
+        if (card is null)
+        {
+            _logger.LogWarning("Card {CardId} not found for restore", cardId);
+            return false;
+        }
+
+        if (card.Status is not (ProactiveCardStatus.Dismissed or ProactiveCardStatus.Parked))
+        {
+            _logger.LogInformation("Card {CardId} is {Status} and is not restored", cardId, card.Status);
+            return false;
+        }
+
+        await SaveStatusAsync(card, ProactiveCardStatus.Active, parkedUntilUtc: null).ConfigureAwait(false);
+        _logger.LogInformation("Card {CardId} was restored", cardId);
+        CardsChanged?.Invoke(this, EventArgs.Empty);
+        return true;
+    }
+
+    /// <inheritdoc />
     public Task CompleteAsync(Guid cardId) => ChangeStatusAsync(cardId, ProactiveCardStatus.Completed, parkedUntilUtc: null);
 
     /// <inheritdoc />

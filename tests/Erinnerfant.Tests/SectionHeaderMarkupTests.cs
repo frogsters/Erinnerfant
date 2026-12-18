@@ -51,7 +51,7 @@ public class SectionHeaderMarkupTests
     {
         var elements = Elements("Views/MainPage.xaml");
 
-        Assert.Equal(7, elements.Count(e => e.Name.LocalName == "SectionHeaderView"));
+        Assert.Equal(8, elements.Count(e => e.Name.LocalName == "SectionHeaderView"));
         Assert.DoesNotContain(elements, e => (string?)e.Attribute("Style") is "{StaticResource DashboardSectionTitleLabel}" or "{StaticResource DashboardSectionDivider}");
     }
 
@@ -60,6 +60,7 @@ public class SectionHeaderMarkupTests
     [InlineData("PlacesSection")]
     [InlineData("ListsSection")]
     [InlineData("AppointmentsSection")]
+    [InlineData("GalleryPhotosSection")]
     [InlineData("AppsSection")]
     public void StartPageSections_StartWithTheSharedHeader(string section)
     {

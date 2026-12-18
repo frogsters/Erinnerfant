@@ -18,7 +18,7 @@ public partial class SettingsViewModelTests
 {
     /// <summary>Admin pages that are opened from within a settings area instead of from the overview.</summary>
     private static readonly string[] DetailPages =
-        [Routes.Settings, Routes.SettingsGroup, Routes.PersonEdit, Routes.PlaceEdit, Routes.VehicleEdit, Routes.ContactEdit, Routes.ScoringRecords];
+        [Routes.Settings, Routes.SettingsGroup, Routes.PersonEdit, Routes.PlaceEdit, Routes.VehicleEdit, Routes.ContactEdit, Routes.ScoringRecords, Routes.GalleryManagement, Routes.GalleryEdit];
 
     private readonly FakeAdminSession _session = new();
     private readonly FakeFeatureFlagService _features = new();

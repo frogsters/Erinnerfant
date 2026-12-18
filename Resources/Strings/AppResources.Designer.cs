@@ -8618,6 +8618,15 @@ namespace Erinnerfant.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Im Kioskmodus (Bildschirm angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Alle Apps“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald der Kioskmodus beendet ist..
         /// </summary>
+        /// <summary>
+        ///   Looks up a localized string similar to Wähle die Apps …
+        /// </summary>
+        public static string QuickLaunchSettingsInfo {
+            get {
+                return ResourceManager.GetString("QuickLaunchSettingsInfo", resourceCulture);
+            }
+        }
+        
         public static string QuickLaunchSettingsKioskHint {
             get {
                 return ResourceManager.GetString("QuickLaunchSettingsKioskHint", resourceCulture);
@@ -17819,6 +17828,15 @@ namespace Erinnerfant.Resources.Strings {
         public static string SetupPinAlreadySetKeep {
             get {
                 return ResourceManager.GetString("SetupPinAlreadySetKeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erklärung: {0}.
+        /// </summary>
+        public static string InfoHintDescriptionFormat {
+            get {
+                return ResourceManager.GetString("InfoHintDescriptionFormat", resourceCulture);
             }
         }
         

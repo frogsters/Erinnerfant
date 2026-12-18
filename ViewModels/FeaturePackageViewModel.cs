@@ -60,6 +60,9 @@ public partial class FeaturePackageViewModel : ObservableObject
     /// <summary>Gets a value indicating whether <see cref="Note"/> is shown.</summary>
     public bool HasNote => Note is not null;
 
+    /// <summary>Gets the detailed explanation shown on demand behind the "?" button: the description and, if present, the note.</summary>
+    public string Explanation => string.IsNullOrEmpty(Note) ? Description : $"{Description}\n\n{Note}";
+
     /// <summary>Gets the switch of the whole package.</summary>
     public FeatureToggleViewModel PackageToggle { get; }
 

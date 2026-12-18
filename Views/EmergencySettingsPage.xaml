@@ -26,8 +26,7 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.EmergencySettingsIntro}" />
+            <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.EmergencySettingsTitle}" Text="{x:Static strings:AppResources.EmergencySettingsIntro}" />
 
             <!-- Admin contacts notified with the position -->
             <Border Style="{StaticResource CardBorder}">
@@ -97,8 +96,7 @@
                                SemanticProperties.HeadingLevel="Level2"
                                Text="{x:Static strings:AppResources.EmergencySmsTitle}" />
                     </Grid>
-                    <Label Style="{StaticResource CardDetailLabel}"
-                           Text="{x:Static strings:AppResources.EmergencySmsIntro}" />
+                    <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.EmergencySmsTitle}" Text="{x:Static strings:AppResources.EmergencySmsIntro}" />
                     <Label Style="{StaticResource CardTitleLabel}"
                            Text="{Binding SmsStatusText}"
                            IsVisible="{Binding IsSmsStatusCalm}" />

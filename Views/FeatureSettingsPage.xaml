@@ -68,8 +68,7 @@
                    Text="{Binding ErrorMessage}"
                    IsVisible="{Binding HasError}" />
 
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.FeaturesIntro}" />
+            <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.FeaturesTitle}" Text="{x:Static strings:AppResources.FeaturesIntro}" />
 
             <VerticalStackLayout Style="{StaticResource ListLayout}"
                                  BindableLayout.ItemsSource="{Binding Packages}">
@@ -77,14 +76,15 @@
                     <DataTemplate x:DataType="vm:FeaturePackageViewModel">
                         <Border Style="{StaticResource CardBorder}">
                             <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
-                                <Label Style="{StaticResource SubheadlineLabel}"
-                                       SemanticProperties.HeadingLevel="Level2"
-                                       Text="{Binding Title}" />
-                                <Label Style="{StaticResource CardDetailLabel}"
-                                       Text="{Binding Description}" />
-                                <Label Style="{StaticResource CardDetailLabel}"
-                                       Text="{Binding Note}"
-                                       IsVisible="{Binding HasNote}" />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                                    <Label Style="{StaticResource SubheadlineLabel}"
+                                           SemanticProperties.HeadingLevel="Level2"
+                                           VerticalOptions="Center"
+                                           Text="{Binding Title}" />
+                                    <controls:InfoHintView Grid.Column="1"
+                                                           Title="{Binding Title}"
+                                                           Text="{Binding Explanation}" />
+                                </Grid>
                                 <Label Style="{StaticResource ErrorLabel}"
                                        Text="{x:Static strings:AppResources.FeaturesNotEntitled}"
                                        IsVisible="{Binding ShowNotEntitledHint}" />

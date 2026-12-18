@@ -2894,6 +2894,9 @@
   <data name="QuickLaunchSettingsIntro" xml:space="preserve">
     <value>Wähle die Apps, die unter „Alle Apps“ erscheinen. Mit „Auf Startseite anzeigen“ legst du fest, welche davon als Favoriten direkt auf der Startseite stehen; mit den Pfeilen bestimmst du die Reihenfolge.</value>
   </data>
+  <data name="QuickLaunchSettingsInfo" xml:space="preserve">
+    <value>Wähle die Apps, die unter „Alle Apps“ erscheinen. Mit „Auf Startseite anzeigen“ legst du fest, welche davon als Favoriten direkt auf der Startseite stehen; mit den Pfeilen bestimmst du die Reihenfolge. Solange die App fixiert ist, werden keine anderen Apps angeboten: „Meine Apps“ und „Alle Apps“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald die Fixierung gelöst ist.</value>
+  </data>
   <data name="QuickLaunchSettingsKioskHint" xml:space="preserve">
     <value>Solange die App fixiert ist, werden keine anderen Apps angeboten: „Meine Apps“ und „Alle Apps“ bleiben auf der Startseite ausgeblendet. Die Auswahl bleibt gespeichert und gilt wieder, sobald die Fixierung gelöst ist.</value>
   </data>
@@ -5980,5 +5983,8 @@
   </data>
   <data name="SetupPinAlreadySetKeep" xml:space="preserve">
     <value>PIN ist eingerichtet. Du musst nichts eingeben: Mit „Weiter“ behältst du deinen bisherigen Betreuer-PIN.</value>
+  </data>
+  <data name="InfoHintDescriptionFormat" xml:space="preserve">
+    <value>Erklärung: {0}</value>
   </data>
 </root>

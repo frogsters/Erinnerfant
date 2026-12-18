@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             x:Class="Erinnerfant.Controls.InfoHintView"
+             x:Name="Root">
+
+    <!--
+        The discreet "?" info button of the settings (issue #131): detailed explanations stay hidden until the caregiver
+        taps it, then a dialog shows them. The button is at least 48 dp and has an accessible name naming its setting.
+    -->
+    <ContentView.Content>
+        <Border x:Name="ButtonBorder"
+                x:DataType="controls:InfoHintView"
+                BindingContext="{x:Reference Root}"
+                WidthRequest="48"
+                HeightRequest="48"
+                Padding="0"
+                StrokeThickness="0"
+                BackgroundColor="Transparent"
+                SemanticProperties.Description="{Binding AccessibleName}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="OnTapped" />
+            </Border.GestureRecognizers>
+            <Border WidthRequest="26"
+                    HeightRequest="26"
+                    Padding="0"
+                    StrokeThickness="1.5"
+                    Stroke="{DynamicResource Primary}"
+                    StrokeShape="RoundRectangle 13"
+                    BackgroundColor="Transparent"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    InputTransparent="True">
+                <Label Text="?"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       TextColor="{DynamicResource Primary}"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"
+                       AutomationProperties.IsInAccessibleTree="False" />
+            </Border>
+        </Border>
+    </ContentView.Content>
+</ContentView>

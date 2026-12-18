@@ -22,9 +22,7 @@
 
     <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.PermissionsIntro}"
-                   IsVisible="{Binding IsSupported}" />
+            <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.PermissionsSettingsTitle}" Text="{x:Static strings:AppResources.PermissionsIntro}" IsVisible="{Binding IsSupported}" />
 
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{x:Static strings:AppResources.PermissionsUnsupported}"
@@ -85,8 +83,7 @@
                                                         </Label>
                                                     </Border>
                                                 </Grid>
-                                                <Label Style="{StaticResource SecondaryLabel}"
-                                                       Text="{Binding Description}" />
+                                                <controls:InfoHintView HorizontalOptions="Start" Title="{Binding Title}" Text="{Binding Description}" />
                                                 <Label Style="{StaticResource SecondaryLabel}"
                                                        FontAttributes="Italic"
                                                        Text="{Binding FeatureHint}"
@@ -112,8 +109,7 @@
                 <Button Style="{StaticResource SecondaryButton}"
                         Text="{x:Static strings:AppResources.PermissionsAppInfoButton}"
                         Command="{Binding OpenAppSettingsCommand}" />
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.PermissionsAppInfoHint}" />
+                <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.PermissionsAppInfoButton}" Text="{x:Static strings:AppResources.PermissionsAppInfoHint}" />
             </VerticalStackLayout>
         </VerticalStackLayout>
     </ScrollView>

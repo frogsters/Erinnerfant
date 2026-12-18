@@ -37,8 +37,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.SettingsFixedTextScaleHint}" />
+            <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.AppearanceSettingsTitle}" Text="{x:Static strings:AppResources.SettingsFixedTextScaleHint}" />
 
             <Label Style="{StaticResource SecondaryLabel}"
                    Text="{Binding SystemFontHint}"
@@ -49,13 +48,13 @@
                 <BindableLayout.ItemTemplate>
                     <DataTemplate x:DataType="vm:ChoiceGroupViewModel">
                         <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
-                            <Label Style="{StaticResource SubheadlineLabel}"
-                                   SemanticProperties.HeadingLevel="Level2"
-                                   Text="{Binding Title}" />
-
-                            <Label Style="{StaticResource SecondaryLabel}"
-                                   Text="{Binding Hint}"
-                                   IsVisible="{Binding HasHint}" />
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                                <Label Style="{StaticResource SubheadlineLabel}"
+                                       SemanticProperties.HeadingLevel="Level2"
+                                       VerticalOptions="Center"
+                                       Text="{Binding Title}" />
+                                <controls:InfoHintView Grid.Column="1" Title="{Binding Title}" Text="{Binding Hint}" IsVisible="{Binding HasHint}" />
+                            </Grid>
 
                             <controls:ChoiceOptionsView />
                         </VerticalStackLayout>

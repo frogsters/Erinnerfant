@@ -24,10 +24,7 @@
 
     <ScrollView Style="{StaticResource PageScrollView}">
         <VerticalStackLayout Style="{StaticResource PageLayout}">
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.QuickLaunchSettingsIntro}" />
-            <Label Style="{StaticResource SecondaryLabel}"
-                   Text="{x:Static strings:AppResources.QuickLaunchSettingsKioskHint}" />
+            <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.QuickLaunchSettingsTitle}" Text="{x:Static strings:AppResources.QuickLaunchSettingsInfo}" />
             <Label Style="{StaticResource SecondaryLabel}"
                    FontAttributes="Bold"
                    Text="{x:Static strings:AppResources.QuickLaunchSettingsKioskActiveHint}"
@@ -60,8 +57,7 @@
                             IsToggled="{Binding ShowBadges, Mode=TwoWay}"
                             SemanticProperties.Description="{x:Static strings:AppResources.QuickLaunchSettingsBadgesSwitch}" />
                 </Grid>
-                <Label Style="{StaticResource SecondaryLabel}"
-                       Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesHint}" />
+                <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.QuickLaunchSettingsBadgesTitle}" Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesHint}" />
                 <Label Style="{StaticResource SecondaryLabel}"
                        FontAttributes="Bold"
                        Text="{x:Static strings:AppResources.QuickLaunchSettingsBadgesAccessMissing}"

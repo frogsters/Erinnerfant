@@ -50,6 +50,7 @@ public sealed class AndroidDeviceCalendarSource : IDeviceCalendarSource
         var status = await Permissions.CheckStatusAsync<Permissions.CalendarRead>();
         if (status != PermissionStatus.Granted)
         {
+            ExternalSystemUi.Begin();
             status = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<Permissions.CalendarRead>);
         }
 

@@ -92,6 +92,7 @@ public sealed class AndroidActiveNotificationSource : IActiveNotificationSource
                 intent = new Intent(AndroidSettings.ActionNotificationListenerSettings).AddFlags(ActivityFlags.NewTask);
             }
 
+            ExternalSystemUi.Begin();
             AndroidApplication.Context.StartActivity(intent);
         }
         catch (Exception ex) when (ex is Java.Lang.Exception or InvalidOperationException)

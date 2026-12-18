@@ -1,4 +1,5 @@
 using Erinnerfant.Models.PermissionOverview;
+using Erinnerfant.Services.Security;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Phone;
@@ -19,6 +20,7 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
     private readonly IPlaceTrackingService _tracking;
     private readonly IAppSettingsLauncher _appSettings;
     private readonly IDefaultDialerService _dialer;
+    private readonly IExternalSystemUiGuard? _externalUi;
     private readonly ILogger<PermissionsOverviewService> _logger;
 
     /// <summary>
@@ -31,7 +33,8 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
         IPlaceTrackingService tracking,
         IAppSettingsLauncher appSettings,
         ILogger<PermissionsOverviewService> logger,
-        IDefaultDialerService? dialer = null)
+        IDefaultDialerService? dialer = null,
+        IExternalSystemUiGuard? externalUi = null)
     {
         _platform = platform;
         _features = features;
@@ -40,6 +43,7 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
         _appSettings = appSettings;
         _dialer = dialer ?? new UnsupportedDefaultDialerService();
         _logger = logger;
+        _externalUi = externalUi;
     }
 
     /// <inheritdoc />
@@ -81,16 +85,34 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
     {
         try
         {
+            // The system screen may stop the app; the caregiver area must stay open until the user returns (issue #150).
+            _externalUi?.Begin();
             await _platform.RequestAsync(id).ConfigureAwait(false);
         }
         catch (Exception ex)
         {
+            _externalUi?.End();
             _logger.LogError(ex, "Requesting {Permission} failed", id);
         }
     }
 
     /// <inheritdoc />
-    public Task<bool> OpenAppSettingsAsync() => _appSettings.OpenAsync();
+    public Task<bool> OpenAppSettingsAsync()
+    {
+        _externalUi?.Begin();
+        return OpenAppSettingsCoreAsync();
+    }
+
+    private async Task<bool> OpenAppSettingsCoreAsync()
+    {
+        var opened = await _appSettings.OpenAsync().ConfigureAwait(false);
+        if (!opened)
+        {
+            _externalUi?.End();
+        }
+
+        return opened;
+    }
 
     /// <summary>
     /// <c>READ_CALL_LOG</c> is only requested while Erinnerfant holds <c>ROLE_DIALER</c> (Google Play policy, issue #148).

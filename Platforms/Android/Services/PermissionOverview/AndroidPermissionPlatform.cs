@@ -318,6 +318,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
         try
         {
             _kiosk.PrepareForExternalApp();
+            ExternalSystemUi.Begin();
             AppContext.StartActivity(intent.AddFlags(ActivityFlags.NewTask));
         }
         catch (Exception ex) when (ex is Java.Lang.Exception or InvalidOperationException)
@@ -330,6 +331,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
     private async Task RequestAsync<TPermission>()
         where TPermission : MauiPermissions.BasePermission, new()
     {
+        ExternalSystemUi.Begin();
         var status = await MainThread.InvokeOnMainThreadAsync(MauiPermissions.RequestAsync<TPermission>).ConfigureAwait(false);
         _logger.LogInformation("{Permission} request: {Status}", typeof(TPermission).Name, status);
     }

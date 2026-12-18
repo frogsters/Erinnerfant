@@ -87,6 +87,7 @@ public sealed class AndroidDefaultDialerService : IDefaultDialerService
             var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             Interlocked.Exchange(ref _pendingRole, completion)?.TrySetResult(false);
             var intent = roles.CreateRequestRoleIntent(RoleManager.RoleDialer);
+            ExternalSystemUi.Begin();
             await MainThread.InvokeOnMainThreadAsync(() => activity.StartActivityForResult(intent, RoleRequestCode));
             await completion.Task;
         }
@@ -115,6 +116,7 @@ public sealed class AndroidDefaultDialerService : IDefaultDialerService
                 }
 
                 _kiosk.PrepareForExternalApp();
+                ExternalSystemUi.Begin();
                 (activity ?? AndroidApplication.Context).StartActivity(intent);
             });
             return true;

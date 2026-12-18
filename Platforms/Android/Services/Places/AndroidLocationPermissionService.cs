@@ -66,6 +66,7 @@ public sealed class AndroidLocationPermissionService : ILocationPermissionServic
 
         try
         {
+            ExternalSystemUi.Begin();
             var status = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<BluetoothConnectPermission>);
             _logger.LogInformation("Bluetooth permission: {Status}", status);
         }
@@ -85,6 +86,7 @@ public sealed class AndroidLocationPermissionService : ILocationPermissionServic
     {
         try
         {
+            ExternalSystemUi.Begin();
             var status = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<TPermission>);
             _logger.LogInformation("{Permission} permission: {Status}", name, status);
         }

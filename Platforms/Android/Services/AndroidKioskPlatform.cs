@@ -78,6 +78,7 @@ public sealed class AndroidKioskPlatform : IKioskPlatform
         }
 
         intent.AddFlags(ActivityFlags.NewTask);
+        ExternalSystemUi.Begin();
         CurrentActivity.StartActivity(intent);
     }
 }

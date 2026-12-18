@@ -29,6 +29,7 @@ public sealed class AndroidContactPermissionService : IContactPermissionService
     {
         try
         {
+            ExternalSystemUi.Begin();
             var status = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<Permissions.ContactsRead>);
             _logger.LogInformation("Contacts permission: {Status}", status);
         }
@@ -46,6 +47,7 @@ public sealed class AndroidContactPermissionService : IContactPermissionService
         try
         {
             // Both belong to the contacts group, so Android asks only once.
+            ExternalSystemUi.Begin();
             var read = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<Permissions.ContactsRead>);
             var write = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<Permissions.ContactsWrite>);
             _logger.LogInformation("Contacts permissions: read {Read}, write {Write}", read, write);

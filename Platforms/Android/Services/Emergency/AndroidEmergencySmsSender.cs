@@ -45,6 +45,7 @@ public sealed class AndroidEmergencySmsSender : IEmergencySmsSender
     {
         try
         {
+            ExternalSystemUi.Begin();
             var status = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<SendSmsPermission>);
             _logger.LogInformation("Text message permission: {Status}", status);
             return status == PermissionStatus.Granted;

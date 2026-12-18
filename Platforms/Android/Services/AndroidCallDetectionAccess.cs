@@ -68,11 +68,13 @@ public sealed class AndroidCallDetectionAccess : ICallDetectionAccess
     {
         try
         {
+            ExternalSystemUi.Begin();
             var phoneState = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<ReadPhoneStatePermission>);
             _logger.LogInformation("Phone state permission: {Status}", phoneState);
 
             if (OperatingSystem.IsAndroidVersionAtLeast(33))
             {
+                ExternalSystemUi.Begin();
                 var notifications = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<Permissions.PostNotifications>);
                 _logger.LogInformation("Notification permission: {Status}", notifications);
             }
@@ -106,6 +108,7 @@ public sealed class AndroidCallDetectionAccess : ICallDetectionAccess
             var completion = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             Interlocked.Exchange(ref _pendingRole, completion)?.TrySetResult(false);
             var intent = roles.CreateRequestRoleIntent(RoleManager.RoleCallScreening);
+            ExternalSystemUi.Begin();
             await MainThread.InvokeOnMainThreadAsync(() => activity.StartActivityForResult(intent, RoleRequestCode));
             await completion.Task;
         }

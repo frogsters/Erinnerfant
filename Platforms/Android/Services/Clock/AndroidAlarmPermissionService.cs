@@ -79,6 +79,7 @@ public sealed class AndroidAlarmPermissionService : IAlarmPermissionService
 
         try
         {
+            ExternalSystemUi.Begin();
             AppContext.StartActivity(intent.AddFlags(ActivityFlags.NewTask));
         }
         catch (Exception ex) when (ex is Java.Lang.Exception or InvalidOperationException)

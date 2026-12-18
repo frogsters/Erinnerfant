@@ -73,6 +73,7 @@ public sealed class AndroidCallLogSource : ICallLogSource
 
         try
         {
+            ExternalSystemUi.Begin();
             var status = await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<ReadCallLogPermission>);
             _logger.LogInformation("Call log permission: {Status}", status);
         }

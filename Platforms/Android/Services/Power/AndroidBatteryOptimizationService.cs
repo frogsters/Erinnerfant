@@ -56,6 +56,7 @@ public sealed class AndroidBatteryOptimizationService : IBatteryOptimizationServ
         {
             var intent = new Intent(global::Android.Provider.Settings.ActionIgnoreBatteryOptimizationSettings)
                 .AddFlags(ActivityFlags.NewTask);
+            ExternalSystemUi.Begin();
             AppContext.StartActivity(intent);
         }
         catch (Exception ex) when (ex is Java.Lang.Exception or InvalidOperationException)

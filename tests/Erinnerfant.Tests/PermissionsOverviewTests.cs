@@ -65,7 +65,7 @@ public sealed class PermissionsOverviewTests
     [Fact]
     public void Catalog_CoversRuntimePermissionsAndSpecialAccess()
     {
-        Assert.Equal(11, PermissionCatalog.Entries.Count(e => e.Category == AppPermissionCategory.Runtime));
+        Assert.Equal(12, PermissionCatalog.Entries.Count(e => e.Category == AppPermissionCategory.Runtime));
         Assert.Equal(7, PermissionCatalog.Entries.Count(e => e.Category == AppPermissionCategory.SpecialAccess));
         Assert.Contains("ACCESS_FINE_LOCATION", PermissionCatalog.Get(AppPermissionId.LocationForeground).ManifestPermissions);
         Assert.Contains("BLUETOOTH", PermissionCatalog.Get(AppPermissionId.Bluetooth).ManifestPermissions);
@@ -118,11 +118,11 @@ public sealed class PermissionsOverviewTests
         await vm.RefreshCommand.ExecuteAsync(null);
 
         Assert.Equal([AppResources.PermissionsRuntimeGroup, AppResources.PermissionsSpecialGroup], vm.Groups.Select(g => g.Title));
-        Assert.Equal(11, vm.Groups[0].Rows.Count);
+        Assert.Equal(12, vm.Groups[0].Rows.Count);
         Assert.Equal(6, vm.Groups[1].Rows.Count);
         Assert.DoesNotContain(vm.Groups.SelectMany(g => g.Rows), r => r.Id == AppPermissionId.DefaultDialer);
-        // 17 applicable entries, microphone and location missing or partial.
-        Assert.Equal("15 von 17 erteilt · 2 fehlen", vm.SummaryText);
+        // 18 applicable entries, microphone and location missing or partial.
+        Assert.Equal("16 von 18 erteilt · 2 fehlen", vm.SummaryText);
 
         var microphone = vm.Groups[0].Rows.Single(r => r.Id == AppPermissionId.Microphone);
         Assert.Equal(AppResources.PermissionStatusDenied, microphone.StatusText);
@@ -163,7 +163,7 @@ public sealed class PermissionsOverviewTests
         Assert.Equal(AppResources.PermissionStatusOptional, listener.StatusText);
         Assert.Equal(AppResources.PermissionOptionalRoleHint, listener.FeatureHint);
         Assert.DoesNotContain("fehlen", vm.SummaryText, StringComparison.Ordinal);
-        Assert.StartsWith("16 von 18 erteilt", vm.SummaryText, StringComparison.Ordinal);
+        Assert.StartsWith("17 von 19 erteilt", vm.SummaryText, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -239,7 +239,7 @@ public sealed class PermissionsOverviewTests
         await overview.LoadCommand.ExecuteAsync(null);
 
         var row = overview.Sections.SelectMany(s => s.Entries).Single(e => e.Title == AppResources.SettingsTilePermissions);
-        Assert.Equal("17 von 18 erteilt · 1 fehlen", row.Subtitle);
+        Assert.Equal("18 von 19 erteilt · 1 fehlen", row.Subtitle);
         Assert.True(AdminRoutes.Contains(Routes.PermissionsSettings));
     }
 

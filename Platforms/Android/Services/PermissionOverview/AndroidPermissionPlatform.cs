@@ -38,6 +38,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
     private readonly IDeviceContactWriter _contactWriter;
     private readonly IEmergencySmsSender _sms;
     private readonly ICallDetectionAccess _callDetection;
+    private readonly ICallLogSource _callLogSource;
     private readonly IAlarmPermissionService _alarms;
     private readonly IBatteryOptimizationService _battery;
     private readonly IActiveNotificationSource _notificationAccess;
@@ -56,6 +57,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
         IDeviceContactWriter contactWriter,
         IEmergencySmsSender sms,
         ICallDetectionAccess callDetection,
+        ICallLogSource callLogSource,
         IAlarmPermissionService alarms,
         IBatteryOptimizationService battery,
         IActiveNotificationSource notificationAccess,
@@ -70,6 +72,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
         _contactWriter = contactWriter;
         _sms = sms;
         _callDetection = callDetection;
+        _callLogSource = callLogSource;
         _alarms = alarms;
         _battery = battery;
         _notificationAccess = notificationAccess;
@@ -103,7 +106,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
     {
         AppPermissionId.Notifications => OperatingSystem.IsAndroidVersionAtLeast(33),
         AppPermissionId.ContactsRead or AppPermissionId.ContactsWrite or AppPermissionId.CallPhone
-            or AppPermissionId.PhoneState or AppPermissionId.SendSms or AppPermissionId.Calendar
+            or AppPermissionId.PhoneState or AppPermissionId.CallLog or AppPermissionId.SendSms or AppPermissionId.Calendar
             or AppPermissionId.LocationForeground or AppPermissionId.Microphone => true,
         AppPermissionId.LocationBackground => !OperatingSystem.IsAndroidVersionAtLeast(30),
         AppPermissionId.Bluetooth => OperatingSystem.IsAndroidVersionAtLeast(31),
@@ -138,6 +141,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
         AppPermissionId.ContactsWrite => Granted(_contactWriter.HasWriteAccess),
         AppPermissionId.CallPhone => Granted(IsGranted(Manifest.Permission.CallPhone)),
         AppPermissionId.PhoneState => Granted(_callDetection.CanTrackCallState),
+        AppPermissionId.CallLog => Granted(_callLogSource.IsPermissionGranted),
         AppPermissionId.SendSms => Granted(_sms.HasPermission),
         AppPermissionId.Calendar => Granted(IsGranted(Manifest.Permission.ReadCalendar)),
         AppPermissionId.LocationForeground => ReadForegroundLocation(),
@@ -221,6 +225,9 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
                 break;
             case AppPermissionId.PhoneState:
                 await _callDetection.RequestCallStateAccessAsync().ConfigureAwait(false);
+                break;
+            case AppPermissionId.CallLog:
+                await _callLogSource.RequestPermissionAsync().ConfigureAwait(false);
                 break;
             case AppPermissionId.SendSms:
                 await _sms.RequestPermissionAsync().ConfigureAwait(false);
@@ -330,6 +337,7 @@ public sealed class AndroidPermissionPlatform : IPermissionPlatform
             AppPermissionId.ContactsWrite => Manifest.Permission.WriteContacts,
             AppPermissionId.CallPhone => Manifest.Permission.CallPhone,
             AppPermissionId.PhoneState => Manifest.Permission.ReadPhoneState,
+            AppPermissionId.CallLog => Manifest.Permission.ReadCallLog,
             AppPermissionId.SendSms => Manifest.Permission.SendSms,
             AppPermissionId.Calendar => Manifest.Permission.ReadCalendar,
             AppPermissionId.LocationForeground => Manifest.Permission.AccessFineLocation,

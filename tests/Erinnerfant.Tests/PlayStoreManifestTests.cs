@@ -8,7 +8,6 @@ public class PlayStoreManifestTests
     private static readonly XNamespace AndroidNs = "http://schemas.android.com/apk/res/android";
 
     [Theory]
-    [InlineData("READ_CALL_LOG")]
     [InlineData("WRITE_CALL_LOG")]
     [InlineData("REQUEST_IGNORE_BATTERY_OPTIMIZATIONS")]
     [InlineData("QUERY_ALL_PACKAGES")]
@@ -37,15 +36,35 @@ public class PlayStoreManifestTests
     }
 
     [Fact]
-    public void NoSourceReadsTheDeviceCallLog()
+    public void ReadCallLog_IsAllowedOnlyTogetherWithDialerRoleAndCatalogEntry()
     {
+        var permissions = XDocument.Load(SourcePath("Platforms", "Android", "AndroidManifest.xml")).Root!.Elements("uses-permission")
+            .Select(p => (string?)p.Attribute(AndroidNs + "name"))
+            .ToList();
+        Assert.Contains("android.permission.READ_CALL_LOG", permissions);
+
+        var inCall = ReadSource("Platforms", "Android", "Services", "Phone", "ErinnerfantInCallService.cs");
+        Assert.Contains("BIND_INCALL_SERVICE", inCall, StringComparison.Ordinal);
+        Assert.Contains("android.telecom.InCallService", inCall, StringComparison.Ordinal);
+        Assert.Contains("READ_CALL_LOG", Models.PermissionOverview.PermissionCatalog.CatalogedManifestPermissions);
+
         foreach (var root in new[] { "Platforms", "Services", "ViewModels" })
         {
             foreach (var file in Directory.EnumerateFiles(SourcePath(root), "*.cs", SearchOption.AllDirectories))
             {
+                var name = Path.GetFileName(file);
                 var source = File.ReadAllText(file);
+                if (name is "AndroidCallLogSource.cs")
+                {
+                    Assert.Contains("_dialer.IsDefaultDialer", source, StringComparison.Ordinal);
+                    continue;
+                }
+
                 Assert.DoesNotContain("CallLog.Calls", source, StringComparison.Ordinal);
-                Assert.DoesNotContain("Permission.ReadCallLog", source, StringComparison.Ordinal);
+                if (name is not "AndroidPermissionPlatform.cs")
+                {
+                    Assert.DoesNotContain("Permission.ReadCallLog", source, StringComparison.Ordinal);
+                }
             }
         }
     }

@@ -91,7 +91,7 @@ public sealed class PermissionsOverviewService : IPermissionsOverviewService
             var calls = _features.IsEnabled(FeatureNames.CallLog) || _features.IsEnabled(FeatureNames.Diary);
             return id switch
             {
-                AppPermissionId.PhoneState or AppPermissionId.CallScreening => calls,
+                AppPermissionId.PhoneState or AppPermissionId.CallLog or AppPermissionId.CallScreening => calls,
                 AppPermissionId.SendSms => _features.IsEnabled(FeatureNames.EmergencyHelp),
                 AppPermissionId.Calendar => _features.IsEnabled(FeatureNames.DeviceCalendar),
                 AppPermissionId.LocationForeground => places || _features.IsEnabled(FeatureNames.EmergencyHelp),

@@ -17834,6 +17834,24 @@ namespace Erinnerfant.Resources.Strings {
         /// <summary>
         ///   Looks up a localized string similar to Erklärung: {0}.
         /// </summary>
+        /// <summary>
+        ///   Looks up a localized string similar to Anrufprotokoll lesen.
+        /// </summary>
+        public static string PermissionCallLogTitle {
+            get {
+                return ResourceManager.GetString("PermissionCallLogTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Damit Erinnerfant als Standard-Telefon-App die vollständige Anrufliste ...
+        /// </summary>
+        public static string PermissionCallLogDescription {
+            get {
+                return ResourceManager.GetString("PermissionCallLogDescription", resourceCulture);
+            }
+        }
+
         public static string InfoHintDescriptionFormat {
             get {
                 return ResourceManager.GetString("InfoHintDescriptionFormat", resourceCulture);

@@ -20,6 +20,9 @@ public enum AppPermissionId
     /// <summary>Detecting calls for the diary (<c>READ_PHONE_STATE</c>).</summary>
     PhoneState,
 
+    /// <summary>Reading the device call log while holding <c>ROLE_DIALER</c> (<c>READ_CALL_LOG</c>, issue #132).</summary>
+    CallLog,
+
     /// <summary>Sending the emergency SMS (<c>SEND_SMS</c>).</summary>
     SendSms,
 

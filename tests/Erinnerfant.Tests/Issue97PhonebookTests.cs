@@ -252,12 +252,17 @@ public sealed class Issue97PhonebookTests
     }
 
     [Fact]
-    public void Manifest_DeclaresWriteContacts_ButNotTheCallLog()
+    public void Manifest_DeclaresWriteContacts_AndCouplesReadCallLogToDialer()
     {
         var manifest = File.ReadAllText(Path.Combine(RepositoryRoot(), "Platforms", "Android", "AndroidManifest.xml"));
+        var inCall = File.ReadAllText(Path.Combine(RepositoryRoot(), "Platforms", "Android", "Services", "Phone", "ErinnerfantInCallService.cs"));
 
         Assert.Contains("android.permission.WRITE_CONTACTS", manifest, StringComparison.Ordinal);
-        Assert.DoesNotContain("READ_CALL_LOG\"", manifest, StringComparison.Ordinal);
+        if (manifest.Contains("READ_CALL_LOG\"", StringComparison.Ordinal))
+        {
+            Assert.Contains("BIND_INCALL_SERVICE", inCall, StringComparison.Ordinal);
+            Assert.Contains("READ_CALL_LOG", Models.PermissionOverview.PermissionCatalog.CatalogedManifestPermissions);
+        }
     }
 
     internal static string RepositoryRoot()

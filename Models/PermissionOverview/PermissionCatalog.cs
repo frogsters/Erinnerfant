@@ -40,6 +40,8 @@ public static class PermissionCatalog
             "PermissionCallPhoneTitle", "PermissionCallPhoneDescription"),
         new(AppPermissionId.PhoneState, AppPermissionCategory.Runtime, ["READ_PHONE_STATE"],
             "PermissionPhoneStateTitle", "PermissionPhoneStateDescription"),
+        new(AppPermissionId.CallLog, AppPermissionCategory.Runtime, ["READ_CALL_LOG"],
+            "PermissionCallLogTitle", "PermissionCallLogDescription", IsOptional: true),
         new(AppPermissionId.SendSms, AppPermissionCategory.Runtime, ["SEND_SMS"],
             "PermissionSendSmsTitle", "PermissionSendSmsDescription"),
         new(AppPermissionId.Calendar, AppPermissionCategory.Runtime, ["READ_CALENDAR"],

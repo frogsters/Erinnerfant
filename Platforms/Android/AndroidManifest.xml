@@ -22,6 +22,8 @@
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 	<uses-permission android:name="android.permission.READ_CALENDAR" />
+	<!-- Full call history while Erinnerfant holds ROLE_DIALER (issue #132); every read checks the role first. -->
+	<uses-permission android:name="android.permission.READ_CALL_LOG" />
 	<uses-permission android:name="android.permission.READ_CONTACTS" />
 	<!-- Answered, missed and the approximate length of calls for the diary (issue #69); replaces READ_CALL_LOG. -->
 	<uses-permission android:name="android.permission.READ_PHONE_STATE" />

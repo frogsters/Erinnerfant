@@ -112,6 +112,7 @@ public static class MauiProgram
 #if ANDROID
         builder.Services.AddSingleton<Platforms.Android.Services.AndroidCallDetectionAccess>();
         builder.Services.AddSingleton<ICallDetectionAccess>(services => services.GetRequiredService<Platforms.Android.Services.AndroidCallDetectionAccess>());
+        builder.Services.AddSingleton<ICallLogSource, Platforms.Android.Services.AndroidCallLogSource>();
         builder.Services.AddSingleton<Platforms.Android.Services.AndroidCallNotificationService>();
         builder.Services.AddSingleton<ICallNotificationService>(services => new CallNoteReminderService(
             services.GetRequiredService<Platforms.Android.Services.AndroidCallNotificationService>(),
@@ -124,6 +125,7 @@ public static class MauiProgram
 #else
         // iOS reports no calls to apps: calls are entered manually there.
         builder.Services.AddSingleton<ICallDetectionAccess, UnsupportedCallDetectionAccess>();
+        builder.Services.AddSingleton<ICallLogSource, UnsupportedCallLogSource>();
         builder.Services.AddSingleton<UnsupportedCallNotificationService>();
         builder.Services.AddSingleton<ICallNotificationService>(services => new CallNoteReminderService(
             services.GetRequiredService<UnsupportedCallNotificationService>(),

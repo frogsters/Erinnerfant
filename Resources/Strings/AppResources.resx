@@ -5432,6 +5432,12 @@
   <data name="PermissionPhoneStateDescription" xml:space="preserve">
     <value>Damit Erinnerfant beantwortete und verpasste Anrufe für das Tagebuch und die Anrufnotizen erkennt.</value>
   </data>
+  <data name="PermissionCallLogTitle" xml:space="preserve">
+    <value>Anrufprotokoll lesen</value>
+  </data>
+  <data name="PermissionCallLogDescription" xml:space="preserve">
+    <value>Damit Erinnerfant als Standard-Telefon-App die vollständige Anrufliste für Tagebuch, verpasste Anrufe und Kontakt-Erinnerungen lesen kann. Ohne Telefon-App-Rolle wird das Protokoll nie gelesen.</value>
+  </data>
   <data name="PermissionSendSmsTitle" xml:space="preserve">
     <value>Notfall-SMS</value>
   </data>
@@ -5496,7 +5502,7 @@
     <value>Standard-Telefon-App</value>
   </data>
   <data name="PermissionDefaultDialerDescription" xml:space="preserve">
-    <value>Damit Anrufe direkt in der einfachen Telefonansicht von Erinnerfant laufen.</value>
+    <value>Damit Anrufe direkt in der einfachen Telefonansicht von Erinnerfant laufen und die Anrufliste ins Tagebuch übernommen werden kann.</value>
   </data>
   <data name="PermissionCallScreeningTitle" xml:space="preserve">
     <value>Anruferkennung für andere Telefon-Apps</value>

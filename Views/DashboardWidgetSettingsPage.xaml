@@ -6,6 +6,7 @@
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             xmlns:hw="clr-namespace:Erinnerfant.ViewModels.HomeWidgets"
              x:Class="Erinnerfant.Views.DashboardWidgetSettingsPage"
              controls:SystemFontScaling.IsEnabled="False"
              x:DataType="vm:DashboardWidgetSettingsViewModel"
@@ -39,14 +40,212 @@
         </ResourceDictionary>
     </ContentPage.Resources>
 
-    <Grid SafeAreaEdges="All">
-        <ScrollView Style="{StaticResource PageScrollView}">
+    <Grid SafeAreaEdges="All" RowDefinitions="Auto,*">
+        <!-- Sticky live preview of the start page (issue #149). -->
+        <Border x:Name="HomeWidgetPreviewPanel"
+                Grid.Row="0"
+                x:DataType="hw:HomeWidgetEditorViewModel"
+                BackgroundColor="{DynamicResource Surface}"
+                Stroke="{DynamicResource SurfaceStroke}"
+                StrokeThickness="0,0,0,1"
+                Padding="16,10">
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SecondaryLabel}"
+                       FontAttributes="Bold"
+                       Text="{x:Static strings:AppResources.HomeWidgetSettingsPreviewTitle}" />
+                <Border BackgroundColor="{DynamicResource DashboardHeader}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="10,6">
+                    <Label TextColor="{DynamicResource OnDashboardHeader}"
+                           FontSize="12"
+                           MaxLines="2"
+                           Text="{x:Static strings:AppResources.HomeWidgetSettingsFixedTopHint}" />
+                </Border>
+                <ScrollView Orientation="Vertical" MaximumHeightRequest="130">
+                    <VerticalStackLayout Spacing="4"
+                                         BindableLayout.ItemsSource="{Binding PreviewRows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="hw:HomeWidgetPreviewRow">
+                                <Grid>
+                                    <Border IsVisible="{Binding IsSingle}"
+                                            BackgroundColor="{DynamicResource CardBackground}"
+                                            Stroke="{DynamicResource CardStroke}"
+                                            StrokeThickness="1"
+                                            StrokeShape="RoundRectangle 8"
+                                            Padding="8,5">
+                                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                                            <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                   FontSize="14"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{DynamicResource Primary}"
+                                                   Text="{Binding First.Glyph}" />
+                                            <Label Grid.Column="1"
+                                                   FontSize="12"
+                                                   VerticalOptions="Center"
+                                                   MaxLines="1"
+                                                   LineBreakMode="TailTruncation"
+                                                   Text="{Binding First.Title}" />
+                                            <Label Grid.Column="2"
+                                                   FontSize="11"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{DynamicResource SecondaryText}"
+                                                   Text="{Binding First.SizeLabel}" />
+                                        </Grid>
+                                    </Border>
+                                    <Grid IsVisible="{Binding IsPaired}"
+                                          ColumnDefinitions="*,*"
+                                          ColumnSpacing="6">
+                                        <Border Grid.Column="0"
+                                                BackgroundColor="{DynamicResource CardBackground}"
+                                                Stroke="{DynamicResource CardStroke}"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 8"
+                                                Padding="8,5">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                                                <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                       FontSize="14"
+                                                       VerticalOptions="Center"
+                                                       TextColor="{DynamicResource Primary}"
+                                                       Text="{Binding First.Glyph}" />
+                                                <Label Grid.Column="1"
+                                                       FontSize="12"
+                                                       VerticalOptions="Center"
+                                                       MaxLines="1"
+                                                       LineBreakMode="TailTruncation"
+                                                       Text="{Binding First.Title}" />
+                                            </Grid>
+                                        </Border>
+                                        <Border Grid.Column="1"
+                                                BackgroundColor="{DynamicResource CardBackground}"
+                                                Stroke="{DynamicResource CardStroke}"
+                                                StrokeThickness="1"
+                                                StrokeShape="RoundRectangle 8"
+                                                Padding="8,5">
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="4">
+                                                <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                       FontSize="14"
+                                                       VerticalOptions="Center"
+                                                       TextColor="{DynamicResource Primary}"
+                                                       Text="{Binding Second.Glyph}" />
+                                                <Label Grid.Column="1"
+                                                       FontSize="12"
+                                                       VerticalOptions="Center"
+                                                       MaxLines="1"
+                                                       LineBreakMode="TailTruncation"
+                                                       Text="{Binding Second.Title}" />
+                                            </Grid>
+                                        </Border>
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+        </Border>
+
+        <ScrollView Grid.Row="1" Style="{StaticResource PageScrollView}">
             <VerticalStackLayout Style="{StaticResource PageLayout}">
                 <controls:InfoHintView HorizontalOptions="Start" Title="{x:Static strings:AppResources.DashboardWidgetSettingsTitle}" Text="{x:Static strings:AppResources.DashboardWidgetSettingsIntro}" />
 
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding ErrorMessage}"
                        IsVisible="{Binding HasError}" />
+
+                <!-- Configurable start-page widgets editor (issues #149, #96). -->
+                <VerticalStackLayout x:Name="HomeWidgetEditorPanel"
+                                     x:DataType="hw:HomeWidgetEditorViewModel"
+                                     Spacing="{DynamicResource SpacingSM}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.HomeWidgetSettingsActiveWidgetsTitle}" />
+
+                    <VerticalStackLayout x:Name="ActiveHomeWidgetsList"
+                                         Spacing="{DynamicResource SpacingXS}"
+                                         BindableLayout.ItemsSource="{Binding Widgets}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="hw:HomeWidgetEditorItemViewModel">
+                                <Border Style="{StaticResource CardBorder}"
+                                        Padding="12,10">
+                                    <VerticalStackLayout Spacing="8">
+                                        <Grid ColumnDefinitions="Auto,*,Auto"
+                                              ColumnSpacing="{DynamicResource SpacingSM}">
+                                            <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                   FontSize="24"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{DynamicResource Primary}"
+                                                   Text="{Binding Glyph}"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                <Label Style="{StaticResource CardTitleLabel}"
+                                                       Text="{Binding Title}" />
+                                                <Label Style="{StaticResource SecondaryLabel}"
+                                                       IsVisible="{Binding HasDetail}"
+                                                       MaxLines="2"
+                                                       LineBreakMode="TailTruncation"
+                                                       Text="{Binding DetailText}" />
+                                            </VerticalStackLayout>
+                                            <Switch Grid.Column="2"
+                                                    VerticalOptions="Center"
+                                                    IsToggled="{Binding IsVisible, Mode=TwoWay}"
+                                                    SemanticProperties.Description="{Binding Title}" />
+                                        </Grid>
+
+                                        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto"
+                                              ColumnSpacing="6">
+                                            <Button Grid.Column="0"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    MinimumHeightRequest="48"
+                                                    IsVisible="{Binding CanCycleSize}"
+                                                    Text="{Binding SizeLabel}"
+                                                    Command="{Binding CycleSizeCommand}" />
+                                            <Button Grid.Column="1"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    MinimumHeightRequest="48"
+                                                    IsVisible="{Binding IsConfigurable}"
+                                                    Text="{x:Static strings:AppResources.HomeWidgetSettingsConfigureButton}"
+                                                    Command="{Binding ConfigureCommand}" />
+                                            <Button Grid.Column="3"
+                                                    Style="{StaticResource IconButton}"
+                                                    MinimumWidthRequest="56"
+                                                    MinimumHeightRequest="56"
+                                                    Text="{x:Static res:Icons.ArrowUp}"
+                                                    Command="{Binding MoveUpCommand}"
+                                                    SemanticProperties.Description="{Binding MoveUpDescription}" />
+                                            <Button Grid.Column="4"
+                                                    Style="{StaticResource IconButton}"
+                                                    MinimumWidthRequest="56"
+                                                    MinimumHeightRequest="56"
+                                                    Text="{x:Static res:Icons.ArrowDown}"
+                                                    Command="{Binding MoveDownCommand}"
+                                                    SemanticProperties.Description="{Binding MoveDownDescription}" />
+                                            <Button Grid.Column="5"
+                                                    Style="{StaticResource IconButton}"
+                                                    MinimumWidthRequest="56"
+                                                    MinimumHeightRequest="56"
+                                                    Text="{x:Static res:Icons.Delete}"
+                                                    Command="{Binding RemoveCommand}"
+                                                    SemanticProperties.Description="{Binding RemoveDescription}" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="{DynamicResource SpacingSM}">
+                        <Button Grid.Column="0"
+                                MinimumHeightRequest="52"
+                                Text="{x:Static strings:AppResources.HomeWidgetSettingsAddButton}"
+                                Command="{Binding OpenCatalogCommand}" />
+                        <Button Grid.Column="1"
+                                Style="{StaticResource SecondaryButton}"
+                                MinimumHeightRequest="52"
+                                Text="{x:Static strings:AppResources.HomeWidgetSettingsResetButton}"
+                                Command="{Binding ResetToDefaultCommand}" />
+                    </Grid>
+                </VerticalStackLayout>
 
                 <!--
                     Order of the start page sections (issue #72): one row per section with large up and down buttons; every
@@ -339,10 +538,11 @@
             Contact search (issue #42): a dimmed backdrop and a card with a search field and the matching contacts of an
             address book with hundreds of entries; a tap on a contact adds or removes it without losing the search.
         -->
+        <Grid Grid.RowSpan="2"
+              IsVisible="{Binding ContactPicker.IsOpen}">
         <Grid x:Name="ContactPickerOverlay"
               BindingContext="{Binding ContactPicker}"
               x:DataType="vm:DashboardContactPickerViewModel"
-              IsVisible="{Binding IsOpen}"
               BackgroundColor="{StaticResource OverlayScrim}">
             <Grid.GestureRecognizers>
                 <TapGestureRecognizer Command="{Binding CloseCommand}" />
@@ -419,6 +619,224 @@
                             Command="{Binding CloseCommand}" />
                 </Grid>
             </Border>
+        </Grid>
+        </Grid>
+
+        <!-- Widget catalog sheet ("Widget hinzufügen", issue #149). BindingContext on outer host, IsVisible on inner child. -->
+        <Grid x:Name="WidgetCatalogHost"
+              Grid.RowSpan="2"
+              x:DataType="hw:HomeWidgetEditorViewModel">
+            <Grid IsVisible="{Binding IsCatalogOpen}"
+                  BackgroundColor="#80000000"
+                  Padding="16">
+                <Border Style="{StaticResource CardBorder}"
+                        VerticalOptions="Center"
+                        MaximumHeightRequest="620"
+                        Padding="16">
+                    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{x:Static strings:AppResources.HomeWidgetSettingsCatalogTitle}" />
+                        <ScrollView Grid.Row="1">
+                            <VerticalStackLayout Spacing="12"
+                                                 BindableLayout.ItemsSource="{Binding CatalogGroups}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="hw:HomeWidgetCatalogGroupViewModel">
+                                        <VerticalStackLayout Spacing="6">
+                                            <Label Style="{StaticResource CardTitleLabel}"
+                                                   TextColor="{DynamicResource Primary}"
+                                                   Text="{Binding Title}" />
+                                            <VerticalStackLayout Spacing="6"
+                                                                 BindableLayout.ItemsSource="{Binding Items}">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="hw:HomeWidgetCatalogItemViewModel">
+                                                        <Border Style="{StaticResource CardBorder}"
+                                                                Padding="12,10">
+                                                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                                                  ColumnSpacing="10"
+                                                                  MinimumHeightRequest="52">
+                                                                <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                                       FontSize="24"
+                                                                       VerticalOptions="Center"
+                                                                       TextColor="{DynamicResource Primary}"
+                                                                       Text="{Binding Glyph}" />
+                                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                                    <Label Style="{StaticResource BodyLabel}"
+                                                                           FontAttributes="Bold"
+                                                                           Text="{Binding Title}" />
+                                                                    <Label Style="{StaticResource SecondaryLabel}"
+                                                                           MaxLines="2"
+                                                                           Text="{Binding Description}" />
+                                                                </VerticalStackLayout>
+                                                                <Button Grid.Column="2"
+                                                                        MinimumHeightRequest="48"
+                                                                        IsVisible="{Binding CanAdd}"
+                                                                        Text="{x:Static res:Icons.Add}"
+                                                                        FontFamily="{x:Static res:Icons.FontAlias}"
+                                                                        Command="{Binding AddCommand}"
+                                                                        SemanticProperties.Description="{Binding Title}" />
+                                                                <Label Grid.Column="2"
+                                                                       Style="{StaticResource SecondaryLabel}"
+                                                                       VerticalOptions="Center"
+                                                                       IsVisible="{Binding IsAlreadyAdded}"
+                                                                       Text="{Binding StatusText}" />
+                                                            </Grid>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+                                            </VerticalStackLayout>
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </ScrollView>
+                        <Button Grid.Row="2"
+                                Style="{StaticResource SecondaryButton}"
+                                MinimumHeightRequest="48"
+                                Text="{x:Static strings:AppResources.HomeWidgetSettingsCatalogClose}"
+                                Command="{Binding CloseCatalogCommand}" />
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Widget configuration sheet (Favorites contact sorting #96, kiosk icon target, list/gallery/game picker, count). -->
+        <Grid x:Name="WidgetConfigHost"
+              Grid.RowSpan="2"
+              x:DataType="hw:HomeWidgetEditorViewModel">
+            <Grid IsVisible="{Binding IsConfigOpen}"
+                  BackgroundColor="#80000000"
+                  Padding="16">
+                <Border Style="{StaticResource CardBorder}"
+                        VerticalOptions="Center"
+                        MaximumHeightRequest="620"
+                        Padding="16">
+                    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               Text="{Binding ConfigSheetTitle}" />
+
+                        <ScrollView Grid.Row="1">
+                            <VerticalStackLayout Spacing="12">
+                                <!-- Caregiver contact sorting (#96). -->
+                                <VerticalStackLayout IsVisible="{Binding IsConfiguringContacts}"
+                                                     Spacing="10">
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{x:Static strings:AppResources.HomeWidgetContactsSortTitle}" />
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding ContactsSortHint}" />
+                                    <VerticalStackLayout Spacing="6"
+                                                         BindableLayout.ItemsSource="{Binding SortableContacts}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="hw:SortableFavoriteContactViewModel">
+                                                <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                                      ColumnSpacing="8"
+                                                      MinimumHeightRequest="56">
+                                                    <Label Style="{StaticResource SecondaryLabel}"
+                                                           VerticalOptions="Center"
+                                                           Text="{Binding PositionText}" />
+                                                    <Label Grid.Column="1"
+                                                           Style="{StaticResource BodyLabel}"
+                                                           VerticalOptions="Center"
+                                                           Text="{Binding DisplayName}" />
+                                                    <Button Grid.Column="2"
+                                                            Style="{StaticResource IconButton}"
+                                                            MinimumWidthRequest="56"
+                                                            MinimumHeightRequest="56"
+                                                            Text="{x:Static res:Icons.ArrowUp}"
+                                                            Command="{Binding MoveUpCommand}"
+                                                            SemanticProperties.Description="{Binding MoveUpDescription}" />
+                                                    <Button Grid.Column="3"
+                                                            Style="{StaticResource IconButton}"
+                                                            MinimumWidthRequest="56"
+                                                            MinimumHeightRequest="56"
+                                                            Text="{x:Static res:Icons.ArrowDown}"
+                                                            Command="{Binding MoveDownCommand}"
+                                                            SemanticProperties.Description="{Binding MoveDownDescription}" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            MinimumHeightRequest="48"
+                                            IsVisible="{Binding IsContactsManualOrder}"
+                                            Text="{x:Static strings:AppResources.HomeWidgetContactsSortAutoButton}"
+                                            Command="{Binding ResetContactOrderCommand}" />
+                                </VerticalStackLayout>
+
+                                <!-- Picker (kiosk icon app target, single list, single gallery, launch game). -->
+                                <VerticalStackLayout IsVisible="{Binding IsConfiguringPicker}"
+                                                     Spacing="8">
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{Binding PickerPrompt}" />
+                                    <VerticalStackLayout Spacing="6"
+                                                         BindableLayout.ItemsSource="{Binding PickerChoices}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="hw:HomeWidgetPickerChoiceViewModel">
+                                                <Border Style="{StaticResource CardBorder}"
+                                                        Padding="12,10">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                                                    </Border.GestureRecognizers>
+                                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                                          ColumnSpacing="10"
+                                                          MinimumHeightRequest="48">
+                                                        <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                               FontSize="22"
+                                                               VerticalOptions="Center"
+                                                               TextColor="{DynamicResource Primary}"
+                                                               Text="{Binding Glyph}" />
+                                                        <Label Grid.Column="1"
+                                                               Style="{StaticResource BodyLabel}"
+                                                               VerticalOptions="Center"
+                                                               Text="{Binding Label}" />
+                                                        <Label Grid.Column="2"
+                                                               FontFamily="{x:Static res:Icons.FontAlias}"
+                                                               FontSize="22"
+                                                               VerticalOptions="Center"
+                                                               TextColor="{DynamicResource Primary}"
+                                                               IsVisible="{Binding IsSelected}"
+                                                               Text="{x:Static res:Icons.Check}" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+                                </VerticalStackLayout>
+
+                                <!-- Item count selector (1..5). -->
+                                <VerticalStackLayout IsVisible="{Binding IsConfiguringItemCount}"
+                                                     Spacing="10">
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           Text="{x:Static strings:AppResources.HomeWidgetSettingsMaxItemsLabel}" />
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Button Grid.Column="0"
+                                                Style="{StaticResource SecondaryButton}"
+                                                MinimumWidthRequest="56"
+                                                MinimumHeightRequest="56"
+                                                Text="-"
+                                                Command="{Binding DecreaseItemCountCommand}" />
+                                        <Label Grid.Column="1"
+                                               Style="{StaticResource HeadlineLabel}"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"
+                                               Text="{Binding ConfiguredItemCount}" />
+                                        <Button Grid.Column="2"
+                                                Style="{StaticResource SecondaryButton}"
+                                                MinimumWidthRequest="56"
+                                                MinimumHeightRequest="56"
+                                                Text="+"
+                                                Command="{Binding IncreaseItemCountCommand}" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </ScrollView>
+
+                        <Button Grid.Row="2"
+                                MinimumHeightRequest="48"
+                                Text="{x:Static strings:AppResources.HomeWidgetSettingsConfigDone}"
+                                Command="{Binding CloseConfigCommand}" />
+                    </Grid>
+                </Border>
+            </Grid>
         </Grid>
     </Grid>
 </ContentPage>

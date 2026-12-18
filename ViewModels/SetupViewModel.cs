@@ -13,6 +13,8 @@ using Erinnerfant.Services.Links;
 using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Security;
+using Erinnerfant.Models.HomeWidgets;
+using Erinnerfant.Services.HomeWidgets;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
@@ -65,6 +67,10 @@ public partial class SetupViewModel : ViewModelBase
     private readonly TimeProvider _timeProvider;
     private readonly ICapabilityProfileMapper _capabilityMapper;
     private readonly ICapabilityProfileStore? _capabilityStore;
+    private readonly IHomeWidgetLayoutRepository? _widgetLayout;
+    private readonly IDialogService? _dialogs;
+    private readonly IDashboardSectionOrderService? _sectionOrder;
+    private readonly IDashboardWidgetSettingsService? _dashboardWidgets;
     private readonly IEmergencySettingsStore? _emergencyStore;
     private readonly ISecurityService? _security;
     private readonly IEmailLauncher? _email;
@@ -168,7 +174,11 @@ public partial class SetupViewModel : ViewModelBase
         ISetupReonboardingStore? reonboarding = null,
         IDefaultDialerService? defaultDialer = null,
         ICallLogSource? callLogSource = null,
-        ICallLogService? callLog = null)
+        ICallLogService? callLog = null,
+        IHomeWidgetLayoutRepository? widgetLayout = null,
+        IDialogService? dialogs = null,
+        IDashboardSectionOrderService? sectionOrder = null,
+        IDashboardWidgetSettingsService? dashboardWidgets = null)
         : base(logger)
     {
         _people = people;
@@ -185,6 +195,10 @@ public partial class SetupViewModel : ViewModelBase
         _defaultDialer = defaultDialer;
         _callLogSource = callLogSource;
         _callLog = callLog;
+        _widgetLayout = widgetLayout;
+        _dialogs = dialogs;
+        _sectionOrder = sectionOrder;
+        _dashboardWidgets = dashboardWidgets;
         _useAsPhoneApp = defaultDialer?.IsDefaultDialer == true;
 
         BirthDate = PlayerAge.SuggestedBirthDate(null, Today).ToDateTime(TimeOnly.MinValue);
@@ -506,6 +520,7 @@ public partial class SetupViewModel : ViewModelBase
         {
             _capabilityStore?.Save(_profile);
             _settings.Save(_capabilityMapper.Apply(_settings.Current, _profile));
+            await OfferHomeLayoutResetForCapabilityChangeAsync(_profile);
             await _navigation.GoBackAsync();
             return;
         }
@@ -789,6 +804,18 @@ public partial class SetupViewModel : ViewModelBase
             _capabilityStore?.Save(_profile);
             var mapped = _capabilityMapper.Apply(_settings.Current, _profile);
             _settings.Save(SetupPresets.ApplyHomeScreenMode(mapped, _homeScreenMode));
+
+            if (_widgetLayout is not null)
+            {
+                if (!await _widgetLayout.HasAnyAsync())
+                {
+                    await ApplyDefaultHomeLayoutAsync(_profile);
+                }
+                else if (IsReonboardingMode && _prefilledProfile != _profile)
+                {
+                    await OfferHomeLayoutResetForCapabilityChangeAsync(_profile);
+                }
+            }
         }
 
         if (_emergencyStore is not null && (!string.IsNullOrWhiteSpace(EmergencyContactName) || !string.IsNullOrWhiteSpace(EmergencyPhoneNumber)))
@@ -837,6 +864,76 @@ public partial class SetupViewModel : ViewModelBase
     });
 
     /// <summary>Sets the re-onboarding marker so the assistant is not offered again after this version.</summary>
+    private async Task OfferHomeLayoutResetForCapabilityChangeAsync(CapabilityProfile nextProfile)
+    {
+        if (_widgetLayout is null || _dialogs is null)
+        {
+            return;
+        }
+
+        if (!await _widgetLayout.HasAnyAsync())
+        {
+            await ApplyDefaultHomeLayoutAsync(nextProfile);
+            return;
+        }
+
+        var shouldReset = await _dialogs.ConfirmAsync(
+            AppResources.CapabilityResetHomeTitle,
+            AppResources.CapabilityResetHomeMessage,
+            AppResources.CapabilityResetHomeConfirm,
+            AppResources.CapabilityResetHomeKeep);
+        if (shouldReset)
+        {
+            await ApplyDefaultHomeLayoutAsync(nextProfile);
+        }
+    }
+
+    private async Task ApplyDefaultHomeLayoutAsync(CapabilityProfile profile)
+    {
+        if (_widgetLayout is null)
+        {
+            return;
+        }
+
+        var defaults = HomeWidgetDefaultLayouts.CreateForProfile(profile);
+        await _widgetLayout.ReplaceAllAsync(defaults);
+
+        if (_sectionOrder is not null)
+        {
+            var classicOrder = new List<DashboardSection>();
+            foreach (var w in defaults)
+            {
+                var mapped = w.TypeKey switch
+                {
+                    HomeWidgetTypes.ContactsFavorites => (DashboardSection?)DashboardSection.Contacts,
+                    HomeWidgetTypes.PlacesMyPlaces => DashboardSection.Places,
+                    HomeWidgetTypes.ListsOpen => DashboardSection.Lists,
+                    HomeWidgetTypes.AppointmentsUpcoming => DashboardSection.Appointments,
+                    HomeWidgetTypes.GalleriesRotatingPhotos => DashboardSection.GalleryPhotos,
+                    HomeWidgetTypes.AppsQuickLaunch => DashboardSection.Apps,
+                    _ => null
+                };
+                if (mapped.HasValue && !classicOrder.Contains(mapped.Value))
+                {
+                    classicOrder.Add(mapped.Value);
+                }
+            }
+
+            _sectionOrder.Save(classicOrder);
+        }
+
+        if (_dashboardWidgets is not null)
+        {
+            _dashboardWidgets.Save(_dashboardWidgets.Current with
+            {
+                ShowAppointmentsWidget = defaults.Any(w => w.TypeKey == HomeWidgetTypes.AppointmentsUpcoming && w.IsVisible),
+                ShowListsSection = defaults.Any(w => w.TypeKey == HomeWidgetTypes.ListsOpen && w.IsVisible),
+                ShowPlacesSection = defaults.Any(w => w.TypeKey == HomeWidgetTypes.PlacesMyPlaces && w.IsVisible),
+                ShowGalleryWidget = defaults.Any(w => w.TypeKey == HomeWidgetTypes.GalleriesRotatingPhotos && w.IsVisible)
+            });
+        }
+    }
+
     private void MarkReonboardingDone() => _reonboarding?.MarkCompleted();
 
     private void SyncCapabilityAreas()

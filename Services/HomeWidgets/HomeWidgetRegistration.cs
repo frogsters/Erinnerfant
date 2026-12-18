@@ -19,6 +19,7 @@ public static class HomeWidgetRegistration
         services.AddSingleton<IHomeWidgetMigrationService, HomeWidgetMigrationService>();
         services.AddSingleton<IHomeWidgetCatalog, HomeWidgetCatalog>();
         services.AddSingleton<HomeWidgetsSectionViewModel>();
+        services.AddTransient<HomeWidgetEditorViewModel>();
 
         // Classic sections
         services.AddHomeWidget<ContactsFavoritesWidgetProvider>();

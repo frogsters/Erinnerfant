@@ -515,3 +515,13 @@ Martin approved the games spec with these decisions:
   game area, footer and background; `BottomSheetView` content) must put that content into a `Grid` or another normal
   container. Never use a `ContentPresenter` for this: it is made for control templates and does not pass the
   `BindingContext` on, so bound texts, `BindableLayout` chips, `IsVisible` conditions and commands stop working.
+
+### 13.11 Picture riddle in `GameScaffoldView` (issues #138, #142)
+
+- The picture riddle reuses `RecallQuizPage` inside `GameScaffoldView` (header title **„Bilderrätsel“** via
+  `GameScaffoldViewModel.GameTitle`, progress in the status pill, pause via Back).
+- `PictureChoice` prompts show a framed photo (`PromptPhotoCard`) above 2–4 text chips. `PictureMatch` prompts show
+  2–4 tappable photo cards in a two-column `UniformColumnGrid`.
+- Below the options sits the neutral secondary button **„Kenne ich nicht“**: tapping it excludes the photo from future
+  riddles (`PhotoViewRecord.IsExcludedFromRiddle`) without counting as an error. Caregivers can re-enable excluded
+  photos per photo card in `GalleryEditPage`.

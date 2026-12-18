@@ -87,9 +87,9 @@
                 </Border>
 
                 <!-- Picture riddle photo, text answer chips or 2-column photo options, plus optional "Kenne ich nicht". -->
-                <ScrollView Grid.Row="1"
-                            IsVisible="{Binding IsPlaying}">
-                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                <VerticalStackLayout Grid.Row="1"
+                                     Spacing="{DynamicResource SpacingS}"
+                                     IsVisible="{Binding IsPlaying}">
                         <Border x:Name="PromptPhotoCard"
                                 Style="{StaticResource CardBorder}"
                                 Padding="8"
@@ -133,7 +133,8 @@
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:RecallQuizOptionViewModel">
                                     <Border Style="{StaticResource CardBorder}"
-                                            Padding="6">
+                                            Padding="6"
+                                            SemanticProperties.Description="{Binding Text}">
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer Command="{Binding ChooseCommand}" />
                                         </Border.GestureRecognizers>
@@ -159,8 +160,7 @@
                                 Text="{x:Static strings:AppResources.PictureRiddleDontKnowButton}"
                                 IsVisible="{Binding CanTapDontKnow}"
                                 Command="{Binding DontKnowCommand}" />
-                    </VerticalStackLayout>
-                </ScrollView>
+                </VerticalStackLayout>
 
                 <VerticalStackLayout x:Name="FeedbackArea"
                                      Grid.Row="2"

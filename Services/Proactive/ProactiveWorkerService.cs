@@ -43,8 +43,25 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
         ProactiveWorkerOptions options,
         TimeProvider timeProvider,
         ILogger<ProactiveWorkerService> logger,
-        IKnowledgeCleanupService? knowledgeCleanup = null,
-        IKnowledgeBackfillService? knowledgeBackfill = null)
+        IKnowledgeCleanupService knowledgeCleanup,
+        IKnowledgeBackfillService knowledgeBackfill)
+        : this(producers, cards, deliveries, settings, options, timeProvider, logger)
+    {
+        _knowledgeCleanup = knowledgeCleanup;
+        _knowledgeBackfill = knowledgeBackfill;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ProactiveWorkerService"/> class without optional knowledge housekeeping.
+    /// </summary>
+    public ProactiveWorkerService(
+        IEnumerable<IProactiveCardProducer> producers,
+        ICardService cards,
+        IProactiveDeliveryRepository deliveries,
+        ISettingsService settings,
+        ProactiveWorkerOptions options,
+        TimeProvider timeProvider,
+        ILogger<ProactiveWorkerService> logger)
     {
         ArgumentNullException.ThrowIfNull(producers);
         _producers = producers.OrderBy(p => p.Priority).ToList();
@@ -54,8 +71,6 @@ public sealed class ProactiveWorkerService : IProactiveWorkerService
         _options = options;
         _timeProvider = timeProvider;
         _logger = logger;
-        _knowledgeCleanup = knowledgeCleanup;
-        _knowledgeBackfill = knowledgeBackfill;
     }
 
     /// <inheritdoc />

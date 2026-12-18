@@ -29,6 +29,9 @@ public partial class SetupViewModel : ViewModelBase
     /// <summary>Query parameter value opening only the capability assessment step from settings.</summary>
     public const string CapabilitiesOnlyMode = "capabilities";
 
+    /// <summary>Query parameter value opening the one-time re-run of setup after an update (issue #129).</summary>
+    public const string ReonboardingMode = "reonboarding";
+
     /// <summary>The total number of steps in the full setup assistant.</summary>
     public const int StepCount = 7;
 
@@ -63,6 +66,10 @@ public partial class SetupViewModel : ViewModelBase
     private readonly IEmergencySettingsStore? _emergencyStore;
     private readonly ISecurityService? _security;
     private readonly IEmailLauncher? _email;
+    private readonly ISetupReonboardingStore? _reonboarding;
+
+    private CapabilityProfile? _prefilledProfile;
+    private bool _hasLoaded;
 
     private bool _isLoading;
     private bool _isBirthDateChosen;
@@ -94,6 +101,7 @@ public partial class SetupViewModel : ViewModelBase
     private bool emergencyAutoCall;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(KeepsExistingAdminPin), nameof(ShowsAdminPinEntry), nameof(CanSkipStep))]
     private bool hasExistingAdminPin;
 
     [ObservableProperty]
@@ -120,6 +128,8 @@ public partial class SetupViewModel : ViewModelBase
         nameof(IsPermissionsStep),
         nameof(CanGoBack),
         nameof(CanSkipStep),
+        nameof(KeepsExistingAdminPin),
+        nameof(ShowsAdminPinEntry),
         nameof(ShowsDefaultNextButton),
         nameof(NextButtonText))]
     private int currentStep = WelcomeStep;
@@ -131,6 +141,10 @@ public partial class SetupViewModel : ViewModelBase
         nameof(ShowsDefaultNextButton),
         nameof(CapabilitiesAcceptButtonText))]
     private bool isCapabilityOnlyMode;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(KeepsExistingAdminPin), nameof(ShowsAdminPinEntry), nameof(CanSkipStep))]
+    private bool isReonboardingMode;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SetupViewModel"/> class.
@@ -146,7 +160,8 @@ public partial class SetupViewModel : ViewModelBase
         ICapabilityProfileStore? capabilityStore = null,
         IEmergencySettingsStore? emergencyStore = null,
         ISecurityService? security = null,
-        IEmailLauncher? email = null)
+        IEmailLauncher? email = null,
+        ISetupReonboardingStore? reonboarding = null)
         : base(logger)
     {
         _people = people;
@@ -159,6 +174,7 @@ public partial class SetupViewModel : ViewModelBase
         _emergencyStore = emergencyStore;
         _security = security;
         _email = email;
+        _reonboarding = reonboarding;
 
         BirthDate = PlayerAge.SuggestedBirthDate(null, Today).ToDateTime(TimeOnly.MinValue);
         _isBirthDateChosen = false;
@@ -330,7 +346,13 @@ public partial class SetupViewModel : ViewModelBase
     public bool CanGoBack => !IsCapabilityOnlyMode && CurrentStep > WelcomeStep;
 
     /// <summary>Gets a value indicating whether the current step offers a Skip button.</summary>
-    public bool CanSkipStep => !IsCapabilityOnlyMode && CurrentStep is EmergencyStep or AdminPinStep;
+    public bool CanSkipStep => !IsCapabilityOnlyMode && (CurrentStep == EmergencyStep || (CurrentStep == AdminPinStep && !KeepsExistingAdminPin));
+
+    /// <summary>Gets a value indicating whether the re-run after an update shows an existing caregiver PIN as already set up.</summary>
+    public bool KeepsExistingAdminPin => IsReonboardingMode && HasExistingAdminPin;
+
+    /// <summary>Gets a value indicating whether the caregiver PIN entry fields are shown.</summary>
+    public bool ShowsAdminPinEntry => !KeepsExistingAdminPin;
 
     /// <summary>Gets a value indicating whether the shared footer Next button is shown (Step 3 has its own Fit/Customize buttons).</summary>
     public bool ShowsDefaultNextButton => !IsCapabilitiesStep;
@@ -377,6 +399,17 @@ public partial class SetupViewModel : ViewModelBase
     };
 
     private DateOnly Today => DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime);
+
+    /// <summary>Opens the view model for the one-time re-run of setup after an update, prefilled with the current settings.</summary>
+    public void OpenReonboarding()
+    {
+        IsReonboardingMode = true;
+        if (_hasLoaded)
+        {
+            // The query can arrive after the page has already loaded once.
+            LoadCommand.Execute(null);
+        }
+    }
 
     /// <summary>Opens the view model in standalone capability reassessment mode (from Einstellungen → Einrichtung &amp; Test).</summary>
     public void OpenCapabilitiesOnly()
@@ -425,10 +458,24 @@ public partial class SetupViewModel : ViewModelBase
             {
                 HasExistingAdminPin = await _security.HasPinAsync(PinKind.Admin);
             }
+
+            if (IsReonboardingMode && _capabilityStore is { HasSavedProfile: false })
+            {
+                // No assessment was saved before: estimate it from the current settings so the preview matches them.
+                _profile = _capabilityMapper.DeriveFrom(_settings.Current);
+                SyncCapabilityAreas();
+                UpdateProfile(_profile);
+            }
+
+            if (IsReonboardingMode)
+            {
+                _prefilledProfile = _profile;
+            }
         }
         finally
         {
             _isLoading = false;
+            _hasLoaded = true;
         }
     });
 
@@ -468,6 +515,11 @@ public partial class SetupViewModel : ViewModelBase
     [RelayCommand]
     private Task CustomizeSettingsAsync() => RunSafeAsync(async () =>
     {
+        if (IsReonboardingMode)
+        {
+            MarkReonboardingDone();
+        }
+
         _capabilityStore?.Save(_profile);
         _settings.Save(_capabilityMapper.Apply(_settings.Current, _profile));
         await _navigation.PushAsync(Routes.AppearanceSettings);
@@ -651,9 +703,17 @@ public partial class SetupViewModel : ViewModelBase
         person.BirthYear = null;
         await _people.SavePersonAsync(person);
 
-        _capabilityStore?.Save(_profile);
-        var mapped = _capabilityMapper.Apply(_settings.Current, _profile);
-        _settings.Save(SetupPresets.ApplyHomeScreenMode(mapped, _homeScreenMode));
+        if (IsReonboardingMode && _prefilledProfile == _profile)
+        {
+            // Re-run after an update without changing the assessment: keep every display setting exactly as it was.
+            _settings.Save(SetupPresets.ApplyHomeScreenMode(_settings.Current, _homeScreenMode));
+        }
+        else
+        {
+            _capabilityStore?.Save(_profile);
+            var mapped = _capabilityMapper.Apply(_settings.Current, _profile);
+            _settings.Save(SetupPresets.ApplyHomeScreenMode(mapped, _homeScreenMode));
+        }
 
         if (_emergencyStore is not null && (!string.IsNullOrWhiteSpace(EmergencyContactName) || !string.IsNullOrWhiteSpace(EmergencyPhoneNumber)))
         {
@@ -669,6 +729,8 @@ public partial class SetupViewModel : ViewModelBase
             await _security.SetPinAsync(PinKind.Admin, AdminPin.Trim());
         }
 
+        MarkReonboardingDone();
+
         Logger.LogInformation(
             "Setup assistant finished with profile {Profile} and home screen mode {HomeScreenMode}",
             _profile,
@@ -682,6 +744,27 @@ public partial class SetupViewModel : ViewModelBase
 
         await _navigation.GoToAsync(Routes.Main);
         StartHomeScreenMode();
+    }
+
+    /// <summary>Closes the one-time re-run after an update and keeps all previous settings unchanged.</summary>
+    [RelayCommand]
+    private Task KeepPreviousSettingsAsync() => RunSafeAsync(async () =>
+    {
+        MarkReonboardingDone();
+        Logger.LogInformation("Re-run of the setup assistant closed; previous settings kept");
+        await _navigation.GoToAsync(Routes.Main);
+    });
+
+    /// <summary>Sets the re-onboarding marker so the assistant is not offered again after this version.</summary>
+    private void MarkReonboardingDone() => _reonboarding?.MarkCompleted();
+
+    private void SyncCapabilityAreas()
+    {
+        var levels = new[] { _profile.Vision, _profile.Hearing, _profile.Dexterity, _profile.Memory, _profile.PhoneExperience };
+        for (var i = 0; i < CapabilityAreas.Count && i < levels.Length; i++)
+        {
+            CapabilityAreas[i].Select(levels[i]);
+        }
     }
 
     private void StartHomeScreenMode()

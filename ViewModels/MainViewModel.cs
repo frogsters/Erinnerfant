@@ -253,16 +253,21 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private Task LoadAsync() => RunSafeAsync(async () =>
     {
-        if (await _setupRequirement.ShouldOfferSetupAsync())
+        var setupOffer = await _setupRequirement.GetOfferAsync();
+        if (setupOffer != SetupOffer.None)
         {
             // Setup belongs to the admin tier: the caregiver unlocks it, or creates the admin PIN first.
+            // The one-time re-run after an update opens the assistant prefilled, with "keep previous settings".
+            var setupRoute = setupOffer == SetupOffer.Reonboarding
+                ? $"{Routes.SettingsSetup}?{SetupViewModel.ModeQueryKey}={SetupViewModel.ReonboardingMode}"
+                : Routes.SettingsSetup;
             if (_adminSession.IsAdminUnlocked)
             {
-                await _navigation.GoToAsync(Routes.SettingsSetup);
+                await _navigation.GoToAsync(setupRoute);
             }
             else
             {
-                await _navigation.PushAsync(Routes.PinEntry, PinEntryViewModel.CreateParameters(PinEntryMode.UnlockAdmin, Routes.SettingsSetup));
+                await _navigation.PushAsync(Routes.PinEntry, PinEntryViewModel.CreateParameters(PinEntryMode.UnlockAdmin, setupRoute));
             }
 
             return;

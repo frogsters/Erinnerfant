@@ -92,6 +92,36 @@ public sealed class CapabilityProfileMapper : ICapabilityProfileMapper
     }
 
     /// <inheritdoc />
+    public CapabilityProfile DeriveFrom(AppSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+
+        var large = Rank(settings.TextScale) >= Rank(TextScale.Large);
+        var extraLarge = Rank(settings.TextScale) >= Rank(TextScale.ExtraLarge);
+        var vision = settings.Contrast == ContrastMode.High && extraLarge
+            ? CapabilityLevel.StrongSupport
+            : large ? CapabilityLevel.SomeSupport : CapabilityLevel.Independent;
+
+        var hearing = settings.MuteCardTones || settings.AppOpenGreeting == AppOpenGreeting.Off
+            ? CapabilityLevel.StrongSupport
+            : settings.AutoReadGameInstructions ? CapabilityLevel.SomeSupport : CapabilityLevel.Independent;
+
+        var dexterity = extraLarge && settings.InteractionMode == InteractionMode.ButtonOnly
+            ? CapabilityLevel.StrongSupport
+            : large || settings.InteractionMode == InteractionMode.ButtonOnly ? CapabilityLevel.SomeSupport : CapabilityLevel.Independent;
+
+        var memory = settings.SimpleView
+            ? (settings.CheckInsPerDay >= 5 ? CapabilityLevel.StrongSupport : CapabilityLevel.SomeSupport)
+            : settings.CheckInsPerDay >= 4 ? CapabilityLevel.SomeSupport : CapabilityLevel.Independent;
+
+        var phone = settings.PlaceAddPermission == PlaceAddPermission.Blocked
+            ? CapabilityLevel.StrongSupport
+            : settings.HelpButtonStyle == HelpButtonStyle.Prominent ? CapabilityLevel.SomeSupport : CapabilityLevel.Independent;
+
+        return new CapabilityProfile(vision, hearing, dexterity, memory, phone);
+    }
+
+    /// <inheritdoc />
     public HomeScreenMode SuggestHomeScreenMode(CapabilityProfile profile)
     {
         ArgumentNullException.ThrowIfNull(profile);

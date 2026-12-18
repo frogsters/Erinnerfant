@@ -5972,4 +5972,13 @@
   <data name="SetupStartAppButton" xml:space="preserve">
     <value>Los geht’s</value>
   </data>
+  <data name="SetupReonboardingNote" xml:space="preserve">
+    <value>Erinnerfant ist neu eingerichtet worden. Schau dir die neue Einrichtung in Ruhe an – alles ist schon mit deinen bisherigen Einstellungen ausgefüllt. Du kannst auch alles so lassen, wie es ist.</value>
+  </data>
+  <data name="SetupKeepPreviousButton" xml:space="preserve">
+    <value>Bisherige Einstellungen behalten</value>
+  </data>
+  <data name="SetupPinAlreadySetKeep" xml:space="preserve">
+    <value>PIN ist eingerichtet. Du musst nichts eingeben: Mit „Weiter“ behältst du deinen bisherigen Betreuer-PIN.</value>
+  </data>
 </root>

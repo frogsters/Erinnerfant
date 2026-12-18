@@ -343,6 +343,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IDrawingRoundRepository, DrawingRoundRepository>();
         builder.Services.AddSingleton<IPlayerService, PlayerService>();
         builder.Services.AddSingleton<IPlayerAgeProvider, PlayerAgeProvider>();
+        builder.Services.AddSingleton<ISetupReonboardingStore, PreferencesSetupReonboardingStore>();
         builder.Services.AddSingleton<ISetupRequirementService, SetupRequirementService>();
         builder.Services.AddSingleton<IScoringEngine, ScoringEngine>();
         builder.Services.AddSingleton<IUnknownMatchAiFallback, NoOpUnknownMatchAiFallback>();

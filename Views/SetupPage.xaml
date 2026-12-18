@@ -82,6 +82,12 @@
                         <Label Text="{x:Static strings:AppResources.SetupWelcomeFamilyNote}" />
                         <Label Style="{StaticResource SecondaryLabel}"
                                Text="{x:Static strings:AppResources.SetupWelcomeCaregiverHint}" />
+                        <Label Text="{x:Static strings:AppResources.SetupReonboardingNote}"
+                               IsVisible="{Binding IsReonboardingMode}" />
+                        <Button Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.SetupKeepPreviousButton}"
+                                Command="{Binding KeepPreviousSettingsCommand}"
+                                IsVisible="{Binding IsReonboardingMode}" />
                         <Button Style="{StaticResource SecondaryButton}"
                                 Text="{x:Static strings:AppResources.SetupWelcomeFeedbackButton}"
                                 Command="{Binding SendFeedbackCommand}">
@@ -434,14 +440,21 @@
 
                 <Border Style="{StaticResource CardBorder}"
                         IsVisible="{Binding HasExistingAdminPin}">
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           Text="{x:Static strings:AppResources.SetupPinAlreadySet}" />
+                    <VerticalStackLayout>
+                        <Label Style="{StaticResource SecondaryLabel}"
+                               Text="{x:Static strings:AppResources.SetupPinAlreadySet}"
+                               IsVisible="{Binding ShowsAdminPinEntry}" />
+                        <Label Text="{x:Static strings:AppResources.SetupPinAlreadySetKeep}"
+                               IsVisible="{Binding KeepsExistingAdminPin}" />
+                    </VerticalStackLayout>
                 </Border>
 
                 <Label Style="{StaticResource ErrorLabel}"
                        Text="{Binding PinErrorMessage}"
                        IsVisible="{Binding HasPinError}" />
 
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}"
+                                     IsVisible="{Binding ShowsAdminPinEntry}">
                 <Label Text="{x:Static strings:AppResources.SetupPinLabel}" />
                 <Border Style="{StaticResource InputBorder}">
                     <Entry Text="{Binding AdminPin}"
@@ -459,6 +472,7 @@
                            IsPassword="True"
                            Placeholder="{x:Static strings:AppResources.SetupPinConfirmPlaceholder}" />
                 </Border>
+                </VerticalStackLayout>
             </VerticalStackLayout>
 
             <!-- STEP 7: Berechtigungen & Start -->

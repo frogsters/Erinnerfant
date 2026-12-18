@@ -17795,5 +17795,32 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant ist neu eingerichtet worden..
+        /// </summary>
+        public static string SetupReonboardingNote {
+            get {
+                return ResourceManager.GetString("SetupReonboardingNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bisherige Einstellungen behalten.
+        /// </summary>
+        public static string SetupKeepPreviousButton {
+            get {
+                return ResourceManager.GetString("SetupKeepPreviousButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PIN ist eingerichtet..
+        /// </summary>
+        public static string SetupPinAlreadySetKeep {
+            get {
+                return ResourceManager.GetString("SetupPinAlreadySetKeep", resourceCulture);
+            }
+        }
+        
     }
 }

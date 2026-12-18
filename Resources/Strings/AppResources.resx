@@ -108,13 +108,13 @@
     <value>Speichern</value>
   </data>
   <data name="LogEventEmptyInput" xml:space="preserve">
-    <value>Bitte etwas eingeben oder sprechen.</value>
+    <value>Bitte gib etwas ein oder sprich.</value>
   </data>
   <data name="LogEventSaved" xml:space="preserve">
     <value>Gespeichert!</value>
   </data>
   <data name="VoiceListening" xml:space="preserve">
-    <value>Bitte sprechen...</value>
+    <value>Ich höre zu – sprich einfach.</value>
   </data>
   <data name="AppointmentsTitle" xml:space="preserve">
     <value>Termine</value>
@@ -135,7 +135,7 @@
     <value>Dein Name</value>
   </data>
   <data name="SetupNameRequired" xml:space="preserve">
-    <value>Bitte deinen Namen eingeben.</value>
+    <value>Bitte gib deinen Namen ein.</value>
   </data>
   <data name="SetupContinueButton" xml:space="preserve">
     <value>Weiter</value>
@@ -342,7 +342,7 @@
     <value>{0} hinzufügen</value>
   </data>
   <data name="ListDetailTextRequired" xml:space="preserve">
-    <value>Bitte zuerst etwas eintippen oder sprechen.</value>
+    <value>Bitte tippe oder sprich zuerst etwas ein.</value>
   </data>
   <data name="ListDetailVoiceRecognized" xml:space="preserve">
     <value>Stimmt das so? Dann tippe auf „Hinzufügen“.</value>
@@ -423,7 +423,7 @@
     <value>Betreuer-Zugang</value>
   </data>
   <data name="PinUnlockAdminPrompt" xml:space="preserve">
-    <value>Bitte den Betreuer-PIN eingeben.</value>
+    <value>Bitte gib den Betreuer-PIN ein.</value>
   </data>
   <data name="PinCreateAdminTitle" xml:space="preserve">
     <value>Betreuer-PIN festlegen</value>
@@ -435,25 +435,25 @@
     <value>Betreuer-PIN ändern</value>
   </data>
   <data name="PinChangeAdminPrompt" xml:space="preserve">
-    <value>Bitte den neuen 4-stelligen Betreuer-PIN eingeben.</value>
+    <value>Bitte gib den neuen 4-stelligen Betreuer-PIN ein.</value>
   </data>
   <data name="PinConfirmAdminPrompt" xml:space="preserve">
-    <value>Bitte den Betreuer-PIN zur Bestätigung noch einmal eingeben.</value>
+    <value>Bitte gib den Betreuer-PIN zur Bestätigung noch einmal ein.</value>
   </data>
   <data name="PinSetUserTitle" xml:space="preserve">
     <value>Nutzer-PIN festlegen</value>
   </data>
   <data name="PinSetUserPrompt" xml:space="preserve">
-    <value>Bitte einen 4-stelligen Nutzer-PIN wählen. Damit wird die App beim Öffnen entsperrt.</value>
+    <value>Wähle einen 4-stelligen Nutzer-PIN. Damit entsperrst du die App beim Öffnen.</value>
   </data>
   <data name="PinConfirmUserPrompt" xml:space="preserve">
-    <value>Bitte den Nutzer-PIN zur Bestätigung noch einmal eingeben.</value>
+    <value>Bitte gib den Nutzer-PIN zur Bestätigung noch einmal ein.</value>
   </data>
   <data name="PinUnlockUserTitle" xml:space="preserve">
     <value>Erinnerfant entsperren</value>
   </data>
   <data name="PinUnlockUserPrompt" xml:space="preserve">
-    <value>Bitte deinen PIN eingeben.</value>
+    <value>Bitte gib deinen PIN ein.</value>
   </data>
   <data name="PinErrorWrong" xml:space="preserve">
     <value>Der PIN stimmt nicht. Noch {0} Versuche, danach ist die Eingabe {1} Sekunden gesperrt.</value>
@@ -465,10 +465,10 @@
     <value>Zu viele falsche Versuche. Die Eingabe ist noch {0} Sekunden gesperrt.</value>
   </data>
   <data name="PinErrorMismatch" xml:space="preserve">
-    <value>Die beiden Eingaben waren verschieden. Bitte noch einmal von vorne.</value>
+    <value>Die beiden Eingaben waren verschieden. Bitte fang noch einmal von vorne an.</value>
   </data>
   <data name="PinErrorSameAsOther" xml:space="preserve">
-    <value>Dieser PIN ist schon für die andere Ebene vergeben. Bitte einen anderen PIN wählen.</value>
+    <value>Dieser PIN ist schon für die andere Ebene vergeben. Bitte wähle einen anderen PIN.</value>
   </data>
   <data name="PinErrorNotConfigured" xml:space="preserve">
     <value>Es ist noch kein PIN festgelegt.</value>
@@ -486,7 +486,7 @@
     <value>Mit Fingerabdruck oder Gesicht</value>
   </data>
   <data name="PinBiometricFallbackHint" xml:space="preserve">
-    <value>Nicht erkannt. Bitte den PIN eingeben.</value>
+    <value>Nicht erkannt. Bitte gib deinen PIN ein.</value>
   </data>
   <data name="NavCaregiverAccess" xml:space="preserve">
     <value>Betreuer-Zugang</value>
@@ -510,7 +510,7 @@
     <value>Sicherheit &amp; PIN</value>
   </data>
   <data name="SecurityIntro" xml:space="preserve">
-    <value>Hier legen Betreuer die PINs fest und verwalten Personen und Rollen. In der Nutzer-Ebene ist dieser Bereich nicht sichtbar.</value>
+    <value>Hier legen Betreuer die PINs fest und verwalten Personen und Rollen. Ohne Betreuer-Zugang ist dieser Bereich nicht sichtbar.</value>
   </data>
   <data name="SecurityAdminPinTitle" xml:space="preserve">
     <value>Betreuer-PIN</value>
@@ -564,7 +564,7 @@
     <value>Auf diesem Gerät ist kein Fingerabdruck und kein Gesicht eingerichtet.</value>
   </data>
   <data name="SecurityBiometricNotConfirmed" xml:space="preserve">
-    <value>Fingerabdruck oder Gesicht wurde nicht bestätigt. Bitte noch einmal versuchen.</value>
+    <value>Fingerabdruck oder Gesicht wurde nicht bestätigt. Bitte versuche es noch einmal.</value>
   </data>
   <data name="SecurityBiometricEnableButton" xml:space="preserve">
     <value>Einschalten</value>
@@ -606,7 +606,7 @@
     <value>Rolle</value>
   </data>
   <data name="PersonNameRequired" xml:space="preserve">
-    <value>Bitte einen Namen eingeben.</value>
+    <value>Bitte gib einen Namen ein.</value>
   </data>
   <data name="PersonSaveButton" xml:space="preserve">
     <value>Speichern</value>
@@ -711,7 +711,7 @@
     <value>Keine Internetverbindung. Die KI-Helfer brauchen Internet.</value>
   </data>
   <data name="AiStatusUnavailable" xml:space="preserve">
-    <value>Der Erinnerfant-Server ist gerade nicht erreichbar. Bitte später noch einmal versuchen.</value>
+    <value>Der Erinnerfant-Server ist gerade nicht erreichbar. Bitte versuche es später noch einmal.</value>
   </data>
   <data name="AiStatusNotYetAvailable" xml:space="preserve">
     <value>Die KI-Helfer sind vorbereitet, aber noch nicht verfügbar.</value>
@@ -861,10 +861,10 @@
     <value>Gespeichert.</value>
   </data>
   <data name="CallNoteTextRequired" xml:space="preserve">
-    <value>Bitte zuerst etwas eintippen oder sprechen.</value>
+    <value>Bitte tippe oder sprich zuerst etwas ein.</value>
   </data>
   <data name="CallNoteContactRequired" xml:space="preserve">
-    <value>Bitte auswählen oder eintippen, mit wem du telefoniert hast.</value>
+    <value>Bitte wähle aus oder tippe ein, mit wem du telefoniert hast.</value>
   </data>
   <data name="CallNoteNotFound" xml:space="preserve">
     <value>Dieses Telefonat gibt es nicht mehr.</value>
@@ -888,13 +888,13 @@
     <value>Ortung ist eingeschaltet</value>
   </data>
   <data name="PlaceTrackingNotificationText" xml:space="preserve">
-    <value>Erinnerfant merkt sich, an welchen Orten Sie waren.</value>
+    <value>Erinnerfant merkt sich, an welchen Orten du warst.</value>
   </data>
   <data name="PlacesTitle" xml:space="preserve">
     <value>Orte</value>
   </data>
   <data name="PlacesIntro" xml:space="preserve">
-    <value>Erinnerfant erkennt Orte, an denen Ihr Angehöriger häufig ist. Alle Daten bleiben auf diesem Gerät.</value>
+    <value>Erinnerfant erkennt Orte, an denen du häufig bist. Alle Daten bleiben auf diesem Gerät.</value>
   </data>
   <data name="PlacesTrackingTitle" xml:space="preserve">
     <value>Ortung</value>
@@ -915,7 +915,7 @@
     <value>Standort immer erlauben</value>
   </data>
   <data name="PlacesBackgroundRationaleMessage" xml:space="preserve">
-    <value>Damit Erinnerfant Orte auch erkennt, wenn die App geschlossen ist, braucht sie den Standort „Immer“. Android öffnet dazu gleich die Einstellungen: Bitte dort „Immer zulassen“ wählen.</value>
+    <value>Damit Erinnerfant Orte auch erkennt, wenn die App geschlossen ist, braucht sie den Standort „Immer“. Android öffnet dazu gleich die Einstellungen: Bitte wähle dort „Immer zulassen“.</value>
   </data>
   <data name="PlacesBackgroundRationaleAccept" xml:space="preserve">
     <value>Weiter</value>
@@ -1050,7 +1050,7 @@
     <value>Position: {0:F5}, {1:F5}</value>
   </data>
   <data name="PlacePositionMissing" xml:space="preserve">
-    <value>Noch keine Position. Bitte die Adresse suchen oder den aktuellen Standort verwenden.</value>
+    <value>Noch keine Position. Bitte suche die Adresse oder verwende den aktuellen Standort.</value>
   </data>
   <data name="PlaceAddressNotFound" xml:space="preserve">
     <value>Adresse nicht gefunden. Die Suche braucht eine Internetverbindung.</value>
@@ -1059,7 +1059,7 @@
     <value>Der aktuelle Standort ist nicht verfügbar.</value>
   </data>
   <data name="PlaceNameRequired" xml:space="preserve">
-    <value>Bitte einen Namen eingeben.</value>
+    <value>Bitte gib einen Namen ein.</value>
   </data>
   <data name="PlaceRadiusTitle" xml:space="preserve">
     <value>Umkreis</value>
@@ -1713,7 +1713,7 @@
     <value>{0} Minuten und {1} Sekunden</value>
   </data>
   <data name="QuizInvitationTitle" xml:space="preserve">
-    <value>Zeit für eine kleine Spielrunde</value>
+    <value>Zeit für eine Spielrunde</value>
   </data>
   <data name="QuizInvitationProgressFormat" xml:space="preserve">
     <value>{0} von {1} erledigt – tippe, um zu spielen.</value>
@@ -2097,16 +2097,16 @@
     <value>Sauer</value>
   </data>
   <data name="TamagotchiStatusOverjoyed" xml:space="preserve">
-    <value>Der Erinnerfant ist überglücklich und strahlt vor Freude.</value>
+    <value>Eli ist überglücklich und strahlt vor Freude.</value>
   </data>
   <data name="TamagotchiStatusHappy" xml:space="preserve">
-    <value>Der Erinnerfant ist satt und tänzelt vor Freude.</value>
+    <value>Eli ist satt und tänzelt vor Freude.</value>
   </data>
   <data name="TamagotchiStatusSad" xml:space="preserve">
-    <value>Der Erinnerfant ist ein bisschen hungrig und müde.</value>
+    <value>Eli ist ein bisschen hungrig und müde.</value>
   </data>
   <data name="TamagotchiStatusAngry" xml:space="preserve">
-    <value>Der Erinnerfant grummelt - er hat schon länger nichts zu futtern bekommen.</value>
+    <value>Eli grummelt - er hat schon länger nichts zu futtern bekommen.</value>
   </data>
   <data name="TamagotchiEncouragementOverjoyed" xml:space="preserve">
     <value>Wunderbar! So viel gemeinsames Erleben macht ihn überglücklich.</value>
@@ -2124,10 +2124,10 @@
     <value>Futter-Übersicht</value>
   </data>
   <data name="TamagotchiFeedIntroFormat" xml:space="preserve">
-    <value>Das hat den Erinnerfant in den letzten {0} Stunden gefüttert:</value>
+    <value>Das hat Eli in den letzten {0} Stunden gefüttert:</value>
   </data>
   <data name="TamagotchiFeedHint" xml:space="preserve">
-    <value>Es zählt, was Sie erleben – Spielergebnisse zählen nie, nur die Zeit, die Sie spielen.</value>
+    <value>Es zählt, was du erlebst – Spielergebnisse zählen nie, nur die Zeit, die du spielst.</value>
   </data>
   <data name="TamagotchiCategoryCalls" xml:space="preserve">
     <value>Anrufe</value>
@@ -2163,7 +2163,7 @@
     <value>{0}: {1}</value>
   </data>
   <data name="TamagotchiMascotAccessibleFormat" xml:space="preserve">
-    <value>Erinnerfant, Stimmung {0}. {1}</value>
+    <value>Eli, Stimmung {0}. {1}</value>
   </data>
   <data name="TamagotchiMascotHint" xml:space="preserve">
     <value>Tippen zeigt die Futter-Übersicht.</value>
@@ -2175,7 +2175,7 @@
     <value>Futter-Übersicht schließen</value>
   </data>
   <data name="SettingsTamagotchiTitle" xml:space="preserve">
-    <value>Erinnerfant im Kopfbereich</value>
+    <value>Eli im Kopfbereich</value>
   </data>
   <data name="SettingsTamagotchiHint" xml:space="preserve">
     <value>Der Elefant auf der Startseite freut sich über Anrufe, Wege, Tagebuch-Einträge und Spielzeit der letzten 48 Stunden. Spielergebnisse zählen nie. Er erscheint nur in der normalen Ansicht, nicht bei einfacher Darstellung oder hohem Kontrast.</value>
@@ -2190,7 +2190,7 @@
     <value>Stimmung „Sauer“</value>
   </data>
   <data name="SettingsTamagotchiGrumpyHint" xml:space="preserve">
-    <value>Wirkt „Sauer“ zu streng, wird der Erinnerfant bei wenig Aktivität höchstens traurig.</value>
+    <value>Wirkt „Sauer“ zu streng, wird Eli bei wenig Aktivität höchstens traurig.</value>
   </data>
   <data name="TamagotchiGrumpyAllowed" xml:space="preserve">
     <value>Erlaubt</value>
@@ -2415,7 +2415,7 @@
     <value>Es wurde kein Foto hinzugefügt.</value>
   </data>
   <data name="SharedPhotosCaregiverNeeded" xml:space="preserve">
-    <value>Fotos hinzufügen kann nur der Betreuer. Bitte den Betreuer-PIN eingeben.</value>
+    <value>Fotos hinzufügen kann nur die Betreuungsperson. Bitte gib den Betreuer-PIN ein.</value>
   </data>
   <data name="PhotoSettingsTitle" xml:space="preserve">
     <value>Fotos</value>
@@ -2931,7 +2931,7 @@
     <value>Keine App ist als Favorit auf der Startseite – alle freigegebenen Apps bleiben unter „Alle Apps“ erreichbar.</value>
   </data>
   <data name="QuickLaunchSettingsNotInstalled" xml:space="preserve">
-    <value>Nicht mehr installiert – bitte entfernen</value>
+    <value>Nicht mehr installiert – bitte entferne die App</value>
   </data>
   <data name="QuickLaunchSettingsLoading" xml:space="preserve">
     <value>Apps werden geladen…</value>
@@ -3012,22 +3012,22 @@
     <value>Auf deiner Liste „{0}“ wartet noch etwas. Magst du kurz nachsehen?</value>
   </data>
   <data name="EngagementPlayGame" xml:space="preserve">
-    <value>Lust auf ein kleines Gedächtnisspiel?</value>
+    <value>Lust auf ein Gedächtnisspiel?</value>
   </data>
   <data name="EngagementCallSomeone" xml:space="preserve">
     <value>Wie wäre es mit einem kurzen Anruf bei einem lieben Menschen?</value>
   </data>
   <data name="EngagementWalk" xml:space="preserve">
-    <value>Wie wäre es mit einem kleinen Spaziergang an der frischen Luft?</value>
+    <value>Wie wäre es mit einem Spaziergang an der frischen Luft?</value>
   </data>
   <data name="CheckInMorningTitle" xml:space="preserve">
-    <value>Kleiner Gruß am Vormittag</value>
+    <value>Gruß am Vormittag</value>
   </data>
   <data name="CheckInAfternoonTitle" xml:space="preserve">
-    <value>Kleiner Gruß am Nachmittag</value>
+    <value>Gruß am Nachmittag</value>
   </data>
   <data name="CheckInEveningTitle" xml:space="preserve">
-    <value>Kleiner Gruß am Abend</value>
+    <value>Gruß am Abend</value>
   </data>
   <data name="AppOpenGreetingSpokenFormat" xml:space="preserve">
     <value>Schön, dass du da bist. {0}</value>
@@ -3051,7 +3051,7 @@
     <value>Der Wüstenfuchs</value>
   </data>
   <data name="VisitorElephant" xml:space="preserve">
-    <value>Der Elefant</value>
+    <value>Eli</value>
   </data>
   <data name="EngagementSettingsTitle" xml:space="preserve">
     <value>Sanfte Impulse</value>
@@ -3066,10 +3066,10 @@
     <value>Du hast schon seit {0} Tagen nichts ins Tagebuch eingetragen. Magst du heute ein paar Zeilen festhalten?</value>
   </data>
   <data name="CheckInNoonTitle" xml:space="preserve">
-    <value>Kleiner Gruß am Mittag</value>
+    <value>Gruß am Mittag</value>
   </data>
   <data name="CheckInLateEveningTitle" xml:space="preserve">
-    <value>Kleiner Gruß zum Tagesausklang</value>
+    <value>Gruß zum Tagesausklang</value>
   </data>
   <data name="CheckInsPerDayTitle" xml:space="preserve">
     <value>Anzahl der Check-ins pro Tag</value>
@@ -3699,10 +3699,10 @@
     <value>Erinnerungs-Quiz</value>
   </data>
   <data name="RecallQuizDiaryBriefing" xml:space="preserve">
-    <value>Fünf kleine Fragen zu gestern und zur letzten Woche. Lass dir Zeit – tippe einfach auf die passende Antwort.</value>
+    <value>Fünf Fragen zu gestern und zur letzten Woche. Lass dir Zeit – tippe einfach auf die passende Antwort.</value>
   </data>
   <data name="RecallQuizCatalogBriefing" xml:space="preserve">
-    <value>Fünf kleine Fragen zum Mitraten. Lass dir Zeit – tippe einfach auf die passende Antwort.</value>
+    <value>Fünf Fragen zum Mitraten. Lass dir Zeit – tippe einfach auf die passende Antwort.</value>
   </data>
   <data name="RecallQuizFeedbackCorrect" xml:space="preserve">
     <value>Richtig – sehr schön!</value>
@@ -3759,7 +3759,7 @@
     <value>Letzte Woche</value>
   </data>
   <data name="MorningRoutineEmpty" xml:space="preserve">
-    <value>Im Tagebuch steht für die letzten Tage noch nichts. Das macht gar nichts – das kleine Quiz hält trotzdem ein paar schöne Fragen bereit.</value>
+    <value>Im Tagebuch steht für die letzten Tage noch nichts. Das macht gar nichts – das Quiz hält trotzdem ein paar schöne Fragen bereit.</value>
   </data>
   <data name="MorningRoutineCompletedHint" xml:space="preserve">
     <value>Heute schon erledigt – du kannst trotzdem gerne nochmal üben.</value>
@@ -3777,7 +3777,7 @@
     <value>Guten Morgen!</value>
   </data>
   <data name="MorningRoutineCardText" xml:space="preserve">
-    <value>Magst du kurz zurückschauen? Gestern und die letzte Woche – danach ein kleines Quiz.</value>
+    <value>Magst du kurz zurückschauen? Gestern und die letzte Woche – danach ein Quiz.</value>
   </data>
   <data name="MorningRoutineOpenButton" xml:space="preserve">
     <value>Morgenrückblick mit Quiz</value>
@@ -3879,19 +3879,19 @@
     <value>Test-SMS ohne Standort an {0} gesendet (GPS nicht verfügbar).</value>
   </data>
   <data name="EmergencyTestSmsUnconfirmed" xml:space="preserve">
-    <value>Android hat den Versand noch nicht bestätigt – bitte am Handy des Notfallkontakts nachsehen.</value>
+    <value>Android hat den Versand noch nicht bestätigt – bitte sieh am Handy des Notfallkontakts nach.</value>
   </data>
   <data name="EmergencyTestSmsPermissionMissing" xml:space="preserve">
-    <value>SMS-Berechtigung fehlt – bitte zuerst „SMS-Berechtigung freigeben“ tippen.</value>
+    <value>Die SMS-Berechtigung fehlt – bitte tippe zuerst auf „SMS-Berechtigung freigeben“.</value>
   </data>
   <data name="EmergencyTestSmsNoService" xml:space="preserve">
     <value>Versand fehlgeschlagen: kein Mobilfunknetz oder Flugmodus aktiv.</value>
   </data>
   <data name="EmergencyTestSmsFailed" xml:space="preserve">
-    <value>Versand fehlgeschlagen. Bitte SIM-Karte und Mobilfunkvertrag prüfen.</value>
+    <value>Der Versand hat nicht geklappt. Bitte prüfe SIM-Karte und Mobilfunkvertrag.</value>
   </data>
   <data name="EmergencyTestSmsFailedWithCodeFormat" xml:space="preserve">
-    <value>Versand fehlgeschlagen (Android-Fehlercode {0}). Bitte SIM-Karte und Mobilfunkvertrag prüfen.</value>
+    <value>Der Versand hat nicht geklappt (Android-Fehlercode {0}). Bitte prüfe SIM-Karte und Mobilfunkvertrag.</value>
   </data>
   <data name="DiaryFilterAll" xml:space="preserve">
     <value>Alle</value>
@@ -3945,7 +3945,7 @@
     <value>Für diesen Anruf ist keine Telefonnummer gespeichert.</value>
   </data>
   <data name="DiaryCallBackFailed" xml:space="preserve">
-    <value>Der Anruf konnte nicht gestartet werden. Bitte noch einmal versuchen.</value>
+    <value>Der Anruf konnte nicht gestartet werden. Bitte versuche es noch einmal.</value>
   </data>
   <data name="DiaryPhotoTileDayFormat" xml:space="preserve">
     <value>Fotos vom {0:dddd, d. MMMM}</value>
@@ -4044,10 +4044,10 @@
     <value>Tippen öffnet die Liste aller Aufgaben</value>
   </data>
   <data name="DashboardMissedCallsOne" xml:space="preserve">
-    <value>Sie haben einen verpassten Anruf</value>
+    <value>Du hast einen verpassten Anruf</value>
   </data>
   <data name="DashboardMissedCallsFormat" xml:space="preserve">
-    <value>Sie haben {0} verpasste Anrufe</value>
+    <value>Du hast {0} verpasste Anrufe</value>
   </data>
   <data name="DashboardMissedCallsAction" xml:space="preserve">
     <value>Tippen zeigt die Anrufliste</value>
@@ -4356,130 +4356,130 @@
     <value>Ohne Altersangabe spielen</value>
   </data>
   <data name="MoodHintSadTitle" xml:space="preserve">
-    <value>Der Erinnerfant ist traurig</value>
+    <value>Eli ist traurig</value>
   </data>
   <data name="MoodHintAngryTitle" xml:space="preserve">
-    <value>Der Erinnerfant ist brummig</value>
+    <value>Eli ist brummig</value>
   </data>
   <data name="MoodHintSadGames1" xml:space="preserve">
-    <value>Der Erinnerfant ist traurig, dass du schon länger nicht mit ihm gespielt hast. Mach ihn glücklich und spiel eine Runde {0}.</value>
+    <value>Eli ist traurig, dass du schon länger nicht mit ihm gespielt hast. Mach ihn glücklich und spiel eine Runde {0}.</value>
   </data>
   <data name="MoodHintSadGames2" xml:space="preserve">
-    <value>Dem Erinnerfant fehlt das Spielen mit dir. Auf geht's, eine Runde {0}!</value>
+    <value>Eli fehlt das Spielen mit dir. Auf geht's, eine Runde {0}!</value>
   </data>
   <data name="MoodHintSadGames3" xml:space="preserve">
-    <value>Der Erinnerfant wartet traurig auf eine Spielrunde. Komm, lass uns {0} spielen.</value>
+    <value>Eli wartet traurig auf eine Spielrunde. Komm, lass uns {0} spielen.</value>
   </data>
   <data name="MoodHintSadGames4" xml:space="preserve">
-    <value>Schon länger kein Spiel? Der Erinnerfant ist traurig. Los, eine Runde {0}!</value>
+    <value>Schon länger kein Spiel? Eli ist traurig. Los, eine Runde {0}!</value>
   </data>
   <data name="MoodHintSadGames5" xml:space="preserve">
-    <value>Der Erinnerfant vermisst eure Spiele. Mach ihn froh und spiel eine Runde {0}.</value>
+    <value>Eli vermisst eure Spiele. Mach ihn froh und spiel eine Runde {0}.</value>
   </data>
   <data name="MoodHintAngryGames1" xml:space="preserve">
-    <value>Der Erinnerfant ist brummig, weil lange keiner mit ihm gespielt hat. Auf, eine Runde {0}!</value>
+    <value>Eli ist brummig, weil lange keiner mit ihm gespielt hat. Auf, eine Runde {0}!</value>
   </data>
   <data name="MoodHintAngryGames2" xml:space="preserve">
-    <value>Der Erinnerfant trompetet ungeduldig: Zeit für eine Runde {0}. Los geht's!</value>
+    <value>Eli trompetet ungeduldig: Zeit für eine Runde {0}. Los geht's!</value>
   </data>
   <data name="MoodHintAngryGames3" xml:space="preserve">
-    <value>Genug geruht! Der Erinnerfant ist grummelig. Spiel jetzt eine Runde {0}.</value>
+    <value>Genug geruht! Eli ist grummelig. Spiel jetzt eine Runde {0}.</value>
   </data>
   <data name="MoodHintAngryGames4" xml:space="preserve">
-    <value>Der Erinnerfant ist mürrisch vor Langeweile. Komm schon, eine Runde {0}!</value>
+    <value>Eli ist mürrisch vor Langeweile. Komm schon, eine Runde {0}!</value>
   </data>
   <data name="MoodHintAngryGames5" xml:space="preserve">
-    <value>Der Erinnerfant brummt: Spiel mit mir! Eine Runde {0} macht ihn wieder froh.</value>
+    <value>Eli brummt: Spiel mit mir! Eine Runde {0} macht ihn wieder froh.</value>
   </data>
   <data name="MoodHintSadCalls1" xml:space="preserve">
-    <value>Der Erinnerfant ist traurig, dass du schon länger niemanden angerufen hast. Ruf doch jemanden Lieben an.</value>
+    <value>Eli ist traurig, dass du schon länger niemanden angerufen hast. Ruf doch jemanden Lieben an.</value>
   </data>
   <data name="MoodHintSadCalls2" xml:space="preserve">
-    <value>Dem Erinnerfant fehlen die Gespräche. Auf geht's, ruf jemanden an!</value>
+    <value>Eli fehlen die Gespräche. Auf geht's, ruf jemanden an!</value>
   </data>
   <data name="MoodHintSadCalls3" xml:space="preserve">
-    <value>Der Erinnerfant wartet traurig auf ein Telefonat von dir. Komm, melde dich bei jemandem.</value>
+    <value>Eli wartet traurig auf ein Telefonat von dir. Komm, melde dich bei jemandem.</value>
   </data>
   <data name="MoodHintSadCalls4" xml:space="preserve">
-    <value>Schon länger kein Anruf? Der Erinnerfant ist traurig. Los, ruf jemanden an!</value>
+    <value>Schon länger kein Anruf? Eli ist traurig. Los, ruf jemanden an!</value>
   </data>
   <data name="MoodHintSadCalls5" xml:space="preserve">
-    <value>Der Erinnerfant vermisst fröhliche Telefonate. Mach ihn froh und ruf jemanden an.</value>
+    <value>Eli vermisst fröhliche Telefonate. Mach ihn froh und ruf jemanden an.</value>
   </data>
   <data name="MoodHintAngryCalls1" xml:space="preserve">
-    <value>Der Erinnerfant ist brummig, weil lange niemand angerufen wurde. Auf, greif zum Telefon!</value>
+    <value>Eli ist brummig, weil lange niemand angerufen wurde. Auf, greif zum Telefon!</value>
   </data>
   <data name="MoodHintAngryCalls2" xml:space="preserve">
-    <value>Der Erinnerfant trompetet ungeduldig: Zeit für einen Anruf. Los geht's!</value>
+    <value>Eli trompetet ungeduldig: Zeit für einen Anruf. Los geht's!</value>
   </data>
   <data name="MoodHintAngryCalls3" xml:space="preserve">
-    <value>Genug gewartet! Der Erinnerfant ist grummelig. Ruf jetzt jemanden an.</value>
+    <value>Genug gewartet! Eli ist grummelig. Ruf jetzt jemanden an.</value>
   </data>
   <data name="MoodHintAngryCalls4" xml:space="preserve">
-    <value>Der Erinnerfant ist mürrisch, weil das Telefon still bleibt. Komm schon, ruf an!</value>
+    <value>Eli ist mürrisch, weil das Telefon still bleibt. Komm schon, ruf an!</value>
   </data>
   <data name="MoodHintAngryCalls5" xml:space="preserve">
-    <value>Der Erinnerfant brummt: Ruf jemanden an! Ein Gespräch macht ihn wieder froh.</value>
+    <value>Eli brummt: Ruf jemanden an! Ein Gespräch macht ihn wieder froh.</value>
   </data>
   <data name="MoodHintSadPlaces1" xml:space="preserve">
-    <value>Der Erinnerfant ist traurig, dass du schon länger nicht unterwegs warst. Mach ihn glücklich und geh raus.</value>
+    <value>Eli ist traurig, dass du schon länger nicht unterwegs warst. Mach ihn glücklich und geh raus.</value>
   </data>
   <data name="MoodHintSadPlaces2" xml:space="preserve">
-    <value>Dem Erinnerfant fehlt ein kleiner Ausflug mit dir. Auf geht's, raus an die frische Luft!</value>
+    <value>Eli fehlt ein kleiner Ausflug mit dir. Auf geht's, raus an die frische Luft!</value>
   </data>
   <data name="MoodHintSadPlaces3" xml:space="preserve">
-    <value>Der Erinnerfant wartet traurig auf einen Spaziergang. Komm, besuch einen deiner Orte.</value>
+    <value>Eli wartet traurig auf einen Spaziergang. Komm, besuch einen deiner Orte.</value>
   </data>
   <data name="MoodHintSadPlaces4" xml:space="preserve">
-    <value>Schon länger nicht draußen? Der Erinnerfant ist traurig. Los, mach einen kleinen Weg!</value>
+    <value>Schon länger nicht draußen? Eli ist traurig. Los, mach einen kleinen Weg!</value>
   </data>
   <data name="MoodHintSadPlaces5" xml:space="preserve">
-    <value>Der Erinnerfant vermisst eure Ausflüge. Mach ihn froh und geh ein Stück hinaus.</value>
+    <value>Eli vermisst eure Ausflüge. Mach ihn froh und geh ein Stück hinaus.</value>
   </data>
   <data name="MoodHintAngryPlaces1" xml:space="preserve">
-    <value>Der Erinnerfant ist brummig, weil lange keiner draußen war. Auf, zieh die Schuhe an!</value>
+    <value>Eli ist brummig, weil lange keiner draußen war. Auf, zieh die Schuhe an!</value>
   </data>
   <data name="MoodHintAngryPlaces2" xml:space="preserve">
-    <value>Der Erinnerfant trompetet ungeduldig: Zeit für einen Ausflug. Los geht's!</value>
+    <value>Eli trompetet ungeduldig: Zeit für einen Ausflug. Los geht's!</value>
   </data>
   <data name="MoodHintAngryPlaces3" xml:space="preserve">
-    <value>Genug gesessen! Der Erinnerfant ist grummelig. Geh jetzt ein Stück raus.</value>
+    <value>Genug gesessen! Eli ist grummelig. Geh jetzt ein Stück raus.</value>
   </data>
   <data name="MoodHintAngryPlaces4" xml:space="preserve">
-    <value>Der Erinnerfant ist mürrisch vor Stubenhocken. Komm schon, raus mit dir!</value>
+    <value>Eli ist mürrisch, weil du lange nicht draußen warst. Komm, geh ein Stück raus!</value>
   </data>
   <data name="MoodHintAngryPlaces5" xml:space="preserve">
-    <value>Der Erinnerfant brummt: Lass uns rausgehen! Ein kleiner Weg macht ihn wieder froh.</value>
+    <value>Eli brummt: Lass uns rausgehen! Ein kleiner Weg macht ihn wieder froh.</value>
   </data>
   <data name="MoodHintSadDiary1" xml:space="preserve">
-    <value>Der Erinnerfant ist traurig, dass schon länger nichts im Tagebuch steht. Schreib ihm ein paar Zeilen.</value>
+    <value>Eli ist traurig, dass schon länger nichts im Tagebuch steht. Schreib ihm ein paar Zeilen.</value>
   </data>
   <data name="MoodHintSadDiary2" xml:space="preserve">
-    <value>Dem Erinnerfant fehlen deine Tagebuchzeilen. Auf geht's, schreib kurz etwas auf!</value>
+    <value>Eli fehlen deine Tagebuchzeilen. Auf geht's, schreib kurz etwas auf!</value>
   </data>
   <data name="MoodHintSadDiary3" xml:space="preserve">
-    <value>Der Erinnerfant wartet traurig auf einen Eintrag. Komm, erzähl ihm, was du erlebt hast.</value>
+    <value>Eli wartet traurig auf einen Eintrag. Komm, erzähl ihm, was du erlebt hast.</value>
   </data>
   <data name="MoodHintSadDiary4" xml:space="preserve">
-    <value>Schon länger nichts geschrieben? Der Erinnerfant ist traurig. Los, ein paar Zeilen ins Tagebuch!</value>
+    <value>Schon länger nichts geschrieben? Eli ist traurig. Los, ein paar Zeilen ins Tagebuch!</value>
   </data>
   <data name="MoodHintSadDiary5" xml:space="preserve">
-    <value>Der Erinnerfant vermisst deine Geschichten. Mach ihn froh und schreib etwas ins Tagebuch.</value>
+    <value>Eli vermisst deine Geschichten. Mach ihn froh und schreib etwas ins Tagebuch.</value>
   </data>
   <data name="MoodHintAngryDiary1" xml:space="preserve">
-    <value>Der Erinnerfant ist brummig, weil das Tagebuch lange leer bleibt. Auf, schreib ein paar Zeilen!</value>
+    <value>Eli ist brummig, weil das Tagebuch lange leer bleibt. Auf, schreib ein paar Zeilen!</value>
   </data>
   <data name="MoodHintAngryDiary2" xml:space="preserve">
-    <value>Der Erinnerfant trompetet ungeduldig: Zeit für einen Tagebucheintrag. Los geht's!</value>
+    <value>Eli trompetet ungeduldig: Zeit für einen Tagebucheintrag. Los geht's!</value>
   </data>
   <data name="MoodHintAngryDiary3" xml:space="preserve">
-    <value>Genug aufgeschoben! Der Erinnerfant ist grummelig. Schreib jetzt etwas ins Tagebuch.</value>
+    <value>Genug aufgeschoben! Eli ist grummelig. Schreib jetzt etwas ins Tagebuch.</value>
   </data>
   <data name="MoodHintAngryDiary4" xml:space="preserve">
-    <value>Der Erinnerfant ist mürrisch, weil nichts Neues im Tagebuch steht. Komm schon, schreib etwas!</value>
+    <value>Eli ist mürrisch, weil nichts Neues im Tagebuch steht. Komm schon, schreib etwas!</value>
   </data>
   <data name="MoodHintAngryDiary5" xml:space="preserve">
-    <value>Der Erinnerfant brummt: Erzähl mir was! Ein paar Zeilen machen ihn wieder froh.</value>
+    <value>Eli brummt: Erzähl mir was! Ein paar Zeilen machen ihn wieder froh.</value>
   </data>
   <data name="SetupBirthDateLabel" xml:space="preserve">
     <value>Geburtsdatum</value>
@@ -4488,7 +4488,7 @@
     <value>Datum antippen und das Geburtsdatum auswählen. Es wird für den Altersvergleich der Spielergebnisse gebraucht.</value>
   </data>
   <data name="SetupBirthDateRequired" xml:space="preserve">
-    <value>Bitte das Geburtsdatum auswählen.</value>
+    <value>Bitte wähle dein Geburtsdatum aus.</value>
   </data>
   <data name="AgeGroupUnderFormat" xml:space="preserve">
     <value>Unter {0} Jahre</value>
@@ -4782,7 +4782,7 @@
     <value>Kiosk-Modus aktiv</value>
   </data>
   <data name="ClockAlarmPermissionKioskMessage" xml:space="preserve">
-    <value>Die Einstellungen lassen sich im Kiosk-Modus nicht öffnen. Bitte den Kiosk-Modus kurz beenden und die Erlaubnis dann erteilen.</value>
+    <value>Die Einstellungen lassen sich im Kiosk-Modus nicht öffnen. Bitte beende den Kiosk-Modus kurz und erteile die Erlaubnis dann.</value>
   </data>
   <data name="AlarmRepeatOnce" xml:space="preserve">
     <value>Einmal</value>
@@ -4986,7 +4986,7 @@
     <value>{0}: aus</value>
   </data>
   <data name="InCallActionFailed" xml:space="preserve">
-    <value>Das hat nicht geklappt. Bitte noch einmal versuchen.</value>
+    <value>Das hat nicht geklappt. Bitte versuche es noch einmal.</value>
   </data>
   <data name="InCallChannelName" xml:space="preserve">
     <value>Anrufe</value>
@@ -5076,13 +5076,13 @@
     <value>Löschen</value>
   </data>
   <data name="PhoneContactNameMissing" xml:space="preserve">
-    <value>Bitte einen Namen eingeben.</value>
+    <value>Bitte gib einen Namen ein.</value>
   </data>
   <data name="PhoneContactNumberMissing" xml:space="preserve">
-    <value>Bitte mindestens eine Telefonnummer eingeben.</value>
+    <value>Bitte gib mindestens eine Telefonnummer ein.</value>
   </data>
   <data name="PhoneContactNumberInvalid" xml:space="preserve">
-    <value>Bitte eine gültige Telefonnummer eingeben.</value>
+    <value>Bitte gib eine gültige Telefonnummer ein.</value>
   </data>
   <data name="PhoneContactPermissionDenied" xml:space="preserve">
     <value>Ohne Erlaubnis für das Telefonbuch des Handys kann der Kontakt nicht gespeichert werden. Es wurde nichts geändert, die Eingaben bleiben erhalten.</value>
@@ -5133,7 +5133,7 @@
     <value>Seite „Kontakte“</value>
   </data>
   <data name="ContactsBookSettingsDescription" xml:space="preserve">
-    <value>Auf der Seite „Kontakte“ sieht der Nutzer seine Kontakte nach Gruppen. Sie ist im Seitenmenü und über „Alle Kontakte“ auf der Telefon-Seite erreichbar und lässt sich unter Navigation unten in die Leiste legen.</value>
+    <value>Auf der Seite „Kontakte“ siehst du deine Kontakte nach Gruppen. Sie ist im Seitenmenü und über „Alle Kontakte“ auf der Telefon-Seite erreichbar und lässt sich unter „Untere Menüleiste“ in die Leiste legen.</value>
   </data>
   <data name="ContactsShowOtherContactsSwitch" xml:space="preserve">
     <value>Weitere Kontakte anzeigen</value>
@@ -5145,7 +5145,7 @@
     <value>Kontakte hinzufügen, bearbeiten und löschen erlauben</value>
   </data>
   <data name="ContactsAllowEditingHint" xml:space="preserve">
-    <value>Der Nutzer kann dann ohne Admin-PIN Kontakte anlegen, ändern und löschen. Neue Kontakte brauchen eine Gruppe und werden auch ins Telefonbuch des Handys geschrieben.</value>
+    <value>Dann kannst du ohne Betreuer-PIN Kontakte anlegen, ändern und löschen. Neue Kontakte brauchen eine Gruppe und werden auch ins Telefonbuch des Handys geschrieben.</value>
   </data>
   <data name="NavContacts" xml:space="preserve">
     <value>Kontakte</value>
@@ -5172,7 +5172,7 @@
     <value>Keine weiteren Kontakte im Telefonbuch des Handys.</value>
   </data>
   <data name="ContactBookMoreResults" xml:space="preserve">
-    <value>Es gibt noch mehr Kontakte. Bitte einen Namen oder eine Nummer suchen.</value>
+    <value>Es gibt noch mehr Kontakte. Bitte suche nach einem Namen oder einer Nummer.</value>
   </data>
   <data name="ContactBookPermissionText" xml:space="preserve">
     <value>Für die weiteren Kontakte braucht Erinnerfant Zugriff auf das Telefonbuch des Handys.</value>
@@ -5190,13 +5190,13 @@
     <value>Keine Gruppe (nur Telefonbuch)</value>
   </data>
   <data name="PhoneContactGroupMissing" xml:space="preserve">
-    <value>Bitte eine Gruppe wählen.</value>
+    <value>Bitte wähle eine Gruppe.</value>
   </data>
   <data name="PhoneContactDeleteAppContactMessageFormat" xml:space="preserve">
     <value>Soll „{0}“ wirklich gelöscht werden? Der Kontakt wird aus Erinnerfant und aus dem Telefonbuch des Handys entfernt. Das kann nicht rückgängig gemacht werden.</value>
   </data>
   <data name="PhoneContactEmergencyProtectedFormat" xml:space="preserve">
-    <value>„{0}“ ist als Notfallkontakt eingetragen und kann hier nicht gelöscht werden. Die Betreuungsperson kann den Notfallkontakt in den Einstellungen ändern.</value>
+    <value>„{0}“ ist als Notfallkontakt eingetragen und kann hier nicht gelöscht werden. Wer dich betreut, kann den Notfallkontakt in den Einstellungen ändern.</value>
   </data>
   <data name="PhoneAllContactsButton" xml:space="preserve">
     <value>Alle Kontakte</value>
@@ -5223,7 +5223,7 @@
     <value>Alle Nachrichtenquellen sind standardmäßig ausgeschaltet. Eine Betreuungsperson kann unter Einstellungen → Inhalte &amp; Alltag → Nachrichten Quellen aus Österreich, Deutschland, der Schweiz oder eigene RSS-Feeds aktivieren.</value>
   </data>
   <data name="NewsNoArticlesHint" xml:space="preserve">
-    <value>Aktuell konnten keine Nachrichten geladen werden. Bitte später erneut versuchen.</value>
+    <value>Gerade konnten keine Nachrichten geladen werden. Bitte versuche es später noch einmal.</value>
   </data>
   <data name="NewsPartialLoadWarningFormat" xml:space="preserve">
     <value>Einzelne Quellen konnten nicht geladen werden: {0}</value>
@@ -5244,7 +5244,7 @@
     <value>Nachrichtenquellen</value>
   </data>
   <data name="NewsSettingsTermsBanner" xml:space="preserve">
-    <value>Alle vorinstallierten Nachrichtenquellen sind standardmäßig deaktiviert. Mit dem Einschalten einer Quelle nutzen Sie deren RSS-Feed eigenverantwortlich gemäß den jeweiligen Nutzungsbedingungen des Anbieters (bei vielen Quellen nur privat/nicht-kommerziell). Artikel werden mit Quellenangabe und Direktlink zur Originalseite geöffnet.</value>
+    <value>Alle vorinstallierten Nachrichtenquellen sind standardmäßig ausgeschaltet. Wenn du eine Quelle einschaltest, nutzt du deren RSS-Feed eigenverantwortlich nach den Nutzungsbedingungen des Anbieters (bei vielen Quellen nur privat und nicht kommerziell). Artikel öffnen sich mit Quellenangabe und Direktlink zur Originalseite.</value>
   </data>
   <data name="NewsCountryAustria" xml:space="preserve">
     <value>Österreich</value>
@@ -5259,7 +5259,7 @@
     <value>Eigene RSS-Feeds</value>
   </data>
   <data name="NewsCustomFeedsHint" xml:space="preserve">
-    <value>Fügen Sie eigene RSS- oder Atom-Feeds hinzu (https:// oder http://).</value>
+    <value>Füge eigene RSS- oder Atom-Feeds hinzu (https:// oder http://).</value>
   </data>
   <data name="NewsCustomFeedNameLabel" xml:space="preserve">
     <value>Name der Quelle</value>
@@ -5277,10 +5277,10 @@
     <value>Feed hinzufügen</value>
   </data>
   <data name="NewsCustomFeedNameRequired" xml:space="preserve">
-    <value>Bitte einen Namen für den Feed eingeben.</value>
+    <value>Bitte gib einen Namen für den Feed ein.</value>
   </data>
   <data name="NewsCustomFeedUrlInvalid" xml:space="preserve">
-    <value>Bitte eine gültige Adresse mit https:// oder http:// eingeben.</value>
+    <value>Bitte gib eine gültige Adresse mit https:// oder http:// ein.</value>
   </data>
   <data name="NewsCustomFeedsEmpty" xml:space="preserve">
     <value>Noch keine eigenen RSS-Feeds eingetragen.</value>
@@ -5343,7 +5343,7 @@
     <value>Berechtigungen</value>
   </data>
   <data name="PermissionsIntro" xml:space="preserve">
-    <value>Hier sehen Sie alle Android-Berechtigungen und Systemfreigaben, die Erinnerfant verwendet, mit ihrem aktuellen Stand. Mit dem Knopf neben einem Eintrag erteilen Sie die Berechtigung oder öffnen die passende Android-Einstellung.</value>
+    <value>Hier siehst du alle Android-Berechtigungen und Systemfreigaben, die Erinnerfant verwendet, mit ihrem aktuellen Stand. Mit dem Knopf neben einem Eintrag erteilst du die Berechtigung oder öffnest die passende Android-Einstellung.</value>
   </data>
   <data name="PermissionsUnsupported" xml:space="preserve">
     <value>Diese Übersicht gibt es nur auf Android-Geräten.</value>
@@ -5397,7 +5397,7 @@
     <value>Android App-Info öffnen</value>
   </data>
   <data name="PermissionsAppInfoHint" xml:space="preserve">
-    <value>In der App-Info finden Sie unter „Berechtigungen“ alle Freigaben von Erinnerfant.</value>
+    <value>In der App-Info findest du unter „Berechtigungen“ alle Freigaben von Erinnerfant.</value>
   </data>
   <data name="PermissionNotificationsTitle" xml:space="preserve">
     <value>Benachrichtigungen</value>

@@ -76,6 +76,7 @@
     <None Include="..\..\Resources\Raw\questions\*.json" Link="Questions\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Resources\Styles\Styles.xaml" Link="Markup\Styles\Styles.xaml" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Views\*.xaml" Link="Markup\Views\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\Resources\Strings\AppResources.resx" Link="Markup\Strings\AppResources.resx" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Controls\*.xaml" Link="Markup\Controls\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Views\*.xaml.cs" Link="Markup\CodeBehind\Views\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\Controls\*.xaml.cs" Link="Markup\CodeBehind\Controls\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

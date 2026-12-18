@@ -113,7 +113,7 @@ public class DashboardTamagotchiTests
         Assert.Equal("1 von 2 Telefonaten", viewModel.FeedItems[0].ValueText);
         Assert.Equal("12 von 20 Minuten", viewModel.FeedItems[3].ValueText);
         Assert.Equal(AppResources.TamagotchiCategoryOff, viewModel.FeedItems[2].ValueText);
-        Assert.Equal("Das hat den Erinnerfant in den letzten 48 Stunden gefüttert:", viewModel.FeedIntro);
+        Assert.Equal("Das hat Eli in den letzten 48 Stunden gefüttert:", viewModel.FeedIntro);
 
         viewModel.UpdateLayout(Appearance(simpleView: true), DashboardHeaderMode.Expanded);
 

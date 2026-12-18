@@ -49,8 +49,8 @@ Eine seniorenfreundliche App, die Menschen mit beginnender Vergesslichkeit oder 
    - Die Home-Taste und jeder „Start“-Eintrag der App führen immer zur Startseite – aus jedem Tab und jeder Unterseite (#52)
    - Schnellstart-Apps (#38): vom Betreuer freigegebene Apps (z. B. WhatsApp); die als Favoriten markierten („Auf Startseite anzeigen“) stehen in fester Reihenfolge als Kacheln auf der Startseite, der schlichte Textbutton „Alle Apps“ öffnet den Vollbild-App-Drawer mit Suchleiste, „Zuletzt genutzt“ und allen freigegebenen Apps von A–Z (#65) – auch in der einfachen Darstellung erreichbar; im Kioskmodus (angeheftet) werden keine externen Apps angeboten: „Meine Apps“ und „Alle Apps“ sind dann ausgeblendet (#52)
 
-7. **Elefant-Tamagotchi** (Gamification, standardmäßig an, nur in der normalen Ansicht)
-   - Der Erinnerfant lebt im Kopfbereich der Startseite: Himmel mit Wiese oder Wüste, das Wetter rückt neben die Uhrzeit, der Elefant steht rechts
+7. **Elefant-Tamagotchi „Eli Elefant“ (kurz „Eli“)** (Gamification, standardmäßig an, nur in der normalen Ansicht)
+   - Eli lebt im Kopfbereich der Startseite: Himmel mit Wiese oder Wüste, das Wetter rückt neben die Uhrzeit, der Elefant steht rechts
    - Gefüttert wird er in einem gleitenden Fenster von 48 Stunden nur aus Alltag und sozialen Kontakten: Anrufe mit bekannten Kontakten, erkannte Orte & Wege, Tagebuch-Einträge und Spielzeit – nie aus Spielergebnissen; ausgeschlossene Einträge zählen nicht, abgeschaltete Funktionen machen ihn nicht hungrig
    - Alte offene Aufgaben (#111): Sind mindestens 3 Aufgaben, die auf der Aufgabenseite noch offen sichtbar sind, älter als 48 Stunden (im Demo-Modus älter als das Demo-Fenster), ist der Elefant höchstens traurig, auch wenn Anrufe und Orte erfüllt sind; erledigte, weggewischte und zurückgestellte Aufgaben zählen nicht, 1–2 alte Aufgaben ändern nichts, und alte Aufgaben werden nicht automatisch verworfen
    - Das Zustandsdiagramm der Stimmung steht in [docs/elephant-mood.md](docs/elephant-mood.md) und wird mit jeder Änderung an den Stimmungsregeln oder ihrer Darstellung aktualisiert

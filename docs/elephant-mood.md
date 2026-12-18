@@ -1,6 +1,8 @@
-# Stimmung des Elefanten
+# Stimmung von Eli Elefant
 
-Dieses Diagramm zeigt, wie die Stimmung des Elefanten berechnet wird. Stand: Build 46, einschließlich der Begrenzung durch alte offene Aufgaben aus [#111](https://github.com/frogsters/Erinnerfant/issues/111).
+Der Elefant auf der Startseite heißt **Eli Elefant**, kurz **Eli** (früher in der App „Erinnerfant“ genannt). Das Spiel „Finde Hugo“ trägt den Namen der gezeichneten Comic-Figur Hugo auf den Kontaktkarten und ist davon unabhängig.
+
+Dieses Diagramm zeigt, wie die Stimmung von Eli berechnet wird. Stand: Build 46, einschließlich der Begrenzung durch alte offene Aufgaben aus [#111](https://github.com/frogsters/Erinnerfant/issues/111).
 
 Es ist kein Ablauf, der von der vorherigen Stimmung abhängt. Die App wertet jedes Mal das gleitende Fenster neu aus, im Normalbetrieb die letzten 48 Stunden.
 
@@ -37,9 +39,9 @@ flowchart TD
 - Die Erfüllung ist der Durchschnitt der Füllstände der verfügbaren Bereiche. Jeder Bereich zählt höchstens bis zu seinem Ziel.
 - Ein abgeschalteter oder nicht lesbarer Bereich zählt weder als Futter noch als Mangel.
 - Glücklich braucht zusätzlich, dass die Anrufe mindestens zur Hälfte erfüllt sind, außer wenn der Bereich Anrufe nicht zählt.
-- Überglücklich braucht volle Anrufe, außer wenn dieser Bereich nicht zählt. Sind weniger als 3 Bereiche verfügbar, müssen alle verfügbaren voll sein. Ohne verfügbaren Bereich bleibt der Elefant glücklich, nicht überglücklich.
+- Überglücklich braucht volle Anrufe, außer wenn dieser Bereich nicht zählt. Sind weniger als 3 Bereiche verfügbar, müssen alle verfügbaren voll sein. Ohne verfügbaren Bereich bleibt Eli glücklich, nicht überglücklich.
 - Ist „Sauer“ in den Einstellungen abgeschaltet, ist die niedrigste Stimmung traurig.
-- Eine Aufgabe zählt für die Begrenzung erst, wenn sie älter als das Fenster ist, und nur, wenn sie auf der Aufgabenseite noch offen sichtbar ist. Erledigte, weggewischte und noch zurückgestellte Aufgaben zählen nicht. Eine zurückgestellte Aufgabe zählt, sobald sie wieder sichtbar und alt genug ist. 1 oder 2 alte offene Aufgaben ändern nichts. Die Begrenzung macht den Elefanten höchstens traurig, nie sauer. Alte Aufgaben werden nicht verworfen. Kann die Aufgabenliste nicht gelesen werden, greift die Begrenzung nicht.
+- Eine Aufgabe zählt für die Begrenzung erst, wenn sie älter als das Fenster ist, und nur, wenn sie auf der Aufgabenseite noch offen sichtbar ist. Erledigte, weggewischte und noch zurückgestellte Aufgaben zählen nicht. Eine zurückgestellte Aufgabe zählt, sobald sie wieder sichtbar und alt genug ist. 1 oder 2 alte offene Aufgaben ändern nichts. Die Begrenzung macht Eli höchstens traurig, nie sauer. Alte Aufgaben werden nicht verworfen. Kann die Aufgabenliste nicht gelesen werden, greift die Begrenzung nicht.
 - Glücklich und überglücklich stehen auf der Wiese, traurig und sauer in der Wüste.
 - Im Demo-Modus gelten dieselben Regeln, nur mit einem Fenster von Minuten und dem Ziel 1 je Bereich.
 - Die Stimmungsauswahl im Demo-Bereich kann die angezeigte Stimmung überschreiben. Die berechnete Stimmung bleibt dabei unverändert.

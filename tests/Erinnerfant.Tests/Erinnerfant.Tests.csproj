@@ -45,6 +45,8 @@
     <Compile Include="..\..\Services\Weather\*.cs" Link="Linked\Services\Weather\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Dashboard\*.cs" Link="Linked\Services\Dashboard\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\HomeWidgets\*.cs" Link="Linked\Services\HomeWidgets\%(Filename)%(Extension)" />
+    <Compile Include="..\..\Services\HomeWidgets\Providers\*.cs" Link="Linked\Services\HomeWidgets\Providers\%(Filename)%(Extension)" />
+    <Compile Include="..\..\ViewModels\HomeWidgets\*.cs" Link="Linked\ViewModels\HomeWidgets\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Kiosk\*.cs" Link="Linked\Services\Kiosk\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Links\*.cs" Link="Linked\Services\Links\%(Filename)%(Extension)" />
     <Compile Include="..\..\Services\Apps\*.cs" Link="Linked\Services\Apps\%(Filename)%(Extension)" />

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:res="clr-namespace:Erinnerfant.Resources"
+      xmlns:hw="clr-namespace:Erinnerfant.ViewModels.HomeWidgets"
+      x:Class="Erinnerfant.Controls.HomeWidgetHost"
+      x:DataType="hw:HomeWidgetCardViewModel"
+      MinimumHeightRequest="56">
+
+    <!-- 1. Simple large icon widget (app-icon replacement in kiosk mode, issue #149). -->
+    <Border Style="{StaticResource CardBorder}"
+            IsVisible="{Binding IsIconStyle}"
+            MinimumHeightRequest="108"
+            Padding="{DynamicResource CardPadding}"
+            SemanticProperties.Description="{Binding AccessibleDescription}">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding OpenCommand}" />
+        </Border.GestureRecognizers>
+        <VerticalStackLayout HorizontalOptions="Center"
+                             VerticalOptions="Center"
+                             Spacing="{DynamicResource SpacingSM}">
+            <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                   FontSize="38"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   TextColor="{DynamicResource Primary}"
+                   Text="{Binding Glyph}"
+                   AutomationProperties.IsInAccessibleTree="False" />
+            <Label Style="{StaticResource CardTitleLabel}"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"
+                   MaxLines="2"
+                   LineBreakMode="TailTruncation"
+                   Text="{Binding Title}" />
+        </VerticalStackLayout>
+    </Border>
+
+    <!-- 2. Large KPI display widget (clock, next alarm, weather, next appointment, single gallery). -->
+    <Border Style="{StaticResource CardBorder}"
+            IsVisible="{Binding IsLargeDisplay}"
+            MinimumHeightRequest="108"
+            Padding="{DynamicResource CardPadding}"
+            SemanticProperties.Description="{Binding AccessibleDescription}">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding OpenCommand}" />
+        </Border.GestureRecognizers>
+        <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="{DynamicResource SpacingSM}">
+                <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                       FontSize="24"
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource Primary}"
+                       Text="{Binding Glyph}"
+                       AutomationProperties.IsInAccessibleTree="False" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource SecondaryLabel}"
+                       VerticalOptions="Center"
+                       MaxLines="1"
+                       LineBreakMode="TailTruncation"
+                       Text="{Binding Title}" />
+            </Grid>
+            <Label Style="{StaticResource HeadlineLabel}"
+                   IsVisible="{Binding HasPrimaryValue}"
+                   MaxLines="2"
+                   LineBreakMode="TailTruncation"
+                   Text="{Binding PrimaryValue}" />
+            <Label Style="{StaticResource SecondaryLabel}"
+                   IsVisible="{Binding HasSubtitle}"
+                   MaxLines="2"
+                   LineBreakMode="TailTruncation"
+                   Text="{Binding Subtitle}" />
+        </VerticalStackLayout>
+    </Border>
+
+    <!-- 3. Standard multi-line widget card (recent calls, tasks, diary, single list, games, news). -->
+    <Border Style="{StaticResource CardBorder}"
+            IsVisible="{Binding IsStandardCard}"
+            MinimumHeightRequest="88"
+            Padding="{DynamicResource CardPadding}"
+            SemanticProperties.Description="{Binding AccessibleDescription}">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding OpenCommand}" />
+        </Border.GestureRecognizers>
+        <VerticalStackLayout Spacing="{DynamicResource SpacingSM}">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="{DynamicResource SpacingSM}">
+                <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                       FontSize="24"
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource Primary}"
+                       Text="{Binding Glyph}"
+                       AutomationProperties.IsInAccessibleTree="False" />
+                <Label Grid.Column="1"
+                       Style="{StaticResource CardTitleLabel}"
+                       VerticalOptions="Center"
+                       MaxLines="1"
+                       LineBreakMode="TailTruncation"
+                       Text="{Binding Title}" />
+            </Grid>
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   IsVisible="{Binding HasSubtitle}"
+                   MaxLines="2"
+                   LineBreakMode="TailTruncation"
+                   Text="{Binding Subtitle}" />
+
+            <VerticalStackLayout IsVisible="{Binding HasLines}"
+                                 Spacing="{DynamicResource SpacingXS}"
+                                 BindableLayout.ItemsSource="{Binding Lines}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="hw:HomeWidgetLineItem">
+                        <Grid ColumnDefinitions="Auto,*,Auto"
+                              ColumnSpacing="{DynamicResource SpacingSM}"
+                              MinimumHeightRequest="48"
+                              Padding="0,4">
+                            <Grid.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding TapCommand}" />
+                            </Grid.GestureRecognizers>
+                            <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                   FontSize="20"
+                                   VerticalOptions="Center"
+                                   TextColor="{DynamicResource SecondaryText}"
+                                   Text="{Binding Glyph}"
+                                   AutomationProperties.IsInAccessibleTree="False" />
+                            <Label Grid.Column="1"
+                                   Style="{StaticResource BodyLabel}"
+                                   VerticalOptions="Center"
+                                   MaxLines="2"
+                                   LineBreakMode="TailTruncation"
+                                   Text="{Binding Text}" />
+                            <Label Grid.Column="2"
+                                   Style="{StaticResource SecondaryLabel}"
+                                   VerticalOptions="Center"
+                                   IsVisible="{Binding HasDetail}"
+                                   MaxLines="1"
+                                   Text="{Binding Detail}" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Label Style="{StaticResource SecondaryLabel}"
+                   IsVisible="{Binding HasAction}"
+                   TextColor="{DynamicResource Primary}"
+                   Text="{Binding ActionLabel}" />
+        </VerticalStackLayout>
+    </Border>
+</Grid>

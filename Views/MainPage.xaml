@@ -2,6 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:hw="clr-namespace:Erinnerfant.ViewModels.HomeWidgets"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
              xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
              xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
@@ -290,6 +291,28 @@
                                     Command="{Binding OpenGame.ContinueCommand}" />
                         </VerticalStackLayout>
                     </Border>
+
+                    <!-- Dynamic start-page widgets placed above classic sections (issue #149): paired Small rows or full-width Wide/Large cards. -->
+                    <VerticalStackLayout x:Name="TopHomeWidgets"
+                                         Spacing="{DynamicResource SpacingM}"
+                                         IsVisible="{Binding HomeWidgets.HasTopWidgets}"
+                                         BindableLayout.ItemsSource="{Binding HomeWidgets.TopRows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="hw:HomeWidgetRowViewModel">
+                                <Grid>
+                                    <Grid IsVisible="{Binding IsSingle}">
+                                        <controls:HomeWidgetHost BindingContext="{Binding First}" />
+                                    </Grid>
+                                    <Grid IsVisible="{Binding IsPaired}"
+                                          ColumnDefinitions="*,*"
+                                          ColumnSpacing="{DynamicResource SpacingM}">
+                                        <controls:HomeWidgetHost Grid.Column="0" BindingContext="{Binding First}" />
+                                        <controls:HomeWidgetHost Grid.Column="1" BindingContext="{Binding Second}" />
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
 
                     <!-- The sections in the order chosen by the admin (issue #72); hidden sections take no room. -->
                     <Grid x:Name="DashboardSections"
@@ -658,6 +681,27 @@
                         </VerticalStackLayout>
                     </Grid>
                 </VerticalStackLayout>
+                    <!-- Dynamic start-page widgets placed below classic sections (issue #149): paired Small rows or full-width Wide/Large cards. -->
+                    <VerticalStackLayout x:Name="BottomHomeWidgets"
+                                         Spacing="{DynamicResource SpacingM}"
+                                         IsVisible="{Binding HomeWidgets.HasBottomWidgets}"
+                                         BindableLayout.ItemsSource="{Binding HomeWidgets.BottomRows}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="hw:HomeWidgetRowViewModel">
+                                <Grid>
+                                    <Grid IsVisible="{Binding IsSingle}">
+                                        <controls:HomeWidgetHost BindingContext="{Binding First}" />
+                                    </Grid>
+                                    <Grid IsVisible="{Binding IsPaired}"
+                                          ColumnDefinitions="*,*"
+                                          ColumnSpacing="{DynamicResource SpacingM}">
+                                        <controls:HomeWidgetHost Grid.Column="0" BindingContext="{Binding First}" />
+                                        <controls:HomeWidgetHost Grid.Column="1" BindingContext="{Binding Second}" />
+                                    </Grid>
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
 

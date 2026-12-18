@@ -5,6 +5,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Dashboard;
+using Erinnerfant.ViewModels.HomeWidgets;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Navigation;
@@ -62,6 +63,7 @@ public partial class MainViewModel : ViewModelBase
         DashboardAppsViewModel apps,
         DashboardTamagotchiViewModel tamagotchi,
         DashboardEngagementViewModel engagement,
+        HomeWidgetsSectionViewModel homeWidgets,
         WidgetActionMenuViewModel menus,
         IDemoHintCycler demoHints,
         IHorizontalSwipeSource swipes,
@@ -94,6 +96,7 @@ public partial class MainViewModel : ViewModelBase
         TrackSectionVisibility(contacts, places, lists, appointments, galleryPhotos, apps);
         Tamagotchi = tamagotchi;
         Engagement = engagement;
+        HomeWidgets = homeWidgets;
         _menus = menus;
         _quizInvitations = quizInvitations;
         _setupRequirement = setupRequirement;
@@ -211,6 +214,9 @@ public partial class MainViewModel : ViewModelBase
     /// <summary>Gets the gentle impulses of the start page (issue #37).</summary>
     public DashboardEngagementViewModel Engagement { get; }
 
+    /// <summary>Gets the configurable dynamic start-page widgets and classic section toggles (issue #149).</summary>
+    public HomeWidgetsSectionViewModel HomeWidgets { get; }
+
     /// <summary>Starts the clock and follows settings and hints while the start page is shown.</summary>
     public void Activate()
     {
@@ -224,6 +230,7 @@ public partial class MainViewModel : ViewModelBase
         Appointments.Activate();
         GalleryPhotos.Activate();
         Apps.Activate();
+        HomeWidgets.Activate();
         UpdateTamagotchiLayout();
         TaskBar.Activate();
         MissedCalls.Activate();
@@ -250,6 +257,7 @@ public partial class MainViewModel : ViewModelBase
         Appointments.Deactivate();
         GalleryPhotos.Deactivate();
         Apps.Deactivate();
+        HomeWidgets.Deactivate();
         Appearance.Deactivate();
     }
 
@@ -304,6 +312,7 @@ public partial class MainViewModel : ViewModelBase
             GalleryPhotos.LoadCommand.ExecuteAsync(null),
             Apps.LoadCommand.ExecuteAsync(null),
             Tamagotchi.LoadCommand.ExecuteAsync(null),
+            HomeWidgets.LoadAsync(),
             weather);
         await RefreshQuizInvitationAsync();
         UpdateEngagementCues();

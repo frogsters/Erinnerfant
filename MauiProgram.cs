@@ -12,6 +12,7 @@ using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Clock;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.Dashboard;
+using Erinnerfant.Services.HomeWidgets;
 using Erinnerfant.Services.DataPool;
 using Erinnerfant.Services.Demo;
 using Erinnerfant.Services.Diagnostics;
@@ -546,6 +547,7 @@ public static class MauiProgram
         builder.Services.AddTransient<DashboardMissedCallsViewModel>();
         builder.Services.AddSingleton<OngoingCallBannerViewModel>();
         builder.Services.AddTransient<TasksViewModel>();
+        builder.Services.AddHomeWidgets();
         builder.Services.AddTransient<DashboardSectionLayoutViewModel>();
         builder.Services.AddTransient<DashboardSectionOrderEditorViewModel>();
         builder.Services.AddTransient<BottomNavigationEditorViewModel>();

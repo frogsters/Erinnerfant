@@ -4,6 +4,8 @@ Cross-platform .NET MAUI app for seniors with mild forgetfulness: log what happe
 
 The full product concept (vision, target group, MVP scope, data model, later features) is in **[CONCEPT.md](CONCEPT.md)** and is the reference for all work in this repository.
 
+The design guidelines for all screens (One UI inspired layout, imagery, button presentation, banners) are in **[docs/DESIGN.md](docs/DESIGN.md)**.
+
 ## Features
 
 - 7-step caregiver setup assistant on the first start: welcome with Eli Elefant & feedback link, name & date of birth, 5-area capability assessment with live mini start-page preview, visual home-screen/kiosk cards, optional emergency contact & caregiver PIN, and permissions overview; can be re-run (or capability-only via **Fähigkeiten neu einschätzen**) from settings (see [Setup Assistant](#setup-assistant))

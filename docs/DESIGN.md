@@ -4,8 +4,8 @@ Design rules for the whole Erinnerfant app, inspired by Samsung One UI ([#133](h
 Erinnerfant is a digital companion for older people. Screens should be calm, readable and easy to tap, and they should
 look the same everywhere: the call screen, the start page, contacts, galleries, settings and games.
 
-Status: proposal for Martin's approval. No screen has been rebuilt yet. The first screen to follow these rules is the
-call screen with the ongoing-call banner.
+Status: approved by Martin. The first screen rebuilt under these rules is the call screen with the keypad bottom sheet
+and the ongoing-call banner.
 
 ## 1. Principles
 
@@ -150,7 +150,7 @@ Rules:
   palettes, \`ThemeColorKeys\`/\`ThemePalette\` and, if they carry text, \`PaletteContrastRules\`.
 - Normal contrast meets WCAG AA, high contrast meets AAA. Color is never the only signal: state is also shown by icon,
   text or outline.
-- The call screen may use a darker, calm background in every theme, as phone apps do, as long as contrast holds.
+- The call screen follows the app's light/dark theme and contrast palette (never forces dark mode in light theme).
 
 ## 5. Typography
 
@@ -198,12 +198,11 @@ The button presentation is one setting, \`ButtonPresentation\`, with three modes
 | \`LargeIconWithLabel\` | Larger icon with a label below or beside it | Weak eyesight, low phone experience |
 | \`TextOnly\` | Label only, large | Users who do not recognise icons, or very large text |
 
-- The setup assistant sets the mode from the capability assessment (\`CapabilityProfile\`): **Sehen** and **Erfahrung mit
-  dem Handy** decide it. Proposal: both independent → \`IconWithLabel\`; one of them needs some support →
-  \`LargeIconWithLabel\`; seeing needs strong support → \`TextOnly\`.
+- The setup assistant sets the mode from the capability assessment (`CapabilityProfile`): **Sehen** and **Erfahrung mit
+  dem Handy** decide it — both independent → `IconWithLabel`; either needs some support (or phone experience needs strong
+  support while seeing does not) → `LargeIconWithLabel`; seeing needs strong support → `TextOnly`.
 - The caregiver can change it later in the settings (Darstellung), shown as preview cards.
 - The mode applies to all buttons of the app, not only the phone.
-- Proposed mapping is an open decision for Martin (section 12).
 
 ### Standard actions stay icon-only
 
@@ -221,7 +220,7 @@ and always have a \`SemanticProperties.Description\`:
 | Stumm | microphone off | toggle: on = \`Primary\` filled |
 
 Whether the label is also shown below these round buttons follows the presentation mode, except for answer and hang-up,
-which may always show a short label.
+which always show a short label under the round icon.
 
 ### Large text: wrapping and stacking
 
@@ -329,8 +328,3 @@ Checklist per screen:
 - [ ] Texts in Du, plain words, short; jargon guard green
 - [ ] No \`FlexLayout\`; no \`BindingContext\` + \`IsVisible\` on the same grid child
 
-Open decisions for Martin:
-
-- Mapping of the capability assessment to the three button modes (proposal in section 7).
-- Whether answer and hang-up always show a short label under the round icon.
-- Whether the call screen uses a dark background in the light theme.

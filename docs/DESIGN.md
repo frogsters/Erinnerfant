@@ -511,3 +511,7 @@ Martin approved the games spec with these decisions:
     overlay, whose text says whether the game stays saved. "Beenden" still asks for the optional reason as before.
   - In Durchgerüttelt "Weiter", "Antworten" and "Überspringen" stay inside their cards instead of moving to the footer.
   - Back on the first "Wer spielt?" (which cannot be cancelled) leaves the game, as before.
+- **Binding context inside controls (issue #137):** a control that hosts content given from outside (`GameScaffoldView`
+  game area, footer and background; `BottomSheetView` content) must put that content into a `Grid` or another normal
+  container. Never use a `ContentPresenter` for this: it is made for control templates and does not pass the
+  `BindingContext` on, so bound texts, `BindableLayout` chips, `IsVisible` conditions and commands stop working.

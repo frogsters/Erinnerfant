@@ -53,7 +53,7 @@ public sealed class Issue152TaskSwipeTests
         drag.Press(300, 100, 300);
         foreach (var (x, y) in points)
         {
-            drag.Move(x, y, offered);
+            drag.Move(x, y, TaskSwipeDirections.From(offered));
         }
 
         return drag;
@@ -66,7 +66,7 @@ public sealed class Issue152TaskSwipeTests
 
         Assert.True(drag.IsDragging);
         Assert.Equal(-120, drag.Offset);
-        Assert.Equal(TaskSwipeAction.Dismiss, drag.Release(All));
+        Assert.Equal(TaskSwipeAction.Dismiss, drag.Release(TaskSwipeDirections.From(All)));
     }
 
     [Fact]
@@ -75,7 +75,7 @@ public sealed class Issue152TaskSwipeTests
         var drag = Drag(All, (340, 100), (420, 100));
 
         Assert.Equal(120, drag.Offset);
-        Assert.Equal(TaskSwipeAction.Later, drag.Release(All));
+        Assert.Equal(TaskSwipeAction.Later, drag.Release(TaskSwipeDirections.From(All)));
     }
 
     [Fact]
@@ -84,7 +84,7 @@ public sealed class Issue152TaskSwipeTests
         var drag = Drag(All, (260, 100), (230, 100));
 
         Assert.True(drag.IsDragging);
-        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+        Assert.Equal(TaskSwipeAction.None, drag.Release(TaskSwipeDirections.From(All)));
     }
 
     [Fact]
@@ -94,7 +94,7 @@ public sealed class Issue152TaskSwipeTests
 
         Assert.Equal(TaskSwipeDragState.Scrolling, drag.State);
         Assert.Equal(0, drag.Offset);
-        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+        Assert.Equal(TaskSwipeAction.None, drag.Release(TaskSwipeDirections.From(All)));
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public sealed class Issue152TaskSwipeTests
         var drag = Drag(All, (295, 103));
 
         Assert.Equal(TaskSwipeDragState.Undecided, drag.State);
-        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+        Assert.Equal(TaskSwipeAction.None, drag.Release(TaskSwipeDirections.From(All)));
     }
 
     [Fact]
@@ -119,10 +119,10 @@ public sealed class Issue152TaskSwipeTests
     {
         var drag = new TaskSwipeDrag();
         drag.Press(10, 100, 10);
-        drag.Move(200, 100, All);
+        drag.Move(200, 100, TaskSwipeDirections.From(All));
 
         Assert.False(drag.IsDragging);
-        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+        Assert.Equal(TaskSwipeAction.None, drag.Release(TaskSwipeDirections.From(All)));
     }
 
     [Fact]
@@ -132,11 +132,11 @@ public sealed class Issue152TaskSwipeTests
 
         Assert.True(drag.IsDragging);
         Assert.Equal(-TaskSwipeDrag.MaxResistance, drag.Offset);
-        Assert.Equal(TaskSwipeAction.None, drag.Release(ProactiveCardSecondaryActions.Later));
+        Assert.Equal(TaskSwipeAction.None, drag.Release(TaskSwipeDirections.From(ProactiveCardSecondaryActions.Later)));
 
         var right = Drag(ProactiveCardSecondaryActions.Dismiss, (400, 100), (600, 100));
         Assert.Equal(TaskSwipeDrag.MaxResistance, right.Offset);
-        Assert.Equal(TaskSwipeAction.None, right.Release(ProactiveCardSecondaryActions.Dismiss));
+        Assert.Equal(TaskSwipeAction.None, right.Release(TaskSwipeDirections.From(ProactiveCardSecondaryActions.Dismiss)));
     }
 
     [Fact]
@@ -144,11 +144,11 @@ public sealed class Issue152TaskSwipeTests
     {
         var left = Drag(ProactiveCardSecondaryActions.Later, (150, 100));
         Assert.True(left.Offset > -TaskSwipeDrag.MaxResistance - 0.01 && left.Offset < 0);
-        Assert.Equal(TaskSwipeAction.None, left.Release(ProactiveCardSecondaryActions.Later));
+        Assert.Equal(TaskSwipeAction.None, left.Release(TaskSwipeDirections.From(ProactiveCardSecondaryActions.Later)));
 
         var right = Drag(ProactiveCardSecondaryActions.Later, (450, 100));
         Assert.Equal(150, right.Offset);
-        Assert.Equal(TaskSwipeAction.Later, right.Release(ProactiveCardSecondaryActions.Later));
+        Assert.Equal(TaskSwipeAction.Later, right.Release(TaskSwipeDirections.From(ProactiveCardSecondaryActions.Later)));
     }
 
     [Fact]
@@ -158,8 +158,8 @@ public sealed class Issue152TaskSwipeTests
         drag.Cancel();
 
         Assert.Equal(0, drag.Offset);
-        Assert.Equal(TaskSwipeDragState.Undecided, drag.Move(100, 100, All));
-        Assert.Equal(TaskSwipeAction.None, drag.Release(All));
+        Assert.Equal(TaskSwipeDragState.Undecided, drag.Move(100, 100, TaskSwipeDirections.From(All)));
+        Assert.Equal(TaskSwipeAction.None, drag.Release(TaskSwipeDirections.From(All)));
     }
 
     [Fact]

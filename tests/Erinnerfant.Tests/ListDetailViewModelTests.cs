@@ -19,6 +19,7 @@ public sealed class ListDetailViewModelTests : IAsyncLifetime
     private readonly FeatureFlagService _features;
     private readonly ListService _service;
     private readonly FakeDialogService _dialogs = new();
+    private readonly ManualTimeProvider _time = new(new DateTimeOffset(2026, 12, 18, 10, 0, 0, TimeSpan.Zero));
 
     public ListDetailViewModelTests()
     {
@@ -157,6 +158,8 @@ public sealed class ListDetailViewModelTests : IAsyncLifetime
             new VoiceInputViewModel(new SpeechToTextStub(), new FakeFeatureFlagService()),
             new FakeNavigation(),
             _dialogs,
+            new InlineUiDispatcher(),
+            _time,
             NullLogger<ListDetailViewModel>.Instance);
         vm.Initialize(listId);
         await vm.LoadCommand.ExecuteAsync(null);

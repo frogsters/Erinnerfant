@@ -63,7 +63,7 @@ public sealed class TaskSwipeDrag
     }
 
     /// <summary>The finger moved; returns the new state.</summary>
-    public TaskSwipeDragState Move(double x, double y, ProactiveCardSecondaryActions offered)
+    public TaskSwipeDragState Move(double x, double y, HorizontalSwipeDirections offered)
     {
         if (!_isTracking || State == TaskSwipeDragState.Scrolling)
         {
@@ -95,16 +95,16 @@ public sealed class TaskSwipeDrag
     /// <summary>
     /// The finger was lifted; returns the action to run, or <see cref="TaskSwipeAction.None"/> when the card snaps back.
     /// </summary>
-    public TaskSwipeAction Release(ProactiveCardSecondaryActions offered)
+    public TaskSwipeAction Release(HorizontalSwipeDirections directions)
     {
         var action = TaskSwipeAction.None;
         if (State == TaskSwipeDragState.Dragging && Math.Abs(_deltaX) >= CommitDistance)
         {
-            if (_deltaX < 0 && offered.HasFlag(ProactiveCardSecondaryActions.Dismiss))
+            if (_deltaX < 0 && directions.HasFlag(HorizontalSwipeDirections.Left))
             {
                 action = TaskSwipeAction.Dismiss;
             }
-            else if (_deltaX > 0 && offered.HasFlag(ProactiveCardSecondaryActions.Later))
+            else if (_deltaX > 0 && directions.HasFlag(HorizontalSwipeDirections.Right))
             {
                 action = TaskSwipeAction.Later;
             }
@@ -123,11 +123,11 @@ public sealed class TaskSwipeDrag
         _deltaX = 0;
     }
 
-    private double DisplayOffset(ProactiveCardSecondaryActions offered)
+    private double DisplayOffset(HorizontalSwipeDirections offered)
     {
         var allowed = _deltaX < 0
-            ? offered.HasFlag(ProactiveCardSecondaryActions.Dismiss)
-            : offered.HasFlag(ProactiveCardSecondaryActions.Later);
+            ? offered.HasFlag(HorizontalSwipeDirections.Left)
+            : offered.HasFlag(HorizontalSwipeDirections.Right);
         if (allowed || _deltaX == 0)
         {
             return _deltaX;

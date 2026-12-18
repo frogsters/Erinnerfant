@@ -6,6 +6,7 @@ using Erinnerfant.Models;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Lists;
+using Erinnerfant.Services.Threading;
 using Microsoft.Extensions.Logging;
 
 namespace Erinnerfant.ViewModels;
@@ -23,8 +24,14 @@ public partial class ListDetailViewModel : ViewModelBase
     private readonly IListService _listService;
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
+    private readonly IUiDispatcher _dispatcher;
+    private readonly TimeProvider _time;
+    private readonly object _undoLock = new();
     private Guid _listId;
     private CancellationTokenSource? _suggestionsCts;
+    private ITimer? _undoTimer;
+    private ListItem? _deletedItem;
+    private int _undoVersion;
 
     [ObservableProperty]
     private string listTitle = string.Empty;
@@ -58,14 +65,27 @@ public partial class ListDetailViewModel : ViewModelBase
         VoiceInputViewModel voice,
         INavigationService navigation,
         IDialogService dialogs,
+        IUiDispatcher dispatcher,
+        TimeProvider timeProvider,
         ILogger<ListDetailViewModel> logger)
         : base(logger)
     {
         _listService = listService;
         _navigation = navigation;
         _dialogs = dialogs;
+        _dispatcher = dispatcher;
+        _time = timeProvider;
         Voice = voice;
     }
+
+    /// <summary>How long the "Rückgängig" bar stays after a swipe deleted an entry (issue #158).</summary>
+    public static readonly TimeSpan UndoDuration = TimeSpan.FromSeconds(7);
+
+    /// <summary>Gets a value indicating whether the "Rückgängig" bar is shown.</summary>
+    public bool IsUndoVisible => _deletedItem is not null;
+
+    /// <summary>Gets the text of the "Rückgängig" bar.</summary>
+    public string UndoText { get; private set; } = string.Empty;
 
     /// <summary>Gets the speech input behind the microphone button.</summary>
     public VoiceInputViewModel Voice { get; }
@@ -243,7 +263,7 @@ public partial class ListDetailViewModel : ViewModelBase
     }
 
     private ListItemViewModel CreateItem(ListItem item) => IsActive
-        ? new ListItemViewModel(item, Menus, ToggleItemAsync, EditItemAsync, DeleteItemAsync)
+        ? new ListItemViewModel(item, Menus, ToggleItemAsync, EditItemAsync, DeleteItemAsync, SwipeDeleteItemAsync)
         : new ListItemViewModel(item, Menus, ToggleItemAsync);
 
     private Task EditItemAsync(ListItemViewModel item) => RunSafeAsync(async () =>
@@ -286,6 +306,91 @@ public partial class ListDetailViewModel : ViewModelBase
         Items.Remove(item);
         HasNoItems = Items.Count == 0;
     });
+
+    private Task SwipeDeleteItemAsync(ListItemViewModel item) => RunSafeAsync(async () =>
+    {
+        var deleted = await _listService.DeleteItemForUndoAsync(item.Id);
+        Items.Remove(item);
+        HasNoItems = Items.Count == 0;
+        ShowUndo(deleted);
+    });
+
+    /// <summary>Restores the entry deleted by the last swipe and hides the "Rückgängig" bar.</summary>
+    [RelayCommand]
+    private Task UndoDeleteAsync() => RunSafeAsync(async () =>
+    {
+        ListItem? deleted;
+        lock (_undoLock)
+        {
+            deleted = _deletedItem;
+        }
+
+        HideUndo();
+        if (deleted is null)
+        {
+            return;
+        }
+
+        await _listService.RestoreItemAsync(deleted);
+        await ReloadItemsAsync();
+    });
+
+    /// <summary>Hides the "Rückgängig" bar, e.g. when the page is left; the deletion stays.</summary>
+    public void DismissUndo() => HideUndo();
+
+    private void ShowUndo(ListItem deleted)
+    {
+        lock (_undoLock)
+        {
+            _undoTimer?.Dispose();
+            _deletedItem = deleted;
+            var version = ++_undoVersion;
+            _undoTimer = _time.CreateTimer(_ => _dispatcher.Post(() => HideUndo(version)), null, UndoDuration, Timeout.InfiniteTimeSpan);
+        }
+
+        UndoText = string.Format(CultureInfo.CurrentCulture, AppResources.ListItemUndoDeletedFormat, deleted.Text);
+        NotifyUndo();
+    }
+
+    private void HideUndo(int? version = null)
+    {
+        lock (_undoLock)
+        {
+            if (version is { } v && v != _undoVersion)
+            {
+                return;
+            }
+
+            _undoTimer?.Dispose();
+            _undoTimer = null;
+            _deletedItem = null;
+        }
+
+        NotifyUndo();
+    }
+
+    private void NotifyUndo()
+    {
+        OnPropertyChanged(nameof(IsUndoVisible));
+        OnPropertyChanged(nameof(UndoText));
+    }
+
+    private async Task ReloadItemsAsync()
+    {
+        var details = await _listService.GetListAsync(_listId);
+        if (details is null)
+        {
+            return;
+        }
+
+        Items.Clear();
+        foreach (var item in details.Items)
+        {
+            Items.Add(CreateItem(item));
+        }
+
+        HasNoItems = Items.Count == 0;
+    }
 
     private Task ToggleItemAsync(ListItemViewModel item) => RunSafeAsync(async () =>
     {

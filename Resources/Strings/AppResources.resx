@@ -1586,6 +1586,21 @@
   <data name="CardActionDismiss" xml:space="preserve">
     <value>Ausblenden</value>
   </data>
+  <data name="ListItemSwipeCheck" xml:space="preserve">
+    <value>Abhaken</value>
+  </data>
+  <data name="ListItemSwipeUncheck" xml:space="preserve">
+    <value>Anhaken</value>
+  </data>
+  <data name="ListItemSwipeDelete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="ListItemUndoDeletedFormat" xml:space="preserve">
+    <value>Gelöscht: {0}</value>
+  </data>
+  <data name="ListItemUndoButtonDescription" xml:space="preserve">
+    <value>Rückgängig, den Eintrag wiederherstellen</value>
+  </data>
   <data name="TasksUndoDismissedFormat" xml:space="preserve">
     <value>Ausgeblendet: {0}</value>
   </data>

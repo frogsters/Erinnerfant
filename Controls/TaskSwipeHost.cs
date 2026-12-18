@@ -42,6 +42,14 @@ public sealed class TaskSwipeHost : ContentView
     public static readonly BindableProperty OfferedActionsProperty =
         BindableProperty.Create(nameof(OfferedActions), typeof(ProactiveCardSecondaryActions), typeof(TaskSwipeHost), ProactiveCardSecondaryActions.None);
 
+    /// <summary>Identifies the <see cref="DirectionsOverride"/> property.</summary>
+    public static readonly BindableProperty DirectionsOverrideProperty =
+        BindableProperty.Create(nameof(DirectionsOverride), typeof(HorizontalSwipeDirections?), typeof(TaskSwipeHost));
+
+    /// <summary>Identifies the <see cref="SwipeRightKeepsContent"/> property.</summary>
+    public static readonly BindableProperty SwipeRightKeepsContentProperty =
+        BindableProperty.Create(nameof(SwipeRightKeepsContent), typeof(bool), typeof(TaskSwipeHost));
+
     private const uint SnapBackDuration = 180;
     private const uint FlyOutDuration = 160;
     private static readonly TimeSpan ResetDelay = TimeSpan.FromMilliseconds(400);
@@ -75,6 +83,29 @@ public sealed class TaskSwipeHost : ContentView
     {
         get => (View?)GetValue(LaterBackgroundProperty);
         set => SetValue(LaterBackgroundProperty, value);
+    }
+
+    /// <summary>Gets the directions this host offers, derived from <see cref="OfferedActions"/> for task cards.</summary>
+    private HorizontalSwipeDirections Directions => DirectionsOverride ?? TaskSwipeDirections.From(OfferedActions);
+
+    /// <summary>
+    /// Gets or sets the directions offered instead of those of <see cref="OfferedActions"/>; used by list entries, which
+    /// offer checking off to the right and deleting to the left (issue #158).
+    /// </summary>
+    public HorizontalSwipeDirections? DirectionsOverride
+    {
+        get => (HorizontalSwipeDirections?)GetValue(DirectionsOverrideProperty);
+        set => SetValue(DirectionsOverrideProperty, value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a completed swipe to the right leaves the content in place and lets it
+    /// slide back, e.g. when a list entry is checked off (issue #158); otherwise the content flies out as on task cards.
+    /// </summary>
+    public bool SwipeRightKeepsContent
+    {
+        get => (bool)GetValue(SwipeRightKeepsContentProperty);
+        set => SetValue(SwipeRightKeepsContentProperty, value);
     }
 
     /// <summary>Gets or sets the command run after a completed swipe to the left.</summary>
@@ -130,7 +161,7 @@ public sealed class TaskSwipeHost : ContentView
             return false;
         }
 
-        var state = _drag.Move(x, y, OfferedActions);
+        var state = _drag.Move(x, y, Directions);
         if (state == TaskSwipeDragState.Dragging)
         {
             SetOffset(_drag.Offset);
@@ -150,13 +181,17 @@ public sealed class TaskSwipeHost : ContentView
         var wasDragging = _drag.IsDragging;
         if (wasDragging)
         {
-            _drag.Move(x, y, OfferedActions);
+            _drag.Move(x, y, Directions);
         }
 
-        var action = _drag.Release(OfferedActions);
+        var action = _drag.Release(Directions);
         if (action == TaskSwipeAction.None)
         {
             _ = SnapBackAsync();
+        }
+        else if (action == TaskSwipeAction.Later && SwipeRightKeepsContent)
+        {
+            RunAndSnapBack(SwipeRightCommand);
         }
         else
         {
@@ -236,6 +271,16 @@ public sealed class TaskSwipeHost : ContentView
             SetOffset(0);
             _isAnimating = false;
         }
+    }
+
+    private void RunAndSnapBack(ICommand? command)
+    {
+        if (command?.CanExecute(null) == true)
+        {
+            command.Execute(null);
+        }
+
+        _ = SnapBackAsync();
     }
 
     private async Task FlyOutAsync(TaskSwipeAction action)

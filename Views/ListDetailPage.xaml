@@ -9,7 +9,8 @@
              x:DataType="vm:ListDetailViewModel"
              Title="{x:Static strings:AppResources.ListDetailTitle}">
 
-    <Grid SafeAreaEdges="All">
+    <Grid SafeAreaEdges="All"
+          RowDefinitions="*,Auto">
         <ScrollView Style="{StaticResource PageScrollView}">
             <VerticalStackLayout Style="{StaticResource PageLayout}">
                 <Label Style="{StaticResource ErrorLabel}"
@@ -79,6 +80,57 @@
                                      BindableLayout.ItemsSource="{Binding Items}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:ListItemViewModel">
+                            <!--
+                                Swipe (issue #158): the entry follows the finger. To the right checks it off or on, to the left
+                                deletes it with "Rückgängig". The cues behind it are decorative.
+                            -->
+                            <controls:TaskSwipeHost SwipeLeftCommand="{Binding SwipeLeftCommand}"
+                                                    SwipeRightCommand="{Binding SwipeRightCommand}"
+                                                    DirectionsOverride="{Binding SwipeDirections}"
+                                                    SwipeRightKeepsContent="True">
+                                <controls:TaskSwipeHost.DismissBackground>
+                                    <Border BackgroundColor="{DynamicResource Emergency}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 16"
+                                            Padding="20,0"
+                                            AutomationProperties.IsInAccessibleTree="False">
+                                        <HorizontalStackLayout HorizontalOptions="End"
+                                                               VerticalOptions="Center"
+                                                               Spacing="{DynamicResource SpacingS}">
+                                            <Label Style="{StaticResource IconLabel}"
+                                                   FontSize="24"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{DynamicResource OnEmergency}"
+                                                   Text="{x:Static res:Icons.Delete}" />
+                                            <Label VerticalOptions="Center"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{DynamicResource OnEmergency}"
+                                                   Text="{x:Static strings:AppResources.ListItemSwipeDelete}" />
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </controls:TaskSwipeHost.DismissBackground>
+                                <controls:TaskSwipeHost.LaterBackground>
+                                    <Border BackgroundColor="{DynamicResource Primary}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 16"
+                                            Padding="20,0"
+                                            AutomationProperties.IsInAccessibleTree="False">
+                                        <HorizontalStackLayout HorizontalOptions="Start"
+                                                               VerticalOptions="Center"
+                                                               Spacing="{DynamicResource SpacingS}">
+                                            <Label Style="{StaticResource IconLabel}"
+                                                   FontSize="24"
+                                                   VerticalOptions="Center"
+                                                   TextColor="{DynamicResource OnPrimary}"
+                                                   Text="{x:Static res:Icons.Check}" />
+                                            <Label VerticalOptions="Center"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{DynamicResource OnPrimary}"
+                                                   Text="{Binding SwipeRightCue}" />
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </controls:TaskSwipeHost.LaterBackground>
+                                <controls:TaskSwipeHost.CardContent>
                             <Border Style="{StaticResource ListItemBorder}"
                                     SemanticProperties.Description="{Binding AccessibleName}">
                                 <!-- A tap checks the entry off; a long press or the three-dot button opens its actions (issue #107). -->
@@ -122,6 +174,8 @@
                                                                 Description="{Binding MoreActionsDescription}" />
                                 </Grid>
                             </Border>
+                                </controls:TaskSwipeHost.CardContent>
+                            </controls:TaskSwipeHost>
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </VerticalStackLayout>
@@ -132,6 +186,37 @@
                         IsVisible="{Binding IsActive}" />
             </VerticalStackLayout>
         </ScrollView>
+
+        <!--
+            "Rückgängig" after a swipe deleted an entry (issue #158): stays for 7 seconds at the bottom with a large
+            button that restores the entry.
+        -->
+        <Border x:Name="UndoBar"
+                Grid.Row="1"
+                Style="{StaticResource CardBorder}"
+                Margin="{DynamicResource SpacingM},0,{DynamicResource SpacingM},{DynamicResource SpacingSM}"
+                Padding="{DynamicResource SpacingM},{DynamicResource SpacingSM}"
+                BackgroundColor="{DynamicResource Primary}"
+                IsVisible="{Binding IsUndoVisible}">
+            <Grid ColumnDefinitions="*,Auto"
+                  ColumnSpacing="{DynamicResource SpacingSM}">
+                <Label VerticalOptions="Center"
+                       Text="{Binding UndoText}"
+                       TextColor="{DynamicResource OnPrimary}"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation"
+                       SemanticProperties.Description="{Binding UndoText}" />
+                <Button Grid.Column="1"
+                        Style="{StaticResource SecondaryButton}"
+                        Text="{x:Static strings:AppResources.TasksUndoButton}"
+                        Command="{Binding UndoDeleteCommand}"
+                        BackgroundColor="{DynamicResource OnPrimary}"
+                        TextColor="{DynamicResource Primary}"
+                        FontAttributes="Bold"
+                        MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.ListItemUndoButtonDescription}" />
+            </Grid>
+        </Border>
 
         <controls:ActionMenuSheetView x:Name="ActionMenuSheet"
                                       BindingContext="{Binding Menus}"

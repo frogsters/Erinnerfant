@@ -39,6 +39,7 @@ public partial class ListDetailPage : ContentPage
     protected override void OnDisappearing()
     {
         _viewModel.Menus.CloseAll();
+        _viewModel.DismissUndo();
         _appearance.PropertyChanged -= OnAppearanceChanged;
         _appearance.Deactivate();
         base.OnDisappearing();

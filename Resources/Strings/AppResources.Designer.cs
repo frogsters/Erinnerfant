@@ -14223,6 +14223,51 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Abhaken.
+        /// </summary>
+        public static string ListItemSwipeCheck {
+            get {
+                return ResourceManager.GetString("ListItemSwipeCheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string ListItemSwipeDelete {
+            get {
+                return ResourceManager.GetString("ListItemSwipeDelete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anhaken.
+        /// </summary>
+        public static string ListItemSwipeUncheck {
+            get {
+                return ResourceManager.GetString("ListItemSwipeUncheck", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rückgängig, den Eintrag wiederherstellen.
+        /// </summary>
+        public static string ListItemUndoButtonDescription {
+            get {
+                return ResourceManager.GetString("ListItemUndoButtonDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gelöscht: {0}.
+        /// </summary>
+        public static string ListItemUndoDeletedFormat {
+            get {
+                return ResourceManager.GetString("ListItemUndoDeletedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Löschen.
         /// </summary>
         public static string ListItemMenuDelete {

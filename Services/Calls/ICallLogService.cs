@@ -46,8 +46,16 @@ public interface ICallLogService
     Task<Event> SaveManualCallNoteAsync(ManualCallNote note);
 
     /// <summary>
+    /// Imports recent entries from the device call log retroactively into <see cref="CallRecord"/>s while Erinnerfant
+    /// holds <c>ROLE_DIALER</c> (issue #132), without duplicating existing records or notifying about old calls.
+    /// Returns <c>0</c> without reading the call log whenever the role is not held.
+    /// </summary>
+    Task<int> SyncCallHistoryAsync(CancellationToken cancellationToken = default);
+
+    /// <summary>
     /// Runs <see cref="CheckForNewCallAsync"/> for a detected call that could not be announced yet, e.g. while notifications
-    /// were off; called on app start. Never throws.
+    /// were off, and imports retroactive device call history while <c>ROLE_DIALER</c> is held; called on app start and
+    /// resume. Never throws.
     /// </summary>
     Task CheckPendingCallAsync();
 }

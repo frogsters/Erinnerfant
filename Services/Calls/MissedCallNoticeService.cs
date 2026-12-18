@@ -81,9 +81,17 @@ public sealed class MissedCallNoticeService : IMissedCallNoticeService
     /// <inheritdoc />
     public void RecordMissedCall(DateTime rangAtUtc)
     {
-        Update("missed call", state => state with
+        Update("missed call", state =>
         {
-            MissedAtUtc = state.MissedAtUtc.Append(rangAtUtc).Order().TakeLast(Capacity).ToList()
+            if (state.ClearedAtUtc is { } cleared && rangAtUtc <= cleared)
+            {
+                return state;
+            }
+
+            return state with
+            {
+                MissedAtUtc = state.MissedAtUtc.Append(rangAtUtc).Order().TakeLast(Capacity).ToList()
+            };
         });
     }
 

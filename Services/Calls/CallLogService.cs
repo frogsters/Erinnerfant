@@ -27,6 +27,15 @@ public sealed class CallLogService : ICallLogService
     /// <summary>Number of detected calls read for the list of recent calls.</summary>
     public const int RecentEntryCount = 30;
 
+    /// <summary>Maximum number of device call log entries imported retroactively per sync (issue #132).</summary>
+    public const int HistoryImportCount = 200;
+
+    /// <summary>Two records for the same caller and direction within this window count as the same call.</summary>
+    public static readonly TimeSpan DuplicateWindow = TimeSpan.FromMinutes(2);
+
+    /// <summary>Only missed calls within this window are forwarded to the start-page missed-call banner on import.</summary>
+    public static readonly TimeSpan MissedCallBannerWindow = TimeSpan.FromHours(24);
+
     private readonly ICallHistory _reader;
     private readonly ICallNotificationService _notifications;
     private readonly ICallRecordRepository _calls;
@@ -36,6 +45,7 @@ public sealed class CallLogService : ICallLogService
     private readonly IContactCallTracker _contactCalls;
     private readonly TimeProvider _timeProvider;
     private readonly ILogger<CallLogService> _logger;
+    private readonly IMissedCallNoticeService? _missedCalls;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CallLogService"/> class.
@@ -49,7 +59,8 @@ public sealed class CallLogService : ICallLogService
         IFeatureFlagService features,
         IContactCallTracker contactCalls,
         TimeProvider timeProvider,
-        ILogger<CallLogService> logger)
+        ILogger<CallLogService> logger,
+        IMissedCallNoticeService? missedCalls = null)
     {
         _reader = reader;
         _notifications = notifications;
@@ -60,6 +71,7 @@ public sealed class CallLogService : ICallLogService
         _contactCalls = contactCalls;
         _timeProvider = timeProvider;
         _logger = logger;
+        _missedCalls = missedCalls;
     }
 
     private DateTime UtcNow => _timeProvider.GetUtcNow().UtcDateTime;
@@ -296,17 +308,111 @@ public sealed class CallLogService : ICallLogService
     }
 
     /// <inheritdoc />
+    public async Task<int> SyncCallHistoryAsync(CancellationToken cancellationToken = default)
+    {
+        await _features.InitializeAsync(cancellationToken);
+        if (!_features.IsEnabled(FeatureNames.CallLog) || !_reader.IsSupported || !_reader.HasAccess || !_reader.IsUsingDeviceCallLog)
+        {
+            return 0;
+        }
+
+        var entries = (await _reader.GetRecentCallsAsync(HistoryImportCount, cancellationToken))
+            .Where(e => e.Direction != CallDirection.Unknown)
+            .OrderBy(e => e.TimestampUtc)
+            .ToList();
+        if (entries.Count == 0)
+        {
+            return 0;
+        }
+
+        var existingById = await _calls.GetByExternalIdsAsync(entries.Select(e => e.ExternalCallId));
+        var minUtc = entries[0].TimestampUtc - DuplicateWindow;
+        var maxUtc = entries[^1].TimestampUtc + DuplicateWindow;
+        var existingInRange = (await _calls.GetBetweenAsync(minUtc, maxUtc)).ToList();
+        var people = await _people.GetPeopleAsync();
+        var nowUtc = UtcNow;
+        var imported = 0;
+
+        foreach (var entry in entries)
+        {
+            if (existingById.ContainsKey(entry.ExternalCallId) || IsDuplicateOfExisting(entry, existingInRange))
+            {
+                continue;
+            }
+
+            var person = MatchPerson(people, entry.ContactName);
+            var record = CallRecord.FromEntry(entry, person?.Id);
+            if (await _calls.TryAddAsync(record))
+            {
+                imported++;
+                existingInRange.Add(record);
+                if (entry.Direction == CallDirection.Missed && _missedCalls is not null
+                    && nowUtc - entry.TimestampUtc <= MissedCallBannerWindow)
+                {
+                    _missedCalls.RecordMissedCall(entry.TimestampUtc);
+                }
+            }
+        }
+
+        await RecordContactCallsAsync(entries);
+        if (imported > 0)
+        {
+            _logger.LogInformation("Imported {Count} call history entries from the device call log", imported);
+        }
+
+        return imported;
+    }
+
+    /// <inheritdoc />
     public async Task CheckPendingCallAsync()
     {
         try
         {
             var result = await CheckForNewCallAsync();
             _logger.LogDebug("Pending call check: {Status}", result.Status);
+            await SyncCallHistoryAsync();
         }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Checking for a pending call failed");
         }
+    }
+
+    private static bool IsDuplicateOfExisting(CallLogEntry entry, IReadOnlyList<CallRecord> existing)
+    {
+        var entryKey = PhoneNumberMatcher.GetMatchKey(entry.PhoneNumber);
+        var entryName = entry.ContactName?.Trim();
+        foreach (var record in existing)
+        {
+            if (record.Direction != entry.Direction)
+            {
+                continue;
+            }
+
+            if (Math.Abs((record.TimestampUtc - entry.TimestampUtc).TotalSeconds) > DuplicateWindow.TotalSeconds)
+            {
+                continue;
+            }
+
+            var recordKey = PhoneNumberMatcher.GetMatchKey(record.PhoneNumber);
+            if (entryKey is not null && recordKey is not null)
+            {
+                if (string.Equals(entryKey, recordKey, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+
+                continue;
+            }
+
+            if (!string.IsNullOrEmpty(entryName)
+                && string.Equals(entryName, record.ContactName?.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private Task RecordContactCallsAsync(IEnumerable<CallLogEntry> entries) =>

@@ -190,6 +190,7 @@ public sealed class AppAccessCoordinator
         _wasStopped = false;
 
         // Picks up permissions granted or withdrawn in the system settings meanwhile.
+        _ = _callLog.CheckPendingCallAsync();
         _ = _placeTracking.SyncTrackingAsync();
         _ = RunProactiveWorkerAsync();
         try

@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.Input;
+using Erinnerfant.Data;
 using Erinnerfant.Models;
+using Erinnerfant.Models.HomeWidgets;
 using Erinnerfant.Resources;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
@@ -37,6 +39,8 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
     private readonly IDashboardWidgetSettingsService _widgets;
     private readonly TimeProvider _time;
     private readonly IUiDispatcher _dispatcher;
+    private readonly IHomeWidgetLayoutRepository? _widgetLayout;
+    private IReadOnlyList<Guid>? _manualOrder;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DashboardContactsViewModel"/> class.
@@ -54,7 +58,8 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         ISettingsService settings,
         IUiDispatcher dispatcher,
         ILogger<DashboardContactsViewModel> logger,
-        IInCallNavigator? inCallNavigator = null)
+        IInCallNavigator? inCallNavigator = null,
+        IHomeWidgetLayoutRepository? widgetLayout = null)
         : base(logger, settings, dispatcher, ResponsiveGridColumns.Contacts)
     {
         _contacts = contacts;
@@ -68,6 +73,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         _widgets = widgets;
         _time = time;
         _dispatcher = dispatcher;
+        _widgetLayout = widgetLayout;
     }
 
     /// <summary>Gets the contacts shown.</summary>
@@ -103,6 +109,7 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         }
 
         await _favorites.EnsureMigratedAsync();
+        await LoadManualOrderAsync();
         var cached = _contactCache.Current;
         ShowContacts((cached ?? await _contactCache.GetAsync()).Contacts);
         if (cached is not null && !_contactCache.IsFresh)
@@ -131,13 +138,42 @@ public sealed partial class DashboardContactsViewModel : DashboardWidgetSectionV
         }
     }
 
+    private async Task LoadManualOrderAsync()
+    {
+        if (_widgetLayout is null)
+        {
+            _manualOrder = null;
+            return;
+        }
+
+        try
+        {
+            var instance = await _widgetLayout.GetFirstByTypeAsync(HomeWidgetTypes.ContactsFavorites);
+            if (instance is null)
+            {
+                _manualOrder = null;
+                return;
+            }
+
+            var config = HomeWidgetConfigSerializer.Deserialize<FavoritesWidgetConfig>(instance.ConfigJson);
+            _manualOrder = config.ManualOrder && config.OrderedContactIds.Count > 0
+                ? config.OrderedContactIds
+                : null;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning(ex, "Could not read manual contact order from favorites widget config");
+            _manualOrder = null;
+        }
+    }
+
     private void ShowContacts(IReadOnlyList<SocialContact> stored)
     {
         var settings = _widgets.Current;
         var now = _time.GetUtcNow();
         var callLogAvailable = _features.IsEnabled(FeatureNames.CallLog) && _features.IsEnabled(FeatureNames.Diary);
         var candidates = new List<ContactAvatarViewModel>();
-        foreach (var contact in Select(stored, _favorites.FavoriteIds))
+        foreach (var contact in StartPageContacts.SelectFavorites(stored, _favorites.FavoriteIds, _manualOrder))
         {
             var id = contact.Id;
             var actions = new List<(string, string, Func<Task>)>

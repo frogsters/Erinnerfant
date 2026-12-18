@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Erinnerfant.Controls"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:themes="clr-namespace:Erinnerfant.Resources.Themes"
+             xmlns:vm="clr-namespace:Erinnerfant.ViewModels"
+             x:Class="Erinnerfant.Views.GalleryManagementPage"
+             controls:SystemFontScaling.IsEnabled="False"
+             x:DataType="vm:GalleryManagementViewModel"
+             Title="{x:Static strings:AppResources.GalleryManagementTitle}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <themes:SettingsSizes />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView Style="{StaticResource PageScrollView}">
+        <VerticalStackLayout Style="{StaticResource PageLayout}">
+            <Label Style="{StaticResource SecondaryLabel}"
+                   Text="{x:Static strings:AppResources.GalleryManagementIntro}" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}" />
+
+            <Button Text="{x:Static strings:AppResources.GalleryManagementAddButton}"
+                    Command="{Binding CreateGalleryCommand}" />
+
+            <Border Style="{StaticResource CardBorder}"
+                    IsVisible="{Binding HasNoGalleries}">
+                <Label Style="{StaticResource SecondaryLabel}"
+                       Text="{x:Static strings:AppResources.GalleryManagementEmptyHint}" />
+            </Border>
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 BindableLayout.ItemsSource="{Binding Galleries}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GalleryManagementItemViewModel">
+                        <Border Style="{StaticResource CardBorder}">
+                            <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                                <Grid ColumnDefinitions="72,*,Auto"
+                                      ColumnSpacing="{DynamicResource SpacingSM}">
+                                    <Border WidthRequest="72"
+                                            HeightRequest="72"
+                                            StrokeShape="RoundRectangle 10"
+                                            StrokeThickness="0"
+                                            BackgroundColor="{DynamicResource SurfaceVariant}">
+                                        <Grid>
+                                            <Image Source="{Binding CoverFilePath}"
+                                                   Aspect="AspectFill"
+                                                   IsVisible="{Binding HasCover}" />
+                                            <Label Style="{StaticResource IconLabel}"
+                                                   Text="{x:Static res:Icons.PhotoLibrary}"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"
+                                                   IsVisible="{Binding HasNoCover}" />
+                                        </Grid>
+                                    </Border>
+
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center"
+                                                         Spacing="2">
+                                        <Label Style="{StaticResource SubheadlineLabel}"
+                                               Text="{Binding Title}"
+                                               MaxLines="2"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               Text="{Binding PhotoCountText}" />
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               Text="{Binding BadgesText}"
+                                               IsVisible="{Binding HasBadges}" />
+                                    </VerticalStackLayout>
+
+                                    <HorizontalStackLayout Grid.Column="2"
+                                                           Spacing="4"
+                                                           VerticalOptions="Center">
+                                        <Button Style="{StaticResource SecondaryButton}"
+                                                FontFamily="{x:Static res:Icons.FontAlias}"
+                                                Text="{x:Static res:Icons.ArrowUp}"
+                                                WidthRequest="48"
+                                                Padding="0"
+                                                SemanticProperties.Description="{x:Static strings:AppResources.GalleryManagementMoveUpDescription}"
+                                                Command="{Binding MoveUpCommand}" />
+                                        <Button Style="{StaticResource SecondaryButton}"
+                                                FontFamily="{x:Static res:Icons.FontAlias}"
+                                                Text="{x:Static res:Icons.ArrowDown}"
+                                                WidthRequest="48"
+                                                Padding="0"
+                                                SemanticProperties.Description="{x:Static strings:AppResources.GalleryManagementMoveDownDescription}"
+                                                Command="{Binding MoveDownCommand}" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+
+                                <Grid ColumnDefinitions="*,*"
+                                      ColumnSpacing="{DynamicResource SpacingS}">
+                                    <Button Style="{StaticResource SecondaryButton}"
+                                            Text="{x:Static strings:AppResources.GalleryManagementEditButton}"
+                                            Command="{Binding EditCommand}" />
+                                    <Button Grid.Column="1"
+                                            Style="{StaticResource SecondaryButton}"
+                                            Text="{x:Static strings:AppResources.GalleryManagementDeleteButton}"
+                                            Command="{Binding DeleteCommand}" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -16490,5 +16490,599 @@ namespace Erinnerfant.Resources.Strings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to Galerien.
+        /// </summary>
+        public static string NavGalleries {
+            get {
+                return ResourceManager.GetString("NavGalleries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerien.
+        /// </summary>
+        public static string GalleriesTitle {
+            get {
+                return ResourceManager.GetString("GalleriesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Galerien.
+        /// </summary>
+        public static string GalleriesEmptyTitle {
+            get {
+                return ResourceManager.GetString("GalleriesEmptyTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Angehörige können in den Einstellungen Erinnerungs-Galerien mit Fotos und Beschreibungen anlegen..
+        /// </summary>
+        public static string GalleriesEmptyHint {
+            get {
+                return ResourceManager.GetString("GalleriesEmptyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos.
+        /// </summary>
+        public static string GalleriesPhotoCountFormat {
+            get {
+                return ResourceManager.GetString("GalleriesPhotoCountFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Foto.
+        /// </summary>
+        public static string GalleriesPhotoCountSingle {
+            get {
+                return ResourceManager.GetString("GalleriesPhotoCountSingle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Fotos.
+        /// </summary>
+        public static string GalleriesPhotoCountZero {
+            get {
+                return ResourceManager.GetString("GalleriesPhotoCountZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerie.
+        /// </summary>
+        public static string GalleryViewerTitle {
+            get {
+                return ResourceManager.GetString("GalleryViewerTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} von {1}.
+        /// </summary>
+        public static string GalleryViewerCounterFormat {
+            get {
+                return ResourceManager.GetString("GalleryViewerCounterFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück.
+        /// </summary>
+        public static string GalleryViewerPreviousButton {
+            get {
+                return ResourceManager.GetString("GalleryViewerPreviousButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Weiter.
+        /// </summary>
+        public static string GalleryViewerNextButton {
+            get {
+                return ResourceManager.GetString("GalleryViewerNextButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vorlesen.
+        /// </summary>
+        public static string GalleryViewerReadAloudButton {
+            get {
+                return ResourceManager.GetString("GalleryViewerReadAloudButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vorlesen stoppen.
+        /// </summary>
+        public static string GalleryViewerStopReadingButton {
+            get {
+                return ResourceManager.GetString("GalleryViewerStopReadingButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Galerie enthält noch keine Fotos..
+        /// </summary>
+        public static string GalleryViewerEmptyMessage {
+            get {
+                return ResourceManager.GetString("GalleryViewerEmptyMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungs-Galerien.
+        /// </summary>
+        public static string PhotoSettingsGalleriesTitle {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleriesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kurierte Fotoalben mit persönlichen Beschreibungen zu Personen, Orten, Lebensabschnitten oder Ereignissen. Jede Galerie lässt sich optional für Spiele und das Startseiten-Fotowidget freigeben..
+        /// </summary>
+        public static string PhotoSettingsGalleriesHint {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleriesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Galerien, {1} Fotos.
+        /// </summary>
+        public static string PhotoSettingsGalleriesSummaryFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleriesSummaryFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Galerie, {0} Fotos.
+        /// </summary>
+        public static string PhotoSettingsGalleriesSummarySingleFormat {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleriesSummarySingleFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Galerien angelegt..
+        /// </summary>
+        public static string PhotoSettingsGalleriesEmptySummary {
+            get {
+                return ResourceManager.GetString("PhotoSettingsGalleriesEmptySummary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerien verwalten.
+        /// </summary>
+        public static string PhotoSettingsManageGalleriesButton {
+            get {
+                return ResourceManager.GetString("PhotoSettingsManageGalleriesButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerien verwalten.
+        /// </summary>
+        public static string GalleryManagementTitle {
+            get {
+                return ResourceManager.GetString("GalleryManagementTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lege hier kurierte Foto-Galerien an, ordne sie und entscheide pro Galerie, ob ihre Fotos in Spielen oder im Startseiten-Fotowidget erscheinen dürfen..
+        /// </summary>
+        public static string GalleryManagementIntro {
+            get {
+                return ResourceManager.GetString("GalleryManagementIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neue Galerie anlegen.
+        /// </summary>
+        public static string GalleryManagementAddButton {
+            get {
+                return ResourceManager.GetString("GalleryManagementAddButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Galerien vorhanden. Tippe oben auf „Neue Galerie anlegen“, um das erste Erinnerungsalbum zu erstellen..
+        /// </summary>
+        public static string GalleryManagementEmptyHint {
+            get {
+                return ResourceManager.GetString("GalleryManagementEmptyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neue Galerie.
+        /// </summary>
+        public static string GalleryManagementCreateTitle {
+            get {
+                return ResourceManager.GetString("GalleryManagementCreateTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Wie soll die Galerie heißen? (z. B. Familie, Reisen, Unser Garten).
+        /// </summary>
+        public static string GalleryManagementCreateMessage {
+            get {
+                return ResourceManager.GetString("GalleryManagementCreateMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anlegen.
+        /// </summary>
+        public static string GalleryManagementCreateAccept {
+            get {
+                return ResourceManager.GetString("GalleryManagementCreateAccept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Bearbeiten.
+        /// </summary>
+        public static string GalleryManagementEditButton {
+            get {
+                return ResourceManager.GetString("GalleryManagementEditButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string GalleryManagementDeleteButton {
+            get {
+                return ResourceManager.GetString("GalleryManagementDeleteButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerie löschen?.
+        /// </summary>
+        public static string GalleryManagementDeleteTitle {
+            get {
+                return ResourceManager.GetString("GalleryManagementDeleteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Möchtest du die Galerie „{0}“ inklusive aller darin gespeicherten Fotokopien löschen? Die Originale auf dem Gerät bleiben erhalten..
+        /// </summary>
+        public static string GalleryManagementDeleteMessageFormat {
+            get {
+                return ResourceManager.GetString("GalleryManagementDeleteMessageFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Löschen.
+        /// </summary>
+        public static string GalleryManagementDeleteAccept {
+            get {
+                return ResourceManager.GetString("GalleryManagementDeleteAccept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Für Spiele.
+        /// </summary>
+        public static string GalleryManagementBadgeGames {
+            get {
+                return ResourceManager.GetString("GalleryManagementBadgeGames", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Startseite.
+        /// </summary>
+        public static string GalleryManagementBadgeWidget {
+            get {
+                return ResourceManager.GetString("GalleryManagementBadgeWidget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerie nach oben verschieben.
+        /// </summary>
+        public static string GalleryManagementMoveUpDescription {
+            get {
+                return ResourceManager.GetString("GalleryManagementMoveUpDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerie nach unten verschieben.
+        /// </summary>
+        public static string GalleryManagementMoveDownDescription {
+            get {
+                return ResourceManager.GetString("GalleryManagementMoveDownDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerie bearbeiten.
+        /// </summary>
+        public static string GalleryEditTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Umbenennen.
+        /// </summary>
+        public static string GalleryEditRenameButton {
+            get {
+                return ResourceManager.GetString("GalleryEditRenameButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Galerie umbenennen.
+        /// </summary>
+        public static string GalleryEditRenameTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditRenameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Name für diese Galerie:.
+        /// </summary>
+        public static string GalleryEditRenameMessage {
+            get {
+                return ResourceManager.GetString("GalleryEditRenameMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string GalleryEditRenameAccept {
+            get {
+                return ResourceManager.GetString("GalleryEditRenameAccept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Für Spiele freigeben.
+        /// </summary>
+        public static string GalleryEditEnableForGamesTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditEnableForGamesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos dieser Galerie dürfen im Bilderpuzzle und im Foto-Pool verwendet werden..
+        /// </summary>
+        public static string GalleryEditEnableForGamesHint {
+            get {
+                return ResourceManager.GetString("GalleryEditEnableForGamesHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auf Startseite zeigen.
+        /// </summary>
+        public static string GalleryEditShowInWidgetTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditShowInWidgetTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos dieser Galerie werden im Startseiten-Fotowidget zufällig eingeblendet..
+        /// </summary>
+        public static string GalleryEditShowInWidgetHint {
+            get {
+                return ResourceManager.GetString("GalleryEditShowInWidgetHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos hinzufügen.
+        /// </summary>
+        public static string GalleryEditAddPhotosButton {
+            get {
+                return ResourceManager.GetString("GalleryEditAddPhotosButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fotos in dieser Galerie.
+        /// </summary>
+        public static string GalleryEditPhotosTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditPhotosTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Galerie enthält noch keine Fotos. Tippe auf „Fotos hinzufügen“, um Bilder vom Gerät auszuwählen..
+        /// </summary>
+        public static string GalleryEditPhotosEmptyHint {
+            get {
+                return ResourceManager.GetString("GalleryEditPhotosEmptyHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Beschreibung.
+        /// </summary>
+        public static string GalleryEditCaptionPlaceholder {
+            get {
+                return ResourceManager.GetString("GalleryEditCaptionPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Beschreibung.
+        /// </summary>
+        public static string GalleryEditCaptionButton {
+            get {
+                return ResourceManager.GetString("GalleryEditCaptionButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Beschreibung bearbeiten.
+        /// </summary>
+        public static string GalleryEditCaptionTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditCaptionTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Kurzer Erinnerungstext zu diesem Foto (z. B. wer zu sehen ist, wann und wo):.
+        /// </summary>
+        public static string GalleryEditCaptionMessage {
+            get {
+                return ResourceManager.GetString("GalleryEditCaptionMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string GalleryEditCaptionAccept {
+            get {
+                return ResourceManager.GetString("GalleryEditCaptionAccept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Titelbild.
+        /// </summary>
+        public static string GalleryEditCoverBadge {
+            get {
+                return ResourceManager.GetString("GalleryEditCoverBadge", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Als Titelbild.
+        /// </summary>
+        public static string GalleryEditSetCoverButton {
+            get {
+                return ResourceManager.GetString("GalleryEditSetCoverButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Foto entfernen?.
+        /// </summary>
+        public static string GalleryEditDeletePhotoTitle {
+            get {
+                return ResourceManager.GetString("GalleryEditDeletePhotoTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Soll dieses Foto aus der Galerie entfernt werden? Das Original auf dem Gerät bleibt erhalten..
+        /// </summary>
+        public static string GalleryEditDeletePhotoMessage {
+            get {
+                return ResourceManager.GetString("GalleryEditDeletePhotoMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Entfernen.
+        /// </summary>
+        public static string GalleryEditDeletePhotoAccept {
+            get {
+                return ResourceManager.GetString("GalleryEditDeletePhotoAccept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Fotos hinzugefügt..
+        /// </summary>
+        public static string GalleryEditImportResultFormat {
+            get {
+                return ResourceManager.GetString("GalleryEditImportResultFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Dateien konnten nicht übernommen werden..
+        /// </summary>
+        public static string GalleryEditImportFailedFormat {
+            get {
+                return ResourceManager.GetString("GalleryEditImportFailedFormat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Foto nach oben verschieben.
+        /// </summary>
+        public static string GalleryEditPhotoMoveUpDescription {
+            get {
+                return ResourceManager.GetString("GalleryEditPhotoMoveUpDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Foto nach unten verschieben.
+        /// </summary>
+        public static string GalleryEditPhotoMoveDownDescription {
+            get {
+                return ResourceManager.GetString("GalleryEditPhotoMoveDownDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungsfotos.
+        /// </summary>
+        public static string DashboardGalleryTitle {
+            get {
+                return ResourceManager.GetString("DashboardGalleryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tippen, um dieses Foto in der Galerie zu öffnen..
+        /// </summary>
+        public static string DashboardGalleryHint {
+            get {
+                return ResourceManager.GetString("DashboardGalleryHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerungsfotos auf der Startseite.
+        /// </summary>
+        public static string DashboardWidgetGalleryTitle {
+            get {
+                return ResourceManager.GetString("DashboardWidgetGalleryTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Zeigt zufällig wechselnde Fotos aus den dafür freigegebenen Galerien. Ohne freigegebene Fotos bleibt das Widget ausgeblendet..
+        /// </summary>
+        public static string DashboardWidgetGalleryHint {
+            get {
+                return ResourceManager.GetString("DashboardWidgetGalleryHint", resourceCulture);
+            }
+        }
+        
     }
 }

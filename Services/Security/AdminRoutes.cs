@@ -15,6 +15,8 @@ public static class AdminRoutes
         Routes.PermissionsSettings,
         Routes.QuickLaunchSettings,
         Routes.PhotoSettings,
+        Routes.GalleryManagement,
+        Routes.GalleryEdit,
         Routes.AdminDashboard,
         Routes.AdminProfile,
         Routes.Setup,

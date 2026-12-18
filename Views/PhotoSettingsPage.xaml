@@ -32,6 +32,19 @@
                 <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
                     <Label Style="{StaticResource SubheadlineLabel}"
                            SemanticProperties.HeadingLevel="Level2"
+                           Text="{x:Static strings:AppResources.PhotoSettingsGalleriesTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           Text="{x:Static strings:AppResources.PhotoSettingsGalleriesHint}" />
+                    <Label Text="{Binding GalleriesSummaryText}" />
+                    <Button Text="{x:Static strings:AppResources.PhotoSettingsManageGalleriesButton}"
+                            Command="{Binding ManageGalleriesCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Style="{StaticResource TextGroupLayout}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           SemanticProperties.HeadingLevel="Level2"
                            Text="{x:Static strings:AppResources.PhotoSettingsOwnPhotosTitle}" />
                     <Label Style="{StaticResource SecondaryLabel}"
                            Text="{x:Static strings:AppResources.PhotoSettingsOwnPhotosHint}" />

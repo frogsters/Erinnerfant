@@ -197,4 +197,16 @@ public static class Routes
 
     /// <summary>Sub-page listing all Android permissions and system roles with their live status (admin tier, issue #124).</summary>
     public const string PermissionsSettings = "PermissionsSettingsPage";
+
+    /// <summary>Senior overview of curated memory galleries (issue #128).</summary>
+    public const string Galleries = "GalleriesPage";
+
+    /// <summary>Senior detail view browsing photos of one curated gallery with optional read-aloud (issue #128).</summary>
+    public const string GalleryViewer = "GalleryViewerPage";
+
+    /// <summary>Admin page listing and managing curated memory galleries (admin tier, issue #128).</summary>
+    public const string GalleryManagement = "GalleryManagementPage";
+
+    /// <summary>Admin page editing one curated gallery and its photo descriptions (admin tier, issue #128).</summary>
+    public const string GalleryEdit = "GalleryEditPage";
 }

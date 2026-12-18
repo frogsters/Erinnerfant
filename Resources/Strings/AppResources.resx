@@ -5537,4 +5537,202 @@
   <data name="SettingsPreviewSampleText" xml:space="preserve">
     <value>Aa</value>
   </data>
+  <data name="NavGalleries" xml:space="preserve">
+    <value>Galerien</value>
+  </data>
+  <data name="GalleriesTitle" xml:space="preserve">
+    <value>Galerien</value>
+  </data>
+  <data name="GalleriesEmptyTitle" xml:space="preserve">
+    <value>Noch keine Galerien</value>
+  </data>
+  <data name="GalleriesEmptyHint" xml:space="preserve">
+    <value>Angehörige können in den Einstellungen Erinnerungs-Galerien mit Fotos und Beschreibungen anlegen.</value>
+  </data>
+  <data name="GalleriesPhotoCountFormat" xml:space="preserve">
+    <value>{0} Fotos</value>
+  </data>
+  <data name="GalleriesPhotoCountSingle" xml:space="preserve">
+    <value>1 Foto</value>
+  </data>
+  <data name="GalleriesPhotoCountZero" xml:space="preserve">
+    <value>Noch keine Fotos</value>
+  </data>
+  <data name="GalleryViewerTitle" xml:space="preserve">
+    <value>Galerie</value>
+  </data>
+  <data name="GalleryViewerCounterFormat" xml:space="preserve">
+    <value>{0} von {1}</value>
+  </data>
+  <data name="GalleryViewerPreviousButton" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="GalleryViewerNextButton" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="GalleryViewerReadAloudButton" xml:space="preserve">
+    <value>Vorlesen</value>
+  </data>
+  <data name="GalleryViewerStopReadingButton" xml:space="preserve">
+    <value>Vorlesen stoppen</value>
+  </data>
+  <data name="GalleryViewerEmptyMessage" xml:space="preserve">
+    <value>Diese Galerie enthält noch keine Fotos.</value>
+  </data>
+  <data name="PhotoSettingsGalleriesTitle" xml:space="preserve">
+    <value>Erinnerungs-Galerien</value>
+  </data>
+  <data name="PhotoSettingsGalleriesHint" xml:space="preserve">
+    <value>Kurierte Fotoalben mit persönlichen Beschreibungen zu Personen, Orten, Lebensabschnitten oder Ereignissen. Jede Galerie lässt sich optional für Spiele und das Startseiten-Fotowidget freigeben.</value>
+  </data>
+  <data name="PhotoSettingsGalleriesSummaryFormat" xml:space="preserve">
+    <value>{0} Galerien, {1} Fotos</value>
+  </data>
+  <data name="PhotoSettingsGalleriesSummarySingleFormat" xml:space="preserve">
+    <value>1 Galerie, {0} Fotos</value>
+  </data>
+  <data name="PhotoSettingsGalleriesEmptySummary" xml:space="preserve">
+    <value>Noch keine Galerien angelegt.</value>
+  </data>
+  <data name="PhotoSettingsManageGalleriesButton" xml:space="preserve">
+    <value>Galerien verwalten</value>
+  </data>
+  <data name="GalleryManagementTitle" xml:space="preserve">
+    <value>Galerien verwalten</value>
+  </data>
+  <data name="GalleryManagementIntro" xml:space="preserve">
+    <value>Lege hier kurierte Foto-Galerien an, ordne sie und entscheide pro Galerie, ob ihre Fotos in Spielen oder im Startseiten-Fotowidget erscheinen dürfen.</value>
+  </data>
+  <data name="GalleryManagementAddButton" xml:space="preserve">
+    <value>Neue Galerie anlegen</value>
+  </data>
+  <data name="GalleryManagementEmptyHint" xml:space="preserve">
+    <value>Noch keine Galerien vorhanden. Tippe oben auf „Neue Galerie anlegen“, um das erste Erinnerungsalbum zu erstellen.</value>
+  </data>
+  <data name="GalleryManagementCreateTitle" xml:space="preserve">
+    <value>Neue Galerie</value>
+  </data>
+  <data name="GalleryManagementCreateMessage" xml:space="preserve">
+    <value>Wie soll die Galerie heißen? (z. B. Familie, Reisen, Unser Garten)</value>
+  </data>
+  <data name="GalleryManagementCreateAccept" xml:space="preserve">
+    <value>Anlegen</value>
+  </data>
+  <data name="GalleryManagementEditButton" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="GalleryManagementDeleteButton" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="GalleryManagementDeleteTitle" xml:space="preserve">
+    <value>Galerie löschen?</value>
+  </data>
+  <data name="GalleryManagementDeleteMessageFormat" xml:space="preserve">
+    <value>Möchtest du die Galerie „{0}“ inklusive aller darin gespeicherten Fotokopien löschen? Die Originale auf dem Gerät bleiben erhalten.</value>
+  </data>
+  <data name="GalleryManagementDeleteAccept" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="GalleryManagementBadgeGames" xml:space="preserve">
+    <value>Für Spiele</value>
+  </data>
+  <data name="GalleryManagementBadgeWidget" xml:space="preserve">
+    <value>Startseite</value>
+  </data>
+  <data name="GalleryManagementMoveUpDescription" xml:space="preserve">
+    <value>Galerie nach oben verschieben</value>
+  </data>
+  <data name="GalleryManagementMoveDownDescription" xml:space="preserve">
+    <value>Galerie nach unten verschieben</value>
+  </data>
+  <data name="GalleryEditTitle" xml:space="preserve">
+    <value>Galerie bearbeiten</value>
+  </data>
+  <data name="GalleryEditRenameButton" xml:space="preserve">
+    <value>Umbenennen</value>
+  </data>
+  <data name="GalleryEditRenameTitle" xml:space="preserve">
+    <value>Galerie umbenennen</value>
+  </data>
+  <data name="GalleryEditRenameMessage" xml:space="preserve">
+    <value>Neuer Name für diese Galerie:</value>
+  </data>
+  <data name="GalleryEditRenameAccept" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="GalleryEditEnableForGamesTitle" xml:space="preserve">
+    <value>Für Spiele freigeben</value>
+  </data>
+  <data name="GalleryEditEnableForGamesHint" xml:space="preserve">
+    <value>Fotos dieser Galerie dürfen im Bilderpuzzle und im Foto-Pool verwendet werden.</value>
+  </data>
+  <data name="GalleryEditShowInWidgetTitle" xml:space="preserve">
+    <value>Auf Startseite zeigen</value>
+  </data>
+  <data name="GalleryEditShowInWidgetHint" xml:space="preserve">
+    <value>Fotos dieser Galerie werden im Startseiten-Fotowidget zufällig eingeblendet.</value>
+  </data>
+  <data name="GalleryEditAddPhotosButton" xml:space="preserve">
+    <value>Fotos hinzufügen</value>
+  </data>
+  <data name="GalleryEditPhotosTitle" xml:space="preserve">
+    <value>Fotos in dieser Galerie</value>
+  </data>
+  <data name="GalleryEditPhotosEmptyHint" xml:space="preserve">
+    <value>Diese Galerie enthält noch keine Fotos. Tippe auf „Fotos hinzufügen“, um Bilder vom Gerät auszuwählen.</value>
+  </data>
+  <data name="GalleryEditCaptionPlaceholder" xml:space="preserve">
+    <value>Noch keine Beschreibung</value>
+  </data>
+  <data name="GalleryEditCaptionButton" xml:space="preserve">
+    <value>Beschreibung</value>
+  </data>
+  <data name="GalleryEditCaptionTitle" xml:space="preserve">
+    <value>Beschreibung bearbeiten</value>
+  </data>
+  <data name="GalleryEditCaptionMessage" xml:space="preserve">
+    <value>Kurzer Erinnerungstext zu diesem Foto (z. B. wer zu sehen ist, wann und wo):</value>
+  </data>
+  <data name="GalleryEditCaptionAccept" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="GalleryEditCoverBadge" xml:space="preserve">
+    <value>Titelbild</value>
+  </data>
+  <data name="GalleryEditSetCoverButton" xml:space="preserve">
+    <value>Als Titelbild</value>
+  </data>
+  <data name="GalleryEditDeletePhotoTitle" xml:space="preserve">
+    <value>Foto entfernen?</value>
+  </data>
+  <data name="GalleryEditDeletePhotoMessage" xml:space="preserve">
+    <value>Soll dieses Foto aus der Galerie entfernt werden? Das Original auf dem Gerät bleibt erhalten.</value>
+  </data>
+  <data name="GalleryEditDeletePhotoAccept" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="GalleryEditImportResultFormat" xml:space="preserve">
+    <value>{0} Fotos hinzugefügt.</value>
+  </data>
+  <data name="GalleryEditImportFailedFormat" xml:space="preserve">
+    <value>{0} Dateien konnten nicht übernommen werden.</value>
+  </data>
+  <data name="GalleryEditPhotoMoveUpDescription" xml:space="preserve">
+    <value>Foto nach oben verschieben</value>
+  </data>
+  <data name="GalleryEditPhotoMoveDownDescription" xml:space="preserve">
+    <value>Foto nach unten verschieben</value>
+  </data>
+  <data name="DashboardGalleryTitle" xml:space="preserve">
+    <value>Erinnerungsfotos</value>
+  </data>
+  <data name="DashboardGalleryHint" xml:space="preserve">
+    <value>Tippen, um dieses Foto in der Galerie zu öffnen.</value>
+  </data>
+  <data name="DashboardWidgetGalleryTitle" xml:space="preserve">
+    <value>Erinnerungsfotos auf der Startseite</value>
+  </data>
+  <data name="DashboardWidgetGalleryHint" xml:space="preserve">
+    <value>Zeigt zufällig wechselnde Fotos aus den dafür freigegebenen Galerien. Ohne freigegebene Fotos bleibt das Widget ausgeblendet.</value>
+  </data>
 </root>

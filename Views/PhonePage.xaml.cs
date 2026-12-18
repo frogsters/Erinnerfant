@@ -1,3 +1,5 @@
+using Erinnerfant.Services.Phone;
+
 using Erinnerfant.ViewModels;
 
 namespace Erinnerfant.Views;
@@ -7,6 +9,9 @@ namespace Erinnerfant.Views;
 /// </summary>
 public partial class PhonePage : ContentPage
 {
+    /// <summary>Base value of <c>SpacingM</c> at normal text size; the current value tells the text size factor.</summary>
+    private const double BaseSpacingM = 16;
+
     private readonly PhoneViewModel _viewModel;
 
     /// <summary>
@@ -24,6 +29,7 @@ public partial class PhonePage : ContentPage
         base.OnAppearing();
         _viewModel.Activate();
         await _viewModel.LoadCommand.ExecuteAsync(null);
+        ApplyDialpadLayout();
     }
 
     /// <inheritdoc />
@@ -31,5 +37,37 @@ public partial class PhonePage : ContentPage
     {
         _viewModel.Deactivate();
         base.OnDisappearing();
+    }
+
+    /// <summary>
+    /// Fits the keys to the height of the dialpad, so the number and the suggestions above them keep their room
+    /// at every text size (issue #144).
+    /// </summary>
+    private void OnDialpadSizeChanged(object? sender, EventArgs e) => ApplyDialpadLayout();
+
+    private void ApplyDialpadLayout()
+    {
+        var height = DialpadGrid.Height;
+        if (height <= 0)
+        {
+            return;
+        }
+
+        var spacing = DialpadGrid.RowSpacing;
+        var textScale = spacing > 0 ? spacing / BaseSpacingM : 1.0;
+        var layout = DialpadLayoutMetrics.Calculate(height, spacing, textScale);
+
+        if (Math.Abs(DialpadTop.MinimumHeightRequest - layout.TopMinimumHeight) > 0.5)
+        {
+            DialpadTop.MinimumHeightRequest = layout.TopMinimumHeight;
+        }
+
+        foreach (var key in DialpadGrid.Children.OfType<Grid>().SelectMany(g => g.Children).OfType<Button>())
+        {
+            if (Math.Abs(key.HeightRequest - layout.KeyHeight) > 0.5)
+            {
+                key.HeightRequest = layout.KeyHeight;
+            }
+        }
     }
 }

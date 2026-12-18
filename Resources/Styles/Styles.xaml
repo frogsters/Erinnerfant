@@ -397,6 +397,19 @@
     </Style>
 
     <!--
+        Keys of the phone page dialpad (issue #144): like the PIN keys, but they may shrink to the minimum touch target
+        of 48 dp when the page is short, so the number and the suggestions above the keypad stay visible.
+    -->
+    <x:Double x:Key="DialpadKeyMinHeight">48</x:Double>
+    <Style x:Key="DialpadKeyButton" TargetType="Button" BasedOn="{StaticResource PinKeyButton}">
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource DialpadKeyMinHeight}" />
+    </Style>
+
+    <Style x:Key="DialpadIconKeyButton" TargetType="Button" BasedOn="{StaticResource PinIconKeyButton}">
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource DialpadKeyMinHeight}" />
+    </Style>
+
+    <!--
         Green call button of the phone page (issue #97), as on any phone; the green is the same in every palette, and white on it
         has a contrast of 5.6:1. Needs SemanticProperties.Description.
     -->
@@ -437,6 +450,11 @@
                 </VisualStateGroup>
             </VisualStateGroupList>
         </Setter>
+    </Style>
+
+    <!-- The call key of the phone page dialpad, shrinkable like the other dialpad keys (issue #144). -->
+    <Style x:Key="DialpadCallButton" TargetType="Button" BasedOn="{StaticResource CallButton}">
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource DialpadKeyMinHeight}" />
     </Style>
 
     <!-- Shared game header (issue #36): game name left, the active player as a tappable chip right. -->

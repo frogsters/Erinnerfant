@@ -23,9 +23,6 @@ public enum TaskSwipeDragState
 /// </summary>
 public sealed class TaskSwipeDrag
 {
-    /// <summary>Finger movement in device-independent units before the direction is decided.</summary>
-    public const double DirectionSlop = 10;
-
     /// <summary>How far in device-independent units the card has to be dragged to run its action.</summary>
     public const double CommitDistance = 96;
 
@@ -60,7 +57,7 @@ public sealed class TaskSwipeDrag
         _startY = y;
         _deltaX = 0;
         Offset = 0;
-        _edgeBlocked = screenX is { } edge && edge < TaskSwipe.LeftEdgeWidth;
+        _edgeBlocked = HorizontalDrag.StartsInBackEdge(screenX);
         _isTracking = true;
         State = _edgeBlocked ? TaskSwipeDragState.Scrolling : TaskSwipeDragState.Undecided;
     }
@@ -77,14 +74,12 @@ public sealed class TaskSwipeDrag
         var deltaY = y - _startY;
         if (State == TaskSwipeDragState.Undecided)
         {
-            var horizontal = Math.Abs(_deltaX);
-            var vertical = Math.Abs(deltaY);
-            if (Math.Max(horizontal, vertical) < DirectionSlop)
+            if (!HorizontalDrag.IsBeyondSlop(_deltaX, deltaY))
             {
                 return State;
             }
 
-            State = horizontal >= TaskSwipe.HorizontalDominance * vertical
+            State = HorizontalDrag.IsHorizontal(_deltaX, deltaY)
                 ? TaskSwipeDragState.Dragging
                 : TaskSwipeDragState.Scrolling;
         }

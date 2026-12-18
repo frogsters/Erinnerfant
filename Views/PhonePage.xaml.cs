@@ -1,5 +1,5 @@
+using System.ComponentModel;
 using Erinnerfant.Services.Phone;
-
 using Erinnerfant.ViewModels;
 
 namespace Erinnerfant.Views;
@@ -9,9 +9,6 @@ namespace Erinnerfant.Views;
 /// </summary>
 public partial class PhonePage : ContentPage
 {
-    /// <summary>Base value of <c>SpacingM</c> at normal text size; the current value tells the text size factor.</summary>
-    private const double BaseSpacingM = 16;
-
     private readonly PhoneViewModel _viewModel;
 
     /// <summary>
@@ -21,6 +18,7 @@ public partial class PhonePage : ContentPage
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;
+        _viewModel.Dialpad.PropertyChanged += OnDialpadPropertyChanged;
     }
 
     /// <inheritdoc />
@@ -40,10 +38,17 @@ public partial class PhonePage : ContentPage
     }
 
     /// <summary>
-    /// Fits the keys to the height of the dialpad, so the number and the suggestions above them keep their room
-    /// at every text size (issue #144).
+    /// Shares the height by priority, so the dialled number stays fully visible at every text size (issue #144).
     /// </summary>
     private void OnDialpadSizeChanged(object? sender, EventArgs e) => ApplyDialpadLayout();
+
+    private void OnDialpadPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName is nameof(DialpadViewModel.DisplayNumber) or nameof(DialpadViewModel.HasNumber))
+        {
+            ApplyNumberFit();
+        }
+    }
 
     private void ApplyDialpadLayout()
     {
@@ -53,21 +58,55 @@ public partial class PhonePage : ContentPage
             return;
         }
 
-        var spacing = DialpadGrid.RowSpacing;
-        var textScale = spacing > 0 ? spacing / BaseSpacingM : 1.0;
-        var layout = DialpadLayoutMetrics.Calculate(height, spacing, textScale);
+        var layout = DialpadLayoutMetrics.Calculate(height, DialpadGrid.RowSpacing, GetNumberFontSize());
 
-        if (Math.Abs(DialpadTop.MinimumHeightRequest - layout.TopMinimumHeight) > 0.5)
-        {
-            DialpadTop.MinimumHeightRequest = layout.TopMinimumHeight;
-        }
-
-        foreach (var key in DialpadGrid.Children.OfType<Grid>().SelectMany(g => g.Children).OfType<Button>())
+        SetIfChanged(NumberRow, layout.NumberRowHeight);
+        foreach (var key in KeypadGrid.Children.OfType<Button>())
         {
             if (Math.Abs(key.HeightRequest - layout.KeyHeight) > 0.5)
             {
                 key.HeightRequest = layout.KeyHeight;
             }
         }
+
+        if (Math.Abs(KeypadGrid.RowSpacing - layout.KeySpacing) > 0.5)
+        {
+            KeypadGrid.RowSpacing = layout.KeySpacing;
+            KeypadGrid.ColumnSpacing = layout.KeySpacing;
+        }
+
+        var canOpenContacts = _viewModel.CanOpenContacts;
+        AllContactsButton.IsVisible = canOpenContacts && layout.ShowAllContacts;
+        AllContactsIconButton.IsVisible = canOpenContacts && layout.ShowAllContactsIcon;
+        ApplyNumberFit();
     }
+
+    private static void SetIfChanged(VisualElement element, double height)
+    {
+        if (Math.Abs(element.HeightRequest - height) > 0.5)
+        {
+            element.HeightRequest = height;
+            element.MinimumHeightRequest = height;
+        }
+    }
+
+    /// <summary>Keeps a long number on one line by shrinking it, and cuts off its start only if that is not enough.</summary>
+    private void ApplyNumberFit()
+    {
+        var width = NumberRow.Width > 0 ? NumberRow.Width : DialpadGrid.Width;
+        var fit = DialpadNumberFit.Fit(_viewModel.Dialpad.DisplayNumber, width, GetNumberFontSize());
+        if (Math.Abs(NumberLabel.FontSize - fit.FontSize) > 0.5)
+        {
+            NumberLabel.FontSize = fit.FontSize;
+        }
+
+        var mode = fit.TruncateStart ? LineBreakMode.HeadTruncation : LineBreakMode.NoWrap;
+        if (NumberLabel.LineBreakMode != mode)
+        {
+            NumberLabel.LineBreakMode = mode;
+        }
+    }
+
+    private static double GetNumberFontSize() =>
+        Application.Current?.Resources.TryGetValue("FontSizeHeadline", out var value) == true && value is double size ? size : 30;
 }

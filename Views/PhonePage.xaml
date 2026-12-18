@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage x:Name="PhonePageRoot" xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Erinnerfant.Controls"
              xmlns:res="clr-namespace:Erinnerfant.Resources"
@@ -14,7 +14,7 @@
     </ContentPage.Resources>
 
     <!-- Daily page of the user: it follows the chosen text size, unlike the settings pages (issues #97, #119). -->
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
           RowSpacing="{DynamicResource SpacingM}"
           Padding="{DynamicResource PagePadding}"
           SafeAreaEdges="All">
@@ -54,99 +54,118 @@
             </VerticalStackLayout>
         </Border>
 
-        <!-- The full contacts page (issue #119): a compact entry, so the keys keep their room. -->
-        <Button Grid.Row="3"
-                Style="{StaticResource SecondaryButton}"
-                HorizontalOptions="End"
-                Text="{x:Static strings:AppResources.PhoneAllContactsButton}"
-                Command="{Binding OpenContactsCommand}"
-                IsVisible="{Binding CanOpenContacts}" />
-
-        <!-- Dialpad: number and matching contacts above, the keys at the bottom edge for one-handed typing. -->
-        <!-- Only the context comes from the page: any other binding on this element would resolve against the dialpad. -->
+        <!-- Number, "Alle Kontakte", suggestions and keys share the remaining height by priority (issue #144):
+             the number first, then the keys, the rest goes to the suggestions and "Alle Kontakte". -->
         <Grid x:Name="DialpadGrid"
-              Grid.Row="4"
-              RowDefinitions="*,Auto"
-              SizeChanged="OnDialpadSizeChanged"
+              Grid.Row="3"
+              RowDefinitions="Auto,*,Auto"
               RowSpacing="{DynamicResource SpacingM}"
-              MaximumWidthRequest="480"
-              BindingContext="{Binding Dialpad}"
-              x:DataType="vm:DialpadViewModel">
-            <!-- Number first, suggestions beneath it in their own scroll area: the dialled number stays readable
-                 even when the suggestions do not fit (issue #144). -->
-            <Grid x:Name="DialpadTop"
-                  RowDefinitions="Auto,*"
-                  RowSpacing="{DynamicResource SpacingS}">
-                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}">
-                    <Label Style="{StaticResource ErrorLabel}"
-                           HorizontalTextAlignment="Center"
-                           Text="{Binding ErrorMessage}"
-                           IsVisible="{Binding HasError}" />
-                    <Label Style="{StaticResource SubheadlineLabel}"
-                           HorizontalTextAlignment="Center"
-                           Text="{Binding MatchedName}"
-                           IsVisible="{Binding HasMatchedName}" />
-                    <!-- The number is no heading, so it is styled here instead of with HeadlineLabel. -->
-                    <Label FontSize="{DynamicResource FontSizeHeadline}"
-                           FontAttributes="Bold"
-                           TextColor="{DynamicResource TextPrimary}"
-                           HorizontalTextAlignment="Center"
-                           LineBreakMode="CharacterWrap"
-                           Text="{Binding DisplayNumber}"
-                           IsVisible="{Binding HasNumber}" />
-                    <Label Style="{StaticResource SecondaryLabel}"
-                           HorizontalTextAlignment="Center"
-                           Text="{x:Static strings:AppResources.DialpadNumberPlaceholder}">
-                        <Label.Triggers>
-                            <DataTrigger TargetType="Label" Binding="{Binding HasNumber}" Value="True">
-                                <Setter Property="IsVisible" Value="False" />
-                            </DataTrigger>
-                        </Label.Triggers>
-                    </Label>
-                </VerticalStackLayout>
+              SizeChanged="OnDialpadSizeChanged"
+              MaximumWidthRequest="480">
 
-                <ScrollView Grid.Row="1">
-                    <VerticalStackLayout Style="{StaticResource ListLayout}"
-                                         IsVisible="{Binding HasSuggestions}"
-                                         BindableLayout.ItemsSource="{Binding Suggestions}">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:DialSuggestionViewModel">
-                                <Border Style="{StaticResource ListItemBorder}"
-                                        SemanticProperties.Description="{Binding AccessibleName}">
-                                    <Border.GestureRecognizers>
-                                        <TapGestureRecognizer Command="{Binding PickCommand}" />
-                                    </Border.GestureRecognizers>
-                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
-                                        <Border Style="{StaticResource ContactListAvatarBorder}">
-                                            <Grid>
-                                                <Label Style="{StaticResource IconLabel}"
-                                                       HorizontalOptions="Center"
-                                                       VerticalOptions="Center"
-                                                       Text="{x:Static res:Icons.Person}"
-                                                       AutomationProperties.IsInAccessibleTree="False" />
-                                                <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
-                                                       Aspect="AspectFill"
-                                                       IsVisible="{Binding HasPhoto}"
-                                                       AutomationProperties.IsInAccessibleTree="False" />
-                                            </Grid>
-                                        </Border>
-                                        <VerticalStackLayout Grid.Column="1"
-                                                             Style="{StaticResource TextGroupLayout}"
-                                                             VerticalOptions="Center">
-                                            <Label Style="{StaticResource CardTitleLabel}"
-                                                   Text="{Binding Name}" />
-                                            <Label Style="{StaticResource CardDetailLabel}"
-                                                   Text="{Binding DisplayNumber}" />
-                                        </VerticalStackLayout>
-                                    </Grid>
-                                </Border>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </ScrollView>
+            <!-- The dialled number: always one full line, never squeezed. Long numbers shrink, then lose their start. -->
+            <Grid x:Name="NumberRow"
+                  BindingContext="{Binding Dialpad}"
+                  x:DataType="vm:DialpadViewModel">
+                <!-- The number is no heading, so it is styled here instead of with HeadlineLabel. -->
+                <Label x:Name="NumberLabel"
+                       FontSize="{DynamicResource FontSizeHeadline}"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource TextPrimary}"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"
+                       MaxLines="1"
+                       LineBreakMode="NoWrap"
+                       Text="{Binding DisplayNumber}"
+                       IsVisible="{Binding HasNumber}" />
+                <Label Style="{StaticResource SecondaryLabel}"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"
+                       MaxLines="1"
+                       Text="{x:Static strings:AppResources.DialpadNumberPlaceholder}">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label" Binding="{Binding HasNumber}" Value="True">
+                            <Setter Property="IsVisible" Value="False" />
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
             </Grid>
 
-            <Grid Grid.Row="1"
+            <!-- Suggestions and "Alle Kontakte" get only the rest; they scroll or hide when it is short. -->
+            <Grid x:Name="ExtrasArea"
+                  Grid.Row="1"
+                  RowDefinitions="Auto,*"
+                  RowSpacing="{DynamicResource SpacingS}">
+                <Button x:Name="AllContactsButton"
+                        Style="{StaticResource SecondaryButton}"
+                        HorizontalOptions="End"
+                        Text="{x:Static strings:AppResources.PhoneAllContactsButton}"
+                        Command="{Binding OpenContactsCommand}"
+                        IsVisible="{Binding CanOpenContacts}" />
+                <Button x:Name="AllContactsIconButton"
+                        Style="{StaticResource CompactIconButton}"
+                        HorizontalOptions="End"
+                        Text="{x:Static res:Icons.Contacts}"
+                        SemanticProperties.Description="{x:Static strings:AppResources.PhoneAllContactsButton}"
+                        Command="{Binding OpenContactsCommand}"
+                        IsVisible="False" />
+
+                <!-- One scroll area for the messages and the suggestions; the list is virtualized (issue #146). -->
+                <CollectionView Grid.Row="1"
+                                ItemsSource="{Binding Dialpad.Suggestions}"
+                                SelectionMode="None">
+                    <CollectionView.Header>
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                         BindingContext="{Binding Dialpad}"
+                                         x:DataType="vm:DialpadViewModel">
+                        <Label Style="{StaticResource ErrorLabel}"
+                               HorizontalTextAlignment="Center"
+                               Text="{Binding ErrorMessage}"
+                               IsVisible="{Binding HasError}" />
+                        <Label Style="{StaticResource SubheadlineLabel}"
+                               HorizontalTextAlignment="Center"
+                               Text="{Binding MatchedName}"
+                               IsVisible="{Binding HasMatchedName}" />
+                    </VerticalStackLayout>
+                    </CollectionView.Header>
+                    <CollectionView.ItemTemplate>
+    <DataTemplate x:DataType="vm:DialSuggestionViewModel">
+                                        <Border Style="{StaticResource ListItemBorder}"
+                                                SemanticProperties.Description="{Binding AccessibleName}">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding PickCommand}" />
+                                            </Border.GestureRecognizers>
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{DynamicResource SpacingM}">
+                                                <Border Style="{StaticResource ContactListAvatarBorder}">
+                                                    <Grid>
+                                                        <Label Style="{StaticResource IconLabel}"
+                                                               HorizontalOptions="Center"
+                                                               VerticalOptions="Center"
+                                                               Text="{x:Static res:Icons.Person}"
+                                                               AutomationProperties.IsInAccessibleTree="False" />
+                                                        <Image Source="{Binding PhotoUri, Converter={StaticResource AvatarImageSource}}"
+                                                               Aspect="AspectFill"
+                                                               IsVisible="{Binding HasPhoto}"
+                                                               AutomationProperties.IsInAccessibleTree="False" />
+                                                    </Grid>
+                                                </Border>
+                                                <VerticalStackLayout Grid.Column="1"
+                                                                     Style="{StaticResource TextGroupLayout}"
+                                                                     VerticalOptions="Center">
+                                                    <Label Style="{StaticResource CardTitleLabel}"
+                                                           Text="{Binding Name}" />
+                                                    <Label Style="{StaticResource CardDetailLabel}"
+                                                           Text="{Binding DisplayNumber}" />
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+
+            <Grid x:Name="KeypadGrid"
+                  Grid.Row="2"
                   ColumnDefinitions="*,*,*"
                   RowDefinitions="Auto,Auto,Auto,Auto,Auto"
                   ColumnSpacing="{DynamicResource SpacingM}"

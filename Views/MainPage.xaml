@@ -265,7 +265,7 @@
 
                     <!-- A game left in the middle (issue #27): kept and offered to continue -->
                     <!-- It breathes gently while attention cues are allowed (issue #37). -->
-                    <Border Style="{StaticResource CardBorder}"
+                    <Border Style="{StaticResource HomeWidgetCardBorder}"
                             MinimumHeightRequest="{StaticResource ButtonMinHeight}"
                             controls:AttentionPulse.IsActive="{Binding Engagement.PulseOpenGame}"
                             IsVisible="{Binding OpenGame.HasOpenGame}"
@@ -544,7 +544,7 @@
                             <Label Style="{StaticResource ErrorLabel}"
                                    Text="{Binding Appointments.ErrorMessage}"
                                    IsVisible="{Binding Appointments.HasError}" />
-                            <Border Style="{StaticResource DashboardTileBorder}"
+                            <Border Style="{StaticResource HomeWidgetCardBorder}"
                                     SemanticProperties.Hint="{x:Static strings:AppResources.DashboardAppointmentsHint}">
                                 <Border.Behaviors>
                                     <controls:PressBehavior Command="{Binding Appointments.OpenCommand}" />
@@ -604,7 +604,7 @@
                                              IsVisible="{Binding GalleryPhotos.IsAvailable}">
                             <controls:SectionHeaderView Title="{x:Static strings:AppResources.DashboardGalleryTitle}"
                                                 ShowsDivider="{Binding SectionLayout.GalleryPhotosShowsDivider}" />
-                            <Border Style="{StaticResource DashboardTileBorder}"
+                            <Border Style="{StaticResource HomeWidgetCardBorder}"
                                     Padding="0"
                                     SemanticProperties.Description="{Binding GalleryPhotos.AccessibleText}"
                                     SemanticProperties.Hint="{x:Static strings:AppResources.DashboardGalleryHint}">
@@ -680,8 +680,8 @@
                             </Button>
                         </VerticalStackLayout>
                     </Grid>
-                </VerticalStackLayout>
-                    <!-- Dynamic start-page widgets placed below classic sections (issue #149): paired Small rows or full-width Wide/Large cards. -->
+
+                    <!-- Dynamic start-page widgets placed below classic sections (issues #149, #159): inside the shared padded PageLayout so margins match every section. -->
                     <VerticalStackLayout x:Name="BottomHomeWidgets"
                                          Spacing="{DynamicResource SpacingM}"
                                          IsVisible="{Binding HomeWidgets.HasBottomWidgets}"
@@ -702,6 +702,7 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </VerticalStackLayout>
+                </VerticalStackLayout>
             </VerticalStackLayout>
         </ScrollView>
 

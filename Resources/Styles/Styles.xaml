@@ -336,6 +336,19 @@
         <Setter Property="CornerRadius" Value="28" />
     </Style>
 
+    <!-- Uniform 56 dp round icon button for the caregiver start-page widget editor (issue #159). -->
+    <Style x:Key="EditorRoundIconButton" TargetType="Button" BasedOn="{StaticResource IconButton}">
+        <Setter Property="WidthRequest" Value="56" />
+        <Setter Property="HeightRequest" Value="56" />
+        <Setter Property="MinimumWidthRequest" Value="56" />
+        <Setter Property="MinimumHeightRequest" Value="56" />
+        <Setter Property="CornerRadius" Value="28" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="24" />
+        <Setter Property="FontAutoScalingEnabled" Value="False" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
     <!--
         Compact icon-only action of a settings list row, e.g. the arrows and the remove button of the approved quick-launch
         apps (issue #118): no frame, so a row of them stays calm; the touch target stays 48 dp and the pressed state tints it.
@@ -575,6 +588,19 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
         <Setter Property="Padding" Value="{DynamicResource CardPadding}" />
         <Setter Property="StrokeShape" Value="RoundRectangle 16" />
+        <Setter Property="Shadow">
+            <Shadow Brush="#000000" Opacity="0.10" Radius="12" Offset="0,3" />
+        </Setter>
+    </Style>
+
+    <!-- Shared frame for every start-page widget card (classic sections and dynamic providers, issue #159; docs/DESIGN.md §3). -->
+    <Style x:Key="HomeWidgetCardBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+        <Setter Property="StrokeShape" Value="RoundRectangle 20" />
+        <Setter Property="Stroke" Value="{DynamicResource SurfaceStrokeBrush}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="BackgroundColor" Value="{DynamicResource Surface}" />
+        <Setter Property="Padding" Value="{DynamicResource CardPadding}" />
+        <Setter Property="Margin" Value="0" />
         <Setter Property="Shadow">
             <Shadow Brush="#000000" Opacity="0.10" Radius="12" Offset="0,3" />
         </Setter>
@@ -977,7 +1003,7 @@
         <Setter Property="AutomationProperties.IsInAccessibleTree" Value="False" />
     </Style>
 
-    <Style x:Key="DashboardTileBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+    <Style x:Key="DashboardTileBorder" TargetType="Border" BasedOn="{StaticResource HomeWidgetCardBorder}">
         <Setter Property="MinimumHeightRequest" Value="{StaticResource SettingsTileMinHeight}" />
         <Setter Property="Padding" Value="{DynamicResource TilePadding}" />
     </Style>

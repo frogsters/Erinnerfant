@@ -8,7 +8,7 @@
       MinimumHeightRequest="56">
 
     <!-- 1. Simple large icon widget (app-icon replacement in kiosk mode, issue #149). -->
-    <Border Style="{StaticResource CardBorder}"
+    <Border Style="{StaticResource HomeWidgetCardBorder}"
             IsVisible="{Binding IsIconStyle}"
             MinimumHeightRequest="{Binding CardMinimumHeight}"
             Padding="{DynamicResource CardPadding}"
@@ -36,7 +36,7 @@
     </Border>
 
     <!-- 2. Large KPI display widget (clock, next alarm, weather, next appointment, single gallery). -->
-    <Border Style="{StaticResource CardBorder}"
+    <Border Style="{StaticResource HomeWidgetCardBorder}"
             IsVisible="{Binding IsLargeDisplay}"
             MinimumHeightRequest="{Binding CardMinimumHeight}"
             Padding="{DynamicResource CardPadding}"
@@ -76,7 +76,7 @@
     </Border>
 
     <!-- 3. Standard multi-line widget card (recent calls, tasks, diary, single list, games, news). -->
-    <Border Style="{StaticResource CardBorder}"
+    <Border Style="{StaticResource HomeWidgetCardBorder}"
             IsVisible="{Binding IsStandardCard}"
             MinimumHeightRequest="{Binding CardMinimumHeight}"
             Padding="{DynamicResource CardPadding}"

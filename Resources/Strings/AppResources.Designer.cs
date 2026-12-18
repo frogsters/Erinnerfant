@@ -5654,6 +5654,15 @@ namespace Erinnerfant.Resources.Strings {
         }
 
         /// <summary>
+        ///   Looks up a localized string similar to Freunde.
+        /// </summary>
+        public static string PlaceIconFriends {
+            get {
+                return ResourceManager.GetString("PlaceIconFriends", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Eingegangen {0}.
         /// </summary>
         public static string HeadsUpArrivedFormat {

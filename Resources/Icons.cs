@@ -164,6 +164,9 @@ public static class Icons
     /// <summary>Material "family_restroom": a family member's home.</summary>
     public const string Family = "\uf1a2";
 
+    /// <summary>Material "group": a friend's home (issue #127).</summary>
+    public const string Friends = "\ue7ef";
+
     /// <summary>Material "medical_services": a doctor.</summary>
     public const string Doctor = "\uf109";
 

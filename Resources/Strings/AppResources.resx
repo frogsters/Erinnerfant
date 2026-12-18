@@ -1907,6 +1907,9 @@
   <data name="PlaceIconSchool" xml:space="preserve">
     <value>Schule</value>
   </data>
+  <data name="PlaceIconFriends" xml:space="preserve">
+    <value>Freunde</value>
+  </data>
   <data name="HeadsUpArrivedFormat" xml:space="preserve">
     <value>Eingegangen {0}</value>
   </data>

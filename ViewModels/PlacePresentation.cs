@@ -13,8 +13,8 @@ public static class PlacePresentation
     /// <summary>Gets the symbols offered for manual places in display order.</summary>
     public static IReadOnlyList<PlaceIcon> SelectableIcons { get; } =
     [
-        PlaceIcon.None, PlaceIcon.Home, PlaceIcon.Family, PlaceIcon.Doctor, PlaceIcon.Pharmacy,
-        PlaceIcon.Shop, PlaceIcon.Church, PlaceIcon.Park, PlaceIcon.School
+        PlaceIcon.None, PlaceIcon.Home, PlaceIcon.Family, PlaceIcon.Friends, PlaceIcon.Doctor,
+        PlaceIcon.Pharmacy, PlaceIcon.Shop, PlaceIcon.Church, PlaceIcon.Park, PlaceIcon.School
     ];
 
     /// <summary>Gets the glyph of a place symbol.</summary>
@@ -22,6 +22,7 @@ public static class PlacePresentation
     {
         PlaceIcon.Home => Icons.Home,
         PlaceIcon.Family => Icons.Family,
+        PlaceIcon.Friends => Icons.Friends,
         PlaceIcon.Doctor => Icons.Doctor,
         PlaceIcon.Pharmacy => Icons.Pharmacy,
         PlaceIcon.Shop => Icons.Shop,
@@ -37,6 +38,7 @@ public static class PlacePresentation
     {
         PlaceIcon.Home => AppResources.PlaceIconHome,
         PlaceIcon.Family => AppResources.PlaceIconFamily,
+        PlaceIcon.Friends => AppResources.PlaceIconFriends,
         PlaceIcon.Doctor => AppResources.PlaceIconDoctor,
         PlaceIcon.Pharmacy => AppResources.PlaceIconPharmacy,
         PlaceIcon.Shop => AppResources.PlaceIconShop,

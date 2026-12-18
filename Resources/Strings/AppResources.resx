@@ -6080,4 +6080,46 @@
   <data name="GameScaffoldSwitchPlayerButton" xml:space="preserve">
     <value>Spieler wechseln</value>
   </data>
+  <data name="PictureRiddleTitle" xml:space="preserve">
+    <value>Bilderrätsel</value>
+  </data>
+  <data name="PictureRiddleInstruction" xml:space="preserve">
+    <value>Schau dir das Bild in Ruhe an</value>
+  </data>
+  <data name="PictureRiddleMatchInstruction" xml:space="preserve">
+    <value>Tippe auf das passende Bild</value>
+  </data>
+  <data name="PictureRiddleWhoQuestion" xml:space="preserve">
+    <value>Wer ist auf diesem Bild?</value>
+  </data>
+  <data name="PictureRiddleWhereQuestion" xml:space="preserve">
+    <value>Wo war das?</value>
+  </data>
+  <data name="PictureRiddleGalleryQuestion" xml:space="preserve">
+    <value>In welcher Galerie ist dieses Bild?</value>
+  </data>
+  <data name="PictureRiddleCaptionQuestion" xml:space="preserve">
+    <value>Was steht zu diesem Bild?</value>
+  </data>
+  <data name="PictureRiddleMatchPersonFormat" xml:space="preserve">
+    <value>Welches Bild zeigt {0}?</value>
+  </data>
+  <data name="PictureRiddleMatchPlaceFormat" xml:space="preserve">
+    <value>Welches Bild entstand bei {0}?</value>
+  </data>
+  <data name="PictureRiddleMatchGalleryFormat" xml:space="preserve">
+    <value>Welches Bild gehört zur Galerie „{0}“?</value>
+  </data>
+  <data name="PictureRiddleDontKnowButton" xml:space="preserve">
+    <value>Kenne ich nicht</value>
+  </data>
+  <data name="PictureRiddleDontKnowFeedback" xml:space="preserve">
+    <value>Kein Problem, ich frage nach diesem Bild nicht mehr.</value>
+  </data>
+  <data name="PictureRiddleEmptyMessage" xml:space="preserve">
+    <value>Schau dir zuerst ein paar Fotos in deinen Galerien in Ruhe an. Sobald du Bilder kennst, stellt dir Eli hier Fragen dazu.</value>
+  </data>
+  <data name="PictureRiddleBriefing" xml:space="preserve">
+    <value>Eli zeigt dir Fotos aus deinen Galerien, die du schon kennst. Tippe einfach auf die passende Antwort. Wenn du ein Bild nicht erkennst, tippe auf „Kenne ich nicht“.</value>
+  </data>
 </root>

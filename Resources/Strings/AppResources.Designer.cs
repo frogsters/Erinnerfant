@@ -18105,5 +18105,89 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("GameScaffoldSwitchPlayerButton", resourceCulture);
             }
         }
+        /// <summary>Looks up a localized string similar to PictureRiddleTitle.</summary>
+        public static string PictureRiddleTitle {
+            get {
+                return ResourceManager.GetString("PictureRiddleTitle", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleInstruction.</summary>
+        public static string PictureRiddleInstruction {
+            get {
+                return ResourceManager.GetString("PictureRiddleInstruction", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleMatchInstruction.</summary>
+        public static string PictureRiddleMatchInstruction {
+            get {
+                return ResourceManager.GetString("PictureRiddleMatchInstruction", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleWhoQuestion.</summary>
+        public static string PictureRiddleWhoQuestion {
+            get {
+                return ResourceManager.GetString("PictureRiddleWhoQuestion", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleWhereQuestion.</summary>
+        public static string PictureRiddleWhereQuestion {
+            get {
+                return ResourceManager.GetString("PictureRiddleWhereQuestion", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleGalleryQuestion.</summary>
+        public static string PictureRiddleGalleryQuestion {
+            get {
+                return ResourceManager.GetString("PictureRiddleGalleryQuestion", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleCaptionQuestion.</summary>
+        public static string PictureRiddleCaptionQuestion {
+            get {
+                return ResourceManager.GetString("PictureRiddleCaptionQuestion", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleMatchPersonFormat.</summary>
+        public static string PictureRiddleMatchPersonFormat {
+            get {
+                return ResourceManager.GetString("PictureRiddleMatchPersonFormat", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleMatchPlaceFormat.</summary>
+        public static string PictureRiddleMatchPlaceFormat {
+            get {
+                return ResourceManager.GetString("PictureRiddleMatchPlaceFormat", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleMatchGalleryFormat.</summary>
+        public static string PictureRiddleMatchGalleryFormat {
+            get {
+                return ResourceManager.GetString("PictureRiddleMatchGalleryFormat", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleDontKnowButton.</summary>
+        public static string PictureRiddleDontKnowButton {
+            get {
+                return ResourceManager.GetString("PictureRiddleDontKnowButton", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleDontKnowFeedback.</summary>
+        public static string PictureRiddleDontKnowFeedback {
+            get {
+                return ResourceManager.GetString("PictureRiddleDontKnowFeedback", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleEmptyMessage.</summary>
+        public static string PictureRiddleEmptyMessage {
+            get {
+                return ResourceManager.GetString("PictureRiddleEmptyMessage", resourceCulture);
+            }
+        }
+        /// <summary>Looks up a localized string similar to PictureRiddleBriefing.</summary>
+        public static string PictureRiddleBriefing {
+            get {
+                return ResourceManager.GetString("PictureRiddleBriefing", resourceCulture);
+            }
+        }
     }
 }

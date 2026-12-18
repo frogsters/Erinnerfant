@@ -13,5 +13,11 @@ public enum QuizPromptKind
     YesNo,
 
     /// <summary>"Gestern oder letzte Woche?": placing a diary entry in time.</summary>
-    Temporal
+    Temporal,
+
+    /// <summary>A picture riddle showing one photo with two to four text answer chips (issue #141).</summary>
+    PictureChoice,
+
+    /// <summary>A picture riddle asking which of two to four shown photos matches a person, place or gallery (issue #141).</summary>
+    PictureMatch
 }

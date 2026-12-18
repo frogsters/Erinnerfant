@@ -399,6 +399,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IKnowledgeBackfillService, KnowledgeBackfillService>();
         builder.Services.AddSingleton<IQuizQuestionSource, DiaryQuestionSource>();
         builder.Services.AddSingleton<IQuizQuestionSource, KnowledgeQuestionSource>();
+        builder.Services.AddSingleton<IQuizQuestionSource, PictureRiddleQuestionSource>();
         builder.Services.AddSingleton<IQuizQuestionSourceResolver, QuizQuestionSourceResolver>();
         builder.Services.AddSingleton<IMorningRoutineService, MorningRoutineService>();
 #if ANDROID

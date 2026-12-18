@@ -113,8 +113,9 @@ public sealed partial class GameScaffoldViewModel : ObservableObject
         _settings.Changed += OnSettingsChanged;
     }
 
-    /// <summary>Gets the name of the game shown in the header.</summary>
-    public string GameTitle { get; }
+    /// <summary>Gets or sets the name of the game shown in the header.</summary>
+    [ObservableProperty]
+    private string gameTitle = string.Empty;
 
     /// <summary>Gets the command of the header back arrow and the Android back button.</summary>
     public ICommand BackCommand { get; }

@@ -5,6 +5,7 @@ using Erinnerfant.Models.Quiz;
 using Erinnerfant.Resources.Strings;
 using Erinnerfant.Services;
 using Erinnerfant.Services.Diary;
+using Erinnerfant.Services.Galleries;
 using Erinnerfant.Services.Quiz;
 using Erinnerfant.Services.Settings;
 using Erinnerfant.Services.Speech;
@@ -33,6 +34,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
     private readonly INavigationService _navigation;
     private readonly IDialogService _dialogs;
     private readonly TimeProvider _timeProvider;
+    private readonly IPhotoViewTracker? _photoViewTracker;
     private readonly List<bool> _results = [];
     private IReadOnlyList<QuizPrompt> _prompts = [];
     private QuizLaunchRequest? _launch;
@@ -44,7 +46,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
     private bool _isLoaded;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsAsking), nameof(IsAnswered), nameof(IsPlaying), nameof(IsFinished))]
+    [NotifyPropertyChangedFor(nameof(IsBriefing), nameof(IsAsking), nameof(IsAnswered), nameof(IsPlaying), nameof(IsFinished), nameof(ShowTextOptions), nameof(ShowImageOptions), nameof(CanTapDontKnow))]
     private RecallQuizStage stage = RecallQuizStage.Loading;
 
     [ObservableProperty]
@@ -77,6 +79,21 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
     [ObservableProperty]
     private bool isReading;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasPromptImage))]
+    private string? promptImagePath;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasTextOptions), nameof(ShowTextOptions), nameof(ShowImageOptions))]
+    private bool hasOptionImages;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanTapDontKnow))]
+    private bool supportsDontKnow;
+
+    [ObservableProperty]
+    private string gameTitle = AppResources.RecallQuizTitle;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="RecallQuizViewModel"/> class.
     /// </summary>
@@ -92,7 +109,8 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         IDialogService dialogs,
         TimeProvider timeProvider,
         ILogger<RecallQuizViewModel> logger,
-        IGameExitPlacementPolicy? exitPlacement = null)
+        IGameExitPlacementPolicy? exitPlacement = null,
+        IPhotoViewTracker? photoViewTracker = null)
         : base(logger)
     {
         _sources = sources;
@@ -105,6 +123,7 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         _navigation = navigation;
         _dialogs = dialogs;
         _timeProvider = timeProvider;
+        _photoViewTracker = photoViewTracker;
         PlayerBar = new PlayerBarViewModel(SwitchPlayerAsync);
         PlayerPicker = new PlayerPickerViewModel(players, OnPlayerChosenAsync, () => Task.CompletedTask);
         AttachScaffold(exitPlacement);
@@ -142,6 +161,21 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets a value indicating whether the result is shown.</summary>
     public bool IsFinished => Stage == RecallQuizStage.Finished;
+
+    /// <summary>Gets a value indicating whether the current prompt shows a photo above the answer options.</summary>
+    public bool HasPromptImage => IsPlaying && !string.IsNullOrEmpty(PromptImagePath);
+
+    /// <summary>Gets a value indicating whether the text answer chips are visible.</summary>
+    public bool HasTextOptions => !HasOptionImages;
+
+    /// <summary>Gets a value indicating whether the text answer chips are visible.</summary>
+    public bool ShowTextOptions => IsPlaying && !HasOptionImages;
+
+    /// <summary>Gets a value indicating whether the photo option grid is visible.</summary>
+    public bool ShowImageOptions => IsPlaying && HasOptionImages;
+
+    /// <summary>Gets a value indicating whether the neutral "Kenne ich nicht" button can be tapped.</summary>
+    public bool CanTapDontKnow => IsAsking && SupportsDontKnow;
 
     /// <summary>Gets the current local day.</summary>
     public DateOnly Today => DateOnly.FromDateTime(_timeProvider.GetLocalNow().DateTime);
@@ -230,6 +264,25 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
             : string.Format(CultureInfo.CurrentCulture, AppResources.RecallQuizFeedbackWrongFormat, prompt.CorrectOption);
         Stage = RecallQuizStage.Answered;
     }
+
+    /// <summary>Excludes the current picture-riddle photo without counting an error ("Kenne ich nicht", issue #142).</summary>
+    [RelayCommand]
+    private Task DontKnowAsync() => RunSafeAsync(async () =>
+    {
+        if (!IsAsking || CurrentPrompt is not { SupportsDontKnow: true } prompt)
+        {
+            return;
+        }
+
+        StopReading();
+        if (prompt.PhotoId is { } photoId && _photoViewTracker is not null)
+        {
+            await _photoViewTracker.ExcludeFromRiddleAsync(photoId);
+        }
+
+        FeedbackText = AppResources.PictureRiddleDontKnowFeedback;
+        Stage = RecallQuizStage.Answered;
+    });
 
     /// <summary>Shows the next prompt or the result.</summary>
     [RelayCommand]
@@ -322,18 +375,31 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         _index = 0;
         _results.Clear();
         var launch = Launch;
+        GameTitle = launch.Source == QuizQuestionSourceKind.PictureRiddle
+            ? AppResources.PictureRiddleTitle
+            : AppResources.RecallQuizTitle;
+        Scaffold.GameTitle = GameTitle;
         _prompts = await _sources.Resolve(launch.Source).GetPromptsAsync(new QuizQuestionRequest(launch.Day, PromptCount, _variant));
         OnPropertyChanged(nameof(Prompts));
         if (_prompts.Count == 0)
         {
-            ResultTitle = AppResources.RecallQuizEmptyTitle;
-            ResultText = AppResources.RecallQuizEmptyText;
+            ResultTitle = launch.Source == QuizQuestionSourceKind.PictureRiddle
+                ? AppResources.PictureRiddleTitle
+                : AppResources.RecallQuizEmptyTitle;
+            ResultText = launch.Source == QuizQuestionSourceKind.PictureRiddle
+                ? AppResources.PictureRiddleEmptyMessage
+                : AppResources.RecallQuizEmptyText;
             IsGuestResult = false;
             Stage = RecallQuizStage.Finished;
             return;
         }
 
-        BriefingText = launch.Source == QuizQuestionSourceKind.Diary ? AppResources.RecallQuizDiaryBriefing : AppResources.RecallQuizCatalogBriefing;
+        BriefingText = launch.Source switch
+        {
+            QuizQuestionSourceKind.Diary => AppResources.RecallQuizDiaryBriefing,
+            QuizQuestionSourceKind.PictureRiddle => AppResources.PictureRiddleBriefing,
+            _ => AppResources.RecallQuizCatalogBriefing
+        };
         UpdateProgress();
         Stage = RecallQuizStage.Briefing;
         ReadBriefingAutomatically();
@@ -344,8 +410,17 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         var prompt = _prompts[_index];
         InstructionText = prompt.Instruction;
         PromptText = prompt.Text;
+        PromptImagePath = prompt.ImagePath;
+        HasOptionImages = prompt.HasOptionImages;
+        SupportsDontKnow = prompt.SupportsDontKnow;
         FeedbackText = string.Empty;
-        Options = prompt.Options.Select((text, index) => new RecallQuizOptionViewModel(index, text, Choose)).ToList();
+        Options = prompt.Options
+            .Select((text, index) => new RecallQuizOptionViewModel(
+                index,
+                text,
+                Choose,
+                prompt.OptionImagePaths is not null && index < prompt.OptionImagePaths.Count ? prompt.OptionImagePaths[index] : null))
+            .ToList();
         Stage = RecallQuizStage.Asking;
         UpdateProgress();
         OnPropertyChanged(nameof(CurrentPrompt));
@@ -364,10 +439,18 @@ public sealed partial class RecallQuizViewModel : ViewModelBase, IDisposable
         }
 
         var correct = _results.Count(r => r);
-        ResultTitle = correct == _results.Count ? AppResources.RecallQuizPraiseGreat
-            : correct * 2 >= _results.Count ? AppResources.RecallQuizPraiseGood
-            : AppResources.RecallQuizPraiseDone;
-        ResultText = string.Format(CultureInfo.CurrentCulture, AppResources.RecallQuizResultFormat, correct, _results.Count);
+        if (_results.Count == 0)
+        {
+            ResultTitle = AppResources.RecallQuizPraiseDone;
+            ResultText = AppResources.PictureRiddleDontKnowFeedback;
+        }
+        else
+        {
+            ResultTitle = correct == _results.Count ? AppResources.RecallQuizPraiseGreat
+                : correct * 2 >= _results.Count ? AppResources.RecallQuizPraiseGood
+                : AppResources.RecallQuizPraiseDone;
+            ResultText = string.Format(CultureInfo.CurrentCulture, AppResources.RecallQuizResultFormat, correct, _results.Count);
+        }
         IsGuestResult = !player.IsMainUser;
         Stage = RecallQuizStage.Finished;
         OnPropertyChanged(nameof(CurrentPrompt));

@@ -4,7 +4,7 @@ using Erinnerfant.Models.Quiz;
 namespace Erinnerfant.Services.Quiz;
 
 /// <summary>
-/// The launch parameters of a quiz round with a chosen question source (issue #49), passed as Shell navigation
+/// The launch parameters of a quiz round with a chosen question source (issues #49, #138), passed as Shell navigation
 /// parameters, e.g. <c>source=diary&amp;day=2026-12-12&amp;morning=true</c>.
 /// </summary>
 /// <param name="Source">The question source.</param>
@@ -27,15 +27,33 @@ public sealed record QuizLaunchRequest(QuizQuestionSourceKind Source, DateOnly D
     /// <summary>The value of <see cref="SourceParameter"/> for the catalog source.</summary>
     public const string CatalogValue = "catalog";
 
+    /// <summary>The value of <see cref="SourceParameter"/> for the local knowledge database source (issue #139).</summary>
+    public const string KnowledgeValue = "knowledge";
+
+    /// <summary>The value of <see cref="SourceParameter"/> for the picture riddle source (issue #141).</summary>
+    public const string PictureRiddleValue = "pictureriddle";
+
     private const string DayFormat = "yyyy-MM-dd";
 
     /// <summary>Creates the launch of the morning routine's diary quiz.</summary>
     public static QuizLaunchRequest ForMorningRoutine(DateOnly day) => new(QuizQuestionSourceKind.Diary, day, IsMorningRoutine: true);
 
+    /// <summary>Creates the launch of a picture riddle round (issue #142).</summary>
+    public static QuizLaunchRequest ForPictureRiddle(DateOnly day) => new(QuizQuestionSourceKind.PictureRiddle, day);
+
+    /// <summary>Creates the launch of a personal knowledge quiz round (issue #139).</summary>
+    public static QuizLaunchRequest ForKnowledge(DateOnly day) => new(QuizQuestionSourceKind.Knowledge, day);
+
     /// <summary>Gets the navigation parameters.</summary>
     public IDictionary<string, object> ToParameters() => new Dictionary<string, object>(StringComparer.Ordinal)
     {
-        [SourceParameter] = Source == QuizQuestionSourceKind.Diary ? DiaryValue : CatalogValue,
+        [SourceParameter] = Source switch
+        {
+            QuizQuestionSourceKind.Diary => DiaryValue,
+            QuizQuestionSourceKind.Knowledge => KnowledgeValue,
+            QuizQuestionSourceKind.PictureRiddle => PictureRiddleValue,
+            _ => CatalogValue
+        },
         [DayParameter] = Day.ToString(DayFormat, CultureInfo.InvariantCulture),
         [MorningRoutineParameter] = IsMorningRoutine ? "true" : "false"
     };
@@ -48,8 +66,10 @@ public sealed record QuizLaunchRequest(QuizQuestionSourceKind Source, DateOnly D
         string? Read(string key) =>
             query is not null && query.TryGetValue(key, out var value) ? Convert.ToString(value, CultureInfo.InvariantCulture) : null;
 
-        var source = string.Equals(Read(SourceParameter), DiaryValue, StringComparison.OrdinalIgnoreCase)
-            ? QuizQuestionSourceKind.Diary
+        var rawSource = Read(SourceParameter);
+        var source = string.Equals(rawSource, DiaryValue, StringComparison.OrdinalIgnoreCase) ? QuizQuestionSourceKind.Diary
+            : string.Equals(rawSource, KnowledgeValue, StringComparison.OrdinalIgnoreCase) ? QuizQuestionSourceKind.Knowledge
+            : string.Equals(rawSource, PictureRiddleValue, StringComparison.OrdinalIgnoreCase) ? QuizQuestionSourceKind.PictureRiddle
             : QuizQuestionSourceKind.Catalog;
         var day = DateOnly.TryParseExact(Read(DayParameter), DayFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed)
             ? parsed

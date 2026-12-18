@@ -42,7 +42,7 @@
                 <Border Style="{StaticResource CardBorder}">
                     <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
                         <Label Style="{StaticResource HeadlineLabel}"
-                               Text="{x:Static strings:AppResources.RecallQuizTitle}"
+                               Text="{Binding GameTitle}"
                                SemanticProperties.HeadingLevel="Level1" />
                         <Label FontSize="{DynamicResource FontSizeSubheadline}"
                                Text="{Binding BriefingText}" />
@@ -86,12 +86,24 @@
                     </Grid>
                 </Border>
 
-                <!-- Two to four large answer chips, zero typing. -->
-                <VerticalStackLayout x:Name="AnswerOptions"
-                                     Grid.Row="1"
-                                     Spacing="{DynamicResource SpacingS}"
-                                     IsVisible="{Binding IsPlaying}"
-                                     BindableLayout.ItemsSource="{Binding Options}">
+                <!-- Picture riddle photo, text answer chips or 2-column photo options, plus optional "Kenne ich nicht". -->
+                <ScrollView Grid.Row="1"
+                            IsVisible="{Binding IsPlaying}">
+                    <VerticalStackLayout Spacing="{DynamicResource SpacingS}">
+                        <Border x:Name="PromptPhotoCard"
+                                Style="{StaticResource CardBorder}"
+                                Padding="8"
+                                IsVisible="{Binding HasPromptImage}">
+                            <Image Source="{Binding PromptImagePath}"
+                                   Aspect="AspectFit"
+                                   HeightRequest="210" />
+                        </Border>
+
+                        <VerticalStackLayout IsVisible="{Binding HasTextOptions}">
+                            <VerticalStackLayout x:Name="AnswerOptions"
+                                                 Spacing="{DynamicResource SpacingS}"
+                                                 IsVisible="{Binding IsPlaying}"
+                                                 BindableLayout.ItemsSource="{Binding Options}">
                     <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="vm:RecallQuizOptionViewModel">
                             <Button Style="{StaticResource RecallOptionButton}"
@@ -108,8 +120,47 @@
                                 </Button.Triggers>
                             </Button>
                         </DataTemplate>
-                    </BindableLayout.ItemTemplate>
-                </VerticalStackLayout>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
+                        <controls:UniformColumnGrid x:Name="ImageAnswerOptions"
+                                                    Columns="2"
+                                                    ColumnSpacing="{DynamicResource SpacingS}"
+                                                    RowSpacing="{DynamicResource SpacingS}"
+                                                    IsVisible="{Binding ShowImageOptions}"
+                                                    BindableLayout.ItemsSource="{Binding Options}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:RecallQuizOptionViewModel">
+                                    <Border Style="{StaticResource CardBorder}"
+                                            Padding="6">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Command="{Binding ChooseCommand}" />
+                                        </Border.GestureRecognizers>
+                                        <Border.Triggers>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsRevealedCorrect}" Value="True">
+                                                <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                                <Setter Property="StrokeThickness" Value="3" />
+                                            </DataTrigger>
+                                            <DataTrigger TargetType="Border" Binding="{Binding IsChosenWrong}" Value="True">
+                                                <Setter Property="Opacity" Value="0.55" />
+                                            </DataTrigger>
+                                        </Border.Triggers>
+                                        <Image Source="{Binding ImagePath}"
+                                               Aspect="AspectFill"
+                                               HeightRequest="140" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </controls:UniformColumnGrid>
+
+                        <Button x:Name="DontKnowButton"
+                                Style="{StaticResource SecondaryButton}"
+                                Text="{x:Static strings:AppResources.PictureRiddleDontKnowButton}"
+                                IsVisible="{Binding CanTapDontKnow}"
+                                Command="{Binding DontKnowCommand}" />
+                    </VerticalStackLayout>
+                </ScrollView>
 
                 <VerticalStackLayout x:Name="FeedbackArea"
                                      Grid.Row="2"

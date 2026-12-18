@@ -18,11 +18,12 @@ public sealed partial class RecallQuizOptionViewModel : ObservableObject
     /// <param name="index">The index of the option in its prompt.</param>
     /// <param name="text">The option text.</param>
     /// <param name="choose">Takes the option as the answer.</param>
-    public RecallQuizOptionViewModel(int index, string text, Action<RecallQuizOptionViewModel> choose)
+    public RecallQuizOptionViewModel(int index, string text, Action<RecallQuizOptionViewModel> choose, string? imagePath = null)
     {
         _choose = choose;
         Index = index;
         Text = text;
+        ImagePath = imagePath;
     }
 
     /// <summary>Gets the index of the option in its prompt.</summary>
@@ -30,6 +31,12 @@ public sealed partial class RecallQuizOptionViewModel : ObservableObject
 
     /// <summary>Gets the option text.</summary>
     public string Text { get; }
+
+    /// <summary>Gets the optional local image file path for picture-match options (issue #142).</summary>
+    public string? ImagePath { get; }
+
+    /// <summary>Gets a value indicating whether this option renders a photo.</summary>
+    public bool HasImage => !string.IsNullOrEmpty(ImagePath);
 
     /// <summary>Gets a value indicating whether the option is shown as the right answer.</summary>
     public bool IsRevealedCorrect => State == RecallQuizOptionState.Correct;

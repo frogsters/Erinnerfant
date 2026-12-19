@@ -52,7 +52,8 @@ public partial class HomeWidgetCardViewModel : ObservableObject, IHomeWidgetView
         Action? onActivate = null,
         Action? onDeactivate = null,
         bool isIconStyle = false,
-        bool isLargeDisplay = false)
+        bool isLargeDisplay = false,
+        bool isShortcutGrid = false)
     {
         ArgumentNullException.ThrowIfNull(instance);
         InstanceId = instance.Id;
@@ -60,6 +61,7 @@ public partial class HomeWidgetCardViewModel : ObservableObject, IHomeWidgetView
         Size = instance.Size;
         IsIconStyle = isIconStyle;
         IsLargeDisplay = isLargeDisplay;
+        IsShortcutGrid = isShortcutGrid;
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         _refreshAction = refreshAction;
         _openAction = openAction;
@@ -83,8 +85,14 @@ public partial class HomeWidgetCardViewModel : ObservableObject, IHomeWidgetView
     /// <summary>Gets a value indicating whether this widget emphasizes <see cref="PrimaryValue"/> in large type.</summary>
     public bool IsLargeDisplay { get; }
 
-    /// <summary>Gets a value indicating whether this widget renders as a standard card (neither icon-only nor large KPI).</summary>
-    public bool IsStandardCard => !IsIconStyle && !IsLargeDisplay;
+    /// <summary>Gets a value indicating whether this widget renders as a borderless pure app-icon grid (issue #160).</summary>
+    public bool IsShortcutGrid { get; }
+
+    /// <summary>Gets a value indicating whether this widget renders as a standard card.</summary>
+    public bool IsStandardCard => !IsIconStyle && !IsLargeDisplay && !IsShortcutGrid;
+
+    /// <summary>Gets a value indicating whether <see cref="Title"/> is non-empty.</summary>
+    public bool HasTitle => !string.IsNullOrWhiteSpace(Title);
 
     /// <summary>Gets a value indicating whether this widget uses the tall <see cref="HomeWidgetSize.Large"/> presentation.</summary>
     public bool IsTall => Size == HomeWidgetSize.Large;
@@ -106,6 +114,12 @@ public partial class HomeWidgetCardViewModel : ObservableObject, IHomeWidgetView
 
     /// <summary>Gets the optional list of lines displayed inside the widget card.</summary>
     public ObservableCollection<HomeWidgetLineItem> Lines { get; } = new();
+
+    /// <summary>Gets the rows of pure app-icon tiles when <see cref="IsShortcutGrid"/> is <c>true</c> (issue #160).</summary>
+    public ObservableCollection<HomeWidgetShortcutRowViewModel> ShortcutRows { get; } = new();
+
+    /// <summary>Gets a value indicating whether <see cref="ShortcutRows"/> contains any rows.</summary>
+    public bool HasShortcutRows => ShortcutRows.Count > 0;
 
     /// <summary>Gets the primary tap command opening the widget's target app or detail page.</summary>
     public IAsyncRelayCommand OpenCommand { get; }
@@ -139,6 +153,27 @@ public partial class HomeWidgetCardViewModel : ObservableObject, IHomeWidgetView
     /// <inheritdoc />
     public void Deactivate() => _onDeactivate?.Invoke();
 
+    /// <summary>Chunks <paramref name="tiles"/> into rows of <paramref name="columns"/> and replaces <see cref="ShortcutRows"/>.</summary>
+    public void SetShortcutTiles(IReadOnlyList<HomeWidgetShortcutTileItem> tiles, int columns = 3)
+    {
+        ArgumentNullException.ThrowIfNull(tiles);
+        var cols = Math.Max(1, columns);
+        ShortcutRows.Clear();
+        for (var i = 0; i < tiles.Count; i += cols)
+        {
+            var count = Math.Min(cols, tiles.Count - i);
+            var rowItems = new List<HomeWidgetShortcutTileItem>(count);
+            for (var j = 0; j < count; j++)
+            {
+                rowItems.Add(tiles[i + j]);
+            }
+
+            ShortcutRows.Add(new HomeWidgetShortcutRowViewModel(cols, rowItems));
+        }
+
+        OnPropertyChanged(nameof(HasShortcutRows));
+    }
+
     /// <summary>Replaces <see cref="Lines"/> and notifies <see cref="HasLines"/>.</summary>
     public void SetLines(IEnumerable<HomeWidgetLineItem> items)
     {
@@ -150,6 +185,8 @@ public partial class HomeWidgetCardViewModel : ObservableObject, IHomeWidgetView
 
         OnPropertyChanged(nameof(HasLines));
     }
+
+    partial void OnTitleChanged(string value) => OnPropertyChanged(nameof(HasTitle));
 
     partial void OnPrimaryValueChanged(string value) => OnPropertyChanged(nameof(HasPrimaryValue));
 

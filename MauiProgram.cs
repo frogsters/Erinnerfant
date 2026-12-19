@@ -376,6 +376,11 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAdaptiveEngine, AdaptiveEngine>();
         builder.Services.AddSingleton<IImageSizeReader, MauiImageSizeReader>();
         builder.Services.AddSingleton(new PhotoStorageOptions(Path.Combine(FileSystem.AppDataDirectory, PhotoStorageOptions.DefaultFolderName)));
+        builder.Services.AddSingleton(new ShortcutIconStorageOptions(Path.Combine(FileSystem.AppDataDirectory, ShortcutIconStorageOptions.DefaultFolderName)));
+        builder.Services.AddSingleton<IShortcutIconService>(sp => new ShortcutIconService(
+            sp.GetRequiredService<ShortcutIconStorageOptions>(),
+            new HttpClient { Timeout = TimeSpan.FromSeconds(10) },
+            sp.GetRequiredService<ILogger<ShortcutIconService>>()));
         builder.Services.AddSingleton<IPickedPhotoStore, FilePickedPhotoStore>();
         builder.Services.AddSingleton<IPhotoPicker, MauiPhotoPicker>();
         builder.Services.AddSingleton<ISharedPhotoImportService, SharedPhotoImportService>();
@@ -647,6 +652,7 @@ public static class MauiProgram
         builder.Services.AddTransient<NewsPage>();
         builder.Services.AddTransient<NewsArticlePage>();
         builder.Services.AddTransient<DocumentViewerPage>();
+        builder.Services.AddTransient<WebShortcutPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<GalleryManagementPage>();
         builder.Services.AddTransient<GalleryEditPage>();

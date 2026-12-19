@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:controls="clr-namespace:Erinnerfant.Controls"
       xmlns:res="clr-namespace:Erinnerfant.Resources"
       xmlns:hw="clr-namespace:Erinnerfant.ViewModels.HomeWidgets"
       x:Class="Erinnerfant.Controls.HomeWidgetHost"
       x:DataType="hw:HomeWidgetCardViewModel"
       MinimumHeightRequest="56">
+
+    <Grid.Resources>
+        <controls:AvatarImageSourceConverter x:Key="ShortcutIconSource" />
+        <controls:TileLabelTextConverter x:Key="TileLabelText" />
+        <controls:HexColorConverter x:Key="HexColor" />
+    </Grid.Resources>
 
     <!-- 1. Simple large icon widget (app-icon replacement in kiosk mode, issue #149). -->
     <Border Style="{StaticResource HomeWidgetCardBorder}"
@@ -59,7 +66,68 @@
                        MaxLines="1"
                        LineBreakMode="TailTruncation"
                        Text="{Binding Title}" />
-            </Grid>
+            
+    <!-- 4. Pure app-icon grid section without outer card borders (internal apps + custom URL shortcuts, issue #160). -->
+    <VerticalStackLayout IsVisible="{Binding IsShortcutGrid}"
+                         Spacing="{DynamicResource SpacingSM}">
+        <controls:SectionHeaderView Title="{Binding Title}"
+                                    ShowsDivider="False"
+                                    IsVisible="{Binding HasTitle}" />
+        <VerticalStackLayout Spacing="{DynamicResource SpacingSM}"
+                             BindableLayout.ItemsSource="{Binding ShortcutRows}">
+            <BindableLayout.ItemTemplate>
+                <DataTemplate x:DataType="hw:HomeWidgetShortcutRowViewModel">
+                    <controls:UniformColumnGrid ColumnCount="{Binding Columns}"
+                                                ColumnSpacing="{DynamicResource SpacingS}"
+                                                BindableLayout.ItemsSource="{Binding Items}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="hw:HomeWidgetShortcutTileItem">
+                                <VerticalStackLayout Spacing="{DynamicResource SpacingXS}"
+                                                     Padding="0,4"
+                                                     HorizontalOptions="Fill"
+                                                     MinimumHeightRequest="{StaticResource ButtonMinHeight}"
+                                                     SemanticProperties.Description="{Binding AccessibleName}">
+                                    <VerticalStackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer Command="{Binding OpenCommand}" />
+                                    </VerticalStackLayout.GestureRecognizers>
+                                    <Border WidthRequest="64"
+                                            HeightRequest="64"
+                                            HorizontalOptions="Center"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 16"
+                                            BackgroundColor="{Binding AccentColorHex, Converter={StaticResource HexColor}}">
+                                        <Grid>
+                                            <Image Source="{Binding IconPath, Converter={StaticResource ShortcutIconSource}}"
+                                                   Aspect="AspectFill"
+                                                   IsVisible="{Binding HasIconImage}" />
+                                            <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                   FontSize="34"
+                                                   TextColor="White"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"
+                                                   HorizontalTextAlignment="Center"
+                                                   VerticalTextAlignment="Center"
+                                                   Text="{Binding Glyph}"
+                                                   IsVisible="{Binding ShowsGlyphBadge}"
+                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                        </Grid>
+                                    </Border>
+                                    <Label Style="{StaticResource WidgetTileLabel}"
+                                           HorizontalOptions="Fill"
+                                           HorizontalTextAlignment="Center"
+                                           VerticalOptions="Start"
+                                           MaxLines="2"
+                                           LineBreakMode="TailTruncation"
+                                           Text="{Binding Title, Converter={StaticResource TileLabelText}}" />
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </controls:UniformColumnGrid>
+                </DataTemplate>
+            </BindableLayout.ItemTemplate>
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</Grid>
             <Label Style="{StaticResource SubheadlineLabel}"
                    FontSize="{DynamicResource FontSizeTitle}"
                    FontAttributes="Bold"

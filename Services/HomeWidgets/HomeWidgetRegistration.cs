@@ -19,6 +19,8 @@ public static class HomeWidgetRegistration
         services.AddSingleton<IHomeWidgetMigrationService, HomeWidgetMigrationService>();
         services.AddSingleton<IHomeWidgetCatalog, HomeWidgetCatalog>();
         services.AddSingleton<HomeWidgetsSectionViewModel>();
+        services.AddSingleton<IShortcutLauncher, ShortcutLauncher>();
+        services.AddTransient<WebShortcutViewModel>();
         services.AddTransient<HomeWidgetEditorViewModel>();
 
         // Classic sections
@@ -45,6 +47,7 @@ public static class HomeWidgetRegistration
         services.AddHomeWidget<GamesOverviewWidgetProvider>();
         services.AddHomeWidget<NewsHeadlinesWidgetProvider>();
         services.AddHomeWidget<IconAppWidgetProvider>();
+        services.AddHomeWidget<ShortcutsAppIconsWidgetProvider>();
 
         return services;
     }

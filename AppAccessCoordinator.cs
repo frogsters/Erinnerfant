@@ -3,6 +3,7 @@ using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Features;
 using Erinnerfant.Services.Home;
+using Erinnerfant.Services.HomeWidgets;
 using Erinnerfant.Services.Phone;
 using Erinnerfant.Services.Places;
 using Erinnerfant.Services.Proactive;
@@ -31,6 +32,7 @@ public sealed class AppAccessCoordinator
     private readonly IPendingCallNoteCoordinator _pendingCallNotes;
     private readonly IPendingCardLaunchCoordinator _pendingCardLaunches;
     private readonly IPendingDialCoordinator _pendingDials;
+    private readonly IPendingSharedLinkStore _pendingSharedLinks;
     private readonly IPlaceTrackingService _placeTracking;
     private readonly IProactiveWorkerScheduler _proactiveScheduler;
     private readonly IServiceProvider _services;
@@ -56,6 +58,7 @@ public sealed class AppAccessCoordinator
         IPendingCallNoteCoordinator pendingCallNotes,
         IPendingCardLaunchCoordinator pendingCardLaunches,
         IPendingDialCoordinator pendingDials,
+        IPendingSharedLinkStore pendingSharedLinks,
         IPlaceTrackingService placeTracking,
         IProactiveWorkerScheduler proactiveScheduler,
         IServiceProvider services,
@@ -68,6 +71,7 @@ public sealed class AppAccessCoordinator
         _pendingCallNotes = pendingCallNotes;
         _pendingCardLaunches = pendingCardLaunches;
         _pendingDials = pendingDials;
+        _pendingSharedLinks = pendingSharedLinks;
         _placeTracking = placeTracking;
         _proactiveScheduler = proactiveScheduler;
         _services = services;
@@ -79,6 +83,7 @@ public sealed class AppAccessCoordinator
         _pendingCallNotes.CallNoteRequested += OnCallNoteRequested;
         _pendingCardLaunches.CardLaunchRequested += OnCardLaunchRequested;
         _pendingDials.DialRequested += OnDialRequested;
+        _pendingSharedLinks.ExternalSharePendingChanged += OnSharedLinkPending;
     }
 
     /// <summary>
@@ -272,12 +277,16 @@ public sealed class AppAccessCoordinator
     private void OnDialRequested(object? sender, EventArgs e) =>
         MainThread.BeginInvokeOnMainThread(async () => await OpenPendingAsync());
 
+    private void OnSharedLinkPending(object? sender, EventArgs e) =>
+        MainThread.BeginInvokeOnMainThread(async () => await OpenPendingAsync());
+
     /// <summary>Opens what a tapped notification asked for; see <see cref="CanOpenPending"/>.</summary>
     private async Task OpenPendingAsync()
     {
         await OpenPendingCallNoteAsync();
         await OpenPendingCardLaunchAsync();
         await OpenPendingDialAsync();
+        await OpenPendingSharedLinkAsync();
     }
 
     /// <summary>
@@ -375,6 +384,24 @@ public sealed class AppAccessCoordinator
         catch (Exception ex)
         {
             _logger.LogError(ex, "Opening the phone page for a dialing request failed");
+        }
+    }
+
+    /// <summary>Opens the save-shortcut flow (or caregiver PIN prompt) for an externally shared browser link (issue #161).</summary>
+    private async Task OpenPendingSharedLinkAsync()
+    {
+        if (!CanOpenPending(_pendingSharedLinks.HasPendingExternalShare))
+        {
+            return;
+        }
+
+        try
+        {
+            await _services.GetRequiredService<ISharedLinkCoordinator>().ProcessPendingExternalShareAsync();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Opening an externally shared browser link failed");
         }
     }
 

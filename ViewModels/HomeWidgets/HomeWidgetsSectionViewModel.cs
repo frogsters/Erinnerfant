@@ -74,6 +74,7 @@ public sealed partial class HomeWidgetsSectionViewModel : ObservableObject
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
 
         _settings.Changed += (_, _) => _dispatcher.Post(RebuildRows);
+        _repository.LayoutChanged += (_, _) => _dispatcher.Post(() => _ = LoadAsync());
     }
 
     /// <summary>Gets dynamic widget rows rendered above the classic sections (for example kiosk icon shortcuts or clock).</summary>

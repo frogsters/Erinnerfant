@@ -653,6 +653,7 @@ public static class MauiProgram
         builder.Services.AddTransient<NewsArticlePage>();
         builder.Services.AddTransient<DocumentViewerPage>();
         builder.Services.AddTransient<WebShortcutPage>();
+        builder.Services.AddTransient<SaveWebShortcutPage>();
         builder.Services.AddTransient<PhotoSettingsPage>();
         builder.Services.AddTransient<GalleryManagementPage>();
         builder.Services.AddTransient<GalleryEditPage>();

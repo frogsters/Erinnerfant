@@ -20,7 +20,11 @@ public static class HomeWidgetRegistration
         services.AddSingleton<IHomeWidgetCatalog, HomeWidgetCatalog>();
         services.AddSingleton<HomeWidgetsSectionViewModel>();
         services.AddSingleton<IShortcutLauncher, ShortcutLauncher>();
+        services.AddSingleton<IHomeShortcutSaver, HomeShortcutSaver>();
+        services.AddSingleton<IPendingSharedLinkStore, PendingSharedLinkStore>();
+        services.AddSingleton<ISharedLinkCoordinator, SharedLinkCoordinator>();
         services.AddTransient<WebShortcutViewModel>();
+        services.AddTransient<SaveWebShortcutViewModel>();
         services.AddTransient<HomeWidgetEditorViewModel>();
 
         // Classic sections

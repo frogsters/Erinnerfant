@@ -19602,5 +19602,374 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("HomeWidgetSettingsPreviewEmptyHalf", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App- &amp; Web-Symbole.
+        /// </summary>
+        public static string HomeWidgetShortcutsAppIconsTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsAppIconsTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Interne Erinnerfant-Bereiche und eigene Web-Links als runde App-Symbole.
+        /// </summary>
+        public static string HomeWidgetShortcutsAppIconsDesc {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsAppIconsDesc", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Symbole bearbeiten.
+        /// </summary>
+        public static string HomeWidgetShortcutsConfigOption {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsConfigOption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to App- &amp; Web-Symbole verwalten.
+        /// </summary>
+        public static string HomeWidgetShortcutsConfigTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsConfigTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Noch keine Symbole gewählt. Tippe unten auf ein internes Symbol oder lege einen Web-Link an..
+        /// </summary>
+        public static string HomeWidgetShortcutsEmptyHint {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsEmptyHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Überschrift des Bereichs (optional).
+        /// </summary>
+        public static string HomeWidgetShortcutsSectionTitleLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsSectionTitleLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to z. B. Meine Symbole.
+        /// </summary>
+        public static string HomeWidgetShortcutsSectionTitlePlaceholder {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsSectionTitlePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant-Bereich hinzufügen.
+        /// </summary>
+        public static string HomeWidgetShortcutsAddAppTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsAddAppTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Web-Link hinzufügen.
+        /// </summary>
+        public static string HomeWidgetShortcutsAddUrlButton {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsAddUrlButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Web-Link bearbeiten.
+        /// </summary>
+        public static string HomeWidgetShortcutsEditUrlTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsEditUrlTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Neuer Web-Link.
+        /// </summary>
+        public static string HomeWidgetShortcutsNewUrlTitle {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsNewUrlTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Name.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlNameLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlNameLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to z. B. ORF Wetter.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlNamePlaceholder {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlNamePlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Web-Adresse.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlAddressLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlAddressLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to https://wetter.orf.at.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlAddressPlaceholder {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlAddressPlaceholder", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Icon laden.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlFetchIcon {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlFetchIcon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Icon wird geladen….
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlFetchingIcon {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlFetchingIcon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Icon von der Webseite gespeichert..
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlIconLoaded {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlIconLoaded", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Kein Webseiten-Icon gefunden – wähle unten ein Symbol oder Foto..
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlIconNotFound {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlIconNotFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Foto wählen.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlPickPhoto {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlPickPhoto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Foto entfernen.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlClearPhoto {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlClearPhoto", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Symbol (falls kein Bild).
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlSymbolLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlSymbolLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Farbe.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlColorLabel {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlColorLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Speichern.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlSave {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlSave", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Abbrechen.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlCancel {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlCancel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte gib einen Namen ein..
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlNameRequired {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlNameRequired", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bitte gib eine gültige Web-Adresse ein (z. B. https://orf.at)..
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlInvalid {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to 1 Symbol.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlCountOne {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlCountOne", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} Symbole.
+        /// </summary>
+        public static string HomeWidgetShortcutsUrlCountFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsUrlCountFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} nach oben.
+        /// </summary>
+        public static string HomeWidgetShortcutsMoveUpFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsMoveUpFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} nach unten.
+        /// </summary>
+        public static string HomeWidgetShortcutsMoveDownFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsMoveDownFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} bearbeiten.
+        /// </summary>
+        public static string HomeWidgetShortcutsEditFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsEditFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to {0} entfernen.
+        /// </summary>
+        public static string HomeWidgetShortcutsDeleteFormat {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsDeleteFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Erinnerfant.
+        /// </summary>
+        public static string HomeWidgetShortcutsBadgeInternal {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsBadgeInternal", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Web-Link.
+        /// </summary>
+        public static string HomeWidgetShortcutsBadgeWeb {
+            get {
+                return ResourceManager.GetString("HomeWidgetShortcutsBadgeWeb", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Webseite.
+        /// </summary>
+        public static string WebShortcutTitleFallback {
+            get {
+                return ResourceManager.GetString("WebShortcutTitleFallback", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Zurück.
+        /// </summary>
+        public static string WebShortcutBackButton {
+            get {
+                return ResourceManager.GetString("WebShortcutBackButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Seite wird geladen….
+        /// </summary>
+        public static string WebShortcutLoading {
+            get {
+                return ResourceManager.GetString("WebShortcutLoading", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Seite nicht erreichbar.
+        /// </summary>
+        public static string WebShortcutOfflineTitle {
+            get {
+                return ResourceManager.GetString("WebShortcutOfflineTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Prüfe bitte die Internetverbindung und versuche es noch einmal..
+        /// </summary>
+        public static string WebShortcutOfflineMessage {
+            get {
+                return ResourceManager.GetString("WebShortcutOfflineMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Nochmal versuchen.
+        /// </summary>
+        public static string WebShortcutRetry {
+            get {
+                return ResourceManager.GetString("WebShortcutRetry", resourceCulture);
+            }
+        }
     }
 }

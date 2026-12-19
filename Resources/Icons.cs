@@ -346,4 +346,16 @@ public static class Icons
 
     /// <summary>Mail icon for sending feedback (mail_outline).</summary>
     public const string MailOutline = "\ue0e1";
+
+    /// <summary>Material "public": globe icon for web shortcuts (issue #160).</summary>
+    public const string Public = "\ue80b";
+
+    /// <summary>Material "link": web link icon for URL shortcuts (issue #160).</summary>
+    public const string Link = "\ue157";
+
+    /// <summary>Material "bookmark": saved web page shortcut (issue #160).</summary>
+    public const string Bookmark = "\ue866";
+
+    /// <summary>Material "wb_sunny": weather web shortcut (issue #160).</summary>
+    public const string WbSunny = "\ue430";
 }

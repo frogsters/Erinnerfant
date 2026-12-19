@@ -6605,4 +6605,127 @@
   <data name="HomeWidgetSettingsPreviewEmptyHalf" xml:space="preserve">
     <value>Freier Platz</value>
   </data>
+  <data name="HomeWidgetShortcutsAppIconsTitle" xml:space="preserve">
+    <value>App- &amp; Web-Symbole</value>
+  </data>
+  <data name="HomeWidgetShortcutsAppIconsDesc" xml:space="preserve">
+    <value>Interne Erinnerfant-Bereiche und eigene Web-Links als runde App-Symbole</value>
+  </data>
+  <data name="HomeWidgetShortcutsConfigOption" xml:space="preserve">
+    <value>Symbole bearbeiten</value>
+  </data>
+  <data name="HomeWidgetShortcutsConfigTitle" xml:space="preserve">
+    <value>App- &amp; Web-Symbole verwalten</value>
+  </data>
+  <data name="HomeWidgetShortcutsEmptyHint" xml:space="preserve">
+    <value>Noch keine Symbole gewählt. Tippe unten auf ein internes Symbol oder lege einen Web-Link an.</value>
+  </data>
+  <data name="HomeWidgetShortcutsSectionTitleLabel" xml:space="preserve">
+    <value>Überschrift des Bereichs (optional)</value>
+  </data>
+  <data name="HomeWidgetShortcutsSectionTitlePlaceholder" xml:space="preserve">
+    <value>z. B. Meine Symbole</value>
+  </data>
+  <data name="HomeWidgetShortcutsAddAppTitle" xml:space="preserve">
+    <value>Erinnerfant-Bereich hinzufügen</value>
+  </data>
+  <data name="HomeWidgetShortcutsAddUrlButton" xml:space="preserve">
+    <value>Web-Link hinzufügen</value>
+  </data>
+  <data name="HomeWidgetShortcutsEditUrlTitle" xml:space="preserve">
+    <value>Web-Link bearbeiten</value>
+  </data>
+  <data name="HomeWidgetShortcutsNewUrlTitle" xml:space="preserve">
+    <value>Neuer Web-Link</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlNameLabel" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlNamePlaceholder" xml:space="preserve">
+    <value>z. B. ORF Wetter</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlAddressLabel" xml:space="preserve">
+    <value>Web-Adresse</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlAddressPlaceholder" xml:space="preserve">
+    <value>https://wetter.orf.at</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlFetchIcon" xml:space="preserve">
+    <value>Icon laden</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlFetchingIcon" xml:space="preserve">
+    <value>Icon wird geladen…</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlIconLoaded" xml:space="preserve">
+    <value>Icon von der Webseite gespeichert.</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlIconNotFound" xml:space="preserve">
+    <value>Kein Webseiten-Icon gefunden – wähle unten ein Symbol oder Foto.</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlPickPhoto" xml:space="preserve">
+    <value>Foto wählen</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlClearPhoto" xml:space="preserve">
+    <value>Foto entfernen</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlSymbolLabel" xml:space="preserve">
+    <value>Symbol (falls kein Bild)</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlColorLabel" xml:space="preserve">
+    <value>Farbe</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlSave" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlNameRequired" xml:space="preserve">
+    <value>Bitte gib einen Namen ein.</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlInvalid" xml:space="preserve">
+    <value>Bitte gib eine gültige Web-Adresse ein (z. B. https://orf.at).</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlCountOne" xml:space="preserve">
+    <value>1 Symbol</value>
+  </data>
+  <data name="HomeWidgetShortcutsUrlCountFormat" xml:space="preserve">
+    <value>{0} Symbole</value>
+  </data>
+  <data name="HomeWidgetShortcutsMoveUpFormat" xml:space="preserve">
+    <value>{0} nach oben</value>
+  </data>
+  <data name="HomeWidgetShortcutsMoveDownFormat" xml:space="preserve">
+    <value>{0} nach unten</value>
+  </data>
+  <data name="HomeWidgetShortcutsEditFormat" xml:space="preserve">
+    <value>{0} bearbeiten</value>
+  </data>
+  <data name="HomeWidgetShortcutsDeleteFormat" xml:space="preserve">
+    <value>{0} entfernen</value>
+  </data>
+  <data name="HomeWidgetShortcutsBadgeInternal" xml:space="preserve">
+    <value>Erinnerfant</value>
+  </data>
+  <data name="HomeWidgetShortcutsBadgeWeb" xml:space="preserve">
+    <value>Web-Link</value>
+  </data>
+  <data name="WebShortcutTitleFallback" xml:space="preserve">
+    <value>Webseite</value>
+  </data>
+  <data name="WebShortcutBackButton" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="WebShortcutLoading" xml:space="preserve">
+    <value>Seite wird geladen…</value>
+  </data>
+  <data name="WebShortcutOfflineTitle" xml:space="preserve">
+    <value>Seite nicht erreichbar</value>
+  </data>
+  <data name="WebShortcutOfflineMessage" xml:space="preserve">
+    <value>Prüfe bitte die Internetverbindung und versuche es noch einmal.</value>
+  </data>
+  <data name="WebShortcutRetry" xml:space="preserve">
+    <value>Nochmal versuchen</value>
+  </data>
 </root>

@@ -83,6 +83,64 @@ public sealed record ItemCountWidgetConfig
     public int MaxItems { get; init; } = 3;
 }
 
+
+/// <summary>
+/// Kind of shortcut inside a <see cref="HomeWidgetTypes.ShortcutsAppIcons"/> widget (issue #160).
+/// </summary>
+public enum ShortcutIconKind
+{
+    /// <summary>An internal Erinnerfant area from <c>HomeWidgetIconCatalog</c>.</summary>
+    InternalApp = 0,
+
+    /// <summary>A caregiver-configured web URL shortcut with cached favicon, custom photo or Material symbol.</summary>
+    Url = 1
+}
+
+/// <summary>
+/// One arrangeable icon entry inside a <see cref="ShortcutIconsWidgetConfig"/> (issue #160).
+/// </summary>
+public sealed record ShortcutIconEntry
+{
+    /// <summary>Gets the stable identifier of this shortcut entry.</summary>
+    public Guid Id { get; init; } = Guid.NewGuid();
+
+    /// <summary>Gets whether this shortcut opens an internal Erinnerfant area or a web URL.</summary>
+    public ShortcutIconKind Kind { get; init; } = ShortcutIconKind.InternalApp;
+
+    /// <summary>Gets the internal app key when <see cref="Kind"/> is <see cref="ShortcutIconKind.InternalApp"/>.</summary>
+    public string? TargetAppKey { get; init; }
+
+    /// <summary>Gets the visible label under the icon.</summary>
+    public string Title { get; init; } = string.Empty;
+
+    /// <summary>Gets the normalized http/https URL when <see cref="Kind"/> is <see cref="ShortcutIconKind.Url"/>.</summary>
+    public string? Url { get; init; }
+
+    /// <summary>Gets the optional local file path of a cached favicon or picked photo.</summary>
+    public string? IconPath { get; init; }
+
+    /// <summary>Gets the optional Material Icons glyph shown when no image file is set.</summary>
+    public string? Glyph { get; init; }
+
+    /// <summary>Gets the optional hex accent color (for example <c>#1D5BBF</c>) of the rounded icon badge.</summary>
+    public string? AccentColorHex { get; init; }
+}
+
+/// <summary>
+/// Versioned configuration of the <see cref="HomeWidgetTypes.ShortcutsAppIcons"/> section (issue #160).
+/// </summary>
+public sealed record ShortcutIconsWidgetConfig
+{
+    /// <summary>Gets the schema version.</summary>
+    public int ConfigVersion { get; init; } = 1;
+
+    /// <summary>Gets an optional custom heading for the section; empty falls back to the default localized title.</summary>
+    public string SectionTitle { get; init; } = string.Empty;
+
+    /// <summary>Gets the ordered shortcut icons shown in this section.</summary>
+    public List<ShortcutIconEntry> Items { get; init; } = new();
+}
+
 /// <summary>
 /// Safe JSON serializer for <see cref="HomeWidgetInstance.ConfigJson"/>.
 /// </summary>

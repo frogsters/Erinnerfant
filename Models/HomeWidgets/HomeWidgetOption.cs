@@ -27,7 +27,10 @@ public enum HomeWidgetOptionKind
     ItemCount = 6,
 
     /// <summary>Boolean toggle.</summary>
-    Toggle = 7
+    Toggle = 7,
+
+    /// <summary>Arrangeable internal app icons and custom URL shortcuts (issue #160).</summary>
+    ShortcutIcons = 8
 }
 
 /// <summary>

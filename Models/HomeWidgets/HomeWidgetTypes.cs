@@ -67,4 +67,7 @@ public static class HomeWidgetTypes
 
     /// <summary>Simple internal-app icon widget replacing launcher app icons in kiosk mode.</summary>
     public const string IconApp = "icon.app";
+
+    /// <summary>Pure app-icon section combining internal Erinnerfant apps and custom URL shortcuts (issue #160).</summary>
+    public const string ShortcutsAppIcons = "shortcuts.appIcons";
 }

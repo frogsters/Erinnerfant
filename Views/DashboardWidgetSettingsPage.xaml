@@ -19,6 +19,9 @@
                 <themes:SettingsSizes />
             </ResourceDictionary.MergedDictionaries>
 
+            <controls:AvatarImageSourceConverter x:Key="ShortcutIconSource" />
+            <controls:HexColorConverter x:Key="HexColor" />
+
             <!-- One place that can be chosen for the start page; the switch saves at once. -->
             <DataTemplate x:Key="WidgetOptionTemplate"
                           x:DataType="vm:DashboardWidgetOptionViewModel">
@@ -1036,6 +1039,311 @@
                                                 Text="+"
                                                 Command="{Binding IncreaseItemCountCommand}" />
                                     </Grid>
+                                </VerticalStackLayout>
+                                <!-- Pure app-icon & URL shortcuts editor (issue #160). -->
+                                <VerticalStackLayout IsVisible="{Binding IsConfiguringShortcuts}"
+                                                     Spacing="12">
+                                    <!-- Optional section heading -->
+                                    <VerticalStackLayout Spacing="4">
+                                        <Label Style="{StaticResource SecondaryLabel}"
+                                               Text="{x:Static strings:AppResources.HomeWidgetShortcutsSectionTitleLabel}" />
+                                        <Border Style="{StaticResource InputBorder}">
+                                            <Entry Text="{Binding ShortcutSectionTitle, Mode=TwoWay}"
+                                                   Placeholder="{x:Static strings:AppResources.HomeWidgetShortcutsSectionTitlePlaceholder}"
+                                                   SemanticProperties.Description="{x:Static strings:AppResources.HomeWidgetShortcutsSectionTitleLabel}" />
+                                        </Border>
+                                    </VerticalStackLayout>
+
+                                    <!-- Empty state hint -->
+                                    <Label Style="{StaticResource SecondaryLabel}"
+                                           IsVisible="{Binding HasNoConfiguredShortcuts}"
+                                           Text="{x:Static strings:AppResources.HomeWidgetShortcutsEmptyHint}" />
+
+                                    <!-- Configured shortcuts with 56 dp round icon buttons (edit / up / down / trash) -->
+                                    <VerticalStackLayout Spacing="8"
+                                                         BindableLayout.ItemsSource="{Binding ConfiguredShortcuts}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="hw:ShortcutEditorItemViewModel">
+                                                <Border Style="{StaticResource CardBorder}"
+                                                        Padding="10,8">
+                                                    <VerticalStackLayout Spacing="8">
+                                                        <Grid ColumnDefinitions="Auto,*"
+                                                              ColumnSpacing="10">
+                                                            <Border WidthRequest="44"
+                                                                    HeightRequest="44"
+                                                                    StrokeThickness="0"
+                                                                    StrokeShape="RoundRectangle 12"
+                                                                    VerticalOptions="Center"
+                                                                    BackgroundColor="{Binding AccentColorHex, Converter={StaticResource HexColor}}">
+                                                                <Grid>
+                                                                    <Image Source="{Binding IconPath, Converter={StaticResource ShortcutIconSource}}"
+                                                                           Aspect="AspectFill"
+                                                                           IsVisible="{Binding HasIconImage}" />
+                                                                    <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                                           FontSize="24"
+                                                                           TextColor="White"
+                                                                           HorizontalOptions="Center"
+                                                                           VerticalOptions="Center"
+                                                                           Text="{Binding Glyph}"
+                                                                           IsVisible="{Binding ShowsGlyphBadge}"
+                                                                           AutomationProperties.IsInAccessibleTree="False" />
+                                                                </Grid>
+                                                            </Border>
+                                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                                <Label Style="{StaticResource CardTitleLabel}"
+                                                                       MaxLines="1"
+                                                                       LineBreakMode="TailTruncation"
+                                                                       Text="{Binding Title}" />
+                                                                <Label Style="{StaticResource SecondaryLabel}"
+                                                                       MaxLines="1"
+                                                                       LineBreakMode="TailTruncation"
+                                                                       Text="{Binding Subtitle}" />
+                                                            </VerticalStackLayout>
+                                                        </Grid>
+                                                        <HorizontalStackLayout Spacing="8"
+                                                                               HorizontalOptions="End">
+                                                            <Button Style="{StaticResource IconButton}"
+                                                                    WidthRequest="56"
+                                                                    HeightRequest="56"
+                                                                    CornerRadius="28"
+                                                                    IsVisible="{Binding CanEdit}"
+                                                                    Text="{x:Static res:Icons.Edit}"
+                                                                    Command="{Binding EditCommand}"
+                                                                    SemanticProperties.Description="{Binding EditDescription}" />
+                                                            <Button Style="{StaticResource IconButton}"
+                                                                    WidthRequest="56"
+                                                                    HeightRequest="56"
+                                                                    CornerRadius="28"
+                                                                    Text="{x:Static res:Icons.ArrowUp}"
+                                                                    Command="{Binding MoveUpCommand}"
+                                                                    SemanticProperties.Description="{Binding MoveUpDescription}" />
+                                                            <Button Style="{StaticResource IconButton}"
+                                                                    WidthRequest="56"
+                                                                    HeightRequest="56"
+                                                                    CornerRadius="28"
+                                                                    Text="{x:Static res:Icons.ArrowDown}"
+                                                                    Command="{Binding MoveDownCommand}"
+                                                                    SemanticProperties.Description="{Binding MoveDownDescription}" />
+                                                            <Button Style="{StaticResource IconButton}"
+                                                                    WidthRequest="56"
+                                                                    HeightRequest="56"
+                                                                    CornerRadius="28"
+                                                                    Text="{x:Static res:Icons.Delete}"
+                                                                    Command="{Binding DeleteCommand}"
+                                                                    SemanticProperties.Description="{Binding DeleteDescription}" />
+                                                        </HorizontalStackLayout>
+                                                    </VerticalStackLayout>
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </VerticalStackLayout>
+
+                                    <!-- Add URL shortcut button -->
+                                    <Button MinimumHeightRequest="56"
+                                            Text="{x:Static strings:AppResources.HomeWidgetShortcutsAddUrlButton}"
+                                            Command="{Binding StartAddUrlShortcutCommand}" />
+
+                                    <!-- Inline URL shortcut add/edit card -->
+                                    <Border Style="{StaticResource CardBorder}"
+                                            Padding="12"
+                                            IsVisible="{Binding IsEditingUrlShortcut}">
+                                        <VerticalStackLayout Spacing="10">
+                                            <Label Style="{StaticResource CardTitleLabel}"
+                                                   Text="{Binding UrlEditorHeading}" />
+
+                                            <!-- Live icon preview -->
+                                            <Border WidthRequest="64"
+                                                    HeightRequest="64"
+                                                    HorizontalOptions="Center"
+                                                    StrokeThickness="0"
+                                                    StrokeShape="RoundRectangle 16"
+                                                    BackgroundColor="{Binding UrlShortcutAccentHex, Converter={StaticResource HexColor}}">
+                                                <Grid>
+                                                    <Image Source="{Binding UrlShortcutIconPath, Converter={StaticResource ShortcutIconSource}}"
+                                                           Aspect="AspectFill"
+                                                           IsVisible="{Binding HasUrlShortcutIconImage}" />
+                                                    <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                           FontSize="34"
+                                                           TextColor="White"
+                                                           HorizontalOptions="Center"
+                                                           VerticalOptions="Center"
+                                                           Text="{Binding UrlShortcutGlyph}"
+                                                           IsVisible="{Binding ShowsUrlShortcutGlyphBadge}"
+                                                           AutomationProperties.IsInAccessibleTree="False" />
+                                                </Grid>
+                                            </Border>
+
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlNameLabel}" />
+                                            <Border Style="{StaticResource InputBorder}">
+                                                <Entry Text="{Binding UrlShortcutName, Mode=TwoWay}"
+                                                       Placeholder="{x:Static strings:AppResources.HomeWidgetShortcutsUrlNamePlaceholder}"
+                                                       SemanticProperties.Description="{x:Static strings:AppResources.HomeWidgetShortcutsUrlNameLabel}" />
+                                            </Border>
+
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlAddressLabel}" />
+                                            <Border Style="{StaticResource InputBorder}">
+                                                <Entry Text="{Binding UrlShortcutAddress, Mode=TwoWay}"
+                                                       Keyboard="Url"
+                                                       Placeholder="{x:Static strings:AppResources.HomeWidgetShortcutsUrlAddressPlaceholder}"
+                                                       SemanticProperties.Description="{x:Static strings:AppResources.HomeWidgetShortcutsUrlAddressLabel}" />
+                                            </Border>
+
+                                            <!-- Favicon fetch + photo picker actions -->
+                                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                                <Button Grid.Column="0"
+                                                        Style="{StaticResource SecondaryButton}"
+                                                        MinimumHeightRequest="56"
+                                                        Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlFetchIcon}"
+                                                        Command="{Binding FetchUrlFaviconCommand}" />
+                                                <Button Grid.Column="1"
+                                                        Style="{StaticResource SecondaryButton}"
+                                                        MinimumHeightRequest="56"
+                                                        IsVisible="{Binding CanPickShortcutPhoto}"
+                                                        Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlPickPhoto}"
+                                                        Command="{Binding PickUrlPhotoCommand}" />
+                                            </Grid>
+
+                                            <Button Style="{StaticResource SecondaryButton}"
+                                                    MinimumHeightRequest="48"
+                                                    IsVisible="{Binding HasUrlShortcutIconImage}"
+                                                    Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlClearPhoto}"
+                                                    Command="{Binding ClearUrlPhotoCommand}" />
+
+                                            <ActivityIndicator IsRunning="{Binding IsFetchingFavicon}"
+                                                               IsVisible="{Binding IsFetchingFavicon}"
+                                                               Color="{DynamicResource Primary}"
+                                                               HorizontalOptions="Center" />
+
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   IsVisible="{Binding HasUrlEditorStatus}"
+                                                   Text="{Binding UrlEditorStatus}" />
+                                            <Label Style="{StaticResource ErrorLabel}"
+                                                   IsVisible="{Binding HasUrlEditorError}"
+                                                   Text="{Binding UrlEditorError}" />
+
+                                            <!-- Symbol picker -->
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlSymbolLabel}" />
+                                            <controls:UniformColumnGrid ColumnCount="4"
+                                                                        ColumnSpacing="8"
+                                                                        RowSpacing="8"
+                                                                        BindableLayout.ItemsSource="{Binding ShortcutGlyphChoices}">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="hw:ShortcutGlyphChoiceViewModel">
+                                                        <Border MinimumHeightRequest="48"
+                                                                StrokeShape="RoundRectangle 12"
+                                                                BackgroundColor="{DynamicResource PageBackground}"
+                                                                Stroke="{DynamicResource SurfaceStrokeBrush}"
+                                                                StrokeThickness="1"
+                                                                SemanticProperties.Description="{Binding Label}">
+                                                            <Border.Triggers>
+                                                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter Property="Stroke" Value="{DynamicResource Primary}" />
+                                                                    <Setter Property="StrokeThickness" Value="2" />
+                                                                </DataTrigger>
+                                                            </Border.Triggers>
+                                                            <Border.GestureRecognizers>
+                                                                <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                                                            </Border.GestureRecognizers>
+                                                            <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                                   FontSize="24"
+                                                                   TextColor="{DynamicResource TextPrimary}"
+                                                                   HorizontalOptions="Center"
+                                                                   VerticalOptions="Center"
+                                                                   Text="{Binding Glyph}"
+                                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+                                            </controls:UniformColumnGrid>
+
+                                            <!-- Color picker -->
+                                            <Label Style="{StaticResource SecondaryLabel}"
+                                                   Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlColorLabel}" />
+                                            <controls:UniformColumnGrid ColumnCount="4"
+                                                                        ColumnSpacing="8"
+                                                                        RowSpacing="8"
+                                                                        BindableLayout.ItemsSource="{Binding ShortcutColorChoices}">
+                                                <BindableLayout.ItemTemplate>
+                                                    <DataTemplate x:DataType="hw:ShortcutColorChoiceViewModel">
+                                                        <Border HeightRequest="48"
+                                                                StrokeShape="RoundRectangle 12"
+                                                                BackgroundColor="{Binding Hex, Converter={StaticResource HexColor}}"
+                                                                Stroke="{DynamicResource SurfaceStrokeBrush}"
+                                                                StrokeThickness="1"
+                                                                SemanticProperties.Description="{Binding Label}">
+                                                            <Border.Triggers>
+                                                                <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                                    <Setter Property="Stroke" Value="{DynamicResource TextPrimary}" />
+                                                                    <Setter Property="StrokeThickness" Value="3" />
+                                                                </DataTrigger>
+                                                            </Border.Triggers>
+                                                            <Border.GestureRecognizers>
+                                                                <TapGestureRecognizer Command="{Binding SelectCommand}" />
+                                                            </Border.GestureRecognizers>
+                                                        </Border>
+                                                    </DataTemplate>
+                                                </BindableLayout.ItemTemplate>
+                                            </controls:UniformColumnGrid>
+
+                                            <!-- Save / Cancel -->
+                                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                                <Button Grid.Column="0"
+                                                        Style="{StaticResource SecondaryButton}"
+                                                        MinimumHeightRequest="56"
+                                                        Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlCancel}"
+                                                        Command="{Binding CancelUrlShortcutCommand}" />
+                                                <Button Grid.Column="1"
+                                                        MinimumHeightRequest="56"
+                                                        Text="{x:Static strings:AppResources.HomeWidgetShortcutsUrlSave}"
+                                                        Command="{Binding SaveUrlShortcutCommand}" />
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                    </Border>
+
+                                    <!-- Internal Erinnerfant app picker -->
+                                    <Label Style="{StaticResource CardTitleLabel}"
+                                           Text="{x:Static strings:AppResources.HomeWidgetShortcutsAddAppTitle}" />
+                                    <controls:UniformColumnGrid ColumnCount="2"
+                                                                ColumnSpacing="8"
+                                                                RowSpacing="8"
+                                                                BindableLayout.ItemsSource="{Binding AvailableInternalApps}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="hw:ShortcutAppChoiceViewModel">
+                                                <Border Style="{StaticResource CardBorder}"
+                                                        Padding="10,8"
+                                                        MinimumHeightRequest="56"
+                                                        SemanticProperties.Description="{Binding Label}">
+                                                    <Border.GestureRecognizers>
+                                                        <TapGestureRecognizer Command="{Binding AddCommand}" />
+                                                    </Border.GestureRecognizers>
+                                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                                        <Border WidthRequest="36"
+                                                                HeightRequest="36"
+                                                                StrokeThickness="0"
+                                                                StrokeShape="RoundRectangle 10"
+                                                                VerticalOptions="Center"
+                                                                BackgroundColor="{Binding AccentColorHex, Converter={StaticResource HexColor}}">
+                                                            <Label FontFamily="{x:Static res:Icons.FontAlias}"
+                                                                   FontSize="20"
+                                                                   TextColor="White"
+                                                                   HorizontalOptions="Center"
+                                                                   VerticalOptions="Center"
+                                                                   Text="{Binding Glyph}"
+                                                                   AutomationProperties.IsInAccessibleTree="False" />
+                                                        </Border>
+                                                        <Label Grid.Column="1"
+                                                               VerticalOptions="Center"
+                                                               MaxLines="1"
+                                                               LineBreakMode="TailTruncation"
+                                                               Text="{Binding Label}" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </controls:UniformColumnGrid>
                                 </VerticalStackLayout>
                             </VerticalStackLayout>
                         </ScrollView>

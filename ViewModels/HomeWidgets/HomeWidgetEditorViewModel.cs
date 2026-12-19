@@ -11,6 +11,7 @@ using Erinnerfant.Services;
 using Erinnerfant.Services.Contacts;
 using Erinnerfant.Services.HomeWidgets;
 using Erinnerfant.Services.HomeWidgets.Providers;
+using Erinnerfant.Services.Photos;
 using Erinnerfant.Services.Settings;
 using Microsoft.Extensions.Logging;
 
@@ -252,6 +253,17 @@ public sealed partial class HomeWidgetEditorItemViewModel : ObservableObject
             return HomeWidgetIconCatalog.FindOrDefault(cfg.TargetAppKey).Label;
         }
 
+        if (instance.TypeKey == HomeWidgetTypes.ShortcutsAppIcons)
+        {
+            var cfg = HomeWidgetConfigSerializer.Deserialize<ShortcutIconsWidgetConfig>(instance.ConfigJson);
+            var countText = cfg.Items.Count == 1
+                ? AppResources.HomeWidgetShortcutsUrlCountOne
+                : string.Format(CultureInfo.CurrentCulture, AppResources.HomeWidgetShortcutsUrlCountFormat, cfg.Items.Count);
+            return string.IsNullOrWhiteSpace(cfg.SectionTitle)
+                ? countText
+                : $"{cfg.SectionTitle.Trim()} · {countText}";
+        }
+
         if (instance.TypeKey == HomeWidgetTypes.ContactsFavorites)
         {
             var cfg = HomeWidgetConfigSerializer.Deserialize<FavoritesWidgetConfig>(instance.ConfigJson);
@@ -431,6 +443,8 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
     private readonly IPhotoGalleryRepository _galleries;
     private readonly IDialogService _dialogs;
     private readonly ILogger<HomeWidgetEditorViewModel> _logger;
+    private readonly IShortcutIconService? _shortcutIcons;
+    private readonly IPhotoPicker? _photoPicker;
 
     private List<HomeWidgetInstance> _instances = new();
     private HomeWidgetInstance? _configuringInstance;
@@ -479,7 +493,9 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
         IListRepository lists,
         IPhotoGalleryRepository galleries,
         IDialogService dialogs,
-        ILogger<HomeWidgetEditorViewModel> logger)
+        ILogger<HomeWidgetEditorViewModel> logger,
+        IShortcutIconService? shortcutIcons = null,
+        IPhotoPicker? photoPicker = null)
     {
         _repository = repository;
         _migration = migration;
@@ -494,6 +510,8 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
         _galleries = galleries;
         _dialogs = dialogs;
         _logger = logger;
+        _shortcutIcons = shortcutIcons;
+        _photoPicker = photoPicker;
     }
 
     /// <summary>Gets the sticky live preview rows of the active start-page layout.</summary>
@@ -545,6 +563,8 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
     [RelayCommand]
     private void CloseConfig()
     {
+        IsEditingUrlShortcut = false;
+        IsConfiguringShortcuts = false;
         IsConfigOpen = false;
         _configuringInstance = null;
     }
@@ -616,9 +636,12 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
             Position = _instances.Count,
             Size = descriptor.DefaultSize,
             IsVisible = true,
-            ConfigJson = descriptor.TypeKey == HomeWidgetTypes.IconApp
-                ? HomeWidgetConfigSerializer.Serialize(new IconWidgetConfig { TargetAppKey = "phone" })
-                : "{}"
+            ConfigJson = descriptor.TypeKey switch
+            {
+                HomeWidgetTypes.IconApp => HomeWidgetConfigSerializer.Serialize(new IconWidgetConfig { TargetAppKey = "phone" }),
+                HomeWidgetTypes.ShortcutsAppIcons => HomeWidgetConfigSerializer.Serialize(new ShortcutIconsWidgetConfig()),
+                _ => "{}"
+            }
         };
 
         _instances.Add(instance);
@@ -686,6 +709,8 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
         IsConfiguringContacts = false;
         IsConfiguringPicker = false;
         IsConfiguringItemCount = false;
+        IsConfiguringShortcuts = false;
+        IsEditingUrlShortcut = false;
         SortableContacts.Clear();
         PickerChoices.Clear();
 
@@ -694,6 +719,10 @@ public sealed partial class HomeWidgetEditorViewModel : ObservableObject
             case HomeWidgetTypes.ContactsFavorites:
                 IsConfiguringContacts = true;
                 await PopulateSortableContactsAsync(instance);
+                break;
+
+            case HomeWidgetTypes.ShortcutsAppIcons:
+                PopulateShortcutEditor(instance);
                 break;
 
             case HomeWidgetTypes.IconApp:

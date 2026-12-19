@@ -198,6 +198,9 @@ public static class Routes
     /// <summary>In-app page showing a public web document such as the privacy policy without leaving the app (issue #145).</summary>
     public const string DocumentViewer = "DocumentViewerPage";
 
+    /// <summary>Minimal in-app WebView page for URL shortcuts while pinned kiosk mode is active (issue #160).</summary>
+    public const string WebShortcut = "WebShortcutPage";
+
     /// <summary>Sub-page listing all Android permissions and system roles with their live status (admin tier, issue #124).</summary>
     public const string PermissionsSettings = "PermissionsSettingsPage";
 

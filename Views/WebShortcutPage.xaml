@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:res="clr-namespace:Erinnerfant.Resources"
+             xmlns:strings="clr-namespace:Erinnerfant.Resources.Strings"
+             xmlns:hw="clr-namespace:Erinnerfant.ViewModels.HomeWidgets"
+             x:Class="Erinnerfant.Views.WebShortcutPage"
+             x:DataType="hw:WebShortcutViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*"
+          SafeAreaEdges="All">
+        <!-- Large senior-friendly header with ≥ 56 dp Back button (issue #160, DESIGN.md §13). -->
+        <Border Grid.Row="0"
+                BackgroundColor="{DynamicResource Surface}"
+                Stroke="{DynamicResource SurfaceStroke}"
+                StrokeThickness="0,0,0,1"
+                Padding="12,8">
+            <Grid ColumnDefinitions="Auto,*"
+                  ColumnSpacing="{DynamicResource SpacingSM}"
+                  MinimumHeightRequest="56">
+                <Button x:Name="BackHeaderButton"
+                        Grid.Column="0"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumHeightRequest="56"
+                        MinimumWidthRequest="112"
+                        Text="{x:Static strings:AppResources.WebShortcutBackButton}"
+                        Clicked="OnBackClicked"
+                        SemanticProperties.Description="{x:Static strings:AppResources.WebShortcutBackButton}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                         Glyph="{x:Static res:Icons.ChevronLeft}"
+                                         Color="{DynamicResource Primary}"
+                                         Size="24" />
+                    </Button.ImageSource>
+                </Button>
+
+                <Label Grid.Column="1"
+                       FontSize="{DynamicResource FontSizeBody}"
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource TextPrimary}"
+                       Text="{Binding Title}"
+                       MaxLines="2"
+                       LineBreakMode="TailTruncation"
+                       VerticalOptions="Center"
+                       SemanticProperties.HeadingLevel="Level1" />
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <WebView x:Name="ShortcutWebView"
+                     IsVisible="{Binding ShowWebView}"
+                     Navigating="OnWebViewNavigating"
+                     Navigated="OnWebViewNavigated" />
+
+            <VerticalStackLayout Spacing="{DynamicResource SpacingS}"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center"
+                                 Padding="24"
+                                 IsVisible="{Binding IsLoading}">
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   Color="{DynamicResource Primary}" />
+                <Label Style="{StaticResource CardDetailLabel}"
+                       HorizontalTextAlignment="Center"
+                       Text="{x:Static strings:AppResources.WebShortcutLoading}" />
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource CardBorder}"
+                    VerticalOptions="Center"
+                    Margin="20"
+                    Padding="20"
+                    IsVisible="{Binding HasError}">
+                <VerticalStackLayout Spacing="{DynamicResource SpacingM}">
+                    <Label Style="{StaticResource SubheadlineLabel}"
+                           HorizontalTextAlignment="Center"
+                           Text="{x:Static strings:AppResources.WebShortcutOfflineTitle}" />
+                    <Label Style="{StaticResource SecondaryLabel}"
+                           HorizontalTextAlignment="Center"
+                           Text="{Binding ErrorMessage}" />
+                    <Button MinimumHeightRequest="56"
+                            Text="{x:Static strings:AppResources.WebShortcutRetry}"
+                            Command="{Binding RetryCommand}" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -91,6 +91,7 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(Routes.MemoryQuiz, typeof(RecallQuizPage));
         Routing.RegisterRoute(Routes.NewsArticle, typeof(NewsArticlePage));
         Routing.RegisterRoute(Routes.DocumentViewer, typeof(DocumentViewerPage));
+        Routing.RegisterRoute(Routes.WebShortcut, typeof(WebShortcutPage));
         Routing.RegisterRoute(Routes.GalleryViewer, typeof(GalleryViewerPage));
 
         FlyoutContent = new FlyoutMenu { BindingContext = flyout };

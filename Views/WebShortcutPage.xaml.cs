@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Erinnerfant.Services.HomeWidgets;
 using Erinnerfant.ViewModels.HomeWidgets;
 using Microsoft.Extensions.Logging;
@@ -5,7 +6,7 @@ using Microsoft.Extensions.Logging;
 namespace Erinnerfant.Views;
 
 /// <summary>
-/// Minimal in-app WebView page for URL shortcuts when pinned kiosk mode blocks external browsers (issue #160).
+/// Minimal in-app WebView page for URL shortcuts when pinned kiosk mode blocks external browsers (issues #160, #161).
 /// </summary>
 public partial class WebShortcutPage : ContentPage, IQueryAttributable
 {
@@ -37,8 +38,16 @@ public partial class WebShortcutPage : ContentPage, IQueryAttributable
     protected override void OnAppearing()
     {
         base.OnAppearing();
+        _viewModel.Activate();
         ApplyAndroidWebViewSettings();
         LoadIfNeeded();
+    }
+
+    /// <inheritdoc />
+    protected override void OnDisappearing()
+    {
+        _viewModel.Deactivate();
+        base.OnDisappearing();
     }
 
     /// <inheritdoc />
@@ -62,6 +71,12 @@ public partial class WebShortcutPage : ContentPage, IQueryAttributable
         }
 
         await _viewModel.CloseCommand.ExecuteAsync(null);
+    }
+
+    private async void OnAddToHomeClicked(object? sender, EventArgs e)
+    {
+        var liveTitle = await TryReadDocumentTitleAsync();
+        await _viewModel.SaveCurrentPageToStartPageAsync(liveTitle);
     }
 
     private void OnReloadRequested(object? sender, EventArgs e)
@@ -95,17 +110,56 @@ public partial class WebShortcutPage : ContentPage, IQueryAttributable
         }
     }
 
-    private void OnWebViewNavigated(object? sender, WebNavigatedEventArgs e)
+    private async void OnWebViewNavigated(object? sender, WebNavigatedEventArgs e)
     {
         if (e.Result == WebNavigationResult.Success)
         {
-            _viewModel.OnLoadSucceeded();
+            _viewModel.OnLoadSucceeded(e.Url);
             ApplyAndroidWebViewSettings();
+            var title = await TryReadDocumentTitleAsync();
+            _viewModel.UpdatePageTitle(title);
         }
         else if (e.Result != WebNavigationResult.Cancel)
         {
             _logger.LogWarning("Web shortcut navigation failed ({Result}) for {Url}", e.Result, e.Url);
             _viewModel.OnLoadFailed();
+        }
+    }
+
+    private async Task<string?> TryReadDocumentTitleAsync()
+    {
+        try
+        {
+            if (!_viewModel.ShowWebView)
+            {
+                return null;
+            }
+
+            var raw = await ShortcutWebView.EvaluateJavaScriptAsync("document.title");
+            if (string.IsNullOrWhiteSpace(raw) || string.Equals(raw, "null", StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            // On Android EvaluateJavaScriptAsync may return a JSON-escaped string or raw unquoted text.
+            if (raw.Length >= 2 && raw[0] == '"' && raw[^1] == '"')
+            {
+                try
+                {
+                    return JsonSerializer.Deserialize<string>(raw)?.Trim();
+                }
+                catch (JsonException)
+                {
+                    return raw.Trim('"').Trim();
+                }
+            }
+
+            return raw.Trim();
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "Reading document.title from WebShortcutPage failed; falling back to host name");
+            return null;
         }
     }
 

@@ -9,6 +9,7 @@ using Erinnerfant.Platforms.Android.Services;
 using Erinnerfant.Services.Calls;
 using Erinnerfant.Services.Cards;
 using Erinnerfant.Services.Home;
+using Erinnerfant.Services.HomeWidgets;
 using Erinnerfant.Services.Kiosk;
 using Erinnerfant.Services.Navigation;
 using Erinnerfant.Services.Phone;
@@ -41,6 +42,8 @@ namespace Erinnerfant;
 [IntentFilter([Intent.ActionDial], Categories = [Intent.CategoryDefault])]
 [IntentFilter([Intent.ActionDial, Intent.ActionView], Categories = [Intent.CategoryDefault, Intent.CategoryBrowsable], DataScheme = "tel")]
 [IntentFilter([Intent.ActionSendMultiple], Categories = [Intent.CategoryDefault], DataMimeType = "image/*")]
+// Shared browser links arrive via Android Share (ACTION_SEND, text/plain) and open the caregiver save-shortcut flow (issue #161).
+[IntentFilter([Intent.ActionSend], Categories = [Intent.CategoryDefault], DataMimeType = "text/plain", Label = "Als Startseiten-Symbol")]
 public class MainActivity : MauiAppCompatActivity
 {
     /// <inheritdoc />
@@ -59,6 +62,7 @@ public class MainActivity : MauiAppCompatActivity
             ForwardCallNoteRequest(Intent);
             ForwardCardLaunchRequest(Intent);
             ForwardSharedPhotos(Intent);
+            ForwardSharedLink(Intent);
             ForwardDialRequest(Intent);
         }
         else
@@ -143,6 +147,7 @@ public class MainActivity : MauiAppCompatActivity
         ForwardCardLaunchRequest(intent);
         ForwardHomeButton(intent);
         ForwardSharedPhotos(intent);
+        ForwardSharedLink(intent);
         ForwardDialRequest(intent);
     }
 
@@ -238,6 +243,25 @@ public class MainActivity : MauiAppCompatActivity
     /// Takes images shared from the gallery, WhatsApp or other apps (issue #105) and hands them to the
     /// <see cref="SharedPhotoCoordinator"/>, which adds them to the own-photo pool or asks for the caregiver PIN first.
     /// </summary>
+    private void ForwardSharedLink(Intent? intent)
+    {
+        if (intent is null
+            || intent.Flags.HasFlag(ActivityFlags.LaunchedFromHistory)
+            || !string.Equals(intent.Action, Intent.ActionSend, StringComparison.Ordinal)
+            || intent.Type is null
+            || !intent.Type.StartsWith("text/", StringComparison.OrdinalIgnoreCase))
+        {
+            return;
+        }
+
+        var sharedText = intent.GetStringExtra(Intent.ExtraText);
+        var sharedSubject = intent.GetStringExtra(Intent.ExtraSubject);
+
+        // Clear action so activity recreation does not replay the shared link.
+        intent.SetAction(null);
+        GetService<IPendingSharedLinkStore>()?.SetExternalShare(sharedText, sharedSubject);
+    }
+
     private void ForwardSharedPhotos(Intent? intent)
     {
         if (intent is null

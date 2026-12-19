@@ -11,13 +11,13 @@
 
     <Grid RowDefinitions="Auto,*"
           SafeAreaEdges="All">
-        <!-- Large senior-friendly header with ≥ 56 dp Back button (issue #160, DESIGN.md §13). -->
+        <!-- Large senior-friendly header with ≥ 56 dp Back button (issue #160, DESIGN.md §13) and caregiver-only Save button (issue #161). -->
         <Border Grid.Row="0"
                 BackgroundColor="{DynamicResource Surface}"
                 Stroke="{DynamicResource SurfaceStroke}"
                 StrokeThickness="0,0,0,1"
                 Padding="12,8">
-            <Grid ColumnDefinitions="Auto,*"
+            <Grid ColumnDefinitions="Auto,*,Auto"
                   ColumnSpacing="{DynamicResource SpacingSM}"
                   MinimumHeightRequest="56">
                 <Button x:Name="BackHeaderButton"
@@ -45,6 +45,23 @@
                        LineBreakMode="TailTruncation"
                        VerticalOptions="Center"
                        SemanticProperties.HeadingLevel="Level1" />
+
+                <Button x:Name="AddToHomeHeaderButton"
+                        Grid.Column="2"
+                        Style="{StaticResource SecondaryButton}"
+                        MinimumHeightRequest="56"
+                        MinimumWidthRequest="56"
+                        IsVisible="{Binding CanSaveToStartPage}"
+                        Text="{x:Static strings:AppResources.WebShortcutAddToHomeButton}"
+                        Clicked="OnAddToHomeClicked"
+                        SemanticProperties.Description="{x:Static strings:AppResources.WebShortcutAddToHomeDescription}">
+                    <Button.ImageSource>
+                        <FontImageSource FontFamily="{x:Static res:Icons.FontAlias}"
+                                         Glyph="{x:Static res:Icons.Bookmark}"
+                                         Color="{DynamicResource Primary}"
+                                         Size="22" />
+                    </Button.ImageSource>
+                </Button>
             </Grid>
         </Border>
 

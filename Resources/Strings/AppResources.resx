@@ -6728,4 +6728,52 @@
   <data name="WebShortcutRetry" xml:space="preserve">
     <value>Nochmal versuchen</value>
   </data>
+  <data name="SharedLinkTitle" xml:space="preserve">
+    <value>Als Startseiten-Symbol speichern</value>
+  </data>
+  <data name="SharedLinkNoUrlFound" xml:space="preserve">
+    <value>In dem geteilten Text wurde keine gültige Web-Adresse gefunden. Du kannst Webseiten direkt aus dem Browser teilen.</value>
+  </data>
+  <data name="SharedLinkUnsupportedScheme" xml:space="preserve">
+    <value>Diese Adresse kann nicht als Web-Symbol gespeichert werden. Bitte teile eine normale Webseite (http:// oder https://).</value>
+  </data>
+  <data name="SaveWebShortcutTitle" xml:space="preserve">
+    <value>Als Startseiten-Symbol speichern</value>
+  </data>
+  <data name="SaveWebShortcutSubtitle" xml:space="preserve">
+    <value>Dieses Symbol erscheint auf der Startseite im Bereich „App- &amp; Web-Symbole“.</value>
+  </data>
+  <data name="SaveWebShortcutSectionLabel" xml:space="preserve">
+    <value>Bereich auf der Startseite</value>
+  </data>
+  <data name="SaveWebShortcutAutoCreateHint" xml:space="preserve">
+    <value>Es gibt noch keinen Bereich „App- &amp; Web-Symbole“ auf der Startseite. Beim Speichern wird automatisch einer angelegt.</value>
+  </data>
+  <data name="SaveWebShortcutSingleSectionHintFormat" xml:space="preserve">
+    <value>Wird im Bereich „{0}“ gespeichert.</value>
+  </data>
+  <data name="SaveWebShortcutDuplicateWarning" xml:space="preserve">
+    <value>Diese Web-Adresse ist in diesem Bereich schon vorhanden. Du kannst sie trotzdem noch einmal speichern.</value>
+  </data>
+  <data name="SaveWebShortcutSaveButton" xml:space="preserve">
+    <value>Auf der Startseite speichern</value>
+  </data>
+  <data name="SaveWebShortcutSavedTitle" xml:space="preserve">
+    <value>Auf der Startseite gespeichert</value>
+  </data>
+  <data name="SaveWebShortcutSavedMessageFormat" xml:space="preserve">
+    <value>„{0}“ wurde im Bereich „{1}“ auf der Startseite gespeichert.</value>
+  </data>
+  <data name="SaveWebShortcutSavedCreatedSectionFormat" xml:space="preserve">
+    <value>„{0}“ wurde gespeichert. Der neue Bereich „{1}“ wurde automatisch auf der Startseite angelegt.</value>
+  </data>
+  <data name="SaveWebShortcutSaveFailed" xml:space="preserve">
+    <value>Das Symbol konnte leider nicht gespeichert werden. Bitte versuche es noch einmal.</value>
+  </data>
+  <data name="WebShortcutAddToHomeButton" xml:space="preserve">
+    <value>Auf die Startseite</value>
+  </data>
+  <data name="WebShortcutAddToHomeDescription" xml:space="preserve">
+    <value>Aktuelle Webseite als Symbol auf der Startseite speichern</value>
+  </data>
 </root>

@@ -201,6 +201,12 @@ public static class Routes
     /// <summary>Minimal in-app WebView page for URL shortcuts while pinned kiosk mode is active (issue #160).</summary>
     public const string WebShortcut = "WebShortcutPage";
 
+    /// <summary>Caregiver page saving a shared browser or in-app web link onto the start page (issue #161).</summary>
+    public const string SaveWebShortcut = "SaveWebShortcutPage";
+
+    /// <summary>Location of <see cref="SaveWebShortcut"/> below the start page, e.g. after caregiver PIN unlock (issue #161).</summary>
+    public const string MainSaveWebShortcut = Main + "/" + SaveWebShortcut;
+
     /// <summary>Sub-page listing all Android permissions and system roles with their live status (admin tier, issue #124).</summary>
     public const string PermissionsSettings = "PermissionsSettingsPage";
 

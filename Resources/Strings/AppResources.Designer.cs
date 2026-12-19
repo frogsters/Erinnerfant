@@ -19971,5 +19971,149 @@ namespace Erinnerfant.Resources.Strings {
                 return ResourceManager.GetString("WebShortcutRetry", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Als Startseiten-Symbol speichern.
+        /// </summary>
+        public static string SharedLinkTitle {
+            get {
+                return ResourceManager.GetString("SharedLinkTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to In dem geteilten Text wurde keine gültige Web-Adresse gefunden. Du kannst Webseiten direkt aus dem Browser teilen..
+        /// </summary>
+        public static string SharedLinkNoUrlFound {
+            get {
+                return ResourceManager.GetString("SharedLinkNoUrlFound", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Adresse kann nicht als Web-Symbol gespeichert werden. Bitte teile eine normale Webseite (http:// oder https://)..
+        /// </summary>
+        public static string SharedLinkUnsupportedScheme {
+            get {
+                return ResourceManager.GetString("SharedLinkUnsupportedScheme", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Als Startseiten-Symbol speichern.
+        /// </summary>
+        public static string SaveWebShortcutTitle {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Dieses Symbol erscheint auf der Startseite im Bereich „App- &amp; Web-Symbole“..
+        /// </summary>
+        public static string SaveWebShortcutSubtitle {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSubtitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Bereich auf der Startseite.
+        /// </summary>
+        public static string SaveWebShortcutSectionLabel {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSectionLabel", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Es gibt noch keinen Bereich „App- &amp; Web-Symbole“ auf der Startseite. Beim Speichern wird automatisch einer angelegt..
+        /// </summary>
+        public static string SaveWebShortcutAutoCreateHint {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutAutoCreateHint", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Wird im Bereich „{0}“ gespeichert..
+        /// </summary>
+        public static string SaveWebShortcutSingleSectionHintFormat {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSingleSectionHintFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Diese Web-Adresse ist in diesem Bereich schon vorhanden. Du kannst sie trotzdem noch einmal speichern..
+        /// </summary>
+        public static string SaveWebShortcutDuplicateWarning {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutDuplicateWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf der Startseite speichern.
+        /// </summary>
+        public static string SaveWebShortcutSaveButton {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSaveButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf der Startseite gespeichert.
+        /// </summary>
+        public static string SaveWebShortcutSavedTitle {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSavedTitle", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“ wurde im Bereich „{1}“ auf der Startseite gespeichert..
+        /// </summary>
+        public static string SaveWebShortcutSavedMessageFormat {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSavedMessageFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to „{0}“ wurde gespeichert. Der neue Bereich „{1}“ wurde automatisch auf der Startseite angelegt..
+        /// </summary>
+        public static string SaveWebShortcutSavedCreatedSectionFormat {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSavedCreatedSectionFormat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Das Symbol konnte leider nicht gespeichert werden. Bitte versuche es noch einmal..
+        /// </summary>
+        public static string SaveWebShortcutSaveFailed {
+            get {
+                return ResourceManager.GetString("SaveWebShortcutSaveFailed", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Auf die Startseite.
+        /// </summary>
+        public static string WebShortcutAddToHomeButton {
+            get {
+                return ResourceManager.GetString("WebShortcutAddToHomeButton", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Aktuelle Webseite als Symbol auf der Startseite speichern.
+        /// </summary>
+        public static string WebShortcutAddToHomeDescription {
+            get {
+                return ResourceManager.GetString("WebShortcutAddToHomeDescription", resourceCulture);
+            }
+        }
     }
 }
